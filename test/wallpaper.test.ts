@@ -105,6 +105,28 @@ describe('wallpaper group table — correctness (the whole game)', () => {
     }
   })
 
+  it('pg/pgg are PURE-GLIDE groups (NO mirror line) and p4g contains a genuine glide (label guards)', () => {
+    const isReflection = (m: Mat): boolean => m[0] * m[3] - m[1] * m[2] < 0
+    // A reflection's square has identity linear part; its RAW translation is (0,0) for a true mirror
+    // (incl. offset mirrors) and a NON-ZERO lattice vector for a genuine glide.
+    const isGlide = (m: Mat): boolean => {
+      const sq = compose(m, m)
+      return Math.abs(sq[4]) > EPS || Math.abs(sq[5]) > EPS
+    }
+    for (const g of ['pg', 'pgg'] as WallpaperGroup[]) {
+      const { v1, v2 } = BASIS[g]
+      const refl = cosets(g, v1, v2).filter(isReflection)
+      expect(refl.length).toBeGreaterThan(0)
+      for (const m of refl) expect(isGlide(m), `${g} has a pure mirror line → mislabeled (likely pmg)`).toBe(true)
+    }
+    // p4g must contain at least one genuine glide (this is what distinguishes it from p4m, all-mirrors).
+    const { v1, v2 } = BASIS.p4g
+    expect(cosets('p4g', v1, v2).filter(isReflection).some(isGlide)).toBe(true)
+    // p4m's reflections are ALL true mirrors (none is a glide).
+    const p4m = BASIS.p4m
+    expect(cosets('p4m', p4m.v1, p4m.v2).filter(isReflection).every((m) => !isGlide(m))).toBe(true)
+  })
+
   it('p3m1 ≠ p31m: both pass closure but their reflection sets DIFFER (silent-swap guard)', () => {
     const { v1, v2 } = BASIS.p3m1
     const refl = (g: WallpaperGroup): Set<string> =>

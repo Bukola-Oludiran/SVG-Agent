@@ -76,7 +76,9 @@ function generators(group: WallpaperGroup, v1: Vec2, v2: Vec2): Mat[] {
       // A vertical mirror + a half-turn OFF the mirror line (at quarter-v1); their product is the glide.
       return [scale(-1, 1), rotateAround(180, { x: v1.x / 4, y: v1.y / 4 })]
     case 'pgg':
-      return [rotate(180), glide(gx, 0)] // half-turn + a glide; the perpendicular glide emerges
+      // TWO perpendicular glides (NO mirrors); the half-turn emerges as their product. (Generating from
+      // [r180, one glide] instead produces a TRUE mirror line — that is pmg, not pgg.)
+      return [glide(gx, 0), glide(gy, 90)]
     case 'cmm':
       return [reflectLine(0), reflectLine(90)] // two mirrors on the rhombic basis ⇒ + the half-turn
     case 'p4':
@@ -105,6 +107,7 @@ function generators(group: WallpaperGroup, v1: Vec2, v2: Vec2): Mat[] {
  * linear part exact — the canonical representative of its coset mod the lattice. */
 function reduceToCell(m: Mat, v1: Vec2, v2: Vec2): Mat {
   const det = v1.x * v2.y - v2.x * v1.y
+  if (Math.abs(det) < 1e-12) return m // degenerate (collinear/zero-area) basis → no reduction, never NaN
   const a = (m[4] * v2.y - v2.x * m[5]) / det
   const b = (v1.x * m[5] - m[4] * v1.y) / det
   const fa = a - Math.floor(a + 1e-9)
