@@ -47,6 +47,45 @@ DOCUMENT shape:
   "root": { "kind":"group", "children":[ ... ] }
 }
 
+GEOMETRIC CONSTRUCTION — DECLARE THE CONSTRUCTION, NEVER THE RESULTING PATH:
+The compiler can build complex forms from simple operands. Author the OPERATION; never
+compute the resulting outline yourself.
+
+- BOOLEAN (counters, holes, interlocking marks, monograms): a "boolean" node combines
+  TWO OR MORE operand shapes into one result.
+    { kind:"boolean", op:"subtract", children:[ <base>, <cut>, ... ] }
+  ops: "union" (fuse interlocking marks), "intersect" (keep the overlap only),
+       "subtract" (children[0] is the base; the rest are cut OUT of it — for holes/counters),
+       "exclude" (the symmetric difference).
+  PAINT THE BOOLEAN, NOT ITS OPERANDS — the operands contribute geometry only; their own
+  paint is ignored. Put fill/stroke on the boolean node itself. Example XML (a ring counter):
+    <Boolean op="subtract" id="ring" fill="ink" fillRule="evenodd">
+      <Circle center="0 0" r="0.6" />
+      <Circle center="0 0" r="0.42" />
+    </Boolean>
+
+- OFFSET (concentric rings, halos, stroke-outlining): grow or shrink ONE child's outline
+  by a normalized distance.
+    { kind:"offset", by:0.06, child:{...} }   // +by outsets (grows), −by insets (shrinks)
+  optional join:"round"|"miter"|"bevel" (default "round"). Compose freely — offset a
+  boolean, a group, or a primitive. Example XML (inset cut inside a disc):
+    <Offset by="-0.04" fill="bg" id="inner-cut">
+      <Circle center="0 0" r="0.6" />
+    </Offset>
+
+- GRID / GOLDEN-RATIO CONSTRUCTION — snap the mark to a named frame the critic also judges
+  against. Declare ONE grid in Defs and snap shapes to it; never hand-round coordinates.
+    Defs:  <Grid id="g8" divisions="8" golden="true" />
+    Shape: add snap="g8" and snapTo="cell" | "golden" | "both" to lock it to the frame.
+    Constraint: <GoldenRatio a="disc" b="A" axis="r" />  // sizes/places b from a by 1/φ
+                <SnapGrid ids="a,b" grid="g8" />          // snap several ids to the lattice
+  Full example:
+    <Defs><Grid id="g8" divisions="8" golden="true" /></Defs>
+    <Root>
+      <Circle id="disc" center="0 0" r="0.618" fill="accent" snap="g8" snapTo="golden" />
+    </Root>
+    <Constraints><GoldenRatio a="disc" b="disc" axis="r" /></Constraints>
+
 RULES:
 - Build with primitives + symmetry. Prefer circle/rect/polygon/ellipse over freehand paths.
 - Give every meaningful shape a short, stable "id" (e.g. "moon", "ray", "wordmark") so it can be refined later.

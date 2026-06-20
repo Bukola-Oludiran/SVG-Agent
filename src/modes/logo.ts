@@ -26,7 +26,11 @@ LOGO-SPECIFIC GUIDANCE:
   (e.g. text at y about -0.78) and keep the icon in the upper area.
 - 2–6 core shapes is ideal. Prefer flat fills referencing the palette.
 - Give every shape a short id. Make true circles true (use circle, not a path).
-- Ensure the composition is optically centered and balanced.`
+- Ensure the composition is optically centered and balanced.
+- Declare one <Grid id="g8" divisions="8" golden="true"/> and author the mark against it;
+  add snap="g8" to shapes that should lock to the frame.
+- For counters/holes use a <Boolean op="subtract"> (paint the Boolean, not its operands);
+  for concentric rings or stroke-outlining use an <Offset>.`
 
 const CRITIC_SYSTEM = `You are a meticulous logo critic. You are shown the rendered logo with CONSTRUCTION
 GUIDES overlaid in magenta: a grid, the center cross, the two diagonals, and golden-ratio rings.
@@ -42,7 +46,9 @@ Evaluate against this rubric and call emit_critique:
 - Proportion: do sizes relate by clean ratios (lean on the golden rings)?
 
 Score 0–100; pass=true only if it is genuinely shippable. List concrete issues with severity, and
-propose edits BY NODE ID using the allowed ops (restyle, setAttr, setTransform, remove, addSymmetry).
+propose edits BY NODE ID using the allowed ops (restyle, setAttr, setTransform, remove, addSymmetry,
+addBoolean, addOffset, and GoldenRatio sizing). Use addBoolean to carve counters/holes, addOffset for
+concentric rings, and GoldenRatio to lock proportions to the golden rings you already judge against.
 Edits should be minimal and targeted — refine the design, don't rebuild it.`
 
 export const logoMode: Mode = {
