@@ -40,6 +40,13 @@ describe('Slice G — geometric construction guide + prompts', () => {
     expect(IR_AUTHORING_GUIDE).toContain('DECLARE THE CONSTRUCTION, NEVER THE RESULTING PATH')
   })
 
+  it('the guide notes polyline operands are implicitly closed/filled + line/text unsupported', () => {
+    // Fix 5: authors must know a polyline boolean operand auto-closes (shares the
+    // polygon case), and that line/text operands contribute no geometry in v1.
+    expect(IR_AUTHORING_GUIDE).toContain('polyline operand is implicitly CLOSED and FILLED')
+    expect(IR_AUTHORING_GUIDE).toContain('UNSUPPORTED in v1')
+  })
+
   it('compose + critic system prompts reference the new constructs', () => {
     expect(logoMode.composeSystem).toContain('<Grid')
     expect(logoMode.composeSystem).toContain('snap="g8"')

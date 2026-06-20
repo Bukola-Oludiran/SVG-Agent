@@ -193,4 +193,29 @@ describe('Slice F — critic patch ops', () => {
     expect(res.doc.root.children[0]!.kind).toBe('boolean')
     expect(compileToSvg(res.doc).warnings).toEqual([])
   })
+
+  // --- Fix 2 regression: setAttr re-validation gate -------------------------
+  it('setAttr a non-numeric string into a numeric field (circle.r) is REJECTED, not adopted', () => {
+    const doc = rootDoc([idCircle(0.4, 'c')])
+    // value widened to string|number for discriminant flips; a string in r must be
+    // caught by the post-patch zod re-validation, not silently rendered as NaN.
+    const op: PatchOp = { op: 'setAttr', id: 'c', path: ['r'], value: 'big' }
+    const res = applyPatch(doc, [op])
+    // Not adopted: applied resets to 0, a validation error is surfaced, and the
+    // returned doc is the ORIGINAL (r still the valid number).
+    expect(res.applied).toBe(0)
+    expect(res.errors.some((e) => /validation/.test(e))).toBe(true)
+    const c = res.doc.root.children[0]! as Extract<Shape, { kind: 'circle' }>
+    expect(c.r).toBe(0.4)
+  })
+
+  it('setAttr a legitimate numeric value into a numeric field still applies', () => {
+    const doc = rootDoc([idCircle(0.4, 'c')])
+    const op: PatchOp = { op: 'setAttr', id: 'c', path: ['r'], value: 0.55 }
+    const res = applyPatch(doc, [op])
+    expect(res.applied).toBe(1)
+    expect(res.errors).toEqual([])
+    const c = res.doc.root.children[0]! as Extract<Shape, { kind: 'circle' }>
+    expect(c.r).toBe(0.55)
+  })
 })

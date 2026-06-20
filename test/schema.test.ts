@@ -40,6 +40,51 @@ describe('schema', () => {
     expect(validateDocument(bad).ok).toBe(false)
   })
 
+  // --- Fix 3 regression: flattenTol must be strictly positive ---------------
+  it('rejects a non-positive flattenTol on a boolean (zero/negative tolerance)', () => {
+    const mk = (tol: number) => ({
+      size: 512,
+      root: {
+        kind: 'group',
+        children: [
+          {
+            kind: 'boolean',
+            op: 'union',
+            flattenTol: tol,
+            children: [
+              { kind: 'circle', center: { x: 0, y: 0 }, r: 0.5 },
+              { kind: 'circle', center: { x: 0.2, y: 0 }, r: 0.5 },
+            ],
+          },
+        ],
+      },
+    })
+    expect(validateDocument(mk(0)).ok).toBe(false)
+    expect(validateDocument(mk(-0.01)).ok).toBe(false)
+    expect(validateDocument(mk(0.001)).ok).toBe(true) // a positive tol is fine
+  })
+
+  it('rejects a non-positive flattenTol on an offset but allows a negative `by` (inset)', () => {
+    const mk = (tol: number, by: number) => ({
+      size: 512,
+      root: {
+        kind: 'group',
+        children: [
+          {
+            kind: 'offset',
+            by,
+            flattenTol: tol,
+            child: { kind: 'circle', center: { x: 0, y: 0 }, r: 0.5 },
+          },
+        ],
+      },
+    })
+    expect(validateDocument(mk(0, 0.1)).ok).toBe(false)
+    expect(validateDocument(mk(-1, 0.1)).ok).toBe(false)
+    // `by` may be negative (inset); only flattenTol is sign-constrained.
+    expect(validateDocument(mk(0.001, -0.1)).ok).toBe(true)
+  })
+
   it('produces a JSON Schema object with the document properties', () => {
     const js = documentJsonSchema()
     expect(js).toBeTruthy()

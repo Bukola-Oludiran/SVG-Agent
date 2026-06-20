@@ -460,6 +460,33 @@ function isCCW(ring: number[][]): boolean {
   return signedArea(ring) >= 0
 }
 
+/**
+ * Drop a trailing vertex that exactly duplicates the first (a closed-ring seam).
+ * polygon-clipping emits rings with ring[0] === ring[n-1]; the open-ring offset
+ * math wants a non-repeated vertex list. Returns the input unchanged when open.
+ */
+function stripClosingDuplicate(ring: number[][]): number[][] {
+  const n = ring.length
+  if (n < 2) return ring
+  const a = ring[0]!
+  const b = ring[n - 1]!
+  if (a[0] === b[0] && a[1] === b[1]) return ring.slice(0, n - 1)
+  return ring
+}
+
+/** True if every vertex of a CCW ring is a left turn (no reflex corner). */
+function isStrictlyConvex(ring: number[][]): boolean {
+  const n = ring.length
+  for (let i = 0; i < n; i++) {
+    const prev = ring[(i - 1 + n) % n]!
+    const cur = ring[i]!
+    const next = ring[(i + 1) % n]!
+    const cross = (cur[0]! - prev[0]!) * (next[1]! - cur[1]!) - (cur[1]! - prev[1]!) * (next[0]! - cur[0]!)
+    if (cross < 0) return false
+  }
+  return true
+}
+
 /** Outward unit normal of edge a→b for a CCW ring (right-hand side in y-up). */
 function edgeNormal(a: number[], b: number[]): [number, number] {
   const dx = b[0]! - a[0]!
@@ -477,9 +504,45 @@ function edgeNormal(a: number[], b: number[]): [number, number] {
  * the result keeps that CCW winding (the self-union later re-orients as needed).
  */
 function offsetRing(ringIn: number[][], delta: number, join: 'round' | 'miter' | 'bevel'): number[][] {
-  const ring = isCCW(ringIn) ? ringIn : reverse(ringIn)
+  // CLOSED-RING input guard: offset-of-construction feeds rings from
+  // polygon-clipping where ring[0] === ring[n-1] (a duplicated closing vertex).
+  // This open-ring offset treats every vertex as a true corner via prev/cur/next
+  // wraparound, so a trailing duplicate makes edgeNormal()=[0,0] at the seam and
+  // the raw un-offset corner leaks through (OUTSET notches, INSET slivers). Strip
+  // it so the ring is purely open before any signedArea/edgeNormal/orientation use.
+  const deduped = stripClosingDuplicate(ringIn)
+  const ring = isCCW(deduped) ? deduped : reverse(deduped)
   const n = ring.length
   if (n < 3) return []
+  // INSET over-collapse detector (parallels the offsetMultiPolygon area guard but
+  // catches the symmetric fold the area sign misses). For a fully-convex inset the
+  // overlap-miter arm emits exactly one trimmed corner point per source vertex; if
+  // any trimmed offset EDGE reverses direction vs its source edge, |delta| exceeded
+  // the feature half-width and the ring folded inside-out — return [] so it vanishes
+  // deterministically instead of healing into a spurious smaller (re-oriented) ring.
+  if (delta < 0 && isStrictlyConvex(ring)) {
+    const miters: number[][] = []
+    let foldable = true
+    for (let i = 0; i < n && foldable; i++) {
+      const prev = ring[(i - 1 + n) % n]!
+      const cur = ring[i]!
+      const next = ring[(i + 1) % n]!
+      const m = lineIntersect(prev, cur, edgeNormal(prev, cur), delta, cur, next, edgeNormal(cur, next), delta)
+      if (!m) foldable = false
+      else miters.push(m)
+    }
+    if (foldable) {
+      for (let i = 0; i < n; i++) {
+        const sa = ring[i]!
+        const sb = ring[(i + 1) % n]!
+        const oa = miters[i]!
+        const ob = miters[(i + 1) % n]!
+        const sd = [sb[0]! - sa[0]!, sb[1]! - sa[1]!]
+        const od = [ob[0]! - oa[0]!, ob[1]! - oa[1]!]
+        if (sd[0]! * od[0]! + sd[1]! * od[1]! <= 0) return [] // edge reversed → folded
+      }
+    }
+  }
   const out: number[][] = []
   for (let i = 0; i < n; i++) {
     const prev = ring[(i - 1 + n) % n]!
@@ -496,7 +559,19 @@ function offsetRing(ringIn: number[][], delta: number, join: 'round' | 'miter' |
     const cross = inDir[0]! * outDir[1]! - inDir[1]! * outDir[0]!
     const convex = delta >= 0 ? cross > 0 : cross < 0
     if (!convex) {
-      // Concave (for this sign): emit both points; the self-union heals the loop.
+      // Overlap corner (concave for this offset sign). For an INSET (delta < 0) at a
+      // polygon-convex corner the two offset edges OVERLAP; pushing pIn then pOut in
+      // edge order traces a bowtie that polygon-clipping splits into spurious corner
+      // slivers (the old INSET-fragmentation bug). Collapse the overlap to the single
+      // supporting-line intersection (the receded corner) so the inset stays one
+      // monotone component. OUTSET reflex corners keep the original pIn,pOut + self-
+      // union heal so existing open-primitive outset output is byte-identical.
+      if (delta < 0) {
+        const m = lineIntersect(prev, cur, nIn, delta, cur, next, nOut, delta)
+        if (m) out.push(m)
+        else out.push(pIn, pOut)
+        continue
+      }
       out.push(pIn, pOut)
       continue
     }

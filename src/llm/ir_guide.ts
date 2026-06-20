@@ -57,6 +57,10 @@ compute the resulting outline yourself.
   ops: "union" (fuse interlocking marks), "intersect" (keep the overlap only),
        "subtract" (children[0] is the base; the rest are cut OUT of it — for holes/counters),
        "exclude" (the symmetric difference).
+  OPERANDS MUST ENCLOSE AREA: a polyline operand is implicitly CLOSED and FILLED (treated
+  like a polygon) for booleans/offsets. line and text operands enclose no area and are
+  UNSUPPORTED in v1 — they contribute no geometry (a union silently drops them; an intersect
+  empties the whole result), so use a filled shape (circle/rect/polygon/path) for every operand.
   PAINT THE BOOLEAN, NOT ITS OPERANDS — the operands contribute geometry only; their own
   paint is ignored. Put fill/stroke on the boolean node itself. Example XML (a ring counter):
     <Boolean op="subtract" id="ring" fill="ink" fillRule="evenodd">

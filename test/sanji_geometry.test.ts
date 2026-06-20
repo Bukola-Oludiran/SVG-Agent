@@ -18,6 +18,8 @@ import {
   FLATTEN_TOL,
   MAX_FLATTEN_VERTS,
   flattenBezier,
+  lowerToRings,
+  offsetMultiPolygon,
   ringsToCommands,
   shapeToRings,
 } from '../src/compile/booleans'
@@ -282,6 +284,27 @@ describe('Slice B — BooleanShape + applyConstruction', () => {
     expect(svg).toContain('fill-rule="evenodd"')
   })
 
+  it('B-EMPTY-OPERAND-DIAGNOSTIC: a line/text operand that contributes no geometry warns by id/kind', () => {
+    const disc: Shape = { ...circle(0.5, 'disc'), ...inkFill }
+    const txt: Shape = { kind: 'text', at: { x: 0, y: 0 }, content: 'x', fontSize: 0.2, id: 'label' }
+    const node: Shape = { kind: 'boolean', op: 'union', id: 'u', children: [disc, txt], ...inkFill }
+    const { warnings } = compileToSvg(docOf(node))
+    // Targeted: names the offending operand id + kind, not a generic empty-result note.
+    expect(
+      warnings.some((w) => /operand 'label'/.test(w) && /kind text/.test(w) && /no geometry/.test(w)),
+    ).toBe(true)
+
+    // A line operand under intersect (which would silently empty the whole result)
+    // is likewise named.
+    const ln: Shape = { kind: 'line', a: { x: -0.4, y: 0 }, b: { x: 0.4, y: 0 }, id: 'seg' }
+    const inter: Shape = { kind: 'boolean', op: 'intersect', id: 'i', children: [disc, ln], ...inkFill }
+    expect(
+      compileToSvg(docOf(inter)).warnings.some(
+        (w) => /operand 'seg'/.test(w) && /kind line/.test(w),
+      ),
+    ).toBe(true)
+  })
+
   it('B-DETERMINISM: compileToSvg × 2 is byte-identical + matches the golden d=', () => {
     const donut: Shape = {
       kind: 'boolean',
@@ -463,3 +486,103 @@ const GOLDEN_OFFSET_D =
 // Pinned by polygon-clipping@0.15.7 + FLATTEN_TOL; exact-pin keeps it stable.
 const GOLDEN_DONUT_D =
   'M -0.599 -0.042 L -0.587 -0.125 L -0.564 -0.205 L -0.53 -0.282 L -0.485 -0.353 L -0.432 -0.417 L -0.369 -0.473 L -0.3 -0.52 L -0.225 -0.556 L -0.145 -0.582 L -0.063 -0.597 L 0.021 -0.6 L 0.104 -0.591 L 0.185 -0.571 L 0.263 -0.539 L 0.336 -0.497 L 0.401 -0.446 L 0.46 -0.386 L 0.509 -0.318 L 0.548 -0.244 L 0.577 -0.165 L 0.594 -0.084 L 0.6 0 L 0.594 0.084 L 0.577 0.165 L 0.548 0.244 L 0.509 0.318 L 0.46 0.386 L 0.401 0.446 L 0.336 0.497 L 0.263 0.539 L 0.185 0.571 L 0.104 0.591 L 0.021 0.6 L -0.063 0.597 L -0.145 0.582 L -0.225 0.556 L -0.3 0.52 L -0.369 0.473 L -0.432 0.417 L -0.485 0.353 L -0.53 0.282 L -0.564 0.205 L -0.587 0.125 L -0.599 0.042 L -0.599 -0.042 Z M -0.3 0 L -0.294 0.059 L -0.277 0.115 L -0.249 0.167 L -0.212 0.212 L -0.167 0.249 L -0.115 0.277 L -0.059 0.294 L 0 0.3 L 0.059 0.294 L 0.115 0.277 L 0.167 0.249 L 0.212 0.212 L 0.249 0.167 L 0.277 0.115 L 0.294 0.059 L 0.3 0 L 0.294 -0.059 L 0.277 -0.115 L 0.249 -0.167 L 0.212 -0.212 L 0.167 -0.249 L 0.115 -0.277 L 0.059 -0.294 L 0 -0.3 L -0.059 -0.294 L -0.115 -0.277 L -0.167 -0.249 L -0.212 -0.212 L -0.249 -0.167 L -0.277 -0.115 L -0.294 -0.059 L -0.3 0 Z'
+
+// --- Fix 1 regression: offset of a CLOSED-RING construction (boolean) ------
+// offset-of-construction feeds offsetRing CLOSED rings (ring[0] === ring[n-1])
+// from polygon-clipping. The closing-vertex duplicate made edgeNormal()=[0,0] at
+// the seam (un-offset corner leak: OUTSET notches, INSET slivers), and the inset
+// overlap arm traced a bowtie that fragmented the inset into corner slivers.
+describe('Slice C-BOOL — offset of a closed-ring boolean construction', () => {
+  // Two overlapping equal-height rects → their union is a single closed rectangle
+  // [-0.5,-0.2]..[0.5,0.2] (5-vertex closed ring) — the canonical closed-ring input.
+  const rectOf = (cx: number, w: number): Shape => ({
+    kind: 'rect',
+    center: { x: cx, y: 0 },
+    width: w,
+    height: 0.4,
+  })
+  const unionShape: Shape = {
+    kind: 'boolean',
+    op: 'union',
+    children: [rectOf(-0.2, 0.6), rectOf(0.2, 0.6)],
+  }
+
+  /** Signed area of a whole MultiPolygon (outer rings only, sufficient here). */
+  function mpArea(mp: ReturnType<typeof lowerToRings>): number {
+    let a = 0
+    for (const poly of mp) {
+      const r = poly[0]!
+      for (let i = 0; i < r.length; i++) {
+        const p = r[i]!
+        const q = r[(i + 1) % r.length]!
+        a += p[0]! * q[1]! - q[0]! * p[1]!
+      }
+    }
+    return a / 2
+  }
+
+  it('C-BOOL-CLOSED-INPUT: the union really is a closed ring (ring[0] === ring[n-1])', () => {
+    const mp = lowerToRings(unionShape, FLATTEN_TOL)
+    expect(mp.length).toBe(1)
+    const ring = mp[0]![0]!
+    expect(ring[0]).toEqual(ring[ring.length - 1]) // closed seam present
+  })
+
+  it('C-BOOL-OUTSET: every output vertex is ~|by| from the source hull, no un-offset corner kept', () => {
+    const by = 0.05
+    const src = lowerToRings(unionShape, FLATTEN_TOL)
+    const srcRing = src[0]![0]! // closed rectangle ring
+    const out = offsetMultiPolygon(src, by, 'round')
+    expect(out.length).toBe(1) // single component, no notch-split
+
+    // Source rectangle half-extents (deduped corners): x in [-0.5,0.5], y in [-0.2,0.2].
+    const xs = srcRing.map((p) => p[0]!)
+    const ys = srcRing.map((p) => p[1]!)
+    const hx = Math.max(...xs)
+    const hy = Math.max(...ys)
+
+    // Distance from a point to the source rectangle boundary (0 inside-on, >0 outside).
+    const distToRect = (x: number, y: number): number => {
+      const dx = Math.max(Math.abs(x) - hx, 0)
+      const dy = Math.max(Math.abs(y) - hy, 0)
+      return Math.hypot(dx, dy)
+    }
+
+    // NO output vertex coincides with a raw (un-offset) source corner: the seam-dup
+    // bug emitted the bare corner [±0.5,±0.2]. Assert none of those survive, and that
+    // every vertex sits at ~by outside the hull (corners ride the round-join arc at
+    // radius |by|, edges at exactly |by|).
+    for (const [x, y] of out[0]![0]!) {
+      const onRawCorner =
+        Math.abs(Math.abs(x!) - hx) < 1e-9 && Math.abs(Math.abs(y!) - hy) < 1e-9
+      expect(onRawCorner).toBe(false)
+      expect(distToRect(x!, y!)).toBeGreaterThan(by - 1e-6)
+      expect(distToRect(x!, y!)).toBeLessThan(by + 1e-6)
+    }
+  })
+
+  it('C-BOOL-INSET-MONOTONE: inset of the boolean is a SINGLE component that shrinks (not fragmented)', () => {
+    const src = lowerToRings(unionShape, FLATTEN_TOL)
+    const srcArea = Math.abs(mpArea(src))
+    const inset = offsetMultiPolygon(src, -0.05, 'round')
+    // Single component — the old bug fragmented this into 5 (1 core + 4 slivers).
+    expect(inset.length).toBe(1)
+    expect(inset[0]!.length).toBe(1) // one ring, no hole/sliver
+    const insetArea = Math.abs(mpArea(inset))
+    expect(insetArea).toBeLessThan(srcArea) // strictly smaller
+    expect(insetArea).toBeGreaterThan(0) // not collapsed at this distance
+
+    // Monotone: a deeper inset is smaller still; an over-inset vanishes.
+    const deeper = offsetMultiPolygon(src, -0.1, 'round')
+    expect(Math.abs(mpArea(deeper))).toBeLessThan(insetArea)
+    const over = offsetMultiPolygon(src, -0.5, 'round')
+    expect(over.length).toBe(0)
+  })
+
+  it('C-BOOL-DETERMINISTIC: closed-ring inset is byte-identical across runs', () => {
+    const src = lowerToRings(unionShape, FLATTEN_TOL)
+    const a = JSON.stringify(offsetMultiPolygon(src, -0.05, 'round'))
+    const b = JSON.stringify(offsetMultiPolygon(src, -0.05, 'round'))
+    expect(a).toBe(b)
+  })
+})

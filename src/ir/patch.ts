@@ -5,6 +5,7 @@
 
 import type { BooleanOp, Paint, Shape, SymmetryOp, Transform } from './types'
 import type { Document } from './types'
+import { validateDocument } from './schema'
 
 export type PatchOp =
   | { op: 'restyle'; id: string; paint: Paint } // merge paint
@@ -191,6 +192,20 @@ export function applyPatch(doc: Document, ops: PatchOp[]): PatchResult {
       applied++
     } catch (e) {
       errors.push(`${op.op}: ${(e as Error).message}`)
+    }
+  }
+  // Re-validate the patched document with zod (the SOLE validator). setAttr writes
+  // an arbitrary value into a nested field WITHOUT re-validation — a non-numeric
+  // string in a numeric field (e.g. circle.r) would otherwise survive as NaN through
+  // resolve()/compileToSvg (neither validates) and be silently adopted. Surface any
+  // schema failure as a patch error and return the ORIGINAL doc unchanged so the
+  // corrupting patch is never adopted. Legitimate string-attr edits (op/join/material
+  // discriminants) still validate and pass through.
+  if (applied > 0) {
+    const v = validateDocument(next)
+    if (!v.ok) {
+      errors.push(`validation: ${v.error}`)
+      return { doc, applied: 0, errors }
     }
   }
   return { doc: next, applied, errors }
