@@ -3,6 +3,8 @@
 // against VISIBLE references instead of eyeballing. This is what makes the critic
 // reliable on exactly the axes the LLM is weakest at.
 
+import { DEFAULT_GRID_DIVISIONS, OVERLAY_GOLDEN_RINGS } from '../coords/space'
+
 export interface GuideOptions {
   /** Unit grid divisions across the canvas. Default 8. */
   grid?: number
@@ -69,7 +71,7 @@ export function lightArrow(size: number, angleDeg = 90, opts: GuideOptions = {})
 
 /** Build the overlay <g> (in pixel/viewBox space) for a square canvas of `size`. */
 export function guideGroup(size: number, opts: GuideOptions = {}): string {
-  const { grid = 8, diagonals = true, rings = true, color = '#ff00aa', opacity = 0.35 } = opts
+  const { grid = DEFAULT_GRID_DIVISIONS, diagonals = true, rings = true, color = '#ff00aa', opacity = 0.35 } = opts
   const c = size / 2
   const lines: string[] = []
   const stroke = `stroke="${color}"`
@@ -93,7 +95,7 @@ export function guideGroup(size: number, opts: GuideOptions = {}): string {
   }
 
   if (rings) {
-    for (const r of [0.382, 0.618, 0.8]) {
+    for (const r of OVERLAY_GOLDEN_RINGS) {
       lines.push(`<circle cx="${c}" cy="${c}" r="${(size / 2) * r}" fill="none" ${stroke} stroke-width="0.6"/>`)
     }
   }

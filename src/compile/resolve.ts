@@ -20,6 +20,7 @@ import type {
   Jitter,
   MaterialPreset,
   Paint,
+  PathCmd,
   Shape,
   SymmetryOp,
   Transform,
@@ -39,7 +40,8 @@ import {
   toSvgMatrix,
   translate,
 } from '../coords/mat'
-import { npMatrix, ring } from '../coords/space'
+import { DEFAULT_GRID_DIVISIONS, GOLDEN_SNAP_RINGS, PHI, npMatrix, ring, round6 } from '../coords/space'
+import { FLATTEN_TOL, foldBoolean, lowerToRings, multiPolygonToRings, offsetMultiPolygon, ringsToCommands } from './booleans'
 import { commandsToD } from './path'
 import { hashId, mulberry32 } from './prng'
 import type { ResolvedDoc, SvgEl } from './svg'
@@ -205,6 +207,15 @@ function geomCenter(s: Shape): Vec2 {
       return centroid(s.children.map(geomCenter))
     case 'symmetry':
       return geomCenter(s.child)
+    case 'boolean':
+      // Best-effort: centroid of operand centers. At runtime applyConstruction
+      // lowers booleans to a `path` before any pass calls geomCenter; this arm
+      // exists for exhaustiveness + measuring a not-yet-lowered boolean by id.
+      return centroid(s.children.map(geomCenter))
+    case 'offset':
+      // Best-effort: the child's center (offset preserves the center). Lowered
+      // to a `path` at runtime; this arm exists for exhaustiveness + by-id measure.
+      return geomCenter(s.child)
   }
 }
 
@@ -235,11 +246,75 @@ function indexById(root: Shape, map: Map<string, Shape>): void {
   if (root.kind === 'symmetry') indexById(root.child, map)
 }
 
+/** A `grid` Def's divisions (default DEFAULT_GRID_DIVISIONS) + golden flag. */
+type GridDef = Extract<Def, { kind: 'grid' }>
+
+/** Snap a point to the nearest 1/divisions lattice, quantized to 6 dp (idempotent
+ *  because the lattice itself is on the 6-dp grid). No RNG / Date. */
+export function snapPoint(p: Vec2, divisions: number): Vec2 {
+  const step = 1 / divisions
+  return { x: round6(Math.round(p.x / step) * step), y: round6(Math.round(p.y / step) * step) }
+}
+
+/** Snap one coordinate to the nearest pre-quantized golden ring (signed: ±ring). */
+function snapGolden(v: number): number {
+  let best = v
+  let bestD = Infinity
+  for (const r of GOLDEN_SNAP_RINGS) {
+    for (const cand of [r, -r]) {
+      const d = Math.abs(v - cand)
+      if (d < bestD) {
+        bestD = d
+        best = cand
+      }
+    }
+  }
+  return round6(best)
+}
+
+/** A circle's r / ellipse's rx|ry / rect's width|height for goldenRatio sizing. */
+function shapeRadius(s: Shape, axis: 'x' | 'y' | 'r'): number | undefined {
+  switch (s.kind) {
+    case 'circle':
+      return s.r
+    case 'ellipse':
+      return axis === 'y' ? s.ry : s.rx
+    case 'rect':
+      return axis === 'y' ? s.height : s.width
+    default:
+      return undefined
+  }
+}
+function setShapeRadius(s: Shape, axis: 'x' | 'y' | 'r', value: number): boolean {
+  switch (s.kind) {
+    case 'circle':
+      s.r = value
+      return true
+    case 'ellipse':
+      if (axis === 'y') s.ry = value
+      else s.rx = value
+      return true
+    case 'rect':
+      if (axis === 'y') s.height = value
+      else s.width = value
+      return true
+    default:
+      return false
+  }
+}
+
 function applyConstraints(doc: Document, warnings: string[]): Document {
-  if (!doc.constraints?.length) return doc
+  // Snapping (shape-level `snap` ref) or new construction constraints also trigger
+  // the clone path — but a doc with none of these stays byte-identical via the
+  // early returns below.
+  // Short-circuit: only walk the tree for a snap ref when there are no constraints
+  // (a constraints doc takes the clone path regardless). Output stays byte-identical.
+  if (!doc.constraints?.length && !anySnap(doc.root)) return doc
   const clone: Document = structuredClone(doc)
   const map = new Map<string, Shape>()
   indexById(clone.root, map)
+  const grids = new Map<string, GridDef>()
+  for (const d of clone.defs ?? []) if (d.kind === 'grid') grids.set(d.id, d)
 
   const get = (id: string): Shape | undefined => {
     const s = map.get(id)
@@ -247,15 +322,56 @@ function applyConstraints(doc: Document, warnings: string[]): Document {
     return s
   }
 
+  // Resolve shape-level `snap` refs FIRST (so an explicit constraint can override
+  // a snapped position), walking the pre-expansion tree.
+  applySnapRefs(clone.root, grids, warnings)
+
   for (const c of clone.constraints ?? []) {
-    applyConstraint(c, get, warnings)
+    applyConstraint(c, get, grids, warnings)
   }
   return clone
+}
+
+/** Pre-order scan: does any shape carry a `snap` ref? */
+function anySnap(s: Shape): boolean {
+  if (s.snap) return true
+  if (s.kind === 'group') return s.children.some(anySnap)
+  if (s.kind === 'symmetry') return anySnap(s.child)
+  if (s.kind === 'boolean') return s.children.some(anySnap)
+  if (s.kind === 'offset') return anySnap(s.child)
+  return false
+}
+
+/** Snap a single shape's effective center per its `snap`/`snapTo`. */
+function snapShape(s: Shape, grids: Map<string, GridDef>, warnings: string[]): void {
+  if (!s.snap) return
+  const g = grids.get(s.snap)
+  if (!g) {
+    warnings.push(`shape '${s.id ?? '<anon>'}' snap references unknown grid "${s.snap}"`)
+    return
+  }
+  const mode = s.snapTo ?? 'cell'
+  const divisions = g.divisions ?? DEFAULT_GRID_DIVISIONS
+  const c = effectiveCenter(s)
+  let target = { x: c.x, y: c.y }
+  if (mode === 'cell' || mode === 'both') target = snapPoint(target, divisions)
+  if (mode === 'golden' || mode === 'both') target = { x: snapGolden(target.x), y: snapGolden(target.y) }
+  setCenter(s, target)
+}
+
+/** Walk the authored (pre-expansion) tree resolving every `snap` ref. */
+function applySnapRefs(s: Shape, grids: Map<string, GridDef>, warnings: string[]): void {
+  snapShape(s, grids, warnings)
+  if (s.kind === 'group') s.children.forEach((c) => applySnapRefs(c, grids, warnings))
+  else if (s.kind === 'symmetry') applySnapRefs(s.child, grids, warnings)
+  else if (s.kind === 'boolean') s.children.forEach((c) => applySnapRefs(c, grids, warnings))
+  else if (s.kind === 'offset') applySnapRefs(s.child, grids, warnings)
 }
 
 function applyConstraint(
   c: Constraint,
   get: (id: string) => Shape | undefined,
+  grids: Map<string, GridDef>,
   warnings: string[],
 ): void {
   switch (c.kind) {
@@ -274,11 +390,184 @@ function applyConstraint(
       }
       break
     }
+    case 'snapGrid': {
+      const g = grids.get(c.grid)
+      if (!g) {
+        warnings.push(`snapGrid references unknown grid "${c.grid}"`)
+        break
+      }
+      const divisions = g.divisions ?? DEFAULT_GRID_DIVISIONS
+      for (const id of c.ids) {
+        const n = get(id)
+        if (n) setCenter(n, snapPoint(effectiveCenter(n), divisions))
+      }
+      break
+    }
+    case 'goldenRatio': {
+      const a = get(c.a)
+      const b = get(c.b)
+      if (!a || !b) break
+      const ra = shapeRadius(a, c.axis)
+      if (ra == null) {
+        warnings.push(`goldenRatio: shape "${c.a}" has no size on axis "${c.axis}"`)
+        break
+      }
+      if (!setShapeRadius(b, c.axis, round6(ra / PHI))) {
+        warnings.push(`goldenRatio: shape "${c.b}" has no settable size on axis "${c.axis}"`)
+      }
+      break
+    }
     case 'align':
     case 'distribute':
       warnings.push(`constraint "${c.kind}" not implemented in v1 (best-effort: skipped)`)
       break
   }
+}
+
+// ---- construction (Slice B: applyConstruction — lower booleans to paths) -
+//
+// Lowers every `boolean` (and, in Slice C, `offset`) construction node to a
+// single `kind:'path'` the existing emitter already renders. Runs AFTER
+// applyConstraints (so post-constraint geometry feeds the boolean) and BEFORE
+// applyMaterials/expandConics (so materials/conics operate on a `path` result
+// with zero edits to those passes — lower to `path`, re-enter the existing road).
+//
+// Determinism: structuredClone; the live IR is never mutated. The flatten
+// tolerance is a MODULE CONSTANT (never derived from doc.size) so a fixed IR
+// yields a fixed vertex count at every render size.
+//
+// Throw-safety (the biggest failure mode): polygon-clipping is documented to
+// THROW on degenerate input. EVERY engine call sits inside the per-node try/catch
+// below — on throw we push a warning and emit NOTHING for that node, never let a
+// throw escape compileToSvg (the adopt gate calls it). A pushed warning →
+// warnings.length !== 0 → generate.ts does not adopt. Surfaced, never silent.
+
+function hasConstruction(s: Shape): boolean {
+  if (s.kind === 'boolean' || s.kind === 'offset') return true
+  if (s.kind === 'group') return s.children.some(hasConstruction)
+  if (s.kind === 'symmetry') return hasConstruction(s.child)
+  return false
+}
+
+/** Lower one boolean node to a single PathShape (or null on empty/failure). */
+function lowerBoolean(
+  node: Extract<Shape, { kind: 'boolean' }>,
+  warnings: string[],
+): Shape | null {
+  const tol = node.flattenTol ?? FLATTEN_TOL
+  try {
+    // Targeted diagnostic: an operand that lowers to NO geometry (e.g. a line/text
+    // leaf — unsupported as a boolean operand in v1) is otherwise silently dropped
+    // by union / silently empties the result under intersect. Name the offending
+    // operand's kind/id so the autonomous revise loop learns the cause.
+    for (const child of node.children) {
+      if (lowerToRings(child, tol).length === 0) {
+        warnings.push(
+          `boolean operand '${child.id ?? '<anon>'}' kind ${child.kind} contributed no geometry, unsupported in v1`,
+        )
+      }
+    }
+    const mp = foldBoolean(node.op, node.children, tol)
+    const rings = multiPolygonToRings(mp)
+    const commands = ringsToCommands(rings)
+    if (commands.length === 0) {
+      warnings.push(`boolean '${node.id ?? '<anon>'}' produced an empty result`)
+      return null
+    }
+    return inheritPath(node, commands)
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : String(e)
+    warnings.push(`boolean '${node.id ?? '<anon>'}' failed: ${msg}`)
+    return null
+  }
+}
+
+/**
+ * Build the lowered PathShape, inheriting the construction node's own
+ * id/transform/paint/material/clip/mask/elevation/jitter and forcing evenodd
+ * (so holes/counters render via the shipped fillRule lane). Operand/child paint
+ * is intentionally discarded — paint the construction node, not its operands.
+ */
+function inheritPath(node: Shape, commands: PathCmd[]): Shape {
+  const paint: Paint = { ...(node.paint ?? {}), fillRule: 'evenodd' }
+  return {
+    kind: 'path',
+    commands,
+    paint,
+    ...(node.id != null ? { id: node.id } : {}),
+    ...(node.transform != null ? { transform: node.transform } : {}),
+    ...(node.material != null ? { material: node.material } : {}),
+    ...(node.clip != null ? { clip: node.clip } : {}),
+    ...(node.mask != null ? { mask: node.mask } : {}),
+    ...(node.elevation != null ? { elevation: node.elevation } : {}),
+    ...(node.jitter != null ? { jitter: node.jitter } : {}),
+  }
+}
+
+/** Lower one offset node to a single PathShape (or null on empty/failure). */
+function lowerOffset(
+  node: Extract<Shape, { kind: 'offset' }>,
+  warnings: string[],
+): Shape | null {
+  const tol = node.flattenTol ?? FLATTEN_TOL
+  const join = node.join ?? 'round'
+  try {
+    // Lower the child to a MultiPolygon, offset it, heal via self-union (both the
+    // offset and the heal call may throw — covered by this single try/catch §3).
+    const childMp = lowerToRings(node.child, tol)
+    const offsetMp = offsetMultiPolygon(childMp, node.by, join)
+    const rings = multiPolygonToRings(offsetMp)
+    const commands = ringsToCommands(rings)
+    if (commands.length === 0) {
+      warnings.push(`offset '${node.id ?? '<anon>'}' produced an empty result`)
+      return null
+    }
+    return inheritPath(node, commands)
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : String(e)
+    warnings.push(`offset '${node.id ?? '<anon>'}' failed: ${msg}`)
+    return null
+  }
+}
+
+/**
+ * Pure pass: lower booleans/offsets to paths. No-op fast-path (returns the input
+ * BY REFERENCE) when the doc carries no construction node → logo IR byte-identical.
+ */
+export function applyConstruction(doc: Document, warnings: string[]): Document {
+  // `grid` Defs are pure author-time guides — they must be DROPPED before defEl
+  // (a defEl guard throws if one leaks), so a grid-only doc (no boolean/offset)
+  // still enters the clone path below to strip them.
+  const hasGridDef = (doc.defs ?? []).some((d) => d.kind === 'grid')
+  if (!hasConstruction(doc.root) && !hasGridDef) return doc
+  const clone: Document = structuredClone(doc)
+
+  // Rewrite a shape; returns the replacement, or null to drop it (empty/failed
+  // construction node — a warning was already pushed).
+  const rewrite = (s: Shape): Shape | null => {
+    switch (s.kind) {
+      case 'boolean':
+        return lowerBoolean(s, warnings)
+      case 'offset':
+        return lowerOffset(s, warnings)
+      case 'group': {
+        const children = s.children.map(rewrite).filter((c): c is Shape => c !== null)
+        return { ...s, children }
+      }
+      case 'symmetry': {
+        const child = rewrite(s.child)
+        if (child === null) return null
+        return { ...s, child }
+      }
+      default:
+        return s
+    }
+  }
+
+  clone.root = { ...clone.root, children: clone.root.children.map(rewrite).filter((c): c is Shape => c !== null) }
+  // Drop `grid` Defs — resolver-only guides; defEl has a throw-guard for them.
+  if (clone.defs) clone.defs = clone.defs.filter((d) => d.kind !== 'grid')
+  return clone
 }
 
 // ---- materials (Slice 3: applyMaterials keystone pass) -------------------
@@ -671,6 +960,19 @@ export function bboxRadius(host: Shape): number {
     }
     case 'symmetry':
       return bboxRadius(host.child)
+    case 'boolean': {
+      // Best-effort: max child extent about the boolean's center (delegating to
+      // the operands). Dead for the lowered tree; kept for exhaustiveness.
+      const gc = geomCenter(host)
+      return host.children.reduce((m, child) => {
+        const cc = geomCenter(child)
+        return Math.max(m, bboxRadius(child) + Math.hypot(cc.x - gc.x, cc.y - gc.y))
+      }, 0)
+    }
+    case 'offset':
+      // Best-effort: child extent grown by the (outset) offset distance. Dead for
+      // the lowered tree; kept for exhaustiveness.
+      return bboxRadius(host.child) + Math.max(0, host.by)
     case 'text':
     case 'line':
       // Not a conic host in v1 — a small default so the fan still renders if forced.
@@ -805,6 +1107,21 @@ function geometryOnly(s: Shape): Shape {
       return { kind: 'symmetry', symmetry: s.symmetry, child: geometryOnly(s.child), ...(s.includeOriginal != null ? { includeOriginal: s.includeOriginal } : {}) }
     case 'text':
       return { kind: 'text', at: s.at, content: s.content, fontSize: s.fontSize }
+    case 'boolean':
+      return {
+        kind: 'boolean',
+        op: s.op,
+        children: s.children.map(geometryOnly),
+        ...(s.flattenTol != null ? { flattenTol: s.flattenTol } : {}),
+      }
+    case 'offset':
+      return {
+        kind: 'offset',
+        by: s.by,
+        child: geometryOnly(s.child),
+        ...(s.join != null ? { join: s.join } : {}),
+        ...(s.flattenTol != null ? { flattenTol: s.flattenTol } : {}),
+      }
   }
 }
 
@@ -1109,6 +1426,11 @@ function defEl(d: MatDef, palette: Record<string, Color>, warnings: string[], si
         attrs: { id: d.id, maskUnits: 'userSpaceOnUse', maskContentUnits: 'userSpaceOnUse' },
         children: [emitShape(d.shape, palette, warnings)],
       }
+    case 'grid':
+      // A `grid` is NOT a renderable <def>: applyConstruction drops every grid Def
+      // (pure author-time construction guide) BEFORE defEl runs. If one reaches
+      // here, the pinned pass order was violated (mirror the conicGradient guard).
+      throw new Error(`grid "${d.id}" reached defEl — applyConstruction must drop it first`)
     case 'specularLighting': {
       // The Lambert/Phong row (glossy-screen): a REAL feSpecularLighting +
       // feDistantLight Def composited over the source via feComposite
@@ -1319,6 +1641,17 @@ function buildShapeEl(
         text: shape.content,
       }
     }
+
+    case 'boolean':
+      // A boolean is NOT directly renderable: applyConstruction lowers every
+      // boolean to a single `path` BEFORE materials/conics/imperfection/emit. If
+      // one reaches here, the pinned pass order was violated (mirror conicGradient
+      // defEl guard).
+      throw new Error(`boolean "${shape.id ?? '<anon>'}" reached buildShapeEl — applyConstruction must run first`)
+
+    case 'offset':
+      // Same as boolean: applyConstruction lowers every offset to a `path` first.
+      throw new Error(`offset "${shape.id ?? '<anon>'}" reached buildShapeEl — applyConstruction must run first`)
   }
 }
 
@@ -1328,9 +1661,10 @@ export function resolve(doc: Document): ResolvedDoc {
   const warnings: string[] = []
   const palette = doc.palette ?? {}
   // Pinned pass order:
-  //   applyConstraints → applyMaterials → expandConics → applyImperfection → defEl
+  //   applyConstraints → applyConstruction → applyMaterials → expandConics → applyImperfection → defEl
   const constrained = applyConstraints(doc, warnings)
-  const materialized = applyMaterials(constrained, warnings)
+  const constructed = applyConstruction(constrained, warnings)
+  const materialized = applyMaterials(constructed, warnings)
   const expanded = expandConics(materialized, palette)
   const imperfect = applyImperfection(expanded)
 
