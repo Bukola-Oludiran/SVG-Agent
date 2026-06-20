@@ -189,6 +189,11 @@ export type Def =
   // The resolver derives the per-shape light direction in Slice 3 (applyMaterials);
   // this Def defaults to a fixed down-right direction with white/black edge colors.
   | { kind: 'bevel'; id: string; widthPx?: number; intensity?: number; lightColor?: Color; darkColor?: Color }
+  // A conic (angular) gradient. SVG has no native conic primitive that resvg renders,
+  // so the resolver's `expandConics` pass synthesizes it as a clipped wedge-fan: the
+  // host fill is replaced by N colored wedge <path>s clipped to the host geometry.
+  // `center` is in bbox 0..1 (a "centered" conic is 0.5/0.5, NOT 0/0).
+  | { kind: 'conicGradient'; id: string; center: Vec2; fromAngleDeg?: number; segments?: number; stops: (GradientStop & { angle?: number })[] }
   // Region primitives authored in the SAME normalized center-origin space.
   | { kind: 'clipPath'; id: string; shape: Shape }
   | { kind: 'mask'; id: string; shape: Shape }

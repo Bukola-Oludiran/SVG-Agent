@@ -24,7 +24,7 @@ import type {
   Transform,
   Vec2,
 } from '../ir/types'
-import { shade } from './color'
+import { lerpOklch, shade } from './color'
 import {
   IDENT,
   type Mat,
@@ -38,7 +38,7 @@ import {
   toSvgMatrix,
   translate,
 } from '../coords/mat'
-import { npMatrix } from '../coords/space'
+import { npMatrix, ring } from '../coords/space'
 import { commandsToD } from './path'
 import type { ResolvedDoc, SvgEl } from './svg'
 
@@ -483,17 +483,23 @@ const MATERIAL_TABLE: Record<MaterialPreset, MaterialRow> = {
     },
     shadowDefs: elevationShadows(ctx, ids),
   }),
-  // Linear fallback this slice; Slice 5 upgrades it to a conicGradient fill.
+  // Brushed metal: a conicGradient fill (Slice 5). expandConics materializes it as a
+  // clipped wedge-fan whose angular light/dark banding reads as a turned-metal sheen.
+  // The conic Def's url fill is assigned here in applyMaterials, so it is reachable by
+  // expandConics (which runs immediately after, per the pinned pass order).
   'brushed-metal': (ctx, ids) => ({
     fillDef: {
-      kind: 'linearGradient',
+      kind: 'conicGradient',
       id: ids.fill,
-      from: { x: 0, y: 0.5 },
-      to: { x: 1, y: 0.5 },
+      center: { x: 0.5, y: 0.5 },
+      fromAngleDeg: 0,
+      segments: 48,
       stops: [
-        { offset: 0, color: { kind: 'hex', value: shade(ctx.baseColor, -0.08) } },
-        { offset: 0.5, color: { kind: 'hex', value: shade(ctx.baseColor, 0.1) } },
-        { offset: 1, color: { kind: 'hex', value: shade(ctx.baseColor, -0.08) } },
+        { offset: 0, color: { kind: 'hex', value: shade(ctx.baseColor, 0.12) } },
+        { offset: 0.25, color: { kind: 'hex', value: shade(ctx.baseColor, -0.1) } },
+        { offset: 0.5, color: { kind: 'hex', value: shade(ctx.baseColor, 0.12) } },
+        { offset: 0.75, color: { kind: 'hex', value: shade(ctx.baseColor, -0.1) } },
+        { offset: 1, color: { kind: 'hex', value: shade(ctx.baseColor, 0.12) } },
       ],
     },
     bevelDef: bevelFor(ctx, ids.bevel, 0.4),
@@ -602,6 +608,215 @@ export function applyMaterials(doc: Document, _warnings: string[]): Materialized
   return clone
 }
 
+// ---- conic gradients (Slice 5: expandConics wedge-fan synthesis) ----------
+//
+// SVG has no conic-gradient primitive that resvg renders, so a `conicGradient`
+// Def is not a real <def>: the `expandConics` pass (run AFTER applyMaterials, so
+// the brushed-metal→conic fill assigned in applyMaterials IS reachable, and
+// BEFORE applyImperfection/defEl per the pinned pass order) replaces the host
+// fill with a CLIPPED wedge-fan. When a shape's `fill` is `{kind:'url', id}`
+// referencing a conicGradient, the shape is rewritten into a `group` of N wedge
+// `PathShape`s plus a generated `clipPath` Def (userSpaceOnUse) wrapping the
+// host's original geometry — reusing the exact clipPath mechanism from Slice 3.
+//
+// The consumed conicGradient Defs are removed from `defs` so `defEl` (which has
+// no conicGradient arm) never sees them; the generated clipPaths are added.
+
+/**
+ * Maximum distance from a shape's geometric center to its farthest extent, in
+ * normalized center-origin space. A real radius (NOT a `geomCenter` tweak —
+ * geomCenter returns a center with no extent). Runs BEFORE npMatrix conversion,
+ * consistent with the wedge PathShapes that feed buildShapeEl.
+ */
+export function bboxRadius(host: Shape): number {
+  switch (host.kind) {
+    case 'circle':
+      return host.r
+    case 'ellipse':
+      return Math.max(host.rx, host.ry)
+    case 'rect':
+      return Math.hypot(host.width / 2, host.height / 2)
+    case 'polyline':
+    case 'polygon': {
+      const c = geomCenter(host)
+      return host.points.reduce((m, p) => Math.max(m, Math.hypot(p.x - c.x, p.y - c.y)), 0)
+    }
+    case 'path': {
+      const c = geomCenter(host)
+      const pts = host.commands.flatMap((cmd) => ('to' in cmd ? [cmd.to] : []))
+      return pts.reduce((m, p) => Math.max(m, Math.hypot(p.x - c.x, p.y - c.y)), 0)
+    }
+    case 'group': {
+      const gc = geomCenter(host)
+      return host.children.reduce((m, child) => {
+        const cc = geomCenter(child)
+        return Math.max(m, bboxRadius(child) + Math.hypot(cc.x - gc.x, cc.y - gc.y))
+      }, 0)
+    }
+    case 'symmetry':
+      return bboxRadius(host.child)
+    case 'text':
+    case 'line':
+      // Not a conic host in v1 — a small default so the fan still renders if forced.
+      return 0.1
+  }
+}
+
+/** Resolve a stop color to a CSS string the OKLCH lerp can parse (hex), else a raw fallback. */
+function stopCss(c: Color, palette: Record<string, Color>): string {
+  const css = colorToCss(c, palette, [])
+  return css ?? '#000000'
+}
+
+/** Linear conic color at angular fraction `t` in [0,1] (perceptual OKLCH lerp by stop offset). */
+function conicColorAt(stops: { offset: number; css: string }[], t: number): string {
+  if (stops.length === 0) return '#000000'
+  if (stops.length === 1) return stops[0]!.css
+  // Stops are kept in author order; clamp to the span and lerp between neighbours.
+  if (t <= stops[0]!.offset) return stops[0]!.css
+  const last = stops[stops.length - 1]!
+  if (t >= last.offset) return last.css
+  for (let i = 0; i < stops.length - 1; i++) {
+    const a = stops[i]!
+    const b = stops[i + 1]!
+    if (t >= a.offset && t <= b.offset) {
+      const span = b.offset - a.offset
+      const local = span <= 1e-9 ? 0 : (t - a.offset) / span
+      try {
+        return lerpOklch(a.css, b.css, local)
+      } catch {
+        return local < 0.5 ? a.css : b.css
+      }
+    }
+  }
+  return last.css
+}
+
+type ConicDef = Extract<Def, { kind: 'conicGradient' }>
+
+/** Build the N wedge PathShapes + clipPath Def for one conic-filled host. */
+function buildWedgeFan(host: Shape, conic: ConicDef, palette: Record<string, Color>): { group: Shape; clip: Def } {
+  const center = geomCenter(host)
+  const R = bboxRadius(host) * 1.05
+  const N = Math.max(1, Math.floor(conic.segments ?? 48))
+  const from = conic.fromAngleDeg ?? 0
+  const key = host.id ?? conic.id
+  const clipId = `__conic_clip_${key}`
+
+  // Pre-resolve stops (by offset, in author order) to parseable CSS for the lerp.
+  const stops = conic.stops.map((s) => ({ offset: s.offset, css: stopCss(s.color, palette) }))
+
+  const wedges: Shape[] = []
+  for (let k = 0; k < N; k++) {
+    const a0 = from + (360 * k) / N
+    const a1 = from + (360 * (k + 1)) / N
+    const p0 = ring(R, a0)
+    const p1 = ring(R, a1)
+    const color = conicColorAt(stops, (k + 0.5) / N)
+    wedges.push({
+      kind: 'path',
+      commands: [
+        { op: 'M', to: { x: center.x, y: center.y } },
+        { op: 'L', to: { x: center.x + p0.x, y: center.y + p0.y } },
+        { op: 'L', to: { x: center.x + p1.x, y: center.y + p1.y } },
+        { op: 'Z' },
+      ],
+      clip: clipId,
+      paint: { fill: { kind: 'hex', value: color } },
+    })
+  }
+
+  // The clip region = a geometry-only copy of the host (transform/paint/clip/material
+  // stripped) so the fan is masked to exactly the host's footprint. Authored in the
+  // SAME local space as the wedges (the group carries the host's transform).
+  const clipShape = geometryOnly(host)
+
+  // The replacement group carries the host's identity + transform + non-fill filters,
+  // so the fan slots into the tree exactly where the host was. The conic url fill is
+  // consumed (replaced by the wedges), but author filters/elevation are preserved.
+  const groupPaint: Paint | undefined = host.paint
+    ? (() => {
+        const { fill: _fill, ...rest } = host.paint
+        return Object.keys(rest).length ? rest : undefined
+      })()
+    : undefined
+  const group: Shape = {
+    kind: 'group',
+    ...(host.id ? { id: host.id } : {}),
+    ...(host.transform ? { transform: host.transform } : {}),
+    ...(groupPaint ? { paint: groupPaint } : {}),
+    children: wedges,
+  }
+
+  return { group, clip: { kind: 'clipPath', id: clipId, shape: clipShape } }
+}
+
+/** A geometry-only copy of a shape (drops transform/paint/clip/mask/material/etc). */
+function geometryOnly(s: Shape): Shape {
+  switch (s.kind) {
+    case 'circle':
+      return { kind: 'circle', center: s.center, r: s.r }
+    case 'ellipse':
+      return { kind: 'ellipse', center: s.center, rx: s.rx, ry: s.ry }
+    case 'rect':
+      return { kind: 'rect', center: s.center, width: s.width, height: s.height, ...(s.rx != null ? { rx: s.rx } : {}) }
+    case 'polyline':
+      return { kind: 'polyline', points: s.points }
+    case 'polygon':
+      return { kind: 'polygon', points: s.points }
+    case 'path':
+      return { kind: 'path', commands: s.commands }
+    case 'line':
+      return { kind: 'line', a: s.a, b: s.b }
+    case 'group':
+      return { kind: 'group', children: s.children.map(geometryOnly) }
+    case 'symmetry':
+      return { kind: 'symmetry', symmetry: s.symmetry, child: geometryOnly(s.child), ...(s.includeOriginal != null ? { includeOriginal: s.includeOriginal } : {}) }
+    case 'text':
+      return { kind: 'text', at: s.at, content: s.content, fontSize: s.fontSize }
+  }
+}
+
+/**
+ * Slice 5: rewrite every shape whose fill references a `conicGradient` into a
+ * clipped wedge-fan. Pure + clone-based (the live IR is never mutated). No-op
+ * (returns the input unchanged) when the doc has no conicGradient Defs.
+ */
+export function expandConics(doc: MaterializedDoc, palette: Record<string, Color>): MaterializedDoc {
+  const conics = new Map<string, ConicDef>()
+  for (const d of doc.defs ?? []) {
+    if (d.kind === 'conicGradient') conics.set(d.id, d)
+  }
+  if (conics.size === 0) return doc
+
+  const clone: MaterializedDoc = structuredClone(doc)
+  const generatedClips: Def[] = []
+
+  const rewrite = (s: Shape): Shape => {
+    // Recurse first so nested conic hosts inside groups/symmetry are handled.
+    let shape = s
+    if (shape.kind === 'group') {
+      shape = { ...shape, children: shape.children.map(rewrite) }
+    } else if (shape.kind === 'symmetry') {
+      shape = { ...shape, child: rewrite(shape.child) }
+    }
+    const fill = shape.paint?.fill
+    if (fill && fill.kind === 'url' && conics.has(fill.id)) {
+      const { group, clip } = buildWedgeFan(shape, conics.get(fill.id)!, palette)
+      generatedClips.push(clip)
+      return group
+    }
+    return shape
+  }
+
+  clone.root = { ...clone.root, children: clone.root.children.map(rewrite) }
+
+  // Drop the consumed conicGradient Defs (defEl has no conic arm) + add the clips.
+  const remaining: MatDef[] = (clone.defs ?? []).filter((d) => d.kind !== 'conicGradient')
+  clone.defs = [...remaining, ...generatedClips]
+  return clone
+}
+
 // ---- defs ----------------------------------------------------------------
 
 function stopEls(stops: GradientStop[], palette: Record<string, Color>, warnings: string[]): SvgEl[] {
@@ -642,6 +857,11 @@ function defEl(d: MatDef, palette: Record<string, Color>, warnings: string[], si
         },
         children: stopEls(d.stops, palette, warnings),
       }
+    case 'conicGradient':
+      // A conicGradient is NOT a renderable <def>: expandConics consumes every conic
+      // Def (replacing the host fill with a clipped wedge-fan) BEFORE defEl runs. If
+      // one reaches here, the pinned pass order was violated.
+      throw new Error(`conicGradient "${d.id}" reached defEl — expandConics must run first`)
     case 'dropShadow':
       return {
         tag: 'filter',
@@ -945,19 +1165,20 @@ export function resolve(doc: Document): ResolvedDoc {
   // (expandConics + applyImperfection land in later slices.)
   const constrained = applyConstraints(doc, warnings)
   const materialized = applyMaterials(constrained, warnings)
+  const expanded = expandConics(materialized, palette)
 
-  const defs = (materialized.defs ?? []).map((d) => defEl(d, palette, warnings, doc.size))
+  const defs = (expanded.defs ?? []).map((d) => defEl(d, palette, warnings, doc.size))
 
   // One outer group carries the single normalized→pixel conversion.
   const outer: SvgEl = {
     tag: 'g',
     attrs: { transform: toSvgMatrix(npMatrix(doc.size)) },
-    children: materialized.root.children.map((c) => emitShape(c, palette, warnings)),
+    children: expanded.root.children.map((c) => emitShape(c, palette, warnings)),
   }
 
   return {
     size: doc.size,
-    background: colorToCss(materialized.background, palette, warnings),
+    background: colorToCss(expanded.background, palette, warnings),
     defs,
     body: [outer],
     warnings,
