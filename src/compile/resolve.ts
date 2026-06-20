@@ -15,13 +15,16 @@ import type {
   Constraint,
   Def,
   Document,
+  GlobalLight,
   GradientStop,
+  MaterialPreset,
   Paint,
   Shape,
   SymmetryOp,
   Transform,
   Vec2,
 } from '../ir/types'
+import { shade } from './color'
 import {
   IDENT,
   type Mat,
@@ -276,6 +279,329 @@ function applyConstraint(
   }
 }
 
+// ---- materials (Slice 3: applyMaterials keystone pass) -------------------
+//
+// A pure, table-driven pass that walks shapes in stable pre-order by id and,
+// for each shape carrying a `material`, derives every gradient/bevel/shadow Def
+// the skeuomorphic look needs — the model never authors filter primitives.
+//
+// Determinism: returns a structuredClone; the live IR is NEVER mutated (the
+// agent re-renders to self-critique, so the same IR must reproduce the same SVG).
+// Def ids are derived from `shape.id` (or a synthesized pre-order index), never
+// random. Merge-not-overwrite: an explicit author fill/filter always wins.
+//
+// The SINGLE y-flip site (invariant 6): authoring light is y-up CCW; the resolved
+// filter coordinate space is y-down (it lives inside the outer npMatrix group).
+// `toFilterDir` flips y EXACTLY ONCE when deriving any direction from globalLight.
+
+/**
+ * A resolver-INTERNAL Def kind. `specularLighting` is never authored by the
+ * model (so it does NOT live in the IR `Def` union or the zod schema); it is
+ * synthesized inside `applyMaterials` and consumed only by `defEl`. We widen the
+ * local defs space to this supertype so it stays type-safe end-to-end.
+ */
+type MatDef =
+  | Def
+  | { kind: 'specularLighting'; id: string; azimuth: number; elevation: number }
+
+const DEFAULT_LIGHT: Required<GlobalLight> = { angleDeg: 90, intensity: 1, elevation: 45 }
+
+/** Unit light vector in authoring (y-up) space. */
+function lightDir(l: GlobalLight): { ux: number; uy: number } {
+  const t = (l.angleDeg * Math.PI) / 180
+  return { ux: Math.cos(t), uy: Math.sin(t) }
+}
+
+/** The ONLY y-flip: authoring y-up → resolved filter y-down (flip y once). */
+function toFilterDir(d: { ux: number; uy: number }): { dx: number; dy: number } {
+  return { dx: d.ux, dy: -d.uy }
+}
+
+/** Extract a base hex color from a paint fill, else a neutral default. */
+function baseColorOf(paint: Paint | undefined): string {
+  const f = paint?.fill
+  if (f && f.kind === 'hex') return f.value
+  return '#888888'
+}
+
+interface MaterialCtx {
+  id: string
+  light: Required<GlobalLight>
+  elevation: number
+  baseColor: string
+}
+
+interface MaterialOutput {
+  /** Fill Def (gradient/conic) to assign if the shape has no explicit fill. */
+  fillDef?: Def
+  /** Bevel Def to prepend to the filter chain. */
+  bevelDef?: Def
+  /** A specular/diffuse lighting Def to prepend (the Lambert/Phong row). */
+  lightingDef?: MatDef
+  /** Drop-shadow Defs (contact-AO + soft cast) to prepend. */
+  shadowDefs?: Def[]
+}
+
+/** Two drop-shadows for an elevated shape: tight contact-AO + soft cast. */
+function elevationShadows(ctx: MaterialCtx, ids: { contact: string; cast: string }): Def[] {
+  const { light, elevation } = ctx
+  // Shadow falls AWAY from the light: negate the light vector, then flip y once.
+  const away = { ux: -lightDir(light).ux, uy: -lightDir(light).uy }
+  const dir = toFilterDir(away)
+  // Keep the cast shadow DIRECTIONAL: offset grows with elevation but the blur stays
+  // well under the offset, so the soft cast lands clearly on the away-from-light side
+  // (the D-SHADOW-FALLS-DOWN tripwire) rather than haloing the whole shape.
+  const dist = 0.04 + 0.02 * elevation
+  const blur = 0.006 + 0.008 * elevation
+  const black: Color = { kind: 'hex', value: '#000000' }
+  return [
+    // Tight contact ambient-occlusion shadow — directional, very small offset/blur.
+    {
+      kind: 'dropShadow',
+      id: ids.contact,
+      dx: dir.dx * 0.012,
+      dy: dir.dy * 0.012,
+      blur: 0.003,
+      color: black,
+    },
+    // Soft cast shadow (offset dominates blur so it stays on the away side).
+    {
+      kind: 'dropShadow',
+      id: ids.cast,
+      dx: dir.dx * dist,
+      dy: dir.dy * dist,
+      blur,
+      color: black,
+    },
+  ]
+}
+
+/** A two-tone bevel Def whose light direction tracks globalLight. */
+function bevelFor(ctx: MaterialCtx, id: string, intensity: number): Def {
+  return {
+    kind: 'bevel',
+    id,
+    widthPx: 3,
+    intensity,
+    lightColor: { kind: 'hex', value: shade(ctx.baseColor, 0.12) },
+    darkColor: { kind: 'hex', value: shade(ctx.baseColor, -0.14) },
+  }
+}
+
+/**
+ * The Lambert/Phong row (glossy-screen): a real feSpecularLighting +
+ * feDistantLight Def composited over the source. Delivers the "real SVG-filter
+ * lighting" invariant (Slice 0's feSpecularLighting probe gates it).
+ *
+ * azimuth/elevation are derived from globalLight via the SAME y-flip. SVG
+ * lighting azimuth is measured in the resolved (y-down) filter space, so we use
+ * the flipped direction's atan2.
+ */
+function specularLighting(ctx: MaterialCtx, id: string): MatDef {
+  const dir = toFilterDir(lightDir(ctx.light))
+  const azimuth = (Math.atan2(dir.dy, dir.dx) * 180) / Math.PI
+  const elevation = ctx.light.elevation
+  return { kind: 'specularLighting', id, azimuth, elevation }
+}
+
+type MaterialRow = (ctx: MaterialCtx, ids: MaterialIds) => MaterialOutput
+
+interface MaterialIds {
+  fill: string
+  bevel: string
+  lit: string
+  contact: string
+  cast: string
+}
+
+const MATERIAL_TABLE: Record<MaterialPreset, MaterialRow> = {
+  // Soft top-lit linear. The gradient runs bbox `from {0.5,0}→{0.5,1}`; the outer
+  // npMatrix y-flip propagates into objectBoundingBox space (invariant 6), so bbox
+  // fraction 1 renders at the canvas TOP. The bright stop is therefore at offset 1
+  // (= rendered top) and the dark stop at offset 0 (= rendered bottom). This is the
+  // single derived-gradient compensation for the y-flip; it makes a top light
+  // render top-lit (verified by B-BBOX-TOPLIT).
+  'matte-plastic': (ctx, ids) => ({
+    fillDef: {
+      kind: 'linearGradient',
+      id: ids.fill,
+      from: { x: 0.5, y: 0 },
+      to: { x: 0.5, y: 1 },
+      stops: [
+        { offset: 0, color: { kind: 'hex', value: shade(ctx.baseColor, -0.1) } },
+        { offset: 1, color: { kind: 'hex', value: shade(ctx.baseColor, 0.1) } },
+      ],
+    },
+    bevelDef: bevelFor(ctx, ids.bevel, 0.5),
+    shadowDefs: elevationShadows(ctx, ids),
+  }),
+  // Lambert/Phong row: dark base + real feSpecularLighting + thin highlight.
+  'glossy-screen': (ctx, ids) => ({
+    fillDef: {
+      kind: 'linearGradient',
+      id: ids.fill,
+      from: { x: 0.5, y: 0 },
+      to: { x: 0.5, y: 1 },
+      stops: [
+        { offset: 0, color: { kind: 'hex', value: shade(ctx.baseColor, -0.18) } },
+        { offset: 1, color: { kind: 'hex', value: shade(ctx.baseColor, -0.32) } },
+      ],
+    },
+    lightingDef: specularLighting(ctx, ids.lit),
+    shadowDefs: elevationShadows(ctx, ids),
+  }),
+  // Flat, no gradient, soft contact only.
+  'matte-paper': (ctx, ids) => ({
+    shadowDefs: elevationShadows(ctx, ids).slice(0, 1),
+  }),
+  // Soft radial + dark-biased bevel.
+  rubber: (ctx, ids) => ({
+    fillDef: {
+      kind: 'radialGradient',
+      id: ids.fill,
+      center: { x: 0.5, y: 0.4 },
+      r: 0.7,
+      stops: [
+        { offset: 0, color: { kind: 'hex', value: shade(ctx.baseColor, 0.06) } },
+        { offset: 1, color: { kind: 'hex', value: shade(ctx.baseColor, -0.16) } },
+      ],
+    },
+    bevelDef: bevelFor(ctx, ids.bevel, 0.45),
+    shadowDefs: elevationShadows(ctx, ids),
+  }),
+  // Transparent linear (gloss) + radial highlight feel via opacity stops.
+  glass: (ctx, ids) => ({
+    fillDef: {
+      kind: 'linearGradient',
+      id: ids.fill,
+      from: { x: 0.5, y: 0 },
+      to: { x: 0.5, y: 1 },
+      stops: [
+        { offset: 0, color: { kind: 'hex', value: shade(ctx.baseColor, 0.18) }, opacity: 0.55 },
+        { offset: 1, color: { kind: 'hex', value: shade(ctx.baseColor, -0.06) }, opacity: 0.2 },
+      ],
+    },
+    shadowDefs: elevationShadows(ctx, ids),
+  }),
+  // Linear fallback this slice; Slice 5 upgrades it to a conicGradient fill.
+  'brushed-metal': (ctx, ids) => ({
+    fillDef: {
+      kind: 'linearGradient',
+      id: ids.fill,
+      from: { x: 0, y: 0.5 },
+      to: { x: 1, y: 0.5 },
+      stops: [
+        { offset: 0, color: { kind: 'hex', value: shade(ctx.baseColor, -0.08) } },
+        { offset: 0.5, color: { kind: 'hex', value: shade(ctx.baseColor, 0.1) } },
+        { offset: 1, color: { kind: 'hex', value: shade(ctx.baseColor, -0.08) } },
+      ],
+    },
+    bevelDef: bevelFor(ctx, ids.bevel, 0.4),
+    shadowDefs: elevationShadows(ctx, ids),
+  }),
+}
+
+/** Pre-order walk over shapes, collecting (shape, stableIndex). */
+function preOrderShapes(root: Shape, out: Shape[]): void {
+  out.push(root)
+  if (root.kind === 'group') root.children.forEach((c) => preOrderShapes(c, out))
+  if (root.kind === 'symmetry') preOrderShapes(root.child, out)
+}
+
+/** A document whose `defs` may carry resolver-internal `MatDef` kinds. */
+export type MaterializedDoc = Omit<Document, 'defs'> & { defs?: MatDef[] }
+export type { MatDef }
+
+/**
+ * Slice 3 keystone: derive every material gradient/bevel/shadow/lighting Def from
+ * declarative `material`/`elevation`/`globalLight` hints. Pure + clone-based.
+ * Exported for property tests (D-RELIGHT) over the derived light-direction signs.
+ */
+export function applyMaterials(doc: Document, _warnings: string[]): MaterializedDoc {
+  // Fast no-op for material-free docs (protects clean-doc warning gates +
+  // keeps logo IR byte-identical — every field is unset).
+  const shapesPre: Shape[] = []
+  preOrderShapes(doc.root, shapesPre)
+  if (!shapesPre.some((s) => s.material)) return doc
+
+  const clone: MaterializedDoc = structuredClone(doc)
+  const light: Required<GlobalLight> = {
+    angleDeg: clone.globalLight?.angleDeg ?? DEFAULT_LIGHT.angleDeg,
+    intensity: clone.globalLight?.intensity ?? DEFAULT_LIGHT.intensity,
+    elevation: clone.globalLight?.elevation ?? DEFAULT_LIGHT.elevation,
+  }
+
+  const shapes: Shape[] = []
+  preOrderShapes(clone.root, shapes)
+
+  const defs: MatDef[] = clone.defs ? [...clone.defs] : []
+  const defIds = new Set(defs.map((d) => d.id))
+  const addDef = (d: MatDef): void => {
+    if (!defIds.has(d.id)) {
+      defs.push(d)
+      defIds.add(d.id)
+    }
+  }
+
+  shapes.forEach((shape, idx) => {
+    if (!shape.material) return
+    const key = shape.id ?? `idx${idx}`
+    const ids: MaterialIds = {
+      fill: `__mat_fill_${key}`,
+      bevel: `__mat_bevel_${key}`,
+      lit: `__mat_lit_${key}`,
+      contact: `__mat_shadow_c_${key}`,
+      cast: `__mat_shadow_${key}`,
+    }
+    const ctx: MaterialCtx = {
+      id: key,
+      light,
+      elevation: shape.elevation ?? 0,
+      baseColor: baseColorOf(shape.paint),
+    }
+    const out = MATERIAL_TABLE[shape.material](ctx, ids)
+
+    const paint: Paint = { ...shape.paint }
+
+    // Merge fill: only if the shape has no explicit fill.
+    if (out.fillDef && paint.fill == null) {
+      addDef(out.fillDef)
+      paint.fill = { kind: 'url', id: out.fillDef.id }
+    }
+
+    // Prepend lighting → bevel → shadow Def ids to the filter chain (only if
+    // absent). Order in the chain: lighting/bevel innermost, shadows outermost.
+    const prepend: string[] = []
+    if (out.lightingDef) {
+      addDef(out.lightingDef)
+      prepend.push(out.lightingDef.id)
+    }
+    if (out.bevelDef) {
+      addDef(out.bevelDef)
+      prepend.push(out.bevelDef.id)
+    }
+    // Shadows only when the shape is actually elevated (elevation > 0).
+    if (out.shadowDefs && (shape.elevation ?? 0) > 0) {
+      for (const sd of out.shadowDefs) {
+        addDef(sd)
+        prepend.push(sd.id)
+      }
+    }
+
+    if (prepend.length) {
+      const existing = paint.filter ?? []
+      // Only prepend ids not already present (explicit author filters win).
+      const toAdd = prepend.filter((id) => !existing.includes(id))
+      paint.filter = [...toAdd, ...existing]
+    }
+
+    shape.paint = paint
+  })
+
+  clone.defs = defs
+  return clone
+}
+
 // ---- defs ----------------------------------------------------------------
 
 function stopEls(stops: GradientStop[], palette: Record<string, Color>, warnings: string[]): SvgEl[] {
@@ -289,7 +615,7 @@ function stopEls(stops: GradientStop[], palette: Record<string, Color>, warnings
   }))
 }
 
-function defEl(d: Def, palette: Record<string, Color>, warnings: string[], size: number): SvgEl {
+function defEl(d: MatDef, palette: Record<string, Color>, warnings: string[], size: number): SvgEl {
   switch (d.kind) {
     case 'linearGradient':
       return {
@@ -396,6 +722,57 @@ function defEl(d: Def, palette: Record<string, Color>, warnings: string[], size:
         attrs: { id: d.id, maskUnits: 'userSpaceOnUse', maskContentUnits: 'userSpaceOnUse' },
         children: [emitShape(d.shape, palette, warnings)],
       }
+    case 'specularLighting': {
+      // The Lambert/Phong row (glossy-screen): a REAL feSpecularLighting +
+      // feDistantLight Def composited over the source via feComposite
+      // operator="arithmetic". Delivers "real SVG-filter lighting" (Slice 0's
+      // feSpecularLighting probe gates this). azimuth/elevation come from
+      // globalLight through the single y-flip (applyMaterials).
+      return {
+        tag: 'filter',
+        attrs: { id: d.id, x: '-20%', y: '-20%', width: '140%', height: '140%' },
+        children: [
+          {
+            tag: 'feSpecularLighting',
+            attrs: {
+              in: 'SourceAlpha',
+              surfaceScale: '5',
+              specularConstant: '0.9',
+              specularExponent: '20',
+              'lighting-color': '#ffffff',
+              result: 'spec',
+            },
+            children: [
+              {
+                tag: 'feDistantLight',
+                attrs: { azimuth: fmt(d.azimuth, 2), elevation: fmt(d.elevation, 2) },
+              },
+            ],
+          },
+          {
+            tag: 'feComposite',
+            attrs: {
+              in: 'spec',
+              in2: 'SourceAlpha',
+              operator: 'in',
+              result: 'specClip',
+            },
+          },
+          {
+            tag: 'feComposite',
+            attrs: {
+              in: 'SourceGraphic',
+              in2: 'specClip',
+              operator: 'arithmetic',
+              k1: '0',
+              k2: '1',
+              k3: '1',
+              k4: '0',
+            },
+          },
+        ],
+      }
+    }
   }
 }
 
@@ -563,20 +940,24 @@ function buildShapeEl(
 export function resolve(doc: Document): ResolvedDoc {
   const warnings: string[] = []
   const palette = doc.palette ?? {}
+  // Pinned pass order:
+  //   applyConstraints → applyMaterials → expandConics → applyImperfection → defEl
+  // (expandConics + applyImperfection land in later slices.)
   const constrained = applyConstraints(doc, warnings)
+  const materialized = applyMaterials(constrained, warnings)
 
-  const defs = (constrained.defs ?? []).map((d) => defEl(d, palette, warnings, doc.size))
+  const defs = (materialized.defs ?? []).map((d) => defEl(d, palette, warnings, doc.size))
 
   // One outer group carries the single normalized→pixel conversion.
   const outer: SvgEl = {
     tag: 'g',
     attrs: { transform: toSvgMatrix(npMatrix(doc.size)) },
-    children: constrained.root.children.map((c) => emitShape(c, palette, warnings)),
+    children: materialized.root.children.map((c) => emitShape(c, palette, warnings)),
   }
 
   return {
     size: doc.size,
-    background: colorToCss(constrained.background, palette, warnings),
+    background: colorToCss(materialized.background, palette, warnings),
     defs,
     body: [outer],
     warnings,
