@@ -123,12 +123,18 @@ write pixels — the compiler converts.
 - `filter="id id"`, `clip="clipId"`, `mask="maskId"`.
 - `transform`: `translate="x y"`, `rotate="deg"` (CCW), `scale="s"` or `scale="sx sy"`.
 
-## Skeuomorphic rubric (judge every render against these)
+## Skeuomorphic rubric (judge every render against these — NOT symmetry)
 
-- **Consistent light**: every highlight sits on the lit side and every shadow on the far side of
-  the SAME `globalLight`. Use the magenta light arrow to check, not the eye.
-- **Material believability**: brushed metal reads anisotropic, glass reads translucent, matte
-  plastic reads soft — the right `material` per layer.
-- **Depth via elevation**: closer layers lift forward with longer cast shadows; the stack reads
-  back-to-front.
-- **Tangibility**: subtle jitter and bevels make it feel handmade, not a flat machine vector.
+The render overlays a magenta **light-direction arrow** (from center, pointing where the scene
+light comes from) and a **depth-order legend** (back → front). Grade against the arrow, not the eye:
+
+1. **Lighting consistency** — do ALL shadows fall the way the light arrow points (away from the
+   light), and do ALL highlights sit on the lit side? One mis-lit layer breaks the illusion.
+2. **Material plausibility** — does each layer's surface read as its `material`? Brushed metal
+   anisotropic, glass translucent, glossy-screen has a crisp specular highlight, matte plastic soft.
+3. **Depth order** — does the back-to-front layering read correctly? Nearer layers (later children,
+   higher `elevation`) sit visibly in front of and cast onto the layers behind them.
+4. **Shadow softness vs elevation** — low-elevation layers have a tight, dark contact shadow; raised
+   layers throw a longer, softer cast shadow. Soft where it should be soft, crisp where it's flush.
+
+(Symmetry is NOT a criterion here — this is a tangible object, not a logo mark.)
