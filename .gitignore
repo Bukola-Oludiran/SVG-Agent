@@ -8,3 +8,5 @@ tsconfig.tsbuildinfo
 .DS_Store
 dist-illustration/
 out/
+test-results
+playwright-report

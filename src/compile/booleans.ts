@@ -17,8 +17,15 @@
 
 import type { BooleanOp, PathCmd, Shape, Vec2 } from '../ir/types'
 import { type Mat, apply, mul, rotate, scale, translate } from '../coords/mat'
-import { difference, intersection, union, xor } from 'polygon-clipping'
+// Namespace import (NOT named): polygon-clipping is a CJS module with no default export. A named
+// `import { difference } from 'polygon-clipping'` is detected by cjs-module-lexer in vitest but NOT
+// by vite's browser dep-optimizer nor by raw Node-ESM config evaluation — both throw "does not
+// provide an export named 'difference'", which broke the in-browser web app + the e2e harness. The
+// namespace form is typed against the named exports yet resolves to the CJS exports object at runtime
+// in every environment (Node, vitest, vite browser).
+import * as polygonClipping from 'polygon-clipping'
 import type { MultiPolygon } from 'polygon-clipping'
+const { difference, intersection, union, xor } = polygonClipping
 
 // ---- constants (deterministic; NEVER derived from doc.size) ---------------
 
