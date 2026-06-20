@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>sanji · animation e2e harness</title>
+    <style>
+      body { margin: 0; background: #0f1020; }
+      #stage { width: 256px; height: 256px; }
+      #stage svg { display: block; }
+    </style>
+  </head>
+  <body>
+    <!-- The compiled animated SVG is injected INLINE here so its SMIL timeline is scriptable via
+         svgEl.pauseAnimations() + setCurrentTime(t) (an <img> would not expose that). -->
+    <div id="stage"></div>
+    <script type="module" src="/anim-e2e.ts"></script>
+  </body>
+</html>

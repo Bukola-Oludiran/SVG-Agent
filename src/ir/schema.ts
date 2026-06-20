@@ -69,6 +69,26 @@ const SymmetryOp = z.discriminatedUnion('op', [
   z.object({ op: z.literal('array'), rows: z.number().int().min(1), cols: z.number().int().min(1), step: Vec2 }),
 ])
 
+const Ease = z.enum(['linear', 'easeIn', 'easeOut', 'easeInOut'])
+const animBase = {
+  dur: z.number().positive(),
+  delay: z.number().min(0).optional(),
+  ease: Ease.optional(),
+  repeat: z.enum(['once', 'loop']).optional(),
+}
+const Anim = z.discriminatedUnion('kind', [
+  z.object({ ...animBase, kind: z.literal('drawOn') }),
+  z.object({ ...animBase, kind: z.literal('fadeIn') }),
+  z.object({ ...animBase, kind: z.literal('slideIn'), from: Vec2 }),
+  z.object({
+    ...animBase,
+    kind: z.literal('kineticText'),
+    mode: z.enum(['fade', 'slide']),
+    perLetterDelay: z.number().min(0),
+    from: Vec2.optional(),
+  }),
+])
+
 const baseFields = {
   id: z.string().optional(),
   transform: Transform.optional(),
@@ -82,6 +102,8 @@ const baseFields = {
   // baseFields — a flat leaf may reference a flat `grid` Def).
   snap: z.string().optional(),
   snapTo: z.enum(['cell', 'golden', 'both']).optional(),
+  // Declarative SMIL entrance/draw-on animations (kinetic typography / stroke draw-on).
+  animate: z.array(Anim).optional(),
 }
 
 // Recursive Shape union (group/symmetry contain shapes).

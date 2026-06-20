@@ -90,6 +90,17 @@ compute the resulting outline yourself.
     </Root>
     <Constraints><GoldenRatio a="disc" b="disc" axis="r" /></Constraints>
 
+- ANIMATION (kinetic typography / stroke draw-on, OPTIONAL) — add an <Animate> CHILD to any shape.
+  The SVG itself carries the motion (declarative SMIL); a STATIC export renders the resting/final
+  state (a correct poster), a browser plays the intro. Kinds (dur is seconds; optional delay, ease =
+  linear|easeIn|easeOut|easeInOut, repeat = once|loop):
+    <Path ...><Animate kind="drawOn" dur="1.5" ease="easeInOut" /></Path>   // stroke draws itself in
+    <Circle ...><Animate kind="fadeIn" dur="0.6" delay="0.2" /></Circle>     // opacity 0→in
+    <Rect ...><Animate kind="slideIn" dur="0.8" from="-0.5 0" /></Rect>      // translate from→rest
+    <Text content="HELLO" ...><Animate kind="kineticText" dur="0.5" mode="slide" perLetterDelay="0.06" /></Text>
+  drawOn needs a stroke (fill="none" + a stroke paint). kineticText is text-only (mode fade|slide,
+  staggers each glyph by perLetterDelay). Use sparingly — one or two intro animations read best.
+
 RULES:
 - Build with primitives + symmetry. Prefer circle/rect/polygon/ellipse over freehand paths.
 - Give every meaningful shape a short, stable "id" (e.g. "moon", "ray", "wordmark") so it can be refined later.

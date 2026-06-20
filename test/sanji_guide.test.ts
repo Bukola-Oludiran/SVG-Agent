@@ -40,6 +40,13 @@ describe('Slice G — geometric construction guide + prompts', () => {
     expect(IR_AUTHORING_GUIDE).toContain('DECLARE THE CONSTRUCTION, NEVER THE RESULTING PATH')
   })
 
+  it('IR_AUTHORING_GUIDE teaches the animation vocabulary (kinetic typography / draw-on)', () => {
+    expect(IR_AUTHORING_GUIDE).toContain('ANIMATION')
+    expect(IR_AUTHORING_GUIDE).toContain('drawOn')
+    expect(IR_AUTHORING_GUIDE).toContain('kineticText')
+    expect(IR_AUTHORING_GUIDE).toContain('perLetterDelay')
+  })
+
   it('the guide notes polyline operands are implicitly closed/filled + line/text unsupported', () => {
     // Fix 5: authors must know a polyline boolean operand auto-closes (shares the
     // polygon case), and that line/text operands contribute no geometry in v1.
