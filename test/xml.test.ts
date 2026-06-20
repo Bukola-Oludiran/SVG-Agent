@@ -153,8 +153,11 @@ describe('xml codec', () => {
     expect(xml).toContain('mask="biteMask"')
     // a coordinate stays normalized (center-origin), never a pixel value
     expect(xml).toContain('center="0 0"')
-    // illustration material/light layer: flat scalar attrs (no packed mini-language)
-    expect(xml).toContain('globalLight="75 1 60"')
+    // illustration material/light layer: NAMED flat scalar attrs (no packed
+    // mini-language) so the codec is exactly invertible per optional field.
+    expect(xml).toContain('lightAngle="75"')
+    expect(xml).toContain('lightIntensity="1"')
+    expect(xml).toContain('lightElevation="60"')
     expect(xml).toContain('seed="7"')
     expect(xml).toContain('material="matte-plastic"')
     expect(xml).toContain('jitterRot="8"')
@@ -210,5 +213,36 @@ describe('xml codec', () => {
     expect(() => xmlToDocument('<Document><Root></Document>')).toThrow()
     // missing required `size` -> zod rejects -> XmlError
     expect(() => xmlToDocument('<Document><Root></Root></Document>')).toThrow(XmlError)
+  })
+
+  // Fix 2: NAMED flat globalLight attrs must be exactly invertible per optional
+  // field — omitting one can't shift another's value (the positional bug).
+  it('round-trips globalLight with intensity OMITTED + elevation present', () => {
+    const doc: Document = {
+      size: 256,
+      root: { kind: 'group', children: [] },
+      globalLight: { angleDeg: 90, elevation: 45 },
+    }
+    const xml = documentToXml(doc)
+    expect(xml).toContain('lightAngle="90"')
+    expect(xml).toContain('lightElevation="45"')
+    expect(xml).not.toContain('lightIntensity')
+    const back = xmlToDocument(xml)
+    // intensity must NOT have absorbed 45; elevation stays 45.
+    expect(back.globalLight).toEqual({ angleDeg: 90, elevation: 45 })
+  })
+
+  it('round-trips globalLight with elevation OMITTED (intensity present)', () => {
+    const doc: Document = {
+      size: 256,
+      root: { kind: 'group', children: [] },
+      globalLight: { angleDeg: 30, intensity: 0.7 },
+    }
+    const xml = documentToXml(doc)
+    expect(xml).toContain('lightAngle="30"')
+    expect(xml).toContain('lightIntensity="0.7"')
+    expect(xml).not.toContain('lightElevation')
+    const back = xmlToDocument(xml)
+    expect(back.globalLight).toEqual({ angleDeg: 30, intensity: 0.7 })
   })
 })

@@ -231,10 +231,11 @@ export function documentToXml(doc: Document): string {
   if (doc.background) rootAttrs.background = colorToAttr(doc.background)
   if (doc.globalLight) {
     const g = doc.globalLight
-    rootAttrs.globalLight =
-      `${num(g.angleDeg)}` +
-      (g.intensity != null ? ` ${num(g.intensity)}` : '') +
-      (g.elevation != null ? ` ${num(g.elevation)}` : '')
+    // NAMED flat attrs so the codec is exactly invertible: each optional field is
+    // self-identifying, so omitting one (e.g. intensity) can't shift another's value.
+    rootAttrs.lightAngle = num(g.angleDeg)
+    if (g.intensity != null) rootAttrs.lightIntensity = num(g.intensity)
+    if (g.elevation != null) rootAttrs.lightElevation = num(g.elevation)
   }
   if (doc.imperfection) rootAttrs.seed = String(doc.imperfection.seed)
   w.open('Document', rootAttrs)
@@ -485,11 +486,10 @@ function parseDocument(node: PoNode): unknown {
   const kids = childrenOf(node)
   const doc: Record<string, unknown> = { size: Number(at.size) }
   if (at.background != null) doc.background = parseColor(at.background)
-  if (at.globalLight != null) {
-    const parts = at.globalLight.trim().split(/[\s,]+/).filter(Boolean).map(Number)
-    const g: { angleDeg: number; intensity?: number; elevation?: number } = { angleDeg: parts[0] ?? 0 }
-    if (parts.length > 1) g.intensity = parts[1]
-    if (parts.length > 2) g.elevation = parts[2]
+  if (at.lightAngle != null) {
+    const g: { angleDeg: number; intensity?: number; elevation?: number } = { angleDeg: Number(at.lightAngle) }
+    if (at.lightIntensity != null) g.intensity = Number(at.lightIntensity)
+    if (at.lightElevation != null) g.elevation = Number(at.lightElevation)
     doc.globalLight = g
   }
   if (at.seed != null) doc.imperfection = { seed: Number(at.seed) }
