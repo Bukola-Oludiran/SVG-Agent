@@ -382,6 +382,14 @@ function elevationShadows(ctx: MaterialCtx, ids: { contact: string; cast: string
  *  highlight/shadow strength is scaled by the scene `globalLight.intensity`
  *  (default 1.0) so authoring a dimmer light visibly softens the bevel. */
 function bevelFor(ctx: MaterialCtx, id: string, intensity: number): Def {
+  // Light direction tracking globalLight, stored as a Vec2 {x,y} (the IR convention);
+  // defEl reads x/y as the feOffset dx/dy. NOTE the single-y-flip invariant is honored
+  // by the bevel's `out`-extraction itself: defEl offsets SourceAlpha by +dir then
+  // composites operator="out", which places the lit edge on the -dir (i.e. light) side.
+  // That extraction IS the one inversion from authoring y-up to screen, so we pass the
+  // raw y-up lightDir here (a second toFilterDir flip would double-invert — verified by
+  // D-BEVEL-LIT-EDGE: angleDeg=90 must light the TOP edge).
+  const u = lightDir(ctx.light)
   return {
     kind: 'bevel',
     id,
@@ -389,6 +397,7 @@ function bevelFor(ctx: MaterialCtx, id: string, intensity: number): Def {
     intensity: intensity * ctx.light.intensity,
     lightColor: { kind: 'hex', value: shade(ctx.baseColor, 0.12) },
     darkColor: { kind: 'hex', value: shade(ctx.baseColor, -0.14) },
+    dir: { x: u.ux, y: u.uy },
   }
 }
 
@@ -1047,7 +1056,12 @@ function defEl(d: MatDef, palette: Record<string, Color>, warnings: string[], si
       // divided by size/2. `dir` defaults to a fixed down-right (Slice 3's applyMaterials
       // overrides per-shape direction from globalLight); colors default white/black.
       const w = (d.widthPx ?? 3) / (size / 2)
-      const dir = { dx: Math.SQRT1_2, dy: Math.SQRT1_2 } // down-right default (filter y-down space)
+      // Direction is resolved from globalLight (toFilterDir(lightDir)) in applyMaterials,
+      // stored as Vec2 {x,y} in filter y-DOWN space; absent it defaults to a fixed
+      // down-right. The lit edge is offset toward +dir (the light) and the dark edge
+      // toward -dir, so the bevel highlight relights with the scene light (e.g. the
+      // feOffset signs flip at ±180°).
+      const dir = d.dir ? { dx: d.dir.x, dy: d.dir.y } : { dx: Math.SQRT1_2, dy: Math.SQRT1_2 }
       const intensity = d.intensity ?? 0.6
       const lightColor = colorToCss(d.lightColor, palette, warnings) ?? '#ffffff'
       const darkColor = colorToCss(d.darkColor, palette, warnings) ?? '#000000'

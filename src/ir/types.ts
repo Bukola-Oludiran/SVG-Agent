@@ -186,9 +186,11 @@ export type Def =
   | { kind: 'dropShadow'; id: string; dx: number; dy: number; blur: number; color: Color }
   | { kind: 'innerShadow'; id: string; dx: number; dy: number; blur: number; color: Color }
   // Two-tone directional bevel — a correct inset (light + dark edges), NOT a smear.
-  // The resolver derives the per-shape light direction in Slice 3 (applyMaterials);
-  // this Def defaults to a fixed down-right direction with white/black edge colors.
-  | { kind: 'bevel'; id: string; widthPx?: number; intensity?: number; lightColor?: Color; darkColor?: Color }
+  // The resolver derives the per-shape light direction in Slice 3 (applyMaterials)
+  // and sets `dir` (in resolved filter y-DOWN space, from toFilterDir(lightDir)). When
+  // `dir` is absent the bevel defaults to a fixed down-right; edge colors default
+  // white/black. `dir` is resolver-internal — it is NOT authored in MoonXML.
+  | { kind: 'bevel'; id: string; widthPx?: number; intensity?: number; lightColor?: Color; darkColor?: Color; dir?: Vec2 }
   // A conic (angular) gradient. SVG has no native conic primitive that resvg renders,
   // so the resolver's `expandConics` pass synthesizes it as a clipped wedge-fan: the
   // host fill is replaced by N colored wedge <path>s clipped to the host geometry.
