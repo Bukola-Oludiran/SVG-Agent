@@ -304,7 +304,7 @@ function applyConstraint(
  */
 type MatDef =
   | Def
-  | { kind: 'specularLighting'; id: string; azimuth: number; elevation: number }
+  | { kind: 'specularLighting'; id: string; azimuth: number; elevation: number; specularConstant: number }
 
 const DEFAULT_LIGHT: Required<GlobalLight> = { angleDeg: 90, intensity: 1, elevation: 45 }
 
@@ -378,13 +378,15 @@ function elevationShadows(ctx: MaterialCtx, ids: { contact: string; cast: string
   ]
 }
 
-/** A two-tone bevel Def whose light direction tracks globalLight. */
+/** A two-tone bevel Def whose light direction tracks globalLight. The bevel
+ *  highlight/shadow strength is scaled by the scene `globalLight.intensity`
+ *  (default 1.0) so authoring a dimmer light visibly softens the bevel. */
 function bevelFor(ctx: MaterialCtx, id: string, intensity: number): Def {
   return {
     kind: 'bevel',
     id,
     widthPx: 3,
-    intensity,
+    intensity: intensity * ctx.light.intensity,
     lightColor: { kind: 'hex', value: shade(ctx.baseColor, 0.12) },
     darkColor: { kind: 'hex', value: shade(ctx.baseColor, -0.14) },
   }
@@ -403,7 +405,10 @@ function specularLighting(ctx: MaterialCtx, id: string): MatDef {
   const dir = toFilterDir(lightDir(ctx.light))
   const azimuth = (Math.atan2(dir.dy, dir.dx) * 180) / Math.PI
   const elevation = ctx.light.elevation
-  return { kind: 'specularLighting', id, azimuth, elevation }
+  // Specular response scales with scene light intensity (default 1.0), so a dimmer
+  // globalLight yields a softer highlight in the rendered SVG.
+  const specularConstant = 0.9 * ctx.light.intensity
+  return { kind: 'specularLighting', id, azimuth, elevation, specularConstant }
 }
 
 type MaterialRow = (ctx: MaterialCtx, ids: MaterialIds) => MaterialOutput
@@ -1085,7 +1090,7 @@ function defEl(d: MatDef, palette: Record<string, Color>, warnings: string[], si
             attrs: {
               in: 'SourceAlpha',
               surfaceScale: '5',
-              specularConstant: '0.9',
+              specularConstant: fmt(d.specularConstant, 3),
               specularExponent: '20',
               'lighting-color': '#ffffff',
               result: 'spec',

@@ -411,6 +411,46 @@ describe('applyMaterials (Slice 3)', () => {
     const b = compileToSvg(structuredClone(doc)).svg
     expect(a).toBe(b)
   })
+
+  // Fix 3: globalLight.intensity must actually drive the derived material
+  // strengths (bevel flood-opacity + specular constant), not be a silent no-op.
+  it('D-INTENSITY-WIRED: two globalLight intensities produce different SVG output', () => {
+    const make = (intensity: number): Document => ({
+      size: 128,
+      globalLight: { angleDeg: 90, intensity, elevation: 55 },
+      root: {
+        kind: 'group',
+        children: [
+          {
+            kind: 'rect',
+            id: 'plate',
+            center: { x: 0, y: 0 },
+            width: 1.3,
+            height: 1.3,
+            rx: 0.05,
+            material: 'matte-plastic', // has a bevel → intensity scales flood-opacity
+            paint: { fill: { kind: 'hex', value: '#555555' } },
+          },
+          {
+            kind: 'rect',
+            id: 'screen',
+            center: { x: 0, y: 0 },
+            width: 0.6,
+            height: 0.4,
+            material: 'glossy-screen', // has specular → intensity scales specularConstant
+            paint: { fill: { kind: 'hex', value: '#2a3550' } },
+          },
+        ],
+      },
+    })
+    const full = compileToSvg(make(1.0)).svg
+    const dim = compileToSvg(make(0.4)).svg
+    // Authored intensity changes the SVG (no longer a silent no-op).
+    expect(full).not.toBe(dim)
+    // Specifically: the bevel flood-opacity and the specularConstant both scale down.
+    expect(full).toContain('specularConstant="0.9"')
+    expect(dim).toContain('specularConstant="0.36"')
+  })
 })
 
 // ---- Slice 7: light-direction overlay + skeuo rubric --------------------

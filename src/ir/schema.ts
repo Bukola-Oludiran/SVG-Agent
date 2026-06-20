@@ -44,7 +44,11 @@ const Jitter = z.object({
   offset: z.number().optional(),
   peelCorner: z.enum(['tl', 'tr', 'bl', 'br']).optional(),
 })
-const GlobalLight = z.object({ angleDeg: z.number(), intensity: z.number().optional(), elevation: z.number().optional() })
+const GlobalLight = z.object({
+  angleDeg: z.number(),
+  intensity: z.number().min(0).max(1).optional(),
+  elevation: z.number().min(0).max(90).optional(),
+})
 const Imperfection = z.object({ seed: z.number() })
 
 const PathCmd = z.discriminatedUnion('op', [
