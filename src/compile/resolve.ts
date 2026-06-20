@@ -17,6 +17,7 @@ import type {
   Document,
   GlobalLight,
   GradientStop,
+  Jitter,
   MaterialPreset,
   Paint,
   Shape,
@@ -40,6 +41,7 @@ import {
 } from '../coords/mat'
 import { npMatrix, ring } from '../coords/space'
 import { commandsToD } from './path'
+import { hashId, mulberry32 } from './prng'
 import type { ResolvedDoc, SvgEl } from './svg'
 
 const identityConv = (p: Vec2): Vec2 => p
@@ -817,6 +819,132 @@ export function expandConics(doc: MaterializedDoc, palette: Record<string, Color
   return clone
 }
 
+// ---- seeded imperfection (Slice 6: applyImperfection) ---------------------
+//
+// The LAST resolver pass (after expandConics, per the pinned pass order). Gated
+// on `doc.imperfection?.seed != null` — a total no-op otherwise (protects the
+// clean-doc warning gates + keeps logo IR byte-identical).
+//
+// Determinism rules (the agent re-renders the same IR to self-critique):
+//   - NEVER Math.random — `mulberry32`/`hashId` only.
+//   - Seed EACH shape from `mulberry32(seed ^ hash(stableKey))`, NOT one shared
+//     stream, so adding/removing a later jittered shape never shifts earlier
+//     draws (re-authored IR may reorder siblings). The stable key is the shape
+//     `id`, else its pre-order index (same convention as applyMaterials).
+//   - Per `jitter`, consume draws in a FIXED order: rotationDeg → offset → peel.
+//
+// A draw `d` in [0,1) maps to a signed `(2d-1)` in (-1,1] so jitter perturbs in
+// both directions around the authored geometry.
+
+/** Compose a small jitter rotate/translate into a shape's structured transform. */
+function jitterTransform(t: Transform | undefined, rotDeg: number, dx: number, dy: number): Transform {
+  const base: Transform = { ...t }
+  if (rotDeg !== 0) base.rotate = (base.rotate ?? 0) + rotDeg
+  if (dx !== 0 || dy !== 0) {
+    const tr = base.translate ?? { x: 0, y: 0 }
+    base.translate = { x: tr.x + dx, y: tr.y + dy }
+  }
+  return base
+}
+
+/**
+ * A small lifted-corner `<path>` flap for a `peelCorner` jitter. The flap is a
+ * little triangle anchored at the named corner of the shape's bounding extent
+ * (derived from geomCenter + bboxRadius), tinted lighter so it reads as a peel.
+ */
+function peelPath(host: Shape, corner: NonNullable<Jitter['peelCorner']>): Shape {
+  const c = geomCenter(host)
+  const R = bboxRadius(host)
+  // Corner sign in authoring (y-up) space: 'tr' = (+x,+y), 'bl' = (-x,-y), etc.
+  const sx = corner === 'tr' || corner === 'br' ? 1 : -1
+  const sy = corner === 'tl' || corner === 'tr' ? 1 : -1
+  const cx = c.x + sx * R
+  const cy = c.y + sy * R
+  // A flap ~18% of the radius, folded back toward the shape center.
+  const f = R * 0.18
+  const base = baseColorOf(host.paint)
+  return {
+    kind: 'path',
+    commands: [
+      { op: 'M', to: { x: cx, y: cy } },
+      { op: 'L', to: { x: cx - sx * f, y: cy } },
+      { op: 'L', to: { x: cx - sx * f * 0.6, y: cy - sy * f * 0.6 } },
+      { op: 'L', to: { x: cx, y: cy - sy * f } },
+      { op: 'Z' },
+    ],
+    paint: {
+      fill: { kind: 'hex', value: shade(base, 0.22) },
+      stroke: { kind: 'hex', value: shade(base, -0.2) },
+      strokeWidth: R * 0.01,
+    },
+  }
+}
+
+/** Apply one shape's jitter draws (rotation/offset/peel) in fixed order. */
+function jitterShape(shape: Shape, key: string, seed: number): Shape {
+  const j = shape.jitter
+  if (!j) return shape
+  const rng = mulberry32((seed ^ hashId(key)) >>> 0)
+  // Fixed draw order — consume even when a sub-field is unset so adding one later
+  // never shifts the stream of the others.
+  const rotDraw = rng() // rotationDeg
+  const offDraw = rng() // offset
+  const peelDraw = rng() // peelCorner (consumed last; only affects the flap)
+  void peelDraw
+
+  const rotDeg = j.rotationDeg != null ? (2 * rotDraw - 1) * j.rotationDeg : 0
+  let dx = 0
+  let dy = 0
+  if (j.offset != null) {
+    // The offset draw drives BOTH axes via ring(): a single draw → a direction.
+    const dir = ring(j.offset, (2 * offDraw - 1) * 180)
+    dx = dir.x
+    dy = dir.y
+  }
+
+  let out: Shape = shape
+  if (rotDeg !== 0 || dx !== 0 || dy !== 0) {
+    out = { ...shape, transform: jitterTransform(shape.transform, rotDeg, dx, dy) }
+  }
+
+  if (j.peelCorner) {
+    // The flap is a SIBLING — wrap the (jittered) shape + flap in a group so the
+    // peel sits next to the shape without disturbing other parent children.
+    const flap = peelPath(shape, j.peelCorner)
+    return { kind: 'group', children: [out, flap] }
+  }
+  return out
+}
+
+/**
+ * Slice 6: walk the (already materialized + conic-expanded) tree in stable
+ * pre-order, applying each shape's seeded `jitter`. Pure + clone-based; total
+ * no-op when `doc.imperfection?.seed` is absent.
+ */
+export function applyImperfection(doc: MaterializedDoc): MaterializedDoc {
+  const seed = doc.imperfection?.seed
+  if (seed == null) return doc
+
+  const clone: MaterializedDoc = structuredClone(doc)
+  let idx = 0
+  const walk = (s: Shape): Shape => {
+    // Pre-order: this node's stable key is assigned BEFORE descending, so the
+    // index numbering matches applyMaterials and is independent of jitter.
+    const key = s.id ?? `idx${idx}`
+    idx++
+    let node = s
+    if (node.kind === 'group') {
+      node = { ...node, children: node.children.map(walk) }
+    } else if (node.kind === 'symmetry') {
+      node = { ...node, child: walk(node.child) }
+    }
+    return jitterShape(node, key, seed)
+  }
+
+  clone.root = { ...clone.root, children: clone.root.children.map(walk) }
+  return clone
+}
+
 // ---- defs ----------------------------------------------------------------
 
 function stopEls(stops: GradientStop[], palette: Record<string, Color>, warnings: string[]): SvgEl[] {
@@ -1162,23 +1290,23 @@ export function resolve(doc: Document): ResolvedDoc {
   const palette = doc.palette ?? {}
   // Pinned pass order:
   //   applyConstraints → applyMaterials → expandConics → applyImperfection → defEl
-  // (expandConics + applyImperfection land in later slices.)
   const constrained = applyConstraints(doc, warnings)
   const materialized = applyMaterials(constrained, warnings)
   const expanded = expandConics(materialized, palette)
+  const imperfect = applyImperfection(expanded)
 
-  const defs = (expanded.defs ?? []).map((d) => defEl(d, palette, warnings, doc.size))
+  const defs = (imperfect.defs ?? []).map((d) => defEl(d, palette, warnings, doc.size))
 
   // One outer group carries the single normalized→pixel conversion.
   const outer: SvgEl = {
     tag: 'g',
     attrs: { transform: toSvgMatrix(npMatrix(doc.size)) },
-    children: expanded.root.children.map((c) => emitShape(c, palette, warnings)),
+    children: imperfect.root.children.map((c) => emitShape(c, palette, warnings)),
   }
 
   return {
     size: doc.size,
-    background: colorToCss(expanded.background, palette, warnings),
+    background: colorToCss(imperfect.background, palette, warnings),
     defs,
     body: [outer],
     warnings,
