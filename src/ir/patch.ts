@@ -3,7 +3,7 @@
 // previous IR — convergent, and preserving what already works. `addSymmetry`
 // is the standout: it can promote a hand-placed pair into an exact mirror.
 
-import type { Paint, Shape, SymmetryOp, Transform } from './types'
+import type { BooleanOp, Paint, Shape, SymmetryOp, Transform } from './types'
 import type { Document } from './types'
 
 export type PatchOp =
@@ -14,6 +14,11 @@ export type PatchOp =
   | { op: 'remove'; id: string }
   | { op: 'insert'; parentId: string; shape: Shape; index?: number }
   | { op: 'addSymmetry'; id: string; symmetry: SymmetryOp; includeOriginal?: boolean } // wrap node in a symmetry generator
+  // Combine ≥2 sibling nodes into one BooleanShape. children order = `ids` order
+  // (so the critic controls children[0]=base vs the rest=cut for subtract/exclude).
+  | { op: 'addBoolean'; ids: string[]; booleanOp: BooleanOp; flattenTol?: number }
+  // Wrap exactly one node in an OffsetShape (concentric rings, stroke-outlining).
+  | { op: 'addOffset'; id: string; by: number; join?: 'round' | 'miter' | 'bevel'; flattenTol?: number }
 
 export interface PatchResult {
   doc: Document
@@ -52,6 +57,29 @@ function findWithParent(
   }
   if (root.kind === 'symmetry') return findWithParent(root.child, id, parent)
   return undefined
+}
+
+/**
+ * Locate ≥2 sibling nodes that all share one group parent. Returns the parent
+ * group plus each id's child index, IN THE ORDER `ids` is given (load-bearing:
+ * the boolean's children order is the cut order). Null if any id is missing or
+ * the ids do not all live directly under the same group.
+ */
+function findSiblings(
+  root: Shape,
+  ids: string[],
+): { parent: Extract<Shape, { kind: 'group' }>; indices: number[] } | null {
+  if (ids.length < 2) return null
+  let parent: Extract<Shape, { kind: 'group' }> | null = null
+  const indices: number[] = []
+  for (const id of ids) {
+    const loc = findWithParent(root, id)
+    if (!loc || !loc.parent) return null // missing, or the root itself (no group parent)
+    if (parent === null) parent = loc.parent
+    else if (loc.parent !== parent) return null // not all under one parent
+    indices.push(loc.index)
+  }
+  return parent ? { parent, indices } : null
 }
 
 function setNested(obj: Record<string, unknown>, path: string[], value: unknown): void {
@@ -116,6 +144,37 @@ function applyOne(doc: Document, op: PatchOp): void {
         symmetry: op.symmetry,
         child,
         ...(op.includeOriginal != null ? { includeOriginal: op.includeOriginal } : {}),
+      }
+      return
+    }
+    case 'addBoolean': {
+      const sib = findSiblings(doc.root, op.ids)
+      if (!sib) throw new Error(`cannot combine ${JSON.stringify(op.ids)} (missing or not siblings)`)
+      // Operands in `ids` order (base = ids[0] for subtract/exclude).
+      const operands = sib.indices.map((i) => sib.parent.children[i]!)
+      // Remove referenced siblings high-index-first so earlier indices stay valid.
+      const removeAt = [...sib.indices].sort((a, b) => b - a)
+      for (const i of removeAt) sib.parent.children.splice(i, 1)
+      const insertAt = Math.min(...sib.indices)
+      const node: Shape = {
+        kind: 'boolean',
+        op: op.booleanOp,
+        children: operands,
+        ...(op.flattenTol != null ? { flattenTol: op.flattenTol } : {}),
+      }
+      sib.parent.children.splice(insertAt, 0, node)
+      return
+    }
+    case 'addOffset': {
+      const loc = findWithParent(doc.root, op.id)
+      if (!loc || !loc.parent) throw new Error(`cannot wrap "${op.id}"`)
+      const child = loc.parent.children[loc.index]!
+      loc.parent.children[loc.index] = {
+        kind: 'offset',
+        by: op.by,
+        child,
+        ...(op.join != null ? { join: op.join } : {}),
+        ...(op.flattenTol != null ? { flattenTol: op.flattenTol } : {}),
       }
       return
     }

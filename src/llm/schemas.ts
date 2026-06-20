@@ -53,7 +53,8 @@ const SymmetryOp = z.discriminatedUnion('op', [
 // it does NOT add brand-new shapes (that would need recursion + a fresh compose).
 const PatchOp = z.discriminatedUnion('op', [
   z.object({ op: z.literal('restyle'), id: z.string(), paint: Paint }),
-  z.object({ op: z.literal('setAttr'), id: z.string(), path: z.array(z.string()).min(1), value: z.number() }),
+  // value widened to string|number so the critic can flip discriminants (op/join).
+  z.object({ op: z.literal('setAttr'), id: z.string(), path: z.array(z.string()).min(1), value: z.union([z.number(), z.string()]) }),
   z.object({
     op: z.literal('setTransform'),
     id: z.string(),
@@ -65,6 +66,22 @@ const PatchOp = z.discriminatedUnion('op', [
   }),
   z.object({ op: z.literal('remove'), id: z.string() }),
   z.object({ op: z.literal('addSymmetry'), id: z.string(), symmetry: SymmetryOp, includeOriginal: z.boolean().optional() }),
+  // Geometric construction (Slice F): shallow — ids + scalars only, no embedded
+  // recursive Shape (the critic schema uses $refStrategy:'none'). The resolver's
+  // applyConstruction pass lowers the resulting Boolean/Offset to one path.
+  z.object({
+    op: z.literal('addBoolean'),
+    ids: z.array(z.string()).min(2),
+    booleanOp: z.enum(['union', 'intersect', 'subtract', 'exclude']),
+    flattenTol: z.number().optional(),
+  }),
+  z.object({
+    op: z.literal('addOffset'),
+    id: z.string(),
+    by: z.number(),
+    join: z.enum(['round', 'miter', 'bevel']).optional(),
+    flattenTol: z.number().optional(),
+  }),
 ])
 
 export const CritiqueSchema = z.object({
