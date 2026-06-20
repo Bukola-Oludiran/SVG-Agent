@@ -342,19 +342,31 @@ describe('applyMaterials (Slice 3)', () => {
     // dy sign flips (the load-bearing y-flip property).
     expect(Math.sign(upCast!.dy)).toBe(-Math.sign(downCast!.dy))
 
-    // Bevel light/dark swap: the lightColor at 90° equals the darkColor at 270°
-    // is NOT required, but the two derived bevels must differ in their light dir.
+    // Fix 6: the bevel direction must ALSO relight with globalLight — `dir` is set
+    // from toFilterDir(lightDir) in applyMaterials, so its y-component flips sign at ±180.
     const bevelOf = (d: ReturnType<typeof applyMaterials>) =>
       (d.defs ?? []).find((x) => x.kind === 'bevel') as
-        | { lightColor?: { kind: 'hex'; value: string }; darkColor?: { kind: 'hex'; value: string } }
+        | { dir?: { x: number; y: number } }
         | undefined
     const bUp = bevelOf(up)
     const bDown = bevelOf(down)
     expect(bUp).toBeDefined()
     expect(bDown).toBeDefined()
-    // Bevel edge colors are direction-independent (derived from base color), so the
-    // direction flip is carried in applyMaterials' shadow signs (asserted above) and
-    // the bevel filter dir comes from the same toFilterDir — covered by D-BEVEL-LIT-EDGE.
+    expect(bUp!.dir).toBeDefined()
+    expect(bDown!.dir).toBeDefined()
+    // The bevel light-direction y flips sign between angleDeg 90 and 270.
+    expect(Math.sign(bUp!.dir!.y)).toBe(-Math.sign(bDown!.dir!.y))
+
+    // And the rendered bevel feOffset signs flip at ±180 (no longer byte-identical):
+    // angleDeg 90 vs 270 produce a different bevel filter in the emitted SVG.
+    const svgUp = compileToSvg(elevatedDoc(90)).svg
+    const svgDown = compileToSvg(elevatedDoc(270)).svg
+    // The bevel feOffset dy carries the light direction; the two SVGs differ on it.
+    const bevelOffsets = (svg: string) =>
+      [...svg.matchAll(/<feOffset[^>]*dy="(-?[\d.]+)"/g)].map((m) => Number(m[1]))
+    const offUp = bevelOffsets(svgUp)
+    const offDown = bevelOffsets(svgDown)
+    expect(offUp).not.toEqual(offDown)
   })
 
   it('D-SPECULAR-PRESENT: glossy-screen emits feSpecularLighting+feDistantLight and rasterizes a highlight', () => {

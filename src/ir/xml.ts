@@ -319,6 +319,7 @@ function emitDef(w: Writer, d: Def): void {
       if (d.intensity != null) a.intensity = num(d.intensity)
       if (d.lightColor) a.lightColor = colorToAttr(d.lightColor)
       if (d.darkColor) a.darkColor = colorToAttr(d.darkColor)
+      if (d.dir) a.dir = v2(d.dir)
       w.leaf(tag, a)
       return
     }
@@ -547,6 +548,7 @@ function parseDef(node: PoNode): Def {
       if (at.intensity != null) def.intensity = Number(at.intensity)
       if (at.lightColor != null) def.lightColor = parseColor(at.lightColor)
       if (at.darkColor != null) def.darkColor = parseColor(at.darkColor)
+      if (at.dir != null) def.dir = parseVec2(at.dir)
       return def
     }
     case 'clipPath':
