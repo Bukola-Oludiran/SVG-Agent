@@ -11,10 +11,12 @@
 // so each text node carries a local y-counterflip about its anchor.
 
 import type {
+  Anim,
   Color,
   Constraint,
   Def,
   Document,
+  Ease,
   GlobalLight,
   GradientStop,
   Jitter,
@@ -1493,6 +1495,9 @@ function emitShape(
   warnings: string[],
 ): SvgEl {
   const el = buildShapeEl(shape, palette, warnings)
+  // Declarative SMIL animations (kinetic typography / stroke draw-on). Applied to the shape element
+  // itself, BEFORE clip/mask/filter wrapping. No-op (byte-identical) when shape.animate is absent.
+  applyAnimations(el, shape, warnings)
   // clip / mask references — authored in the same normalized space; resolved under the
   // outer npMatrix group via userSpaceOnUse on the def (see defEl).
   if (shape.clip) el.attrs = { ...el.attrs, 'clip-path': `url(#${shape.clip})` }
@@ -1504,6 +1509,97 @@ function emitShape(
     out = { tag: 'g', attrs: { filter: `url(#${fid})` }, children: [out] }
   }
   return out
+}
+
+// ---- animation (kinetic typography / stroke draw-on) ---------------------
+// Emit SMIL <animate>/<animateTransform> children. The element's BASE attributes always encode the
+// RESTING (final) state, so the static resvg raster is a correct poster frame; browsers play the
+// intro. Easing maps to keySplines (a single 0→1 segment); 'linear' uses the default calcMode.
+const EASE_SPLINES: Record<Ease, string | null> = {
+  linear: null,
+  easeIn: '0.42 0 1 1',
+  easeOut: '0 0 0.58 1',
+  easeInOut: '0.42 0 0.58 1',
+}
+function animTiming(a: Anim, beginSec: number): Record<string, string | number> {
+  const attrs: Record<string, string | number> = {
+    dur: `${fmt(a.dur, 4)}s`,
+    begin: `${fmt(beginSec, 4)}s`,
+    fill: a.repeat === 'loop' ? 'remove' : 'freeze',
+  }
+  if (a.repeat === 'loop') attrs.repeatCount = 'indefinite'
+  const spline = EASE_SPLINES[a.ease ?? 'linear']
+  if (spline) {
+    attrs.calcMode = 'spline'
+    attrs.keyTimes = '0;1'
+    attrs.keySplines = spline
+  }
+  return attrs
+}
+
+function applyAnimations(el: SvgEl, shape: Shape, warnings: string[]): void {
+  const anims = shape.animate
+  if (!anims || anims.length === 0) return
+  const children: SvgEl[] = el.children ? [...el.children] : []
+  for (const a of anims) {
+    const begin = a.delay ?? 0
+    switch (a.kind) {
+      case 'drawOn': {
+        const stroke = el.attrs.stroke
+        if (stroke == null || stroke === 'none') {
+          warnings.push(`drawOn on "${shape.id ?? shape.kind}" has no stroke — the draw-on will be invisible`)
+        }
+        // pathLength-normalize so dashoffset 1→0 draws the whole path regardless of geometry.
+        // Resting (poster) state = fully drawn (dashoffset 0).
+        el.attrs = { ...el.attrs, pathLength: 1, 'stroke-dasharray': 1, 'stroke-dashoffset': 0 }
+        children.push({ tag: 'animate', attrs: { attributeName: 'stroke-dashoffset', values: '1;0', ...animTiming(a, begin) } })
+        break
+      }
+      case 'fadeIn': {
+        // Resting opacity = the authored opacity (or 1). Animate from 0 up to it.
+        const resting = el.attrs.opacity != null ? Number(el.attrs.opacity) : 1
+        children.push({ tag: 'animate', attrs: { attributeName: 'opacity', values: `0;${fmt(resting, 4)}`, ...animTiming(a, begin) } })
+        break
+      }
+      case 'slideIn': {
+        // Additive translate that composes with any existing transform; resting offset = (0,0).
+        children.push({
+          tag: 'animateTransform',
+          attrs: {
+            attributeName: 'transform',
+            type: 'translate',
+            additive: 'sum',
+            values: `${fmt(a.from.x, 4)} ${fmt(a.from.y, 4)};0 0`,
+            ...animTiming(a, begin),
+          },
+        })
+        break
+      }
+      case 'kineticText': {
+        if (shape.kind !== 'text' || el.tag !== 'text' || el.text == null) {
+          warnings.push(`kineticText on "${shape.id ?? shape.kind}" is only valid on a text shape — ignored`)
+          break
+        }
+        // Split the glyphs into per-letter <tspan>s and stagger each letter's entrance. The base
+        // (resting) state is full opacity / dy=0, so resvg renders the complete word as the poster.
+        const letters = [...el.text]
+        const from = a.from ?? { x: 0, y: -0.06 }
+        const tspans: SvgEl[] = letters.map((ch, i) => {
+          const t = animTiming(a, begin + i * a.perLetterDelay)
+          const kids: SvgEl[] = [{ tag: 'animate', attrs: { attributeName: 'opacity', values: '0;1', ...t } }]
+          if (a.mode === 'slide') {
+            // Vertical drop-in via dy (well-supported on tspan); resting dy = 0.
+            kids.push({ tag: 'animate', attrs: { attributeName: 'dy', values: `${fmt(from.y, 4)};0`, ...t } })
+          }
+          return { tag: 'tspan', attrs: {}, text: ch, children: kids }
+        })
+        el.text = undefined
+        el.children = tspans
+        return // text element fully restructured; do not also set el.children below
+      }
+    }
+  }
+  if (children.length > 0) el.children = children
 }
 
 function buildShapeEl(

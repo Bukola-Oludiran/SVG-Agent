@@ -24,13 +24,25 @@ function renderEl(el: SvgEl, indent: string): string {
     .join(' ')
   const open = attrs ? `${el.tag} ${attrs}` : el.tag
 
+  const hasChildren = el.children != null && el.children.length > 0
+
+  // Text WITH children (e.g. <text>Hi<animate/></text> or <tspan>H<animate/></tspan>, kinetic
+  // typography / draw-on). Render INLINE — a newline/indent between the glyph and the child would
+  // become collapsible whitespace inside the text run and could shift glyph spacing.
+  if (el.text != null && hasChildren) {
+    const inner = el.children!.map((c) => renderEl(c, '')).join('')
+    return `${indent}<${open}>${escapeText(el.text)}${inner}</${el.tag}>`
+  }
+  // Text only — unchanged.
   if (el.text != null) {
     return `${indent}<${open}>${escapeText(el.text)}</${el.tag}>`
   }
-  if (!el.children || el.children.length === 0) {
+  // Leaf — unchanged.
+  if (!hasChildren) {
     return `${indent}<${open}/>`
   }
-  const inner = el.children.map((c) => renderEl(c, indent + '  ')).join('\n')
+  // Children only (groups, restructured kinetic <text> of <tspan>s) — unchanged block layout.
+  const inner = el.children!.map((c) => renderEl(c, indent + '  ')).join('\n')
   return `${indent}<${open}>\n${inner}\n${indent}</${el.tag}>`
 }
 

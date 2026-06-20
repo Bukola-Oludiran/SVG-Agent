@@ -13,11 +13,13 @@
 import { XMLParser } from 'fast-xml-parser'
 import { validateDocument } from './schema'
 import type {
+  Anim,
   BooleanOp,
   Color,
   Constraint,
   Def,
   Document,
+  Ease,
   GradientStop,
   Group,
   Jitter,
@@ -377,6 +379,36 @@ function emitConstraint(w: Writer, c: Constraint): void {
   }
 }
 
+// Animations are emitted as <Animate> CHILD elements (a structured list doesn't fit one attribute).
+// They are siblings of a shape's own children; the parser filters them out via shapeChildren().
+function animAttrs(a: Anim): Record<string, string> {
+  const at: Record<string, string> = { kind: a.kind, dur: num(a.dur) }
+  if (a.delay != null) at.delay = num(a.delay)
+  if (a.ease) at.ease = a.ease
+  if (a.repeat) at.repeat = a.repeat
+  if (a.kind === 'slideIn') at.from = v2(a.from)
+  if (a.kind === 'kineticText') {
+    at.mode = a.mode
+    at.perLetterDelay = num(a.perLetterDelay)
+    if (a.from) at.from = v2(a.from)
+  }
+  return at
+}
+function emitAnimations(w: Writer, anims?: Anim[]): void {
+  for (const a of anims ?? []) w.leaf('Animate', animAttrs(a))
+}
+/** Leaf shape that may carry <Animate> children: open/close when animated, else a self-closing leaf
+ * (so a shape with no animations is byte-identical to before). */
+function emitLeafShape(w: Writer, tag: string, attrs: Record<string, string>, s: Shape): void {
+  if (s.animate && s.animate.length > 0) {
+    w.open(tag, attrs)
+    emitAnimations(w, s.animate)
+    w.close(tag)
+  } else {
+    w.leaf(tag, attrs)
+  }
+}
+
 function emitShape(w: Writer, s: Shape): void {
   const tag = SHAPE_TAG[s.kind]
   const base = baseAttrs(s)
@@ -384,6 +416,7 @@ function emitShape(w: Writer, s: Shape): void {
     case 'group':
       w.open(tag, base)
       for (const c of s.children) emitShape(w, c)
+      emitAnimations(w, s.animate)
       w.close(tag)
       return
     case 'symmetry':
@@ -393,28 +426,30 @@ function emitShape(w: Writer, s: Shape): void {
         ...base,
       })
       emitShape(w, s.child)
+      emitAnimations(w, s.animate)
       w.close(tag)
       return
     case 'rect':
-      return w.leaf(tag, {
+      return emitLeafShape(w, tag, {
         center: v2(s.center),
         width: num(s.width),
         height: num(s.height),
         ...(s.rx != null ? { rx: num(s.rx) } : {}),
         ...base,
-      })
+      }, s)
     case 'circle':
-      return w.leaf(tag, { center: v2(s.center), r: num(s.r), ...base })
+      return emitLeafShape(w, tag, { center: v2(s.center), r: num(s.r), ...base }, s)
     case 'ellipse':
-      return w.leaf(tag, { center: v2(s.center), rx: num(s.rx), ry: num(s.ry), ...base })
+      return emitLeafShape(w, tag, { center: v2(s.center), rx: num(s.rx), ry: num(s.ry), ...base }, s)
     case 'line':
-      return w.leaf(tag, { a: v2(s.a), b: v2(s.b), ...base })
+      return emitLeafShape(w, tag, { a: v2(s.a), b: v2(s.b), ...base }, s)
     case 'polyline':
     case 'polygon':
-      return w.leaf(tag, { points: points(s.points), ...base })
+      return emitLeafShape(w, tag, { points: points(s.points), ...base }, s)
     case 'path':
       w.open(tag, base)
       for (const cmd of s.commands) emitPathCmd(w, cmd)
+      emitAnimations(w, s.animate)
       w.close(tag)
       return
     case 'boolean':
@@ -424,6 +459,7 @@ function emitShape(w: Writer, s: Shape): void {
         ...base,
       })
       for (const c of s.children) emitShape(w, c)
+      emitAnimations(w, s.animate)
       w.close(tag)
       return
     case 'offset':
@@ -434,10 +470,11 @@ function emitShape(w: Writer, s: Shape): void {
         ...base,
       })
       emitShape(w, s.child)
+      emitAnimations(w, s.animate)
       w.close(tag)
       return
     case 'text':
-      return w.leaf(tag, {
+      return emitLeafShape(w, tag, {
         at: v2(s.at),
         content: s.content,
         fontSize: num(s.fontSize),
@@ -445,7 +482,7 @@ function emitShape(w: Writer, s: Shape): void {
         ...(s.fontWeight != null ? { fontWeight: String(s.fontWeight) } : {}),
         ...(s.anchor ? { anchor: s.anchor } : {}),
         ...base,
-      })
+      }, s)
   }
 }
 function emitPathCmd(w: Writer, c: PathCmd): void {
@@ -494,6 +531,40 @@ function childrenOf(node: PoNode): PoNode[] {
   )
 }
 const elementChildren = (nodes: PoNode[], tag: string): PoNode[] => nodes.filter((n) => tagOf(n) === tag)
+
+/** A shape's element children EXCLUDING <Animate> (those are parsed separately via parseAnimations). */
+const shapeChildren = (node: PoNode): PoNode[] => childrenOf(node).filter((n) => tagOf(n) !== 'Animate')
+
+function parseAnim(at: Attrs): Anim {
+  const base = {
+    dur: Number(at.dur),
+    ...(at.delay != null ? { delay: Number(at.delay) } : {}),
+    ...(at.ease ? { ease: at.ease as Ease } : {}),
+    ...(at.repeat ? { repeat: at.repeat as 'once' | 'loop' } : {}),
+  }
+  switch (at.kind) {
+    case 'drawOn':
+      return { kind: 'drawOn', ...base }
+    case 'fadeIn':
+      return { kind: 'fadeIn', ...base }
+    case 'slideIn':
+      return { kind: 'slideIn', ...base, from: parseVec2(at.from) }
+    case 'kineticText':
+      return {
+        kind: 'kineticText',
+        ...base,
+        mode: at.mode as 'fade' | 'slide',
+        perLetterDelay: Number(at.perLetterDelay),
+        ...(at.from != null ? { from: parseVec2(at.from) } : {}),
+      }
+    default:
+      throw new XmlError(`unknown <Animate kind="${at.kind}">`)
+  }
+}
+function parseAnimations(node: PoNode): Anim[] | undefined {
+  const nodes = elementChildren(childrenOf(node), 'Animate')
+  return nodes.length ? nodes.map((n) => parseAnim(attrsOf(n))) : undefined
+}
 
 /** Parse an authoring-XML string into a validated Document. Throws on malformed XML or zod failure. */
 export function xmlToDocument(xml: string): Document {
@@ -651,12 +722,14 @@ function parseShape(node: PoNode): Shape {
   const kind = TAG_SHAPE[tag]
   if (!kind) throw new XmlError(`unknown shape <${tag}>`)
   const at = attrsOf(node)
-  const base = applyBase(at)
+  const base = applyBase(at) as ReturnType<typeof applyBase> & { animate?: Anim[] }
+  const animate = parseAnimations(node)
+  if (animate) base.animate = animate
   switch (kind) {
     case 'group':
-      return { kind, ...base, children: childrenOf(node).map(parseShape) }
+      return { kind, ...base, children: shapeChildren(node).map(parseShape) }
     case 'symmetry': {
-      const child = childrenOf(node)[0]
+      const child = shapeChildren(node)[0]
       if (!child) throw new XmlError('<Symmetry> needs exactly one child shape')
       const sym: Shape = { kind, ...base, symmetry: parseSymmetryOp(at), child: parseShape(child) }
       if (at.includeOriginal === 'false') (sym as { includeOriginal?: boolean }).includeOriginal = false
@@ -681,17 +754,17 @@ function parseShape(node: PoNode): Shape {
     case 'polygon':
       return { kind, ...base, points: parsePoints(at.points) }
     case 'path':
-      return { kind, ...base, commands: childrenOf(node).map(parsePathCmd) }
+      return { kind, ...base, commands: shapeChildren(node).map(parsePathCmd) }
     case 'boolean':
       return {
         kind,
         ...base,
         op: (at.op ?? 'union') as BooleanOp,
-        children: childrenOf(node).map(parseShape),
+        children: shapeChildren(node).map(parseShape),
         ...(at.flattenTol != null ? { flattenTol: Number(at.flattenTol) } : {}),
       }
     case 'offset': {
-      const child = childrenOf(node)[0]
+      const child = shapeChildren(node)[0]
       if (!child) throw new XmlError('<Offset> needs exactly one child shape')
       return {
         kind,
