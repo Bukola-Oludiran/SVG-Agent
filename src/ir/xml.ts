@@ -43,6 +43,7 @@ const SHAPE_TAG: Record<Shape['kind'], string> = {
   path: 'Path',
   text: 'Text',
   boolean: 'Boolean',
+  offset: 'Offset',
 }
 const TAG_SHAPE = invert(SHAPE_TAG)
 
@@ -407,6 +408,16 @@ function emitShape(w: Writer, s: Shape): void {
       for (const c of s.children) emitShape(w, c)
       w.close(tag)
       return
+    case 'offset':
+      w.open(tag, {
+        by: num(s.by),
+        ...(s.join != null ? { join: s.join } : {}),
+        ...(s.flattenTol != null ? { flattenTol: num(s.flattenTol) } : {}),
+        ...base,
+      })
+      emitShape(w, s.child)
+      w.close(tag)
+      return
     case 'text':
       return w.leaf(tag, {
         at: v2(s.at),
@@ -650,6 +661,18 @@ function parseShape(node: PoNode): Shape {
         children: childrenOf(node).map(parseShape),
         ...(at.flattenTol != null ? { flattenTol: Number(at.flattenTol) } : {}),
       }
+    case 'offset': {
+      const child = childrenOf(node)[0]
+      if (!child) throw new XmlError('<Offset> needs exactly one child shape')
+      return {
+        kind,
+        ...base,
+        by: Number(at.by),
+        child: parseShape(child),
+        ...(at.join != null ? { join: at.join as 'round' | 'miter' | 'bevel' } : {}),
+        ...(at.flattenTol != null ? { flattenTol: Number(at.flattenTol) } : {}),
+      }
+    }
     case 'text':
       return {
         kind,

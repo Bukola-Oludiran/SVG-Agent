@@ -118,6 +118,15 @@ export const Shape: z.ZodType<unknown> = z.lazy(() =>
       children: z.array(Shape).min(2),
       flattenTol: z.number().optional(),
     }),
+    // Offset construction — recursive-only (same rationale as boolean above).
+    z.object({
+      ...baseFields,
+      kind: z.literal('offset'),
+      by: z.number(),
+      join: z.enum(['round', 'miter', 'bevel']).optional(),
+      child: Shape,
+      flattenTol: z.number().optional(),
+    }),
   ]),
 )
 

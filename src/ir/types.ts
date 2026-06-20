@@ -167,6 +167,17 @@ export interface BooleanShape extends Base {
   /** Curve flatten tolerance (normalized); default FLATTEN_TOL. */
   flattenTol?: number
 }
+export interface OffsetShape extends Base {
+  kind: 'offset'
+  /** + outset, − inset; normalized distance. */
+  by: number
+  /** Convex-corner join style; default 'round'. */
+  join?: 'round' | 'miter' | 'bevel'
+  /** Single child whose lowered outline is grown/shrunk. */
+  child: Shape
+  /** Curve flatten tolerance (normalized); default FLATTEN_TOL. */
+  flattenTol?: number
+}
 export interface TextShape extends Base {
   kind: 'text'
   at: Vec2
@@ -189,6 +200,7 @@ export type Shape =
   | PathShape
   | TextShape
   | BooleanShape
+  | OffsetShape
 
 // ---- Defs (gradients / shadows) ------------------------------------------
 

@@ -339,6 +339,126 @@ describe('Slice B — BooleanShape + applyConstruction', () => {
   })
 })
 
+describe('Slice C — OffsetShape (offset / inset)', () => {
+  const inkFill = { paint: { fill: { kind: 'hex' as const, value: '#1f2937' } } }
+
+  const square = (half: number, id?: string): Shape => ({
+    kind: 'rect',
+    center: { x: 0, y: 0 },
+    width: half * 2,
+    height: half * 2,
+    ...(id ? { id } : {}),
+  })
+
+  /** bboxRadius proxy: max |vertex| of the single resolved path's commands. */
+  function pathExtent(svg: string): number {
+    const d = svg.match(/<path [^>]*\bd="([^"]+)"/)?.[1] ?? ''
+    const nums = d.match(/-?\d+(?:\.\d+)?/g)?.map(Number) ?? []
+    let m = 0
+    for (let i = 0; i + 1 < nums.length; i += 2) {
+      m = Math.max(m, Math.hypot(nums[i]!, nums[i + 1]!))
+    }
+    return m
+  }
+
+  it('C-GROWS: an outset square is strictly larger (extent + colored)', () => {
+    const child: Shape = { ...square(0.3), ...inkFill }
+    // by:0 lowers to a path with the un-grown extent — the apples-to-apples base.
+    const noop: Shape = { kind: 'offset', by: 0, id: 'noop', child, ...inkFill }
+    const grown: Shape = { kind: 'offset', by: 0.1, id: 'grow', child, ...inkFill }
+    const base = compileToSvg(docOf(noop))
+    const out = compileToSvg(docOf(grown))
+    expect(out.warnings).toEqual([])
+    expect(pathExtent(out.svg)).toBeGreaterThan(pathExtent(base.svg))
+    // colored vs the raw rect (rect → larger raster than its inset, smaller than outset).
+    const rawRect = compileToSvg(docOf(child))
+    expect(analyze(out.svg, 256).colored).toBeGreaterThan(analyze(rawRect.svg, 256).colored)
+  })
+
+  it('C-SHRINKS: an inset square is strictly smaller; over-inset → empty + warning', () => {
+    const child: Shape = { ...square(0.3), ...inkFill }
+    const noop: Shape = { kind: 'offset', by: 0, id: 'noop', child, ...inkFill }
+    const shrunk: Shape = { kind: 'offset', by: -0.1, id: 'shrink', child, ...inkFill }
+    const base = compileToSvg(docOf(noop))
+    const out = compileToSvg(docOf(shrunk))
+    expect(out.warnings).toEqual([])
+    expect(pathExtent(out.svg)).toBeLessThan(pathExtent(base.svg))
+    const rawRect = compileToSvg(docOf(child))
+    expect(analyze(out.svg, 256).colored).toBeLessThan(analyze(rawRect.svg, 256).colored)
+
+    // Over-inset (|by| exceeds the half-extent) collapses to nothing → warning,
+    // no path, no throw.
+    const overInset: Shape = { kind: 'offset', by: -0.5, id: 'gone', child, ...inkFill }
+    let svg = ''
+    expect(() => {
+      svg = compileToSvg(docOf(overInset)).svg
+    }).not.toThrow()
+    const { warnings } = compileToSvg(docOf(overInset))
+    expect(warnings.some((w) => /offset 'gone'/.test(w))).toBe(true)
+    expect((svg.match(/<path /g) ?? []).length).toBe(0)
+    expect(analyze(svg, 256).colored).toBe(0)
+  })
+
+  it('C-DETERMINISM: same offset → byte-identical SVG + matches the golden d=', () => {
+    const child: Shape = { ...circle(0.4), ...inkFill }
+    const grown: Shape = { kind: 'offset', by: 0.1, join: 'round', id: 'ring', child, ...inkFill }
+    const one = compileToSvg(docOf(grown)).svg
+    const two = compileToSvg(docOf(grown)).svg
+    expect(one).toBe(two)
+    const d = one.match(/<path [^>]*\bd="([^"]+)"/)?.[1] ?? ''
+    expect(d).toBe(GOLDEN_OFFSET_D)
+  })
+
+  it('C-RESULT-IS-ONE-PATH: an offset resolves to exactly one <path fill-rule="evenodd">', () => {
+    const grown: Shape = { kind: 'offset', by: 0.05, id: 'r', child: { ...circle(0.5), ...inkFill }, ...inkFill }
+    const { svg, warnings } = compileToSvg(docOf(grown))
+    expect(warnings).toEqual([])
+    expect((svg.match(/<path /g) ?? []).length).toBe(1)
+    expect(svg).toContain('fill-rule="evenodd"')
+  })
+
+  it('C-COMPOSABLE: offset of a boolean lowers cleanly (offset a subtract donut)', () => {
+    const donut: Shape = {
+      kind: 'boolean',
+      op: 'subtract',
+      children: [{ ...circle(0.5), ...inkFill }, circle(0.25)],
+    }
+    const grown: Shape = { kind: 'offset', by: 0.05, id: 'fat', child: donut, ...inkFill }
+    const { svg, warnings } = compileToSvg(docOf(grown))
+    expect(warnings).toEqual([])
+    // Outer outset + hole inset → a thicker ring; still one evenodd path, hole kept.
+    expect((svg.match(/<path /g) ?? []).length).toBe(1)
+    expect(isNearWhite(centerPixel(svg, 256))).toBe(true)
+  })
+
+  it('C-THROW-SAFE: an offset whose engine call throws is caught (no escape)', () => {
+    // A self-intersecting flattened contour (figure-eight) is the classic
+    // polygon-clipping throw trigger; whether it throws or yields empty, the pass
+    // must catch it — never let an exception escape compileToSvg.
+    const fig8: Shape = {
+      kind: 'polygon',
+      points: [
+        { x: -0.3, y: -0.3 },
+        { x: 0.3, y: 0.3 },
+        { x: 0.3, y: -0.3 },
+        { x: -0.3, y: 0.3 },
+      ],
+    }
+    const node: Shape = { kind: 'offset', by: -0.4, id: 'x8', child: fig8, ...inkFill }
+    expect(() => compileToSvg(docOf(node))).not.toThrow()
+  })
+
+  it('C-NOOP: a doc without offset/boolean → applyConstruction returns input by reference', () => {
+    const logo: Document = docOf({ ...square(0.4, 's'), ...inkFill })
+    expect(applyConstruction(logo, [])).toBe(logo)
+  })
+})
+
+// Golden `d=` for C-DETERMINISM (outset r=0.4 disc by 0.1, round join, size 128).
+// Pinned by polygon-clipping@0.15.7 + FLATTEN_TOL + OFFSET_ROUND_SEGS; exact-pin keeps it stable.
+const GOLDEN_OFFSET_D =
+  'M -0.499 -0.034 L -0.497 -0.051 L -0.486 -0.118 L -0.481 -0.134 L -0.459 -0.198 L -0.452 -0.214 L -0.419 -0.273 L -0.409 -0.287 L -0.367 -0.34 L -0.355 -0.352 L -0.304 -0.397 L -0.29 -0.407 L -0.233 -0.442 L -0.217 -0.45 L -0.154 -0.475 L -0.138 -0.48 L -0.072 -0.495 L -0.055 -0.497 L 0.013 -0.5 L 0.03 -0.499 L 0.097 -0.49 L 0.114 -0.487 L 0.178 -0.467 L 0.194 -0.46 L 0.255 -0.43 L 0.269 -0.421 L 0.324 -0.381 L 0.336 -0.369 L 0.383 -0.32 L 0.394 -0.307 L 0.432 -0.251 L 0.44 -0.236 L 0.468 -0.174 L 0.474 -0.158 L 0.491 -0.093 L 0.494 -0.076 L 0.5 -0.008 L 0.5 0.008 L 0.494 0.076 L 0.491 0.093 L 0.474 0.158 L 0.468 0.174 L 0.44 0.236 L 0.432 0.251 L 0.394 0.307 L 0.383 0.32 L 0.336 0.369 L 0.324 0.381 L 0.269 0.421 L 0.255 0.43 L 0.194 0.46 L 0.178 0.467 L 0.114 0.487 L 0.097 0.49 L 0.03 0.499 L 0.013 0.5 L -0.055 0.497 L -0.072 0.495 L -0.138 0.48 L -0.154 0.475 L -0.217 0.45 L -0.233 0.442 L -0.29 0.407 L -0.304 0.397 L -0.355 0.352 L -0.367 0.34 L -0.409 0.287 L -0.419 0.273 L -0.452 0.214 L -0.459 0.198 L -0.481 0.134 L -0.486 0.118 L -0.497 0.051 L -0.499 0.034 L -0.499 -0.034 Z'
+
 // Golden `d=` for B-DETERMINISM (subtract r=0.3 disc from r=0.6 disc, size 128).
 // Pinned by polygon-clipping@0.15.7 + FLATTEN_TOL; exact-pin keeps it stable.
 const GOLDEN_DONUT_D =

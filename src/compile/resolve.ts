@@ -20,6 +20,7 @@ import type {
   Jitter,
   MaterialPreset,
   Paint,
+  PathCmd,
   Shape,
   SymmetryOp,
   Transform,
@@ -40,7 +41,7 @@ import {
   translate,
 } from '../coords/mat'
 import { npMatrix, ring } from '../coords/space'
-import { FLATTEN_TOL, foldBoolean, multiPolygonToRings, ringsToCommands } from './booleans'
+import { FLATTEN_TOL, foldBoolean, lowerToRings, multiPolygonToRings, offsetMultiPolygon, ringsToCommands } from './booleans'
 import { commandsToD } from './path'
 import { hashId, mulberry32 } from './prng'
 import type { ResolvedDoc, SvgEl } from './svg'
@@ -211,6 +212,10 @@ function geomCenter(s: Shape): Vec2 {
       // lowers booleans to a `path` before any pass calls geomCenter; this arm
       // exists for exhaustiveness + measuring a not-yet-lowered boolean by id.
       return centroid(s.children.map(geomCenter))
+    case 'offset':
+      // Best-effort: the child's center (offset preserves the center). Lowered
+      // to a `path` at runtime; this arm exists for exhaustiveness + by-id measure.
+      return geomCenter(s.child)
   }
 }
 
@@ -306,7 +311,7 @@ function applyConstraint(
 // warnings.length !== 0 → generate.ts does not adopt. Surfaced, never silent.
 
 function hasConstruction(s: Shape): boolean {
-  if (s.kind === 'boolean') return true
+  if (s.kind === 'boolean' || s.kind === 'offset') return true
   if (s.kind === 'group') return s.children.some(hasConstruction)
   if (s.kind === 'symmetry') return hasConstruction(s.child)
   return false
@@ -326,26 +331,58 @@ function lowerBoolean(
       warnings.push(`boolean '${node.id ?? '<anon>'}' produced an empty result`)
       return null
     }
-    // Inherit the node's own id/transform/paint/material/clip/mask/elevation/
-    // jitter; operand paint is intentionally discarded (paint the Boolean). Force
-    // evenodd so subtract-holes / counters render via the shipped fillRule lane.
-    const paint: Paint = { ...(node.paint ?? {}), fillRule: 'evenodd' }
-    const result: Shape = {
-      kind: 'path',
-      commands,
-      paint,
-      ...(node.id != null ? { id: node.id } : {}),
-      ...(node.transform != null ? { transform: node.transform } : {}),
-      ...(node.material != null ? { material: node.material } : {}),
-      ...(node.clip != null ? { clip: node.clip } : {}),
-      ...(node.mask != null ? { mask: node.mask } : {}),
-      ...(node.elevation != null ? { elevation: node.elevation } : {}),
-      ...(node.jitter != null ? { jitter: node.jitter } : {}),
-    }
-    return result
+    return inheritPath(node, commands)
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e)
     warnings.push(`boolean '${node.id ?? '<anon>'}' failed: ${msg}`)
+    return null
+  }
+}
+
+/**
+ * Build the lowered PathShape, inheriting the construction node's own
+ * id/transform/paint/material/clip/mask/elevation/jitter and forcing evenodd
+ * (so holes/counters render via the shipped fillRule lane). Operand/child paint
+ * is intentionally discarded — paint the construction node, not its operands.
+ */
+function inheritPath(node: Shape, commands: PathCmd[]): Shape {
+  const paint: Paint = { ...(node.paint ?? {}), fillRule: 'evenodd' }
+  return {
+    kind: 'path',
+    commands,
+    paint,
+    ...(node.id != null ? { id: node.id } : {}),
+    ...(node.transform != null ? { transform: node.transform } : {}),
+    ...(node.material != null ? { material: node.material } : {}),
+    ...(node.clip != null ? { clip: node.clip } : {}),
+    ...(node.mask != null ? { mask: node.mask } : {}),
+    ...(node.elevation != null ? { elevation: node.elevation } : {}),
+    ...(node.jitter != null ? { jitter: node.jitter } : {}),
+  }
+}
+
+/** Lower one offset node to a single PathShape (or null on empty/failure). */
+function lowerOffset(
+  node: Extract<Shape, { kind: 'offset' }>,
+  warnings: string[],
+): Shape | null {
+  const tol = node.flattenTol ?? FLATTEN_TOL
+  const join = node.join ?? 'round'
+  try {
+    // Lower the child to a MultiPolygon, offset it, heal via self-union (both the
+    // offset and the heal call may throw — covered by this single try/catch §3).
+    const childMp = lowerToRings(node.child, tol)
+    const offsetMp = offsetMultiPolygon(childMp, node.by, join)
+    const rings = multiPolygonToRings(offsetMp)
+    const commands = ringsToCommands(rings)
+    if (commands.length === 0) {
+      warnings.push(`offset '${node.id ?? '<anon>'}' produced an empty result`)
+      return null
+    }
+    return inheritPath(node, commands)
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : String(e)
+    warnings.push(`offset '${node.id ?? '<anon>'}' failed: ${msg}`)
     return null
   }
 }
@@ -364,6 +401,8 @@ export function applyConstruction(doc: Document, warnings: string[]): Document {
     switch (s.kind) {
       case 'boolean':
         return lowerBoolean(s, warnings)
+      case 'offset':
+        return lowerOffset(s, warnings)
       case 'group': {
         const children = s.children.map(rewrite).filter((c): c is Shape => c !== null)
         return { ...s, children }
@@ -781,6 +820,10 @@ export function bboxRadius(host: Shape): number {
         return Math.max(m, bboxRadius(child) + Math.hypot(cc.x - gc.x, cc.y - gc.y))
       }, 0)
     }
+    case 'offset':
+      // Best-effort: child extent grown by the (outset) offset distance. Dead for
+      // the lowered tree; kept for exhaustiveness.
+      return bboxRadius(host.child) + Math.max(0, host.by)
     case 'text':
     case 'line':
       // Not a conic host in v1 — a small default so the fan still renders if forced.
@@ -920,6 +963,14 @@ function geometryOnly(s: Shape): Shape {
         kind: 'boolean',
         op: s.op,
         children: s.children.map(geometryOnly),
+        ...(s.flattenTol != null ? { flattenTol: s.flattenTol } : {}),
+      }
+    case 'offset':
+      return {
+        kind: 'offset',
+        by: s.by,
+        child: geometryOnly(s.child),
+        ...(s.join != null ? { join: s.join } : {}),
         ...(s.flattenTol != null ? { flattenTol: s.flattenTol } : {}),
       }
   }
@@ -1443,6 +1494,10 @@ function buildShapeEl(
       // one reaches here, the pinned pass order was violated (mirror conicGradient
       // defEl guard).
       throw new Error(`boolean "${shape.id ?? '<anon>'}" reached buildShapeEl — applyConstruction must run first`)
+
+    case 'offset':
+      // Same as boolean: applyConstruction lowers every offset to a `path` first.
+      throw new Error(`offset "${shape.id ?? '<anon>'}" reached buildShapeEl — applyConstruction must run first`)
   }
 }
 
