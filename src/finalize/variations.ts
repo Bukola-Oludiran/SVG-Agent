@@ -6,7 +6,7 @@ import type { Color, Document, Shape } from '../ir/types'
 import { compileToSvg } from '../compile/resolve'
 import { oklchLightness } from '../compile/color'
 
-export type VariationName = 'light' | 'dark' | 'mono' | 'favicon'
+export type VariationName = 'light' | 'dark' | 'mono' | 'favicon' | 'duotone'
 
 export interface Variation {
   name: VariationName
@@ -131,13 +131,48 @@ function faviconize(doc: Document): Document {
   return out
 }
 
+// ---- duotone -------------------------------------------------------------
+
+/**
+ * Duotone: collapse the palette with a single `feColorMatrix saturate` on the
+ * ROOT GROUP rather than a per-shape color walk. The filter desaturates the
+ * whole composited image at once, so it composes with the `mono` mapping
+ * without double-applying (mono replaces ink colors; duotone leaves the IR
+ * colors intact and lets the filter do the collapse). `compileToSvg` already
+ * wraps the body in one outer `<g>` carrying the npMatrix; we wrap that outer
+ * group in `filter="url(#duotone)"` so the matrix sees the fully-painted shapes.
+ */
+const DUOTONE_FILTER =
+  '  <defs>\n' +
+  '    <filter id="duotone" color-interpolation-filters="sRGB">\n' +
+  '      <feColorMatrix type="saturate" values="0.1"/>\n' +
+  '    </filter>\n' +
+  '  </defs>'
+
+/** Inject the duotone defs + wrap the outer body group in the filter. */
+function duotoneSvg(doc: Document): string {
+  const svg = compileToSvg(doc).svg
+  // Insert the filter defs just after the opening <svg ...> tag, and wrap every
+  // top-level body group (the single npMatrix outer <g>) in the filter via a
+  // parent <g filter=...>. We do this at the string level because the filter
+  // lives on the root group, not on any IR shape.
+  const open = svg.indexOf('>') + 1
+  const closeIdx = svg.lastIndexOf('</svg>')
+  const head = svg.slice(0, open)
+  const inner = svg.slice(open, closeIdx)
+  const tail = svg.slice(closeIdx)
+  return `${head}\n${DUOTONE_FILTER}\n  <g filter="url(#duotone)">${inner}</g>\n${tail}`
+}
+
 export function makeVariations(doc: Document): Variation[] {
   const light = ensureBackground(doc, doc.background ?? { kind: 'hex', value: '#ffffff' })
-  const variants: Array<{ name: VariationName; doc: Document }> = [
+  const variants: Array<{ name: VariationName; doc: Document; svg?: string }> = [
     { name: 'light', doc: light },
     { name: 'dark', doc: darken(doc) },
     { name: 'mono', doc: monoize(doc) },
     { name: 'favicon', doc: faviconize(light) },
+    // The IR is unchanged; the feColorMatrix on the root group does the collapse.
+    { name: 'duotone', doc, svg: duotoneSvg(doc) },
   ]
-  return variants.map((v) => ({ ...v, svg: compileToSvg(v.doc).svg }))
+  return variants.map((v) => ({ name: v.name, doc: v.doc, svg: v.svg ?? compileToSvg(v.doc).svg }))
 }

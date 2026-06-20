@@ -164,3 +164,75 @@ describe('variations — OKLCH-driven dark/mono (Slice 8a)', () => {
     expect(Array.from(png.slice(0, 4))).toEqual([0x89, 0x50, 0x4e, 0x47])
   })
 })
+
+// Slice 8b — `feColorMatrix` duotone variant.
+//
+// I-DUOTONE-MONO: the `duotone` variation emits a `feColorMatrix saturate`
+// filter on the ROOT GROUP (not a per-shape color walk) and is composited by
+// resvg into a palette-collapsed image: distinct RGB buckets drop well below
+// the un-filtered `light` render, while `colored` stays above a floor.
+describe('variations — feColorMatrix duotone (Slice 8b)', () => {
+  // A multi-hue doc so saturate has a palette to collapse.
+  const doc: Document = {
+    size: 256,
+    background: { kind: 'hex', value: '#ffffff' },
+    root: {
+      kind: 'group',
+      children: [
+        { kind: 'circle', id: 'a', center: { x: -0.3, y: 0 }, r: 0.4, paint: { fill: { kind: 'hex', value: '#e11d48' } } },
+        { kind: 'circle', id: 'b', center: { x: 0.3, y: 0 }, r: 0.4, paint: { fill: { kind: 'hex', value: '#10b981' } } },
+        { kind: 'rect', id: 'c', center: { x: 0, y: 0.3 }, width: 0.3, height: 0.3, paint: { fill: { kind: 'hex', value: '#3b82f6' } } },
+      ],
+    },
+  }
+
+  /** distinct quantized RGB buckets + colored-pixel count from a 64px raster. */
+  function paletteStats(svg: string): { distinct: number; colored: number } {
+    const img = new Resvg(svg, { fitTo: { mode: 'width', value: 64 }, background: '#ffffff' }).render()
+    const { pixels, width, height } = img
+    let colored = 0
+    const buckets = new Set<number>()
+    for (let i = 0; i < width * height; i++) {
+      const r = pixels[i * 4] ?? 0
+      const g = pixels[i * 4 + 1] ?? 0
+      const b = pixels[i * 4 + 2] ?? 0
+      const a = pixels[i * 4 + 3] ?? 0
+      const nearWhite = r > 247 && g > 247 && b > 247
+      if (a >= 8 && !nearWhite) {
+        colored++
+        buckets.add(((r >> 4) << 8) | ((g >> 4) << 4) | (b >> 4))
+      }
+    }
+    return { distinct: buckets.size, colored }
+  }
+
+  it('duotone is an additive variation that does not perturb logo-mode variations', () => {
+    const names = makeVariations(doc).map((v) => v.name)
+    // The original four still present (additive), plus duotone.
+    expect(names).toEqual(['light', 'dark', 'mono', 'favicon', 'duotone'])
+  })
+
+  it('duotone keeps the IR colors intact and emits the root-group feColorMatrix filter', () => {
+    const duo = makeVariations(doc).find((v) => v.name === 'duotone')!
+    // The collapse is filter-driven — the IR doc is unchanged (no per-shape walk).
+    expect(duo.doc).toEqual(doc)
+    expect(duo.svg).toContain('feColorMatrix type="saturate"')
+    expect(duo.svg).toContain('filter="url(#duotone)"')
+    // The filter wraps the body once (composes with mono, no double-apply).
+    expect(duo.svg.match(/url\(#duotone\)/g)).toHaveLength(1)
+  })
+
+  it('I-DUOTONE-MONO: duotone collapses the palette below light while staying colored', () => {
+    const vars = makeVariations(doc)
+    const light = paletteStats(vars.find((v) => v.name === 'light')!.svg)
+    const duo = paletteStats(vars.find((v) => v.name === 'duotone')!.svg)
+    // Palette collapse: distinct buckets drop meaningfully below the un-filtered render.
+    expect(duo.distinct).toBeLessThan(light.distinct)
+    expect(duo.distinct).toBeLessThanOrEqual(40)
+    // …but the mark still paints (colored floor).
+    expect(duo.colored).toBeGreaterThan(500)
+    // And the duotone SVG rasterizes to a real PNG.
+    const png = rasterize(vars.find((v) => v.name === 'duotone')!.svg, { width: 64 })
+    expect(Array.from(png.slice(0, 4))).toEqual([0x89, 0x50, 0x4e, 0x47])
+  })
+})

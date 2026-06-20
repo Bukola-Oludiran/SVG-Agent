@@ -77,9 +77,9 @@ describe('pipeline orchestration (mocked LLM)', () => {
     expect(findKind(ASYMMETRIC.root, 'symmetry').length).toBe(0) // original untouched
     expect(findKind(result.ir.root, 'symmetry').length).toBe(1) // best IR gained the mirror
 
-    // Finalize produced SVG + the four variations.
+    // Finalize produced SVG + the five variations (duotone is additive, Slice 8b).
     expect(result.svg).toContain('<svg')
-    expect(result.variations.map((v) => v.name).sort()).toEqual(['dark', 'favicon', 'light', 'mono'])
+    expect(result.variations.map((v) => v.name).sort()).toEqual(['dark', 'duotone', 'favicon', 'light', 'mono'])
   })
 
   it('stops early when a round passes and keeps the highest-scored IR', async () => {
