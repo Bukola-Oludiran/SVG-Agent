@@ -1,0 +1,178 @@
+// The authoring IR — a typed scene graph in normalized (center-origin, y-up)
+// coordinates. This is the canonical, editable artifact the LLM emits and the
+// critic patches. A deterministic resolver (compile/resolve.ts) expands symmetry
+// generators, resolves constraints, and converts to pixel-space SVG.
+//
+// Design rules that move geometry OFF the LLM:
+//  - all coordinates are normalized & center-origin (so "center" = (0,0))
+//  - shapes are positioned by their CENTER, not a top-left corner
+//  - symmetry is a declarative generator, never hand-mirrored points
+//  - paths use structured commands, never raw `d` strings
+
+import type { Vec2 } from '../coords/space'
+
+export type { Vec2 } from '../coords/space'
+
+// ---- Color & paint -------------------------------------------------------
+
+export type Color =
+  | { kind: 'hex'; value: string } // "#1f2937"
+  | { kind: 'hsl'; h: number; s: number; l: number; a?: number }
+  | { kind: 'ref'; ref: string } // palette key
+  | { kind: 'url'; id: string } // gradient / def reference
+  | { kind: 'none' }
+
+export interface Paint {
+  fill?: Color
+  stroke?: Color
+  strokeWidth?: number // normalized length
+  opacity?: number // 0..1
+  /** Fill winding rule. `evenodd` lets one path with an inner subpath punch a hole. */
+  fillRule?: 'nonzero' | 'evenodd'
+  /** Ordered list of Def ids to apply as filters (e.g. dropShadow/innerShadow). */
+  filter?: string[]
+}
+
+// ---- Transform (structured, never a raw matrix) --------------------------
+
+export interface Transform {
+  translate?: Vec2 // normalized
+  rotate?: number // degrees, CCW (y-up)
+  scale?: number | Vec2
+}
+
+// ---- Path commands (normalized, y-up) ------------------------------------
+
+export type PathCmd =
+  | { op: 'M'; to: Vec2 }
+  | { op: 'L'; to: Vec2 }
+  | { op: 'C'; c1: Vec2; c2: Vec2; to: Vec2 }
+  | { op: 'Q'; c: Vec2; to: Vec2 }
+  | { op: 'Z' }
+
+// ---- Shapes --------------------------------------------------------------
+
+export interface Base {
+  id?: string
+  transform?: Transform
+  paint?: Paint
+  /** Ref a `clipPath` Def id — restricts rendering to that region. */
+  clip?: string
+  /** Ref a `mask` Def id — luminance-masks rendering (white keeps, black cuts). */
+  mask?: string
+}
+
+export interface Group extends Base {
+  kind: 'group'
+  children: Shape[]
+}
+
+export type SymmetryOp =
+  | { op: 'mirror'; axis: 'vertical' | 'horizontal' | 'both' }
+  | { op: 'radial'; count: number; around?: Vec2 }
+  | { op: 'repeat'; count: number; step: Vec2 }
+  | { op: 'array'; rows: number; cols: number; step: Vec2 }
+
+/** Generative symmetry: draw `child` once; the resolver instantiates exact copies. */
+export interface SymmetryNode extends Base {
+  kind: 'symmetry'
+  symmetry: SymmetryOp
+  child: Shape
+  /** Include the original/un-transformed instance. Default true. */
+  includeOriginal?: boolean
+}
+
+export interface RectShape extends Base {
+  kind: 'rect'
+  center: Vec2
+  width: number
+  height: number
+  rx?: number // corner radius, normalized
+}
+export interface CircleShape extends Base {
+  kind: 'circle'
+  center: Vec2
+  r: number
+}
+export interface EllipseShape extends Base {
+  kind: 'ellipse'
+  center: Vec2
+  rx: number
+  ry: number
+}
+export interface LineShape extends Base {
+  kind: 'line'
+  a: Vec2
+  b: Vec2
+}
+export interface PolylineShape extends Base {
+  kind: 'polyline'
+  points: Vec2[]
+}
+export interface PolygonShape extends Base {
+  kind: 'polygon'
+  points: Vec2[]
+}
+export interface PathShape extends Base {
+  kind: 'path'
+  commands: PathCmd[]
+}
+export interface TextShape extends Base {
+  kind: 'text'
+  at: Vec2
+  content: string
+  fontSize: number // normalized length
+  fontFamily?: string
+  fontWeight?: number
+  anchor?: 'start' | 'middle' | 'end'
+}
+
+export type Shape =
+  | Group
+  | SymmetryNode
+  | RectShape
+  | CircleShape
+  | EllipseShape
+  | LineShape
+  | PolylineShape
+  | PolygonShape
+  | PathShape
+  | TextShape
+
+// ---- Defs (gradients / shadows) ------------------------------------------
+
+export interface GradientStop {
+  offset: number // 0..1
+  color: Color
+  opacity?: number // 0..1 — emits stop-opacity (white→transparent gloss)
+}
+export type Def =
+  | { kind: 'linearGradient'; id: string; from: Vec2; to: Vec2; stops: GradientStop[] }
+  | { kind: 'radialGradient'; id: string; center: Vec2; r: number; stops: GradientStop[] }
+  | { kind: 'dropShadow'; id: string; dx: number; dy: number; blur: number; color: Color }
+  | { kind: 'innerShadow'; id: string; dx: number; dy: number; blur: number; color: Color }
+  // Region primitives authored in the SAME normalized center-origin space.
+  | { kind: 'clipPath'; id: string; shape: Shape }
+  | { kind: 'mask'; id: string; shape: Shape }
+
+// ---- Constraints (resolver enforces; v1 = centerOn + concentric) ---------
+
+export type Constraint =
+  | { kind: 'centerOn'; a: string; b: string }
+  | { kind: 'concentric'; ids: string[] }
+  | { kind: 'align'; a: string; b: string; edge: 'left' | 'right' | 'top' | 'bottom' | 'cx' | 'cy' }
+  | { kind: 'distribute'; ids: string[]; axis: 'x' | 'y' }
+
+// ---- Document ------------------------------------------------------------
+
+export type Palette = Record<string, Color>
+
+export interface Document {
+  /** Square viewBox edge in pixels (e.g. 512). */
+  size: number
+  background?: Color
+  palette?: Palette
+  defs?: Def[]
+  root: Group
+  constraints?: Constraint[]
+}

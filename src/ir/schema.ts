@@ -1,0 +1,213 @@
+// Runtime validation for the authoring IR + the JSON Schema handed to Claude's
+// forced tool-call. zod is the single source; the JSON Schema is derived from it,
+// so the model's COMPOSE output and our runtime check can never drift apart.
+
+import { z } from 'zod'
+import { zodToJsonSchema } from 'zod-to-json-schema'
+import type { Document } from './types'
+
+const Vec2 = z.object({ x: z.number(), y: z.number() })
+
+const Color = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('hex'), value: z.string() }),
+  z.object({
+    kind: z.literal('hsl'),
+    h: z.number(),
+    s: z.number(),
+    l: z.number(),
+    a: z.number().optional(),
+  }),
+  z.object({ kind: z.literal('ref'), ref: z.string() }),
+  z.object({ kind: z.literal('url'), id: z.string() }),
+  z.object({ kind: z.literal('none') }),
+])
+
+const Paint = z.object({
+  fill: Color.optional(),
+  stroke: Color.optional(),
+  strokeWidth: z.number().optional(),
+  opacity: z.number().optional(),
+  fillRule: z.enum(['nonzero', 'evenodd']).optional(),
+  filter: z.array(z.string()).optional(),
+})
+
+const Transform = z.object({
+  translate: Vec2.optional(),
+  rotate: z.number().optional(),
+  scale: z.union([z.number(), Vec2]).optional(),
+})
+
+const PathCmd = z.discriminatedUnion('op', [
+  z.object({ op: z.literal('M'), to: Vec2 }),
+  z.object({ op: z.literal('L'), to: Vec2 }),
+  z.object({ op: z.literal('C'), c1: Vec2, c2: Vec2, to: Vec2 }),
+  z.object({ op: z.literal('Q'), c: Vec2, to: Vec2 }),
+  z.object({ op: z.literal('Z') }),
+])
+
+const SymmetryOp = z.discriminatedUnion('op', [
+  z.object({
+    op: z.literal('mirror'),
+    axis: z.enum(['vertical', 'horizontal', 'both']),
+  }),
+  z.object({ op: z.literal('radial'), count: z.number().int().min(1), around: Vec2.optional() }),
+  z.object({ op: z.literal('repeat'), count: z.number().int().min(1), step: Vec2 }),
+  z.object({ op: z.literal('array'), rows: z.number().int().min(1), cols: z.number().int().min(1), step: Vec2 }),
+])
+
+const baseFields = {
+  id: z.string().optional(),
+  transform: Transform.optional(),
+  paint: Paint.optional(),
+  clip: z.string().optional(),
+  mask: z.string().optional(),
+}
+
+// Recursive Shape union (group/symmetry contain shapes).
+export const Shape: z.ZodType<unknown> = z.lazy(() =>
+  z.discriminatedUnion('kind', [
+    z.object({ ...baseFields, kind: z.literal('group'), children: z.array(Shape) }),
+    z.object({
+      ...baseFields,
+      kind: z.literal('symmetry'),
+      symmetry: SymmetryOp,
+      child: Shape,
+      includeOriginal: z.boolean().optional(),
+    }),
+    z.object({ ...baseFields, kind: z.literal('rect'), center: Vec2, width: z.number(), height: z.number(), rx: z.number().optional() }),
+    z.object({ ...baseFields, kind: z.literal('circle'), center: Vec2, r: z.number() }),
+    z.object({ ...baseFields, kind: z.literal('ellipse'), center: Vec2, rx: z.number(), ry: z.number() }),
+    z.object({ ...baseFields, kind: z.literal('line'), a: Vec2, b: Vec2 }),
+    z.object({ ...baseFields, kind: z.literal('polyline'), points: z.array(Vec2) }),
+    z.object({ ...baseFields, kind: z.literal('polygon'), points: z.array(Vec2) }),
+    z.object({ ...baseFields, kind: z.literal('path'), commands: z.array(PathCmd) }),
+    z.object({
+      ...baseFields,
+      kind: z.literal('text'),
+      at: Vec2,
+      content: z.string(),
+      fontSize: z.number(),
+      fontFamily: z.string().optional(),
+      fontWeight: z.number().optional(),
+      anchor: z.enum(['start', 'middle', 'end']).optional(),
+    }),
+  ]),
+)
+
+const GradientStop = z.object({ offset: z.number(), color: Color, opacity: z.number().optional() })
+
+// Gradient/shadow defs are non-recursive — safe for both the full and flat schemas.
+const gradientShadowDefs = [
+  z.object({ kind: z.literal('linearGradient'), id: z.string(), from: Vec2, to: Vec2, stops: z.array(GradientStop) }),
+  z.object({ kind: z.literal('radialGradient'), id: z.string(), center: Vec2, r: z.number(), stops: z.array(GradientStop) }),
+  z.object({ kind: z.literal('dropShadow'), id: z.string(), dx: z.number(), dy: z.number(), blur: z.number(), color: Color }),
+  z.object({ kind: z.literal('innerShadow'), id: z.string(), dx: z.number(), dy: z.number(), blur: z.number(), color: Color }),
+] as const
+
+// clipPath/mask reference a Shape authored in the same normalized space, so they are
+// recursive — they live ONLY in the full DocumentSchema, never the flat weak-model one.
+const Def = z.discriminatedUnion('kind', [
+  ...gradientShadowDefs,
+  z.object({ kind: z.literal('clipPath'), id: z.string(), shape: Shape }),
+  z.object({ kind: z.literal('mask'), id: z.string(), shape: Shape }),
+])
+const DefFlat = z.discriminatedUnion('kind', [...gradientShadowDefs])
+
+const Constraint = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('centerOn'), a: z.string(), b: z.string() }),
+  z.object({ kind: z.literal('concentric'), ids: z.array(z.string()) }),
+  z.object({ kind: z.literal('align'), a: z.string(), b: z.string(), edge: z.enum(['left', 'right', 'top', 'bottom', 'cx', 'cy']) }),
+  z.object({ kind: z.literal('distribute'), ids: z.array(z.string()), axis: z.enum(['x', 'y']) }),
+])
+
+const GroupSchema = z.object({
+  ...baseFields,
+  kind: z.literal('group'),
+  children: z.array(Shape),
+})
+
+export const DocumentSchema = z.object({
+  size: z.number().int().positive(),
+  background: Color.optional(),
+  palette: z.record(z.string(), Color).optional(),
+  defs: z.array(Def).optional(),
+  root: GroupSchema,
+  constraints: z.array(Constraint).optional(),
+})
+
+// ── Flat (non-recursive) IR schema for OpenAI-compatible function-calling ──────────
+// The recursive Shape ($ref to itself) makes models like NVIDIA/minimax return prose
+// instead of a tool call. This depth-capped, fully-inlined variant removes the self-
+// reference while still covering logos: root → (leaf | group-of-leaves | symmetry of a
+// leaf-or-motif-group). The full recursive DocumentSchema still VALIDATES the result, so
+// nothing downstream changes — this is only the tool's input schema.
+const leafSchemas = [
+  z.object({ ...baseFields, kind: z.literal('rect'), center: Vec2, width: z.number(), height: z.number(), rx: z.number().optional() }),
+  z.object({ ...baseFields, kind: z.literal('circle'), center: Vec2, r: z.number() }),
+  z.object({ ...baseFields, kind: z.literal('ellipse'), center: Vec2, rx: z.number(), ry: z.number() }),
+  z.object({ ...baseFields, kind: z.literal('line'), a: Vec2, b: Vec2 }),
+  z.object({ ...baseFields, kind: z.literal('polyline'), points: z.array(Vec2) }),
+  z.object({ ...baseFields, kind: z.literal('polygon'), points: z.array(Vec2) }),
+  z.object({ ...baseFields, kind: z.literal('path'), commands: z.array(PathCmd) }),
+  z.object({ ...baseFields, kind: z.literal('text'), at: Vec2, content: z.string(), fontSize: z.number(), fontFamily: z.string().optional(), fontWeight: z.number().optional(), anchor: z.enum(['start', 'middle', 'end']).optional() }),
+] as const
+
+const GroupOfLeaves = z.object({ ...baseFields, kind: z.literal('group'), children: z.array(z.discriminatedUnion('kind', [...leafSchemas])) })
+const SymmetryFlat = z.object({
+  ...baseFields,
+  kind: z.literal('symmetry'),
+  symmetry: SymmetryOp,
+  child: z.discriminatedUnion('kind', [...leafSchemas, GroupOfLeaves]),
+  includeOriginal: z.boolean().optional(),
+})
+const FlatChild = z.discriminatedUnion('kind', [...leafSchemas, GroupOfLeaves, SymmetryFlat])
+const FlatRoot = z.object({ ...baseFields, kind: z.literal('group'), children: z.array(FlatChild) })
+
+export const DocumentFlatSchema = z.object({
+  size: z.number().int().positive(),
+  background: Color.optional(),
+  palette: z.record(z.string(), Color).optional(),
+  defs: z.array(DefFlat).optional(),
+  root: FlatRoot,
+  constraints: z.array(Constraint).optional(),
+})
+
+/**
+ * Non-recursive IR JSON Schema for recursion-averse function-calling. Uses $refStrategy:'seen'
+ * to factor repeated sub-schemas into NON-recursive $defs (~7KB vs ~105KB fully inlined) — the
+ * 105KB inlined form overflows some models' function-calling (Kimi drops the stream). The client
+ * unwraps the root $ref; nested non-recursive $refs are fine for both minimax and Kimi.
+ */
+export function documentFlatJsonSchema(): Record<string, unknown> {
+  return zodToJsonSchema(DocumentFlatSchema, { $refStrategy: 'seen' }) as Record<string, unknown>
+}
+
+export interface ValidationResult {
+  ok: boolean
+  doc?: Document
+  error?: string
+}
+
+export function validateDocument(data: unknown): ValidationResult {
+  const parsed = DocumentSchema.safeParse(data)
+  if (parsed.success) {
+    // The schema mirrors types.ts; cast through unknown to the canonical type.
+    return { ok: true, doc: parsed.data as unknown as Document }
+  }
+  return { ok: false, error: formatZodError(parsed.error) }
+}
+
+function formatZodError(err: z.ZodError): string {
+  return err.issues
+    .map((i) => `${i.path.join('.') || '<root>'}: ${i.message}`)
+    .slice(0, 20)
+    .join('; ')
+}
+
+/** JSON Schema for the IR, for use as a Claude tool's `input_schema`. */
+export function documentJsonSchema(): Record<string, unknown> {
+  return zodToJsonSchema(DocumentSchema, {
+    name: 'SvgDocument',
+    $refStrategy: 'root',
+  }) as Record<string, unknown>
+}
