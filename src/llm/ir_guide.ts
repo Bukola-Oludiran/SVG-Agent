@@ -32,6 +32,12 @@ SYMMETRY — DRAW ONCE, LET THE COMPILER REPLICATE (use this heavily, it is exac
            // count copies evenly spaced around a point (sunbursts, stars, gears, florets)
 - repeat:  { kind:"symmetry", symmetry:{op:"repeat", count:5, step:{x:0.2,y:0}}, child:{...} }
 - array:   { kind:"symmetry", symmetry:{op:"array", rows:3, cols:3, step:{x:0.2,y:0.2}}, child:{...} }   // centered grid
+- wallpaper: tile a motif by one of the 17 plane symmetry groups over a rows×cols lattice. The motif
+  (the child) is the fundamental domain; the group adds rotations/reflections/glides + translation.
+    { kind:"symmetry", symmetry:{ op:"wallpaper", group:"p4m", cell:{a:{x:0.3,y:0},b:{x:0,y:0.3}}, rows:3, cols:3 }, child:{...} }
+  groups: p1 p2 pm pg cm pmm pmg pgg cmm | p4 p4m p4g (square cell) | p3 p3m1 p31m p6 p6m (HEX cell:
+  a:{x:s,y:0}, b:{x:-s/2, y:s*0.866}). cm/cmm want a rhombic cell (a:{x:w,y:h}, b:{x:w,y:-h}). Use p4m
+  or p6m for a rich kaleidoscopic fill, p1 for a plain repeat. Pick the cell size so tiles abut.
 - For a left/right symmetric mark, draw only the right half and wrap it in a vertical mirror.
 
 PAINT: every shape may have paint:{ fill, stroke, strokeWidth, opacity }.

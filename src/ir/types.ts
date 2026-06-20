@@ -10,6 +10,7 @@
 //  - paths use structured commands, never raw `d` strings
 
 import type { Vec2 } from '../coords/space'
+import type { WallpaperGroup, Cell } from '../coords/wallpaper'
 
 export type { Vec2 } from '../coords/space'
 
@@ -156,6 +157,9 @@ export type SymmetryOp =
   | { op: 'radial'; count: number; around?: Vec2 }
   | { op: 'repeat'; count: number; step: Vec2 }
   | { op: 'array'; rows: number; cols: number; step: Vec2 }
+  // One of the 17 plane wallpaper groups: the motif is tiled by the group's unit-cell isometries ×
+  // an rows×cols translation lattice over the two basis vectors `cell.a`/`cell.b`.
+  | { op: 'wallpaper'; group: WallpaperGroup; cell: Cell; rows: number; cols: number }
 
 /** Generative symmetry: draw `child` once; the resolver instantiates exact copies. */
 export interface SymmetryNode extends Base {
