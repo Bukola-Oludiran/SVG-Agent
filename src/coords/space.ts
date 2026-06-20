@@ -59,3 +59,29 @@ export function ring(r: number, angleDeg: number): Vec2 {
   const t = (angleDeg * Math.PI) / 180
   return { x: r * Math.cos(t), y: r * Math.sin(t) }
 }
+
+// ---- Construction frame: grid + golden-ratio ----------------------------
+// Shared by the author-space snapper (resolve.ts) AND the critic overlay
+// (overlay.ts) so author-space == critic-space. TWO distinct representations are
+// kept on purpose (see GOLDEN_SNAP_RINGS vs OVERLAY_GOLDEN_RINGS below).
+
+export const PHI = 1.618033988749895
+export const DEFAULT_GRID_DIVISIONS = 8
+
+/** Quantize to 6 dp — the codec's `num()` precision (xml.ts:68, toFixed(6)) — so
+ *  snap targets coincide to the byte with round-tripped authored values, and the
+ *  snapper is idempotent (snap∘snap = snap). Avoids "-0". */
+export function round6(n: number): number {
+  const r = Math.abs(n) < 1e-9 ? 0 : n
+  return Number(r.toFixed(6))
+}
+
+// Overlay rings — MUST stay the EXACT 3-dp literals overlay.ts already renders,
+// or the finalize_raster overlay snapshot/contains checks drift (0.6180339887… ≠
+// 0.618). These are the visual guides, NOT snap targets.
+export const OVERLAY_GOLDEN_RINGS = [0.382, 0.618, 0.8] as const
+
+// Snap targets — pre-quantized to 6 dp so snap∘roundTrip∘snap is bit-stable and
+// idempotent. PHI-derived (full precision, then round6), distinct from the
+// visual overlay literals above.
+export const GOLDEN_SNAP_RINGS = [round6(1 - 1 / PHI), round6(1 / PHI), 0.8] as const

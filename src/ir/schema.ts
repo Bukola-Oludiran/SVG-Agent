@@ -78,6 +78,10 @@ const baseFields = {
   material: MaterialPreset.optional(),
   elevation: z.number().optional(),
   jitter: Jitter.optional(),
+  // Construction-frame snapping (lands in BOTH the recursive and flat schemas via
+  // baseFields — a flat leaf may reference a flat `grid` Def).
+  snap: z.string().optional(),
+  snapTo: z.enum(['cell', 'golden', 'both']).optional(),
 }
 
 // Recursive Shape union (group/symmetry contain shapes).
@@ -142,6 +146,9 @@ const gradientShadowDefs = [
   z.object({ kind: z.literal('dropShadow'), id: z.string(), dx: z.number(), dy: z.number(), blur: z.number(), color: Color }),
   z.object({ kind: z.literal('innerShadow'), id: z.string(), dx: z.number(), dy: z.number(), blur: z.number(), color: Color }),
   z.object({ kind: z.literal('bevel'), id: z.string(), widthPx: z.number().optional(), intensity: z.number().optional(), lightColor: Color.optional(), darkColor: Color.optional(), dir: Vec2.optional() }),
+  // A construction frame the agent snaps to — non-recursive scalars, so it is safe
+  // for BOTH the full Def union and the flat DefFlat (a flat leaf can snap to it).
+  z.object({ kind: z.literal('grid'), id: z.string(), divisions: z.number().int().min(1).optional(), golden: z.boolean().optional(), extent: z.number().positive().optional() }),
 ] as const
 
 // clipPath/mask reference a Shape authored in the same normalized space, so they are
@@ -158,6 +165,8 @@ const Constraint = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('concentric'), ids: z.array(z.string()) }),
   z.object({ kind: z.literal('align'), a: z.string(), b: z.string(), edge: z.enum(['left', 'right', 'top', 'bottom', 'cx', 'cy']) }),
   z.object({ kind: z.literal('distribute'), ids: z.array(z.string()), axis: z.enum(['x', 'y']) }),
+  z.object({ kind: z.literal('snapGrid'), ids: z.array(z.string()), grid: z.string() }),
+  z.object({ kind: z.literal('goldenRatio'), a: z.string(), b: z.string(), axis: z.enum(['x', 'y', 'r']) }),
 ])
 
 const GroupSchema = z.object({
