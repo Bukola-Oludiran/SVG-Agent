@@ -2,7 +2,7 @@
 // Because color lives in a typed IR (palette + per-shape paint), these are pure
 // transforms of the document — no re-generation.
 
-import type { Color, Document, Shape } from '../ir/types'
+import type { Color, Def, Document, Shape } from '../ir/types'
 import { compileToSvg } from '../compile/resolve'
 
 export type VariationName = 'light' | 'dark' | 'mono' | 'favicon' | 'duotone'
@@ -43,11 +43,34 @@ function mapDocColors(doc: Document, fn: (c: Color) => Color): Document {
     )
   }
   if (out.defs) {
-    out.defs = out.defs.map((d) =>
-      'stops' in d ? { ...d, stops: d.stops.map((st) => ({ ...st, color: fn(st.color) })) } : d,
-    )
+    // Map EVERY color-bearing Def, not just gradient stops: the illustration layer
+    // added bevel (light/dark) and drop/inner-shadow color Defs, plus clipPath/mask
+    // shapes that may carry paint. Leaving them unmapped let dark/mono variations
+    // recolor the shapes but not their material Defs (Fix 8).
+    out.defs = out.defs.map((d) => mapDefColors(d, fn))
   }
   return out
+}
+
+/** Recolor every Color a Def carries (stops / shadow color / bevel edges / region shapes). */
+function mapDefColors(d: Def, fn: (c: Color) => Color): Def {
+  if ('stops' in d) return { ...d, stops: d.stops.map((st) => ({ ...st, color: fn(st.color) })) }
+  switch (d.kind) {
+    case 'dropShadow':
+    case 'innerShadow':
+      return { ...d, color: fn(d.color) }
+    case 'bevel':
+      return {
+        ...d,
+        ...(d.lightColor ? { lightColor: fn(d.lightColor) } : {}),
+        ...(d.darkColor ? { darkColor: fn(d.darkColor) } : {}),
+      }
+    case 'clipPath':
+    case 'mask':
+      return { ...d, shape: mapShapeColors(d.shape, fn) }
+    default:
+      return d
+  }
 }
 
 // ---- lightness helpers ---------------------------------------------------
