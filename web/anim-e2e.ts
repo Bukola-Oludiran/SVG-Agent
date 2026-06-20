@@ -10,6 +10,18 @@ const demo: Document = {
   root: {
     kind: 'group',
     children: [
+      // A boolean (subtract) — exercises polygon-clipping IN THE BROWSER bundle, so a regression of the
+      // CJS/ESM-default import (functions resolving to undefined) surfaces as a page error in the e2e.
+      {
+        kind: 'boolean',
+        op: 'subtract',
+        id: 'ring',
+        paint: { fill: { kind: 'hex', value: '#2a2c44' } },
+        children: [
+          { kind: 'circle', center: { x: -0.2, y: -0.2 }, r: 0.3 },
+          { kind: 'circle', center: { x: -0.2, y: -0.2 }, r: 0.16 },
+        ],
+      },
       {
         kind: 'path',
         id: 'stroke',
