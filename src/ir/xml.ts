@@ -31,6 +31,7 @@ import type {
   Transform,
   Vec2,
 } from './types'
+import type { WallpaperGroup } from '../coords/wallpaper'
 
 // ─── tag ⇆ kind maps ──────────────────────────────────────────────────────────────
 const SHAPE_TAG: Record<Shape['kind'], string> = {
@@ -218,6 +219,8 @@ function symmetryAttrs(op: SymmetryOp): Record<string, string> {
       return { repeat: num(op.count), step: v2(op.step) }
     case 'array':
       return { array: `${op.rows}x${op.cols}`, step: v2(op.step) }
+    case 'wallpaper':
+      return { wallpaper: op.group, rows: String(op.rows), cols: String(op.cols), cellA: v2(op.cell.a), cellB: v2(op.cell.b) }
   }
 }
 function parseSymmetryOp(at: Attrs): SymmetryOp {
@@ -229,7 +232,16 @@ function parseSymmetryOp(at: Attrs): SymmetryOp {
     const [rows, cols] = at.array.split(/x/i).map(Number)
     return { op: 'array', rows: rows ?? 1, cols: cols ?? 1, step: parseVec2(at.step ?? '0 0') }
   }
-  throw new XmlError('<Symmetry> needs one of: mirror | radial | repeat | array')
+  if (at.wallpaper != null) {
+    return {
+      op: 'wallpaper',
+      group: at.wallpaper as WallpaperGroup,
+      cell: { a: parseVec2(at.cellA ?? '0 0'), b: parseVec2(at.cellB ?? '0 0') },
+      rows: Number(at.rows),
+      cols: Number(at.cols),
+    }
+  }
+  throw new XmlError('<Symmetry> needs one of: mirror | radial | repeat | array | wallpaper')
 }
 
 // ════════════════════════════════════════════════════════════════════════════════════

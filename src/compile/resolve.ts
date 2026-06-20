@@ -43,6 +43,7 @@ import {
   translate,
 } from '../coords/mat'
 import { DEFAULT_GRID_DIVISIONS, GOLDEN_SNAP_RINGS, PHI, npMatrix, ring, round6 } from '../coords/space'
+import { cosets, latticeBasis } from '../coords/wallpaper'
 import { FLATTEN_TOL, foldBoolean, lowerToRings, multiPolygonToRings, offsetMultiPolygon, ringsToCommands } from './booleans'
 import { commandsToD } from './path'
 import { hashId, mulberry32 } from './prng'
@@ -183,8 +184,34 @@ export function symmetryInstances(op: SymmetryOp, includeOriginal: boolean): Mat
       }
       return out
     }
+    case 'wallpaper': {
+      const { v1, v2 } = latticeBasis(op.group, op.cell)
+      const P = cosets(op.group, v1, v2)
+      let rows = Math.max(1, Math.floor(op.rows))
+      let cols = Math.max(1, Math.floor(op.cols))
+      // Deterministic clamp BEFORE the loop so output never explodes resvg/serialize.
+      while (rows * cols * P.length > MAX_WALLPAPER_INSTANCES && (rows > 1 || cols > 1)) {
+        if (cols >= rows) cols--
+        else rows--
+      }
+      const out: Mat[] = []
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          // Centered on the origin (like the array op), stepping by the GENERAL basis (hex/rhombic safe).
+          const ix = c - (cols - 1) / 2
+          const iy = r - (rows - 1) / 2
+          const cx = v1.x * ix + v2.x * iy
+          const cy = v1.y * ix + v2.y * iy
+          for (const g of P) out.push(compose(translate(cx, cy), g))
+        }
+      }
+      // includeOriginal:false drops only the exact center-cell identity (mirrors the other ops).
+      return includeOriginal ? out : out.filter((m) => !isIdentity(m))
+    }
   }
 }
+/** Cap on total wallpaper instances (rows·cols·|group|) so a large tiling can't explode the SVG. */
+const MAX_WALLPAPER_INSTANCES = 2000
 
 // ---- constraints (pre-pass on a clone) -----------------------------------
 
