@@ -11,6 +11,7 @@ import { describe, expect, it } from 'vitest'
 import { Resvg } from '@resvg/resvg-js'
 import type { Document } from '../src/ir/types'
 import { applyMaterials, compileToSvg } from '../src/compile/resolve'
+import { withGuides, lightArrow } from '../src/raster/overlay'
 
 /** Decoded pixel stats over a raster (mirrors the Slice-0 helper). */
 interface PixelStats {
@@ -409,5 +410,45 @@ describe('applyMaterials (Slice 3)', () => {
     const a = compileToSvg(doc).svg
     const b = compileToSvg(structuredClone(doc)).svg
     expect(a).toBe(b)
+  })
+})
+
+// ---- Slice 7: light-direction overlay + skeuo rubric --------------------
+
+describe('light-direction overlay (Slice 7)', () => {
+  it('LOGO-OVERLAY-IDENTICAL: withGuides default (rings) is byte-equal to kind:"rings"', () => {
+    const { svg } = compileToSvg(elevatedDoc(90))
+    // The default overlay (logo path) MUST be byte-identical to the explicit rings kind —
+    // proving the additive `kind` branch left the golden-ring guides untouched.
+    const def = withGuides(svg, 128)
+    const rings = withGuides(svg, 128, { kind: 'rings' })
+    expect(def).toBe(rings)
+    // And it still carries the golden-ring construction guides, not the light arrow.
+    expect(def).toContain('#ff00aa')
+    expect(def).not.toContain('LIGHT')
+  })
+
+  it('builds a light arrow + depth legend for the illustration overlay', () => {
+    const arrow = lightArrow(128, 90)
+    expect(arrow).toContain('LIGHT')
+    expect(arrow).toContain('depth: back → front')
+    expect(arrow).toContain('<polyline') // arrowhead
+    // 90° (light from straight up, y-up) ⇒ in pixel space the arrow tip is ABOVE center.
+    const tip = arrow.match(/<line[^>]*y2="([\d.]+)"/)
+    expect(tip).not.toBeNull()
+    expect(Number(tip![1])).toBeLessThan(64) // center y is 64; tip sits higher (smaller y)
+  })
+
+  it('light-arrow-guided SVG still rasterizes (smoke, mirrors core.test.ts)', () => {
+    const { svg } = compileToSvg(elevatedDoc(45))
+    const guided = withGuides(svg, 128, { kind: 'light', angleDeg: 45 })
+    expect(guided.trimEnd().endsWith('</svg>')).toBe(true)
+    const img = new Resvg(guided, {
+      fitTo: { mode: 'width', value: 128 },
+      background: '#ffffff',
+      font: { loadSystemFonts: true },
+    }).render()
+    const png = img.asPng()
+    expect(Array.from(png.slice(0, 4))).toEqual([0x89, 0x50, 0x4e, 0x47])
   })
 })

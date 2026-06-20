@@ -67,17 +67,31 @@ export function makeTools(store: DesignStore, opts: ToolOptions): ToolDefinition
     name: 'render',
     label: 'render',
     description:
-      'Render the current design and return it so you can JUDGE it: an image (with magenta construction ' +
-      'guides — grid, centre cross, diagonals, golden rings — to check symmetry/centring) when the model has ' +
-      'vision, otherwise the SVG source. Critique against logo principles (symmetry, optical centring, balance, ' +
-      'legibility at favicon size, contrast) and revise via author_design.',
+      opts.mode === 'illustration'
+        ? 'Render the current illustration and return it so you can JUDGE it: an image (with a magenta ' +
+          'light-direction arrow + depth-order legend overlaid — verify highlights sit on the lit side and ' +
+          'shadows fall on the far side) when the model has vision, otherwise the SVG source. Critique against ' +
+          'the skeuomorphic rubric (lighting consistency, material plausibility, depth order, shadow softness) ' +
+          'and revise via author_design.'
+        : 'Render the current design and return it so you can JUDGE it: an image (with magenta construction ' +
+          'guides — grid, centre cross, diagonals, golden rings — to check symmetry/centring) when the model has ' +
+          'vision, otherwise the SVG source. Critique against logo principles (symmetry, optical centring, balance, ' +
+          'legibility at favicon size, contrast) and revise via author_design.',
     promptSnippet: 'render() — render the current design to inspect + self-critique',
     parameters: Type.Object({}),
     async execute() {
       if (!store.current) throw new Error('No design yet — call author_design first.')
       store.rendered++
       const { svg, warnings } = compileToSvg(store.current)
-      const guided = withGuides(svg, store.current.size)
+      // Mode-aware overlay: golden-rings for logo (byte-identical default), the
+      // light-direction arrow + depth legend for illustration (Slice 7).
+      const guided =
+        opts.mode === 'illustration'
+          ? withGuides(svg, store.current.size, {
+              kind: 'light',
+              angleDeg: store.current.globalLight?.angleDeg ?? 90,
+            })
+          : withGuides(svg, store.current.size)
       const head = warnings.length ? `Rendered (warnings: ${warnings.join('; ')}).` : 'Rendered (no warnings).'
       if (opts.vision) {
         return {
