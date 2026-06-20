@@ -73,14 +73,14 @@ const PatchOp = z.discriminatedUnion('op', [
     op: z.literal('addBoolean'),
     ids: z.array(z.string()).min(2),
     booleanOp: z.enum(['union', 'intersect', 'subtract', 'exclude']),
-    flattenTol: z.number().optional(),
+    flattenTol: z.number().positive().optional(),
   }),
   z.object({
     op: z.literal('addOffset'),
     id: z.string(),
     by: z.number(),
     join: z.enum(['round', 'miter', 'bevel']).optional(),
-    flattenTol: z.number().optional(),
+    flattenTol: z.number().positive().optional(),
   }),
 ])
 

@@ -307,8 +307,9 @@ function applyConstraints(doc: Document, warnings: string[]): Document {
   // Snapping (shape-level `snap` ref) or new construction constraints also trigger
   // the clone path — but a doc with none of these stays byte-identical via the
   // early returns below.
-  const hasSnapRef = anySnap(doc.root)
-  if (!doc.constraints?.length && !hasSnapRef) return doc
+  // Short-circuit: only walk the tree for a snap ref when there are no constraints
+  // (a constraints doc takes the clone path regardless). Output stays byte-identical.
+  if (!doc.constraints?.length && !anySnap(doc.root)) return doc
   const clone: Document = structuredClone(doc)
   const map = new Map<string, Shape>()
   indexById(clone.root, map)
@@ -455,6 +456,17 @@ function lowerBoolean(
 ): Shape | null {
   const tol = node.flattenTol ?? FLATTEN_TOL
   try {
+    // Targeted diagnostic: an operand that lowers to NO geometry (e.g. a line/text
+    // leaf — unsupported as a boolean operand in v1) is otherwise silently dropped
+    // by union / silently empties the result under intersect. Name the offending
+    // operand's kind/id so the autonomous revise loop learns the cause.
+    for (const child of node.children) {
+      if (lowerToRings(child, tol).length === 0) {
+        warnings.push(
+          `boolean operand '${child.id ?? '<anon>'}' kind ${child.kind} contributed no geometry, unsupported in v1`,
+        )
+      }
+    }
     const mp = foldBoolean(node.op, node.children, tol)
     const rings = multiPolygonToRings(mp)
     const commands = ringsToCommands(rings)
