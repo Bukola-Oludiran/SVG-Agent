@@ -13,6 +13,7 @@
 import { XMLParser } from 'fast-xml-parser'
 import { validateDocument } from './schema'
 import type {
+  BooleanOp,
   Color,
   Constraint,
   Def,
@@ -41,6 +42,7 @@ const SHAPE_TAG: Record<Shape['kind'], string> = {
   polygon: 'Polygon',
   path: 'Path',
   text: 'Text',
+  boolean: 'Boolean',
 }
 const TAG_SHAPE = invert(SHAPE_TAG)
 
@@ -396,6 +398,15 @@ function emitShape(w: Writer, s: Shape): void {
       for (const cmd of s.commands) emitPathCmd(w, cmd)
       w.close(tag)
       return
+    case 'boolean':
+      w.open(tag, {
+        op: s.op,
+        ...(s.flattenTol != null ? { flattenTol: num(s.flattenTol) } : {}),
+        ...base,
+      })
+      for (const c of s.children) emitShape(w, c)
+      w.close(tag)
+      return
     case 'text':
       return w.leaf(tag, {
         at: v2(s.at),
@@ -631,6 +642,14 @@ function parseShape(node: PoNode): Shape {
       return { kind, ...base, points: parsePoints(at.points) }
     case 'path':
       return { kind, ...base, commands: childrenOf(node).map(parsePathCmd) }
+    case 'boolean':
+      return {
+        kind,
+        ...base,
+        op: (at.op ?? 'union') as BooleanOp,
+        children: childrenOf(node).map(parseShape),
+        ...(at.flattenTol != null ? { flattenTol: Number(at.flattenTol) } : {}),
+      }
     case 'text':
       return {
         kind,
