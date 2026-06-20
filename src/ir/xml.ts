@@ -47,6 +47,7 @@ const SHAPE_TAG: Record<Shape['kind'], string> = {
   text: 'Text',
   boolean: 'Boolean',
   offset: 'Offset',
+  extrude: 'Extrude',
 }
 const TAG_SHAPE = invert(SHAPE_TAG)
 
@@ -485,6 +486,17 @@ function emitShape(w: Writer, s: Shape): void {
       emitAnimations(w, s.animate)
       w.close(tag)
       return
+    case 'extrude':
+      w.open(tag, {
+        depth: num(s.depth),
+        ...(s.angleDeg != null ? { angleDeg: num(s.angleDeg) } : {}),
+        ...(s.flattenTol != null ? { flattenTol: num(s.flattenTol) } : {}),
+        ...base,
+      })
+      emitShape(w, s.child)
+      emitAnimations(w, s.animate)
+      w.close(tag)
+      return
     case 'text':
       return emitLeafShape(w, tag, {
         at: v2(s.at),
@@ -784,6 +796,18 @@ function parseShape(node: PoNode): Shape {
         by: Number(at.by),
         child: parseShape(child),
         ...(at.join != null ? { join: at.join as 'round' | 'miter' | 'bevel' } : {}),
+        ...(at.flattenTol != null ? { flattenTol: Number(at.flattenTol) } : {}),
+      }
+    }
+    case 'extrude': {
+      const child = shapeChildren(node)[0]
+      if (!child) throw new XmlError('<Extrude> needs exactly one child shape')
+      return {
+        kind,
+        ...base,
+        depth: Number(at.depth),
+        child: parseShape(child),
+        ...(at.angleDeg != null ? { angleDeg: Number(at.angleDeg) } : {}),
         ...(at.flattenTol != null ? { flattenTol: Number(at.flattenTol) } : {}),
       }
     }

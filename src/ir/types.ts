@@ -232,6 +232,21 @@ export interface OffsetShape extends Base {
   /** Curve flatten tolerance (normalized); default FLATTEN_TOL. */
   flattenTol?: number
 }
+// 2.5D fake-isometric extrusion: sweep a flat shape into a faux-3D block. Lowers
+// (in applyConstruction) to a GROUP of plain paths — a dark base band, per-edge
+// light-shaded side walls, and the top face — so resvg renders it with no filter.
+// Face shading is derived from doc.globalLight + the OKLCH color helpers.
+export interface ExtrudeShape extends Base {
+  kind: 'extrude'
+  /** The flat face to extrude; lowered to its silhouette, then swept by `depth`. */
+  child: Shape
+  /** Extrusion distance (normalized). 0 ⇒ a flat face (no walls); keep ≲0.4 for a readable block. */
+  depth: number
+  /** 2.5D projection azimuth, y-up CCW degrees; default 315 (body trails screen down-right). */
+  angleDeg?: number
+  /** Curve flatten tolerance (normalized); default FLATTEN_TOL. */
+  flattenTol?: number
+}
 export interface TextShape extends Base {
   kind: 'text'
   at: Vec2
@@ -255,6 +270,7 @@ export type Shape =
   | TextShape
   | BooleanShape
   | OffsetShape
+  | ExtrudeShape
 
 // ---- Defs (gradients / shadows) ------------------------------------------
 
