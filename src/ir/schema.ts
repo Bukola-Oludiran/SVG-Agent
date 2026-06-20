@@ -37,6 +37,20 @@ const Transform = z.object({
   scale: z.union([z.number(), Vec2]).optional(),
 })
 
+// ── Illustration ("Picasso") material/light layer (optional, inert in logo IR) ──
+const MaterialPreset = z.enum(['matte-plastic', 'brushed-metal', 'glossy-screen', 'matte-paper', 'rubber', 'glass'])
+const Jitter = z.object({
+  rotationDeg: z.number().optional(),
+  offset: z.number().optional(),
+  peelCorner: z.enum(['tl', 'tr', 'bl', 'br']).optional(),
+})
+const GlobalLight = z.object({
+  angleDeg: z.number(),
+  intensity: z.number().min(0).max(1).optional(),
+  elevation: z.number().min(0).max(90).optional(),
+})
+const Imperfection = z.object({ seed: z.number() })
+
 const PathCmd = z.discriminatedUnion('op', [
   z.object({ op: z.literal('M'), to: Vec2 }),
   z.object({ op: z.literal('L'), to: Vec2 }),
@@ -61,6 +75,9 @@ const baseFields = {
   paint: Paint.optional(),
   clip: z.string().optional(),
   mask: z.string().optional(),
+  material: MaterialPreset.optional(),
+  elevation: z.number().optional(),
+  jitter: Jitter.optional(),
 }
 
 // Recursive Shape union (group/symmetry contain shapes).
@@ -95,13 +112,17 @@ export const Shape: z.ZodType<unknown> = z.lazy(() =>
 )
 
 const GradientStop = z.object({ offset: z.number(), color: Color, opacity: z.number().optional() })
+// A conic stop carries an optional `angle` for per-stop angular placement.
+const ConicStop = z.object({ offset: z.number(), color: Color, opacity: z.number().optional(), angle: z.number().optional() })
 
 // Gradient/shadow defs are non-recursive — safe for both the full and flat schemas.
 const gradientShadowDefs = [
   z.object({ kind: z.literal('linearGradient'), id: z.string(), from: Vec2, to: Vec2, stops: z.array(GradientStop) }),
   z.object({ kind: z.literal('radialGradient'), id: z.string(), center: Vec2, r: z.number(), stops: z.array(GradientStop) }),
+  z.object({ kind: z.literal('conicGradient'), id: z.string(), center: Vec2, fromAngleDeg: z.number().optional(), segments: z.number().optional(), stops: z.array(ConicStop) }),
   z.object({ kind: z.literal('dropShadow'), id: z.string(), dx: z.number(), dy: z.number(), blur: z.number(), color: Color }),
   z.object({ kind: z.literal('innerShadow'), id: z.string(), dx: z.number(), dy: z.number(), blur: z.number(), color: Color }),
+  z.object({ kind: z.literal('bevel'), id: z.string(), widthPx: z.number().optional(), intensity: z.number().optional(), lightColor: Color.optional(), darkColor: Color.optional(), dir: Vec2.optional() }),
 ] as const
 
 // clipPath/mask reference a Shape authored in the same normalized space, so they are
@@ -133,6 +154,8 @@ export const DocumentSchema = z.object({
   defs: z.array(Def).optional(),
   root: GroupSchema,
   constraints: z.array(Constraint).optional(),
+  globalLight: GlobalLight.optional(),
+  imperfection: Imperfection.optional(),
 })
 
 // ── Flat (non-recursive) IR schema for OpenAI-compatible function-calling ──────────
@@ -170,6 +193,8 @@ export const DocumentFlatSchema = z.object({
   defs: z.array(DefFlat).optional(),
   root: FlatRoot,
   constraints: z.array(Constraint).optional(),
+  globalLight: GlobalLight.optional(),
+  imperfection: Imperfection.optional(),
 })
 
 /**

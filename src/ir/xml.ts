@@ -19,6 +19,8 @@ import type {
   Document,
   GradientStop,
   Group,
+  Jitter,
+  MaterialPreset,
   Paint,
   PathCmd,
   Shape,
@@ -45,8 +47,10 @@ const TAG_SHAPE = invert(SHAPE_TAG)
 const DEF_TAG: Record<Def['kind'], string> = {
   linearGradient: 'LinearGradient',
   radialGradient: 'RadialGradient',
+  conicGradient: 'ConicGradient',
   dropShadow: 'DropShadow',
   innerShadow: 'InnerShadow',
+  bevel: 'Bevel',
   clipPath: 'ClipPath',
   mask: 'Mask',
 }
@@ -141,24 +145,45 @@ function parseTransform(at: Attrs): Transform | undefined {
   return Object.keys(t).length ? t : undefined
 }
 
-/** id / clip / mask / transform / paint — shared across every shape tag. */
+/** id / clip / mask / transform / paint / material — shared across every shape tag. */
 function baseAttrs(s: Shape): Record<string, string> {
   const a: Record<string, string> = {}
   if (s.id) a.id = s.id
   if (s.clip) a.clip = s.clip
   if (s.mask) a.mask = s.mask
+  if (s.material) a.material = s.material
+  if (s.elevation != null) a.elevation = num(s.elevation)
+  // Jitter emits as FLAT, separate camelCase attrs (matching strokeWidth/fontSize) —
+  // no packed mini-language, so absent sub-keys are simply omitted (deep-equal round-trip).
+  if (s.jitter?.rotationDeg != null) a.jitterRot = num(s.jitter.rotationDeg)
+  if (s.jitter?.offset != null) a.jitterOff = num(s.jitter.offset)
+  if (s.jitter?.peelCorner) a.jitterPeel = s.jitter.peelCorner
   return { ...a, ...transformAttrs(s.transform), ...paintAttrs(s.paint) }
 }
-function applyBase(at: Attrs): Pick<Shape, 'id' | 'clip' | 'mask' | 'transform' | 'paint'> {
-  const b: Pick<Shape, 'id' | 'clip' | 'mask' | 'transform' | 'paint'> = {}
+function applyBase(
+  at: Attrs,
+): Pick<Shape, 'id' | 'clip' | 'mask' | 'transform' | 'paint' | 'material' | 'elevation' | 'jitter'> {
+  const b: Pick<Shape, 'id' | 'clip' | 'mask' | 'transform' | 'paint' | 'material' | 'elevation' | 'jitter'> = {}
   if (at.id != null) b.id = at.id
   if (at.clip != null) b.clip = at.clip
   if (at.mask != null) b.mask = at.mask
+  if (at.material != null) b.material = at.material as MaterialPreset
+  if (at.elevation != null) b.elevation = Number(at.elevation)
+  const j = parseJitter(at)
+  if (j) b.jitter = j
   const t = parseTransform(at)
   if (t) b.transform = t
   const p = parsePaint(at)
   if (p) b.paint = p
   return b
+}
+/** Reconstruct `jitter` only from present sub-keys; omit entirely if all absent (never `{}`). */
+function parseJitter(at: Attrs): Jitter | undefined {
+  const j: Jitter = {}
+  if (at.jitterRot != null) j.rotationDeg = Number(at.jitterRot)
+  if (at.jitterOff != null) j.offset = Number(at.jitterOff)
+  if (at.jitterPeel != null) j.peelCorner = at.jitterPeel as Jitter['peelCorner']
+  return Object.keys(j).length ? j : undefined
 }
 
 const points = (pts: Vec2[]): string => pts.map(v2).join(', ')
@@ -204,6 +229,15 @@ export function documentToXml(doc: Document): string {
   const w = new Writer()
   const rootAttrs: Record<string, string> = { size: String(doc.size) }
   if (doc.background) rootAttrs.background = colorToAttr(doc.background)
+  if (doc.globalLight) {
+    const g = doc.globalLight
+    // NAMED flat attrs so the codec is exactly invertible: each optional field is
+    // self-identifying, so omitting one (e.g. intensity) can't shift another's value.
+    rootAttrs.lightAngle = num(g.angleDeg)
+    if (g.intensity != null) rootAttrs.lightIntensity = num(g.intensity)
+    if (g.elevation != null) rootAttrs.lightElevation = num(g.elevation)
+  }
+  if (doc.imperfection) rootAttrs.seed = String(doc.imperfection.seed)
   w.open('Document', rootAttrs)
 
   if (doc.palette && Object.keys(doc.palette).length) {
@@ -265,10 +299,30 @@ function emitDef(w: Writer, d: Def): void {
       for (const s of d.stops) w.leaf('Stop', stopAttrs(s))
       w.close(tag)
       return
+    case 'conicGradient': {
+      const a: Record<string, string> = { id: d.id, center: v2(d.center) }
+      if (d.fromAngleDeg != null) a.fromAngleDeg = num(d.fromAngleDeg)
+      if (d.segments != null) a.segments = num(d.segments)
+      w.open(tag, a)
+      for (const s of d.stops) w.leaf('Stop', conicStopAttrs(s))
+      w.close(tag)
+      return
+    }
     case 'dropShadow':
     case 'innerShadow':
       w.leaf(tag, { id: d.id, dx: num(d.dx), dy: num(d.dy), blur: num(d.blur), color: colorToAttr(d.color) })
       return
+    case 'bevel': {
+      // Optional attrs emitted only when present, so absent fields round-trip as absent.
+      const a: Record<string, string> = { id: d.id }
+      if (d.widthPx != null) a.widthPx = num(d.widthPx)
+      if (d.intensity != null) a.intensity = num(d.intensity)
+      if (d.lightColor) a.lightColor = colorToAttr(d.lightColor)
+      if (d.darkColor) a.darkColor = colorToAttr(d.darkColor)
+      if (d.dir) a.dir = v2(d.dir)
+      w.leaf(tag, a)
+      return
+    }
     case 'clipPath':
     case 'mask':
       w.open(tag, { id: d.id })
@@ -280,6 +334,12 @@ function emitDef(w: Writer, d: Def): void {
 function stopAttrs(s: GradientStop): Record<string, string> {
   const a: Record<string, string> = { offset: num(s.offset), color: colorToAttr(s.color) }
   if (s.opacity != null) a.opacity = num(s.opacity)
+  return a
+}
+/** Conic stops are otherwise identical to gradient stops but may carry a per-stop `angle`. */
+function conicStopAttrs(s: GradientStop & { angle?: number }): Record<string, string> {
+  const a = stopAttrs(s)
+  if (s.angle != null) a.angle = num(s.angle)
   return a
 }
 
@@ -427,6 +487,13 @@ function parseDocument(node: PoNode): unknown {
   const kids = childrenOf(node)
   const doc: Record<string, unknown> = { size: Number(at.size) }
   if (at.background != null) doc.background = parseColor(at.background)
+  if (at.lightAngle != null) {
+    const g: { angleDeg: number; intensity?: number; elevation?: number } = { angleDeg: Number(at.lightAngle) }
+    if (at.lightIntensity != null) g.intensity = Number(at.lightIntensity)
+    if (at.lightElevation != null) g.elevation = Number(at.lightElevation)
+    doc.globalLight = g
+  }
+  if (at.seed != null) doc.imperfection = { seed: Number(at.seed) }
 
   const paletteNode = kids.find((n) => tagOf(n) === 'Palette')
   if (paletteNode) {
@@ -466,9 +533,24 @@ function parseDef(node: PoNode): Def {
       return { kind, id: at.id ?? '', from: parseVec2(at.from), to: parseVec2(at.to), stops: parseStops(node) }
     case 'radialGradient':
       return { kind, id: at.id ?? '', center: parseVec2(at.center), r: Number(at.r), stops: parseStops(node) }
+    case 'conicGradient': {
+      const def: Extract<Def, { kind: 'conicGradient' }> = { kind, id: at.id ?? '', center: parseVec2(at.center), stops: parseConicStops(node) }
+      if (at.fromAngleDeg != null) def.fromAngleDeg = Number(at.fromAngleDeg)
+      if (at.segments != null) def.segments = Number(at.segments)
+      return def
+    }
     case 'dropShadow':
     case 'innerShadow':
       return { kind, id: at.id ?? '', dx: Number(at.dx), dy: Number(at.dy), blur: Number(at.blur), color: parseColor(at.color) }
+    case 'bevel': {
+      const def: Extract<Def, { kind: 'bevel' }> = { kind, id: at.id ?? '' }
+      if (at.widthPx != null) def.widthPx = Number(at.widthPx)
+      if (at.intensity != null) def.intensity = Number(at.intensity)
+      if (at.lightColor != null) def.lightColor = parseColor(at.lightColor)
+      if (at.darkColor != null) def.darkColor = parseColor(at.darkColor)
+      if (at.dir != null) def.dir = parseVec2(at.dir)
+      return def
+    }
     case 'clipPath':
     case 'mask': {
       const child = childrenOf(node)[0]
@@ -482,6 +564,16 @@ function parseStops(node: PoNode): GradientStop[] {
     const a = attrsOf(s)
     const stop: GradientStop = { offset: Number(a.offset), color: parseColor(a.color) }
     if (a.opacity != null) stop.opacity = Number(a.opacity)
+    return stop
+  })
+}
+/** Identical to parseStops, but also reads an optional per-stop `angle`. */
+function parseConicStops(node: PoNode): (GradientStop & { angle?: number })[] {
+  return elementChildren(childrenOf(node), 'Stop').map((s) => {
+    const a = attrsOf(s)
+    const stop: GradientStop & { angle?: number } = { offset: Number(a.offset), color: parseColor(a.color) }
+    if (a.opacity != null) stop.opacity = Number(a.opacity)
+    if (a.angle != null) stop.angle = Number(a.angle)
     return stop
   })
 }

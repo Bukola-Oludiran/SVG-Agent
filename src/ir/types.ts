@@ -52,6 +52,34 @@ export type PathCmd =
 
 // ---- Shapes --------------------------------------------------------------
 
+// ---- Illustration ("Picasso") material/light layer -----------------------
+// Declarative skeuomorphic hints. The deterministic resolver derives every
+// gradient stop, bevel direction, shadow offset and seeded jitter from these —
+// the model never authors filter primitives or pixels. All fields are optional
+// and inert in logo IR (every resolver pass is a no-op when unset).
+
+export type MaterialPreset =
+  | 'matte-plastic'
+  | 'brushed-metal'
+  | 'glossy-screen'
+  | 'matte-paper'
+  | 'rubber'
+  | 'glass'
+
+/** One scene light. `angleDeg` is y-up CCW (0=+x, 90=straight up). */
+export interface GlobalLight {
+  angleDeg: number
+  intensity?: number // 0..1, default 1
+  elevation?: number // 0..90 surface tilt, default 45
+}
+
+/** Seeded per-shape imperfection hints (handmade feel). */
+export interface Jitter {
+  rotationDeg?: number
+  offset?: number
+  peelCorner?: 'tl' | 'tr' | 'bl' | 'br'
+}
+
 export interface Base {
   id?: string
   transform?: Transform
@@ -60,6 +88,12 @@ export interface Base {
   clip?: string
   /** Ref a `mask` Def id — luminance-masks rendering (white keeps, black cuts). */
   mask?: string
+  /** Skeuomorphic material preset; the resolver derives its gradients/bevel/shadow. */
+  material?: MaterialPreset
+  /** Shadow-size hint; 0 = flush. */
+  elevation?: number
+  /** Seeded jitter for a handmade feel. */
+  jitter?: Jitter
 }
 
 export interface Group extends Base {
@@ -151,6 +185,17 @@ export type Def =
   | { kind: 'radialGradient'; id: string; center: Vec2; r: number; stops: GradientStop[] }
   | { kind: 'dropShadow'; id: string; dx: number; dy: number; blur: number; color: Color }
   | { kind: 'innerShadow'; id: string; dx: number; dy: number; blur: number; color: Color }
+  // Two-tone directional bevel — a correct inset (light + dark edges), NOT a smear.
+  // The resolver derives the per-shape light direction in Slice 3 (applyMaterials)
+  // and sets `dir` (in resolved filter y-DOWN space, from toFilterDir(lightDir)). When
+  // `dir` is absent the bevel defaults to a fixed down-right; edge colors default
+  // white/black. `dir` is resolver-internal — it is NOT authored in MoonXML.
+  | { kind: 'bevel'; id: string; widthPx?: number; intensity?: number; lightColor?: Color; darkColor?: Color; dir?: Vec2 }
+  // A conic (angular) gradient. SVG has no native conic primitive that resvg renders,
+  // so the resolver's `expandConics` pass synthesizes it as a clipped wedge-fan: the
+  // host fill is replaced by N colored wedge <path>s clipped to the host geometry.
+  // `center` is in bbox 0..1 (a "centered" conic is 0.5/0.5, NOT 0/0).
+  | { kind: 'conicGradient'; id: string; center: Vec2; fromAngleDeg?: number; segments?: number; stops: (GradientStop & { angle?: number })[] }
   // Region primitives authored in the SAME normalized center-origin space.
   | { kind: 'clipPath'; id: string; shape: Shape }
   | { kind: 'mask'; id: string; shape: Shape }
@@ -175,4 +220,8 @@ export interface Document {
   defs?: Def[]
   root: Group
   constraints?: Constraint[]
+  /** One scene light driving every derived shadow + bevel direction. */
+  globalLight?: GlobalLight
+  /** Seed for deterministic per-shape jitter (PRNG, never Math.random). */
+  imperfection?: { seed: number }
 }
