@@ -8,7 +8,10 @@
 import { describe, expect, it } from 'vitest'
 import { converter } from 'culori'
 import { Resvg } from '@resvg/resvg-js'
-import { ramp, shade, lerpOklch } from '../src/compile/color'
+import { ramp, shade, lerpOklch, oklchLightness } from '../src/compile/color'
+import { makeVariations } from '../src/finalize/variations'
+import { rasterize } from '../src/raster/rasterize'
+import type { Document } from '../src/ir/types'
 
 const toOklch = converter('oklch')
 
@@ -86,6 +89,19 @@ describe('color.ts — I-OKLCH-MONOTONE', () => {
     }
   })
 
+  it('oklchLightness reads hex/css lightness and returns null for unparseable inputs', () => {
+    for (const hex of SAMPLES) {
+      const l = oklchLightness(hex)
+      expect(l).not.toBeNull()
+      expect(l!).toBeGreaterThan(0)
+      expect(l!).toBeLessThanOrEqual(1)
+      // Agrees with culori's own conversion.
+      expect(l!).toBeCloseTo(lightness(hex), 6)
+    }
+    expect(oklchLightness('none')).toBeNull()
+    expect(oklchLightness('url(#grad)')).toBeNull()
+  })
+
   it('lerpOklch endpoints and midpoint are perceptual and in-gamut', () => {
     const a = '#3b82f6'
     const b = '#e11d48'
@@ -101,5 +117,50 @@ describe('color.ts — I-OKLCH-MONOTONE', () => {
     const lm = lightness(mid)
     expect(lm).toBeGreaterThanOrEqual(Math.min(la, lb) - 1e-6)
     expect(lm).toBeLessThanOrEqual(Math.max(la, lb) + 1e-6)
+  })
+})
+
+describe('variations — OKLCH-driven dark/mono (Slice 8a)', () => {
+  const doc: Document = {
+    size: 256,
+    background: { kind: 'hex', value: '#ffffff' },
+    root: {
+      kind: 'group',
+      children: [
+        // A very-dark ink that must be lifted for dark mode.
+        { kind: 'circle', id: 'disc', center: { x: 0, y: 0 }, r: 0.6, paint: { fill: { kind: 'hex', value: '#0b1d4f' } } },
+        // An HSL ink (exercises the hsl→css→OKLCH path).
+        { kind: 'rect', id: 'bar', center: { x: -0.4, y: -0.4 }, width: 0.3, height: 0.3, paint: { fill: { kind: 'hsl', h: 210, s: 80, l: 30 } } },
+      ],
+    },
+  }
+
+  /** Pull every hex fill/stroke out of a compiled SVG string. */
+  function hexColors(svg: string): string[] {
+    return [...svg.matchAll(/(?:fill|stroke|stop-color)="(#[0-9a-fA-F]{3,8})"/g)].map((m) => m[1]!)
+  }
+
+  it('darken lifts very-dark inks to an in-gamut hex and rasterizes', () => {
+    const dark = makeVariations(doc).find((v) => v.name === 'dark')!
+    expect(dark.doc.background).toEqual({ kind: 'hex', value: '#0b0b0e' })
+    // The lifted near-white ink is present (OKLCH lightness < 0.45 ⇒ lift).
+    expect(dark.svg).toContain('#f4f4f5')
+    for (const hex of hexColors(dark.svg)) expect(hex).toMatch(/^#[0-9a-fA-F]{3,8}$/)
+    const png = rasterize(dark.svg, { width: 64 })
+    expect(Array.from(png.slice(0, 4))).toEqual([0x89, 0x50, 0x4e, 0x47])
+  })
+
+  it('monoize emits valid hex ink and rasterizes', () => {
+    const mono = makeVariations(doc).find((v) => v.name === 'mono')!
+    expect(mono.doc.background).toBeUndefined()
+    const colors = hexColors(mono.svg)
+    expect(colors.length).toBeGreaterThan(0)
+    for (const hex of colors) {
+      expect(hex).toMatch(/^#[0-9a-fA-F]{3,8}$/)
+      // Every non-`none` paint collapses to the single ink.
+      expect(hex.toLowerCase()).toBe('#111111')
+    }
+    const png = rasterize(mono.svg, { width: 64 })
+    expect(Array.from(png.slice(0, 4))).toEqual([0x89, 0x50, 0x4e, 0x47])
   })
 })

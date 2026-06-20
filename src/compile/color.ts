@@ -29,6 +29,16 @@ function oklchToHex(c: Oklch): string {
 }
 
 /**
+ * OKLCH lightness (0..1) of any CSS color, or `null` if culori can't parse it
+ * (e.g. `none`, a gradient `url(#…)`, an unresolved palette ref). Perceptually
+ * uniform — use this instead of a luma heuristic when deciding dark-mode lifts.
+ */
+export function oklchLightness(css: string): number | null {
+  const c = toOklch(css)
+  return c ? c.l : null
+}
+
+/**
  * OKLCH lightness-only nudge. Locks hue and chroma; shifts L by `dL` (clamped to
  * [0,1]). `shade(hex, +0.1)` lightens, `shade(hex, -0.1)` darkens. Always in-gamut.
  */
