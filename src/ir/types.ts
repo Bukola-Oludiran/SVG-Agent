@@ -98,7 +98,53 @@ export interface Base {
   snap?: string
   /** What to snap to within the referenced grid. Default 'cell'. */
   snapTo?: 'cell' | 'golden' | 'both'
+  /** Declarative entrance/draw-on animations (emitted as SMIL <animate>). The element's BASE
+   * attributes encode the RESTING (final) state so the static resvg raster is a correct poster
+   * frame; the <animate> elements play the intro in a browser. Absent ⇒ a static, byte-identical SVG. */
+  animate?: Anim[]
 }
+
+// ---- Animation (kinetic typography / stroke draw-on) ---------------------
+// SMIL is emitted because the SVG itself is the editable artifact (the bench thesis: art as code).
+// resvg has no SMIL/CSS-animation support, so it renders the resting state (poster); browsers play.
+export type Ease = 'linear' | 'easeIn' | 'easeOut' | 'easeInOut'
+
+interface AnimBase {
+  /** Seconds. */
+  dur: number
+  /** Start offset in seconds; default 0. */
+  delay?: number
+  ease?: Ease
+  /** 'once' freezes at the resting state (default); 'loop' repeats indefinitely. */
+  repeat?: 'once' | 'loop'
+}
+/** Stroke draw-on: the path's stroke draws itself in (pathLength-normalized dashoffset 1→0).
+ * Requires the shape to have a stroke; warns otherwise. */
+export interface DrawOnAnim extends AnimBase {
+  kind: 'drawOn'
+}
+/** Opacity 0→1 entrance. */
+export interface FadeInAnim extends AnimBase {
+  kind: 'fadeIn'
+}
+/** Translate-from entrance (composes with any existing transform via additive SMIL). */
+export interface SlideInAnim extends AnimBase {
+  kind: 'slideIn'
+  /** Normalized offset the element slides FROM (resting position is its authored place). */
+  from: Vec2
+}
+/** Kinetic typography: split a <text>'s glyphs into per-letter <tspan>s and stagger their
+ * entrance. Only valid on a `text` shape. */
+export interface KineticTextAnim extends AnimBase {
+  kind: 'kineticText'
+  /** Per-letter reveal: 'fade' or 'slide'. */
+  mode: 'fade' | 'slide'
+  /** Seconds added to each successive letter's begin time. */
+  perLetterDelay: number
+  /** For mode:'slide', the per-letter slide-from offset (normalized). Default { x:0, y:-0.06 }. */
+  from?: Vec2
+}
+export type Anim = DrawOnAnim | FadeInAnim | SlideInAnim | KineticTextAnim
 
 export interface Group extends Base {
   kind: 'group'

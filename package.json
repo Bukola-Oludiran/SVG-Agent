@@ -11,7 +11,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "cli": "tsx cli.ts",
-    "web": "vite --config web/vite.config.ts"
+    "web": "vite --config web/vite.config.ts",
+    "e2e": "playwright test",
+    "web:e2e": "vite --config web/e2e.vite.config.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.104.1",
@@ -26,6 +28,7 @@
     "zod-to-json-schema": "^3.25.2"
   },
   "devDependencies": {
+    "@playwright/test": "^1.61.0",
     "@types/culori": "^4.0.1",
     "@types/node": "^22.10.0",
     "tsx": "^4.19.2",

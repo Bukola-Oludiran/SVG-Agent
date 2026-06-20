@@ -24,13 +24,33 @@ function renderEl(el: SvgEl, indent: string): string {
     .join(' ')
   const open = attrs ? `${el.tag} ${attrs}` : el.tag
 
+  const hasChildren = el.children != null && el.children.length > 0
+  // Text-content elements (<text>/<tspan>) must render their children INLINE — any newline/indent
+  // BETWEEN text-run children becomes collapsible whitespace inside the run and shifts glyph spacing
+  // (resvg renders it as space glyphs). This covers <text>Hi<animate/>, <tspan>H<animate/>, AND a
+  // kinetic <text> restructured into <tspan>s (el.text cleared, children only).
+  const isTextRun = el.tag === 'text' || el.tag === 'tspan'
+
+  // Text WITH children (e.g. <text>Hi<animate/></text>) — inline.
+  if (el.text != null && hasChildren) {
+    const inner = el.children!.map((c) => renderEl(c, '')).join('')
+    return `${indent}<${open}>${escapeText(el.text)}${inner}</${el.tag}>`
+  }
+  // Text only — unchanged.
   if (el.text != null) {
     return `${indent}<${open}>${escapeText(el.text)}</${el.tag}>`
   }
-  if (!el.children || el.children.length === 0) {
+  // Leaf — unchanged.
+  if (!hasChildren) {
     return `${indent}<${open}/>`
   }
-  const inner = el.children.map((c) => renderEl(c, indent + '  ')).join('\n')
+  // A text-content element with children only (restructured kinetic <text> of <tspan>s) — inline.
+  if (isTextRun) {
+    const inner = el.children!.map((c) => renderEl(c, '')).join('')
+    return `${indent}<${open}>${inner}</${el.tag}>`
+  }
+  // Generic children (groups, defs) — block layout, unchanged.
+  const inner = el.children!.map((c) => renderEl(c, indent + '  ')).join('\n')
   return `${indent}<${open}>\n${inner}\n${indent}</${el.tag}>`
 }
 
