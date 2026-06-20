@@ -13,6 +13,7 @@
 import { XMLParser } from 'fast-xml-parser'
 import { validateDocument } from './schema'
 import type {
+  BooleanOp,
   Color,
   Constraint,
   Def,
@@ -41,6 +42,8 @@ const SHAPE_TAG: Record<Shape['kind'], string> = {
   polygon: 'Polygon',
   path: 'Path',
   text: 'Text',
+  boolean: 'Boolean',
+  offset: 'Offset',
 }
 const TAG_SHAPE = invert(SHAPE_TAG)
 
@@ -53,6 +56,7 @@ const DEF_TAG: Record<Def['kind'], string> = {
   bevel: 'Bevel',
   clipPath: 'ClipPath',
   mask: 'Mask',
+  grid: 'Grid',
 }
 const TAG_DEF = invert(DEF_TAG)
 
@@ -158,17 +162,21 @@ function baseAttrs(s: Shape): Record<string, string> {
   if (s.jitter?.rotationDeg != null) a.jitterRot = num(s.jitter.rotationDeg)
   if (s.jitter?.offset != null) a.jitterOff = num(s.jitter.offset)
   if (s.jitter?.peelCorner) a.jitterPeel = s.jitter.peelCorner
+  if (s.snap) a.snap = s.snap
+  if (s.snapTo) a.snapTo = s.snapTo
   return { ...a, ...transformAttrs(s.transform), ...paintAttrs(s.paint) }
 }
 function applyBase(
   at: Attrs,
-): Pick<Shape, 'id' | 'clip' | 'mask' | 'transform' | 'paint' | 'material' | 'elevation' | 'jitter'> {
-  const b: Pick<Shape, 'id' | 'clip' | 'mask' | 'transform' | 'paint' | 'material' | 'elevation' | 'jitter'> = {}
+): Pick<Shape, 'id' | 'clip' | 'mask' | 'transform' | 'paint' | 'material' | 'elevation' | 'jitter' | 'snap' | 'snapTo'> {
+  const b: Pick<Shape, 'id' | 'clip' | 'mask' | 'transform' | 'paint' | 'material' | 'elevation' | 'jitter' | 'snap' | 'snapTo'> = {}
   if (at.id != null) b.id = at.id
   if (at.clip != null) b.clip = at.clip
   if (at.mask != null) b.mask = at.mask
   if (at.material != null) b.material = at.material as MaterialPreset
   if (at.elevation != null) b.elevation = Number(at.elevation)
+  if (at.snap != null) b.snap = at.snap
+  if (at.snapTo != null) b.snapTo = at.snapTo as Shape['snapTo']
   const j = parseJitter(at)
   if (j) b.jitter = j
   const t = parseTransform(at)
@@ -329,6 +337,15 @@ function emitDef(w: Writer, d: Def): void {
       emitShape(w, d.shape)
       w.close(tag)
       return
+    case 'grid': {
+      // Optional scalars emitted only when present (absent → round-trip absent).
+      const a: Record<string, string> = { id: d.id }
+      if (d.divisions != null) a.divisions = num(d.divisions)
+      if (d.golden != null) a.golden = String(d.golden)
+      if (d.extent != null) a.extent = num(d.extent)
+      w.leaf(tag, a)
+      return
+    }
   }
 }
 function stopAttrs(s: GradientStop): Record<string, string> {
@@ -353,6 +370,10 @@ function emitConstraint(w: Writer, c: Constraint): void {
       return w.leaf('Align', { a: c.a, b: c.b, edge: c.edge })
     case 'distribute':
       return w.leaf('Distribute', { ids: c.ids.join(','), axis: c.axis })
+    case 'snapGrid':
+      return w.leaf('SnapGrid', { ids: c.ids.join(','), grid: c.grid })
+    case 'goldenRatio':
+      return w.leaf('GoldenRatio', { a: c.a, b: c.b, axis: c.axis })
   }
 }
 
@@ -394,6 +415,25 @@ function emitShape(w: Writer, s: Shape): void {
     case 'path':
       w.open(tag, base)
       for (const cmd of s.commands) emitPathCmd(w, cmd)
+      w.close(tag)
+      return
+    case 'boolean':
+      w.open(tag, {
+        op: s.op,
+        ...(s.flattenTol != null ? { flattenTol: num(s.flattenTol) } : {}),
+        ...base,
+      })
+      for (const c of s.children) emitShape(w, c)
+      w.close(tag)
+      return
+    case 'offset':
+      w.open(tag, {
+        by: num(s.by),
+        ...(s.join != null ? { join: s.join } : {}),
+        ...(s.flattenTol != null ? { flattenTol: num(s.flattenTol) } : {}),
+        ...base,
+      })
+      emitShape(w, s.child)
       w.close(tag)
       return
     case 'text':
@@ -557,6 +597,13 @@ function parseDef(node: PoNode): Def {
       if (!child) throw new XmlError(`<${tag} id="${at.id}"> needs exactly one child shape`)
       return { kind, id: at.id ?? '', shape: parseShape(child) }
     }
+    case 'grid': {
+      const def: Extract<Def, { kind: 'grid' }> = { kind, id: at.id ?? '' }
+      if (at.divisions != null) def.divisions = Number(at.divisions)
+      if (at.golden != null) def.golden = at.golden === 'true'
+      if (at.extent != null) def.extent = Number(at.extent)
+      return def
+    }
   }
 }
 function parseStops(node: PoNode): GradientStop[] {
@@ -589,6 +636,10 @@ function parseConstraint(node: PoNode): Constraint {
       return { kind: 'align', a: at.a ?? '', b: at.b ?? '', edge: (at.edge ?? 'cx') as 'left' | 'right' | 'top' | 'bottom' | 'cx' | 'cy' }
     case 'Distribute':
       return { kind: 'distribute', ids: splitIds(at.ids), axis: (at.axis ?? 'x') as 'x' | 'y' }
+    case 'SnapGrid':
+      return { kind: 'snapGrid', ids: splitIds(at.ids), grid: at.grid ?? '' }
+    case 'GoldenRatio':
+      return { kind: 'goldenRatio', a: at.a ?? '', b: at.b ?? '', axis: (at.axis ?? 'r') as 'x' | 'y' | 'r' }
     default:
       throw new XmlError(`unknown constraint <${tagOf(node)}>`)
   }
@@ -631,6 +682,26 @@ function parseShape(node: PoNode): Shape {
       return { kind, ...base, points: parsePoints(at.points) }
     case 'path':
       return { kind, ...base, commands: childrenOf(node).map(parsePathCmd) }
+    case 'boolean':
+      return {
+        kind,
+        ...base,
+        op: (at.op ?? 'union') as BooleanOp,
+        children: childrenOf(node).map(parseShape),
+        ...(at.flattenTol != null ? { flattenTol: Number(at.flattenTol) } : {}),
+      }
+    case 'offset': {
+      const child = childrenOf(node)[0]
+      if (!child) throw new XmlError('<Offset> needs exactly one child shape')
+      return {
+        kind,
+        ...base,
+        by: Number(at.by),
+        child: parseShape(child),
+        ...(at.join != null ? { join: at.join as 'round' | 'miter' | 'bevel' } : {}),
+        ...(at.flattenTol != null ? { flattenTol: Number(at.flattenTol) } : {}),
+      }
+    }
     case 'text':
       return {
         kind,
