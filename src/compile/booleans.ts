@@ -17,6 +17,7 @@
 
 import type { BooleanOp, PathCmd, Shape, Vec2 } from '../ir/types'
 import { type Mat, apply, mul, rotate, scale, translate } from '../coords/mat'
+import { cosets, latticeBasis, type WallpaperGroup, type Cell } from '../coords/wallpaper'
 // polygon-clipping ships TWO builds with DIFFERENT export shapes: the CJS `main`
 // (dist/polygon-clipping.cjs.js, used by Node/vitest) has top-level named exports, while the ESM
 // `module` (dist/polygon-clipping.esm.js, which vite resolves for the browser — both the dev esbuild
@@ -360,10 +361,34 @@ function symmetryMats(op: Extract<Shape, { kind: 'symmetry' }>['symmetry']): Mat
       }
       return out
     }
+    case 'wallpaper': {
+      // Use the SHARED table (coords/wallpaper) — NOT a local copy — so a wallpaper child under a
+      // boolean lowers all its copies instead of the old [IDENT] single-copy fallback (I5).
+      const { v1, v2 } = latticeBasis(s.group as WallpaperGroup, s.cell as Cell)
+      const P = cosets(s.group as WallpaperGroup, v1, v2)
+      let rows = Math.max(1, Math.floor(s.rows as number))
+      let cols = Math.max(1, Math.floor(s.cols as number))
+      while (rows * cols * P.length > MAX_WALLPAPER_INSTANCES && (rows > 1 || cols > 1)) {
+        if (cols >= rows) cols--
+        else rows--
+      }
+      const out: Mat[] = []
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const ix = c - (cols - 1) / 2
+          const iy = r - (rows - 1) / 2
+          const cx = v1.x * ix + v2.x * iy
+          const cy = v1.y * ix + v2.y * iy
+          for (const g of P) out.push(mul(translate(cx, cy), g))
+        }
+      }
+      return out
+    }
     default:
       return [[1, 0, 0, 1, 0, 0]]
   }
 }
+const MAX_WALLPAPER_INSTANCES = 2000
 
 /**
  * Lower ANY shape (including containers) to a `polygon-clipping` MultiPolygon
