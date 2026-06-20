@@ -30,6 +30,10 @@ function mapShapeColors(shape: Shape, fn: (c: Color) => Color): Shape {
   }
   if (s.kind === 'group') s.children = s.children.map((c) => mapShapeColors(c, fn))
   if (s.kind === 'symmetry') s.child = mapShapeColors(s.child, fn)
+  // Recurse into construction children too, so dark/mono/favicon variants recolor a boolean's
+  // operands / an offset's or extrude's child (e.g. an extrude whose base color lives on its child).
+  if (s.kind === 'boolean') s.children = s.children.map((c) => mapShapeColors(c, fn))
+  if (s.kind === 'offset' || s.kind === 'extrude') s.child = mapShapeColors(s.child, fn)
   return s
 }
 
