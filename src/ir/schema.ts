@@ -5,6 +5,7 @@
 import { z } from 'zod'
 import { zodToJsonSchema } from 'zod-to-json-schema'
 import type { Document } from './types'
+import { WALLPAPER_GROUPS } from '../coords/wallpaper'
 
 const Vec2 = z.object({ x: z.number(), y: z.number() })
 
@@ -67,6 +68,13 @@ const SymmetryOp = z.discriminatedUnion('op', [
   z.object({ op: z.literal('radial'), count: z.number().int().min(1), around: Vec2.optional() }),
   z.object({ op: z.literal('repeat'), count: z.number().int().min(1), step: Vec2 }),
   z.object({ op: z.literal('array'), rows: z.number().int().min(1), cols: z.number().int().min(1), step: Vec2 }),
+  z.object({
+    op: z.literal('wallpaper'),
+    group: z.enum(WALLPAPER_GROUPS as unknown as [string, ...string[]]),
+    cell: z.object({ a: Vec2, b: Vec2 }),
+    rows: z.number().int().min(1),
+    cols: z.number().int().min(1),
+  }),
 ])
 
 const Ease = z.enum(['linear', 'easeIn', 'easeOut', 'easeInOut'])
