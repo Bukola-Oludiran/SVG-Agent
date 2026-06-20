@@ -282,4 +282,74 @@ describe('conicGradient wedge-fan (Slice 5)', () => {
     const { svg: svgExplicit } = compileToSvg(doc)
     expect(countWedgePaths(svgExplicit)).toBe(0)
   })
+
+  // Fix 4: ConicStop.angle is honored — a stop carrying an explicit angle is placed
+  // at that angular fraction, not at its `offset`, so it visibly changes the fan.
+  it('C-STOP-ANGLE-HONORED: per-stop angle re-places the color (vs offset-only)', () => {
+    const mk = (useAngle: boolean): Document => ({
+      size: 64,
+      defs: [
+        {
+          kind: 'conicGradient',
+          id: 'fan',
+          center: { x: 0.5, y: 0.5 },
+          fromAngleDeg: 0,
+          segments: 48,
+          stops: [
+            { offset: 0, color: { kind: 'hex', value: '#ff3030' } },
+            // Same color/offset both ways, but with angle it lands at 270° (0.75),
+            // not at its offset 0.5 — so the green band moves three-quarters round.
+            { offset: 0.5, color: { kind: 'hex', value: '#30ff30' }, ...(useAngle ? { angle: 270 } : {}) },
+            { offset: 1, color: { kind: 'hex', value: '#ff3030' } },
+          ],
+        },
+      ],
+      root: {
+        kind: 'group',
+        children: [
+          { kind: 'circle', id: 'disc', center: { x: 0, y: 0 }, r: 0.85, paint: { fill: { kind: 'url', id: 'fan' } } },
+        ],
+      },
+    })
+    const offsetOnly = compileToSvg(mk(false)).svg
+    const angled = compileToSvg(mk(true)).svg
+    // The angle re-placement produces different wedge colors → different SVG.
+    expect(angled).not.toBe(offsetOnly)
+    // Both still render a real angular fan (not flat/broken).
+    expect(analyze(angled, 128).distinct).toBeGreaterThanOrEqual(3)
+  })
+
+  // Fix 5: conic.center is honored — an off-center conic offsets the fan origin
+  // (the wedge apex), so it renders off-center vs a centered conic.
+  it('C-CENTER-HONORED: off-center conic.center shifts the fan origin', () => {
+    const mk = (center: { x: number; y: number }): Document => ({
+      size: 64,
+      defs: [
+        {
+          kind: 'conicGradient',
+          id: 'fan',
+          center,
+          fromAngleDeg: 0,
+          segments: 12,
+          stops: [
+            { offset: 0, color: { kind: 'hex', value: '#111111' } },
+            { offset: 1, color: { kind: 'hex', value: '#eeeeee' } },
+          ],
+        },
+      ],
+      root: {
+        kind: 'group',
+        children: [
+          { kind: 'circle', id: 'disc', center: { x: 0, y: 0 }, r: 0.8, paint: { fill: { kind: 'url', id: 'fan' } } },
+        ],
+      },
+    })
+    const centered = compileToSvg(mk({ x: 0.5, y: 0.5 })).svg
+    const offset = compileToSvg(mk({ x: 0.7, y: 0.3 })).svg
+    // The fan apex (wedge M command) moves → the SVG geometry differs.
+    expect(offset).not.toBe(centered)
+    // Centered fan still clipped to the host and renders the same as before this fix.
+    expect(countWedgePaths(centered)).toBe(12)
+    expect(countWedgePaths(offset)).toBe(12)
+  })
 })
