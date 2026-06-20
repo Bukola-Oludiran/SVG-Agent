@@ -636,9 +636,10 @@ function lowerExtrude(
       warnings.push(`extrude '${node.id ?? '<anon>'}' child contributed no geometry, unsupported in v1`)
       return null
     }
-    // Base color: prefer the node's fill, else the child's (so painting either works); the canonical
-    // resolver handles hex/hsl→hex/palette-ref; only none/url/unparseable fall back to a neutral gray.
-    const css = colorToCss(node.paint?.fill ?? findFill(node.child), palette, warnings)
+    // Base color: findFill encodes the node-then-child preference AND skips `none`, so an explicit
+    // none on the node still falls through to the child's color. colorToCss then resolves
+    // hex/hsl→hex/palette-ref; only none/url/unparseable fall back to a neutral mid-gray.
+    const css = colorToCss(findFill(node), palette, warnings)
     const base = css != null && css !== 'none' && !css.startsWith('url(') && oklchLightness(css) != null ? css : '#888888'
 
     const light: GlobalLight = {
@@ -652,24 +653,20 @@ function lowerExtrude(
     const dLTop = EXTRUDE_TOP_LIGHTEN * I * (0.5 + 0.5 * elevAtten)
 
     const children: Shape[] = []
-    // [0] dark base band (AA-crack backstop) — bottom-most; sinks any node.elevation.
-    let elevationSink: Shape | null = null
-    if (geo.band.length > 0) {
-      const band = facePath(ringsToCommands(geo.band), shade(base, EXTRUDE_BAND_DARKEN))
-      children.push(band)
-      elevationSink = band
-    }
-    // [1..k] per-edge Lambert-shaded side walls — monotonic in n·L (lit walls lighter).
+    // [0] dark base band (AA-crack backstop), painted first.
+    if (geo.band.length > 0) children.push(facePath(ringsToCommands(geo.band), shade(base, EXTRUDE_BAND_DARKEN)))
+    // [1..k] per-edge Lambert-shaded side walls. geo.facets is pre-ordered far→near by the kernel so
+    // concave overlapping walls stack right; shade is monotonic in n·L (walls facing the light lighter).
     for (const f of geo.facets) {
       const dot = Math.max(-1, Math.min(1, f.n[0] * L.ux + f.n[1] * L.uy))
       const dL = Math.max(EXTRUDE_SIDE_FLOOR, Math.min(EXTRUDE_SIDE_CEIL, EXTRUDE_SIDE_DARKEN + EXTRUDE_LAMBERT_GAIN * I * dot))
       children.push(facePath(ringsToCommands([f.ring]), shade(base, dL)))
     }
     // [last] top face — the bright near face, painted over everything.
-    const top = facePath(ringsToCommands(geo.top), shade(base, dLTop))
-    children.push(top)
-    if (elevationSink == null) elevationSink = top
-    if (node.elevation != null) elevationSink.elevation = node.elevation
+    children.push(facePath(ringsToCommands(geo.top), shade(base, dLTop)))
+    // NOTE: node.elevation is intentionally NOT consumed — elevation is inert without a `material`
+    // (applyMaterials processes only material-bearing shapes) codebase-wide, and extrude faces carry
+    // none by design (avoiding double-shading). The field still round-trips on the node.
 
     return {
       kind: 'group',
