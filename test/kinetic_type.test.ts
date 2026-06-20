@@ -66,6 +66,17 @@ describe('entrance animations', () => {
     expect(svg).toMatch(/<animateTransform attributeName="transform" type="translate" additive="sum" values="-0.5 0;0 0"/)
   })
 
+  it('slideIn on a <text> negates from.y (the text y-counterflip would otherwise reverse the slide)', () => {
+    const rectSvg = svgOf([
+      { kind: 'rect', center: { x: 0, y: 0 }, width: 0.4, height: 0.4, paint: { fill: { kind: 'hex', value: '#fff' } }, animate: [{ kind: 'slideIn', dur: 1, from: { x: 0, y: 0.3 } }] },
+    ])
+    const textSvg = svgOf([
+      { kind: 'text', at: { x: 0, y: 0 }, content: 'Hi', fontSize: 0.2, paint: { fill: { kind: 'hex', value: '#fff' } }, animate: [{ kind: 'slideIn', dur: 1, from: { x: 0, y: 0.3 } }] },
+    ])
+    expect(rectSvg).toContain('values="0 0.3;0 0"') // non-text: y as authored
+    expect(textSvg).toContain('values="0 -0.3;0 0"') // text: y negated to read in the same y-up space
+  })
+
   it('a delayed loop animation emits begin + repeatCount=indefinite', () => {
     const svg = svgOf([
       { kind: 'circle', center: { x: 0, y: 0 }, r: 0.3, paint: { fill: { kind: 'hex', value: '#fff' } }, animate: [{ kind: 'fadeIn', dur: 0.5, delay: 0.25, repeat: 'loop' }] },
@@ -96,7 +107,7 @@ describe('kinetic typography', () => {
     expect(svg).toMatch(/<tspan>A<animate attributeName="opacity" values="0;1"/)
   })
 
-  it('kineticText mode:slide adds a per-letter dy drop alongside the fade', () => {
+  it('kineticText mode:slide uses a per-letter additive translate (NOT cumulative dy) and honours from.x', () => {
     const svg = svgOf([
       {
         kind: 'text',
@@ -104,10 +115,40 @@ describe('kinetic typography', () => {
         content: 'Hi',
         fontSize: 0.2,
         paint: { fill: { kind: 'hex', value: '#fff' } },
-        animate: [{ kind: 'kineticText', dur: 0.5, mode: 'slide', perLetterDelay: 0.08, from: { x: 0, y: -0.05 } }],
+        animate: [{ kind: 'kineticText', dur: 0.5, mode: 'slide', perLetterDelay: 0.08, from: { x: 0.1, y: -0.05 } }],
       },
     ])
-    expect(svg).toMatch(/<animate attributeName="dy" values="-0.05;0"/)
+    // translate, not dy (dy chains the running text position → letters would drift). y negated for the
+    // <text> y-flip (-(-0.05)=0.05); from.x carried (0.1).
+    expect(svg).not.toContain('attributeName="dy"')
+    expect(svg).toMatch(/<animateTransform attributeName="transform" type="translate" additive="sum" values="0.1 0.05;0 0"/)
+  })
+
+  it('kineticText composes with a sibling animation instead of dropping it (push, not early-return)', () => {
+    const svg = svgOf([
+      {
+        kind: 'text',
+        at: { x: 0, y: 0 },
+        content: 'Hi',
+        fontSize: 0.2,
+        paint: { fill: { kind: 'hex', value: '#fff' } },
+        animate: [
+          { kind: 'fadeIn', dur: 0.4 },
+          { kind: 'kineticText', dur: 0.5, mode: 'fade', perLetterDelay: 0.1 },
+        ],
+      },
+    ])
+    expect(svg).toMatch(/<tspan/) // per-letter reveal present
+    // the parent-level fadeIn <animate opacity> is NOT dropped — it sits as a direct child of <text>.
+    expect((svg.match(/<animate attributeName="opacity"/g) ?? []).length).toBeGreaterThanOrEqual(3) // fadeIn + 2 letters
+  })
+
+  it('the kinetic <text> renders its <tspan>s INLINE (no whitespace that would spread/offset glyphs)', () => {
+    const svg = svgOf([
+      { kind: 'text', at: { x: 0, y: 0 }, content: 'AB', fontSize: 0.2, paint: { fill: { kind: 'hex', value: '#fff' } }, animate: [{ kind: 'kineticText', dur: 0.5, mode: 'fade', perLetterDelay: 0.1 }] },
+    ])
+    const textRun = svg.slice(svg.indexOf('<text'), svg.indexOf('</text>'))
+    expect(textRun).not.toContain('\n') // the entire <text>…tspans…</text> is on one line
   })
 
   it('kineticText on a non-text shape warns and is ignored', () => {
@@ -142,6 +183,25 @@ describe('additive / poster invariants', () => {
     )
     expect(svg).toContain('</svg>')
     expect(warnings).toHaveLength(0)
+  })
+})
+
+describe('animation on a lowered construction shape', () => {
+  it('a Boolean carrying drawOn applies the draw-on to its lowered path (inheritPath carries animate)', () => {
+    const svg = svgOf([
+      {
+        kind: 'boolean',
+        op: 'subtract',
+        paint: { stroke: { kind: 'hex', value: '#fff' }, strokeWidth: 0.02, fill: { kind: 'none' } },
+        animate: [{ kind: 'drawOn', dur: 1 }],
+        children: [
+          { kind: 'circle', center: { x: 0, y: 0 }, r: 0.4 },
+          { kind: 'circle', center: { x: 0.2, y: 0 }, r: 0.2 },
+        ],
+      },
+    ])
+    expect(svg).toContain('pathLength="1"')
+    expect(svg).toMatch(/<animate attributeName="stroke-dashoffset" values="1;0"/)
   })
 })
 
