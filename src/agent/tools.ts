@@ -28,6 +28,8 @@ function pngToImageContent(svg: string, size: number): { type: 'image'; data: st
 export interface ToolOptions {
   /** Whether the active model can see images (drives whether render returns a PNG). */
   vision: boolean
+  /** Authoring mode — logo (golden-ring guides) or illustration (light overlay, Slice 7). */
+  mode?: 'logo' | 'illustration'
 }
 
 /** Build the agent's tool set over a shared DesignStore. */
