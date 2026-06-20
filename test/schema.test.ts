@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { validateDocument, documentJsonSchema } from '../src/ir/schema'
+import { validateDocument, documentJsonSchema, DocumentFlatSchema } from '../src/ir/schema'
 import { compileToSvg } from '../src/compile/resolve'
 import type { Document } from '../src/ir/types'
 
@@ -45,5 +45,44 @@ describe('schema', () => {
     expect(js).toBeTruthy()
     expect(JSON.stringify(js)).toContain('size')
     expect(JSON.stringify(js)).toContain('root')
+  })
+
+  // G-FLAT-PARITY: the new Picasso fields propagate to the flat weak-model schema too.
+  it('the flat schema accepts material + globalLight (shared baseFields mirror)', () => {
+    const res = DocumentFlatSchema.safeParse({
+      size: 512,
+      globalLight: { angleDeg: 75, intensity: 1, elevation: 60 },
+      imperfection: { seed: 7 },
+      root: {
+        kind: 'group',
+        children: [
+          {
+            kind: 'rect',
+            center: { x: 0, y: 0 },
+            width: 1.2,
+            height: 0.8,
+            material: 'matte-plastic',
+            elevation: 3,
+            jitter: { rotationDeg: 8, offset: 0.01, peelCorner: 'tr' },
+          },
+        ],
+      },
+    })
+    expect(res.success).toBe(true)
+  })
+
+  // G-FIELD-PRESENT: material survives validation because it is a known key in baseFields
+  // (zod's default .object() strips unknown keys — this guards the schema addition itself).
+  it('keeps material on a shape through validateDocument', () => {
+    const doc: Document = {
+      size: 512,
+      root: {
+        kind: 'group',
+        children: [{ kind: 'rect', center: { x: 0, y: 0 }, width: 1, height: 1, material: 'matte-plastic' }],
+      },
+    }
+    const res = validateDocument(doc)
+    expect(res.ok).toBe(true)
+    expect((res.doc!.root.children[0] as { material?: string }).material).toBe('matte-plastic')
   })
 })

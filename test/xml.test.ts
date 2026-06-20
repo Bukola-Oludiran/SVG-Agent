@@ -56,6 +56,9 @@ const fixture: Document = {
         center: { x: 0, y: 0 },
         r: 0.6,
         mask: 'biteMask',
+        material: 'matte-plastic',
+        elevation: 3,
+        jitter: { rotationDeg: 8, offset: 0.01, peelCorner: 'tr' },
         paint: { fill: { kind: 'ref', ref: 'moon' }, filter: ['bev', 'sh'] },
       },
       {
@@ -113,6 +116,8 @@ const fixture: Document = {
     { kind: 'align', a: 'crescent', b: 'moon', edge: 'cx' },
     { kind: 'distribute', ids: ['moon', 'star'], axis: 'x' },
   ],
+  globalLight: { angleDeg: 75, intensity: 1, elevation: 60 },
+  imperfection: { seed: 7 },
 }
 
 describe('xml codec', () => {
@@ -133,6 +138,13 @@ describe('xml codec', () => {
     expect(xml).toContain('mask="biteMask"')
     // a coordinate stays normalized (center-origin), never a pixel value
     expect(xml).toContain('center="0 0"')
+    // illustration material/light layer: flat scalar attrs (no packed mini-language)
+    expect(xml).toContain('globalLight="75 1 60"')
+    expect(xml).toContain('seed="7"')
+    expect(xml).toContain('material="matte-plastic"')
+    expect(xml).toContain('jitterRot="8"')
+    expect(xml).toContain('jitterOff="0.01"')
+    expect(xml).toContain('jitterPeel="tr"')
   })
 
   it('the parsed doc passes zod and compiles to SVG with the new features wired', () => {
