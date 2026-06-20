@@ -303,6 +303,7 @@ function baseRings(shape: Shape, tol: number): number[][][] {
     case 'group':
     case 'symmetry':
     case 'boolean':
+    case 'offset':
       // Containers/constructions are lowered by lowerToRings (recurse into
       // children); shapeToRings handles only non-container leaves.
       return []
@@ -401,6 +402,12 @@ function lowerToRingsUntransformed(shape: Shape, tol: number): MultiPolygon {
     }
     case 'boolean':
       return foldBoolean(shape.op, shape.children, shape.flattenTol ?? tol)
+    case 'offset': {
+      // Nested offset (e.g. offset INSIDE a boolean operand): lower the child,
+      // offset + heal. May throw — the caller's per-node try/catch guards.
+      const childMp = lowerToRings(shape.child, shape.flattenTol ?? tol)
+      return offsetMultiPolygon(childMp, shape.by, shape.join ?? 'round')
+    }
     default:
       // Non-container leaf: a single Polygon (outer + holes).
       return asMultiPolygon(baseRings(shape, tol))
@@ -431,6 +438,164 @@ export function foldBoolean(op: BooleanOp, children: Shape[], tol: number): Mult
     case 'exclude':
       return rest.length === 0 ? first : xor(first, ...rest)
   }
+}
+
+// ---- path offset / inset (Slice C) ---------------------------------------
+//
+// In-house robust polygon offset (no paperjs-offset → no paper/jsdom import):
+// offset each edge of an already-flattened contour outward by `delta` along its
+// outward normal, build the offset corner per `join`, then UNION the result with
+// itself via polygon-clipping to heal convex-corner overlaps and drop inverted
+// concave loops (the standard robust-offset trick). Deterministic: a round join
+// inserts a FIXED segment count per corner; no RNG; no doc.size dependence.
+//
+// The self-union is a polygon-clipping call and may throw — the caller wraps the
+// WHOLE offset (this function included) in the per-node try/catch (§3).
+
+/** Number of arc segments for a round join over a quarter turn — a fixed, deterministic count. */
+const OFFSET_ROUND_SEGS = 8
+
+/** True if the ring winds CCW in y-up space (positive signed area). */
+function isCCW(ring: number[][]): boolean {
+  return signedArea(ring) >= 0
+}
+
+/** Outward unit normal of edge a→b for a CCW ring (right-hand side in y-up). */
+function edgeNormal(a: number[], b: number[]): [number, number] {
+  const dx = b[0]! - a[0]!
+  const dy = b[1]! - a[1]!
+  const len = Math.hypot(dx, dy)
+  if (len < 1e-12) return [0, 0]
+  // For a CCW ring the outward normal is (dy, -dx) normalized.
+  return [dy / len, -dx / len]
+}
+
+/**
+ * Offset a single closed ring outward by `delta` (may be negative). Returns one
+ * raw ring (NOT yet healed). `join` controls how consecutive offset edges meet at
+ * a convex corner. The ring is normalized to CCW first so normals point outward;
+ * the result keeps that CCW winding (the self-union later re-orients as needed).
+ */
+function offsetRing(ringIn: number[][], delta: number, join: 'round' | 'miter' | 'bevel'): number[][] {
+  const ring = isCCW(ringIn) ? ringIn : reverse(ringIn)
+  const n = ring.length
+  if (n < 3) return []
+  const out: number[][] = []
+  for (let i = 0; i < n; i++) {
+    const prev = ring[(i - 1 + n) % n]!
+    const cur = ring[i]!
+    const next = ring[(i + 1) % n]!
+    const nIn = edgeNormal(prev, cur) // normal of incoming edge
+    const nOut = edgeNormal(cur, next) // normal of outgoing edge
+    // Offset endpoints of the two edges at this vertex.
+    const pIn: [number, number] = [cur[0]! + nIn[0]! * delta, cur[1]! + nIn[1]! * delta]
+    const pOut: [number, number] = [cur[0]! + nOut[0]! * delta, cur[1]! + nOut[1]! * delta]
+    // cross of (incoming dir) × (outgoing dir) decides convex vs concave.
+    const inDir = [cur[0]! - prev[0]!, cur[1]! - prev[1]!]
+    const outDir = [next[0]! - cur[0]!, next[1]! - cur[1]!]
+    const cross = inDir[0]! * outDir[1]! - inDir[1]! * outDir[0]!
+    const convex = delta >= 0 ? cross > 0 : cross < 0
+    if (!convex) {
+      // Concave (for this sign): emit both points; the self-union heals the loop.
+      out.push(pIn, pOut)
+      continue
+    }
+    switch (join) {
+      case 'bevel':
+        out.push(pIn, pOut)
+        break
+      case 'miter': {
+        // Intersect the two offset edges' supporting lines at the miter point.
+        const m = lineIntersect(prev, cur, nIn, delta, cur, next, nOut, delta)
+        if (m) out.push(m)
+        else out.push(pIn, pOut)
+        break
+      }
+      case 'round': {
+        // Arc from pIn to pOut around `cur` with radius |delta|, fixed seg count.
+        out.push(pIn)
+        const a0 = Math.atan2(pIn[1]! - cur[1]!, pIn[0]! - cur[0]!)
+        const a1 = Math.atan2(pOut[1]! - cur[1]!, pOut[0]! - cur[0]!)
+        // Walk the short arc in the correct direction (outset CCW, inset CW).
+        let sweep = a1 - a0
+        while (sweep <= -Math.PI) sweep += 2 * Math.PI
+        while (sweep > Math.PI) sweep -= 2 * Math.PI
+        const segs = Math.max(1, Math.round((Math.abs(sweep) / (Math.PI / 2)) * OFFSET_ROUND_SEGS))
+        const rad = Math.abs(delta)
+        for (let k = 1; k < segs; k++) {
+          const a = a0 + (sweep * k) / segs
+          out.push([cur[0]! + rad * Math.cos(a), cur[1]! + rad * Math.sin(a)])
+        }
+        out.push(pOut)
+        break
+      }
+    }
+  }
+  return out
+}
+
+/** Intersection of the two offset-edge supporting lines at a miter corner. */
+function lineIntersect(
+  p0: number[],
+  p1: number[],
+  n0: [number, number],
+  d0: number,
+  q0: number[],
+  q1: number[],
+  n1: [number, number],
+  d1: number,
+): [number, number] | null {
+  // Line A: through p0+n0*d0 along (p1-p0). Line B: through q0+n1*d1 along (q1-q0).
+  const ax = p0[0]! + n0[0]! * d0
+  const ay = p0[1]! + n0[1]! * d0
+  const adx = p1[0]! - p0[0]!
+  const ady = p1[1]! - p0[1]!
+  const bx = q0[0]! + n1[0]! * d1
+  const by = q0[1]! + n1[1]! * d1
+  const bdx = q1[0]! - q0[0]!
+  const bdy = q1[1]! - q0[1]!
+  const denom = adx * bdy - ady * bdx
+  if (Math.abs(denom) < 1e-12) return null
+  const t = ((bx - ax) * bdy - (by - ay) * bdx) / denom
+  return [ax + adx * t, ay + ady * t]
+}
+
+/**
+ * Robust offset of a whole MultiPolygon by `delta` (+ outset / − inset). Each ring
+ * (outer and hole) is offset, then the whole lot is healed via a self-union so
+ * overlapping convex corners merge and inverted concave loops vanish. May throw
+ * (the union call) — caller guards. Holes are offset with the opposite sign so a
+ * positive `delta` grows the solid (outer out, holes in).
+ */
+export function offsetMultiPolygon(
+  mp: MultiPolygon,
+  delta: number,
+  join: 'round' | 'miter' | 'bevel',
+): MultiPolygon {
+  if (mp.length === 0 || delta === 0) return mp
+  const offsetPolys: MultiPolygon = []
+  for (const poly of mp) {
+    const newPoly: number[][][] = []
+    for (let r = 0; r < poly.length; r++) {
+      const ring = poly[r]!
+      // Outer (r===0) grows with +delta; holes (r>0) shrink the solid → −delta.
+      const d = r === 0 ? delta : -delta
+      const off = offsetRing(ring, d, join)
+      if (off.length < 3) continue
+      // Over-inset collapse guard: offsetRing normalizes its input to CCW, so a
+      // healthy offset stays CCW (positive area). When an inset distance exceeds
+      // the local half-width the edges cross and the ring INVERTS (negative area)
+      // — drop it so over-inset vanishes deterministically instead of healing
+      // into a spurious inverted star. (Outsets never invert, so this is a no-op
+      // for delta ≥ 0.)
+      if (d < 0 && signedArea(off) <= 0) continue
+      newPoly.push(off)
+    }
+    if (newPoly.length > 0) offsetPolys.push(newPoly as MultiPolygon[number])
+  }
+  if (offsetPolys.length === 0) return []
+  // Heal: self-union merges overlaps and removes inverted concave loops.
+  return offsetPolys.length === 1 ? union(offsetPolys[0]!) : union(offsetPolys[0]!, ...offsetPolys.slice(1))
 }
 
 /** Flatten a `polygon-clipping` MultiPolygon to a flat list of rings (outer + holes). */
