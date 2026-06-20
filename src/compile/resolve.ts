@@ -857,9 +857,15 @@ export function expandConics(doc: MaterializedDoc, palette: Record<string, Color
 // Determinism rules (the agent re-renders the same IR to self-critique):
 //   - NEVER Math.random — `mulberry32`/`hashId` only.
 //   - Seed EACH shape from `mulberry32(seed ^ hash(stableKey))`, NOT one shared
-//     stream, so adding/removing a later jittered shape never shifts earlier
-//     draws (re-authored IR may reorder siblings). The stable key is the shape
-//     `id`, else its pre-order index (same convention as applyMaterials).
+//     stream, so adding/removing a later jittered shape never shifts earlier draws.
+//   - The stable key is the shape `id`, else its STRUCTURAL PATH from the root
+//     (parent child-indices joined, e.g. `p0.2.1`). A structural path — NOT a flat
+//     pre-order counter — is required because this pass runs AFTER expandConics,
+//     which replaces a conic host (at sibling index i) with a group of N id-less
+//     wedge children (also at index i). A flat counter would let those wedges bump
+//     the index of every LATER id-less shape, coupling its key to the wedge count
+//     and breaking determinism; a structural path is invariant under that nesting
+//     because expansion preserves sibling positions and only adds depth.
 //   - Per `jitter`, consume draws in a FIXED order: rotationDeg → offset → peel.
 //
 // A draw `d` in [0,1) maps to a signed `(2d-1)` in (-1,1] so jitter perturbs in
@@ -955,22 +961,21 @@ export function applyImperfection(doc: MaterializedDoc): MaterializedDoc {
   if (seed == null) return doc
 
   const clone: MaterializedDoc = structuredClone(doc)
-  let idx = 0
-  const walk = (s: Shape): Shape => {
-    // Pre-order: this node's stable key is assigned BEFORE descending, so the
-    // index numbering matches applyMaterials and is independent of jitter.
-    const key = s.id ?? `idx${idx}`
-    idx++
+  // Stable key = shape `id`, else its STRUCTURAL PATH from root (`path` is the chain
+  // of child indices). The path is invariant under expandConics' wedge nesting, so a
+  // jittered id-less shape's key never shifts when an earlier conic expands.
+  const walk = (s: Shape, path: string): Shape => {
+    const key = s.id ?? `p${path}`
     let node = s
     if (node.kind === 'group') {
-      node = { ...node, children: node.children.map(walk) }
+      node = { ...node, children: node.children.map((c, i) => walk(c, `${path}.${i}`)) }
     } else if (node.kind === 'symmetry') {
-      node = { ...node, child: walk(node.child) }
+      node = { ...node, child: walk(node.child, `${path}.c`) }
     }
     return jitterShape(node, key, seed)
   }
 
-  clone.root = { ...clone.root, children: clone.root.children.map(walk) }
+  clone.root = { ...clone.root, children: clone.root.children.map((c, i) => walk(c, String(i))) }
   return clone
 }
 

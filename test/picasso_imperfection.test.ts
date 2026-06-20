@@ -113,6 +113,61 @@ describe('seeded imperfection (Slice 6)', () => {
     expect(colored(svgPeel, 128)).toBeGreaterThan(0)
   })
 
+  // Fix 7: applyImperfection keys id-less shapes by STRUCTURAL PATH, not a flat
+  // pre-order counter. A preceding brushed-metal conic expands into N id-less wedge
+  // children; a flat counter would bump the index of every later id-less jittered
+  // shape, coupling its key (and jitter) to the wedge count and breaking determinism.
+  it('E-CONIC-DETERMINISM: id-less jittered shape is stable with a brushed-metal conic present', () => {
+    // Scene: a brushed-metal disc (expands to a wedge-fan of id-less paths) followed
+    // by an ID-LESS jittered rect. The rect carries no id, so it keys on its path.
+    const sceneWithConic = (): Document => ({
+      size: 128,
+      imperfection: { seed: 13 },
+      globalLight: { angleDeg: 90 },
+      root: {
+        kind: 'group',
+        children: [
+          // brushed-metal, no explicit fill → applyMaterials assigns a conicGradient
+          // that expandConics turns into many id-less wedge <path>s.
+          { kind: 'circle', id: 'platter', center: { x: -0.3, y: 0 }, r: 0.3, material: 'brushed-metal' },
+          // ID-LESS jittered sibling AFTER the conic host.
+          {
+            kind: 'rect',
+            center: { x: 0.3, y: 0 },
+            width: 0.3,
+            height: 0.3,
+            jitter: { rotationDeg: 6, offset: 0.05 },
+            paint: { fill: { kind: 'hex', value: '#2980b9' } },
+          },
+        ],
+      },
+    })
+    // Same IR rendered twice → byte-identical (the wedge insertion is deterministic
+    // and the id-less rect's path-key is unaffected by it).
+    const a = compileToSvg(sceneWithConic()).svg
+    const b = compileToSvg(structuredClone(sceneWithConic())).svg
+    expect(a).toBe(b)
+
+    // The id-less rect's jitter must be DECOUPLED from the wedge count: removing the
+    // conic material (so no wedges are inserted) leaves the rect at the same sibling
+    // path, so its emitted jitter transform is identical either way.
+    const transformOfBlueRect = (svg: string): string => {
+      // The blue rect is the only element with fill #2980b9 (or its url-free rect).
+      const m = svg.match(/<rect[^>]*fill="#2980b9"[^>]*transform="([^"]*)"/)
+        ?? svg.match(/transform="([^"]*)"[^>]*fill="#2980b9"/)
+      return m?.[1] ?? ''
+    }
+    const noConic = structuredClone(sceneWithConic())
+    // Drop the material so the first child stays a plain circle (no wedge expansion),
+    // keeping the blue rect at the SAME structural path (sibling index 1).
+    delete (noConic.root.children[0] as Shape & { material?: unknown }).material
+    const svgNoConic = compileToSvg(noConic).svg
+    const tWith = transformOfBlueRect(a)
+    const tWithout = transformOfBlueRect(svgNoConic)
+    expect(tWith).not.toBe('') // jitter actually moved it
+    expect(tWith).toBe(tWithout) // and is independent of the inserted wedges
+  })
+
   it('Math.random grep guard: src/ never uses Math.random', () => {
     const offenders: string[] = []
     const walk = (dir: string): void => {
