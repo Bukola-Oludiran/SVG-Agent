@@ -15,13 +15,17 @@ import type {
   Constraint,
   Def,
   Document,
+  GlobalLight,
   GradientStop,
+  Jitter,
+  MaterialPreset,
   Paint,
   Shape,
   SymmetryOp,
   Transform,
   Vec2,
 } from '../ir/types'
+import { lerpOklch, shade } from './color'
 import {
   IDENT,
   type Mat,
@@ -35,8 +39,9 @@ import {
   toSvgMatrix,
   translate,
 } from '../coords/mat'
-import { npMatrix } from '../coords/space'
+import { npMatrix, ring } from '../coords/space'
 import { commandsToD } from './path'
+import { hashId, mulberry32 } from './prng'
 import type { ResolvedDoc, SvgEl } from './svg'
 
 const identityConv = (p: Vec2): Vec2 => p
@@ -276,6 +281,704 @@ function applyConstraint(
   }
 }
 
+// ---- materials (Slice 3: applyMaterials keystone pass) -------------------
+//
+// A pure, table-driven pass that walks shapes in stable pre-order by id and,
+// for each shape carrying a `material`, derives every gradient/bevel/shadow Def
+// the skeuomorphic look needs — the model never authors filter primitives.
+//
+// Determinism: returns a structuredClone; the live IR is NEVER mutated (the
+// agent re-renders to self-critique, so the same IR must reproduce the same SVG).
+// Def ids are derived from `shape.id` (or a synthesized pre-order index), never
+// random. Merge-not-overwrite: an explicit author fill/filter always wins.
+//
+// The SINGLE y-flip site (invariant 6): authoring light is y-up CCW; the resolved
+// filter coordinate space is y-down (it lives inside the outer npMatrix group).
+// `toFilterDir` flips y EXACTLY ONCE when deriving any direction from globalLight.
+
+/**
+ * A resolver-INTERNAL Def kind. `specularLighting` is never authored by the
+ * model (so it does NOT live in the IR `Def` union or the zod schema); it is
+ * synthesized inside `applyMaterials` and consumed only by `defEl`. We widen the
+ * local defs space to this supertype so it stays type-safe end-to-end.
+ */
+type MatDef =
+  | Def
+  | { kind: 'specularLighting'; id: string; azimuth: number; elevation: number; specularConstant: number }
+
+const DEFAULT_LIGHT: Required<GlobalLight> = { angleDeg: 90, intensity: 1, elevation: 45 }
+
+/** Unit light vector in authoring (y-up) space. */
+function lightDir(l: GlobalLight): { ux: number; uy: number } {
+  const t = (l.angleDeg * Math.PI) / 180
+  return { ux: Math.cos(t), uy: Math.sin(t) }
+}
+
+/** The ONLY y-flip: authoring y-up → resolved filter y-down (flip y once). */
+function toFilterDir(d: { ux: number; uy: number }): { dx: number; dy: number } {
+  return { dx: d.ux, dy: -d.uy }
+}
+
+/** Extract a base hex color from a paint fill, else a neutral default. */
+function baseColorOf(paint: Paint | undefined): string {
+  const f = paint?.fill
+  if (f && f.kind === 'hex') return f.value
+  return '#888888'
+}
+
+interface MaterialCtx {
+  id: string
+  light: Required<GlobalLight>
+  elevation: number
+  baseColor: string
+}
+
+interface MaterialOutput {
+  /** Fill Def (gradient/conic) to assign if the shape has no explicit fill. */
+  fillDef?: Def
+  /** Bevel Def to prepend to the filter chain. */
+  bevelDef?: Def
+  /** A specular/diffuse lighting Def to prepend (the Lambert/Phong row). */
+  lightingDef?: MatDef
+  /** Drop-shadow Defs (contact-AO + soft cast) to prepend. */
+  shadowDefs?: Def[]
+}
+
+/** Two drop-shadows for an elevated shape: tight contact-AO + soft cast. */
+function elevationShadows(ctx: MaterialCtx, ids: { contact: string; cast: string }): Def[] {
+  const { light, elevation } = ctx
+  // Shadow falls AWAY from the light: negate the light vector, then flip y once.
+  const away = { ux: -lightDir(light).ux, uy: -lightDir(light).uy }
+  const dir = toFilterDir(away)
+  // Keep the cast shadow DIRECTIONAL: offset grows with elevation but the blur stays
+  // well under the offset, so the soft cast lands clearly on the away-from-light side
+  // (the D-SHADOW-FALLS-DOWN tripwire) rather than haloing the whole shape.
+  const dist = 0.04 + 0.02 * elevation
+  const blur = 0.006 + 0.008 * elevation
+  const black: Color = { kind: 'hex', value: '#000000' }
+  return [
+    // Tight contact ambient-occlusion shadow — directional, very small offset/blur.
+    {
+      kind: 'dropShadow',
+      id: ids.contact,
+      dx: dir.dx * 0.012,
+      dy: dir.dy * 0.012,
+      blur: 0.003,
+      color: black,
+    },
+    // Soft cast shadow (offset dominates blur so it stays on the away side).
+    {
+      kind: 'dropShadow',
+      id: ids.cast,
+      dx: dir.dx * dist,
+      dy: dir.dy * dist,
+      blur,
+      color: black,
+    },
+  ]
+}
+
+/** A two-tone bevel Def whose light direction tracks globalLight. The bevel
+ *  highlight/shadow strength is scaled by the scene `globalLight.intensity`
+ *  (default 1.0) so authoring a dimmer light visibly softens the bevel. */
+function bevelFor(ctx: MaterialCtx, id: string, intensity: number): Def {
+  // Light direction tracking globalLight, stored as a Vec2 {x,y} (the IR convention);
+  // defEl reads x/y as the feOffset dx/dy. NOTE the single-y-flip invariant is honored
+  // by the bevel's `out`-extraction itself: defEl offsets SourceAlpha by +dir then
+  // composites operator="out", which places the lit edge on the -dir (i.e. light) side.
+  // That extraction IS the one inversion from authoring y-up to screen, so we pass the
+  // raw y-up lightDir here (a second toFilterDir flip would double-invert — verified by
+  // D-BEVEL-LIT-EDGE: angleDeg=90 must light the TOP edge).
+  const u = lightDir(ctx.light)
+  return {
+    kind: 'bevel',
+    id,
+    widthPx: 3,
+    intensity: intensity * ctx.light.intensity,
+    lightColor: { kind: 'hex', value: shade(ctx.baseColor, 0.12) },
+    darkColor: { kind: 'hex', value: shade(ctx.baseColor, -0.14) },
+    dir: { x: u.ux, y: u.uy },
+  }
+}
+
+/**
+ * The Lambert/Phong row (glossy-screen): a real feSpecularLighting +
+ * feDistantLight Def composited over the source. Delivers the "real SVG-filter
+ * lighting" invariant (Slice 0's feSpecularLighting probe gates it).
+ *
+ * azimuth/elevation are derived from globalLight via the SAME y-flip. SVG
+ * lighting azimuth is measured in the resolved (y-down) filter space, so we use
+ * the flipped direction's atan2.
+ */
+function specularLighting(ctx: MaterialCtx, id: string): MatDef {
+  const dir = toFilterDir(lightDir(ctx.light))
+  const azimuth = (Math.atan2(dir.dy, dir.dx) * 180) / Math.PI
+  const elevation = ctx.light.elevation
+  // Specular response scales with scene light intensity (default 1.0), so a dimmer
+  // globalLight yields a softer highlight in the rendered SVG.
+  const specularConstant = 0.9 * ctx.light.intensity
+  return { kind: 'specularLighting', id, azimuth, elevation, specularConstant }
+}
+
+type MaterialRow = (ctx: MaterialCtx, ids: MaterialIds) => MaterialOutput
+
+interface MaterialIds {
+  fill: string
+  bevel: string
+  lit: string
+  contact: string
+  cast: string
+}
+
+const MATERIAL_TABLE: Record<MaterialPreset, MaterialRow> = {
+  // Soft top-lit linear. The gradient runs bbox `from {0.5,0}→{0.5,1}`; the outer
+  // npMatrix y-flip propagates into objectBoundingBox space (invariant 6), so bbox
+  // fraction 1 renders at the canvas TOP. The bright stop is therefore at offset 1
+  // (= rendered top) and the dark stop at offset 0 (= rendered bottom). This is the
+  // single derived-gradient compensation for the y-flip; it makes a top light
+  // render top-lit (verified by B-BBOX-TOPLIT).
+  'matte-plastic': (ctx, ids) => ({
+    fillDef: {
+      kind: 'linearGradient',
+      id: ids.fill,
+      from: { x: 0.5, y: 0 },
+      to: { x: 0.5, y: 1 },
+      stops: [
+        { offset: 0, color: { kind: 'hex', value: shade(ctx.baseColor, -0.1) } },
+        { offset: 1, color: { kind: 'hex', value: shade(ctx.baseColor, 0.1) } },
+      ],
+    },
+    bevelDef: bevelFor(ctx, ids.bevel, 0.5),
+    shadowDefs: elevationShadows(ctx, ids),
+  }),
+  // Lambert/Phong row: dark base + real feSpecularLighting + thin highlight.
+  'glossy-screen': (ctx, ids) => ({
+    fillDef: {
+      kind: 'linearGradient',
+      id: ids.fill,
+      from: { x: 0.5, y: 0 },
+      to: { x: 0.5, y: 1 },
+      stops: [
+        { offset: 0, color: { kind: 'hex', value: shade(ctx.baseColor, -0.18) } },
+        { offset: 1, color: { kind: 'hex', value: shade(ctx.baseColor, -0.32) } },
+      ],
+    },
+    lightingDef: specularLighting(ctx, ids.lit),
+    shadowDefs: elevationShadows(ctx, ids),
+  }),
+  // Flat, no gradient, soft contact only.
+  'matte-paper': (ctx, ids) => ({
+    shadowDefs: elevationShadows(ctx, ids).slice(0, 1),
+  }),
+  // Soft radial + dark-biased bevel.
+  rubber: (ctx, ids) => ({
+    fillDef: {
+      kind: 'radialGradient',
+      id: ids.fill,
+      center: { x: 0.5, y: 0.4 },
+      r: 0.7,
+      stops: [
+        { offset: 0, color: { kind: 'hex', value: shade(ctx.baseColor, 0.06) } },
+        { offset: 1, color: { kind: 'hex', value: shade(ctx.baseColor, -0.16) } },
+      ],
+    },
+    bevelDef: bevelFor(ctx, ids.bevel, 0.45),
+    shadowDefs: elevationShadows(ctx, ids),
+  }),
+  // Transparent linear (gloss) + radial highlight feel via opacity stops.
+  glass: (ctx, ids) => ({
+    fillDef: {
+      kind: 'linearGradient',
+      id: ids.fill,
+      from: { x: 0.5, y: 0 },
+      to: { x: 0.5, y: 1 },
+      stops: [
+        { offset: 0, color: { kind: 'hex', value: shade(ctx.baseColor, 0.18) }, opacity: 0.55 },
+        { offset: 1, color: { kind: 'hex', value: shade(ctx.baseColor, -0.06) }, opacity: 0.2 },
+      ],
+    },
+    shadowDefs: elevationShadows(ctx, ids),
+  }),
+  // Brushed metal: a conicGradient fill (Slice 5). expandConics materializes it as a
+  // clipped wedge-fan whose angular light/dark banding reads as a turned-metal sheen.
+  // The conic Def's url fill is assigned here in applyMaterials, so it is reachable by
+  // expandConics (which runs immediately after, per the pinned pass order).
+  'brushed-metal': (ctx, ids) => ({
+    fillDef: {
+      kind: 'conicGradient',
+      id: ids.fill,
+      center: { x: 0.5, y: 0.5 },
+      fromAngleDeg: 0,
+      segments: 48,
+      stops: [
+        { offset: 0, color: { kind: 'hex', value: shade(ctx.baseColor, 0.12) } },
+        { offset: 0.25, color: { kind: 'hex', value: shade(ctx.baseColor, -0.1) } },
+        { offset: 0.5, color: { kind: 'hex', value: shade(ctx.baseColor, 0.12) } },
+        { offset: 0.75, color: { kind: 'hex', value: shade(ctx.baseColor, -0.1) } },
+        { offset: 1, color: { kind: 'hex', value: shade(ctx.baseColor, 0.12) } },
+      ],
+    },
+    bevelDef: bevelFor(ctx, ids.bevel, 0.4),
+    shadowDefs: elevationShadows(ctx, ids),
+  }),
+}
+
+/** Pre-order walk over shapes, collecting (shape, stableIndex). */
+function preOrderShapes(root: Shape, out: Shape[]): void {
+  out.push(root)
+  if (root.kind === 'group') root.children.forEach((c) => preOrderShapes(c, out))
+  if (root.kind === 'symmetry') preOrderShapes(root.child, out)
+}
+
+/** A document whose `defs` may carry resolver-internal `MatDef` kinds. */
+export type MaterializedDoc = Omit<Document, 'defs'> & { defs?: MatDef[] }
+export type { MatDef }
+
+/**
+ * Slice 3 keystone: derive every material gradient/bevel/shadow/lighting Def from
+ * declarative `material`/`elevation`/`globalLight` hints. Pure + clone-based.
+ * Exported for property tests (D-RELIGHT) over the derived light-direction signs.
+ */
+export function applyMaterials(doc: Document, _warnings: string[]): MaterializedDoc {
+  // Fast no-op for material-free docs (protects clean-doc warning gates +
+  // keeps logo IR byte-identical — every field is unset).
+  const shapesPre: Shape[] = []
+  preOrderShapes(doc.root, shapesPre)
+  if (!shapesPre.some((s) => s.material)) return doc
+
+  const clone: MaterializedDoc = structuredClone(doc)
+  const light: Required<GlobalLight> = {
+    angleDeg: clone.globalLight?.angleDeg ?? DEFAULT_LIGHT.angleDeg,
+    intensity: clone.globalLight?.intensity ?? DEFAULT_LIGHT.intensity,
+    elevation: clone.globalLight?.elevation ?? DEFAULT_LIGHT.elevation,
+  }
+
+  const shapes: Shape[] = []
+  preOrderShapes(clone.root, shapes)
+
+  const defs: MatDef[] = clone.defs ? [...clone.defs] : []
+  const defIds = new Set(defs.map((d) => d.id))
+  const addDef = (d: MatDef): void => {
+    if (!defIds.has(d.id)) {
+      defs.push(d)
+      defIds.add(d.id)
+    }
+  }
+
+  shapes.forEach((shape, idx) => {
+    if (!shape.material) return
+    const key = shape.id ?? `idx${idx}`
+    const ids: MaterialIds = {
+      fill: `__mat_fill_${key}`,
+      bevel: `__mat_bevel_${key}`,
+      lit: `__mat_lit_${key}`,
+      contact: `__mat_shadow_c_${key}`,
+      cast: `__mat_shadow_${key}`,
+    }
+    const ctx: MaterialCtx = {
+      id: key,
+      light,
+      elevation: shape.elevation ?? 0,
+      baseColor: baseColorOf(shape.paint),
+    }
+    const out = MATERIAL_TABLE[shape.material](ctx, ids)
+
+    const paint: Paint = { ...shape.paint }
+
+    // Merge fill: only if the shape has no explicit fill.
+    if (out.fillDef && paint.fill == null) {
+      addDef(out.fillDef)
+      paint.fill = { kind: 'url', id: out.fillDef.id }
+    }
+
+    // Prepend lighting → bevel → shadow Def ids to the filter chain (only if
+    // absent). Order in the chain: lighting/bevel innermost, shadows outermost.
+    const prepend: string[] = []
+    if (out.lightingDef) {
+      addDef(out.lightingDef)
+      prepend.push(out.lightingDef.id)
+    }
+    if (out.bevelDef) {
+      addDef(out.bevelDef)
+      prepend.push(out.bevelDef.id)
+    }
+    // Shadows only when the shape is actually elevated (elevation > 0).
+    if (out.shadowDefs && (shape.elevation ?? 0) > 0) {
+      for (const sd of out.shadowDefs) {
+        addDef(sd)
+        prepend.push(sd.id)
+      }
+    }
+
+    if (prepend.length) {
+      const existing = paint.filter ?? []
+      // Only prepend ids not already present (explicit author filters win).
+      const toAdd = prepend.filter((id) => !existing.includes(id))
+      paint.filter = [...toAdd, ...existing]
+    }
+
+    shape.paint = paint
+  })
+
+  clone.defs = defs
+  return clone
+}
+
+// ---- conic gradients (Slice 5: expandConics wedge-fan synthesis) ----------
+//
+// SVG has no conic-gradient primitive that resvg renders, so a `conicGradient`
+// Def is not a real <def>: the `expandConics` pass (run AFTER applyMaterials, so
+// the brushed-metal→conic fill assigned in applyMaterials IS reachable, and
+// BEFORE applyImperfection/defEl per the pinned pass order) replaces the host
+// fill with a CLIPPED wedge-fan. When a shape's `fill` is `{kind:'url', id}`
+// referencing a conicGradient, the shape is rewritten into a `group` of N wedge
+// `PathShape`s plus a generated `clipPath` Def (userSpaceOnUse) wrapping the
+// host's original geometry — reusing the exact clipPath mechanism from Slice 3.
+//
+// The consumed conicGradient Defs are removed from `defs` so `defEl` (which has
+// no conicGradient arm) never sees them; the generated clipPaths are added.
+
+/**
+ * Maximum distance from a shape's geometric center to its farthest extent, in
+ * normalized center-origin space. A real radius (NOT a `geomCenter` tweak —
+ * geomCenter returns a center with no extent). Runs BEFORE npMatrix conversion,
+ * consistent with the wedge PathShapes that feed buildShapeEl.
+ */
+export function bboxRadius(host: Shape): number {
+  switch (host.kind) {
+    case 'circle':
+      return host.r
+    case 'ellipse':
+      return Math.max(host.rx, host.ry)
+    case 'rect':
+      return Math.hypot(host.width / 2, host.height / 2)
+    case 'polyline':
+    case 'polygon': {
+      const c = geomCenter(host)
+      return host.points.reduce((m, p) => Math.max(m, Math.hypot(p.x - c.x, p.y - c.y)), 0)
+    }
+    case 'path': {
+      const c = geomCenter(host)
+      const pts = host.commands.flatMap((cmd) => ('to' in cmd ? [cmd.to] : []))
+      return pts.reduce((m, p) => Math.max(m, Math.hypot(p.x - c.x, p.y - c.y)), 0)
+    }
+    case 'group': {
+      const gc = geomCenter(host)
+      return host.children.reduce((m, child) => {
+        const cc = geomCenter(child)
+        return Math.max(m, bboxRadius(child) + Math.hypot(cc.x - gc.x, cc.y - gc.y))
+      }, 0)
+    }
+    case 'symmetry':
+      return bboxRadius(host.child)
+    case 'text':
+    case 'line':
+      // Not a conic host in v1 — a small default so the fan still renders if forced.
+      return 0.1
+  }
+}
+
+/** Resolve a stop color to a CSS string the OKLCH lerp can parse (hex), else a raw fallback. */
+function stopCss(c: Color, palette: Record<string, Color>): string {
+  const css = colorToCss(c, palette, [])
+  return css ?? '#000000'
+}
+
+/** Linear conic color at angular fraction `t` in [0,1] (perceptual OKLCH lerp by stop offset). */
+function conicColorAt(stops: { offset: number; css: string }[], t: number): string {
+  if (stops.length === 0) return '#000000'
+  if (stops.length === 1) return stops[0]!.css
+  // Stops are kept in author order; clamp to the span and lerp between neighbours.
+  if (t <= stops[0]!.offset) return stops[0]!.css
+  const last = stops[stops.length - 1]!
+  if (t >= last.offset) return last.css
+  for (let i = 0; i < stops.length - 1; i++) {
+    const a = stops[i]!
+    const b = stops[i + 1]!
+    if (t >= a.offset && t <= b.offset) {
+      const span = b.offset - a.offset
+      const local = span <= 1e-9 ? 0 : (t - a.offset) / span
+      try {
+        return lerpOklch(a.css, b.css, local)
+      } catch {
+        return local < 0.5 ? a.css : b.css
+      }
+    }
+  }
+  return last.css
+}
+
+type ConicDef = Extract<Def, { kind: 'conicGradient' }>
+
+/** Build the N wedge PathShapes + clipPath Def for one conic-filled host. */
+function buildWedgeFan(host: Shape, conic: ConicDef, palette: Record<string, Color>): { group: Shape; clip: Def } {
+  // HONOR conic.center: offset the fan ORIGIN by (center - {0.5,0.5}) in bbox space.
+  // `center` is in bbox 0..1 (centered = 0.5/0.5); the host bbox spans 2R across each
+  // axis around its geometric center, so a unit of bbox = 2R in normalized space.
+  const geo = geomCenter(host)
+  const R = bboxRadius(host) * 1.05
+  const cx = conic.center?.x ?? 0.5
+  const cy = conic.center?.y ?? 0.5
+  // bbox-fraction → normalized offset from the geometric center (y stays in the same
+  // author convention as the wedge points, which are built around `center`).
+  const center = { x: geo.x + (cx - 0.5) * 2 * R, y: geo.y + (cy - 0.5) * 2 * R }
+  const N = Math.max(1, Math.floor(conic.segments ?? 48))
+  const from = conic.fromAngleDeg ?? 0
+  const key = host.id ?? conic.id
+  const clipId = `__conic_clip_${key}`
+
+  // Pre-resolve stops to parseable CSS. A stop's keying fraction is its `offset`
+  // UNLESS it carries an explicit `angle` (degrees) — then the stop is placed at the
+  // angular fraction ((angle - fromAngleDeg) wrapped into [0,1)). Sort by the
+  // effective fraction so the neighbour-lerp in conicColorAt stays monotonic.
+  const frac = (s: ConicDef['stops'][number]): number =>
+    s.angle != null ? ((((s.angle - from) % 360) + 360) % 360) / 360 : s.offset
+  const stops = conic.stops
+    .map((s) => ({ offset: frac(s), css: stopCss(s.color, palette) }))
+    .sort((a, b) => a.offset - b.offset)
+
+  const wedges: Shape[] = []
+  for (let k = 0; k < N; k++) {
+    const a0 = from + (360 * k) / N
+    const a1 = from + (360 * (k + 1)) / N
+    const p0 = ring(R, a0)
+    const p1 = ring(R, a1)
+    const color = conicColorAt(stops, (k + 0.5) / N)
+    wedges.push({
+      kind: 'path',
+      commands: [
+        { op: 'M', to: { x: center.x, y: center.y } },
+        { op: 'L', to: { x: center.x + p0.x, y: center.y + p0.y } },
+        { op: 'L', to: { x: center.x + p1.x, y: center.y + p1.y } },
+        { op: 'Z' },
+      ],
+      clip: clipId,
+      paint: { fill: { kind: 'hex', value: color } },
+    })
+  }
+
+  // The clip region = a geometry-only copy of the host (transform/paint/clip/material
+  // stripped) so the fan is masked to exactly the host's footprint. Authored in the
+  // SAME local space as the wedges (the group carries the host's transform).
+  const clipShape = geometryOnly(host)
+
+  // The replacement group carries the host's identity + transform + non-fill filters,
+  // so the fan slots into the tree exactly where the host was. The conic url fill is
+  // consumed (replaced by the wedges), but author filters/elevation are preserved.
+  const groupPaint: Paint | undefined = host.paint
+    ? (() => {
+        const { fill: _fill, ...rest } = host.paint
+        return Object.keys(rest).length ? rest : undefined
+      })()
+    : undefined
+  const group: Shape = {
+    kind: 'group',
+    ...(host.id ? { id: host.id } : {}),
+    ...(host.transform ? { transform: host.transform } : {}),
+    ...(groupPaint ? { paint: groupPaint } : {}),
+    children: wedges,
+  }
+
+  return { group, clip: { kind: 'clipPath', id: clipId, shape: clipShape } }
+}
+
+/** A geometry-only copy of a shape (drops transform/paint/clip/mask/material/etc). */
+function geometryOnly(s: Shape): Shape {
+  switch (s.kind) {
+    case 'circle':
+      return { kind: 'circle', center: s.center, r: s.r }
+    case 'ellipse':
+      return { kind: 'ellipse', center: s.center, rx: s.rx, ry: s.ry }
+    case 'rect':
+      return { kind: 'rect', center: s.center, width: s.width, height: s.height, ...(s.rx != null ? { rx: s.rx } : {}) }
+    case 'polyline':
+      return { kind: 'polyline', points: s.points }
+    case 'polygon':
+      return { kind: 'polygon', points: s.points }
+    case 'path':
+      return { kind: 'path', commands: s.commands }
+    case 'line':
+      return { kind: 'line', a: s.a, b: s.b }
+    case 'group':
+      return { kind: 'group', children: s.children.map(geometryOnly) }
+    case 'symmetry':
+      return { kind: 'symmetry', symmetry: s.symmetry, child: geometryOnly(s.child), ...(s.includeOriginal != null ? { includeOriginal: s.includeOriginal } : {}) }
+    case 'text':
+      return { kind: 'text', at: s.at, content: s.content, fontSize: s.fontSize }
+  }
+}
+
+/**
+ * Slice 5: rewrite every shape whose fill references a `conicGradient` into a
+ * clipped wedge-fan. Pure + clone-based (the live IR is never mutated). No-op
+ * (returns the input unchanged) when the doc has no conicGradient Defs.
+ */
+export function expandConics(doc: MaterializedDoc, palette: Record<string, Color>): MaterializedDoc {
+  const conics = new Map<string, ConicDef>()
+  for (const d of doc.defs ?? []) {
+    if (d.kind === 'conicGradient') conics.set(d.id, d)
+  }
+  if (conics.size === 0) return doc
+
+  const clone: MaterializedDoc = structuredClone(doc)
+  const generatedClips: Def[] = []
+
+  const rewrite = (s: Shape): Shape => {
+    // Recurse first so nested conic hosts inside groups/symmetry are handled.
+    let shape = s
+    if (shape.kind === 'group') {
+      shape = { ...shape, children: shape.children.map(rewrite) }
+    } else if (shape.kind === 'symmetry') {
+      shape = { ...shape, child: rewrite(shape.child) }
+    }
+    const fill = shape.paint?.fill
+    if (fill && fill.kind === 'url' && conics.has(fill.id)) {
+      const { group, clip } = buildWedgeFan(shape, conics.get(fill.id)!, palette)
+      generatedClips.push(clip)
+      return group
+    }
+    return shape
+  }
+
+  clone.root = { ...clone.root, children: clone.root.children.map(rewrite) }
+
+  // Drop the consumed conicGradient Defs (defEl has no conic arm) + add the clips.
+  const remaining: MatDef[] = (clone.defs ?? []).filter((d) => d.kind !== 'conicGradient')
+  clone.defs = [...remaining, ...generatedClips]
+  return clone
+}
+
+// ---- seeded imperfection (Slice 6: applyImperfection) ---------------------
+//
+// The LAST resolver pass (after expandConics, per the pinned pass order). Gated
+// on `doc.imperfection?.seed != null` — a total no-op otherwise (protects the
+// clean-doc warning gates + keeps logo IR byte-identical).
+//
+// Determinism rules (the agent re-renders the same IR to self-critique):
+//   - NEVER Math.random — `mulberry32`/`hashId` only.
+//   - Seed EACH shape from `mulberry32(seed ^ hash(stableKey))`, NOT one shared
+//     stream, so adding/removing a later jittered shape never shifts earlier draws.
+//   - The stable key is the shape `id`, else its STRUCTURAL PATH from the root
+//     (parent child-indices joined, e.g. `p0.2.1`). A structural path — NOT a flat
+//     pre-order counter — is required because this pass runs AFTER expandConics,
+//     which replaces a conic host (at sibling index i) with a group of N id-less
+//     wedge children (also at index i). A flat counter would let those wedges bump
+//     the index of every LATER id-less shape, coupling its key to the wedge count
+//     and breaking determinism; a structural path is invariant under that nesting
+//     because expansion preserves sibling positions and only adds depth.
+//   - Per `jitter`, consume draws in a FIXED order: rotationDeg → offset → peel.
+//
+// A draw `d` in [0,1) maps to a signed `(2d-1)` in (-1,1] so jitter perturbs in
+// both directions around the authored geometry.
+
+/** Compose a small jitter rotate/translate into a shape's structured transform. */
+function jitterTransform(t: Transform | undefined, rotDeg: number, dx: number, dy: number): Transform {
+  const base: Transform = { ...t }
+  if (rotDeg !== 0) base.rotate = (base.rotate ?? 0) + rotDeg
+  if (dx !== 0 || dy !== 0) {
+    const tr = base.translate ?? { x: 0, y: 0 }
+    base.translate = { x: tr.x + dx, y: tr.y + dy }
+  }
+  return base
+}
+
+/**
+ * A small lifted-corner `<path>` flap for a `peelCorner` jitter. The flap is a
+ * little triangle anchored at the named corner of the shape's bounding extent
+ * (derived from geomCenter + bboxRadius), tinted lighter so it reads as a peel.
+ */
+function peelPath(host: Shape, corner: NonNullable<Jitter['peelCorner']>): Shape {
+  const c = geomCenter(host)
+  const R = bboxRadius(host)
+  // Corner sign in authoring (y-up) space: 'tr' = (+x,+y), 'bl' = (-x,-y), etc.
+  const sx = corner === 'tr' || corner === 'br' ? 1 : -1
+  const sy = corner === 'tl' || corner === 'tr' ? 1 : -1
+  const cx = c.x + sx * R
+  const cy = c.y + sy * R
+  // A flap ~18% of the radius, folded back toward the shape center.
+  const f = R * 0.18
+  const base = baseColorOf(host.paint)
+  return {
+    kind: 'path',
+    commands: [
+      { op: 'M', to: { x: cx, y: cy } },
+      { op: 'L', to: { x: cx - sx * f, y: cy } },
+      { op: 'L', to: { x: cx - sx * f * 0.6, y: cy - sy * f * 0.6 } },
+      { op: 'L', to: { x: cx, y: cy - sy * f } },
+      { op: 'Z' },
+    ],
+    paint: {
+      fill: { kind: 'hex', value: shade(base, 0.22) },
+      stroke: { kind: 'hex', value: shade(base, -0.2) },
+      strokeWidth: R * 0.01,
+    },
+  }
+}
+
+/** Apply one shape's jitter draws (rotation/offset/peel) in fixed order. */
+function jitterShape(shape: Shape, key: string, seed: number): Shape {
+  const j = shape.jitter
+  if (!j) return shape
+  const rng = mulberry32((seed ^ hashId(key)) >>> 0)
+  // Fixed draw order — consume even when a sub-field is unset so adding one later
+  // never shifts the stream of the others.
+  const rotDraw = rng() // rotationDeg
+  const offDraw = rng() // offset
+  const peelDraw = rng() // peelCorner (consumed last; only affects the flap)
+  void peelDraw
+
+  const rotDeg = j.rotationDeg != null ? (2 * rotDraw - 1) * j.rotationDeg : 0
+  let dx = 0
+  let dy = 0
+  if (j.offset != null) {
+    // The offset draw drives BOTH axes via ring(): a single draw → a direction.
+    const dir = ring(j.offset, (2 * offDraw - 1) * 180)
+    dx = dir.x
+    dy = dir.y
+  }
+
+  let out: Shape = shape
+  if (rotDeg !== 0 || dx !== 0 || dy !== 0) {
+    out = { ...shape, transform: jitterTransform(shape.transform, rotDeg, dx, dy) }
+  }
+
+  if (j.peelCorner) {
+    // The flap is a SIBLING — wrap the (jittered) shape + flap in a group so the
+    // peel sits next to the shape without disturbing other parent children.
+    const flap = peelPath(shape, j.peelCorner)
+    return { kind: 'group', children: [out, flap] }
+  }
+  return out
+}
+
+/**
+ * Slice 6: walk the (already materialized + conic-expanded) tree in stable
+ * pre-order, applying each shape's seeded `jitter`. Pure + clone-based; total
+ * no-op when `doc.imperfection?.seed` is absent.
+ */
+export function applyImperfection(doc: MaterializedDoc): MaterializedDoc {
+  const seed = doc.imperfection?.seed
+  if (seed == null) return doc
+
+  const clone: MaterializedDoc = structuredClone(doc)
+  // Stable key = shape `id`, else its STRUCTURAL PATH from root (`path` is the chain
+  // of child indices). The path is invariant under expandConics' wedge nesting, so a
+  // jittered id-less shape's key never shifts when an earlier conic expands.
+  const walk = (s: Shape, path: string): Shape => {
+    const key = s.id ?? `p${path}`
+    let node = s
+    if (node.kind === 'group') {
+      node = { ...node, children: node.children.map((c, i) => walk(c, `${path}.${i}`)) }
+    } else if (node.kind === 'symmetry') {
+      node = { ...node, child: walk(node.child, `${path}.c`) }
+    }
+    return jitterShape(node, key, seed)
+  }
+
+  clone.root = { ...clone.root, children: clone.root.children.map((c, i) => walk(c, String(i))) }
+  return clone
+}
+
 // ---- defs ----------------------------------------------------------------
 
 function stopEls(stops: GradientStop[], palette: Record<string, Color>, warnings: string[]): SvgEl[] {
@@ -289,7 +992,7 @@ function stopEls(stops: GradientStop[], palette: Record<string, Color>, warnings
   }))
 }
 
-function defEl(d: Def, palette: Record<string, Color>, warnings: string[]): SvgEl {
+function defEl(d: MatDef, palette: Record<string, Color>, warnings: string[], size: number): SvgEl {
   switch (d.kind) {
     case 'linearGradient':
       return {
@@ -316,6 +1019,11 @@ function defEl(d: Def, palette: Record<string, Color>, warnings: string[]): SvgE
         },
         children: stopEls(d.stops, palette, warnings),
       }
+    case 'conicGradient':
+      // A conicGradient is NOT a renderable <def>: expandConics consumes every conic
+      // Def (replacing the host fill with a clipped wedge-fan) BEFORE defEl runs. If
+      // one reaches here, the pinned pass order was violated.
+      throw new Error(`conicGradient "${d.id}" reached defEl — expandConics must run first`)
     case 'dropShadow':
       return {
         tag: 'filter',
@@ -343,6 +1051,49 @@ function defEl(d: Def, palette: Record<string, Color>, warnings: string[]): SvgE
           { tag: 'feComposite', attrs: { in: 'SourceGraphic', in2: 'b', operator: 'over' } },
         ],
       }
+    case 'bevel': {
+      // A correct TWO-TONE inset bevel (light edge + dark edge), NOT a smear.
+      // We deliberately do NOT reuse the innerShadow shape (feComposite operator="over"
+      // = a smear over SourceGraphic); instead we cut a dark edge on the side away from
+      // the light and a light edge on the lit side, each extracted with operator="out".
+      //
+      // Filter user units are normalized INSIDE the outer npMatrix group, so px width is
+      // divided by size/2. `dir` defaults to a fixed down-right (Slice 3's applyMaterials
+      // overrides per-shape direction from globalLight); colors default white/black.
+      const w = (d.widthPx ?? 3) / (size / 2)
+      // Direction is resolved from globalLight (toFilterDir(lightDir)) in applyMaterials,
+      // stored as Vec2 {x,y} in filter y-DOWN space; absent it defaults to a fixed
+      // down-right. The lit edge is offset toward +dir (the light) and the dark edge
+      // toward -dir, so the bevel highlight relights with the scene light (e.g. the
+      // feOffset signs flip at ±180°).
+      const dir = d.dir ? { dx: d.dir.x, dy: d.dir.y } : { dx: Math.SQRT1_2, dy: Math.SQRT1_2 }
+      const intensity = d.intensity ?? 0.6
+      const lightColor = colorToCss(d.lightColor, palette, warnings) ?? '#ffffff'
+      const darkColor = colorToCss(d.darkColor, palette, warnings) ?? '#000000'
+      return {
+        tag: 'filter',
+        attrs: { id: d.id, x: '-20%', y: '-20%', width: '140%', height: '140%' },
+        children: [
+          { tag: 'feOffset', attrs: { in: 'SourceAlpha', dx: fmt(-dir.dx * w, 4), dy: fmt(-dir.dy * w, 4), result: 'o1' } },
+          { tag: 'feComposite', attrs: { in: 'SourceAlpha', in2: 'o1', operator: 'out', result: 'darkEdge' } },
+          { tag: 'feFlood', attrs: { 'flood-color': darkColor, 'flood-opacity': fmt(intensity, 3) } },
+          { tag: 'feComposite', attrs: { in2: 'darkEdge', operator: 'in', result: 'dark' } },
+          { tag: 'feOffset', attrs: { in: 'SourceAlpha', dx: fmt(dir.dx * w, 4), dy: fmt(dir.dy * w, 4), result: 'o2' } },
+          { tag: 'feComposite', attrs: { in: 'SourceAlpha', in2: 'o2', operator: 'out', result: 'lightEdge' } },
+          { tag: 'feFlood', attrs: { 'flood-color': lightColor, 'flood-opacity': fmt(intensity, 3) } },
+          { tag: 'feComposite', attrs: { in2: 'lightEdge', operator: 'in', result: 'light' } },
+          {
+            tag: 'feMerge',
+            attrs: {},
+            children: [
+              { tag: 'feMergeNode', attrs: { in: 'SourceGraphic' } },
+              { tag: 'feMergeNode', attrs: { in: 'dark' } },
+              { tag: 'feMergeNode', attrs: { in: 'light' } },
+            ],
+          },
+        ],
+      }
+    }
     case 'clipPath':
       // The clip region is authored in normalized coords; userSpaceOnUse makes it
       // resolve in the referencing shape's user space (inside the outer npMatrix group),
@@ -358,6 +1109,57 @@ function defEl(d: Def, palette: Record<string, Color>, warnings: string[]): SvgE
         attrs: { id: d.id, maskUnits: 'userSpaceOnUse', maskContentUnits: 'userSpaceOnUse' },
         children: [emitShape(d.shape, palette, warnings)],
       }
+    case 'specularLighting': {
+      // The Lambert/Phong row (glossy-screen): a REAL feSpecularLighting +
+      // feDistantLight Def composited over the source via feComposite
+      // operator="arithmetic". Delivers "real SVG-filter lighting" (Slice 0's
+      // feSpecularLighting probe gates this). azimuth/elevation come from
+      // globalLight through the single y-flip (applyMaterials).
+      return {
+        tag: 'filter',
+        attrs: { id: d.id, x: '-20%', y: '-20%', width: '140%', height: '140%' },
+        children: [
+          {
+            tag: 'feSpecularLighting',
+            attrs: {
+              in: 'SourceAlpha',
+              surfaceScale: '5',
+              specularConstant: fmt(d.specularConstant, 3),
+              specularExponent: '20',
+              'lighting-color': '#ffffff',
+              result: 'spec',
+            },
+            children: [
+              {
+                tag: 'feDistantLight',
+                attrs: { azimuth: fmt(d.azimuth, 2), elevation: fmt(d.elevation, 2) },
+              },
+            ],
+          },
+          {
+            tag: 'feComposite',
+            attrs: {
+              in: 'spec',
+              in2: 'SourceAlpha',
+              operator: 'in',
+              result: 'specClip',
+            },
+          },
+          {
+            tag: 'feComposite',
+            attrs: {
+              in: 'SourceGraphic',
+              in2: 'specClip',
+              operator: 'arithmetic',
+              k1: '0',
+              k2: '1',
+              k3: '1',
+              k4: '0',
+            },
+          },
+        ],
+      }
+    }
   }
 }
 
@@ -525,20 +1327,25 @@ function buildShapeEl(
 export function resolve(doc: Document): ResolvedDoc {
   const warnings: string[] = []
   const palette = doc.palette ?? {}
+  // Pinned pass order:
+  //   applyConstraints → applyMaterials → expandConics → applyImperfection → defEl
   const constrained = applyConstraints(doc, warnings)
+  const materialized = applyMaterials(constrained, warnings)
+  const expanded = expandConics(materialized, palette)
+  const imperfect = applyImperfection(expanded)
 
-  const defs = (constrained.defs ?? []).map((d) => defEl(d, palette, warnings))
+  const defs = (imperfect.defs ?? []).map((d) => defEl(d, palette, warnings, doc.size))
 
   // One outer group carries the single normalized→pixel conversion.
   const outer: SvgEl = {
     tag: 'g',
     attrs: { transform: toSvgMatrix(npMatrix(doc.size)) },
-    children: constrained.root.children.map((c) => emitShape(c, palette, warnings)),
+    children: imperfect.root.children.map((c) => emitShape(c, palette, warnings)),
   }
 
   return {
     size: doc.size,
-    background: colorToCss(constrained.background, palette, warnings),
+    background: colorToCss(imperfect.background, palette, warnings),
     defs,
     body: [outer],
     warnings,

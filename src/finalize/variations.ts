@@ -2,10 +2,10 @@
 // Because color lives in a typed IR (palette + per-shape paint), these are pure
 // transforms of the document — no re-generation.
 
-import type { Color, Document, Shape } from '../ir/types'
+import type { Color, Def, Document, Shape } from '../ir/types'
 import { compileToSvg } from '../compile/resolve'
 
-export type VariationName = 'light' | 'dark' | 'mono' | 'favicon'
+export type VariationName = 'light' | 'dark' | 'mono' | 'favicon' | 'duotone'
 
 export interface Variation {
   name: VariationName
@@ -43,15 +43,39 @@ function mapDocColors(doc: Document, fn: (c: Color) => Color): Document {
     )
   }
   if (out.defs) {
-    out.defs = out.defs.map((d) =>
-      'stops' in d ? { ...d, stops: d.stops.map((st) => ({ ...st, color: fn(st.color) })) } : d,
-    )
+    // Map EVERY color-bearing Def, not just gradient stops: the illustration layer
+    // added bevel (light/dark) and drop/inner-shadow color Defs, plus clipPath/mask
+    // shapes that may carry paint. Leaving them unmapped let dark/mono variations
+    // recolor the shapes but not their material Defs (Fix 8).
+    out.defs = out.defs.map((d) => mapDefColors(d, fn))
   }
   return out
 }
 
+/** Recolor every Color a Def carries (stops / shadow color / bevel edges / region shapes). */
+function mapDefColors(d: Def, fn: (c: Color) => Color): Def {
+  if ('stops' in d) return { ...d, stops: d.stops.map((st) => ({ ...st, color: fn(st.color) })) }
+  switch (d.kind) {
+    case 'dropShadow':
+    case 'innerShadow':
+      return { ...d, color: fn(d.color) }
+    case 'bevel':
+      return {
+        ...d,
+        ...(d.lightColor ? { lightColor: fn(d.lightColor) } : {}),
+        ...(d.darkColor ? { darkColor: fn(d.darkColor) } : {}),
+      }
+    case 'clipPath':
+    case 'mask':
+      return { ...d, shape: mapShapeColors(d.shape, fn) }
+    default:
+      return d
+  }
+}
+
 // ---- lightness helpers ---------------------------------------------------
 
+/** Luma fallback for inputs OKLCH can't represent. Returns 0..100, or null. */
 function lightnessOf(c: Color): number | null {
   if (c.kind === 'hsl') return c.l
   if (c.kind === 'hex') {
@@ -71,7 +95,12 @@ function ensureBackground(doc: Document, bg: Color): Document {
   return { ...structuredClone(doc), background: bg }
 }
 
-/** Dark mode: dark canvas; very-dark inks lifted to near-white so they stay visible. */
+/** Dark mode: dark canvas; very-dark inks lifted to near-white so they stay visible.
+ *  Uses the HSL/luma `lightnessOf` metric (0..100 luma) — its `<45` threshold is
+ *  tuned for that scale. NOTE: do NOT swap in an OKLCH perceptual-lightness metric
+ *  here; OKLCH lightness reads mid-tone saturated inks (e.g. #2563eb≈55) well above
+ *  45 so they'd stop lifting and vanish on the dark canvas. OKLCH lightness is for
+ *  the Picasso/illustration ramps in color.ts, not for this back-compat lift. */
 function darken(doc: Document): Document {
   const lifted = mapDocColors(doc, (c) => {
     if (c.kind === 'url' || c.kind === 'none' || c.kind === 'ref') return c
@@ -108,13 +137,48 @@ function faviconize(doc: Document): Document {
   return out
 }
 
+// ---- duotone -------------------------------------------------------------
+
+/**
+ * Duotone: collapse the palette with a single `feColorMatrix saturate` on the
+ * ROOT GROUP rather than a per-shape color walk. The filter desaturates the
+ * whole composited image at once, so it composes with the `mono` mapping
+ * without double-applying (mono replaces ink colors; duotone leaves the IR
+ * colors intact and lets the filter do the collapse). `compileToSvg` already
+ * wraps the body in one outer `<g>` carrying the npMatrix; we wrap that outer
+ * group in `filter="url(#duotone)"` so the matrix sees the fully-painted shapes.
+ */
+const DUOTONE_FILTER =
+  '  <defs>\n' +
+  '    <filter id="duotone" color-interpolation-filters="sRGB">\n' +
+  '      <feColorMatrix type="saturate" values="0.1"/>\n' +
+  '    </filter>\n' +
+  '  </defs>'
+
+/** Inject the duotone defs + wrap the outer body group in the filter. */
+function duotoneSvg(doc: Document): string {
+  const svg = compileToSvg(doc).svg
+  // Insert the filter defs just after the opening <svg ...> tag, and wrap every
+  // top-level body group (the single npMatrix outer <g>) in the filter via a
+  // parent <g filter=...>. We do this at the string level because the filter
+  // lives on the root group, not on any IR shape.
+  const open = svg.indexOf('>') + 1
+  const closeIdx = svg.lastIndexOf('</svg>')
+  const head = svg.slice(0, open)
+  const inner = svg.slice(open, closeIdx)
+  const tail = svg.slice(closeIdx)
+  return `${head}\n${DUOTONE_FILTER}\n  <g filter="url(#duotone)">${inner}</g>\n${tail}`
+}
+
 export function makeVariations(doc: Document): Variation[] {
   const light = ensureBackground(doc, doc.background ?? { kind: 'hex', value: '#ffffff' })
-  const variants: Array<{ name: VariationName; doc: Document }> = [
+  const variants: Array<{ name: VariationName; doc: Document; svg?: string }> = [
     { name: 'light', doc: light },
     { name: 'dark', doc: darken(doc) },
     { name: 'mono', doc: monoize(doc) },
     { name: 'favicon', doc: faviconize(light) },
+    // The IR is unchanged; the feColorMatrix on the root group does the collapse.
+    { name: 'duotone', doc, svg: duotoneSvg(doc) },
   ]
-  return variants.map((v) => ({ ...v, svg: compileToSvg(v.doc).svg }))
+  return variants.map((v) => ({ name: v.name, doc: v.doc, svg: v.svg ?? compileToSvg(v.doc).svg }))
 }
