@@ -703,15 +703,30 @@ type ConicDef = Extract<Def, { kind: 'conicGradient' }>
 
 /** Build the N wedge PathShapes + clipPath Def for one conic-filled host. */
 function buildWedgeFan(host: Shape, conic: ConicDef, palette: Record<string, Color>): { group: Shape; clip: Def } {
-  const center = geomCenter(host)
+  // HONOR conic.center: offset the fan ORIGIN by (center - {0.5,0.5}) in bbox space.
+  // `center` is in bbox 0..1 (centered = 0.5/0.5); the host bbox spans 2R across each
+  // axis around its geometric center, so a unit of bbox = 2R in normalized space.
+  const geo = geomCenter(host)
   const R = bboxRadius(host) * 1.05
+  const cx = conic.center?.x ?? 0.5
+  const cy = conic.center?.y ?? 0.5
+  // bbox-fraction → normalized offset from the geometric center (y stays in the same
+  // author convention as the wedge points, which are built around `center`).
+  const center = { x: geo.x + (cx - 0.5) * 2 * R, y: geo.y + (cy - 0.5) * 2 * R }
   const N = Math.max(1, Math.floor(conic.segments ?? 48))
   const from = conic.fromAngleDeg ?? 0
   const key = host.id ?? conic.id
   const clipId = `__conic_clip_${key}`
 
-  // Pre-resolve stops (by offset, in author order) to parseable CSS for the lerp.
-  const stops = conic.stops.map((s) => ({ offset: s.offset, css: stopCss(s.color, palette) }))
+  // Pre-resolve stops to parseable CSS. A stop's keying fraction is its `offset`
+  // UNLESS it carries an explicit `angle` (degrees) — then the stop is placed at the
+  // angular fraction ((angle - fromAngleDeg) wrapped into [0,1)). Sort by the
+  // effective fraction so the neighbour-lerp in conicColorAt stays monotonic.
+  const frac = (s: ConicDef['stops'][number]): number =>
+    s.angle != null ? ((((s.angle - from) % 360) + 360) % 360) / 360 : s.offset
+  const stops = conic.stops
+    .map((s) => ({ offset: frac(s), css: stopCss(s.color, palette) }))
+    .sort((a, b) => a.offset - b.offset)
 
   const wedges: Shape[] = []
   for (let k = 0; k < N; k++) {
