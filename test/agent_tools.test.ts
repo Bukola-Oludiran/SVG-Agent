@@ -99,7 +99,7 @@ describe('agent tools (offline, no LLM)', () => {
 
 // ── Slice 4 — illustration ("Picasso") mode ───────────────────────────────────
 
-const ILLUSTRATION_XML = `<Document size="128" background="#1a1c22" globalLight="90 1 55">
+const ILLUSTRATION_XML = `<Document size="128" background="#1a1c22" lightAngle="90" lightIntensity="1" lightElevation="55">
   <Palette><Color name="deck" hex="#2b6fb0" /></Palette>
   <Root>
     <Rect center="0 0" width="1.2" height="1.2" rx="0.1" fill="deck" material="matte-plastic" elevation="0.04" />

@@ -36,9 +36,12 @@ below. You cannot ask the user questions; proceed autonomously and finish on you
 - Tag each layer with a **`material`** (one of: `matte-plastic`, `brushed-metal`, `glossy-screen`,
   `matte-paper`, `rubber`, `glass`) and an **`elevation`** (a small number; `0` = flush to the
   layer behind it, larger = lifts further forward and casts a longer shadow).
-- Set **`globalLight`** ONCE on the `<Document>` (`globalLight="angleDeg [intensity] [elevation]"`,
-  y-up CCW: `0`=light from the right, `90`=light from straight above). The resolver derives every
-  highlight, bevel and cast-shadow direction from this single light — author it once, never per-shape.
+- Set the scene light ONCE on the `<Document>` with the named attrs **`lightAngle`** (required;
+  y-up CCW: `0`=light from the right, `90`=light from straight above) and the optional
+  **`lightIntensity`** (`0..1`, default `1`) and **`lightElevation`** (`0..90` surface tilt,
+  default `45`) — e.g. `lightAngle="90" lightIntensity="1" lightElevation="55"`. The resolver
+  derives every highlight, bevel and cast-shadow direction from this single light — author it
+  once, never per-shape.
 - **NEVER** write gradient stops, shadow offsets, bevel directions, or specular highlights — they
   are all derived from `material` + `elevation` + `globalLight`. Authoring them by hand is a mistake.
 - For a handmade, non-machine feel, add `seed="N"` on the `<Document>` and per-shape jitter
@@ -65,7 +68,7 @@ coordinates: `(0,0)` is the centre, `+y` is **up**, the canvas spans about `[-1,
 write pixels — the compiler converts.
 
 ```xml
-<Document size="512" background="#1a1c22" globalLight="90 1 55" seed="7">
+<Document size="512" background="#1a1c22" lightAngle="90" lightIntensity="1" lightElevation="55" seed="7">
   <Palette>
     <Color name="deck"    hex="#2b2f36" />
     <Color name="metal"   hex="#c9ced6" />
@@ -111,7 +114,7 @@ write pixels — the compiler converts.
   `glossy-screen`, `matte-paper`, `rubber`, `glass`. The resolver derives the surface gradient,
   bevel and specular response for the preset.
 - `elevation=".."` — how far the layer lifts forward; drives bevel depth and cast-shadow length.
-- `globalLight="angleDeg [intensity] [elevation]"` on `<Document>` — the single scene light.
+- `lightAngle=".."` (+ optional `lightIntensity=".."` / `lightElevation=".."`) on `<Document>` — the single scene light.
 - `seed="N"` on `<Document>` + per-shape `jitterRot`, `jitterOff`, `jitterPeel` — deterministic
   handmade imperfection.
 
