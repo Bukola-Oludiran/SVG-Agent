@@ -37,9 +37,9 @@ describe('optimize', () => {
 })
 
 describe('variations', () => {
-  it('produces light/dark/mono/favicon, each compiling', () => {
+  it('produces light/dark/mono/favicon/duotone, each compiling', () => {
     const vars = makeVariations(sample)
-    expect(vars.map((v) => v.name).sort()).toEqual(['dark', 'favicon', 'light', 'mono'])
+    expect(vars.map((v) => v.name).sort()).toEqual(['dark', 'duotone', 'favicon', 'light', 'mono'])
     for (const v of vars) expect(v.svg).toContain('<svg')
   })
   it('favicon strips text', () => {
