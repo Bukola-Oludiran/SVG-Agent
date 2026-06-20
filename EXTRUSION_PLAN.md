@@ -111,6 +111,14 @@ attaches to the **bottom-most path** (band, else top) so one coherent shadow sit
 7. **No Playwright** — static SVG, resvg is the renderer of record; raster smoke + OKLCH assertions are
    authoritative and deterministic. A browser engine would test a different, non-authoritative renderer.
 
+## Accepted limitations (v1)
+
+- **Opaque faces.** Face colors are baked via `shade()` → 6-digit hex, so a translucent base (HSL with
+  alpha) renders opaque. A solid 3D block is opaque by design — accepted, not a bug.
+- **`elevation` is inert on an extrude.** `elevation` only drives a shadow in combination with a
+  `material` (applyMaterials processes material-bearing shapes only) — true codebase-wide. Extrude faces
+  carry no material (to avoid double-shading), so `elevation` round-trips on the node but emits no shadow.
+
 ## Top risks (from the design adversarial pass)
 
 - **R1 cull-test sign / hole winding** — wrong sign extrudes "inside out". Guard: light-tracking test +

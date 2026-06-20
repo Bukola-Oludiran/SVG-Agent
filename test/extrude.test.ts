@@ -144,4 +144,38 @@ describe('extrude — base color resolution', () => {
     const bch = parseInt(top.slice(5, 7), 16)
     expect(r).toBeGreaterThan(bch)
   })
+
+  it('an EXPLICIT none fill on the node still falls through to the child color (not the gray fallback)', () => {
+    const node = ext({ child: square, paint: { fill: { kind: 'none' } } })
+    const fills = pathFills(compileToSvg(docOf(node)).svg)
+    // child is blue ⇒ faces are blue-ish, NOT the #888888 gray fallback (b channel dominates)
+    const top = fills[fills.length - 1]!
+    const r = parseInt(top.slice(1, 3), 16)
+    const bch = parseInt(top.slice(5, 7), 16)
+    expect(bch).toBeGreaterThan(r)
+  })
+})
+
+describe('extrude — concave silhouette (painter order / robustness)', () => {
+  // An L-shaped (reflex-cornered) polygon: visible walls can overlap in projection.
+  const lShape: Shape = {
+    kind: 'polygon',
+    points: [
+      { x: -0.3, y: -0.3 },
+      { x: 0.3, y: -0.3 },
+      { x: 0.3, y: 0 },
+      { x: 0, y: 0 },
+      { x: 0, y: 0.3 },
+      { x: -0.3, y: 0.3 },
+    ],
+    paint: { fill: { kind: 'hex', value: BASE } },
+  }
+  it('a concave extrude lowers cleanly (NaN-free, >1 path) and is deterministic', () => {
+    const d = docOf(ext({ child: lShape, depth: 0.2, angleDeg: 315 }))
+    const { svg, warnings } = compileToSvg(d)
+    expect(warnings).toHaveLength(0)
+    expect(svg).not.toContain('NaN')
+    expect((svg.match(/<path/g) ?? []).length).toBeGreaterThan(1)
+    expect(compileToSvg(d).svg).toBe(svg) // deterministic painter order
+  })
 })

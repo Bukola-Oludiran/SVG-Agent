@@ -850,8 +850,25 @@ export function extrudeGeometry(child: Shape, depth: number, angleDeg: number, t
       }
     }
   }
-  // Canonical facet order (mirror ringsToCommands' (minX,minY,firstVertex) key) → deterministic z-order.
+  // Paint order = FAR→NEAR along the sweep vector d (deeper walls first) so a concave silhouette's
+  // overlapping walls stack correctly; the canonical (minX,minY,firstVertex) key is the deterministic
+  // tie-break. Every wall spans the full depth, so its quad-centroid projection onto d orders by how
+  // far along the sweep the source edge sits.
+  const dlen = Math.hypot(d.x, d.y) || 1
+  const ux = d.x / dlen
+  const uy = d.y / dlen
+  const depthOf = (ring: number[][]): number => {
+    let cx = 0
+    let cy = 0
+    for (const p of ring) {
+      cx += p[0]!
+      cy += p[1]!
+    }
+    return (cx * ux + cy * uy) / ring.length
+  }
   facets.sort((p, q) => {
+    const dd = depthOf(q.ring) - depthOf(p.ring) // descending: deeper (farther) painted first
+    if (Math.abs(dd) > 1e-12) return dd
     const [ax, ay] = ringKey(p.ring)
     const [bx, by] = ringKey(q.ring)
     if (ax !== bx) return ax - bx
