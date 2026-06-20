@@ -76,6 +76,26 @@ describe('variations', () => {
     for (const ink of inks) expect(fills).not.toContain(ink)
     expect(fills.every((f) => f === '#f4f4f5')).toBe(true)
   })
+  // Fix 8: mono/dark variations must remap color-bearing NON-stop defs too
+  // (bevel light/dark + drop/inner-shadow color), not just gradient stops.
+  it('mono variation remaps bevel + shadow def colors, not just stops', () => {
+    const doc: Document = {
+      size: 256,
+      background: { kind: 'hex', value: '#ffffff' },
+      defs: [
+        { kind: 'bevel', id: 'bv', lightColor: { kind: 'hex', value: '#ffffff' }, darkColor: { kind: 'hex', value: '#202020' } },
+        { kind: 'dropShadow', id: 'sh', dx: 0.01, dy: 0.01, blur: 0.01, color: { kind: 'hex', value: '#123456' } },
+      ],
+      root: { kind: 'group', children: [{ kind: 'circle', id: 'd', center: { x: 0, y: 0 }, r: 0.5, paint: { fill: { kind: 'hex', value: '#abcdef' } } }] },
+    }
+    const mono = makeVariations(doc).find((v) => v.name === 'mono')!
+    const bevel = mono.doc.defs!.find((d) => d.kind === 'bevel') as { lightColor?: { value?: string }; darkColor?: { value?: string } }
+    const shadow = mono.doc.defs!.find((d) => d.kind === 'dropShadow') as { color?: { value?: string } }
+    // mono replaces every non-'none' color with the single ink (#111111).
+    expect(bevel.lightColor?.value).toBe('#111111')
+    expect(bevel.darkColor?.value).toBe('#111111')
+    expect(shadow.color?.value).toBe('#111111')
+  })
 })
 
 describe('patch', () => {
