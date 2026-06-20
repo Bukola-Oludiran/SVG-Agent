@@ -108,11 +108,14 @@ export const Shape: z.ZodType<unknown> = z.lazy(() =>
 )
 
 const GradientStop = z.object({ offset: z.number(), color: Color, opacity: z.number().optional() })
+// A conic stop carries an optional `angle` for per-stop angular placement.
+const ConicStop = z.object({ offset: z.number(), color: Color, opacity: z.number().optional(), angle: z.number().optional() })
 
 // Gradient/shadow defs are non-recursive — safe for both the full and flat schemas.
 const gradientShadowDefs = [
   z.object({ kind: z.literal('linearGradient'), id: z.string(), from: Vec2, to: Vec2, stops: z.array(GradientStop) }),
   z.object({ kind: z.literal('radialGradient'), id: z.string(), center: Vec2, r: z.number(), stops: z.array(GradientStop) }),
+  z.object({ kind: z.literal('conicGradient'), id: z.string(), center: Vec2, fromAngleDeg: z.number().optional(), segments: z.number().optional(), stops: z.array(ConicStop) }),
   z.object({ kind: z.literal('dropShadow'), id: z.string(), dx: z.number(), dy: z.number(), blur: z.number(), color: Color }),
   z.object({ kind: z.literal('innerShadow'), id: z.string(), dx: z.number(), dy: z.number(), blur: z.number(), color: Color }),
   z.object({ kind: z.literal('bevel'), id: z.string(), widthPx: z.number().optional(), intensity: z.number().optional(), lightColor: Color.optional(), darkColor: Color.optional() }),

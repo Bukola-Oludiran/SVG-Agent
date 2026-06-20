@@ -47,6 +47,7 @@ const TAG_SHAPE = invert(SHAPE_TAG)
 const DEF_TAG: Record<Def['kind'], string> = {
   linearGradient: 'LinearGradient',
   radialGradient: 'RadialGradient',
+  conicGradient: 'ConicGradient',
   dropShadow: 'DropShadow',
   innerShadow: 'InnerShadow',
   bevel: 'Bevel',
@@ -297,6 +298,15 @@ function emitDef(w: Writer, d: Def): void {
       for (const s of d.stops) w.leaf('Stop', stopAttrs(s))
       w.close(tag)
       return
+    case 'conicGradient': {
+      const a: Record<string, string> = { id: d.id, center: v2(d.center) }
+      if (d.fromAngleDeg != null) a.fromAngleDeg = num(d.fromAngleDeg)
+      if (d.segments != null) a.segments = num(d.segments)
+      w.open(tag, a)
+      for (const s of d.stops) w.leaf('Stop', conicStopAttrs(s))
+      w.close(tag)
+      return
+    }
     case 'dropShadow':
     case 'innerShadow':
       w.leaf(tag, { id: d.id, dx: num(d.dx), dy: num(d.dy), blur: num(d.blur), color: colorToAttr(d.color) })
@@ -322,6 +332,12 @@ function emitDef(w: Writer, d: Def): void {
 function stopAttrs(s: GradientStop): Record<string, string> {
   const a: Record<string, string> = { offset: num(s.offset), color: colorToAttr(s.color) }
   if (s.opacity != null) a.opacity = num(s.opacity)
+  return a
+}
+/** Conic stops are otherwise identical to gradient stops but may carry a per-stop `angle`. */
+function conicStopAttrs(s: GradientStop & { angle?: number }): Record<string, string> {
+  const a = stopAttrs(s)
+  if (s.angle != null) a.angle = num(s.angle)
   return a
 }
 
@@ -516,6 +532,12 @@ function parseDef(node: PoNode): Def {
       return { kind, id: at.id ?? '', from: parseVec2(at.from), to: parseVec2(at.to), stops: parseStops(node) }
     case 'radialGradient':
       return { kind, id: at.id ?? '', center: parseVec2(at.center), r: Number(at.r), stops: parseStops(node) }
+    case 'conicGradient': {
+      const def: Extract<Def, { kind: 'conicGradient' }> = { kind, id: at.id ?? '', center: parseVec2(at.center), stops: parseConicStops(node) }
+      if (at.fromAngleDeg != null) def.fromAngleDeg = Number(at.fromAngleDeg)
+      if (at.segments != null) def.segments = Number(at.segments)
+      return def
+    }
     case 'dropShadow':
     case 'innerShadow':
       return { kind, id: at.id ?? '', dx: Number(at.dx), dy: Number(at.dy), blur: Number(at.blur), color: parseColor(at.color) }
@@ -540,6 +562,16 @@ function parseStops(node: PoNode): GradientStop[] {
     const a = attrsOf(s)
     const stop: GradientStop = { offset: Number(a.offset), color: parseColor(a.color) }
     if (a.opacity != null) stop.opacity = Number(a.opacity)
+    return stop
+  })
+}
+/** Identical to parseStops, but also reads an optional per-stop `angle`. */
+function parseConicStops(node: PoNode): (GradientStop & { angle?: number })[] {
+  return elementChildren(childrenOf(node), 'Stop').map((s) => {
+    const a = attrsOf(s)
+    const stop: GradientStop & { angle?: number } = { offset: Number(a.offset), color: parseColor(a.color) }
+    if (a.opacity != null) stop.opacity = Number(a.opacity)
+    if (a.angle != null) stop.angle = Number(a.angle)
     return stop
   })
 }
