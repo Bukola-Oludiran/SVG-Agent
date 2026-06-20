@@ -1,0 +1,144 @@
+#!/usr/bin/env -S npx tsx
+// svg-agent CLI.
+//   svg-agent agent    "<brief>" [--out dir]      (the dedicated agent on pi-coding-agent)
+//   svg-agent generate "<brief>" [--rounds N] [--out dir]   (legacy fixed pipeline)
+//   svg-agent render <ir.json> [--out file.svg]   (deterministic; no API key)
+
+import { mkdirSync, writeFileSync, readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { SvgAgent } from './src/engine'
+import { hasApiKey } from './src/llm/client'
+import { validateDocument } from './src/ir/schema'
+
+function parseFlags(args: string[]): { positional: string[]; flags: Record<string, string> } {
+  const positional: string[] = []
+  const flags: Record<string, string> = {}
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i]!
+    if (a.startsWith('--')) {
+      const key = a.slice(2)
+      const next = args[i + 1]
+      if (next && !next.startsWith('--')) {
+        flags[key] = next
+        i++
+      } else {
+        flags[key] = 'true'
+      }
+    } else {
+      positional.push(a)
+    }
+  }
+  return { positional, flags }
+}
+
+async function main() {
+  const [cmd, ...rest] = process.argv.slice(2)
+  const { positional, flags } = parseFlags(rest)
+  const agent = new SvgAgent()
+
+  if (cmd === 'generate') {
+    const brief = positional.join(' ').trim()
+    if (!brief) {
+      console.error('usage: svg-agent generate "<brief>" [--rounds N] [--out dir]')
+      process.exit(1)
+    }
+    if (!hasApiKey()) {
+      console.error(
+        'ANTHROPIC_API_KEY is not set. Copy .env.example to .env.local and add your key.',
+      )
+      process.exit(2)
+    }
+    const outDir = resolve(process.cwd(), flags.out ?? 'dist')
+    mkdirSync(outDir, { recursive: true })
+
+    const result = await agent.generate(brief, {
+      rounds: flags.rounds ? Number(flags.rounds) : undefined,
+      onLog: (m) => console.error(`· ${m}`),
+    })
+
+    writeFileSync(resolve(outDir, 'logo.svg'), result.svg)
+    writeFileSync(resolve(outDir, 'ir.json'), JSON.stringify(result.ir, null, 2))
+    writeFileSync(
+      resolve(outDir, 'critique.json'),
+      JSON.stringify({ spec: result.spec, bestScore: result.bestScore, log: result.critiqueLog }, null, 2),
+    )
+    for (const v of result.variations) {
+      writeFileSync(resolve(outDir, `logo.${v.name}.svg`), v.svg)
+    }
+    console.error(`\n✓ best score ${result.bestScore} over ${result.rounds} round(s)`)
+    console.error(`  wrote ${outDir}/logo.svg (+ ${result.variations.length} variations, ir.json, critique.json)`)
+    return
+  }
+
+  if (cmd === 'agent') {
+    const brief = positional.join(' ').trim()
+    if (!brief) {
+      console.error('usage: svg-agent agent "<brief>" [--out dir]')
+      process.exit(1)
+    }
+    if (!hasApiKey()) {
+      console.error('No LLM backend configured. Set ANTHROPIC_API_KEY, or LLM_BACKEND=pi + NVIDIA_API_KEY in .env.local.')
+      process.exit(2)
+    }
+    // Lazy-import the dedicated-agent harness (pulls pi-coding-agent) so the deterministic
+    // `render` path stays light and keyless.
+    const { runAgent } = await import('./src/agent/run')
+    const { documentToXml } = await import('./src/ir/xml')
+
+    const outDir = resolve(process.cwd(), flags.out ?? 'dist-agent')
+    mkdirSync(outDir, { recursive: true })
+
+    const INTERESTING = new Set(['agent_start', 'turn_start', 'tool_execution_start', 'tool_execution_end', 'auto_retry_start', 'agent_end'])
+    const result = await runAgent(brief, {
+      onEvent: (ev) => {
+        if (!INTERESTING.has(ev.type)) return // skip streaming-token spam
+        const e = ev as Record<string, unknown>
+        const name = typeof e.toolName === 'string' ? ` ${e.toolName}` : typeof e.name === 'string' ? ` ${e.name}` : ''
+        console.error(`· ${ev.type}${name}`)
+      },
+    })
+
+    if (result.ir) {
+      writeFileSync(resolve(outDir, 'ir.json'), JSON.stringify(result.ir, null, 2))
+      writeFileSync(resolve(outDir, 'design.xml'), documentToXml(result.ir))
+    }
+    if (result.svg) writeFileSync(resolve(outDir, 'logo.svg'), result.svg)
+    for (const v of result.variations ?? []) writeFileSync(resolve(outDir, `logo.${v.name}.svg`), v.svg)
+
+    console.error(`\n✓ agent (${result.model}) — authored×${result.authored}, rendered×${result.rendered}, finalized=${result.finalized}`)
+    console.error(`  wrote ${outDir}/ (logo.svg, design.xml, ir.json${result.variations?.length ? `, +${result.variations.length} variations` : ''})`)
+    return
+  }
+
+  if (cmd === 'render') {
+    const file = positional[0]
+    if (!file) {
+      console.error('usage: svg-agent render <ir.json> [--out file.svg]')
+      process.exit(1)
+    }
+    const data = JSON.parse(readFileSync(resolve(process.cwd(), file), 'utf8'))
+    const v = validateDocument(data)
+    if (!v.ok || !v.doc) {
+      console.error('invalid IR:', v.error)
+      process.exit(1)
+    }
+    const { svg, warnings } = agent.compile(v.doc)
+    const out = flags.out ? resolve(process.cwd(), flags.out) : null
+    if (out) {
+      writeFileSync(out, agent.optimize(svg))
+      console.error(`wrote ${out}`)
+    } else {
+      process.stdout.write(agent.optimize(svg))
+    }
+    if (warnings.length) console.error('warnings:', warnings.join('; '))
+    return
+  }
+
+  console.error('commands: agent (dedicated agent), generate (legacy pipeline), render (deterministic)')
+  process.exit(1)
+}
+
+main().catch((e) => {
+  console.error('error:', e instanceof Error ? e.message : e)
+  process.exit(1)
+})

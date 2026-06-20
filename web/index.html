@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>svg-agent · logo studio</title>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; font: 14px/1.5 ui-sans-serif, system-ui, sans-serif;
+        background: #0c0d12; color: #e7e7ea;
+        display: grid; grid-template-columns: 360px 1fr; height: 100vh;
+      }
+      aside { border-right: 1px solid #20222c; padding: 20px; overflow-y: auto; }
+      main { padding: 28px; overflow-y: auto; }
+      h1 { font-size: 16px; margin: 0 0 16px; letter-spacing: .3px; }
+      h1 span { color: #8a8a99; font-weight: 400; }
+      textarea {
+        width: 100%; min-height: 96px; resize: vertical; padding: 10px;
+        background: #15161d; color: inherit; border: 1px solid #2a2c38; border-radius: 8px;
+        font: inherit;
+      }
+      label { display: block; font-size: 12px; color: #9a9aa8; margin: 14px 0 6px; }
+      input[type=number] { width: 64px; padding: 6px 8px; background: #15161d; color: inherit; border: 1px solid #2a2c38; border-radius: 6px; }
+      button {
+        margin-top: 16px; width: 100%; padding: 10px; border: 0; border-radius: 8px;
+        background: #5b6bff; color: white; font-weight: 600; cursor: pointer;
+      }
+      button:disabled { opacity: .5; cursor: default; }
+      .hint { color: #6f7080; font-size: 12px; margin-top: 10px; }
+      .stage { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+      .canvas { width: 360px; height: 360px; border-radius: 12px; border: 1px solid #20222c; overflow: hidden; background: #fff; }
+      .canvas svg { width: 100%; height: 100%; display: block; }
+      .variants { display: flex; gap: 14px; margin-top: 22px; flex-wrap: wrap; }
+      .variant { text-align: center; }
+      .variant .v { width: 120px; height: 120px; border-radius: 10px; border: 1px solid #20222c; overflow: hidden; background: #fff; }
+      .variant.dark .v { background: #0b0b0e; }
+      .variant.mono .v, .variant.favicon .v { background: #f0f0f3; }
+      .variant svg { width: 100%; height: 100%; display: block; }
+      .variant span { display: block; font-size: 11px; color: #8a8a99; margin-top: 6px; }
+      .log { margin-top: 26px; }
+      .round { border: 1px solid #20222c; border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; }
+      .round .top { display: flex; justify-content: space-between; align-items: center; }
+      .score { font-weight: 700; }
+      .pill { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #1c2733; color: #8fd1ff; }
+      .issue { font-size: 12px; color: #b9b9c4; margin-top: 6px; }
+      .sev-high { color: #ff8a8a; } .sev-med { color: #ffcf8a; } .sev-low { color: #9a9aa8; }
+      .err { color: #ff8a8a; margin-top: 14px; white-space: pre-wrap; }
+      .empty { color: #55566a; margin-top: 40px; }
+      .busy { color: #8fd1ff; margin-top: 14px; font-variant-numeric: tabular-nums; }
+    </style>
+  </head>
+  <body>
+    <aside>
+      <h1>svg-agent <span>· logo studio</span></h1>
+      <label for="brief">Brief</label>
+      <textarea id="brief" placeholder="minimalist logo for 'Lunar Brew' coffee shop — crescent moon + coffee bean, warm and modern">minimalist logo for "Lunar Brew" coffee shop using a crescent moon and a coffee bean</textarea>
+      <label for="rounds">Critique rounds</label>
+      <input id="rounds" type="number" min="1" max="5" value="2" />
+      <button id="go">Generate</button>
+      <div class="hint">Plan → compose (IR) → render → vision-critique → revise. Runs server-side; needs ANTHROPIC_API_KEY in .env.local.</div>
+      <div id="status"></div>
+    </aside>
+    <main>
+      <div id="out"><div class="empty">Enter a brief and hit Generate.</div></div>
+    </main>
+    <script type="module" src="/main.ts"></script>
+  </body>
+</html>

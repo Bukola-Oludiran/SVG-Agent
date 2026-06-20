@@ -1,0 +1,603 @@
+// XML authoring surface for the SVG IR — a "visual medium" for the LLM, inspired by
+// PCBPnR's .grx: structure carries meaning (containment = parent/child + z-order),
+// the semantic TAG is the kind (<Circle> not {"kind":"circle"}), and spatial values
+// read spatially ("0.3 0.1"). It is SVG-FLAVORED, not SVG-valid: every coordinate
+// stays NORMALIZED, center-origin, y-up, exactly like the JSON IR.
+//
+// This is a pure relabel — NO coordinate transform, NO pixel math. The flow is:
+//   model authors XML  ->  xmlToDocument(xml)  ->  the SAME typed Document
+//                       ->  validateDocument()  (zod stays the only validator)
+//                       ->  the SAME deterministic resolver.
+// A codec bug can at worst cause a zod rejection + retry, never a silently-wrong doc.
+
+import { XMLParser } from 'fast-xml-parser'
+import { validateDocument } from './schema'
+import type {
+  Color,
+  Constraint,
+  Def,
+  Document,
+  GradientStop,
+  Group,
+  Paint,
+  PathCmd,
+  Shape,
+  SymmetryOp,
+  Transform,
+  Vec2,
+} from './types'
+
+// ─── tag ⇆ kind maps ──────────────────────────────────────────────────────────────
+const SHAPE_TAG: Record<Shape['kind'], string> = {
+  group: 'Group',
+  symmetry: 'Symmetry',
+  rect: 'Rect',
+  circle: 'Circle',
+  ellipse: 'Ellipse',
+  line: 'Line',
+  polyline: 'Polyline',
+  polygon: 'Polygon',
+  path: 'Path',
+  text: 'Text',
+}
+const TAG_SHAPE = invert(SHAPE_TAG)
+
+const DEF_TAG: Record<Def['kind'], string> = {
+  linearGradient: 'LinearGradient',
+  radialGradient: 'RadialGradient',
+  dropShadow: 'DropShadow',
+  innerShadow: 'InnerShadow',
+  clipPath: 'ClipPath',
+  mask: 'Mask',
+}
+const TAG_DEF = invert(DEF_TAG)
+
+function invert<K extends string>(m: Record<K, string>): Record<string, K> {
+  return Object.fromEntries(Object.entries(m).map(([k, v]) => [v as string, k as K])) as Record<string, K>
+}
+
+// ─── scalar helpers ────────────────────────────────────────────────────────────────
+const v2 = (p: Vec2): string => `${num(p.x)} ${num(p.y)}`
+function num(n: number): string {
+  // compact, deterministic; avoid "-0" and trailing zeros
+  const r = Math.abs(n) < 1e-9 ? 0 : n
+  return String(Number(r.toFixed(6)))
+}
+function parseVec2(s: string | undefined): Vec2 {
+  if (!s) return { x: 0, y: 0 }
+  const [x, y] = s.trim().split(/[\s,]+/).map(Number)
+  return { x: x ?? 0, y: y ?? 0 }
+}
+
+function colorToAttr(c: Color): string {
+  switch (c.kind) {
+    case 'hex':
+      return c.value
+    case 'none':
+      return 'none'
+    case 'ref':
+      return c.ref
+    case 'url':
+      return `url(${c.id})`
+    case 'hsl':
+      return `hsl(${num(c.h)} ${num(c.s)} ${num(c.l)}${c.a != null ? ` ${num(c.a)}` : ''})`
+  }
+}
+function parseColor(raw: string | undefined): Color {
+  if (raw == null) return { kind: 'none' }
+  const s = raw.trim()
+  if (s === 'none') return { kind: 'none' }
+  if (s.startsWith('#')) return { kind: 'hex', value: s }
+  if (s.startsWith('url(') && s.endsWith(')')) return { kind: 'url', id: s.slice(4, -1).trim() }
+  if (s.startsWith('hsl(') && s.endsWith(')')) {
+    const n = s.slice(4, -1).trim().split(/[\s,]+/).map(Number)
+    const hsl: Color = { kind: 'hsl', h: n[0] ?? 0, s: n[1] ?? 0, l: n[2] ?? 0 }
+    if (n[3] != null && !Number.isNaN(n[3])) (hsl as { a?: number }).a = n[3]
+    return hsl
+  }
+  // any other bare token is a palette reference (the resolver warns on unknown refs)
+  return { kind: 'ref', ref: s }
+}
+
+// ─── paint / transform / base ───────────────────────────────────────────────────────
+function paintAttrs(p?: Paint): Record<string, string> {
+  if (!p) return {}
+  const a: Record<string, string> = {}
+  if (p.fill) a.fill = colorToAttr(p.fill)
+  if (p.stroke) a.stroke = colorToAttr(p.stroke)
+  if (p.strokeWidth != null) a.strokeWidth = num(p.strokeWidth)
+  if (p.opacity != null) a.opacity = num(p.opacity)
+  if (p.fillRule) a.fillRule = p.fillRule
+  if (p.filter?.length) a.filter = p.filter.join(' ')
+  return a
+}
+function parsePaint(at: Attrs): Paint | undefined {
+  const p: Paint = {}
+  if (at.fill != null) p.fill = parseColor(at.fill)
+  if (at.stroke != null) p.stroke = parseColor(at.stroke)
+  if (at.strokeWidth != null) p.strokeWidth = Number(at.strokeWidth)
+  if (at.opacity != null) p.opacity = Number(at.opacity)
+  if (at.fillRule != null) p.fillRule = at.fillRule as Paint['fillRule']
+  if (at.filter != null) p.filter = at.filter.trim().split(/[\s,]+/).filter(Boolean)
+  return Object.keys(p).length ? p : undefined
+}
+
+function transformAttrs(t?: Transform): Record<string, string> {
+  if (!t) return {}
+  const a: Record<string, string> = {}
+  if (t.translate) a.translate = v2(t.translate)
+  if (t.rotate != null) a.rotate = num(t.rotate)
+  if (t.scale != null) a.scale = typeof t.scale === 'number' ? num(t.scale) : v2(t.scale)
+  return a
+}
+function parseTransform(at: Attrs): Transform | undefined {
+  const t: Transform = {}
+  if (at.translate != null) t.translate = parseVec2(at.translate)
+  if (at.rotate != null) t.rotate = Number(at.rotate)
+  if (at.scale != null) {
+    const parts = at.scale.trim().split(/[\s,]+/).map(Number)
+    t.scale = parts.length > 1 ? { x: parts[0]!, y: parts[1]! } : parts[0]!
+  }
+  return Object.keys(t).length ? t : undefined
+}
+
+/** id / clip / mask / transform / paint — shared across every shape tag. */
+function baseAttrs(s: Shape): Record<string, string> {
+  const a: Record<string, string> = {}
+  if (s.id) a.id = s.id
+  if (s.clip) a.clip = s.clip
+  if (s.mask) a.mask = s.mask
+  return { ...a, ...transformAttrs(s.transform), ...paintAttrs(s.paint) }
+}
+function applyBase(at: Attrs): Pick<Shape, 'id' | 'clip' | 'mask' | 'transform' | 'paint'> {
+  const b: Pick<Shape, 'id' | 'clip' | 'mask' | 'transform' | 'paint'> = {}
+  if (at.id != null) b.id = at.id
+  if (at.clip != null) b.clip = at.clip
+  if (at.mask != null) b.mask = at.mask
+  const t = parseTransform(at)
+  if (t) b.transform = t
+  const p = parsePaint(at)
+  if (p) b.paint = p
+  return b
+}
+
+const points = (pts: Vec2[]): string => pts.map(v2).join(', ')
+function parsePoints(s: string | undefined): Vec2[] {
+  if (!s) return []
+  return s
+    .trim()
+    .split(',')
+    .map((pair) => pair.trim())
+    .filter(Boolean)
+    .map(parseVec2)
+}
+
+// ─── symmetry op ⇆ attrs ────────────────────────────────────────────────────────────
+function symmetryAttrs(op: SymmetryOp): Record<string, string> {
+  switch (op.op) {
+    case 'mirror':
+      return { mirror: op.axis }
+    case 'radial':
+      return { radial: num(op.count), ...(op.around ? { around: v2(op.around) } : {}) }
+    case 'repeat':
+      return { repeat: num(op.count), step: v2(op.step) }
+    case 'array':
+      return { array: `${op.rows}x${op.cols}`, step: v2(op.step) }
+  }
+}
+function parseSymmetryOp(at: Attrs): SymmetryOp {
+  if (at.mirror != null) return { op: 'mirror', axis: at.mirror as 'vertical' | 'horizontal' | 'both' }
+  if (at.radial != null)
+    return { op: 'radial', count: Number(at.radial), ...(at.around ? { around: parseVec2(at.around) } : {}) }
+  if (at.repeat != null) return { op: 'repeat', count: Number(at.repeat), step: parseVec2(at.step ?? '0 0') }
+  if (at.array != null) {
+    const [rows, cols] = at.array.split(/x/i).map(Number)
+    return { op: 'array', rows: rows ?? 1, cols: cols ?? 1, step: parseVec2(at.step ?? '0 0') }
+  }
+  throw new XmlError('<Symmetry> needs one of: mirror | radial | repeat | array')
+}
+
+// ════════════════════════════════════════════════════════════════════════════════════
+// EMIT  (Document → XML)
+// ════════════════════════════════════════════════════════════════════════════════════
+export function documentToXml(doc: Document): string {
+  const w = new Writer()
+  const rootAttrs: Record<string, string> = { size: String(doc.size) }
+  if (doc.background) rootAttrs.background = colorToAttr(doc.background)
+  w.open('Document', rootAttrs)
+
+  if (doc.palette && Object.keys(doc.palette).length) {
+    w.open('Palette', {})
+    for (const [name, c] of Object.entries(doc.palette)) w.leaf('Color', { name, ...colorValueAttr(c) })
+    w.close('Palette')
+  }
+  if (doc.defs?.length) {
+    w.open('Defs', {})
+    for (const d of doc.defs) emitDef(w, d)
+    w.close('Defs')
+  }
+  w.open('Root', baseAttrs(doc.root))
+  for (const child of doc.root.children) emitShape(w, child)
+  w.close('Root')
+  if (doc.constraints?.length) {
+    w.open('Constraints', {})
+    for (const c of doc.constraints) emitConstraint(w, c)
+    w.close('Constraints')
+  }
+  w.close('Document')
+  return w.toString()
+}
+
+// A palette <Color name> uses an explicit form attribute so the value type is unambiguous.
+function colorValueAttr(c: Color): Record<string, string> {
+  switch (c.kind) {
+    case 'hex':
+      return { hex: c.value }
+    case 'hsl':
+      return { hsl: `${num(c.h)} ${num(c.s)} ${num(c.l)}${c.a != null ? ` ${num(c.a)}` : ''}` }
+    case 'ref':
+      return { ref: c.ref }
+    case 'url':
+      return { url: c.id }
+    case 'none':
+      return { none: 'true' }
+  }
+}
+function parseColorValue(at: Attrs): Color {
+  if (at.hex != null) return { kind: 'hex', value: at.hex }
+  if (at.hsl != null) return parseColor(`hsl(${at.hsl})`)
+  if (at.ref != null) return { kind: 'ref', ref: at.ref }
+  if (at.url != null) return { kind: 'url', id: at.url }
+  if (at.none != null) return { kind: 'none' }
+  throw new XmlError('<Color> needs one of: hex | hsl | ref | url | none')
+}
+
+function emitDef(w: Writer, d: Def): void {
+  const tag = DEF_TAG[d.kind]
+  switch (d.kind) {
+    case 'linearGradient':
+      w.open(tag, { id: d.id, from: v2(d.from), to: v2(d.to) })
+      for (const s of d.stops) w.leaf('Stop', stopAttrs(s))
+      w.close(tag)
+      return
+    case 'radialGradient':
+      w.open(tag, { id: d.id, center: v2(d.center), r: num(d.r) })
+      for (const s of d.stops) w.leaf('Stop', stopAttrs(s))
+      w.close(tag)
+      return
+    case 'dropShadow':
+    case 'innerShadow':
+      w.leaf(tag, { id: d.id, dx: num(d.dx), dy: num(d.dy), blur: num(d.blur), color: colorToAttr(d.color) })
+      return
+    case 'clipPath':
+    case 'mask':
+      w.open(tag, { id: d.id })
+      emitShape(w, d.shape)
+      w.close(tag)
+      return
+  }
+}
+function stopAttrs(s: GradientStop): Record<string, string> {
+  const a: Record<string, string> = { offset: num(s.offset), color: colorToAttr(s.color) }
+  if (s.opacity != null) a.opacity = num(s.opacity)
+  return a
+}
+
+function emitConstraint(w: Writer, c: Constraint): void {
+  switch (c.kind) {
+    case 'centerOn':
+      return w.leaf('CenterOn', { a: c.a, b: c.b })
+    case 'concentric':
+      return w.leaf('Concentric', { ids: c.ids.join(',') })
+    case 'align':
+      return w.leaf('Align', { a: c.a, b: c.b, edge: c.edge })
+    case 'distribute':
+      return w.leaf('Distribute', { ids: c.ids.join(','), axis: c.axis })
+  }
+}
+
+function emitShape(w: Writer, s: Shape): void {
+  const tag = SHAPE_TAG[s.kind]
+  const base = baseAttrs(s)
+  switch (s.kind) {
+    case 'group':
+      w.open(tag, base)
+      for (const c of s.children) emitShape(w, c)
+      w.close(tag)
+      return
+    case 'symmetry':
+      w.open(tag, {
+        ...symmetryAttrs(s.symmetry),
+        ...(s.includeOriginal === false ? { includeOriginal: 'false' } : {}),
+        ...base,
+      })
+      emitShape(w, s.child)
+      w.close(tag)
+      return
+    case 'rect':
+      return w.leaf(tag, {
+        center: v2(s.center),
+        width: num(s.width),
+        height: num(s.height),
+        ...(s.rx != null ? { rx: num(s.rx) } : {}),
+        ...base,
+      })
+    case 'circle':
+      return w.leaf(tag, { center: v2(s.center), r: num(s.r), ...base })
+    case 'ellipse':
+      return w.leaf(tag, { center: v2(s.center), rx: num(s.rx), ry: num(s.ry), ...base })
+    case 'line':
+      return w.leaf(tag, { a: v2(s.a), b: v2(s.b), ...base })
+    case 'polyline':
+    case 'polygon':
+      return w.leaf(tag, { points: points(s.points), ...base })
+    case 'path':
+      w.open(tag, base)
+      for (const cmd of s.commands) emitPathCmd(w, cmd)
+      w.close(tag)
+      return
+    case 'text':
+      return w.leaf(tag, {
+        at: v2(s.at),
+        content: s.content,
+        fontSize: num(s.fontSize),
+        ...(s.fontFamily ? { fontFamily: s.fontFamily } : {}),
+        ...(s.fontWeight != null ? { fontWeight: String(s.fontWeight) } : {}),
+        ...(s.anchor ? { anchor: s.anchor } : {}),
+        ...base,
+      })
+  }
+}
+function emitPathCmd(w: Writer, c: PathCmd): void {
+  switch (c.op) {
+    case 'M':
+    case 'L':
+      return w.leaf(c.op, { to: v2(c.to) })
+    case 'C':
+      return w.leaf('C', { c1: v2(c.c1), c2: v2(c.c2), to: v2(c.to) })
+    case 'Q':
+      return w.leaf('Q', { c: v2(c.c), to: v2(c.to) })
+    case 'Z':
+      return w.leaf('Z', {})
+  }
+}
+
+// ════════════════════════════════════════════════════════════════════════════════════
+// PARSE  (XML → Document, validated)
+// ════════════════════════════════════════════════════════════════════════════════════
+export class XmlError extends Error {
+  constructor(message: string) {
+    super(message)
+    this.name = 'XmlError'
+  }
+}
+
+type Attrs = Record<string, string>
+/** A fast-xml-parser preserveOrder node: { [tag]: childNode[], ':@'?: Attrs }. */
+interface PoNode {
+  ':@'?: Attrs
+  [tag: string]: unknown
+}
+
+function tagOf(node: PoNode): string {
+  const k = Object.keys(node).find((key) => key !== ':@')
+  if (!k) throw new XmlError('malformed XML node (no tag)')
+  return k
+}
+const attrsOf = (node: PoNode): Attrs => node[':@'] ?? {}
+function childrenOf(node: PoNode): PoNode[] {
+  const kids = node[tagOf(node)]
+  if (!Array.isArray(kids)) return []
+  // keep only real element nodes — drop #text / #comment and stray attr-only nodes
+  return (kids as PoNode[]).filter(
+    (c) => typeof c === 'object' && c != null && Object.keys(c).some((k) => k !== ':@' && !k.startsWith('#')),
+  )
+}
+const elementChildren = (nodes: PoNode[], tag: string): PoNode[] => nodes.filter((n) => tagOf(n) === tag)
+
+/** Parse an authoring-XML string into a validated Document. Throws on malformed XML or zod failure. */
+export function xmlToDocument(xml: string): Document {
+  const parser = new XMLParser({
+    ignoreAttributes: false,
+    attributeNamePrefix: '',
+    preserveOrder: true,
+    trimValues: true,
+    parseAttributeValue: false,
+    parseTagValue: false,
+    ignoreDeclaration: true,
+    commentPropName: '#comment',
+  })
+  let tree: PoNode[]
+  try {
+    tree = parser.parse(xml) as PoNode[]
+  } catch (e) {
+    throw new XmlError(`XML parse error: ${e instanceof Error ? e.message : String(e)}`)
+  }
+  const docNode = tree.find((n) => tagOf(n) === 'Document')
+  if (!docNode) throw new XmlError('missing root <Document> element')
+
+  const obj = parseDocument(docNode)
+  const res = validateDocument(obj)
+  if (!res.ok || !res.doc) throw new XmlError(`schema validation failed: ${res.error}`)
+  return res.doc
+}
+
+function parseDocument(node: PoNode): unknown {
+  const at = attrsOf(node)
+  const kids = childrenOf(node)
+  const doc: Record<string, unknown> = { size: Number(at.size) }
+  if (at.background != null) doc.background = parseColor(at.background)
+
+  const paletteNode = kids.find((n) => tagOf(n) === 'Palette')
+  if (paletteNode) {
+    const palette: Record<string, Color> = {}
+    for (const c of elementChildren(childrenOf(paletteNode), 'Color')) {
+      const ca = attrsOf(c)
+      if (ca.name) palette[ca.name] = parseColorValue(ca)
+    }
+    doc.palette = palette
+  }
+
+  const defsNode = kids.find((n) => tagOf(n) === 'Defs')
+  if (defsNode) doc.defs = childrenOf(defsNode).map(parseDef)
+
+  const rootNode = kids.find((n) => tagOf(n) === 'Root')
+  if (!rootNode) throw new XmlError('missing <Root> element')
+  const root: Group = {
+    kind: 'group',
+    ...applyBase(attrsOf(rootNode)),
+    children: childrenOf(rootNode).map(parseShape),
+  }
+  doc.root = root
+
+  const consNode = kids.find((n) => tagOf(n) === 'Constraints')
+  if (consNode) doc.constraints = childrenOf(consNode).map(parseConstraint)
+
+  return doc
+}
+
+function parseDef(node: PoNode): Def {
+  const tag = tagOf(node)
+  const kind = TAG_DEF[tag]
+  if (!kind) throw new XmlError(`unknown def <${tag}>`)
+  const at = attrsOf(node)
+  switch (kind) {
+    case 'linearGradient':
+      return { kind, id: at.id ?? '', from: parseVec2(at.from), to: parseVec2(at.to), stops: parseStops(node) }
+    case 'radialGradient':
+      return { kind, id: at.id ?? '', center: parseVec2(at.center), r: Number(at.r), stops: parseStops(node) }
+    case 'dropShadow':
+    case 'innerShadow':
+      return { kind, id: at.id ?? '', dx: Number(at.dx), dy: Number(at.dy), blur: Number(at.blur), color: parseColor(at.color) }
+    case 'clipPath':
+    case 'mask': {
+      const child = childrenOf(node)[0]
+      if (!child) throw new XmlError(`<${tag} id="${at.id}"> needs exactly one child shape`)
+      return { kind, id: at.id ?? '', shape: parseShape(child) }
+    }
+  }
+}
+function parseStops(node: PoNode): GradientStop[] {
+  return elementChildren(childrenOf(node), 'Stop').map((s) => {
+    const a = attrsOf(s)
+    const stop: GradientStop = { offset: Number(a.offset), color: parseColor(a.color) }
+    if (a.opacity != null) stop.opacity = Number(a.opacity)
+    return stop
+  })
+}
+
+function parseConstraint(node: PoNode): Constraint {
+  const at = attrsOf(node)
+  switch (tagOf(node)) {
+    case 'CenterOn':
+      return { kind: 'centerOn', a: at.a ?? '', b: at.b ?? '' }
+    case 'Concentric':
+      return { kind: 'concentric', ids: splitIds(at.ids) }
+    case 'Align':
+      return { kind: 'align', a: at.a ?? '', b: at.b ?? '', edge: (at.edge ?? 'cx') as 'left' | 'right' | 'top' | 'bottom' | 'cx' | 'cy' }
+    case 'Distribute':
+      return { kind: 'distribute', ids: splitIds(at.ids), axis: (at.axis ?? 'x') as 'x' | 'y' }
+    default:
+      throw new XmlError(`unknown constraint <${tagOf(node)}>`)
+  }
+}
+const splitIds = (s: string | undefined): string[] => (s ?? '').split(',').map((x) => x.trim()).filter(Boolean)
+
+function parseShape(node: PoNode): Shape {
+  const tag = tagOf(node)
+  const kind = TAG_SHAPE[tag]
+  if (!kind) throw new XmlError(`unknown shape <${tag}>`)
+  const at = attrsOf(node)
+  const base = applyBase(at)
+  switch (kind) {
+    case 'group':
+      return { kind, ...base, children: childrenOf(node).map(parseShape) }
+    case 'symmetry': {
+      const child = childrenOf(node)[0]
+      if (!child) throw new XmlError('<Symmetry> needs exactly one child shape')
+      const sym: Shape = { kind, ...base, symmetry: parseSymmetryOp(at), child: parseShape(child) }
+      if (at.includeOriginal === 'false') (sym as { includeOriginal?: boolean }).includeOriginal = false
+      return sym
+    }
+    case 'rect':
+      return {
+        kind,
+        ...base,
+        center: parseVec2(at.center),
+        width: Number(at.width),
+        height: Number(at.height),
+        ...(at.rx != null ? { rx: Number(at.rx) } : {}),
+      }
+    case 'circle':
+      return { kind, ...base, center: parseVec2(at.center), r: Number(at.r) }
+    case 'ellipse':
+      return { kind, ...base, center: parseVec2(at.center), rx: Number(at.rx), ry: Number(at.ry) }
+    case 'line':
+      return { kind, ...base, a: parseVec2(at.a), b: parseVec2(at.b) }
+    case 'polyline':
+    case 'polygon':
+      return { kind, ...base, points: parsePoints(at.points) }
+    case 'path':
+      return { kind, ...base, commands: childrenOf(node).map(parsePathCmd) }
+    case 'text':
+      return {
+        kind,
+        ...base,
+        at: parseVec2(at.at),
+        content: at.content ?? '',
+        fontSize: Number(at.fontSize),
+        ...(at.fontFamily != null ? { fontFamily: at.fontFamily } : {}),
+        ...(at.fontWeight != null ? { fontWeight: Number(at.fontWeight) } : {}),
+        ...(at.anchor != null ? { anchor: at.anchor as 'start' | 'middle' | 'end' } : {}),
+      }
+  }
+}
+function parsePathCmd(node: PoNode): PathCmd {
+  const op = tagOf(node)
+  const at = attrsOf(node)
+  switch (op) {
+    case 'M':
+      return { op: 'M', to: parseVec2(at.to) }
+    case 'L':
+      return { op: 'L', to: parseVec2(at.to) }
+    case 'C':
+      return { op: 'C', c1: parseVec2(at.c1), c2: parseVec2(at.c2), to: parseVec2(at.to) }
+    case 'Q':
+      return { op: 'Q', c: parseVec2(at.c), to: parseVec2(at.to) }
+    case 'Z':
+      return { op: 'Z' }
+    default:
+      throw new XmlError(`unknown path command <${op}>`)
+  }
+}
+
+// ─── tiny indented XML writer ────────────────────────────────────────────────────────
+function esc(s: string): string {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+}
+function attrStr(at: Record<string, string>): string {
+  return Object.entries(at)
+    .map(([k, v]) => ` ${k}="${esc(v)}"`)
+    .join('')
+}
+class Writer {
+  private out: string[] = []
+  private depth = 0
+  private pad(): string {
+    return '  '.repeat(this.depth)
+  }
+  open(tag: string, at: Record<string, string>): void {
+    this.out.push(`${this.pad()}<${tag}${attrStr(at)}>`)
+    this.depth++
+  }
+  close(tag: string): void {
+    this.depth--
+    this.out.push(`${this.pad()}</${tag}>`)
+  }
+  leaf(tag: string, at: Record<string, string>): void {
+    this.out.push(`${this.pad()}<${tag}${attrStr(at)} />`)
+  }
+  toString(): string {
+    return `${this.out.join('\n')}\n`
+  }
+}
