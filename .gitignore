@@ -6,3 +6,5 @@ tsconfig.tsbuildinfo
 .env.local
 *.log
 .DS_Store
+dist-illustration/
+out/
