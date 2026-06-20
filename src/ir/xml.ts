@@ -19,6 +19,8 @@ import type {
   Document,
   GradientStop,
   Group,
+  Jitter,
+  MaterialPreset,
   Paint,
   PathCmd,
   Shape,
@@ -141,24 +143,45 @@ function parseTransform(at: Attrs): Transform | undefined {
   return Object.keys(t).length ? t : undefined
 }
 
-/** id / clip / mask / transform / paint — shared across every shape tag. */
+/** id / clip / mask / transform / paint / material — shared across every shape tag. */
 function baseAttrs(s: Shape): Record<string, string> {
   const a: Record<string, string> = {}
   if (s.id) a.id = s.id
   if (s.clip) a.clip = s.clip
   if (s.mask) a.mask = s.mask
+  if (s.material) a.material = s.material
+  if (s.elevation != null) a.elevation = num(s.elevation)
+  // Jitter emits as FLAT, separate camelCase attrs (matching strokeWidth/fontSize) —
+  // no packed mini-language, so absent sub-keys are simply omitted (deep-equal round-trip).
+  if (s.jitter?.rotationDeg != null) a.jitterRot = num(s.jitter.rotationDeg)
+  if (s.jitter?.offset != null) a.jitterOff = num(s.jitter.offset)
+  if (s.jitter?.peelCorner) a.jitterPeel = s.jitter.peelCorner
   return { ...a, ...transformAttrs(s.transform), ...paintAttrs(s.paint) }
 }
-function applyBase(at: Attrs): Pick<Shape, 'id' | 'clip' | 'mask' | 'transform' | 'paint'> {
-  const b: Pick<Shape, 'id' | 'clip' | 'mask' | 'transform' | 'paint'> = {}
+function applyBase(
+  at: Attrs,
+): Pick<Shape, 'id' | 'clip' | 'mask' | 'transform' | 'paint' | 'material' | 'elevation' | 'jitter'> {
+  const b: Pick<Shape, 'id' | 'clip' | 'mask' | 'transform' | 'paint' | 'material' | 'elevation' | 'jitter'> = {}
   if (at.id != null) b.id = at.id
   if (at.clip != null) b.clip = at.clip
   if (at.mask != null) b.mask = at.mask
+  if (at.material != null) b.material = at.material as MaterialPreset
+  if (at.elevation != null) b.elevation = Number(at.elevation)
+  const j = parseJitter(at)
+  if (j) b.jitter = j
   const t = parseTransform(at)
   if (t) b.transform = t
   const p = parsePaint(at)
   if (p) b.paint = p
   return b
+}
+/** Reconstruct `jitter` only from present sub-keys; omit entirely if all absent (never `{}`). */
+function parseJitter(at: Attrs): Jitter | undefined {
+  const j: Jitter = {}
+  if (at.jitterRot != null) j.rotationDeg = Number(at.jitterRot)
+  if (at.jitterOff != null) j.offset = Number(at.jitterOff)
+  if (at.jitterPeel != null) j.peelCorner = at.jitterPeel as Jitter['peelCorner']
+  return Object.keys(j).length ? j : undefined
 }
 
 const points = (pts: Vec2[]): string => pts.map(v2).join(', ')
@@ -204,6 +227,14 @@ export function documentToXml(doc: Document): string {
   const w = new Writer()
   const rootAttrs: Record<string, string> = { size: String(doc.size) }
   if (doc.background) rootAttrs.background = colorToAttr(doc.background)
+  if (doc.globalLight) {
+    const g = doc.globalLight
+    rootAttrs.globalLight =
+      `${num(g.angleDeg)}` +
+      (g.intensity != null ? ` ${num(g.intensity)}` : '') +
+      (g.elevation != null ? ` ${num(g.elevation)}` : '')
+  }
+  if (doc.imperfection) rootAttrs.seed = String(doc.imperfection.seed)
   w.open('Document', rootAttrs)
 
   if (doc.palette && Object.keys(doc.palette).length) {
@@ -427,6 +458,14 @@ function parseDocument(node: PoNode): unknown {
   const kids = childrenOf(node)
   const doc: Record<string, unknown> = { size: Number(at.size) }
   if (at.background != null) doc.background = parseColor(at.background)
+  if (at.globalLight != null) {
+    const parts = at.globalLight.trim().split(/[\s,]+/).filter(Boolean).map(Number)
+    const g: { angleDeg: number; intensity?: number; elevation?: number } = { angleDeg: parts[0] ?? 0 }
+    if (parts.length > 1) g.intensity = parts[1]
+    if (parts.length > 2) g.elevation = parts[2]
+    doc.globalLight = g
+  }
+  if (at.seed != null) doc.imperfection = { seed: Number(at.seed) }
 
   const paletteNode = kids.find((n) => tagOf(n) === 'Palette')
   if (paletteNode) {

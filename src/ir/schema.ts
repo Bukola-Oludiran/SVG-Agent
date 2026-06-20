@@ -37,6 +37,16 @@ const Transform = z.object({
   scale: z.union([z.number(), Vec2]).optional(),
 })
 
+// ── Illustration ("Picasso") material/light layer (optional, inert in logo IR) ──
+const MaterialPreset = z.enum(['matte-plastic', 'brushed-metal', 'glossy-screen', 'matte-paper', 'rubber', 'glass'])
+const Jitter = z.object({
+  rotationDeg: z.number().optional(),
+  offset: z.number().optional(),
+  peelCorner: z.enum(['tl', 'tr', 'bl', 'br']).optional(),
+})
+const GlobalLight = z.object({ angleDeg: z.number(), intensity: z.number().optional(), elevation: z.number().optional() })
+const Imperfection = z.object({ seed: z.number() })
+
 const PathCmd = z.discriminatedUnion('op', [
   z.object({ op: z.literal('M'), to: Vec2 }),
   z.object({ op: z.literal('L'), to: Vec2 }),
@@ -61,6 +71,9 @@ const baseFields = {
   paint: Paint.optional(),
   clip: z.string().optional(),
   mask: z.string().optional(),
+  material: MaterialPreset.optional(),
+  elevation: z.number().optional(),
+  jitter: Jitter.optional(),
 }
 
 // Recursive Shape union (group/symmetry contain shapes).
@@ -133,6 +146,8 @@ export const DocumentSchema = z.object({
   defs: z.array(Def).optional(),
   root: GroupSchema,
   constraints: z.array(Constraint).optional(),
+  globalLight: GlobalLight.optional(),
+  imperfection: Imperfection.optional(),
 })
 
 // ── Flat (non-recursive) IR schema for OpenAI-compatible function-calling ──────────
@@ -170,6 +185,8 @@ export const DocumentFlatSchema = z.object({
   defs: z.array(DefFlat).optional(),
   root: FlatRoot,
   constraints: z.array(Constraint).optional(),
+  globalLight: GlobalLight.optional(),
+  imperfection: Imperfection.optional(),
 })
 
 /**
