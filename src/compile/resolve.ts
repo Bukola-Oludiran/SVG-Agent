@@ -186,6 +186,9 @@ export function symmetryInstances(op: SymmetryOp, includeOriginal: boolean): Mat
     }
     case 'wallpaper': {
       const { v1, v2 } = latticeBasis(op.group, op.cell)
+      // Degenerate (collinear / zero-area) cell basis ⇒ no lattice; render the motif ONCE instead of
+      // emitting NaN matrices into the SVG (mirrored in booleans.ts to keep the shared-table invariant).
+      if (Math.abs(v1.x * v2.y - v2.x * v1.y) < 1e-9) return [[1, 0, 0, 1, 0, 0]]
       const P = cosets(op.group, v1, v2)
       let rows = Math.max(1, Math.floor(op.rows))
       let cols = Math.max(1, Math.floor(op.cols))
@@ -205,8 +208,11 @@ export function symmetryInstances(op: SymmetryOp, includeOriginal: boolean): Mat
           for (const g of P) out.push(compose(translate(cx, cy), g))
         }
       }
-      // includeOriginal:false drops only the exact center-cell identity (mirrors the other ops).
-      return includeOriginal ? out : out.filter((m) => !isIdentity(m))
+      // includeOriginal:false drops ONLY the exact center-cell identity ([1,0,0,1,0,0]). An EXACT
+      // match (not the eps isIdentity) is required: on an oblique cell a glide coset can compose to an
+      // eps-identity that is a DISTINCT tile (≈1e-16 translation), which eps would wrongly drop AND
+      // which booleans.ts (exact match) keeps — a render/boolean divergence. Exact keeps both in sync.
+      return includeOriginal ? out : out.filter((m) => !(m[0] === 1 && m[1] === 0 && m[2] === 0 && m[3] === 1 && m[4] === 0 && m[5] === 0))
     }
   }
 }

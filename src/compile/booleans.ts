@@ -329,7 +329,7 @@ function baseRings(shape: Shape, tol: number): number[][][] {
 function rotateAroundMat(deg: number, p: Vec2): Mat {
   return mul(mul(translate(p.x, p.y), rotate(deg)), translate(-p.x, -p.y))
 }
-function symmetryMats(op: Extract<Shape, { kind: 'symmetry' }>['symmetry']): Mat[] {
+export function symmetryMats(op: Extract<Shape, { kind: 'symmetry' }>['symmetry']): Mat[] {
   const s = op as { op: string; [k: string]: unknown }
   switch (s.op) {
     case 'mirror': {
@@ -365,6 +365,7 @@ function symmetryMats(op: Extract<Shape, { kind: 'symmetry' }>['symmetry']): Mat
       // Use the SHARED table (coords/wallpaper) — NOT a local copy — so a wallpaper child under a
       // boolean lowers all its copies instead of the old [IDENT] single-copy fallback (I5).
       const { v1, v2 } = latticeBasis(s.group as WallpaperGroup, s.cell as Cell)
+      if (Math.abs(v1.x * v2.y - v2.x * v1.y) < 1e-9) return [[1, 0, 0, 1, 0, 0]] // degenerate basis → one copy (no NaN)
       const P = cosets(s.group as WallpaperGroup, v1, v2)
       let rows = Math.max(1, Math.floor(s.rows as number))
       let cols = Math.max(1, Math.floor(s.cols as number))

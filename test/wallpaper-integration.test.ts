@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { symmetryInstances, compileToSvg } from '../src/compile/resolve'
-import { lowerToRings, FLATTEN_TOL } from '../src/compile/booleans'
+import { lowerToRings, FLATTEN_TOL, symmetryMats } from '../src/compile/booleans'
 import { documentToXml, xmlToDocument } from '../src/ir/xml'
 import { rasterize } from '../src/raster/rasterize'
 import { IR_AUTHORING_GUIDE } from '../src/llm/ir_guide'
@@ -56,6 +56,35 @@ describe('wallpaper — resolver instances', () => {
     const a = symmetryInstances(wp('p6m', 1000, 1000), true)
     expect(a.length).toBeLessThanOrEqual(2000)
     expect(a.length).toBe(symmetryInstances(wp('p6m', 1000, 1000), true).length)
+  })
+
+  it('render and boolean paths produce IDENTICAL instance matrices (I5 — no drift)', () => {
+    for (const g of ['p4', 'p6m', 'pgg'] as WallpaperGroup[]) {
+      const sym = { kind: 'symmetry' as const, symmetry: wp(g, 3, 2), child: motif }
+      expect(symmetryMats(sym.symmetry)).toEqual(symmetryInstances(sym.symmetry, true))
+    }
+  })
+
+  it('an oblique-cell glide group keeps the eps-coincident tile in BOTH paths (exact-identity drop)', () => {
+    // On an oblique cell a pg glide coset composes to an eps-near-identity DISTINCT tile; the exact
+    // (not eps) includeOriginal drop must keep it, and render + boolean must agree.
+    // cols=2 (even) ⇒ NO center cell ⇒ no exact origin-identity ⇒ exact-match drops NOTHING. eps would
+    // have wrongly dropped the oblique glide's eps-near-identity tile here (the bug).
+    const op: SymmetryOp = { op: 'wallpaper', group: 'pg', cell: { a: { x: 1, y: 0 }, b: { x: 0.3, y: 0.95 } }, rows: 3, cols: 2 }
+    const renderFull = symmetryInstances(op, true).length
+    const renderDrop = symmetryInstances(op, false).length
+    expect(renderFull - renderDrop).toBe(0) // exact keeps the coincident tile (eps would drop it)
+    expect(symmetryMats(op).length).toBe(renderFull) // boolean path agrees
+  })
+
+  it('a degenerate (zero-area) cell basis renders ONE instance, not NaN matrices', () => {
+    const op: SymmetryOp = { op: 'wallpaper', group: 'p4', cell: { a: { x: 0.3, y: 0 }, b: { x: 0.6, y: 0 } }, rows: 3, cols: 3 }
+    const mats = symmetryInstances(op, true)
+    expect(mats).toEqual([[1, 0, 0, 1, 0, 0]])
+    expect(symmetryMats(op)).toEqual([[1, 0, 0, 1, 0, 0]])
+    // and it compiles to NaN-free SVG
+    const { svg } = compileToSvg({ size: 128, root: { kind: 'group', children: [{ kind: 'symmetry', symmetry: op, child: motif }] } })
+    expect(svg).not.toContain('NaN')
   })
 })
 
