@@ -108,6 +108,16 @@ export const Shape: z.ZodType<unknown> = z.lazy(() =>
       fontWeight: z.number().optional(),
       anchor: z.enum(['start', 'middle', 'end']).optional(),
     }),
+    // Boolean construction — recursive-only (mirrors clipPath/mask): the flat
+    // weak-model schema omits recursive features; the full DocumentSchema still
+    // validates every resolved result.
+    z.object({
+      ...baseFields,
+      kind: z.literal('boolean'),
+      op: z.enum(['union', 'intersect', 'subtract', 'exclude']),
+      children: z.array(Shape).min(2),
+      flattenTol: z.number().optional(),
+    }),
   ]),
 )
 

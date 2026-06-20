@@ -40,6 +40,7 @@ import {
   translate,
 } from '../coords/mat'
 import { npMatrix, ring } from '../coords/space'
+import { FLATTEN_TOL, foldBoolean, multiPolygonToRings, ringsToCommands } from './booleans'
 import { commandsToD } from './path'
 import { hashId, mulberry32 } from './prng'
 import type { ResolvedDoc, SvgEl } from './svg'
@@ -205,6 +206,11 @@ function geomCenter(s: Shape): Vec2 {
       return centroid(s.children.map(geomCenter))
     case 'symmetry':
       return geomCenter(s.child)
+    case 'boolean':
+      // Best-effort: centroid of operand centers. At runtime applyConstruction
+      // lowers booleans to a `path` before any pass calls geomCenter; this arm
+      // exists for exhaustiveness + measuring a not-yet-lowered boolean by id.
+      return centroid(s.children.map(geomCenter))
   }
 }
 
@@ -279,6 +285,101 @@ function applyConstraint(
       warnings.push(`constraint "${c.kind}" not implemented in v1 (best-effort: skipped)`)
       break
   }
+}
+
+// ---- construction (Slice B: applyConstruction — lower booleans to paths) -
+//
+// Lowers every `boolean` (and, in Slice C, `offset`) construction node to a
+// single `kind:'path'` the existing emitter already renders. Runs AFTER
+// applyConstraints (so post-constraint geometry feeds the boolean) and BEFORE
+// applyMaterials/expandConics (so materials/conics operate on a `path` result
+// with zero edits to those passes — lower to `path`, re-enter the existing road).
+//
+// Determinism: structuredClone; the live IR is never mutated. The flatten
+// tolerance is a MODULE CONSTANT (never derived from doc.size) so a fixed IR
+// yields a fixed vertex count at every render size.
+//
+// Throw-safety (the biggest failure mode): polygon-clipping is documented to
+// THROW on degenerate input. EVERY engine call sits inside the per-node try/catch
+// below — on throw we push a warning and emit NOTHING for that node, never let a
+// throw escape compileToSvg (the adopt gate calls it). A pushed warning →
+// warnings.length !== 0 → generate.ts does not adopt. Surfaced, never silent.
+
+function hasConstruction(s: Shape): boolean {
+  if (s.kind === 'boolean') return true
+  if (s.kind === 'group') return s.children.some(hasConstruction)
+  if (s.kind === 'symmetry') return hasConstruction(s.child)
+  return false
+}
+
+/** Lower one boolean node to a single PathShape (or null on empty/failure). */
+function lowerBoolean(
+  node: Extract<Shape, { kind: 'boolean' }>,
+  warnings: string[],
+): Shape | null {
+  const tol = node.flattenTol ?? FLATTEN_TOL
+  try {
+    const mp = foldBoolean(node.op, node.children, tol)
+    const rings = multiPolygonToRings(mp)
+    const commands = ringsToCommands(rings)
+    if (commands.length === 0) {
+      warnings.push(`boolean '${node.id ?? '<anon>'}' produced an empty result`)
+      return null
+    }
+    // Inherit the node's own id/transform/paint/material/clip/mask/elevation/
+    // jitter; operand paint is intentionally discarded (paint the Boolean). Force
+    // evenodd so subtract-holes / counters render via the shipped fillRule lane.
+    const paint: Paint = { ...(node.paint ?? {}), fillRule: 'evenodd' }
+    const result: Shape = {
+      kind: 'path',
+      commands,
+      paint,
+      ...(node.id != null ? { id: node.id } : {}),
+      ...(node.transform != null ? { transform: node.transform } : {}),
+      ...(node.material != null ? { material: node.material } : {}),
+      ...(node.clip != null ? { clip: node.clip } : {}),
+      ...(node.mask != null ? { mask: node.mask } : {}),
+      ...(node.elevation != null ? { elevation: node.elevation } : {}),
+      ...(node.jitter != null ? { jitter: node.jitter } : {}),
+    }
+    return result
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : String(e)
+    warnings.push(`boolean '${node.id ?? '<anon>'}' failed: ${msg}`)
+    return null
+  }
+}
+
+/**
+ * Pure pass: lower booleans/offsets to paths. No-op fast-path (returns the input
+ * BY REFERENCE) when the doc carries no construction node → logo IR byte-identical.
+ */
+export function applyConstruction(doc: Document, warnings: string[]): Document {
+  if (!hasConstruction(doc.root)) return doc
+  const clone: Document = structuredClone(doc)
+
+  // Rewrite a shape; returns the replacement, or null to drop it (empty/failed
+  // construction node — a warning was already pushed).
+  const rewrite = (s: Shape): Shape | null => {
+    switch (s.kind) {
+      case 'boolean':
+        return lowerBoolean(s, warnings)
+      case 'group': {
+        const children = s.children.map(rewrite).filter((c): c is Shape => c !== null)
+        return { ...s, children }
+      }
+      case 'symmetry': {
+        const child = rewrite(s.child)
+        if (child === null) return null
+        return { ...s, child }
+      }
+      default:
+        return s
+    }
+  }
+
+  clone.root = { ...clone.root, children: clone.root.children.map(rewrite).filter((c): c is Shape => c !== null) }
+  return clone
 }
 
 // ---- materials (Slice 3: applyMaterials keystone pass) -------------------
@@ -671,6 +772,15 @@ export function bboxRadius(host: Shape): number {
     }
     case 'symmetry':
       return bboxRadius(host.child)
+    case 'boolean': {
+      // Best-effort: max child extent about the boolean's center (delegating to
+      // the operands). Dead for the lowered tree; kept for exhaustiveness.
+      const gc = geomCenter(host)
+      return host.children.reduce((m, child) => {
+        const cc = geomCenter(child)
+        return Math.max(m, bboxRadius(child) + Math.hypot(cc.x - gc.x, cc.y - gc.y))
+      }, 0)
+    }
     case 'text':
     case 'line':
       // Not a conic host in v1 — a small default so the fan still renders if forced.
@@ -805,6 +915,13 @@ function geometryOnly(s: Shape): Shape {
       return { kind: 'symmetry', symmetry: s.symmetry, child: geometryOnly(s.child), ...(s.includeOriginal != null ? { includeOriginal: s.includeOriginal } : {}) }
     case 'text':
       return { kind: 'text', at: s.at, content: s.content, fontSize: s.fontSize }
+    case 'boolean':
+      return {
+        kind: 'boolean',
+        op: s.op,
+        children: s.children.map(geometryOnly),
+        ...(s.flattenTol != null ? { flattenTol: s.flattenTol } : {}),
+      }
   }
 }
 
@@ -1319,6 +1436,13 @@ function buildShapeEl(
         text: shape.content,
       }
     }
+
+    case 'boolean':
+      // A boolean is NOT directly renderable: applyConstruction lowers every
+      // boolean to a single `path` BEFORE materials/conics/imperfection/emit. If
+      // one reaches here, the pinned pass order was violated (mirror conicGradient
+      // defEl guard).
+      throw new Error(`boolean "${shape.id ?? '<anon>'}" reached buildShapeEl — applyConstruction must run first`)
   }
 }
 
@@ -1328,9 +1452,10 @@ export function resolve(doc: Document): ResolvedDoc {
   const warnings: string[] = []
   const palette = doc.palette ?? {}
   // Pinned pass order:
-  //   applyConstraints → applyMaterials → expandConics → applyImperfection → defEl
+  //   applyConstraints → applyConstruction → applyMaterials → expandConics → applyImperfection → defEl
   const constrained = applyConstraints(doc, warnings)
-  const materialized = applyMaterials(constrained, warnings)
+  const constructed = applyConstruction(constrained, warnings)
+  const materialized = applyMaterials(constructed, warnings)
   const expanded = expandConics(materialized, palette)
   const imperfect = applyImperfection(expanded)
 

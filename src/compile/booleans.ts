@@ -15,8 +15,10 @@
 // This module is the engine-agnostic surface: a future exact-Bézier engine swaps
 // in behind these helpers without touching IR/schema/codec.
 
-import type { PathCmd, Shape, Vec2 } from '../ir/types'
+import type { BooleanOp, PathCmd, Shape, Vec2 } from '../ir/types'
 import { type Mat, apply, mul, rotate, scale, translate } from '../coords/mat'
+import { difference, intersection, union, xor } from 'polygon-clipping'
+import type { MultiPolygon } from 'polygon-clipping'
 
 // ---- constants (deterministic; NEVER derived from doc.size) ---------------
 
@@ -300,9 +302,146 @@ function baseRings(shape: Shape, tol: number): number[][][] {
     }
     case 'group':
     case 'symmetry':
-      // Containers are lowered by Slice B's lowerToRings (recurse into children).
+    case 'boolean':
+      // Containers/constructions are lowered by lowerToRings (recurse into
+      // children); shapeToRings handles only non-container leaves.
       return []
   }
+}
+
+// ---- container lowering (group / symmetry / nested boolean) ---------------
+
+// Local symmetry-instance matrices, mirroring resolve.ts:symmetryInstances. Kept
+// local so this kernel never imports resolve.ts (which imports this module).
+function rotateAroundMat(deg: number, p: Vec2): Mat {
+  return mul(mul(translate(p.x, p.y), rotate(deg)), translate(-p.x, -p.y))
+}
+function symmetryMats(op: Extract<Shape, { kind: 'symmetry' }>['symmetry']): Mat[] {
+  const s = op as { op: string; [k: string]: unknown }
+  switch (s.op) {
+    case 'mirror': {
+      const axis = s.axis as 'vertical' | 'horizontal' | 'both'
+      const m = axis === 'vertical' ? scale(-1, 1) : axis === 'horizontal' ? scale(1, -1) : scale(-1, -1)
+      return [[1, 0, 0, 1, 0, 0], m]
+    }
+    case 'radial': {
+      const n = Math.max(1, Math.floor(s.count as number))
+      const around = s.around as Vec2 | undefined
+      return Array.from({ length: n }, (_v, k) =>
+        around ? rotateAroundMat((360 / n) * k, around) : rotate((360 / n) * k),
+      )
+    }
+    case 'repeat': {
+      const n = Math.max(1, Math.floor(s.count as number))
+      const step = s.step as Vec2
+      return Array.from({ length: n }, (_v, k) => translate(step.x * k, step.y * k))
+    }
+    case 'array': {
+      const rows = Math.max(1, Math.floor(s.rows as number))
+      const cols = Math.max(1, Math.floor(s.cols as number))
+      const step = s.step as Vec2
+      const out: Mat[] = []
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          out.push(translate(step.x * (c - (cols - 1) / 2), step.y * (r - (rows - 1) / 2)))
+        }
+      }
+      return out
+    }
+    default:
+      return [[1, 0, 0, 1, 0, 0]]
+  }
+}
+
+/**
+ * Lower ANY shape (including containers) to a `polygon-clipping` MultiPolygon
+ * (an array of Polygons, each = outer ring + holes), in normalized y-up space,
+ * with the shape's own `transform` applied. Used by `applyConstruction`:
+ *   non-container → shapeToRings (one Polygon)
+ *   group         → union of every child's MultiPolygon
+ *   symmetry      → child's rings replicated under symmetryInstances matrices, unioned
+ *   boolean       → fold its op over its lowered children (recursion)
+ *   offset        → (Slice C)
+ * May throw — `polygon-clipping` is documented to throw on degenerate input — so
+ * callers MUST wrap in try/catch (the applyConstruction per-node guard).
+ */
+export function lowerToRings(shape: Shape, tol: number): MultiPolygon {
+  const m = transformToMat(shape.transform)
+  const inner = lowerToRingsUntransformed(shape, tol)
+  return inner.map((poly) => poly.map((r) => transformRing(r, m) as MultiPolygon[number][number]))
+}
+
+function asMultiPolygon(rings: number[][][]): MultiPolygon {
+  // shapeToRings returns one Polygon's worth of rings (outer + holes) as a flat
+  // ring list. Wrap as a one-Polygon MultiPolygon. Empty → empty MultiPolygon.
+  if (rings.length === 0) return []
+  return [rings as MultiPolygon[number]]
+}
+
+function lowerToRingsUntransformed(shape: Shape, tol: number): MultiPolygon {
+  switch (shape.kind) {
+    case 'group': {
+      const polys = shape.children.map((c) => lowerToRings(c, tol)).filter((p) => p.length > 0)
+      if (polys.length === 0) return []
+      if (polys.length === 1) return polys[0]!
+      return union(polys[0]!, ...polys.slice(1))
+    }
+    case 'symmetry': {
+      const childPolys = lowerToRings(shape.child, tol)
+      if (childPolys.length === 0) return []
+      const include = shape.includeOriginal ?? true
+      const mats = symmetryMats(shape.symmetry)
+      const used = include ? mats : mats.filter((mm) => !isIdentMat(mm))
+      const instances: MultiPolygon[] = used.map((mm) =>
+        childPolys.map((poly) => poly.map((r) => transformRing(r, mm) as MultiPolygon[number][number])),
+      )
+      if (instances.length === 0) return []
+      if (instances.length === 1) return instances[0]!
+      return union(instances[0]!, ...instances.slice(1))
+    }
+    case 'boolean':
+      return foldBoolean(shape.op, shape.children, shape.flattenTol ?? tol)
+    default:
+      // Non-container leaf: a single Polygon (outer + holes).
+      return asMultiPolygon(baseRings(shape, tol))
+  }
+}
+
+function isIdentMat(m: Mat): boolean {
+  return m[0] === 1 && m[1] === 0 && m[2] === 0 && m[3] === 1 && m[4] === 0 && m[5] === 0
+}
+
+/** Fold a boolean op over its lowered operand children. May throw (caller guards). */
+export function foldBoolean(op: BooleanOp, children: Shape[], tol: number): MultiPolygon {
+  const polys = children.map((c) => lowerToRings(c, tol))
+  if (polys.length === 0) return []
+  const first = polys[0]!
+  const rest = polys.slice(1)
+  switch (op) {
+    case 'union':
+      return rest.length === 0 ? first : union(first, ...rest)
+    case 'intersect':
+      return rest.length === 0 ? first : intersection(first, ...rest)
+    case 'subtract': {
+      // children[0] is the base; cut the UNION of the rest from it.
+      if (rest.length === 0) return first
+      const cut = rest.length === 1 ? rest[0]! : union(rest[0]!, ...rest.slice(1))
+      return difference(first, cut)
+    }
+    case 'exclude':
+      return rest.length === 0 ? first : xor(first, ...rest)
+  }
+}
+
+/** Flatten a `polygon-clipping` MultiPolygon to a flat list of rings (outer + holes). */
+export function multiPolygonToRings(mp: MultiPolygon): number[][][] {
+  const out: number[][][] = []
+  for (const poly of mp) {
+    for (const ring of poly) {
+      out.push(ring.map(([x, y]) => [x, y]))
+    }
+  }
+  return out
 }
 
 // ---- rings → commands -----------------------------------------------------

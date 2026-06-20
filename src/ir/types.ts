@@ -151,6 +151,22 @@ export interface PathShape extends Base {
   kind: 'path'
   commands: PathCmd[]
 }
+
+// ---- Geometric construction (boolean / offset) ---------------------------
+// Recursive feature shapes: declarative construction the resolver LOWERS to a
+// single `kind:'path'` (the `applyConstruction` pass) before any later pass. They
+// `extends Base` so the boolean/offset RESULT carries its own paint/transform/id;
+// operand children contribute geometry only (their individual paint is ignored).
+
+export type BooleanOp = 'union' | 'intersect' | 'subtract' | 'exclude'
+export interface BooleanShape extends Base {
+  kind: 'boolean'
+  op: BooleanOp
+  /** ≥2 operands. subtract/exclude: children[0] is the base; the rest are cut from it. */
+  children: Shape[]
+  /** Curve flatten tolerance (normalized); default FLATTEN_TOL. */
+  flattenTol?: number
+}
 export interface TextShape extends Base {
   kind: 'text'
   at: Vec2
@@ -172,6 +188,7 @@ export type Shape =
   | PolygonShape
   | PathShape
   | TextShape
+  | BooleanShape
 
 // ---- Defs (gradients / shadows) ------------------------------------------
 

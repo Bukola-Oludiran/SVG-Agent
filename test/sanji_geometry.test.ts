@@ -13,7 +13,7 @@
 
 import { describe, expect, it } from 'vitest'
 import { Resvg } from '@resvg/resvg-js'
-import type { PathCmd, Shape } from '../src/ir/types'
+import type { Document, PathCmd, Shape } from '../src/ir/types'
 import {
   FLATTEN_TOL,
   MAX_FLATTEN_VERTS,
@@ -21,6 +21,7 @@ import {
   ringsToCommands,
   shapeToRings,
 } from '../src/compile/booleans'
+import { applyConstruction, compileToSvg, resolve } from '../src/compile/resolve'
 
 // --- copied pixel helper (picasso_conic.test.ts:24) -----------------------
 interface PixelStats {
@@ -56,6 +57,42 @@ function analyze(svg: string, width: number): PixelStats {
 }
 // keep `analyze` referenced (used by later slices' render checks).
 void analyze
+
+/** RGBA of the center pixel of a rendered SVG (for hole / fill probes). */
+function centerPixel(svg: string, width: number): [number, number, number, number] {
+  const img = new Resvg(svg, {
+    fitTo: { mode: 'width', value: width },
+    background: '#ffffff',
+    font: { loadSystemFonts: true },
+  }).render()
+  const w = img.width
+  const h = img.height
+  const px = img.pixels
+  const cx = Math.floor(w / 2)
+  const cy = Math.floor(h / 2)
+  const i = (cy * w + cx) * 4
+  return [px[i] ?? 0, px[i + 1] ?? 0, px[i + 2] ?? 0, px[i + 3] ?? 0]
+}
+
+const isNearWhite = ([r, g, b]: [number, number, number, number]): boolean =>
+  r > 247 && g > 247 && b > 247
+
+/** A square-viewBox doc with a single root child (the construct under test). */
+function docOf(child: Shape, extra?: Partial<Document>): Document {
+  return {
+    size: 128,
+    background: { kind: 'hex', value: '#ffffff' },
+    root: { kind: 'group', children: [child] },
+    ...extra,
+  }
+}
+
+const circle = (r: number, id?: string): Shape => ({
+  kind: 'circle',
+  center: { x: 0, y: 0 },
+  r,
+  ...(id ? { id } : {}),
+})
 
 // --- helpers --------------------------------------------------------------
 
@@ -197,3 +234,112 @@ describe('Slice A — flatten/clip kernel', () => {
     ])
   })
 })
+
+describe('Slice B — BooleanShape + applyConstruction', () => {
+  const inkFill = { paint: { fill: { kind: 'hex' as const, value: '#1f2937' } } }
+
+  it('B-SUBTRACT-DONUT: subtract a small disc from a big one → hole at center', () => {
+    const big: Shape = { ...circle(0.6, 'big'), ...inkFill }
+    const small = circle(0.3, 'small')
+    const donut: Shape = { kind: 'boolean', op: 'subtract', id: 'donut', children: [big, small], ...inkFill }
+    const { svg, warnings } = compileToSvg(docOf(donut))
+    expect(warnings).toEqual([])
+    // Center pixel is the punched hole → background (white).
+    expect(isNearWhite(centerPixel(svg, 128))).toBe(true)
+    // Holed disc has fewer colored pixels than the solid disc alone.
+    const solid = compileToSvg(docOf(big)).svg
+    expect(analyze(svg, 128).colored).toBeLessThan(analyze(solid, 128).colored)
+  })
+
+  it('B-UNION ≥ operands; B-INTERSECT ≤ smaller; B-EXCLUDE ≈ union − intersect', () => {
+    const a: Shape = { kind: 'circle', center: { x: -0.2, y: 0 }, r: 0.4, id: 'a', ...inkFill }
+    const b: Shape = { kind: 'circle', center: { x: 0.2, y: 0 }, r: 0.4, id: 'b', ...inkFill }
+    const px = (op: 'union' | 'intersect' | 'exclude'): number =>
+      analyze(compileToSvg(docOf({ kind: 'boolean', op, children: [a, b], ...inkFill })).svg, 256).colored
+    const soloA = analyze(compileToSvg(docOf(a)).svg, 256).colored
+    const soloB = analyze(compileToSvg(docOf(b)).svg, 256).colored
+    const u = px('union')
+    const i = px('intersect')
+    const x = px('exclude')
+    // union covers at least either operand alone.
+    expect(u).toBeGreaterThanOrEqual(Math.max(soloA, soloB) - 2)
+    // intersection is no larger than the smaller operand.
+    expect(i).toBeLessThanOrEqual(Math.min(soloA, soloB) + 2)
+    // exclude (symmetric difference) ≈ union − intersection (rasterization slack).
+    expect(Math.abs(x - (u - i))).toBeLessThan(u * 0.05 + 50)
+  })
+
+  it('B-RESULT-IS-ONE-PATH: a holed subtract resolves to exactly one <path fill-rule="evenodd">', () => {
+    const donut: Shape = {
+      kind: 'boolean',
+      op: 'subtract',
+      id: 'donut',
+      children: [{ ...circle(0.6), ...inkFill }, circle(0.3)],
+      ...inkFill,
+    }
+    const { svg } = compileToSvg(docOf(donut))
+    expect((svg.match(/<path /g) ?? []).length).toBe(1)
+    expect(svg).toContain('fill-rule="evenodd"')
+  })
+
+  it('B-DETERMINISM: compileToSvg × 2 is byte-identical + matches the golden d=', () => {
+    const donut: Shape = {
+      kind: 'boolean',
+      op: 'subtract',
+      id: 'donut',
+      children: [{ ...circle(0.6), ...inkFill }, circle(0.3)],
+      ...inkFill,
+    }
+    const one = compileToSvg(docOf(donut)).svg
+    const two = compileToSvg(docOf(donut)).svg
+    expect(one).toBe(two)
+    // The single resolved path's `d` is canonical run-to-run (golden checked in).
+    const d = one.match(/<path [^>]*\bd="([^"]+)"/)?.[1] ?? ''
+    expect(d).toBe(GOLDEN_DONUT_D)
+  })
+
+  it('B-THROW-SAFE: a degenerate boolean does not throw; warning present, hole-free', () => {
+    // A subtract whose operands are degenerate (zero-radius cut, a line operand
+    // that yields no rings) — applyConstruction must catch any engine throw OR
+    // produce an empty/clean result, never let an exception escape compileToSvg.
+    const base: Shape = { ...circle(0.5, 'base'), ...inkFill }
+    const degenerateCut: Shape = { kind: 'line', a: { x: 0, y: 0 }, b: { x: 0.1, y: 0 }, id: 'cut' }
+    const node: Shape = { kind: 'boolean', op: 'intersect', id: 'bad', children: [base, degenerateCut], ...inkFill }
+    let svg = ''
+    expect(() => {
+      svg = compileToSvg(docOf(node)).svg
+    }).not.toThrow()
+    const { warnings } = compileToSvg(docOf(node))
+    // intersect with an empty operand → empty result → a 'failed'/'empty' warning.
+    expect(warnings.some((w) => /boolean 'bad'/.test(w))).toBe(true)
+    // No path emitted for the vanished node.
+    expect((svg.match(/<path /g) ?? []).length).toBe(0)
+  })
+
+  it('B-NOOP-LOGO: a doc without booleans → applyConstruction returns input by reference', () => {
+    const logo: Document = docOf({ ...circle(0.5, 'c'), ...inkFill })
+    const out = applyConstruction(logo, [])
+    expect(out).toBe(logo) // same reference (no clone) → byte-identical downstream
+    // Resolving twice is byte-identical and carries no construction warnings.
+    expect(compileToSvg(logo).svg).toBe(compileToSvg(logo).svg)
+    expect(compileToSvg(logo).warnings).toEqual([])
+  })
+
+  it('B-RESOLVE-LOWERS: resolve() of a boolean yields no <boolean>; buildShapeEl guard never fires', () => {
+    const node: Shape = {
+      kind: 'boolean',
+      op: 'union',
+      children: [{ ...circle(0.4), ...inkFill }, { kind: 'circle', center: { x: 0.3, y: 0 }, r: 0.3, ...inkFill }],
+      ...inkFill,
+    }
+    const r = resolve(docOf(node))
+    expect(r.warnings).toEqual([])
+    // The resolved tree is built (no throw from the buildShapeEl boolean guard).
+    expect(r.body.length).toBe(1)
+  })
+})
+
+// Golden `d=` for B-DETERMINISM (subtract r=0.3 disc from r=0.6 disc, size 128).
+// Pinned by polygon-clipping@0.15.7 + FLATTEN_TOL; exact-pin keeps it stable.
+const GOLDEN_DONUT_D =
+  'M -0.599 -0.042 L -0.587 -0.125 L -0.564 -0.205 L -0.53 -0.282 L -0.485 -0.353 L -0.432 -0.417 L -0.369 -0.473 L -0.3 -0.52 L -0.225 -0.556 L -0.145 -0.582 L -0.063 -0.597 L 0.021 -0.6 L 0.104 -0.591 L 0.185 -0.571 L 0.263 -0.539 L 0.336 -0.497 L 0.401 -0.446 L 0.46 -0.386 L 0.509 -0.318 L 0.548 -0.244 L 0.577 -0.165 L 0.594 -0.084 L 0.6 0 L 0.594 0.084 L 0.577 0.165 L 0.548 0.244 L 0.509 0.318 L 0.46 0.386 L 0.401 0.446 L 0.336 0.497 L 0.263 0.539 L 0.185 0.571 L 0.104 0.591 L 0.021 0.6 L -0.063 0.597 L -0.145 0.582 L -0.225 0.556 L -0.3 0.52 L -0.369 0.473 L -0.432 0.417 L -0.485 0.353 L -0.53 0.282 L -0.564 0.205 L -0.587 0.125 L -0.599 0.042 L -0.599 -0.042 Z M -0.3 0 L -0.294 0.059 L -0.277 0.115 L -0.249 0.167 L -0.212 0.212 L -0.167 0.249 L -0.115 0.277 L -0.059 0.294 L 0 0.3 L 0.059 0.294 L 0.115 0.277 L 0.167 0.249 L 0.212 0.212 L 0.249 0.167 L 0.277 0.115 L 0.294 0.059 L 0.3 0 L 0.294 -0.059 L 0.277 -0.115 L 0.249 -0.167 L 0.212 -0.212 L 0.167 -0.249 L 0.115 -0.277 L 0.059 -0.294 L 0 -0.3 L -0.059 -0.294 L -0.115 -0.277 L -0.167 -0.249 L -0.212 -0.212 L -0.249 -0.167 L -0.277 -0.115 L -0.294 -0.059 L -0.3 0 Z'
