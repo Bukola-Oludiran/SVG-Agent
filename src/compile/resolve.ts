@@ -28,7 +28,7 @@ import type {
   Transform,
   Vec2,
 } from '../ir/types'
-import { lerpOklch, shade } from './color'
+import { lerpOklch, oklchLightness, shade } from './color'
 import {
   IDENT,
   type Mat,
@@ -44,7 +44,7 @@ import {
 } from '../coords/mat'
 import { DEFAULT_GRID_DIVISIONS, GOLDEN_SNAP_RINGS, PHI, npMatrix, ring, round6 } from '../coords/space'
 import { cosets, latticeBasis } from '../coords/wallpaper'
-import { FLATTEN_TOL, foldBoolean, lowerToRings, multiPolygonToRings, offsetMultiPolygon, ringsToCommands } from './booleans'
+import { EXTRUDE_DEFAULT_ANGLE, FLATTEN_TOL, extrudeGeometry, foldBoolean, lowerToRings, multiPolygonToRings, offsetMultiPolygon, ringsToCommands } from './booleans'
 import { commandsToD } from './path'
 import { hashId, mulberry32 } from './prng'
 import type { ResolvedDoc, SvgEl } from './svg'
@@ -250,6 +250,10 @@ function geomCenter(s: Shape): Vec2 {
     case 'offset':
       // Best-effort: the child's center (offset preserves the center). Lowered
       // to a `path` at runtime; this arm exists for exhaustiveness + by-id measure.
+      return geomCenter(s.child)
+    case 'extrude':
+      // The near (top) face sits at the child's center; the body trails off it.
+      // Lowered to a group at runtime; this arm exists for exhaustiveness + by-id measure.
       return geomCenter(s.child)
   }
 }
@@ -478,7 +482,7 @@ function applyConstraint(
 // warnings.length !== 0 → generate.ts does not adopt. Surfaced, never silent.
 
 function hasConstruction(s: Shape): boolean {
-  if (s.kind === 'boolean' || s.kind === 'offset') return true
+  if (s.kind === 'boolean' || s.kind === 'offset' || s.kind === 'extrude') return true
   if (s.kind === 'group') return s.children.some(hasConstruction)
   if (s.kind === 'symmetry') return hasConstruction(s.child)
   return false
@@ -568,6 +572,118 @@ function lowerOffset(
   }
 }
 
+// ---- 2.5D extrusion lowering (extrude → a Group of shaded paths) ----------
+//
+// Consumes the pure, color-free `extrudeGeometry` kernel and bakes light-driven
+// face colors here (the kernel never touches color). Faces are plain hex-fill
+// paths with NO `material`, so the later applyMaterials pass leaves them untouched
+// (no double-shading). Light is raw y-up `lightDir` (NO toFilterDir — we emit
+// geometry/colors, not a filter def). Throw-safe like lowerBoolean/lowerOffset.
+const EXTRUDE_TOP_LIGHTEN = 0.1
+const EXTRUDE_SIDE_DARKEN = -0.16
+const EXTRUDE_LAMBERT_GAIN = 0.1
+const EXTRUDE_BAND_DARKEN = -0.45
+const EXTRUDE_SIDE_FLOOR = -0.45
+const EXTRUDE_SIDE_CEIL = -0.02
+const EXTRUDE_FACE_STROKE_W = 0.004
+
+/** The first shadeable fill in a subtree (the extrude block's base color). Prefers the node's own
+ *  paint; falls back to the child's fill so authoring either on the Extrude OR on its child works. */
+function findFill(s: Shape): Color | undefined {
+  if (s.paint?.fill != null && s.paint.fill.kind !== 'none') return s.paint.fill
+  switch (s.kind) {
+    case 'group':
+    case 'boolean':
+      for (const c of s.children) {
+        const f = findFill(c)
+        if (f != null) return f
+      }
+      return undefined
+    case 'symmetry':
+    case 'offset':
+    case 'extrude':
+      return findFill(s.child)
+    default:
+      return undefined
+  }
+}
+
+/** A lowered extrusion face: a plain hex-fill path with a self-coloured hairline stroke (kills AA seams). */
+function facePath(commands: PathCmd[], fillHex: string): Extract<Shape, { kind: 'path' }> {
+  return {
+    kind: 'path',
+    commands,
+    paint: {
+      fill: { kind: 'hex', value: fillHex },
+      stroke: { kind: 'hex', value: fillHex },
+      strokeWidth: EXTRUDE_FACE_STROKE_W,
+      fillRule: 'evenodd',
+    },
+  }
+}
+
+/** Lower one extrude node to a Group of shaded path faces (or null on empty/failure). */
+function lowerExtrude(
+  node: Extract<Shape, { kind: 'extrude' }>,
+  palette: Record<string, Color>,
+  globalLight: GlobalLight | undefined,
+  warnings: string[],
+): Shape | null {
+  const tol = node.flattenTol ?? FLATTEN_TOL
+  try {
+    const geo = extrudeGeometry(node.child, node.depth, node.angleDeg ?? EXTRUDE_DEFAULT_ANGLE, tol)
+    if (geo.top.length === 0) {
+      warnings.push(`extrude '${node.id ?? '<anon>'}' child contributed no geometry, unsupported in v1`)
+      return null
+    }
+    // Base color: findFill encodes the node-then-child preference AND skips `none`, so an explicit
+    // none on the node still falls through to the child's color. colorToCss then resolves
+    // hex/hsl→hex/palette-ref; only none/url/unparseable fall back to a neutral mid-gray.
+    const css = colorToCss(findFill(node), palette, warnings)
+    const base = css != null && css !== 'none' && !css.startsWith('url(') && oklchLightness(css) != null ? css : '#888888'
+
+    const light: GlobalLight = {
+      angleDeg: globalLight?.angleDeg ?? DEFAULT_LIGHT.angleDeg,
+      intensity: globalLight?.intensity ?? DEFAULT_LIGHT.intensity,
+      elevation: globalLight?.elevation ?? DEFAULT_LIGHT.elevation,
+    }
+    const L = lightDir(light)
+    const I = Math.max(0, Math.min(2, light.intensity ?? 1))
+    const elevAtten = Math.sin(((light.elevation ?? 45) * Math.PI) / 180)
+    const dLTop = EXTRUDE_TOP_LIGHTEN * I * (0.5 + 0.5 * elevAtten)
+
+    const children: Shape[] = []
+    // [0] dark base band (AA-crack backstop), painted first.
+    if (geo.band.length > 0) children.push(facePath(ringsToCommands(geo.band), shade(base, EXTRUDE_BAND_DARKEN)))
+    // [1..k] per-edge Lambert-shaded side walls. geo.facets is pre-ordered far→near by the kernel so
+    // concave overlapping walls stack right; shade is monotonic in n·L (walls facing the light lighter).
+    for (const f of geo.facets) {
+      const dot = Math.max(-1, Math.min(1, f.n[0] * L.ux + f.n[1] * L.uy))
+      const dL = Math.max(EXTRUDE_SIDE_FLOOR, Math.min(EXTRUDE_SIDE_CEIL, EXTRUDE_SIDE_DARKEN + EXTRUDE_LAMBERT_GAIN * I * dot))
+      children.push(facePath(ringsToCommands([f.ring]), shade(base, dL)))
+    }
+    // [last] top face — the bright near face, painted over everything.
+    children.push(facePath(ringsToCommands(geo.top), shade(base, dLTop)))
+    // NOTE: node.elevation is intentionally NOT consumed — elevation is inert without a `material`
+    // (applyMaterials processes only material-bearing shapes) codebase-wide, and extrude faces carry
+    // none by design (avoiding double-shading). The field still round-trips on the node.
+
+    return {
+      kind: 'group',
+      children,
+      ...(node.id != null ? { id: node.id } : {}),
+      ...(node.transform != null ? { transform: node.transform } : {}),
+      ...(node.clip != null ? { clip: node.clip } : {}),
+      ...(node.mask != null ? { mask: node.mask } : {}),
+      ...(node.animate != null ? { animate: node.animate } : {}),
+    }
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : String(e)
+    warnings.push(`extrude '${node.id ?? '<anon>'}' failed: ${msg}`)
+    return null
+  }
+}
+
 /**
  * Pure pass: lower booleans/offsets to paths. No-op fast-path (returns the input
  * BY REFERENCE) when the doc carries no construction node → logo IR byte-identical.
@@ -588,6 +704,8 @@ export function applyConstruction(doc: Document, warnings: string[]): Document {
         return lowerBoolean(s, warnings)
       case 'offset':
         return lowerOffset(s, warnings)
+      case 'extrude':
+        return lowerExtrude(s, clone.palette ?? {}, clone.globalLight, warnings)
       case 'group': {
         const children = s.children.map(rewrite).filter((c): c is Shape => c !== null)
         return { ...s, children }
@@ -1011,6 +1129,10 @@ export function bboxRadius(host: Shape): number {
       // Best-effort: child extent grown by the (outset) offset distance. Dead for
       // the lowered tree; kept for exhaustiveness.
       return bboxRadius(host.child) + Math.max(0, host.by)
+    case 'extrude':
+      // Best-effort: child extent grown by the depth-offset magnitude. Dead for the
+      // lowered tree (extrude lowers to a group of paths); kept for exhaustiveness.
+      return bboxRadius(host.child) + Math.abs(host.depth)
     case 'text':
     case 'line':
       // Not a conic host in v1 — a small default so the fan still renders if forced.
@@ -1158,6 +1280,14 @@ function geometryOnly(s: Shape): Shape {
         by: s.by,
         child: geometryOnly(s.child),
         ...(s.join != null ? { join: s.join } : {}),
+        ...(s.flattenTol != null ? { flattenTol: s.flattenTol } : {}),
+      }
+    case 'extrude':
+      return {
+        kind: 'extrude',
+        depth: s.depth,
+        child: geometryOnly(s.child),
+        ...(s.angleDeg != null ? { angleDeg: s.angleDeg } : {}),
         ...(s.flattenTol != null ? { flattenTol: s.flattenTol } : {}),
       }
   }
@@ -1796,6 +1926,11 @@ function buildShapeEl(
     case 'offset':
       // Same as boolean: applyConstruction lowers every offset to a `path` first.
       throw new Error(`offset "${shape.id ?? '<anon>'}" reached buildShapeEl — applyConstruction must run first`)
+
+    case 'extrude':
+      // Same as boolean/offset: applyConstruction lowers every extrude to a GROUP
+      // of paths first. Reaching here means the pinned pass order was violated.
+      throw new Error(`extrude "${shape.id ?? '<anon>'}" reached buildShapeEl — applyConstruction must run first`)
   }
 }
 

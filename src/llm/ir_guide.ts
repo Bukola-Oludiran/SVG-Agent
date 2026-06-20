@@ -83,6 +83,19 @@ compute the resulting outline yourself.
       <Circle center="0 0" r="0.6" />
     </Offset>
 
+- EXTRUDE (2.5D / faux-isometric depth) — sweep ONE flat child into a solid block: an
+  offset top face + connecting side walls, auto-shaded by the scene light (the top is
+  brightest, walls facing the light lighter, walls facing away darker).
+    { kind:"extrude", depth:0.18, angleDeg?:315, child:{...} }   // depth normalized; keep depth ≲0.4
+  angleDeg is the 2.5D projection direction (default 315 = the block trails toward the
+  lower-right). The block's base color is the EXTRUDE node's fill (or its child's, if the
+  node has none); the walls are derived shades. Set the document globalLight to steer the
+  shading. Compose freely — extrude a boolean, an offset, or a primitive. Example XML (a
+  chunky 3D rounded square):
+    <Extrude depth="0.2" fill="accent" id="block">
+      <Rect center="0 0" width="0.7" height="0.7" rx="0.08" />
+    </Extrude>
+
 - GRID / GOLDEN-RATIO CONSTRUCTION — snap the mark to a named frame the critic also judges
   against. Declare ONE grid in Defs and snap shapes to it; never hand-round coordinates.
     Defs:  <Grid id="g8" divisions="8" golden="true" />

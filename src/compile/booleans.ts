@@ -316,6 +316,7 @@ function baseRings(shape: Shape, tol: number): number[][][] {
     case 'symmetry':
     case 'boolean':
     case 'offset':
+    case 'extrude':
       // Containers/constructions are lowered by lowerToRings (recurse into
       // children); shapeToRings handles only non-container leaves.
       return []
@@ -445,6 +446,11 @@ function lowerToRingsUntransformed(shape: Shape, tol: number): MultiPolygon {
       const childMp = lowerToRings(shape.child, shape.flattenTol ?? tol)
       return offsetMultiPolygon(childMp, shape.by, shape.join ?? 'round')
     }
+    case 'extrude':
+      // Nested extrude (e.g. an extrude used as a boolean operand): its 2D
+      // footprint is the full sweep silhouette (S ∪ S+d ∪ all walls). The faux-3D
+      // FACES are not geometry here — booleans over an extrude see its flat shadow.
+      return extrudeGeometry(shape.child, shape.depth, shape.angleDeg ?? EXTRUDE_DEFAULT_ANGLE, shape.flattenTol ?? tol).footprint
     default:
       // Non-container leaf: a single Polygon (outer + holes).
       return asMultiPolygon(baseRings(shape, tol))
@@ -764,4 +770,124 @@ export function ringsToCommands(rings: number[][][]): PathCmd[] {
     cmds.push({ op: 'Z' })
   }
   return cmds
+}
+
+// ---- 2.5D extrusion geometry (Slice D — extrude construction) -------------
+//
+// Pure, color-free, deterministic. Sweeps a flat silhouette `S = lowerToRings(child)`
+// along an offset vector `d` (y-up) to build a faux-3D block's FACES: a union base
+// band (an AA-crack backstop), per-edge VISIBLE side-wall quads (each carrying its
+// source edge's outward normal so the caller can light it), and the untranslated TOP
+// face. `footprint` is the full 2D sweep silhouette (S ∪ S+d ∪ all walls) — what a
+// boolean operand / nested construction sees. The CALLER (resolve.ts lowerExtrude)
+// owns all color/shading; this kernel never imports color or resolve.ts.
+//
+// y-up throughout (the single npMatrix group does the one y-flip at serialize time).
+
+/** A visible side-wall quad + the outward normal of the source edge (drives Lambert shading). */
+export interface ExtrudeFacet {
+  ring: number[][] // the wall quad ring (CCW, y-up)
+  n: [number, number] // source edge outward unit normal (y-up)
+}
+export interface ExtrudeGeometry {
+  /** Extrusion vector (y-up); {0,0} when degenerate (depth≈0). */
+  d: { x: number; y: number }
+  /** Union of all visible wall quads → rings (the dark base band). Empty when degenerate. */
+  band: number[][][]
+  /** Visible side-wall quads + normals, in canonical (minX,minY) order. Empty when degenerate. */
+  facets: ExtrudeFacet[]
+  /** Top face rings (the UNtranslated silhouette). Empty only when the child encloses no area. */
+  top: number[][][]
+  /** Full 2D sweep silhouette (S ∪ S+d ∪ all quads) for nested/boolean-operand use. */
+  footprint: MultiPolygon
+}
+
+/** Default 2.5D projection azimuth (y-up CCW): 315° ⇒ d≈(+0.707,−0.707) ⇒ block trails screen down-right. */
+export const EXTRUDE_DEFAULT_ANGLE = 315
+const EXTRUDE_EPS = 1e-9
+
+/** Wrap one ring as a single-polygon MultiPolygon (for union). */
+const mpOfRing = (ring: number[][]): MultiPolygon => [[ring] as MultiPolygon[number]]
+/** Translate a MultiPolygon by (dx,dy). */
+const translateMp = (mp: MultiPolygon, dx: number, dy: number): MultiPolygon =>
+  mp.map((poly) => poly.map((ring) => ring.map(([x, y]) => [x! + dx, y! + dy]))) as MultiPolygon
+/** Union a list of MultiPolygons (drops empties); [] when all empty. */
+function unionAll(mps: MultiPolygon[]): MultiPolygon {
+  const ne = mps.filter((m) => m.length > 0)
+  if (ne.length === 0) return []
+  if (ne.length === 1) return ne[0]!
+  return union(ne[0]!, ...ne.slice(1))
+}
+
+export function extrudeGeometry(child: Shape, depth: number, angleDeg: number, tol: number): ExtrudeGeometry {
+  const S = lowerToRings(child, tol)
+  if (S.length === 0) return { d: { x: 0, y: 0 }, band: [], facets: [], top: [], footprint: [] }
+  const top = multiPolygonToRings(S)
+  const ang = (angleDeg * Math.PI) / 180
+  const d = { x: depth * Math.cos(ang), y: depth * Math.sin(ang) }
+  // Degenerate offset (depth 0 or tiny): a flat face, no walls, no NaN. footprint == S.
+  if (Math.hypot(d.x, d.y) <= EXTRUDE_EPS) return { d: { x: 0, y: 0 }, band: [], facets: [], top, footprint: S }
+
+  const facets: ExtrudeFacet[] = []
+  const allQuads: MultiPolygon[] = []
+  for (const poly of S) {
+    for (const ringRaw of poly) {
+      // Keep polygon-clipping's winding (outer CCW / hole CW): edgeNormal gives the
+      // outward-from-SOLID normal for both, so one uniform cull test serves all rings.
+      const ring = stripClosingDuplicate(ringRaw)
+      const m = ring.length
+      if (m < 3) continue
+      for (let i = 0; i < m; i++) {
+        const a = ring[i]!
+        const b = ring[(i + 1) % m]!
+        const n = edgeNormal(a, b)
+        if (n[0] === 0 && n[1] === 0) continue // zero-length edge → no wall
+        const quad = isCCWQuad(a, b, d) // canonical CCW wall quad
+        allQuads.push(mpOfRing(quad)) // every quad (incl. hidden) → watertight footprint
+        // Visibility: a wall is an OUTER face iff its outward normal has a positive
+        // component along the sweep (n·d>0). n·d<0 ⇒ interior (covered by S+d). ≈0 ⇒ edge-on.
+        if (n[0] * d.x + n[1] * d.y > EXTRUDE_EPS) facets.push({ ring: quad, n })
+      }
+    }
+  }
+  // Paint order = FAR→NEAR along the sweep vector d (deeper walls first) so a concave silhouette's
+  // overlapping walls stack correctly; the canonical (minX,minY,firstVertex) key is the deterministic
+  // tie-break. Every wall spans the full depth, so its quad-centroid projection onto d orders by how
+  // far along the sweep the source edge sits.
+  const dlen = Math.hypot(d.x, d.y) || 1
+  const ux = d.x / dlen
+  const uy = d.y / dlen
+  const depthOf = (ring: number[][]): number => {
+    let cx = 0
+    let cy = 0
+    for (const p of ring) {
+      cx += p[0]!
+      cy += p[1]!
+    }
+    return (cx * ux + cy * uy) / ring.length
+  }
+  facets.sort((p, q) => {
+    const dd = depthOf(q.ring) - depthOf(p.ring) // descending: deeper (farther) painted first
+    if (Math.abs(dd) > 1e-12) return dd
+    const [ax, ay] = ringKey(p.ring)
+    const [bx, by] = ringKey(q.ring)
+    if (ax !== bx) return ax - bx
+    if (ay !== by) return ay - by
+    if (p.ring[0]![0]! !== q.ring[0]![0]!) return p.ring[0]![0]! - q.ring[0]![0]!
+    return p.ring[0]![1]! - q.ring[0]![1]!
+  })
+  const band = facets.length ? multiPolygonToRings(unionAll(facets.map((f) => mpOfRing(f.ring)))) : []
+  const footprint = unionAll([S, translateMp(S, d.x, d.y), ...allQuads])
+  return { d, band, facets, top, footprint }
+}
+
+/** The wall quad for edge a→b swept by d, canonicalized to CCW (positive area). */
+function isCCWQuad(a: number[], b: number[], d: { x: number; y: number }): number[][] {
+  const quad: number[][] = [
+    [a[0]!, a[1]!],
+    [b[0]!, b[1]!],
+    [b[0]! + d.x, b[1]! + d.y],
+    [a[0]! + d.x, a[1]! + d.y],
+  ]
+  return isCCW(quad) ? quad : reverse(quad)
 }

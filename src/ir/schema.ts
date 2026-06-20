@@ -161,6 +161,15 @@ export const Shape: z.ZodType<unknown> = z.lazy(() =>
       child: Shape,
       flattenTol: z.number().positive().optional(),
     }),
+    // Extrude construction (2.5D) — recursive-only (same rationale as boolean above).
+    z.object({
+      ...baseFields,
+      kind: z.literal('extrude'),
+      child: Shape,
+      depth: z.number(),
+      angleDeg: z.number().optional(),
+      flattenTol: z.number().positive().optional(),
+    }),
   ]),
 )
 
