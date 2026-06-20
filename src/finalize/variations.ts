@@ -4,6 +4,7 @@
 
 import type { Color, Document, Shape } from '../ir/types'
 import { compileToSvg } from '../compile/resolve'
+import { oklchLightness } from '../compile/color'
 
 export type VariationName = 'light' | 'dark' | 'mono' | 'favicon'
 
@@ -52,6 +53,7 @@ function mapDocColors(doc: Document, fn: (c: Color) => Color): Document {
 
 // ---- lightness helpers ---------------------------------------------------
 
+/** Luma fallback for inputs OKLCH can't represent. Returns 0..100, or null. */
 function lightnessOf(c: Color): number | null {
   if (c.kind === 'hsl') return c.l
   if (c.kind === 'hex') {
@@ -65,6 +67,27 @@ function lightnessOf(c: Color): number | null {
   return null
 }
 
+/** The CSS string for a directly-representable color (hex/hsl), else null. */
+function cssOf(c: Color): string | null {
+  if (c.kind === 'hex') return c.value
+  if (c.kind === 'hsl') return `hsl(${c.h} ${c.s}% ${c.l}%)`
+  return null
+}
+
+/**
+ * Perceptual lightness on a 0..100 scale. Prefers OKLCH lightness from `color.ts`
+ * (perceptually even) and falls back to the luma heuristic only for inputs OKLCH
+ * can't parse — keeps `darken`/`monoize` working on every Color shape.
+ */
+function perceptualLightness(c: Color): number | null {
+  const css = cssOf(c)
+  if (css != null) {
+    const l = oklchLightness(css)
+    if (l != null) return l * 100 // OKLCH 0..1 → 0..100
+  }
+  return lightnessOf(c)
+}
+
 // ---- the variations ------------------------------------------------------
 
 function ensureBackground(doc: Document, bg: Color): Document {
@@ -75,7 +98,7 @@ function ensureBackground(doc: Document, bg: Color): Document {
 function darken(doc: Document): Document {
   const lifted = mapDocColors(doc, (c) => {
     if (c.kind === 'url' || c.kind === 'none' || c.kind === 'ref') return c
-    const l = lightnessOf(c)
+    const l = perceptualLightness(c)
     if (l != null && l < 45) return { kind: 'hex', value: '#f4f4f5' }
     return c
   })
