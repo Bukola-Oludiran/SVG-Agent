@@ -34,6 +34,8 @@ const fixture: Document = {
     },
     { kind: 'dropShadow', id: 'sh', dx: 0.01, dy: -0.02, blur: 0.01, color: { kind: 'hex', value: '#000000' } },
     { kind: 'innerShadow', id: 'bev', dx: 0.005, dy: -0.005, blur: 0.004, color: { kind: 'hex', value: '#ffffff' } },
+    { kind: 'bevel', id: 'deckBevel', widthPx: 3, intensity: 0.6, lightColor: { kind: 'hex', value: '#ffffff' }, darkColor: { kind: 'hex', value: '#202020' } },
+    { kind: 'bevel', id: 'bareBevel' },
     { kind: 'clipPath', id: 'cut', shape: { kind: 'circle', center: { x: 0, y: 0 }, r: 0.6 } },
     {
       kind: 'mask',

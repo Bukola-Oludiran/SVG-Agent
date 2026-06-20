@@ -49,6 +49,7 @@ const DEF_TAG: Record<Def['kind'], string> = {
   radialGradient: 'RadialGradient',
   dropShadow: 'DropShadow',
   innerShadow: 'InnerShadow',
+  bevel: 'Bevel',
   clipPath: 'ClipPath',
   mask: 'Mask',
 }
@@ -300,6 +301,16 @@ function emitDef(w: Writer, d: Def): void {
     case 'innerShadow':
       w.leaf(tag, { id: d.id, dx: num(d.dx), dy: num(d.dy), blur: num(d.blur), color: colorToAttr(d.color) })
       return
+    case 'bevel': {
+      // Optional attrs emitted only when present, so absent fields round-trip as absent.
+      const a: Record<string, string> = { id: d.id }
+      if (d.widthPx != null) a.widthPx = num(d.widthPx)
+      if (d.intensity != null) a.intensity = num(d.intensity)
+      if (d.lightColor) a.lightColor = colorToAttr(d.lightColor)
+      if (d.darkColor) a.darkColor = colorToAttr(d.darkColor)
+      w.leaf(tag, a)
+      return
+    }
     case 'clipPath':
     case 'mask':
       w.open(tag, { id: d.id })
@@ -508,6 +519,14 @@ function parseDef(node: PoNode): Def {
     case 'dropShadow':
     case 'innerShadow':
       return { kind, id: at.id ?? '', dx: Number(at.dx), dy: Number(at.dy), blur: Number(at.blur), color: parseColor(at.color) }
+    case 'bevel': {
+      const def: Extract<Def, { kind: 'bevel' }> = { kind, id: at.id ?? '' }
+      if (at.widthPx != null) def.widthPx = Number(at.widthPx)
+      if (at.intensity != null) def.intensity = Number(at.intensity)
+      if (at.lightColor != null) def.lightColor = parseColor(at.lightColor)
+      if (at.darkColor != null) def.darkColor = parseColor(at.darkColor)
+      return def
+    }
     case 'clipPath':
     case 'mask': {
       const child = childrenOf(node)[0]

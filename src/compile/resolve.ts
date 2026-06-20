@@ -289,7 +289,7 @@ function stopEls(stops: GradientStop[], palette: Record<string, Color>, warnings
   }))
 }
 
-function defEl(d: Def, palette: Record<string, Color>, warnings: string[]): SvgEl {
+function defEl(d: Def, palette: Record<string, Color>, warnings: string[], size: number): SvgEl {
   switch (d.kind) {
     case 'linearGradient':
       return {
@@ -343,6 +343,44 @@ function defEl(d: Def, palette: Record<string, Color>, warnings: string[]): SvgE
           { tag: 'feComposite', attrs: { in: 'SourceGraphic', in2: 'b', operator: 'over' } },
         ],
       }
+    case 'bevel': {
+      // A correct TWO-TONE inset bevel (light edge + dark edge), NOT a smear.
+      // We deliberately do NOT reuse the innerShadow shape (feComposite operator="over"
+      // = a smear over SourceGraphic); instead we cut a dark edge on the side away from
+      // the light and a light edge on the lit side, each extracted with operator="out".
+      //
+      // Filter user units are normalized INSIDE the outer npMatrix group, so px width is
+      // divided by size/2. `dir` defaults to a fixed down-right (Slice 3's applyMaterials
+      // overrides per-shape direction from globalLight); colors default white/black.
+      const w = (d.widthPx ?? 3) / (size / 2)
+      const dir = { dx: Math.SQRT1_2, dy: Math.SQRT1_2 } // down-right default (filter y-down space)
+      const intensity = d.intensity ?? 0.6
+      const lightColor = colorToCss(d.lightColor, palette, warnings) ?? '#ffffff'
+      const darkColor = colorToCss(d.darkColor, palette, warnings) ?? '#000000'
+      return {
+        tag: 'filter',
+        attrs: { id: d.id, x: '-20%', y: '-20%', width: '140%', height: '140%' },
+        children: [
+          { tag: 'feOffset', attrs: { in: 'SourceAlpha', dx: fmt(-dir.dx * w, 4), dy: fmt(-dir.dy * w, 4), result: 'o1' } },
+          { tag: 'feComposite', attrs: { in: 'SourceAlpha', in2: 'o1', operator: 'out', result: 'darkEdge' } },
+          { tag: 'feFlood', attrs: { 'flood-color': darkColor, 'flood-opacity': fmt(intensity, 3) } },
+          { tag: 'feComposite', attrs: { in2: 'darkEdge', operator: 'in', result: 'dark' } },
+          { tag: 'feOffset', attrs: { in: 'SourceAlpha', dx: fmt(dir.dx * w, 4), dy: fmt(dir.dy * w, 4), result: 'o2' } },
+          { tag: 'feComposite', attrs: { in: 'SourceAlpha', in2: 'o2', operator: 'out', result: 'lightEdge' } },
+          { tag: 'feFlood', attrs: { 'flood-color': lightColor, 'flood-opacity': fmt(intensity, 3) } },
+          { tag: 'feComposite', attrs: { in2: 'lightEdge', operator: 'in', result: 'light' } },
+          {
+            tag: 'feMerge',
+            attrs: {},
+            children: [
+              { tag: 'feMergeNode', attrs: { in: 'SourceGraphic' } },
+              { tag: 'feMergeNode', attrs: { in: 'dark' } },
+              { tag: 'feMergeNode', attrs: { in: 'light' } },
+            ],
+          },
+        ],
+      }
+    }
     case 'clipPath':
       // The clip region is authored in normalized coords; userSpaceOnUse makes it
       // resolve in the referencing shape's user space (inside the outer npMatrix group),
@@ -527,7 +565,7 @@ export function resolve(doc: Document): ResolvedDoc {
   const palette = doc.palette ?? {}
   const constrained = applyConstraints(doc, warnings)
 
-  const defs = (constrained.defs ?? []).map((d) => defEl(d, palette, warnings))
+  const defs = (constrained.defs ?? []).map((d) => defEl(d, palette, warnings, doc.size))
 
   // One outer group carries the single normalized→pixel conversion.
   const outer: SvgEl = {

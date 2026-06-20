@@ -185,6 +185,10 @@ export type Def =
   | { kind: 'radialGradient'; id: string; center: Vec2; r: number; stops: GradientStop[] }
   | { kind: 'dropShadow'; id: string; dx: number; dy: number; blur: number; color: Color }
   | { kind: 'innerShadow'; id: string; dx: number; dy: number; blur: number; color: Color }
+  // Two-tone directional bevel — a correct inset (light + dark edges), NOT a smear.
+  // The resolver derives the per-shape light direction in Slice 3 (applyMaterials);
+  // this Def defaults to a fixed down-right direction with white/black edge colors.
+  | { kind: 'bevel'; id: string; widthPx?: number; intensity?: number; lightColor?: Color; darkColor?: Color }
   // Region primitives authored in the SAME normalized center-origin space.
   | { kind: 'clipPath'; id: string; shape: Shape }
   | { kind: 'mask'; id: string; shape: Shape }

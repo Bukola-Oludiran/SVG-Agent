@@ -115,6 +115,7 @@ const gradientShadowDefs = [
   z.object({ kind: z.literal('radialGradient'), id: z.string(), center: Vec2, r: z.number(), stops: z.array(GradientStop) }),
   z.object({ kind: z.literal('dropShadow'), id: z.string(), dx: z.number(), dy: z.number(), blur: z.number(), color: Color }),
   z.object({ kind: z.literal('innerShadow'), id: z.string(), dx: z.number(), dy: z.number(), blur: z.number(), color: Color }),
+  z.object({ kind: z.literal('bevel'), id: z.string(), widthPx: z.number().optional(), intensity: z.number().optional(), lightColor: Color.optional(), darkColor: Color.optional() }),
 ] as const
 
 // clipPath/mask reference a Shape authored in the same normalized space, so they are
