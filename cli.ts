@@ -73,7 +73,7 @@ async function main() {
   if (cmd === 'agent') {
     const brief = positional.join(' ').trim()
     if (!brief) {
-      console.error('usage: svg-agent agent "<brief>" [--out dir]')
+      console.error('usage: svg-agent agent "<brief>" [--mode logo|illustration] [--out dir]')
       process.exit(1)
     }
     if (!hasApiKey()) {
@@ -85,11 +85,14 @@ async function main() {
     const { runAgent } = await import('./src/agent/run')
     const { documentToXml } = await import('./src/ir/xml')
 
-    const outDir = resolve(process.cwd(), flags.out ?? 'dist-agent')
+    // 'illustration' = the skeuomorphic Picasso agent (.pi/SYSTEM.illustration.md); default 'logo'.
+    const mode = flags.mode === 'illustration' ? 'illustration' as const : 'logo' as const
+    const outDir = resolve(process.cwd(), flags.out ?? (mode === 'illustration' ? 'dist-illustration' : 'dist-agent'))
     mkdirSync(outDir, { recursive: true })
 
     const INTERESTING = new Set(['agent_start', 'turn_start', 'tool_execution_start', 'tool_execution_end', 'auto_retry_start', 'agent_end'])
     const result = await runAgent(brief, {
+      mode,
       onEvent: (ev) => {
         if (!INTERESTING.has(ev.type)) return // skip streaming-token spam
         const e = ev as Record<string, unknown>
