@@ -50,6 +50,10 @@ const fixture: Document = {
     { kind: 'bevel', id: 'deckBevel', widthPx: 3, intensity: 0.6, lightColor: { kind: 'hex', value: '#ffffff' }, darkColor: { kind: 'hex', value: '#202020' }, dir: { x: 0, y: 1 } },
     { kind: 'bevel', id: 'bareBevel' },
     { kind: 'clipPath', id: 'cut', shape: { kind: 'circle', center: { x: 0, y: 0 }, r: 0.6 } },
+    // grid Def with all optional scalars present
+    { kind: 'grid', id: 'g8', divisions: 8, golden: true, extent: 1 },
+    // grid Def with all optional scalars absent (must round-trip absent, never {})
+    { kind: 'grid', id: 'bareGrid' },
     {
       kind: 'mask',
       id: 'biteMask',
@@ -123,6 +127,38 @@ const fixture: Document = {
       { kind: 'polyline', points: [{ x: -0.1, y: 0 }, { x: 0.1, y: 0 }, { x: 0, y: 0.15 }], paint: { stroke: { kind: 'hex', value: '#ffffff' }, strokeWidth: 0.005 } },
       { kind: 'polygon', points: [{ x: -0.1, y: 0 }, { x: 0.1, y: 0 }, { x: 0, y: 0.15 }], paint: { fill: { kind: 'none' } } },
       { kind: 'line', a: { x: -0.5, y: -0.9 }, b: { x: 0.5, y: -0.9 }, transform: { scale: { x: 1.5, y: 2 } }, paint: { stroke: { kind: 'hex', value: '#ffffff' }, opacity: 0.5 } },
+      // Boolean (subtract) with a NESTED boolean operand, optional flattenTol present,
+      // painted on the Boolean itself (operands carry geometry only).
+      {
+        kind: 'boolean',
+        id: 'mono',
+        op: 'subtract',
+        flattenTol: 0.001,
+        paint: { fill: { kind: 'ref', ref: 'ink' }, fillRule: 'evenodd' },
+        children: [
+          { kind: 'circle', center: { x: 0, y: 0 }, r: 0.6 },
+          {
+            kind: 'boolean',
+            op: 'union',
+            children: [
+              { kind: 'circle', center: { x: -0.1, y: 0 }, r: 0.2 },
+              { kind: 'circle', center: { x: 0.1, y: 0 }, r: 0.2 },
+            ],
+          },
+        ],
+      },
+      // Offset with optional join + flattenTol present.
+      {
+        kind: 'offset',
+        id: 'halo',
+        by: 0.05,
+        join: 'round',
+        flattenTol: 0.002,
+        paint: { stroke: { kind: 'hex', value: '#ffffff' }, strokeWidth: 0.004 },
+        child: { kind: 'circle', center: { x: 0, y: 0 }, r: 0.5 },
+      },
+      // A shape locking to the grid via snap/snapTo (Base fields).
+      { kind: 'circle', id: 'snapped', center: { x: 0.137, y: -0.31 }, r: 0.1, snap: 'g8', snapTo: 'golden', paint: { fill: { kind: 'ref', ref: 'moon' } } },
     ],
   },
   constraints: [
@@ -130,6 +166,8 @@ const fixture: Document = {
     { kind: 'centerOn', a: 'lockup', b: 'moon' },
     { kind: 'align', a: 'crescent', b: 'moon', edge: 'cx' },
     { kind: 'distribute', ids: ['moon', 'star'], axis: 'x' },
+    { kind: 'snapGrid', ids: ['moon', 'snapped'], grid: 'g8' },
+    { kind: 'goldenRatio', a: 'moon', b: 'snapped', axis: 'r' },
   ],
   globalLight: { angleDeg: 75, intensity: 1, elevation: 60 },
   imperfection: { seed: 7 },
@@ -163,6 +201,16 @@ describe('xml codec', () => {
     expect(xml).toContain('jitterRot="8"')
     expect(xml).toContain('jitterOff="0.01"')
     expect(xml).toContain('jitterPeel="tr"')
+    // geometric-construction surface (Slice E): semantic tags + only-when-present scalars
+    expect(xml).toContain('<Grid id="g8" divisions="8" golden="true" extent="1" />')
+    expect(xml).toContain('<Grid id="bareGrid" />')
+    expect(xml).toContain('<Boolean op="subtract"')
+    expect(xml).toContain('flattenTol="0.001"')
+    expect(xml).toContain('<Offset by="0.05" join="round"')
+    expect(xml).toContain('snap="g8"')
+    expect(xml).toContain('snapTo="golden"')
+    expect(xml).toContain('<SnapGrid ids="moon,snapped" grid="g8" />')
+    expect(xml).toContain('<GoldenRatio a="moon" b="snapped" axis="r" />')
   })
 
   it('the parsed doc passes zod and compiles to SVG with the new features wired', () => {
@@ -244,5 +292,102 @@ describe('xml codec', () => {
     expect(xml).not.toContain('lightElevation')
     const back = xmlToDocument(xml)
     expect(back.globalLight).toEqual({ angleDeg: 30, intensity: 0.7 })
+  })
+
+  // ─── Slice E: geometric-construction codec round-trip ────────────────────────────
+  it('round-trips Boolean / Offset with optional scalars OMITTED (absent → absent, never {})', () => {
+    const doc: Document = {
+      size: 256,
+      root: {
+        kind: 'group',
+        children: [
+          // boolean WITHOUT flattenTol
+          {
+            kind: 'boolean',
+            op: 'union',
+            children: [
+              { kind: 'circle', center: { x: -0.1, y: 0 }, r: 0.3 },
+              { kind: 'circle', center: { x: 0.1, y: 0 }, r: 0.3 },
+            ],
+          },
+          // offset WITHOUT join + WITHOUT flattenTol
+          { kind: 'offset', by: -0.04, child: { kind: 'circle', center: { x: 0, y: 0 }, r: 0.5 } },
+        ],
+      },
+    }
+    const xml = documentToXml(doc)
+    expect(xml).not.toContain('flattenTol')
+    expect(xml).not.toContain('join=')
+    const back = xmlToDocument(xml)
+    expect(back).toEqual(doc)
+    // proving absence: the parsed shapes have no flattenTol / join key
+    const b = back.root.children[0]!
+    const o = back.root.children[1]!
+    expect(b.kind === 'boolean' && !('flattenTol' in b)).toBe(true)
+    expect(o.kind === 'offset' && !('flattenTol' in o) && !('join' in o)).toBe(true)
+  })
+
+  it('round-trips a Grid Def with all optional scalars OMITTED', () => {
+    const doc: Document = {
+      size: 256,
+      defs: [{ kind: 'grid', id: 'gbare' }],
+      root: { kind: 'group', children: [] },
+    }
+    const xml = documentToXml(doc)
+    expect(xml).toContain('<Grid id="gbare" />')
+    expect(xml).not.toContain('divisions')
+    expect(xml).not.toContain('golden')
+    const back = xmlToDocument(xml)
+    expect(back).toEqual(doc)
+    expect(back.defs?.[0]).toEqual({ kind: 'grid', id: 'gbare' })
+  })
+
+  it('round-trips SnapGrid.ids element-for-element', () => {
+    const doc: Document = {
+      size: 256,
+      defs: [{ kind: 'grid', id: 'g8', divisions: 8 }],
+      root: { kind: 'group', children: [{ kind: 'circle', id: 'a', center: { x: 0, y: 0 }, r: 0.1 }] },
+      constraints: [{ kind: 'snapGrid', ids: ['a', 'b', 'c'], grid: 'g8' }],
+    }
+    const xml = documentToXml(doc)
+    expect(xml).toContain('<SnapGrid ids="a,b,c" grid="g8" />')
+    const back = xmlToDocument(xml)
+    const c = back.constraints?.[0]
+    expect(c?.kind).toBe('snapGrid')
+    expect(c?.kind === 'snapGrid' && c.ids).toEqual(['a', 'b', 'c'])
+  })
+
+  it('parses hand-authored geometric-construction XML and compiles clean (no throw)', () => {
+    const doc = xmlToDocument(`
+      <Document size="512">
+        <Defs>
+          <Grid id="g8" divisions="8" golden="true" />
+        </Defs>
+        <Root>
+          <Boolean op="subtract" id="ring" fill="#000000" fillRule="evenodd">
+            <Circle center="0 0" r="0.6" />
+            <Circle center="0 0" r="0.42" />
+          </Boolean>
+          <Offset by="-0.04" id="inner-cut" fill="#ffffff">
+            <Circle center="0 0" r="0.6" />
+          </Offset>
+          <Circle id="disc" center="0 0" r="0.618" fill="#888888" snap="g8" snapTo="golden" />
+        </Root>
+        <Constraints>
+          <SnapGrid ids="ring,disc" grid="g8" />
+          <GoldenRatio a="ring" b="disc" axis="r" />
+        </Constraints>
+      </Document>`)
+    expect(validateDocument(doc).ok).toBe(true)
+    expect(doc.defs?.[0]).toMatchObject({ kind: 'grid', id: 'g8', divisions: 8, golden: true })
+    expect(doc.root.children[0]).toMatchObject({ kind: 'boolean', op: 'subtract', id: 'ring' })
+    expect(doc.root.children[1]).toMatchObject({ kind: 'offset', by: -0.04, id: 'inner-cut' })
+    expect(doc.root.children[2]).toMatchObject({ kind: 'circle', id: 'disc', snap: 'g8', snapTo: 'golden' })
+    expect(doc.constraints).toEqual([
+      { kind: 'snapGrid', ids: ['ring', 'disc'], grid: 'g8' },
+      { kind: 'goldenRatio', a: 'ring', b: 'disc', axis: 'r' },
+    ])
+    // the boolean/offset lower in applyConstruction; compile must not throw
+    expect(() => compileToSvg(doc)).not.toThrow()
   })
 })
