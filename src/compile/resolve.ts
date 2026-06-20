@@ -40,7 +40,7 @@ import {
   toSvgMatrix,
   translate,
 } from '../coords/mat'
-import { npMatrix, ring } from '../coords/space'
+import { DEFAULT_GRID_DIVISIONS, GOLDEN_SNAP_RINGS, PHI, npMatrix, ring, round6 } from '../coords/space'
 import { FLATTEN_TOL, foldBoolean, lowerToRings, multiPolygonToRings, offsetMultiPolygon, ringsToCommands } from './booleans'
 import { commandsToD } from './path'
 import { hashId, mulberry32 } from './prng'
@@ -246,11 +246,74 @@ function indexById(root: Shape, map: Map<string, Shape>): void {
   if (root.kind === 'symmetry') indexById(root.child, map)
 }
 
+/** A `grid` Def's divisions (default DEFAULT_GRID_DIVISIONS) + golden flag. */
+type GridDef = Extract<Def, { kind: 'grid' }>
+
+/** Snap a point to the nearest 1/divisions lattice, quantized to 6 dp (idempotent
+ *  because the lattice itself is on the 6-dp grid). No RNG / Date. */
+export function snapPoint(p: Vec2, divisions: number): Vec2 {
+  const step = 1 / divisions
+  return { x: round6(Math.round(p.x / step) * step), y: round6(Math.round(p.y / step) * step) }
+}
+
+/** Snap one coordinate to the nearest pre-quantized golden ring (signed: ±ring). */
+function snapGolden(v: number): number {
+  let best = v
+  let bestD = Infinity
+  for (const r of GOLDEN_SNAP_RINGS) {
+    for (const cand of [r, -r]) {
+      const d = Math.abs(v - cand)
+      if (d < bestD) {
+        bestD = d
+        best = cand
+      }
+    }
+  }
+  return round6(best)
+}
+
+/** A circle's r / ellipse's rx|ry / rect's width|height for goldenRatio sizing. */
+function shapeRadius(s: Shape, axis: 'x' | 'y' | 'r'): number | undefined {
+  switch (s.kind) {
+    case 'circle':
+      return s.r
+    case 'ellipse':
+      return axis === 'y' ? s.ry : s.rx
+    case 'rect':
+      return axis === 'y' ? s.height : s.width
+    default:
+      return undefined
+  }
+}
+function setShapeRadius(s: Shape, axis: 'x' | 'y' | 'r', value: number): boolean {
+  switch (s.kind) {
+    case 'circle':
+      s.r = value
+      return true
+    case 'ellipse':
+      if (axis === 'y') s.ry = value
+      else s.rx = value
+      return true
+    case 'rect':
+      if (axis === 'y') s.height = value
+      else s.width = value
+      return true
+    default:
+      return false
+  }
+}
+
 function applyConstraints(doc: Document, warnings: string[]): Document {
-  if (!doc.constraints?.length) return doc
+  // Snapping (shape-level `snap` ref) or new construction constraints also trigger
+  // the clone path — but a doc with none of these stays byte-identical via the
+  // early returns below.
+  const hasSnapRef = anySnap(doc.root)
+  if (!doc.constraints?.length && !hasSnapRef) return doc
   const clone: Document = structuredClone(doc)
   const map = new Map<string, Shape>()
   indexById(clone.root, map)
+  const grids = new Map<string, GridDef>()
+  for (const d of clone.defs ?? []) if (d.kind === 'grid') grids.set(d.id, d)
 
   const get = (id: string): Shape | undefined => {
     const s = map.get(id)
@@ -258,15 +321,56 @@ function applyConstraints(doc: Document, warnings: string[]): Document {
     return s
   }
 
+  // Resolve shape-level `snap` refs FIRST (so an explicit constraint can override
+  // a snapped position), walking the pre-expansion tree.
+  applySnapRefs(clone.root, grids, warnings)
+
   for (const c of clone.constraints ?? []) {
-    applyConstraint(c, get, warnings)
+    applyConstraint(c, get, grids, warnings)
   }
   return clone
+}
+
+/** Pre-order scan: does any shape carry a `snap` ref? */
+function anySnap(s: Shape): boolean {
+  if (s.snap) return true
+  if (s.kind === 'group') return s.children.some(anySnap)
+  if (s.kind === 'symmetry') return anySnap(s.child)
+  if (s.kind === 'boolean') return s.children.some(anySnap)
+  if (s.kind === 'offset') return anySnap(s.child)
+  return false
+}
+
+/** Snap a single shape's effective center per its `snap`/`snapTo`. */
+function snapShape(s: Shape, grids: Map<string, GridDef>, warnings: string[]): void {
+  if (!s.snap) return
+  const g = grids.get(s.snap)
+  if (!g) {
+    warnings.push(`shape '${s.id ?? '<anon>'}' snap references unknown grid "${s.snap}"`)
+    return
+  }
+  const mode = s.snapTo ?? 'cell'
+  const divisions = g.divisions ?? DEFAULT_GRID_DIVISIONS
+  const c = effectiveCenter(s)
+  let target = { x: c.x, y: c.y }
+  if (mode === 'cell' || mode === 'both') target = snapPoint(target, divisions)
+  if (mode === 'golden' || mode === 'both') target = { x: snapGolden(target.x), y: snapGolden(target.y) }
+  setCenter(s, target)
+}
+
+/** Walk the authored (pre-expansion) tree resolving every `snap` ref. */
+function applySnapRefs(s: Shape, grids: Map<string, GridDef>, warnings: string[]): void {
+  snapShape(s, grids, warnings)
+  if (s.kind === 'group') s.children.forEach((c) => applySnapRefs(c, grids, warnings))
+  else if (s.kind === 'symmetry') applySnapRefs(s.child, grids, warnings)
+  else if (s.kind === 'boolean') s.children.forEach((c) => applySnapRefs(c, grids, warnings))
+  else if (s.kind === 'offset') applySnapRefs(s.child, grids, warnings)
 }
 
 function applyConstraint(
   c: Constraint,
   get: (id: string) => Shape | undefined,
+  grids: Map<string, GridDef>,
   warnings: string[],
 ): void {
   switch (c.kind) {
@@ -282,6 +386,33 @@ function applyConstraint(
       if (first) {
         const target = effectiveCenter(first)
         nodes.slice(1).forEach((n) => n && setCenter(n, target))
+      }
+      break
+    }
+    case 'snapGrid': {
+      const g = grids.get(c.grid)
+      if (!g) {
+        warnings.push(`snapGrid references unknown grid "${c.grid}"`)
+        break
+      }
+      const divisions = g.divisions ?? DEFAULT_GRID_DIVISIONS
+      for (const id of c.ids) {
+        const n = get(id)
+        if (n) setCenter(n, snapPoint(effectiveCenter(n), divisions))
+      }
+      break
+    }
+    case 'goldenRatio': {
+      const a = get(c.a)
+      const b = get(c.b)
+      if (!a || !b) break
+      const ra = shapeRadius(a, c.axis)
+      if (ra == null) {
+        warnings.push(`goldenRatio: shape "${c.a}" has no size on axis "${c.axis}"`)
+        break
+      }
+      if (!setShapeRadius(b, c.axis, round6(ra / PHI))) {
+        warnings.push(`goldenRatio: shape "${c.b}" has no settable size on axis "${c.axis}"`)
       }
       break
     }
@@ -392,7 +523,11 @@ function lowerOffset(
  * BY REFERENCE) when the doc carries no construction node → logo IR byte-identical.
  */
 export function applyConstruction(doc: Document, warnings: string[]): Document {
-  if (!hasConstruction(doc.root)) return doc
+  // `grid` Defs are pure author-time guides — they must be DROPPED before defEl
+  // (a defEl guard throws if one leaks), so a grid-only doc (no boolean/offset)
+  // still enters the clone path below to strip them.
+  const hasGridDef = (doc.defs ?? []).some((d) => d.kind === 'grid')
+  if (!hasConstruction(doc.root) && !hasGridDef) return doc
   const clone: Document = structuredClone(doc)
 
   // Rewrite a shape; returns the replacement, or null to drop it (empty/failed
@@ -418,6 +553,8 @@ export function applyConstruction(doc: Document, warnings: string[]): Document {
   }
 
   clone.root = { ...clone.root, children: clone.root.children.map(rewrite).filter((c): c is Shape => c !== null) }
+  // Drop `grid` Defs — resolver-only guides; defEl has a throw-guard for them.
+  if (clone.defs) clone.defs = clone.defs.filter((d) => d.kind !== 'grid')
   return clone
 }
 
@@ -1277,6 +1414,11 @@ function defEl(d: MatDef, palette: Record<string, Color>, warnings: string[], si
         attrs: { id: d.id, maskUnits: 'userSpaceOnUse', maskContentUnits: 'userSpaceOnUse' },
         children: [emitShape(d.shape, palette, warnings)],
       }
+    case 'grid':
+      // A `grid` is NOT a renderable <def>: applyConstruction drops every grid Def
+      // (pure author-time construction guide) BEFORE defEl runs. If one reaches
+      // here, the pinned pass order was violated (mirror the conicGradient guard).
+      throw new Error(`grid "${d.id}" reached defEl — applyConstruction must drop it first`)
     case 'specularLighting': {
       // The Lambert/Phong row (glossy-screen): a REAL feSpecularLighting +
       // feDistantLight Def composited over the source via feComposite

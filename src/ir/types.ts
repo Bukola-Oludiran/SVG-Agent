@@ -94,6 +94,10 @@ export interface Base {
   elevation?: number
   /** Seeded jitter for a handmade feel. */
   jitter?: Jitter
+  /** Ref a `grid` Def id — snaps this shape's center to that construction frame. */
+  snap?: string
+  /** What to snap to within the referenced grid. Default 'cell'. */
+  snapTo?: 'cell' | 'golden' | 'both'
 }
 
 export interface Group extends Base {
@@ -228,6 +232,10 @@ export type Def =
   // Region primitives authored in the SAME normalized center-origin space.
   | { kind: 'clipPath'; id: string; shape: Shape }
   | { kind: 'mask'; id: string; shape: Shape }
+  // A named construction frame the agent SNAPS to (grid lattice + optional golden
+  // rings). Resolver-only: `grid` Defs are DROPPED before defEl (a defEl guard
+  // throws if one leaks), so they never render — they are pure author-time guides.
+  | { kind: 'grid'; id: string; divisions?: number; golden?: boolean; extent?: number }
 
 // ---- Constraints (resolver enforces; v1 = centerOn + concentric) ---------
 
@@ -236,6 +244,10 @@ export type Constraint =
   | { kind: 'concentric'; ids: string[] }
   | { kind: 'align'; a: string; b: string; edge: 'left' | 'right' | 'top' | 'bottom' | 'cx' | 'cy' }
   | { kind: 'distribute'; ids: string[]; axis: 'x' | 'y' }
+  // Snap each id's effective center onto the named grid's lattice.
+  | { kind: 'snapGrid'; ids: string[]; grid: string }
+  // Set b's size/position from a by the golden ratio along the given axis.
+  | { kind: 'goldenRatio'; a: string; b: string; axis: 'x' | 'y' | 'r' }
 
 // ---- Document ------------------------------------------------------------
 
