@@ -51,6 +51,31 @@ describe('variations', () => {
     const dark = makeVariations(sample).find((v) => v.name === 'dark')!
     expect(dark.doc.background).toEqual({ kind: 'hex', value: '#0b0b0e' })
   })
+  // Fix 1 back-compat: mid-tone saturated inks (luma < 45 but OKLCH-lightness > 45)
+  // must STILL lift to near-white on the dark canvas. Using an OKLCH perceptual
+  // metric for darken() would read these above the 45 threshold and they'd vanish.
+  it('dark variation lifts mid-tone inks so they stay visible on dark canvas', () => {
+    const inks = ['#2563eb', '#dc2626', '#16a34a', '#7c3aed']
+    const doc: Document = {
+      size: 512,
+      background: { kind: 'hex', value: '#ffffff' },
+      root: {
+        kind: 'group',
+        children: inks.map((value, i) => ({
+          kind: 'circle' as const,
+          id: `c${i}`,
+          center: { x: 0, y: 0 },
+          r: 0.6 - i * 0.1,
+          paint: { fill: { kind: 'hex' as const, value } },
+        })),
+      },
+    }
+    const dark = makeVariations(doc).find((v) => v.name === 'dark')!
+    const fills = findKind(dark.doc.root, 'circle').map((s) => (s as { paint?: { fill?: { value?: string } } }).paint?.fill?.value)
+    // Every mid-tone ink lifted to the near-white replacement; none survived as itself.
+    for (const ink of inks) expect(fills).not.toContain(ink)
+    expect(fills.every((f) => f === '#f4f4f5')).toBe(true)
+  })
 })
 
 describe('patch', () => {

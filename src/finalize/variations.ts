@@ -4,7 +4,6 @@
 
 import type { Color, Document, Shape } from '../ir/types'
 import { compileToSvg } from '../compile/resolve'
-import { oklchLightness } from '../compile/color'
 
 export type VariationName = 'light' | 'dark' | 'mono' | 'favicon' | 'duotone'
 
@@ -67,38 +66,22 @@ function lightnessOf(c: Color): number | null {
   return null
 }
 
-/** The CSS string for a directly-representable color (hex/hsl), else null. */
-function cssOf(c: Color): string | null {
-  if (c.kind === 'hex') return c.value
-  if (c.kind === 'hsl') return `hsl(${c.h} ${c.s}% ${c.l}%)`
-  return null
-}
-
-/**
- * Perceptual lightness on a 0..100 scale. Prefers OKLCH lightness from `color.ts`
- * (perceptually even) and falls back to the luma heuristic only for inputs OKLCH
- * can't parse — keeps `darken`/`monoize` working on every Color shape.
- */
-function perceptualLightness(c: Color): number | null {
-  const css = cssOf(c)
-  if (css != null) {
-    const l = oklchLightness(css)
-    if (l != null) return l * 100 // OKLCH 0..1 → 0..100
-  }
-  return lightnessOf(c)
-}
-
 // ---- the variations ------------------------------------------------------
 
 function ensureBackground(doc: Document, bg: Color): Document {
   return { ...structuredClone(doc), background: bg }
 }
 
-/** Dark mode: dark canvas; very-dark inks lifted to near-white so they stay visible. */
+/** Dark mode: dark canvas; very-dark inks lifted to near-white so they stay visible.
+ *  Uses the HSL/luma `lightnessOf` metric (0..100 luma) — its `<45` threshold is
+ *  tuned for that scale. NOTE: do NOT swap in an OKLCH perceptual-lightness metric
+ *  here; OKLCH lightness reads mid-tone saturated inks (e.g. #2563eb≈55) well above
+ *  45 so they'd stop lifting and vanish on the dark canvas. OKLCH lightness is for
+ *  the Picasso/illustration ramps in color.ts, not for this back-compat lift. */
 function darken(doc: Document): Document {
   const lifted = mapDocColors(doc, (c) => {
     if (c.kind === 'url' || c.kind === 'none' || c.kind === 'ref') return c
-    const l = perceptualLightness(c)
+    const l = lightnessOf(c)
     if (l != null && l < 45) return { kind: 'hex', value: '#f4f4f5' }
     return c
   })
