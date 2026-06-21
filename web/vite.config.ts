@@ -44,12 +44,20 @@ function apiPlugin() {
           if (mode === 'illustration' || mode === 'agent') {
             const { runAgent } = await import('../src/agent/run')
             const logs: string[] = []
+            // Capture the LAST backend/model error (e.g. a 429 rate-limit) so a failed run reports
+            // its REAL cause instead of the misleading "no usable design". The agent harness retries
+            // model errors internally (auto_retry) and then ends with an empty assistant message —
+            // which otherwise looks identical to "the model chose not to author anything".
+            let backendError: string | undefined
             const INTERESTING = new Set(['agent_start', 'turn_start', 'tool_execution_start', 'tool_execution_end', 'auto_retry_start', 'agent_end'])
             const result = await runAgent(brief, {
               mode: mode === 'illustration' ? 'illustration' : 'logo',
               onEvent: (ev) => {
-                if (!INTERESTING.has(ev.type)) return
                 const e = ev as Record<string, unknown>
+                const m = e.message as Record<string, unknown> | undefined
+                if (m && m.stopReason === 'error' && typeof m.errorMessage === 'string') backendError = m.errorMessage
+                if (typeof e.errorMessage === 'string') backendError = e.errorMessage
+                if (!INTERESTING.has(ev.type)) return
                 const name = typeof e.toolName === 'string' ? ` ${e.toolName}` : typeof e.name === 'string' ? ` ${e.name}` : ''
                 logs.push(`${ev.type}${name}`)
               },
@@ -58,6 +66,15 @@ function apiPlugin() {
             // clear error instead of an empty canvas the browser renders as blank.
             const svg = result.svg ?? ''
             if (!/<(path|circle|rect|ellipse|polygon|polyline|line|text)\b/i.test(svg)) {
+              if (backendError) {
+                const rateLimited = /\b429\b|too many requests|rate.?limit/i.test(backendError)
+                return json(res, rateLimited ? 429 : 502, {
+                  error: rateLimited
+                    ? `Model backend rate-limited (${backendError}). Kimi runs on NVIDIA NIM, which throttles requests — wait ~30–60s and Generate again. This is a backend quota limit, not a design failure.`
+                    : `Model backend error: ${backendError}`,
+                  logs,
+                })
+              }
               return json(res, 502, { error: `the agent produced no usable design (authored×${result.authored}). Try again, or use a different mode.`, logs })
             }
             return json(res, 200, {
