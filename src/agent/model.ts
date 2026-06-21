@@ -36,12 +36,24 @@ export function resolveAgentModel(): ResolvedAgentModel {
   }
 
   if (backend.kind === 'anthropic') {
-    // Use a known Anthropic model as a correct wire-protocol template (baseUrl, headers,
-    // compat, api), then override the id to the desired (possibly newer) model — robust
-    // against pi-ai's model registry lagging behind the latest Opus.
-    const template = getModel('anthropic', 'claude-opus-4-1')
+    // Resolve the model DIRECTLY from pi-ai's registry, which now carries the modern Opus ids
+    // (incl. claude-opus-4-8) with the correct adaptive-thinking compat (forceAdaptiveThinking).
+    // The previous approach templated off claude-opus-4-1 and overrode the id, but that stale
+    // template lacks adaptive thinking → pi-ai emitted the budget-based `thinking.type:"enabled"`
+    // shape, which Opus 4.6+ REJECT with a 400. Only if `id` is unknown to the registry do we fall
+    // back to a MODERN adaptive template (never the pre-4.6 4-1).
     const id = process.env.SVG_AGENT_MODEL ?? DEFAULT_MODEL
-    const model: Model<any> = { ...template, id, name: id }
+    // pi-ai types the id as a literal union; `id` is a runtime string, so widen the call.
+    let model: Model<any> | undefined
+    try {
+      model = getModel('anthropic', id as Parameters<typeof getModel>[1]) as Model<any>
+    } catch {
+      model = undefined
+    }
+    if (!model) {
+      const template = getModel('anthropic', 'claude-opus-4-5')
+      model = { ...template, id, name: id }
+    }
     return { model, provider: 'anthropic', apiKey: process.env.ANTHROPIC_API_KEY!, label: `anthropic ${id}` }
   }
 
