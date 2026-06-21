@@ -317,8 +317,10 @@ function baseRings(shape: Shape, tol: number): number[][][] {
     case 'boolean':
     case 'offset':
     case 'extrude':
+    case 'lens':
       // Containers/constructions are lowered by lowerToRings (recurse into
-      // children); shapeToRings handles only non-container leaves.
+      // children); shapeToRings handles only non-container leaves. (A lens used as a
+      // boolean operand contributes no geometry in v1 → a clear "no geometry" warning.)
       return []
   }
 }

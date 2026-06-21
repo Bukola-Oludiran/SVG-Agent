@@ -170,6 +170,18 @@ export const Shape: z.ZodType<unknown> = z.lazy(() =>
       angleDeg: z.number().optional(),
       flattenTol: z.number().positive().optional(),
     }),
+    // Lens / loupe (P2) — recursive-only (same rationale as boolean above): magnifies its children
+    // inside a disc. Lowered (applyConstruction) to a clipped, magnify-scaled group + meniscus + glint.
+    z.object({
+      ...baseFields,
+      kind: z.literal('lens'),
+      center: Vec2,
+      radius: z.number(),
+      magnify: z.number(),
+      children: z.array(Shape),
+      meniscus: z.boolean().optional(),
+      glint: z.boolean().optional(),
+    }),
   ]),
 )
 
