@@ -71,8 +71,8 @@ export function makeTools(store: DesignStore, opts: ToolOptions): ToolDefinition
         ? 'Render the current illustration and return it so you can JUDGE it: an image (with a magenta ' +
           'light-direction arrow + depth-order legend overlaid — verify highlights sit on the lit side and ' +
           'shadows fall on the far side) when the model has vision, otherwise the SVG source. Critique against ' +
-          'the skeuomorphic rubric (lighting consistency, material plausibility, depth order, shadow softness) ' +
-          'and revise via author_design.'
+          'the skeuomorphic rubric (lighting consistency, material plausibility, depth order, shadow softness, ' +
+          'and optical cues if a lens/DoF/CA is used) and revise via author_design.'
         : 'Render the current design and return it so you can JUDGE it: an image (with magenta construction ' +
           'guides — grid, centre cross, diagonals, golden rings — to check symmetry/centring) when the model has ' +
           'vision, otherwise the SVG source. Critique against logo principles (symmetry, optical centring, balance, ' +

@@ -96,6 +96,26 @@ compute the resulting outline yourself.
       <Rect center="0 0" width="0.7" height="0.7" rx="0.08" />
     </Extrude>
 
+- LENS (a magnifying loupe over a detail) — a construction shape that wraps children and renders a
+  CRISP VECTOR magnification of them inside a disc (true re-scaled geometry, not a raster zoom), with an
+  optional glass meniscus + specular glint + rim vignette. Use it to spotlight/enlarge a focal detail
+  (a hallmark on a coin, one key in a keyboard, the dot of an i).
+    { kind:"lens", center:{x,y}, radius:0.4, magnify:2.5, meniscus?:true, glint?:true, vignette?:0,
+      children:[ ...the content to magnify ] }
+  magnify>1 enlarges about center (M=1 = identity); meniscus/glint default true (set false for a clean
+  loupe); vignette 0..1 darkens the rim. The magnification is REAL; refraction has no crisp vector form,
+  so the meniscus/glint FAKE the glass. Example XML:
+    <Lens center="0.1 0" radius="0.45" magnify="2.6" id="loupe">
+      <Circle center="0.1 0" r="0.04" fill="ink" />
+    </Lens>
+
+- LENS FILTERS (depth-of-field + chromatic aberration) — Def filters referenced via filter="id" on a
+  shape/group (like a shadow), declared in <Defs>:
+    <GaussianBlur id="dof" blur="0.03" />            // soft-blur a BACKGROUND layer → faux depth-of-field
+    <ChromaticAberration id="ca" dx="0.01" dy="0" /> // a subtle R/B lens-fringe on a focal shape
+  DoF in SVG is per-shape: blur the out-of-focus layer and keep the focal subject sharp. CA is a uniform
+  lateral fringe (a stylized lens look, not true optics). Use both sparingly.
+
 - GRID / GOLDEN-RATIO CONSTRUCTION — snap the mark to a named frame the critic also judges
   against. Declare ONE grid in Defs and snap shapes to it; never hand-round coordinates.
     Defs:  <Grid id="g8" divisions="8" golden="true" />
