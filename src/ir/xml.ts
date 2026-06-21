@@ -506,6 +506,7 @@ function emitShape(w: Writer, s: Shape): void {
         magnify: num(s.magnify),
         ...(s.meniscus === false ? { meniscus: 'false' } : {}),
         ...(s.glint === false ? { glint: 'false' } : {}),
+        ...(s.vignette != null ? { vignette: num(s.vignette) } : {}),
         ...base,
       })
       for (const c of s.children) emitShape(w, c)
@@ -836,6 +837,7 @@ function parseShape(node: PoNode): Shape {
         children: shapeChildren(node).map(parseShape),
         ...(at.meniscus === 'false' ? { meniscus: false } : {}),
         ...(at.glint === 'false' ? { glint: false } : {}),
+        ...(at.vignette != null ? { vignette: Number(at.vignette) } : {}),
       }
     case 'text':
       return {
