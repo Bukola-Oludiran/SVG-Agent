@@ -33,6 +33,11 @@ tools below. You cannot ask the user questions; proceed autonomously and finish 
 - **Legibility at favicon size**: the mark reads clearly when tiny; not too busy or too thin.
 - **Contrast**: enough contrast against the background; a coherent, small palette.
 - **Proportion**: sizes relate by clean ratios (lean on the golden rings).
+- **Typography (wordmarks)**: ALWAYS set an explicit `fontFamily` to a robust sans stack —
+  `fontFamily="Helvetica Neue, Arial, sans-serif"` (or geometric `"Futura, Century Gothic, sans-serif"`).
+  Never leave it unset — the renderer then falls back to an ugly default serif (this is the #1 cause of
+  bad logo type). Use `fontWeight="700"` for a wordmark, size it SMALLER than the mark (≈0.12–0.18),
+  `anchor="middle"`, set it below the icon with clear breathing room, and use exactly ONE typeface.
 
 # MoonXML
 

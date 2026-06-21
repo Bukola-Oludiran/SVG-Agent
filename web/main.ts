@@ -1,28 +1,20 @@
-interface RoundLog {
-  round: number
-  score: number
-  pass: boolean
-  summary: string
-  issues: { severity: string; area: string; detail: string }[]
-  appliedEdits: number
-}
 interface GenResult {
   svg: string
   variations: { name: string; svg: string }[]
-  critiqueLog: RoundLog[]
-  bestScore: number
-  spec: { concept: string }
+  headline: string
+  logs: string[]
   error?: string
 }
 
 // SVG strings come from our own compiler (text already escaped) and are injected
-// as markup. LLM-authored text (concept, summary, issues) is untrusted — escape it.
+// as markup. LLM-authored text (headline, logs) is untrusted — escape it.
 const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 const briefEl = $<HTMLTextAreaElement>('brief')
 const roundsEl = $<HTMLInputElement>('rounds')
+const modeEl = $<HTMLSelectElement>('mode')
 const goEl = $<HTMLButtonElement>('go')
 const statusEl = $('status')
 const outEl = $('out')
@@ -51,33 +43,19 @@ function render(r: GenResult) {
     )
     .join('')
 
-  const rounds = r.critiqueLog
-    .map((c) => {
-      const issues = c.issues
-        .map(
-          (i) =>
-            `<div class="issue sev-${esc(i.severity)}">[${esc(i.severity)}] ${esc(i.area)}: ${esc(i.detail)}</div>`,
-        )
-        .join('')
-      return `<div class="round">
-        <div class="top"><span class="score">round ${c.round} · ${c.score}/100</span>
-        ${c.pass ? '<span class="pill">pass</span>' : `<span class="pill">${c.appliedEdits} edits</span>`}</div>
-        <div class="issue" style="color:#cfcfd8">${esc(c.summary)}</div>
-        ${issues}
-      </div>`
-    })
+  const logLines = (r.logs ?? [])
+    .map((l) => `<div class="issue" style="color:#cfcfd8">${esc(l)}</div>`)
     .join('')
 
   outEl.innerHTML = `
     <div class="stage">
       <div class="canvas">${r.svg}</div>
       <div>
-        <div style="font-size:13px;color:#9a9aa8">${esc(r.spec.concept)}</div>
-        <div style="margin-top:6px;font-weight:700">best score ${r.bestScore}/100</div>
+        <div style="font-size:13px;color:#9a9aa8">${esc(r.headline ?? '')}</div>
         <div class="variants">${variants}</div>
       </div>
     </div>
-    <div class="log"><h1 style="font-size:13px;margin:0 0 10px">critique log</h1>${rounds}</div>`
+    <div class="log"><h1 style="font-size:13px;margin:0 0 10px">agent log</h1>${logLines}</div>`
 }
 
 async function go() {
@@ -87,7 +65,7 @@ async function go() {
     const res = await fetch('/api/generate', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ brief: briefEl.value, rounds: Number(roundsEl.value) }),
+      body: JSON.stringify({ brief: briefEl.value, rounds: Number(roundsEl.value), mode: modeEl.value }),
     })
     const data: GenResult = await res.json()
     if (!res.ok || data.error) {

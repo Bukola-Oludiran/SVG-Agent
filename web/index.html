@@ -56,10 +56,16 @@
       <h1>svg-agent <span>· logo studio</span></h1>
       <label for="brief">Brief</label>
       <textarea id="brief" placeholder="minimalist logo for 'Lunar Brew' coffee shop — crescent moon + coffee bean, warm and modern">minimalist logo for "Lunar Brew" coffee shop using a crescent moon and a coffee bean</textarea>
-      <label for="rounds">Critique rounds</label>
+      <label for="mode">Mode</label>
+      <select id="mode">
+        <option value="illustration">illustration — skeuomorphic agent (richest, materials + lighting, ~2–4 min)</option>
+        <option value="agent">logo — agent (authors + self-critiques via render loop)</option>
+        <option value="fast">logo — fast pipeline (plan → compose → critique)</option>
+      </select>
+      <label for="rounds">Critique rounds <span style="opacity:.6">(fast pipeline only)</span></label>
       <input id="rounds" type="number" min="1" max="5" value="2" />
       <button id="go">Generate</button>
-      <div class="hint">Plan → compose (IR) → render → vision-critique → revise. Runs server-side; needs ANTHROPIC_API_KEY in .env.local.</div>
+      <div class="hint">Agent modes drive the same author_design / render / finalize loop that produced dist-illustration. Runs server-side via the configured model (Kimi on NVIDIA); needs a key in .env.local.</div>
       <div id="status"></div>
     </aside>
     <main>
