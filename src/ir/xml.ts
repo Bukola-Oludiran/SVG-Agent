@@ -58,6 +58,8 @@ const DEF_TAG: Record<Def['kind'], string> = {
   conicGradient: 'ConicGradient',
   dropShadow: 'DropShadow',
   innerShadow: 'InnerShadow',
+  gaussianBlur: 'GaussianBlur',
+  chromaticAberration: 'ChromaticAberration',
   bevel: 'Bevel',
   clipPath: 'ClipPath',
   mask: 'Mask',
@@ -335,6 +337,12 @@ function emitDef(w: Writer, d: Def): void {
     case 'dropShadow':
     case 'innerShadow':
       w.leaf(tag, { id: d.id, dx: num(d.dx), dy: num(d.dy), blur: num(d.blur), color: colorToAttr(d.color) })
+      return
+    case 'gaussianBlur':
+      w.leaf(tag, { id: d.id, blur: num(d.blur) })
+      return
+    case 'chromaticAberration':
+      w.leaf(tag, { id: d.id, dx: num(d.dx), dy: num(d.dy) })
       return
     case 'bevel': {
       // Optional attrs emitted only when present, so absent fields round-trip as absent.
@@ -693,6 +701,10 @@ function parseDef(node: PoNode): Def {
     case 'dropShadow':
     case 'innerShadow':
       return { kind, id: at.id ?? '', dx: Number(at.dx), dy: Number(at.dy), blur: Number(at.blur), color: parseColor(at.color) }
+    case 'gaussianBlur':
+      return { kind, id: at.id ?? '', blur: Number(at.blur) }
+    case 'chromaticAberration':
+      return { kind, id: at.id ?? '', dx: Number(at.dx), dy: Number(at.dy) }
     case 'bevel': {
       const def: Extract<Def, { kind: 'bevel' }> = { kind, id: at.id ?? '' }
       if (at.widthPx != null) def.widthPx = Number(at.widthPx)
