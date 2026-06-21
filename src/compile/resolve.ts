@@ -255,6 +255,9 @@ function geomCenter(s: Shape): Vec2 {
       // The near (top) face sits at the child's center; the body trails off it.
       // Lowered to a group at runtime; this arm exists for exhaustiveness + by-id measure.
       return geomCenter(s.child)
+    case 'lens':
+      // The loupe disc is centered on `center` (lowered to a group at runtime).
+      return s.center
   }
 }
 
@@ -283,6 +286,7 @@ function indexById(root: Shape, map: Map<string, Shape>): void {
   if (root.id) map.set(root.id, root)
   if (root.kind === 'group') root.children.forEach((c) => indexById(c, map))
   if (root.kind === 'symmetry') indexById(root.child, map)
+  if (root.kind === 'lens') root.children.forEach((c) => indexById(c, map))
 }
 
 /** A `grid` Def's divisions (default DEFAULT_GRID_DIVISIONS) + golden flag. */
@@ -378,6 +382,7 @@ function anySnap(s: Shape): boolean {
   if (s.kind === 'symmetry') return anySnap(s.child)
   if (s.kind === 'boolean') return s.children.some(anySnap)
   if (s.kind === 'offset') return anySnap(s.child)
+  if (s.kind === 'lens') return s.children.some(anySnap)
   return false
 }
 
@@ -405,6 +410,7 @@ function applySnapRefs(s: Shape, grids: Map<string, GridDef>, warnings: string[]
   else if (s.kind === 'symmetry') applySnapRefs(s.child, grids, warnings)
   else if (s.kind === 'boolean') s.children.forEach((c) => applySnapRefs(c, grids, warnings))
   else if (s.kind === 'offset') applySnapRefs(s.child, grids, warnings)
+  else if (s.kind === 'lens') s.children.forEach((c) => applySnapRefs(c, grids, warnings))
 }
 
 function applyConstraint(
@@ -482,7 +488,7 @@ function applyConstraint(
 // warnings.length !== 0 → generate.ts does not adopt. Surfaced, never silent.
 
 function hasConstruction(s: Shape): boolean {
-  if (s.kind === 'boolean' || s.kind === 'offset' || s.kind === 'extrude') return true
+  if (s.kind === 'boolean' || s.kind === 'offset' || s.kind === 'extrude' || s.kind === 'lens') return true
   if (s.kind === 'group') return s.children.some(hasConstruction)
   if (s.kind === 'symmetry') return hasConstruction(s.child)
   return false
@@ -594,6 +600,7 @@ function findFill(s: Shape): Color | undefined {
   switch (s.kind) {
     case 'group':
     case 'boolean':
+    case 'lens':
       for (const c of s.children) {
         const f = findFill(c)
         if (f != null) return f
@@ -684,8 +691,90 @@ function lowerExtrude(
   }
 }
 
+// ---- lens lowering (P2: lower a `lens` → a clipped, magnify-scaled Group + meniscus + glint) -------
+//
+// The SVG/vector twin of Scopper's raster `lens` displacement. The magnify core is IDENTICAL optics:
+// Scopper samples the source at `c + (p−c)/M` (a small region around c fills the disc); here the
+// vector subtree is SCALED by M about c (a point at offset v from c moves to M·v) and clipped to the
+// disc — the exact inverse-image, so the same authored magnify reads the same on both engines, but as
+// crisp re-scaled vectors instead of resampled pixels. refract/edge (raster displacement concepts)
+// have no crisp vector analog → the soft glass look is faked with a radialGradient meniscus (honest
+// ceiling, mirrors Picasso's stance elsewhere). Pushes the generated clipPath + radialGradient Defs
+// to `newDefs`. Children are assumed ALREADY lowered (the rewrite recurses before calling this).
+
+const LENS_CLIP_PREFIX = '__lens_clip_'
+const LENS_MENISCUS_PREFIX = '__lens_men_'
+
+function lowerLens(node: Extract<Shape, { kind: 'lens' }>, key: string, newDefs: Def[]): Shape {
+  const c = node.center
+  const R = node.radius
+  const M = Math.max(1e-3, node.magnify)
+  const clipId = `${LENS_CLIP_PREFIX}${key}`
+  newDefs.push({ kind: 'clipPath', id: clipId, shape: { kind: 'circle', center: c, r: R } })
+
+  // Magnify = scale M ABOUT center. Under the IR's T·R·S order a transform maps p → translate + M·p,
+  // so { scale:M, translate:c·(1−M) } == translate(c)·scale(M)·translate(−c) (center fixed; offset v→Mv).
+  const magnified: Shape = {
+    kind: 'group',
+    transform: { translate: { x: c.x * (1 - M), y: c.y * (1 - M) }, scale: M },
+    children: node.children,
+  }
+  // The disc clip rides its OWN wrapper with NO transform: a userSpaceOnUse clip on the magnify group
+  // would be scaled by M too (→ a disc of radius M·R). Separated, the clip stays exactly radius R.
+  const children: Shape[] = [{ kind: 'group', clip: clipId, children: [magnified] }]
+
+  if (node.meniscus ?? true) {
+    // Glass rim: transparent core → faint inner highlight → thin dark edge. objectBoundingBox radial
+    // over the disc (cx,cy=0.5 = c; r=0.5 = R), so it needs no userSpaceOnUse and tracks the disc.
+    const menId = `${LENS_MENISCUS_PREFIX}${key}`
+    newDefs.push({
+      kind: 'radialGradient',
+      id: menId,
+      center: { x: 0.5, y: 0.5 },
+      r: 0.5,
+      stops: [
+        { offset: 0, color: { kind: 'hex', value: '#ffffff' }, opacity: 0 },
+        { offset: 0.8, color: { kind: 'hex', value: '#ffffff' }, opacity: 0 },
+        { offset: 0.9, color: { kind: 'hex', value: '#ffffff' }, opacity: 0.18 },
+        { offset: 0.985, color: { kind: 'hex', value: '#1a2026' }, opacity: 0.34 },
+        { offset: 1, color: { kind: 'hex', value: '#1a2026' }, opacity: 0.5 },
+      ],
+    })
+    children.push({ kind: 'circle', center: c, r: R, paint: { fill: { kind: 'url', id: menId }, stroke: { kind: 'none' } } })
+  }
+
+  if (node.glint ?? true) {
+    // A soft specular streak in the upper-left (y-up: +y is up), sized to sit comfortably INSIDE the
+    // disc (no clip needed). Rotated about its own center via group(translate·rotate)>ellipse(origin)
+    // — a bare `rotate` on the ellipse would pivot about the canvas origin, not the glint.
+    const gx = c.x - R * 0.3
+    const gy = c.y + R * 0.42
+    children.push({
+      kind: 'group',
+      transform: { translate: { x: gx, y: gy }, rotate: 35 },
+      children: [
+        { kind: 'ellipse', center: { x: 0, y: 0 }, rx: R * 0.26, ry: R * 0.1, paint: { fill: { kind: 'hex', value: '#ffffff' }, opacity: 0.4, stroke: { kind: 'none' } } },
+      ],
+    })
+  }
+
+  // The outer group inherits the lens node's own identity/transform/paint/clip(author)/mask/elevation/
+  // animate so the whole loupe slots into the tree exactly where the node was (mirrors lowerExtrude).
+  return {
+    kind: 'group',
+    children,
+    ...(node.id != null ? { id: node.id } : {}),
+    ...(node.transform != null ? { transform: node.transform } : {}),
+    ...(node.paint != null ? { paint: node.paint } : {}),
+    ...(node.clip != null ? { clip: node.clip } : {}),
+    ...(node.mask != null ? { mask: node.mask } : {}),
+    ...(node.elevation != null ? { elevation: node.elevation } : {}),
+    ...(node.animate != null ? { animate: node.animate } : {}),
+  }
+}
+
 /**
- * Pure pass: lower booleans/offsets to paths. No-op fast-path (returns the input
+ * Pure pass: lower booleans/offsets/extrudes/lenses to primitives. No-op fast-path (returns the input
  * BY REFERENCE) when the doc carries no construction node → logo IR byte-identical.
  */
 export function applyConstruction(doc: Document, warnings: string[]): Document {
@@ -695,6 +784,11 @@ export function applyConstruction(doc: Document, warnings: string[]): Document {
   const hasGridDef = (doc.defs ?? []).some((d) => d.kind === 'grid')
   if (!hasConstruction(doc.root) && !hasGridDef) return doc
   const clone: Document = structuredClone(doc)
+  // Lens lowering generates Defs (a disc clipPath + a meniscus radialGradient per lens) — collected
+  // here and appended after the tree rewrite. A counter keys anonymous lenses deterministically (the
+  // rewrite is a stable pre-order walk), mirroring expandConics' `host.id ?? conic.id` keying.
+  const newDefs: Def[] = []
+  let lensCounter = 0
 
   // Rewrite a shape; returns the replacement, or null to drop it (empty/failed
   // construction node — a warning was already pushed).
@@ -706,6 +800,11 @@ export function applyConstruction(doc: Document, warnings: string[]): Document {
         return lowerOffset(s, warnings)
       case 'extrude':
         return lowerExtrude(s, clone.palette ?? {}, clone.globalLight, warnings)
+      case 'lens': {
+        // Recurse into the magnified subtree FIRST (a Lens may contain a boolean / another Lens).
+        const children = s.children.map(rewrite).filter((c): c is Shape => c !== null)
+        return lowerLens({ ...s, children }, s.id ?? `lens${lensCounter++}`, newDefs)
+      }
       case 'group': {
         const children = s.children.map(rewrite).filter((c): c is Shape => c !== null)
         return { ...s, children }
@@ -721,8 +820,10 @@ export function applyConstruction(doc: Document, warnings: string[]): Document {
   }
 
   clone.root = { ...clone.root, children: clone.root.children.map(rewrite).filter((c): c is Shape => c !== null) }
-  // Drop `grid` Defs — resolver-only guides; defEl has a throw-guard for them.
-  if (clone.defs) clone.defs = clone.defs.filter((d) => d.kind !== 'grid')
+  // Drop `grid` Defs (resolver-only guides; defEl throw-guards them) + append lens-generated Defs.
+  const baseDefs = (clone.defs ?? []).filter((d) => d.kind !== 'grid')
+  if (baseDefs.length || newDefs.length) clone.defs = [...baseDefs, ...newDefs]
+  else if (clone.defs) clone.defs = baseDefs
   return clone
 }
 
@@ -973,6 +1074,7 @@ function preOrderShapes(root: Shape, out: Shape[]): void {
   out.push(root)
   if (root.kind === 'group') root.children.forEach((c) => preOrderShapes(c, out))
   if (root.kind === 'symmetry') preOrderShapes(root.child, out)
+  if (root.kind === 'lens') root.children.forEach((c) => preOrderShapes(c, out))
 }
 
 /** A document whose `defs` may carry resolver-internal `MatDef` kinds. */
@@ -1133,6 +1235,10 @@ export function bboxRadius(host: Shape): number {
       // Best-effort: child extent grown by the depth-offset magnitude. Dead for the
       // lowered tree (extrude lowers to a group of paths); kept for exhaustiveness.
       return bboxRadius(host.child) + Math.abs(host.depth)
+    case 'lens':
+      // The disc clip bounds the whole loupe to radius R about its center. Dead for the lowered tree
+      // (lens lowers to a group); kept for exhaustiveness + by-id measure.
+      return host.radius
     case 'text':
     case 'line':
       // Not a conic host in v1 — a small default so the fan still renders if forced.
@@ -1289,6 +1395,16 @@ function geometryOnly(s: Shape): Shape {
         child: geometryOnly(s.child),
         ...(s.angleDeg != null ? { angleDeg: s.angleDeg } : {}),
         ...(s.flattenTol != null ? { flattenTol: s.flattenTol } : {}),
+      }
+    case 'lens':
+      return {
+        kind: 'lens',
+        center: s.center,
+        radius: s.radius,
+        magnify: s.magnify,
+        children: s.children.map(geometryOnly),
+        ...(s.meniscus != null ? { meniscus: s.meniscus } : {}),
+        ...(s.glint != null ? { glint: s.glint } : {}),
       }
   }
 }
@@ -1931,6 +2047,11 @@ function buildShapeEl(
       // Same as boolean/offset: applyConstruction lowers every extrude to a GROUP
       // of paths first. Reaching here means the pinned pass order was violated.
       throw new Error(`extrude "${shape.id ?? '<anon>'}" reached buildShapeEl — applyConstruction must run first`)
+
+    case 'lens':
+      // Same as the other construction kinds: applyConstruction lowers every lens to a clipped,
+      // magnify-scaled GROUP first. Reaching here means the pinned pass order was violated.
+      throw new Error(`lens "${shape.id ?? '<anon>'}" reached buildShapeEl — applyConstruction must run first`)
   }
 }
 
