@@ -1680,6 +1680,56 @@ function defEl(d: MatDef, palette: Record<string, Color>, warnings: string[], si
           { tag: 'feComposite', attrs: { in: 'SourceGraphic', in2: 'b', operator: 'over' } },
         ],
       }
+    case 'gaussianBlur':
+      // P5 depth-of-field: a plain uniform blur over the whole shape. The filter region is a FIXED
+      // bbox-relative margin (−100%..+200% = one bbox-width of halo each side), generous for typical
+      // DoF amounts. Honest ceiling: the region scales with the SHAPE, not stdDeviation, so a blur very
+      // large relative to the shape (≳ a third of its size) clips its halo at this box — author a larger
+      // host shape (or a smaller blur) if the falloff looks cut off.
+      return {
+        tag: 'filter',
+        attrs: { id: d.id, x: '-100%', y: '-100%', width: '300%', height: '300%' },
+        children: [{ tag: 'feGaussianBlur', attrs: { in: 'SourceGraphic', stdDeviation: fmt(d.blur, 4) } }],
+      }
+    case 'chromaticAberration': {
+      // P5 uniform CA — ADD-THE-DIFFERENCE recombination. Isolate the R (and B) channel, offset it,
+      // and add only the DELTA the offset introduced (offsetₓ − original) back onto the untouched
+      // SourceGraphic. So out = Source + (Rshift − R) + (Bshift − B): the R/B channels end up sampled
+      // at ±(dx,dy) while G and ALPHA stay exactly the source's. Crucially this is the IDENTITY at
+      // dx=dy=0 even on partial-alpha (anti-aliased) pixels — unlike a feBlend "screen" recombine,
+      // which over-combines alpha as 1−(1−a)³ and paints a bright over-opaque fringe on every AA edge
+      // even at zero offset (an adversarial review caught this on the real resvg raster). resvg-safe
+      // (feColorMatrix / feOffset / feComposite arithmetic). Honest ceiling: at NONZERO offset the edge
+      // alpha is still approximate (premultiplied deltas clamp) — a stylized fringe, not true CA optics.
+      const dx = fmt(d.dx, 4)
+      const dy = fmt(d.dy, 4)
+      const ndx = fmt(-d.dx, 4)
+      const ndy = fmt(-d.dy, 4)
+      const RED = '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0' // isolate R (keep alpha)
+      const BLUE = '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0' // isolate B (keep alpha)
+      const add = (a: string, b: string, result?: string) => ({
+        tag: 'feComposite',
+        attrs: { in: a, in2: b, operator: 'arithmetic', k1: '0', k2: '1', k3: '1', k4: '0', ...(result ? { result } : {}) },
+      })
+      const sub = (a: string, b: string, result: string) => ({
+        tag: 'feComposite',
+        attrs: { in: a, in2: b, operator: 'arithmetic', k1: '0', k2: '1', k3: '-1', k4: '0', result },
+      })
+      return {
+        tag: 'filter',
+        attrs: { id: d.id, x: '-20%', y: '-20%', width: '140%', height: '140%' },
+        children: [
+          { tag: 'feColorMatrix', attrs: { in: 'SourceGraphic', type: 'matrix', values: RED, result: 'caR' } },
+          { tag: 'feOffset', attrs: { in: 'caR', dx, dy, result: 'caRo' } },
+          sub('caRo', 'caR', 'caDR'), // ΔR = Rshift − R
+          { tag: 'feColorMatrix', attrs: { in: 'SourceGraphic', type: 'matrix', values: BLUE, result: 'caB' } },
+          { tag: 'feOffset', attrs: { in: 'caB', dx: ndx, dy: ndy, result: 'caBo' } },
+          sub('caBo', 'caB', 'caDB'), // ΔB = Bshift − B
+          add('SourceGraphic', 'caDR', 'caS1'), // Source + ΔR
+          add('caS1', 'caDB'), // + ΔB
+        ],
+      }
+    }
     case 'bevel': {
       // A correct TWO-TONE inset bevel (light edge + dark edge), NOT a smear.
       // We deliberately do NOT reuse the innerShadow shape (feComposite operator="over"

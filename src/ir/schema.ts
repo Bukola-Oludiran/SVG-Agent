@@ -197,6 +197,11 @@ const gradientShadowDefs = [
   z.object({ kind: z.literal('conicGradient'), id: z.string(), center: Vec2, fromAngleDeg: z.number().optional(), segments: z.number().optional(), stops: z.array(ConicStop) }),
   z.object({ kind: z.literal('dropShadow'), id: z.string(), dx: z.number(), dy: z.number(), blur: z.number(), color: Color }),
   z.object({ kind: z.literal('innerShadow'), id: z.string(), dx: z.number(), dy: z.number(), blur: z.number(), color: Color }),
+  // P5 lens-filter Defs (DoF blur + uniform chromatic aberration) — non-recursive, safe for both schemas.
+  // `.finite()` rejects ±Infinity (zod's bare z.number() admits it) so it can't reach the SVG as
+  // stdDeviation="Infinity"/dx="Infinity" — matching the finite-guarded Scopper twin (lensFilter bokeh/chroma).
+  z.object({ kind: z.literal('gaussianBlur'), id: z.string(), blur: z.number().finite().min(0) }),
+  z.object({ kind: z.literal('chromaticAberration'), id: z.string(), dx: z.number().finite(), dy: z.number().finite() }),
   z.object({ kind: z.literal('bevel'), id: z.string(), widthPx: z.number().optional(), intensity: z.number().optional(), lightColor: Color.optional(), darkColor: Color.optional(), dir: Vec2.optional() }),
   // A construction frame the agent snaps to — non-recursive scalars, so it is safe
   // for BOTH the full Def union and the flat DefFlat (a flat leaf can snap to it).
