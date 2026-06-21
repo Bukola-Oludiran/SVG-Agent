@@ -312,6 +312,18 @@ export type Def =
   | { kind: 'radialGradient'; id: string; center: Vec2; r: number; stops: GradientStop[] }
   | { kind: 'dropShadow'; id: string; dx: number; dy: number; blur: number; color: Color }
   | { kind: 'innerShadow'; id: string; dx: number; dy: number; blur: number; color: Color }
+  // P5 — the lens-primitive FILTER part on the SVG side (the (B) half; the (A) magnify half is the
+  // recursive `lens` shape). Both are plain filter Defs referenced via `paint.filter`, mirroring how
+  // Scopper's `lensFilter` is a post-composite pass independent of the `lens` displacement.
+  // A depth-of-field blur: a uniform gaussian over a whole shape. SVG DoF is per-shape (blur the
+  // out-of-focus layer, keep the focal layer sharp) — the honest-ceiling analog of Scopper's focus
+  // mask. `blur` = stdDeviation in normalized user units (same space as dropShadow.blur).
+  | { kind: 'gaussianBlur'; id: string; blur: number }
+  // Chromatic aberration: a UNIFORM per-channel lateral split (R offset +(dx,dy), B offset −(dx,dy),
+  // recombined). This is the resvg-safe form; the RADIAL (r²-growing) CA Scopper's lensFilter does
+  // needs 3 live taps and is browser-only in SVG. `dx`/`dy` are in normalized user units, filter-space
+  // (y-DOWN, like dropShadow.dx/dy); CA direction is rarely semantic so it is emitted unflipped.
+  | { kind: 'chromaticAberration'; id: string; dx: number; dy: number }
   // Two-tone directional bevel — a correct inset (light + dark edges), NOT a smear.
   // The resolver derives the per-shape light direction in Slice 3 (applyMaterials)
   // and sets `dir` (in resolved filter y-DOWN space, from toFilterDir(lightDir)). When
