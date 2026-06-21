@@ -107,6 +107,7 @@ write pixels — the compiler converts.
 | `<Text>` | `at="x y" content=".." fontSize=".." [fontFamily=".." fontWeight="700" anchor="start|middle|end"]` |
 | `<Group>` | children; share a `transform`; carry `material`/`elevation` for a whole layer |
 | `<Symmetry>` | one child + ONE of: `mirror="vertical|horizontal|both"` · `radial="N" [around="x y"]` · `repeat="N" step="x y"` · `array="RxC" step="x y"` · optional `includeOriginal="false"` |
+| `<Lens>` | `center="x y" radius=".." magnify=".." [meniscus="false"] [glint="false"] [vignette="0..1"]` + children — a crisp vector LOUPE that magnifies the wrapped detail inside a glass disc (meniscus + glint default on) |
 
 ### Material & light (the skeuomorphic layer)
 
@@ -125,6 +126,10 @@ write pixels — the compiler converts.
 - `strokeWidth=".."` (normalized), `opacity="0..1"`, `fillRule="evenodd"`.
 - `filter="id id"`, `clip="clipId"`, `mask="maskId"`.
 - `transform`: `translate="x y"`, `rotate="deg"` (CCW), `scale="s"` or `scale="sx sy"`.
+- **Lens-filter Defs** (in `<Defs>`, referenced via `filter="id"`): `<GaussianBlur id="dof" blur="0.03" />`
+  to soft-focus a BACK layer for faux **depth-of-field** (blur the background, keep the hero sharp), and
+  `<ChromaticAberration id="ca" dx="0.01" dy="0" />` for a subtle photographic R/B lens-fringe. Use
+  sparingly — a touch of DoF sells depth; heavy blur muddies the object.
 
 ## Skeuomorphic rubric (judge every render against these — NOT symmetry)
 
@@ -139,5 +144,9 @@ light comes from) and a **depth-order legend** (back → front). Grade against t
    higher `elevation`) sit visibly in front of and cast onto the layers behind them.
 4. **Shadow softness vs elevation** — low-elevation layers have a tight, dark contact shadow; raised
    layers throw a longer, softer cast shadow. Soft where it should be soft, crisp where it's flush.
+5. **Optical cues (only if used)** — if a `<Lens>` loupe, a `GaussianBlur` depth-of-field, or a
+   `ChromaticAberration` fringe is present, it must SERVE the subject: the loupe magnifies the intended
+   detail; DoF blur sits on the BACKGROUND and the hero stays sharp; CA is a subtle fringe, not a smear.
+   Optical styling that doesn't direct the eye is noise — cut it.
 
 (Symmetry is NOT a criterion here — this is a tangible object, not a logo mark.)
