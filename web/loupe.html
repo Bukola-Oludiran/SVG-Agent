@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>picasso · interactive loupe (P6c)</title>
+    <style>
+      body { margin: 0; background: #0f1020; color: #cdd6e4; font: 13px ui-monospace, monospace; }
+      #stage { width: 480px; height: 480px; cursor: crosshair; }
+      #stage svg { display: block; }
+      p { margin: 8px 12px; }
+    </style>
+  </head>
+  <body>
+    <p>Move the pointer over the field — the vector loupe re-renders at the pointer (crisp magnification).</p>
+    <!-- The loupe re-renders to inline SVG on each pointermove and is swapped here; the loupe group is
+         addressable by its stable id (#loupe). -->
+    <div id="stage"></div>
+    <script type="module" src="/loupe.ts"></script>
+  </body>
+</html>
