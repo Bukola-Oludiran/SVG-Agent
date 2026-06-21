@@ -181,6 +181,7 @@ export const Shape: z.ZodType<unknown> = z.lazy(() =>
       children: z.array(Shape),
       meniscus: z.boolean().optional(),
       glint: z.boolean().optional(),
+      vignette: z.number().optional(),
     }),
   ]),
 )

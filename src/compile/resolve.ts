@@ -704,6 +704,7 @@ function lowerExtrude(
 
 const LENS_CLIP_PREFIX = '__lens_clip_'
 const LENS_MENISCUS_PREFIX = '__lens_men_'
+const LENS_VIGNETTE_PREFIX = '__lens_vig_'
 
 function lowerLens(node: Extract<Shape, { kind: 'lens' }>, key: string, newDefs: Def[]): Shape {
   const c = node.center
@@ -722,6 +723,32 @@ function lowerLens(node: Extract<Shape, { kind: 'lens' }>, key: string, newDefs:
   // The disc clip rides its OWN wrapper with NO transform: a userSpaceOnUse clip on the magnify group
   // would be scaled by M too (→ a disc of radius M·R). Separated, the clip stays exactly radius R.
   const children: Shape[] = [{ kind: 'group', clip: clipId, children: [magnified] }]
+
+  // Vignette (P3): a dark-rim overlay disc, painted OVER the magnified content, UNDER the meniscus/glint.
+  // objectBoundingBox radial over the disc (cx,cy=0.5 = c; r=0.5 = R). The opacity profile MIRRORS
+  // Scopper's `rn²·lt` cmul-darkening (shared LensSpec contract): rises ~quadratically from 0 at the
+  // center, peaks at V just INSIDE the rim (offset ≈0.86, matching Scopper's peak), then fades back to 0
+  // AT the rim (offset 1) → a SEAMLESS edge, not a hard dark ring. (radialGradient pads with the last
+  // stop, so it also stays 0 beyond R.) Absent / ≤0 ⇒ no overlay. NOTE: Scopper additionally scales
+  // vignette by the layer `amount`; this static SVG has no `amount`, so cross-engine depth matches at amount=1.
+  const V = Math.min(1, Math.max(0, node.vignette ?? 0))
+  if (V > 0) {
+    const vigId = `${LENS_VIGNETTE_PREFIX}${key}`
+    newDefs.push({
+      kind: 'radialGradient',
+      id: vigId,
+      center: { x: 0.5, y: 0.5 },
+      r: 0.5,
+      stops: [
+        { offset: 0, color: { kind: 'hex', value: '#000000' }, opacity: 0 },
+        { offset: 0.5, color: { kind: 'hex', value: '#000000' }, opacity: 0.25 * V },
+        { offset: 0.71, color: { kind: 'hex', value: '#000000' }, opacity: 0.5 * V },
+        { offset: 0.86, color: { kind: 'hex', value: '#000000' }, opacity: V },
+        { offset: 1, color: { kind: 'hex', value: '#000000' }, opacity: 0 },
+      ],
+    })
+    children.push({ kind: 'circle', center: c, r: R, paint: { fill: { kind: 'url', id: vigId }, stroke: { kind: 'none' } } })
+  }
 
   if (node.meniscus ?? true) {
     // Glass rim: transparent core → faint inner highlight → thin dark edge. objectBoundingBox radial
@@ -1405,6 +1432,7 @@ function geometryOnly(s: Shape): Shape {
         children: s.children.map(geometryOnly),
         ...(s.meniscus != null ? { meniscus: s.meniscus } : {}),
         ...(s.glint != null ? { glint: s.glint } : {}),
+        ...(s.vignette != null ? { vignette: s.vignette } : {}),
       }
   }
 }

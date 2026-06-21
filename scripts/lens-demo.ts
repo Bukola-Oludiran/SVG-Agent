@@ -24,11 +24,14 @@ const loupe: Shape = {
   children: [...dots], // the loupe re-magnifies the same dot field crisply (vectors, not pixels)
 }
 
+const loupeVig: Shape = { ...loupe, center: { x: 0.08, y: 0.06 }, vignette: 0.85 } as Shape
+
 const docScene: Document = { size: 640, root: { kind: 'group', children: scene } }
 const docLoupe: Document = { size: 640, root: { kind: 'group', children: [...scene, loupe] } }
+const docVig: Document = { size: 640, root: { kind: 'group', children: [...scene, loupeVig] } }
 
 mkdirSync('out/lens-p2', { recursive: true })
-for (const [name, doc] of [['scene', docScene], ['loupe', docLoupe]] as const) {
+for (const [name, doc] of [['scene', docScene], ['loupe', docLoupe], ['loupe-vignette', docVig]] as const) {
   const { svg, warnings } = compileToSvg(doc)
   if (warnings.length) console.error(`${name} warnings:`, warnings.join('; '))
   writeFileSync(`out/lens-p2/${name}.svg`, svg)

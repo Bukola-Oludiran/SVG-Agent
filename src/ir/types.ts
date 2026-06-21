@@ -277,6 +277,11 @@ export interface LensShape extends Base {
   meniscus?: boolean
   /** Specular glint streak in the upper-left of the disc. Default true. */
   glint?: boolean
+  /** Vignette (P3): rim darkening 0..1 — a dark-rim `radialGradient` overlay whose opacity profile
+   * mirrors Scopper's `rn²·lt` cmul (peak just inside the rim, SEAMLESS to 0 at/outside the disc).
+   * 0/absent = none. Shared LensSpec field with Scopper's `lens` (there a scalar cmul). NOTE: Scopper
+   * also scales vignette by the layer `amount`; this static SVG has none, so depth matches at amount=1. */
+  vignette?: number
 }
 
 export type Shape =
