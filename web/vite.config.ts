@@ -33,10 +33,41 @@ function apiPlugin() {
         if (req.url !== '/api/generate' || req.method !== 'POST') return next()
         try {
           if (!hasApiKey()) {
-            return json(res, 400, { error: 'ANTHROPIC_API_KEY not set — add it to .env.local at the project root.' })
+            return json(res, 400, { error: 'no model API key set — add one to .env.local at the project root.' })
           }
-          const { brief, rounds } = JSON.parse((await readBody(req)) || '{}')
+          const { brief, rounds, mode } = JSON.parse((await readBody(req)) || '{}')
           if (!brief || typeof brief !== 'string') return json(res, 400, { error: 'missing brief' })
+
+          // 'illustration' / 'agent' drive the dedicated agent harness (the author_design → render →
+          // finalize loop that produced dist-illustration) — far richer (materials + lighting) but
+          // slower (many LLM turns). 'fast' is the legacy plan→compose→critique pipeline.
+          if (mode === 'illustration' || mode === 'agent') {
+            const { runAgent } = await import('../src/agent/run')
+            const logs: string[] = []
+            const INTERESTING = new Set(['agent_start', 'turn_start', 'tool_execution_start', 'tool_execution_end', 'auto_retry_start', 'agent_end'])
+            const result = await runAgent(brief, {
+              mode: mode === 'illustration' ? 'illustration' : 'logo',
+              onEvent: (ev) => {
+                if (!INTERESTING.has(ev.type)) return
+                const e = ev as Record<string, unknown>
+                const name = typeof e.toolName === 'string' ? ` ${e.toolName}` : typeof e.name === 'string' ? ` ${e.name}` : ''
+                logs.push(`${ev.type}${name}`)
+              },
+            })
+            // Guard the "blank white" failure: if the agent never authored a real mark, return a
+            // clear error instead of an empty canvas the browser renders as blank.
+            const svg = result.svg ?? ''
+            if (!/<(path|circle|rect|ellipse|polygon|polyline|line|text)\b/i.test(svg)) {
+              return json(res, 502, { error: `the agent produced no usable design (authored×${result.authored}). Try again, or use a different mode.`, logs })
+            }
+            return json(res, 200, {
+              svg,
+              variations: (result.variations ?? []).map((v) => ({ name: v.name, svg: v.svg })),
+              headline: `${result.model} · ${mode} · authored×${result.authored} rendered×${result.rendered}${result.finalized ? ' · finalized' : ' · auto-finalized'}`,
+              logs,
+            })
+          }
+
           const logs: string[] = []
           const result = await agent.generate(brief, {
             rounds: rounds ? Number(rounds) : undefined,
@@ -45,9 +76,7 @@ function apiPlugin() {
           return json(res, 200, {
             svg: result.svg,
             variations: result.variations.map((v) => ({ name: v.name, svg: v.svg })),
-            critiqueLog: result.critiqueLog,
-            bestScore: result.bestScore,
-            spec: result.spec,
+            headline: `${result.spec.concept} · best score ${result.bestScore}/100`,
             logs,
           })
         } catch (e) {
