@@ -257,6 +257,28 @@ export interface TextShape extends Base {
   anchor?: 'start' | 'middle' | 'end'
 }
 
+// ---- Optical lens / loupe (the "lens" primitive, P2 — the SVG/vector twin of Scopper's raster lens) -
+// A recursive container that MAGNIFIES its children inside a disc. Lowered (applyConstruction, like
+// extrude) to: a disc `clipPath` + a copy of the children scaled by `magnify` ABOUT `center` + an
+// optional glass meniscus (radialGradient) + a specular glint. Magnification is REAL crisp vector
+// magnification (geometry re-scaled, never pixels) — the shared LensSpec magnify core (`sample at
+// c + (p−c)/M`) realized as a `scale M about c` of the vector subtree.
+export interface LensShape extends Base {
+  kind: 'lens'
+  /** Loupe center (normalized center-origin, y-up). */
+  center: Vec2
+  /** Disc radius R (normalized half-units). */
+  radius: number
+  /** Magnification M (clamped ≥ 1e-3). M=1 = identity. Shared LensSpec field with Scopper's `lens`. */
+  magnify: number
+  /** The subtree the loupe magnifies (recursive — a Lens can contain any shapes, incl. another Lens). */
+  children: Shape[]
+  /** Glass-rim meniscus (radialGradient: faint inner highlight + thin dark edge). Default true. */
+  meniscus?: boolean
+  /** Specular glint streak in the upper-left of the disc. Default true. */
+  glint?: boolean
+}
+
 export type Shape =
   | Group
   | SymmetryNode
@@ -271,6 +293,7 @@ export type Shape =
   | BooleanShape
   | OffsetShape
   | ExtrudeShape
+  | LensShape
 
 // ---- Defs (gradients / shadows) ------------------------------------------
 

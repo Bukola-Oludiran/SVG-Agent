@@ -48,6 +48,7 @@ const SHAPE_TAG: Record<Shape['kind'], string> = {
   boolean: 'Boolean',
   offset: 'Offset',
   extrude: 'Extrude',
+  lens: 'Lens',
 }
 const TAG_SHAPE = invert(SHAPE_TAG)
 
@@ -497,6 +498,20 @@ function emitShape(w: Writer, s: Shape): void {
       emitAnimations(w, s.animate)
       w.close(tag)
       return
+    case 'lens':
+      // meniscus/glint default true → emit only the explicit `false` so round-trip stays minimal.
+      w.open(tag, {
+        center: v2(s.center),
+        radius: num(s.radius),
+        magnify: num(s.magnify),
+        ...(s.meniscus === false ? { meniscus: 'false' } : {}),
+        ...(s.glint === false ? { glint: 'false' } : {}),
+        ...base,
+      })
+      for (const c of s.children) emitShape(w, c)
+      emitAnimations(w, s.animate)
+      w.close(tag)
+      return
     case 'text':
       return emitLeafShape(w, tag, {
         at: v2(s.at),
@@ -811,6 +826,17 @@ function parseShape(node: PoNode): Shape {
         ...(at.flattenTol != null ? { flattenTol: Number(at.flattenTol) } : {}),
       }
     }
+    case 'lens':
+      return {
+        kind,
+        ...base,
+        center: parseVec2(at.center),
+        radius: Number(at.radius),
+        magnify: Number(at.magnify),
+        children: shapeChildren(node).map(parseShape),
+        ...(at.meniscus === 'false' ? { meniscus: false } : {}),
+        ...(at.glint === 'false' ? { glint: false } : {}),
+      }
     case 'text':
       return {
         kind,
