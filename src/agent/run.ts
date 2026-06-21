@@ -20,6 +20,7 @@ import type { Variation } from '../finalize/variations'
 import { compileToSvg } from '../compile/resolve'
 import { optimize } from '../finalize/optimize'
 import { makeVariations } from '../finalize/variations'
+import { IR_AUTHORING_GUIDE } from '../llm/ir_guide'
 import { resolveAgentModel } from './model'
 import { DesignStore } from './store'
 import { makeTools } from './tools'
@@ -107,15 +108,23 @@ export async function runAgent(brief: string, opts: RunAgentOptions = {}): Promi
 
   if (opts.onEvent) session.subscribe(opts.onEvent)
 
+  // The agent's MoonXML vocabulary. .pi/SYSTEM.md covers the basics; this is the FULL current
+  // reference (boolean/offset/extrude construction, the 17 wallpaper groups, animation, grid) so the
+  // agent can actually reach everything the codec accepts — these features post-date the .pi prompt.
+  const VOCAB = `\n\n## Full MoonXML vocabulary (use any of this)\n\n${IR_AUTHORING_GUIDE}`
+
   await session.prompt(
-    mode === 'illustration'
+    (mode === 'illustration'
       ? `Illustrate this object as a skeuomorphic SVG:\n\n${brief}\n\n` +
           `Author a back-to-front layer stack in MoonXML with author_design (tag layers with ` +
-          `material + elevation, set globalLight once), render() to inspect, critique your own ` +
-          `render and revise, then finalize() once it reads as a tangible, consistently-lit object.`
+          `material + elevation, set globalLight once; reach for boolean/offset/extrude for solid ` +
+          `forms), render() to inspect, critique your own render and revise, then finalize() once it ` +
+          `reads as a tangible, consistently-lit object.`
       : `Design a logo for this brief:\n\n${brief}\n\n` +
-          `Author it in MoonXML with author_design, render() to inspect, critique your own render and ` +
-          `revise, then finalize() once it is shippable.`,
+          `Author it in MoonXML with author_design, then render() to SEE it. You MUST critique your ` +
+          `own render and revise with author_design at least once (fix centring, symmetry, contrast, ` +
+          `and—if there is a wordmark—typography), then call finalize() before you stop. Never stop ` +
+          `after a single author_design; never finalize a blank or near-empty canvas.`) + VOCAB,
   )
 
   // Fallback: if the agent stopped without calling finalize but authored something, finalize it
