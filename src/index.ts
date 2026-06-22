@@ -15,3 +15,7 @@ export { makeVariations, type Variation, type VariationName } from './finalize/v
 export { optimize } from './finalize/optimize'
 export { rasterize, rasterizeToDataUrl } from './raster/rasterize'
 export { withGuides, guideGroup } from './raster/overlay'
+
+// Picasso vectorization: decomposed raster parts (named RGBA cutouts) → editable Sanji IR.
+export { vectorizeParts, partToGroup, layeredTracer, traceContours, simplifyClosed, signedArea } from './vectorize'
+export type { PixelSource, TracePart, Pt, ColorLayer, Tracer, VectorizeOptions } from './vectorize'

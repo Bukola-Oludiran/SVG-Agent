@@ -1,0 +1,6 @@
+// Picasso vectorization: a decomposed raster part (named, alpha-masked RGBA cutout) → editable Sanji IR.
+export { vectorizeParts, partToGroup } from './vectorize'
+export { layeredTracer } from './trace'
+export { medianCut, nearest, rgbToHex, type RGB } from './quantize'
+export { traceContours, simplifyClosed, signedArea } from './raster-trace'
+export type { PixelSource, TracePart, Pt, ColorLayer, Tracer, VectorizeOptions } from './types'

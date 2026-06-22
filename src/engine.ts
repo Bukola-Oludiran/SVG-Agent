@@ -15,6 +15,8 @@ import { hasApiKey } from './llm/client'
 import { logoMode } from './modes/logo'
 import type { Mode } from './modes/types'
 import type { Document } from './ir/types'
+import { vectorizeParts } from './vectorize'
+import type { TracePart, VectorizeOptions } from './vectorize'
 
 export interface SvgAgentOptions {
   mode?: Mode
@@ -40,6 +42,12 @@ export class SvgAgent {
 
   compile(doc: Document): { svg: string; warnings: string[] } {
     return compileToSvg(doc)
+  }
+
+  /** Vectorize decomposed raster parts (named, alpha-masked RGBA cutouts from the ASA-V5 decomposition)
+   *  into an editable Sanji IR Document — the Picasso raster→vector lane. No API key. */
+  vectorize(parts: TracePart[], opts?: VectorizeOptions): Document {
+    return vectorizeParts(parts, opts)
   }
 
   optimize(svg: string): string {
