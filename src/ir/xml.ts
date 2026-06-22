@@ -515,6 +515,7 @@ function emitShape(w: Writer, s: Shape): void {
         ...(s.meniscus === false ? { meniscus: 'false' } : {}),
         ...(s.glint === false ? { glint: 'false' } : {}),
         ...(s.vignette != null ? { vignette: num(s.vignette) } : {}),
+        ...(s.preset != null ? { preset: s.preset } : {}),
         ...base,
       })
       for (const c of s.children) emitShape(w, c)
@@ -850,6 +851,7 @@ function parseShape(node: PoNode): Shape {
         ...(at.meniscus === 'false' ? { meniscus: false } : {}),
         ...(at.glint === 'false' ? { glint: false } : {}),
         ...(at.vignette != null ? { vignette: Number(at.vignette) } : {}),
+        ...(at.preset != null ? { preset: at.preset } : {}),
       }
     case 'text':
       return {

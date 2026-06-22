@@ -104,8 +104,11 @@ compute the resulting outline yourself.
       children:[ ...the content to magnify ] }
   magnify>1 enlarges about center (M=1 = identity); meniscus/glint default true (set false for a clean
   loupe); vignette 0..1 darkens the rim. The magnification is REAL; refraction has no crisp vector form,
-  so the meniscus/glint FAKE the glass. Example XML:
-    <Lens center="0.1 0" radius="0.45" magnify="2.6" id="loupe">
+  so the meniscus/glint FAKE the glass. Prefer a NAMED optical preset over hand-tuning the glass:
+  preset="loupe|jeweler|bubble|crystal|flat|spotlight" fills meniscus/glint/vignette (e.g. "jeweler" =
+  strong rim, "flat" = pure zoom no glass, "spotlight" = heavy rim no glint). Geometry (center/radius/
+  magnify) is always yours; any explicit meniscus/glint/vignette overrides the preset. Example XML:
+    <Lens center="0.1 0" radius="0.45" magnify="2.6" preset="jeweler" id="loupe">
       <Circle center="0.1 0" r="0.04" fill="ink" />
     </Lens>
 

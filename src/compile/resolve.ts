@@ -47,6 +47,7 @@ import { cosets, latticeBasis } from '../coords/wallpaper'
 import { EXTRUDE_DEFAULT_ANGLE, FLATTEN_TOL, extrudeGeometry, foldBoolean, lowerToRings, multiPolygonToRings, offsetMultiPolygon, ringsToCommands } from './booleans'
 import { commandsToD } from './path'
 import { hashId, mulberry32 } from './prng'
+import { lensPreset } from '../ir/lens-presets'
 import type { ResolvedDoc, SvgEl } from './svg'
 
 const identityConv = (p: Vec2): Vec2 => p
@@ -710,6 +711,12 @@ function lowerLens(node: Extract<Shape, { kind: 'lens' }>, key: string, newDefs:
   const c = node.center
   const R = node.radius
   const M = Math.max(1e-3, node.magnify)
+  // Optical character: explicit field > named preset > hardcoded default. An absent preset leaves all
+  // three at their original defaults, so unpresetted lenses lower byte-identically.
+  const ps = lensPreset(node.preset)
+  const meniscus = node.meniscus ?? ps.meniscus ?? true
+  const glint = node.glint ?? ps.glint ?? true
+  const vignetteAmt = node.vignette ?? ps.vignette ?? 0
   const clipId = `${LENS_CLIP_PREFIX}${key}`
   newDefs.push({ kind: 'clipPath', id: clipId, shape: { kind: 'circle', center: c, r: R } })
 
@@ -731,7 +738,7 @@ function lowerLens(node: Extract<Shape, { kind: 'lens' }>, key: string, newDefs:
   // AT the rim (offset 1) → a SEAMLESS edge, not a hard dark ring. (radialGradient pads with the last
   // stop, so it also stays 0 beyond R.) Absent / ≤0 ⇒ no overlay. NOTE: Scopper additionally scales
   // vignette by the layer `amount`; this static SVG has no `amount`, so cross-engine depth matches at amount=1.
-  const V = Math.min(1, Math.max(0, node.vignette ?? 0))
+  const V = Math.min(1, Math.max(0, vignetteAmt))
   if (V > 0) {
     const vigId = `${LENS_VIGNETTE_PREFIX}${key}`
     newDefs.push({
@@ -750,7 +757,7 @@ function lowerLens(node: Extract<Shape, { kind: 'lens' }>, key: string, newDefs:
     children.push({ kind: 'circle', center: c, r: R, paint: { fill: { kind: 'url', id: vigId }, stroke: { kind: 'none' } } })
   }
 
-  if (node.meniscus ?? true) {
+  if (meniscus) {
     // Glass rim: transparent core → faint inner highlight → thin dark edge. objectBoundingBox radial
     // over the disc (cx,cy=0.5 = c; r=0.5 = R), so it needs no userSpaceOnUse and tracks the disc.
     const menId = `${LENS_MENISCUS_PREFIX}${key}`
@@ -770,7 +777,7 @@ function lowerLens(node: Extract<Shape, { kind: 'lens' }>, key: string, newDefs:
     children.push({ kind: 'circle', center: c, r: R, paint: { fill: { kind: 'url', id: menId }, stroke: { kind: 'none' } } })
   }
 
-  if (node.glint ?? true) {
+  if (glint) {
     // A soft specular streak in the upper-left (y-up: +y is up), sized to sit comfortably INSIDE the
     // disc (no clip needed). Rotated about its own center via group(translate·rotate)>ellipse(origin)
     // — a bare `rotate` on the ellipse would pivot about the canvas origin, not the glint.
@@ -1433,6 +1440,7 @@ function geometryOnly(s: Shape): Shape {
         ...(s.meniscus != null ? { meniscus: s.meniscus } : {}),
         ...(s.glint != null ? { glint: s.glint } : {}),
         ...(s.vignette != null ? { vignette: s.vignette } : {}),
+        ...(s.preset != null ? { preset: s.preset } : {}),
       }
   }
 }
