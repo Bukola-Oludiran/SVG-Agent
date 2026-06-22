@@ -282,6 +282,10 @@ export interface LensShape extends Base {
    * 0/absent = none. Shared LensSpec field with Scopper's `lens` (there a scalar cmul). NOTE: Scopper
    * also scales vignette by the layer `amount`; this static SVG has none, so depth matches at amount=1. */
   vignette?: number
+  /** Named optical preset ("jeweler", "spotlight", …) — a DEFAULTS layer for meniscus/glint/vignette
+   * resolved in `lowerLens`. Explicit fields above always win; absent preset = byte-identical lowering.
+   * Geometry (center/radius/magnify) is never preset-driven. See `lens-presets.ts`. */
+  preset?: string
 }
 
 export type Shape =

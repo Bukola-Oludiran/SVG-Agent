@@ -6,6 +6,7 @@ import { z } from 'zod'
 import { zodToJsonSchema } from 'zod-to-json-schema'
 import type { Document } from './types'
 import { WALLPAPER_GROUPS } from '../coords/wallpaper'
+import { LENS_PRESET_NAMES } from './lens-presets'
 
 const Vec2 = z.object({ x: z.number(), y: z.number() })
 
@@ -182,6 +183,7 @@ export const Shape: z.ZodType<unknown> = z.lazy(() =>
       meniscus: z.boolean().optional(),
       glint: z.boolean().optional(),
       vignette: z.number().optional(),
+      preset: z.enum(LENS_PRESET_NAMES).optional(),
     }),
   ]),
 )
