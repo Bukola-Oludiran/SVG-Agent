@@ -15,7 +15,7 @@ import { hasApiKey } from './llm/client'
 import { logoMode } from './modes/logo'
 import type { Mode } from './modes/types'
 import type { Document } from './ir/types'
-import { vectorizeParts } from './vectorize'
+import { vectorizeParts, layeredTracer, vtracerTracer } from './vectorize'
 import type { TracePart, VectorizeOptions } from './vectorize'
 
 export interface SvgAgentOptions {
@@ -45,9 +45,12 @@ export class SvgAgent {
   }
 
   /** Vectorize decomposed raster parts (named, alpha-masked RGBA cutouts from the ASA-V5 decomposition)
-   *  into an editable Sanji IR Document — the Picasso raster→vector lane. No API key. */
-  vectorize(parts: TracePart[], opts?: VectorizeOptions): Document {
-    return vectorizeParts(parts, opts)
+   *  into an editable Sanji IR Document — the Picasso raster→vector lane. No API key. `engine` selects the
+   *  tracer: 'reference' (default, deterministic median-cut, runs everywhere) or 'vtracer' (higher-fidelity
+   *  hierarchical color layering via @neplex/vectorizer — node-only; throws if the native module is absent). */
+  vectorize(parts: TracePart[], opts?: VectorizeOptions & { engine?: 'reference' | 'vtracer' }): Document {
+    const tracer = opts?.engine === 'vtracer' ? vtracerTracer : layeredTracer
+    return vectorizeParts(parts, opts, tracer)
   }
 
   optimize(svg: string): string {
