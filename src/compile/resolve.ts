@@ -48,7 +48,7 @@ import { EXTRUDE_DEFAULT_ANGLE, FLATTEN_TOL, extrudeGeometry, foldBoolean, lower
 import { commandsToD } from './path'
 import { hashId, mulberry32 } from './prng'
 import { lensPreset } from '../ir/lens-presets'
-import { glyphRunToMultiPolygon } from '../type/glyphs'
+import { glyphRunToMultiPolygon, casedContent } from '../type/glyphs'
 import type { ResolvedDoc, SvgEl } from './svg'
 
 const identityConv = (p: Vec2): Vec2 => p
@@ -574,7 +574,7 @@ function warnOperandDroppedGlyphs(s: Shape, tolFallback: number, warnings: strin
     case 'outlineText':
       try {
         const { droppedGlyphs } = glyphRunToMultiPolygon(
-          s.content,
+          casedContent(s.content, s.case),
           s.font,
           s.at,
           { fontSize: s.fontSize, weight: s.weight, anchor: s.anchor, tracking: s.tracking, kerning: s.kerning },
@@ -616,7 +616,7 @@ function lowerOutlineText(
   const tol = node.flattenTol ?? FLATTEN_TOL
   try {
     const { mp, droppedGlyphs } = glyphRunToMultiPolygon(
-      node.content,
+      casedContent(node.content, node.case),
       node.font,
       node.at,
       { fontSize: node.fontSize, weight: node.weight, anchor: node.anchor, tracking: node.tracking, kerning: node.kerning },
@@ -1505,10 +1505,11 @@ function geometryOnly(s: Shape): Shape {
     case 'symmetry':
       return { kind: 'symmetry', symmetry: s.symmetry, child: geometryOnly(s.child), ...(s.includeOriginal != null ? { includeOriginal: s.includeOriginal } : {}) }
     case 'text':
-      return { kind: 'text', at: s.at, content: s.content, fontSize: s.fontSize }
+      // `case` changes which glyphs a text-as-clip/mask region cuts, so it is geometry-affecting.
+      return { kind: 'text', at: s.at, content: s.content, fontSize: s.fontSize, ...(s.case != null ? { case: s.case } : {}) }
     case 'outlineText':
-      // Keep every geometry-affecting field (font/weight/anchor/tracking/kerning/flattenTol all change
-      // the lowered outline); paint/transform are stripped like every other geometryOnly clone.
+      // Keep every geometry-affecting field (font/weight/anchor/tracking/kerning/case/flattenTol all
+      // change the lowered outline); paint/transform are stripped like every other geometryOnly clone.
       return {
         kind: 'outlineText',
         at: s.at,
@@ -1519,6 +1520,7 @@ function geometryOnly(s: Shape): Shape {
         ...(s.anchor != null ? { anchor: s.anchor } : {}),
         ...(s.tracking != null ? { tracking: s.tracking } : {}),
         ...(s.kerning != null ? { kerning: s.kerning } : {}),
+        ...(s.case != null ? { case: s.case } : {}),
         ...(s.flattenTol != null ? { flattenTol: s.flattenTol } : {}),
       }
     case 'boolean':
@@ -2225,10 +2227,13 @@ function buildShapeEl(
           ...(shape.fontWeight ? { 'font-weight': shape.fontWeight } : {}),
           'text-anchor': shape.anchor ?? 'middle',
           'dominant-baseline': 'central',
+          ...(shape.tracking != null ? { 'letter-spacing': fmt(shape.tracking, 4) } : {}),
           transform: toSvgMatrix(m),
           ...paint,
         },
-        text: shape.content,
+        // casedContent applied HERE so the draft poster + the kineticText splitter (which reads
+        // el.text) + the outline all show the same letters. Absent case ⇒ identical (byte-stable).
+        text: casedContent(shape.content, shape.case),
       }
     }
 

@@ -28,6 +28,7 @@ import type {
   Paint,
   PathCmd,
   Shape,
+  TextCase,
   SymmetryOp,
   Transform,
   Vec2,
@@ -534,6 +535,8 @@ function emitShape(w: Writer, s: Shape): void {
         ...(s.fontFamily ? { fontFamily: s.fontFamily } : {}),
         ...(s.fontWeight != null ? { fontWeight: String(s.fontWeight) } : {}),
         ...(s.anchor ? { anchor: s.anchor } : {}),
+        ...(s.case ? { case: s.case } : {}),
+        ...(s.tracking != null ? { tracking: num(s.tracking) } : {}),
         ...base,
       }, s)
     case 'outlineText':
@@ -547,6 +550,7 @@ function emitShape(w: Writer, s: Shape): void {
         ...(s.anchor ? { anchor: s.anchor } : {}),
         ...(s.tracking != null ? { tracking: num(s.tracking) } : {}),
         ...(s.kerning === false ? { kerning: 'false' } : {}),
+        ...(s.case ? { case: s.case } : {}),
         ...(s.flattenTol != null ? { flattenTol: num(s.flattenTol) } : {}),
         ...base,
       }, s)
@@ -881,6 +885,8 @@ function parseShape(node: PoNode): Shape {
         ...(at.fontFamily != null ? { fontFamily: at.fontFamily } : {}),
         ...(at.fontWeight != null ? { fontWeight: Number(at.fontWeight) } : {}),
         ...(at.anchor != null ? { anchor: at.anchor as 'start' | 'middle' | 'end' } : {}),
+        ...(at.case != null ? { case: at.case as TextCase } : {}),
+        ...(at.tracking != null ? { tracking: Number(at.tracking) } : {}),
       }
     case 'outlineText':
       // `font`/`weight` are validated downstream by the zod enum; the codec keeps them as the raw
@@ -896,6 +902,7 @@ function parseShape(node: PoNode): Shape {
         ...(at.anchor != null ? { anchor: at.anchor as 'start' | 'middle' | 'end' } : {}),
         ...(at.tracking != null ? { tracking: Number(at.tracking) } : {}),
         ...(at.kerning === 'false' ? { kerning: false } : {}),
+        ...(at.case != null ? { case: at.case as TextCase } : {}),
         ...(at.flattenTol != null ? { flattenTol: Number(at.flattenTol) } : {}),
       }
   }

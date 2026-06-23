@@ -251,6 +251,11 @@ export interface ExtrudeShape extends Base {
   /** Curve flatten tolerance (normalized); default FLATTEN_TOL. */
   flattenTol?: number
 }
+// A case transform applied to a run's CONTENT at one shared point (resolve.casedContent), so the live
+// `<text>` draft and the lowered outline never disagree. `title` = capitalize each whitespace-delimited
+// word. (smallcaps is a later slice — it needs two-size run splitting.)
+export type TextCase = 'upper' | 'lower' | 'title'
+
 export interface TextShape extends Base {
   kind: 'text'
   at: Vec2
@@ -259,6 +264,11 @@ export interface TextShape extends Base {
   fontFamily?: string
   fontWeight?: number
   anchor?: 'start' | 'middle' | 'end'
+  /** Case transform applied to `content` (shared with outlineText via casedContent). */
+  case?: TextCase
+  /** Uniform letter-spacing → SVG `letter-spacing` (normalized units), so the draft previews the
+   *  spacing the outline already applies geometrically. */
+  tracking?: number
 }
 
 // ---- Outlined text — "type IS geometry" (the Sanji wordmark engine) -------
@@ -282,6 +292,9 @@ export interface OutlineTextShape extends Base {
   tracking?: number
   /** Apply the font's kerning pairs to the advance. Default true. */
   kerning?: boolean
+  /** Case transform applied to `content` BEFORE outlining (shared with `text` via casedContent), so a
+   *  draft `<text>` and this outline cut the same letters. */
+  case?: TextCase
   /** Curve flatten tolerance (normalized); default FLATTEN_TOL. */
   flattenTol?: number
 }

@@ -30,6 +30,18 @@ const { union } = pc
 const FONT_DIR = join(dirname(fileURLToPath(import.meta.url)), 'fonts')
 const fontCache = new Map<string, OtFont>()
 
+/** Apply a case transform to run content at ONE shared point (consumed by the `<text>` emit AND the
+ *  outlineText geometry path, so the draft and the cut letters always agree). Pure + deterministic;
+ *  `undefined` is the identity (byte-identical when absent). `title` capitalizes each whitespace word. */
+export function casedContent(content: string, c?: 'upper' | 'lower' | 'title'): string {
+  switch (c) {
+    case 'upper': return content.toUpperCase()
+    case 'lower': return content.toLowerCase()
+    case 'title': return content.replace(/(^|\s)(\S)/g, (_m, pre, ch) => pre + (ch as string).toUpperCase())
+    default: return content
+  }
+}
+
 /** Absolute paths to every vendored font file (de-duplicated) — for resvg's `fontFiles` so the live
  *  <text> draft + the critic see the SAME faces the glyph engine outlines. */
 export function vendoredFontFiles(): string[] {

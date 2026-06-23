@@ -122,6 +122,9 @@ const baseFields = {
 // Outlined text — a self-contained, NON-recursive construction leaf (no onPath/warp in S1b), so the
 // SAME object is valid in both the recursive union AND the flat weak-model schema (leafSchemas).
 // `font`/`weight` enums derive from the vendored-font manifest so the schema can't drift from the IR.
+// Case transform shared by `text` and `outlineText` (applied once via resolve.casedContent).
+const TextCaseEnum = z.enum(['upper', 'lower', 'title'])
+
 const OutlineText = z.object({
   ...baseFields,
   kind: z.literal('outlineText'),
@@ -133,6 +136,7 @@ const OutlineText = z.object({
   anchor: z.enum(['start', 'middle', 'end']).optional(),
   tracking: z.number().optional(),
   kerning: z.boolean().optional(),
+  case: TextCaseEnum.optional(),
   flattenTol: z.number().positive().optional(),
 })
 
@@ -163,6 +167,8 @@ export const Shape: z.ZodType<unknown> = z.lazy(() =>
       fontFamily: z.string().optional(),
       fontWeight: z.number().optional(),
       anchor: z.enum(['start', 'middle', 'end']).optional(),
+      case: TextCaseEnum.optional(),
+      tracking: z.number().optional(),
     }),
     // Outlined text (the Sanji wordmark engine) — a construction leaf; non-recursive so it ALSO lives
     // in leafSchemas below (weak models can request outlining). Lowered to one evenodd glyph `path`.
@@ -283,7 +289,7 @@ const leafSchemas = [
   z.object({ ...baseFields, kind: z.literal('polyline'), points: z.array(Vec2) }),
   z.object({ ...baseFields, kind: z.literal('polygon'), points: z.array(Vec2) }),
   z.object({ ...baseFields, kind: z.literal('path'), commands: z.array(PathCmd) }),
-  z.object({ ...baseFields, kind: z.literal('text'), at: Vec2, content: z.string(), fontSize: z.number(), fontFamily: z.string().optional(), fontWeight: z.number().optional(), anchor: z.enum(['start', 'middle', 'end']).optional() }),
+  z.object({ ...baseFields, kind: z.literal('text'), at: Vec2, content: z.string(), fontSize: z.number(), fontFamily: z.string().optional(), fontWeight: z.number().optional(), anchor: z.enum(['start', 'middle', 'end']).optional(), case: TextCaseEnum.optional(), tracking: z.number().optional() }),
   OutlineText,
 ] as const
 
