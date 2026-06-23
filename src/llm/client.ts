@@ -155,7 +155,7 @@ async function forceToolCallAnthropic<T>(opts: ToolCallOptions<T>): Promise<T> {
       max_tokens: opts.maxTokens ?? 16000,
       system: opts.system,
       messages,
-      tools: [{ name: opts.toolName, description: opts.toolDescription, input_schema: opts.inputSchema as Anthropic.Tool.InputSchema }],
+      tools: [{ name: opts.toolName, description: opts.toolDescription, input_schema: unwrapRootRef(opts.inputSchema) as Anthropic.Tool.InputSchema }],
       tool_choice: { type: 'tool', name: opts.toolName },
       effort: opts.effort ?? 'high',
     })
@@ -208,15 +208,19 @@ async function createWithEffortFallback(anthropic: Anthropic, args: CreateArgs):
   }
 }
 
-// ─── PI backend (@earendil-works/pi-ai) ─────────────────────────────────────────────
 /**
- * OpenAI-compatible function-calling wants the tool `parameters` to be a plain object schema
- * at the root. zod-to-json-schema's $refStrategy:'root' emits {$ref, definitions}, which
- * Anthropic accepts but makes NVIDIA/minimax return prose instead of a tool call. Unwrap the
- * root $ref, keeping `definitions` if nested refs remain (the recursive IR schema still does —
- * deeply recursive schemas may still not produce a tool call on some models).
+ * Inline a root `$ref` so the schema has a top-level `type` (the object's own keys) instead of being
+ * a bare `{$ref, definitions}` wrapper. zod-to-json-schema's $refStrategy:'root' emits the wrapper for
+ * the recursive IR schema. BOTH targets now need this:
+ *   - Anthropic's tool `input_schema` REQUIRES a top-level `type` (it once accepted a $ref root; the API
+ *     tightened — a raw $ref root now 400s with "input_schema.type: Field required").
+ *   - OpenAI-compatible (PI/NVIDIA/minimax) function-calling wants a plain object root too, else the
+ *     model returns prose instead of a tool call.
+ * Nested `#/definitions` refs are KEPT (the recursive Shape still refs itself) — both APIs accept refs
+ * in nested positions; only a ref-only ROOT is the problem. A schema that already has a top-level type
+ * (no root $ref, e.g. the flat schema) is returned unchanged.
  */
-function openAiFriendlySchema(schema: Record<string, unknown>): Record<string, unknown> {
+export function unwrapRootRef(schema: Record<string, unknown>): Record<string, unknown> {
   const ref = schema['$ref']
   if (typeof ref !== 'string') return schema
   const defs = (schema['definitions'] ?? schema['$defs'] ?? {}) as Record<string, unknown>
@@ -283,7 +287,7 @@ async function forceToolCallPi<T>(opts: ToolCallOptions<T>, cfg: PiBackend): Pro
     contextWindow: 128_000,
     maxTokens: 8192,
   }
-  const tools = [{ name: opts.toolName, description: opts.toolDescription, parameters: openAiFriendlySchema(opts.inputSchema) as unknown as TSchema }]
+  const tools = [{ name: opts.toolName, description: opts.toolDescription, parameters: unwrapRootRef(opts.inputSchema) as unknown as TSchema }]
   const messages: Message[] = [
     { role: 'user', content: toPiContent(cfg.vision ? opts.content : stripImages(opts.content)), timestamp: Date.now() },
   ]

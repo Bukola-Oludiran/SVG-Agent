@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { validateDocument, documentJsonSchema, DocumentFlatSchema } from '../src/ir/schema'
+import { validateDocument, documentJsonSchema, documentFlatJsonSchema, DocumentFlatSchema } from '../src/ir/schema'
+import { unwrapRootRef } from '../src/llm/client'
 import { compileToSvg } from '../src/compile/resolve'
 import type { Document } from '../src/ir/types'
 
@@ -129,5 +130,24 @@ describe('schema', () => {
     const res = validateDocument(doc)
     expect(res.ok).toBe(true)
     expect((res.doc!.root.children[0] as { material?: string }).material).toBe('matte-plastic')
+  })
+})
+
+describe('tool input_schema shape (Anthropic requires a top-level `type`)', () => {
+  it('the recursive schema unwraps to a top-level type:object (no bare root $ref → no 400)', () => {
+    // The Anthropic tool input_schema API rejects a bare {$ref, definitions} root with
+    // "input_schema.type: Field required". unwrapRootRef inlines the root so `type` is present.
+    const raw = documentJsonSchema() as Record<string, unknown>
+    expect(raw['$ref']).toBeTypeOf('string') // zod $refStrategy:'root' produces a root $ref...
+    const unwrapped = unwrapRootRef(raw)
+    expect(unwrapped['type']).toBe('object') // ...which unwrapRootRef turns into a real object root
+    expect(unwrapped['$ref']).toBeUndefined()
+    expect(unwrapped['definitions']).toBeTruthy() // nested recursive refs are kept
+  })
+
+  it('the flat schema already has a type root and is returned unchanged', () => {
+    const flat = documentFlatJsonSchema() as Record<string, unknown>
+    expect(flat['type']).toBe('object')
+    expect(unwrapRootRef(flat)).toBe(flat) // no root $ref → identity
   })
 })
