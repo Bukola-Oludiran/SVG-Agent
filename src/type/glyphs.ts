@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 import * as pcNs from 'polygon-clipping'
 import type { MultiPolygon } from 'polygon-clipping'
-import { flattenToRings, FLATTEN_TOL } from '../compile/booleans'
+import { flattenToRings, FLATTEN_TOL } from '../compile/flatten'
 import type { PathCmd, Vec2 } from '../ir/types'
 import { FONTS, type FontName, type FontWeight } from './fonts/manifest'
 
@@ -29,6 +29,14 @@ const { union } = pc
 
 const FONT_DIR = join(dirname(fileURLToPath(import.meta.url)), 'fonts')
 const fontCache = new Map<string, OtFont>()
+
+/** Absolute paths to every vendored font file (de-duplicated) — for resvg's `fontFiles` so the live
+ *  <text> draft + the critic see the SAME faces the glyph engine outlines. */
+export function vendoredFontFiles(): string[] {
+  const files = new Set<string>()
+  for (const entry of Object.values(FONTS)) for (const f of Object.values(entry.files)) if (f) files.add(f)
+  return [...files].map((f) => join(FONT_DIR, f))
+}
 
 /** Load a vendored font (sync + memoized — the resolver is fully synchronous; no Promise/fetch). */
 export function loadFont(name: FontName, weight: FontWeight = 'regular'): OtFont {

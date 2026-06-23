@@ -122,15 +122,23 @@ function monoize(doc: Document, ink: Color = { kind: 'hex', value: '#111111' }):
   return out
 }
 
-/** Favicon: the icon only — strip text so the mark reads at tiny sizes. */
+/** Favicon: the icon only — strip text so the mark reads at tiny sizes. Drops both live `<text>` and
+ *  any node tagged `role:'wordmark'` (e.g. an outlined wordmark). RECURSES into construction children
+ *  (boolean/offset/extrude/lens) so a wordmark buried inside a construction doesn't silently survive
+ *  into the icon-only favicon; a construction left with no children collapses to null. */
 function faviconize(doc: Document): Document {
   const stripText = (shape: Shape): Shape | null => {
     if (shape.kind === 'text') return null
+    if (shape.role === 'wordmark') return null
     if (shape.kind === 'group') {
       const children = shape.children.map(stripText).filter((c): c is Shape => c != null)
       return { ...shape, children }
     }
-    if (shape.kind === 'symmetry') {
+    if (shape.kind === 'boolean' || shape.kind === 'lens') {
+      const children = shape.children.map(stripText).filter((c): c is Shape => c != null)
+      return children.length ? { ...shape, children } : null
+    }
+    if (shape.kind === 'symmetry' || shape.kind === 'offset' || shape.kind === 'extrude') {
       const child = stripText(shape.child)
       return child ? { ...shape, child } : null
     }
