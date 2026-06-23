@@ -19,6 +19,7 @@
     "@anthropic-ai/sdk": "^0.104.1",
     "@earendil-works/pi-ai": "^0.79.8",
     "@earendil-works/pi-coding-agent": "^0.79.8",
+    "@neplex/vectorizer": "^0.1.0",
     "@resvg/resvg-js": "^2.6.2",
     "culori": "^4.0.2",
     "fast-xml-parser": "^4.5.6",
