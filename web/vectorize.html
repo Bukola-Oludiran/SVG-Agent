@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>picasso · vectorize studio</title>
+    <style>
+      body { margin: 0; background: #0f1020; color: #cdd6e4; font: 13px ui-monospace, monospace; padding: 18px; }
+      h1 { font-size: 14px; margin: 0 0 12px; }
+      .wrap { display: flex; gap: 22px; align-items: flex-start; }
+      .col { display: flex; flex-direction: column; gap: 6px; }
+      .col > span { color: #8a93a0; font-size: 11px; }
+      #raster, #stage { width: 240px; height: 240px; background: #16172a; border: 1px solid #2a2c45; border-radius: 6px; image-rendering: pixelated; }
+      #stage svg { display: block; width: 240px; height: 240px; }
+      .panel { display: flex; flex-direction: column; gap: 10px; min-width: 200px; }
+      .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+      label { color: #aeb6c0; }
+      #status { color: #6cc4ff; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <h1>picasso · vectorize studio — raster part → editable Sanji IR</h1>
+    <div class="wrap">
+      <div class="col"><span>source part (raster)</span><canvas id="raster" width="120" height="120"></canvas></div>
+      <div class="col"><span>vectorized (compiled SVG)</span><div id="stage"></div></div>
+      <div class="panel">
+        <div class="row"><label for="colors">colors</label><input id="colors" type="range" min="2" max="8" step="1" value="5" /><span id="colorsV">5</span></div>
+        <div class="row"><label for="smooth">smooth (béziers)</label><input id="smooth" type="checkbox" checked /></div>
+        <div id="status">vectorizing…</div>
+      </div>
+    </div>
+    <script type="module" src="/vectorize.ts"></script>
+  </body>
+</html>
