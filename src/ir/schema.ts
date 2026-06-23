@@ -7,6 +7,7 @@ import { zodToJsonSchema } from 'zod-to-json-schema'
 import type { Document } from './types'
 import { WALLPAPER_GROUPS } from '../coords/wallpaper'
 import { LENS_PRESET_NAMES } from './lens-presets'
+import { FONT_NAMES, FONT_WEIGHTS } from '../type/fonts/manifest'
 
 const Vec2 = z.object({ x: z.number(), y: z.number() })
 
@@ -113,7 +114,27 @@ const baseFields = {
   snapTo: z.enum(['cell', 'golden', 'both']).optional(),
   // Declarative SMIL entrance/draw-on animations (kinetic typography / stroke draw-on).
   animate: z.array(Anim).optional(),
+  // Semantic role: a `wordmark`-tagged node is dropped by the favicon variation. Lands in BOTH the
+  // recursive and flat schemas via baseFields (a flat outlineText leaf can be a wordmark).
+  role: z.enum(['wordmark', 'mark']).optional(),
 }
+
+// Outlined text — a self-contained, NON-recursive construction leaf (no onPath/warp in S1b), so the
+// SAME object is valid in both the recursive union AND the flat weak-model schema (leafSchemas).
+// `font`/`weight` enums derive from the vendored-font manifest so the schema can't drift from the IR.
+const OutlineText = z.object({
+  ...baseFields,
+  kind: z.literal('outlineText'),
+  at: Vec2,
+  content: z.string(),
+  fontSize: z.number(),
+  font: z.enum(FONT_NAMES),
+  weight: z.enum(FONT_WEIGHTS).optional(),
+  anchor: z.enum(['start', 'middle', 'end']).optional(),
+  tracking: z.number().optional(),
+  kerning: z.boolean().optional(),
+  flattenTol: z.number().positive().optional(),
+})
 
 // Recursive Shape union (group/symmetry contain shapes).
 export const Shape: z.ZodType<unknown> = z.lazy(() =>
@@ -143,6 +164,9 @@ export const Shape: z.ZodType<unknown> = z.lazy(() =>
       fontWeight: z.number().optional(),
       anchor: z.enum(['start', 'middle', 'end']).optional(),
     }),
+    // Outlined text (the Sanji wordmark engine) — a construction leaf; non-recursive so it ALSO lives
+    // in leafSchemas below (weak models can request outlining). Lowered to one evenodd glyph `path`.
+    OutlineText,
     // Boolean construction — recursive-only (mirrors clipPath/mask): the flat
     // weak-model schema omits recursive features; the full DocumentSchema still
     // validates every resolved result.
@@ -260,6 +284,7 @@ const leafSchemas = [
   z.object({ ...baseFields, kind: z.literal('polygon'), points: z.array(Vec2) }),
   z.object({ ...baseFields, kind: z.literal('path'), commands: z.array(PathCmd) }),
   z.object({ ...baseFields, kind: z.literal('text'), at: Vec2, content: z.string(), fontSize: z.number(), fontFamily: z.string().optional(), fontWeight: z.number().optional(), anchor: z.enum(['start', 'middle', 'end']).optional() }),
+  OutlineText,
 ] as const
 
 const GroupOfLeaves = z.object({ ...baseFields, kind: z.literal('group'), children: z.array(z.discriminatedUnion('kind', [...leafSchemas])) })

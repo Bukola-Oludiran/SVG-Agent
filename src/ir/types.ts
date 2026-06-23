@@ -11,6 +11,7 @@
 
 import type { Vec2 } from '../coords/space'
 import type { WallpaperGroup, Cell } from '../coords/wallpaper'
+import type { FontName, FontWeight } from '../type/fonts/manifest'
 
 export type { Vec2 } from '../coords/space'
 
@@ -103,6 +104,9 @@ export interface Base {
    * attributes encode the RESTING (final) state so the static resvg raster is a correct poster
    * frame; the <animate> elements play the intro in a browser. Absent ⇒ a static, byte-identical SVG. */
   animate?: Anim[]
+  /** Semantic role for mechanical variations. `wordmark`-tagged nodes (e.g. an outlined wordmark) are
+   * dropped by the favicon variation so the icon-only mark reads at tiny sizes. Absent ⇒ kept. */
+  role?: 'wordmark' | 'mark'
 }
 
 // ---- Animation (kinetic typography / stroke draw-on) ---------------------
@@ -257,6 +261,31 @@ export interface TextShape extends Base {
   anchor?: 'start' | 'middle' | 'end'
 }
 
+// ---- Outlined text — "type IS geometry" (the Sanji wordmark engine) -------
+// Unlike `text` (a font-DEPENDENT live <text> draft, byte-identical for every existing doc), this
+// is a CONSTRUCTION kind: applyConstruction lowers it to ONE evenodd `path` of real glyph outlines
+// via the deterministic glyph engine (type/glyphs.ts), so it COMPOSES with boolean/offset/extrude/
+// symmetry/materials through the same ring pipeline as every other construction shape. Self-contained
+// (carries its own content/font/size — not a {child:text} wrapper) so its flat core is weak-model-
+// schema friendly. `font` is a CLOSED vendored-registry key, never a free CSS string — determinism
+// rests on fixed font bytes + pinned opentype options. Coordinates ride the single outer npMatrix
+// y-flip (raw glyph commands are y-UP); it does NOT get the live-<text> per-node counterflip.
+export interface OutlineTextShape extends Base {
+  kind: 'outlineText'
+  at: Vec2
+  content: string
+  fontSize: number // normalized em height
+  font: FontName // closed vendored-font key
+  weight?: FontWeight // default 'regular'
+  anchor?: 'start' | 'middle' | 'end'
+  /** Uniform extra advance between glyphs (normalized letter-spacing). */
+  tracking?: number
+  /** Apply the font's kerning pairs to the advance. Default true. */
+  kerning?: boolean
+  /** Curve flatten tolerance (normalized); default FLATTEN_TOL. */
+  flattenTol?: number
+}
+
 // ---- Optical lens / loupe (the "lens" primitive, P2 — the SVG/vector twin of Scopper's raster lens) -
 // A recursive container that MAGNIFIES its children inside a disc. Lowered (applyConstruction, like
 // extrude) to: a disc `clipPath` + a copy of the children scaled by `magnify` ABOUT `center` + an
@@ -299,6 +328,7 @@ export type Shape =
   | PolygonShape
   | PathShape
   | TextShape
+  | OutlineTextShape
   | BooleanShape
   | OffsetShape
   | ExtrudeShape

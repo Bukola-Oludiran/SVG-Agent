@@ -3,8 +3,12 @@
 // rests on). All four families are OFL-1.1 with embedding + outlining rights, so logo output is
 // commercially clean. `font` in the IR is a closed key into this registry — never a free CSS string.
 
-export type FontName = 'grotesk' | 'serif' | 'mono' | 'display'
-export type FontWeight = 'regular' | 'bold'
+// The closed registry keys, as runtime arrays so the IR type AND the zod enum derive from ONE source
+// (a hand-written union + a separate z.enum would silently drift). `as const` → exact literal types.
+export const FONT_NAMES = ['grotesk', 'serif', 'mono', 'display'] as const
+export type FontName = (typeof FONT_NAMES)[number]
+export const FONT_WEIGHTS = ['regular', 'bold'] as const
+export type FontWeight = (typeof FONT_WEIGHTS)[number]
 
 export interface FontEntry {
   family: string

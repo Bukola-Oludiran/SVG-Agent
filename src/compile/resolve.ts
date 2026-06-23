@@ -48,6 +48,7 @@ import { EXTRUDE_DEFAULT_ANGLE, FLATTEN_TOL, extrudeGeometry, foldBoolean, lower
 import { commandsToD } from './path'
 import { hashId, mulberry32 } from './prng'
 import { lensPreset } from '../ir/lens-presets'
+import { glyphRunToMultiPolygon } from '../type/glyphs'
 import type { ResolvedDoc, SvgEl } from './svg'
 
 const identityConv = (p: Vec2): Vec2 => p
@@ -229,6 +230,7 @@ function geomCenter(s: Shape): Vec2 {
     case 'ellipse':
       return s.center
     case 'text':
+    case 'outlineText':
       return s.at
     case 'line':
       return { x: (s.a.x + s.b.x) / 2, y: (s.a.y + s.b.y) / 2 }
@@ -489,7 +491,7 @@ function applyConstraint(
 // warnings.length !== 0 → generate.ts does not adopt. Surfaced, never silent.
 
 function hasConstruction(s: Shape): boolean {
-  if (s.kind === 'boolean' || s.kind === 'offset' || s.kind === 'extrude' || s.kind === 'lens') return true
+  if (s.kind === 'boolean' || s.kind === 'offset' || s.kind === 'extrude' || s.kind === 'lens' || s.kind === 'outlineText') return true
   if (s.kind === 'group') return s.children.some(hasConstruction)
   if (s.kind === 'symmetry') return hasConstruction(s.child)
   return false
@@ -512,6 +514,9 @@ function lowerBoolean(
           `boolean operand '${child.id ?? '<anon>'}' kind ${child.kind} contributed no geometry, unsupported in v1`,
         )
       }
+      // A PARTIAL glyph loss (some letters survive) wouldn't trip the no-geometry check above — scan
+      // the operand subtree so a dropped letter inside the boolean is surfaced, not silent.
+      warnOperandDroppedGlyphs(child, tol, warnings)
     }
     const mp = foldBoolean(node.op, node.children, tol)
     const rings = multiPolygonToRings(mp)
@@ -553,6 +558,89 @@ function inheritPath(node: Shape, commands: PathCmd[]): Shape {
   }
 }
 
+/**
+ * Surface dropped glyphs for outlineText reached through the OPERAND lowering path (inside a
+ * boolean/offset/extrude). That path computes geometry through the pure kernel (foldBoolean/offset/
+ * extrude → lowerToRings), which has no `warnings` channel — so a PARTIAL glyph loss (some letters
+ * still render) would be silent: lowerBoolean's "operand contributed no geometry" check only catches
+ * TOTAL loss. This walks the operand subtree and re-runs the (memoized-font) glyph engine purely to
+ * detect drops, emitting the SAME warning the top-level lowerOutlineText does. A throw here (e.g. a
+ * missing font) is swallowed — the geometry path's own try/catch surfaces it, so we don't double-warn.
+ * Geometry is computed separately by the kernel; this is diagnostics only. (outlineText inside a lens
+ * or group-under-lens isn't walked: a lens-as-operand contributes no geometry and gets its own warning.)
+ */
+function warnOperandDroppedGlyphs(s: Shape, tolFallback: number, warnings: string[]): void {
+  switch (s.kind) {
+    case 'outlineText':
+      try {
+        const { droppedGlyphs } = glyphRunToMultiPolygon(
+          s.content,
+          s.font,
+          s.at,
+          { fontSize: s.fontSize, weight: s.weight, anchor: s.anchor, tracking: s.tracking, kerning: s.kerning },
+          s.flattenTol ?? tolFallback,
+        )
+        if (droppedGlyphs.length > 0) {
+          warnings.push(`outlineText '${s.id ?? '<anon>'}' dropped sub-tolerance glyph(s): ${JSON.stringify(droppedGlyphs.join(''))}`)
+        }
+      } catch {
+        /* surfaced by the geometry path's try/catch — don't double-warn */
+      }
+      return
+    case 'group':
+    case 'boolean':
+      s.children.forEach((c) => warnOperandDroppedGlyphs(c, tolFallback, warnings))
+      return
+    case 'symmetry':
+    case 'offset':
+    case 'extrude':
+      warnOperandDroppedGlyphs(s.child, tolFallback, warnings)
+      return
+    default:
+      return
+  }
+}
+
+/**
+ * Lower one outlineText node to a single evenodd PathShape of real glyph outlines (or null on
+ * empty/failure). The keystone of "type IS geometry": the glyph run is unioned into ONE clean
+ * MultiPolygon (the union heal in glyphRunToMultiPolygon), then converted to commands and wrapped
+ * via inheritPath (forcing evenodd so counters/holes render). Throw-safe like lowerBoolean/lowerOffset
+ * — a missing vendored font file makes opentype.loadSync throw → a warning + null (fail-loud, blocks
+ * the adopt gate), never a silent fallback to a system face.
+ */
+function lowerOutlineText(
+  node: Extract<Shape, { kind: 'outlineText' }>,
+  warnings: string[],
+): Shape | null {
+  const tol = node.flattenTol ?? FLATTEN_TOL
+  try {
+    const { mp, droppedGlyphs } = glyphRunToMultiPolygon(
+      node.content,
+      node.font,
+      node.at,
+      { fontSize: node.fontSize, weight: node.weight, anchor: node.anchor, tracking: node.tracking, kerning: node.kerning },
+      tol,
+    )
+    // A non-space glyph that vanished sub-tolerance is a DROPPED letter — surface it (a pushed warning
+    // blocks the adopt gate), never let the word silently lose characters.
+    if (droppedGlyphs.length > 0) {
+      warnings.push(`outlineText '${node.id ?? '<anon>'}' dropped sub-tolerance glyph(s): ${JSON.stringify(droppedGlyphs.join(''))}`)
+    }
+    const rings = multiPolygonToRings(mp)
+    const commands = ringsToCommands(rings)
+    if (commands.length === 0) {
+      warnings.push(`outlineText '${node.id ?? '<anon>'}' produced no geometry (empty content or unrenderable glyphs)`)
+      return null
+    }
+    return inheritPath(node, commands)
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : String(e)
+    warnings.push(`outlineText '${node.id ?? '<anon>'}' failed: ${msg}`)
+    return null
+  }
+}
+
 /** Lower one offset node to a single PathShape (or null on empty/failure). */
 function lowerOffset(
   node: Extract<Shape, { kind: 'offset' }>,
@@ -561,6 +649,9 @@ function lowerOffset(
   const tol = node.flattenTol ?? FLATTEN_TOL
   const join = node.join ?? 'round'
   try {
+    // Surface dropped glyphs for any outlineText in the offset's child subtree (the operand path is
+    // warning-free; a partial loss would otherwise be silent).
+    warnOperandDroppedGlyphs(node.child, tol, warnings)
     // Lower the child to a MultiPolygon, offset it, heal via self-union (both the
     // offset and the heal call may throw — covered by this single try/catch §3).
     const childMp = lowerToRings(node.child, tol)
@@ -639,6 +730,9 @@ function lowerExtrude(
 ): Shape | null {
   const tol = node.flattenTol ?? FLATTEN_TOL
   try {
+    // Surface dropped glyphs for any outlineText in the extruded child subtree (the operand path is
+    // warning-free; a partial loss would otherwise be silent).
+    warnOperandDroppedGlyphs(node.child, tol, warnings)
     const geo = extrudeGeometry(node.child, node.depth, node.angleDeg ?? EXTRUDE_DEFAULT_ANGLE, tol)
     if (geo.top.length === 0) {
       warnings.push(`extrude '${node.id ?? '<anon>'}' child contributed no geometry, unsupported in v1`)
@@ -832,6 +926,8 @@ export function applyConstruction(doc: Document, warnings: string[]): Document {
         return lowerBoolean(s, warnings)
       case 'offset':
         return lowerOffset(s, warnings)
+      case 'outlineText':
+        return lowerOutlineText(s, warnings)
       case 'extrude':
         return lowerExtrude(s, clone.palette ?? {}, clone.globalLight, warnings)
       case 'lens': {
@@ -1274,8 +1370,11 @@ export function bboxRadius(host: Shape): number {
       // (lens lowers to a group); kept for exhaustiveness + by-id measure.
       return host.radius
     case 'text':
+    case 'outlineText':
     case 'line':
-      // Not a conic host in v1 — a small default so the fan still renders if forced.
+      // Not a conic host in v1 — a small default so the fan still renders if forced. (bboxRadius runs
+      // pre-lowering & is font-FREE; outlineText lowers to a `path` before any conic pass, so this arm
+      // is dead for the lowered tree — kept for exhaustiveness. NOT font-derived by design.)
       return 0.1
   }
 }
@@ -1407,6 +1506,21 @@ function geometryOnly(s: Shape): Shape {
       return { kind: 'symmetry', symmetry: s.symmetry, child: geometryOnly(s.child), ...(s.includeOriginal != null ? { includeOriginal: s.includeOriginal } : {}) }
     case 'text':
       return { kind: 'text', at: s.at, content: s.content, fontSize: s.fontSize }
+    case 'outlineText':
+      // Keep every geometry-affecting field (font/weight/anchor/tracking/kerning/flattenTol all change
+      // the lowered outline); paint/transform are stripped like every other geometryOnly clone.
+      return {
+        kind: 'outlineText',
+        at: s.at,
+        content: s.content,
+        fontSize: s.fontSize,
+        font: s.font,
+        ...(s.weight != null ? { weight: s.weight } : {}),
+        ...(s.anchor != null ? { anchor: s.anchor } : {}),
+        ...(s.tracking != null ? { tracking: s.tracking } : {}),
+        ...(s.kerning != null ? { kerning: s.kerning } : {}),
+        ...(s.flattenTol != null ? { flattenTol: s.flattenTol } : {}),
+      }
     case 'boolean':
       return {
         kind: 'boolean',
@@ -2138,6 +2252,11 @@ function buildShapeEl(
       // Same as the other construction kinds: applyConstruction lowers every lens to a clipped,
       // magnify-scaled GROUP first. Reaching here means the pinned pass order was violated.
       throw new Error(`lens "${shape.id ?? '<anon>'}" reached buildShapeEl — applyConstruction must run first`)
+
+    case 'outlineText':
+      // Same as the other construction kinds: applyConstruction lowers every outlineText to a single
+      // evenodd `path` of glyph outlines first. Reaching here means the pinned pass order was violated.
+      throw new Error(`outlineText "${shape.id ?? '<anon>'}" reached buildShapeEl — applyConstruction must run first`)
   }
 }
 

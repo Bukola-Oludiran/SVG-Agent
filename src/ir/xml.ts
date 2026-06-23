@@ -24,6 +24,7 @@ import type {
   Group,
   Jitter,
   MaterialPreset,
+  OutlineTextShape,
   Paint,
   PathCmd,
   Shape,
@@ -45,6 +46,7 @@ const SHAPE_TAG: Record<Shape['kind'], string> = {
   polygon: 'Polygon',
   path: 'Path',
   text: 'Text',
+  outlineText: 'OutlineText',
   boolean: 'Boolean',
   offset: 'Offset',
   extrude: 'Extrude',
@@ -171,12 +173,13 @@ function baseAttrs(s: Shape): Record<string, string> {
   if (s.jitter?.peelCorner) a.jitterPeel = s.jitter.peelCorner
   if (s.snap) a.snap = s.snap
   if (s.snapTo) a.snapTo = s.snapTo
+  if (s.role) a.role = s.role
   return { ...a, ...transformAttrs(s.transform), ...paintAttrs(s.paint) }
 }
 function applyBase(
   at: Attrs,
-): Pick<Shape, 'id' | 'clip' | 'mask' | 'transform' | 'paint' | 'material' | 'elevation' | 'jitter' | 'snap' | 'snapTo'> {
-  const b: Pick<Shape, 'id' | 'clip' | 'mask' | 'transform' | 'paint' | 'material' | 'elevation' | 'jitter' | 'snap' | 'snapTo'> = {}
+): Pick<Shape, 'id' | 'clip' | 'mask' | 'transform' | 'paint' | 'material' | 'elevation' | 'jitter' | 'snap' | 'snapTo' | 'role'> {
+  const b: Pick<Shape, 'id' | 'clip' | 'mask' | 'transform' | 'paint' | 'material' | 'elevation' | 'jitter' | 'snap' | 'snapTo' | 'role'> = {}
   if (at.id != null) b.id = at.id
   if (at.clip != null) b.clip = at.clip
   if (at.mask != null) b.mask = at.mask
@@ -184,6 +187,7 @@ function applyBase(
   if (at.elevation != null) b.elevation = Number(at.elevation)
   if (at.snap != null) b.snap = at.snap
   if (at.snapTo != null) b.snapTo = at.snapTo as Shape['snapTo']
+  if (at.role != null) b.role = at.role as Shape['role']
   const j = parseJitter(at)
   if (j) b.jitter = j
   const t = parseTransform(at)
@@ -532,6 +536,20 @@ function emitShape(w: Writer, s: Shape): void {
         ...(s.anchor ? { anchor: s.anchor } : {}),
         ...base,
       }, s)
+    case 'outlineText':
+      // kerning defaults true → emit only the explicit `false` so round-trip stays minimal (mirrors lens).
+      return emitLeafShape(w, tag, {
+        at: v2(s.at),
+        content: s.content,
+        fontSize: num(s.fontSize),
+        font: s.font,
+        ...(s.weight != null ? { weight: s.weight } : {}),
+        ...(s.anchor ? { anchor: s.anchor } : {}),
+        ...(s.tracking != null ? { tracking: num(s.tracking) } : {}),
+        ...(s.kerning === false ? { kerning: 'false' } : {}),
+        ...(s.flattenTol != null ? { flattenTol: num(s.flattenTol) } : {}),
+        ...base,
+      }, s)
   }
 }
 function emitPathCmd(w: Writer, c: PathCmd): void {
@@ -863,6 +881,22 @@ function parseShape(node: PoNode): Shape {
         ...(at.fontFamily != null ? { fontFamily: at.fontFamily } : {}),
         ...(at.fontWeight != null ? { fontWeight: Number(at.fontWeight) } : {}),
         ...(at.anchor != null ? { anchor: at.anchor as 'start' | 'middle' | 'end' } : {}),
+      }
+    case 'outlineText':
+      // `font`/`weight` are validated downstream by the zod enum; the codec keeps them as the raw
+      // strings (a bad value fails the schema, never silently). kerning defaults true (omit when absent).
+      return {
+        kind,
+        ...base,
+        at: parseVec2(at.at),
+        content: at.content ?? '',
+        fontSize: Number(at.fontSize),
+        font: at.font as OutlineTextShape['font'],
+        ...(at.weight != null ? { weight: at.weight as OutlineTextShape['weight'] } : {}),
+        ...(at.anchor != null ? { anchor: at.anchor as 'start' | 'middle' | 'end' } : {}),
+        ...(at.tracking != null ? { tracking: Number(at.tracking) } : {}),
+        ...(at.kerning === 'false' ? { kerning: false } : {}),
+        ...(at.flattenTol != null ? { flattenTol: Number(at.flattenTol) } : {}),
       }
   }
 }

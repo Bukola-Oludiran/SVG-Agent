@@ -32,12 +32,14 @@ const polygonClipping = ((polygonClippingNs as { default?: typeof polygonClippin
   polygonClippingNs) as typeof polygonClippingNs
 const { difference, intersection, union, xor } = polygonClipping
 
-// ---- constants (deterministic; NEVER derived from doc.size) ---------------
-
-/** Curve flatten tolerance in normalized units (≈0.4px at 512). Fixed → fixed vertex count. */
-export const FLATTEN_TOL = 0.0015
-/** Hard ceiling on vertices emitted per single curve segment — a deterministic cap. */
-export const MAX_FLATTEN_VERTS = 256
+// ---- flatten kernel (extracted to ./flatten — a leaf both this module and type/glyphs.ts share) ----
+// Re-exported so every existing `from '../compile/booleans'` importer is byte-identical, while the
+// glyph engine imports the SAME flattener from ./flatten (no booleans ↔ glyphs cycle).
+import { flattenToRings } from './flatten'
+export { FLATTEN_TOL, MAX_FLATTEN_VERTS, flattenBezier, flattenToRings } from './flatten'
+// The glyph engine — outlineText lowers to a real glyph-outline MultiPolygon, composing through the
+// same ring pipeline as every construction shape. (booleans → glyphs → flatten; no cycle.)
+import { glyphRunToMultiPolygon } from '../type/glyphs'
 
 // ---- transform (mirror resolve.ts transformToMat, kept local) -------------
 
@@ -51,131 +53,6 @@ function transformToMat(t?: Shape['transform']): Mat {
     m = mul(m, scale(s.x, s.y))
   }
   return m
-}
-
-// ---- Bézier flattening ----------------------------------------------------
-
-const lerp = (a: Vec2, b: Vec2, u: number): Vec2 => ({
-  x: a.x + (b.x - a.x) * u,
-  y: a.y + (b.y - a.y) * u,
-})
-
-/** Perpendicular distance from point p to the infinite line through a→b. */
-function distToLine(p: Vec2, a: Vec2, b: Vec2): number {
-  const dx = b.x - a.x
-  const dy = b.y - a.y
-  const len = Math.hypot(dx, dy)
-  if (len < 1e-12) return Math.hypot(p.x - a.x, p.y - a.y)
-  return Math.abs(dy * (p.x - a.x) - dx * (p.y - a.y)) / len
-}
-
-/** Adaptive de Casteljau of one cubic; appends inner points (NOT p0/p3) to `out`. */
-function flattenCubic(
-  p0: Vec2,
-  c1: Vec2,
-  c2: Vec2,
-  p3: Vec2,
-  tol: number,
-  out: Vec2[],
-  depth: number,
-): void {
-  // Constant recursion cap → deterministic ceiling (≤ 2^MAX_DEPTH inner points).
-  const flat = distToLine(c1, p0, p3) <= tol && distToLine(c2, p0, p3) <= tol
-  if (flat || depth >= MAX_DEPTH || out.length >= MAX_FLATTEN_VERTS) return
-  const p01 = lerp(p0, c1, 0.5)
-  const p12 = lerp(c1, c2, 0.5)
-  const p23 = lerp(c2, p3, 0.5)
-  const p012 = lerp(p01, p12, 0.5)
-  const p123 = lerp(p12, p23, 0.5)
-  const mid = lerp(p012, p123, 0.5)
-  flattenCubic(p0, p01, p012, mid, tol, out, depth + 1)
-  out.push(mid)
-  flattenCubic(mid, p123, p23, p3, tol, out, depth + 1)
-}
-
-/** Adaptive flattening of one quadratic; appends inner points (NOT p0/p2) to `out`. */
-function flattenQuad(
-  p0: Vec2,
-  c: Vec2,
-  p2: Vec2,
-  tol: number,
-  out: Vec2[],
-  depth: number,
-): void {
-  const flat = distToLine(c, p0, p2) <= tol
-  if (flat || depth >= MAX_DEPTH || out.length >= MAX_FLATTEN_VERTS) return
-  const p01 = lerp(p0, c, 0.5)
-  const p12 = lerp(c, p2, 0.5)
-  const mid = lerp(p01, p12, 0.5)
-  flattenQuad(p0, p01, mid, tol, out, depth + 1)
-  out.push(mid)
-  flattenQuad(mid, p12, p2, tol, out, depth + 1)
-}
-
-// 2^8 = 256 inner points worst-case per segment — matches MAX_FLATTEN_VERTS.
-const MAX_DEPTH = 8
-
-/**
- * Flatten structured path commands into rings of `[x, y]` pairs.
- *   M → starts a new ring (the prior ring is closed and pushed)
- *   L → appends a vertex
- *   C/Q → adaptively flattened to line vertices (deterministic recursion cap)
- *   Z → closes the current ring
- * Returns one ring per subpath, each as `number[][]` in authoring (y-up) space.
- */
-export function flattenBezier(cmds: PathCmd[], tol: number): number[][] {
-  // Returns the FIRST subpath's vertices, matching the documented `number[][]`
-  // signature; full multi-subpath flattening is exposed via flattenToRings.
-  const rings = flattenToRings(cmds, tol)
-  return rings.length > 0 ? rings[0]! : []
-}
-
-/** Full multi-subpath flatten: one ring (`number[][]`) per M…Z subpath. */
-export function flattenToRings(cmds: PathCmd[], tol: number): number[][][] {
-  const rings: number[][][] = []
-  let cur: Vec2[] | null = null
-  const closeCur = () => {
-    if (cur && cur.length > 0) rings.push(cur.map((p) => [p.x, p.y]))
-    cur = null
-  }
-  let pen: Vec2 = { x: 0, y: 0 }
-  for (const cmd of cmds) {
-    switch (cmd.op) {
-      case 'M':
-        closeCur()
-        cur = [cmd.to]
-        pen = cmd.to
-        break
-      case 'L':
-        if (!cur) cur = [pen]
-        cur.push(cmd.to)
-        pen = cmd.to
-        break
-      case 'C': {
-        if (!cur) cur = [pen]
-        const inner: Vec2[] = []
-        flattenCubic(pen, cmd.c1, cmd.c2, cmd.to, tol, inner, 0)
-        for (const p of inner) cur.push(p)
-        cur.push(cmd.to)
-        pen = cmd.to
-        break
-      }
-      case 'Q': {
-        if (!cur) cur = [pen]
-        const inner: Vec2[] = []
-        flattenQuad(pen, cmd.c, cmd.to, tol, inner, 0)
-        for (const p of inner) cur.push(p)
-        cur.push(cmd.to)
-        pen = cmd.to
-        break
-      }
-      case 'Z':
-        closeCur()
-        break
-    }
-  }
-  closeCur()
-  return rings
 }
 
 // ---- shape → rings --------------------------------------------------------
@@ -318,9 +195,12 @@ function baseRings(shape: Shape, tol: number): number[][][] {
     case 'offset':
     case 'extrude':
     case 'lens':
-      // Containers/constructions are lowered by lowerToRings (recurse into
-      // children); shapeToRings handles only non-container leaves. (A lens used as a
-      // boolean operand contributes no geometry in v1 → a clear "no geometry" warning.)
+    case 'outlineText':
+      // Containers/constructions are lowered by lowerToRings (recurse into children); shapeToRings
+      // handles only non-container leaves. (A lens used as a boolean operand contributes no geometry
+      // in v1 → a clear "no geometry" warning.) outlineText is a leaf but its glyph run is a MULTI-
+      // polygon (one word = many disjoint letters), which a single-polygon baseRings can't carry — it
+      // is lowered to its full MultiPolygon in lowerToRingsUntransformed instead.
       return []
   }
 }
@@ -453,6 +333,18 @@ function lowerToRingsUntransformed(shape: Shape, tol: number): MultiPolygon {
       // footprint is the full sweep silhouette (S ∪ S+d ∪ all walls). The faux-3D
       // FACES are not geometry here — booleans over an extrude see its flat shadow.
       return extrudeGeometry(shape.child, shape.depth, shape.angleDeg ?? EXTRUDE_DEFAULT_ANGLE, shape.flattenTol ?? tol).footprint
+    case 'outlineText':
+      // outlineText as a boolean/offset/extrude operand: its glyph run is unioned into ONE clean
+      // MultiPolygon (the "union heal"), so cutting a letter by a bar / mirroring a monogram / extruding
+      // a wordmark all compose for free. droppedGlyphs is surfaced by the top-level lowerOutlineText
+      // (resolve.ts); the operand path relies on lowerBoolean's "operand contributed no geometry" warning.
+      return glyphRunToMultiPolygon(
+        shape.content,
+        shape.font,
+        shape.at,
+        { fontSize: shape.fontSize, weight: shape.weight, anchor: shape.anchor, tracking: shape.tracking, kerning: shape.kerning },
+        shape.flattenTol ?? tol,
+      ).mp
     default:
       // Non-container leaf: a single Polygon (outer + holes).
       return asMultiPolygon(baseRings(shape, tol))
