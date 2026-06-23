@@ -253,7 +253,8 @@ export interface ExtrudeShape extends Base {
 }
 // A case transform applied to a run's CONTENT at one shared point (resolve.casedContent), so the live
 // `<text>` draft and the lowered outline never disagree. `title` = capitalize each whitespace-delimited
-// word. (smallcaps is a later slice — it needs two-size run splitting.)
+// word. (Small caps is a separate two-size feature — `OutlineTextShape.smallcaps` — since it varies the
+// glyph SIZE per letter, not the codepoint.)
 export type TextCase = 'upper' | 'lower' | 'title'
 
 export interface TextShape extends Base {
@@ -295,6 +296,15 @@ export interface OutlineTextShape extends Base {
   /** Case transform applied to `content` BEFORE outlining (shared with `text` via casedContent), so a
    *  draft `<text>` and this outline cut the same letters. */
   case?: TextCase
+  /** Render cased lowercase letters as smaller uppercase glyphs (small caps). Pairs naturally with NO
+   *  `case` (it does the upcasing itself); use it for refined lockups. Default false. */
+  smallcaps?: boolean
+  /** Vertical baseline offset (normalized, +up). Straight: lifts the whole run; on a path: lifts each
+   *  glyph PERPENDICULAR to the spine (raise the badge text off the ring). Default 0. */
+  baselineShift?: number
+  /** Line height (normalized) for MULTI-LINE content (split on '\n'). Straight baseline only — on a path
+   *  newlines collapse to spaces. Unset on multi-line content ⇒ a default 1.2 × fontSize. */
+  leading?: number
   /** Type-on-a-path (S3): ride a spine curve instead of a straight baseline. Each glyph is placed at
    *  its arc-length along `commands` (normalized, y-up, same space as `at`) and rotated to the tangent;
    *  `startOffset` shifts the run's anchor along the arc-length. Glyphs past a spine end are dropped +
