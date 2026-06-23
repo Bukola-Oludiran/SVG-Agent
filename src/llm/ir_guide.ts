@@ -21,7 +21,8 @@ SHAPES (all coordinates normalized; shapes are positioned by their CENTER):
 - polygon:  { kind:"polygon", points:[{x,y}, ...] }   // filled
 - polyline: { kind:"polyline", points:[{x,y}, ...] }  // open
 - path:     { kind:"path", commands:[ {op:"M",to}, {op:"L",to}, {op:"C",c1,c2,to}, {op:"Q",c,to}, {op:"Z"} ] }
-- text:     { kind:"text", at:{x,y}, content, fontSize, fontWeight?, anchor? }  // fontSize is normalized (0.1 ≈ a tenth of canvas height)
+- text:     { kind:"text", at:{x,y}, content, fontSize, fontWeight?, anchor?, case?, tracking? }  // a LIVE <text> DRAFT (font-dependent); fontSize normalized (0.1 ≈ a tenth of canvas height); case "upper"|"lower"|"title"
+- outlineText: { kind:"outlineText", at:{x,y}, content, font, fontSize, case?, tracking?, anchor? }  // the brand name as REAL VECTOR GEOMETRY — see WORDMARK below (prefer this for any real wordmark)
 - group:    { kind:"group", children:[ ...shapes ] }   // can carry a transform/paint inherited by children
 
 SYMMETRY — DRAW ONCE, LET THE COMPILER REPLICATE (use this heavily, it is exact):
@@ -64,9 +65,10 @@ compute the resulting outline yourself.
        "subtract" (children[0] is the base; the rest are cut OUT of it — for holes/counters),
        "exclude" (the symmetric difference).
   OPERANDS MUST ENCLOSE AREA: a polyline operand is implicitly CLOSED and FILLED (treated
-  like a polygon) for booleans/offsets. line and text operands enclose no area and are
-  UNSUPPORTED in v1 — they contribute no geometry (a union silently drops them; an intersect
-  empties the whole result), so use a filled shape (circle/rect/polygon/path) for every operand.
+  like a polygon) for booleans/offsets. A line or a plain text operand encloses no area and is
+  UNSUPPORTED in v1 — it contributes no geometry (a union silently drops it; an intersect empties
+  the whole result). For LETTERS in a boolean/offset/extrude use outlineText (real geometry — see
+  WORDMARK below), NEVER plain text. Use a filled shape (circle/rect/polygon/path/outlineText) per operand.
   PAINT THE BOOLEAN, NOT ITS OPERANDS — the operands contribute geometry only; their own
   paint is ignored. Put fill/stroke on the boolean node itself. Example XML (a ring counter):
     <Boolean op="subtract" id="ring" fill="ink" fillRule="evenodd">
@@ -95,6 +97,25 @@ compute the resulting outline yourself.
     <Extrude depth="0.2" fill="accent" id="block">
       <Rect center="0 0" width="0.7" height="0.7" rx="0.08" />
     </Extrude>
+
+- OUTLINED TEXT / WORDMARK (type IS geometry) — set a brand name as REAL vector letter outlines
+  instead of a live <text>. The letters become ordinary geometry, so they COMPOSE like any shape:
+  cut a letter out of a badge, extrude a monogram, mirror an initial, fuse letters into the mark.
+  And the output is font-INDEPENDENT — it renders identically everywhere with NO font installed.
+    { kind:"outlineText", at:{x,y}, content:"AKILI", font:"grotesk", fontSize:0.16,
+      case?:"upper"|"lower"|"title", tracking?:0.02, anchor?:"start"|"middle"|"end", kerning?:true }
+  font is a CLOSED set — "grotesk" (Inter), "serif" (Source Serif 4), "mono" (JetBrains Mono),
+  "display" (Big Shoulders, tall/condensed). case transforms the letters (use case="upper" for an
+  all-caps wordmark — do NOT type the caps yourself); tracking adds letter-spacing; kerning is on by
+  default. It lowers to ONE filled path, so PAINT THE outlineText NODE itself, and — unlike plain
+  text — it is a VALID boolean/offset/extrude/symmetry operand. Examples:
+    <OutlineText content="akili" font="grotesk" fontSize="0.16" case="upper" anchor="middle" fill="ink" />
+    <Extrude depth="0.1" fill="accent"><OutlineText content="GO" font="display" fontSize="0.4" anchor="middle" /></Extrude>
+    <Boolean op="subtract" fill="ink" fillRule="evenodd">      // letters KNOCKED OUT of a badge
+      <Rect center="0 0" width="0.9" height="0.42" rx="0.06" />
+      <OutlineText content="CO" font="grotesk" fontSize="0.3" anchor="middle" />
+    </Boolean>
+  PREFER outlineText for any real wordmark or lockup; use plain text only for a throwaway label.
 
 - LENS (a magnifying loupe over a detail) — a construction shape that wraps children and renders a
   CRISP VECTOR magnification of them inside a disc (true re-scaled geometry, not a raster zoom), with an
@@ -147,4 +168,5 @@ RULES:
 - Build with primitives + symmetry. Prefer circle/rect/polygon/ellipse over freehand paths.
 - Give every meaningful shape a short, stable "id" (e.g. "moon", "ray", "wordmark") so it can be refined later.
 - Keep it simple: a strong logo is usually 2–6 shapes plus optional symmetry and a wordmark.
+- For a wordmark, use outlineText (not text) — it composes, extrudes, and ships font-independently.
 - Use the palette: define 2–4 named colors and reference them, so dark/light variants are mechanical.`

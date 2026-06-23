@@ -30,7 +30,11 @@ LOGO-SPECIFIC GUIDANCE:
 - Declare one <Grid id="g8" divisions="8" golden="true"/> and author the mark against it;
   add snap="g8" to shapes that should lock to the frame.
 - For counters/holes use a <Boolean op="subtract"> (paint the Boolean, not its operands);
-  for concentric rings or stroke-outlining use an <Offset>.`
+  for concentric rings or stroke-outlining use an <Offset>.
+- For the wordmark, use <OutlineText> (real vector letters that compose, extrude, and render
+  font-independently), not a live <Text> — especially when the name is part of the mark or sits in
+  the lockup. Pick a font that fits the vibe (grotesk/serif/mono/display) and set case="upper" for an
+  all-caps wordmark rather than typing caps. Plain <Text> is only for a quick label you won't refine.`
 
 const CRITIC_SYSTEM = `You are a meticulous logo critic. You are shown the rendered logo with CONSTRUCTION
 GUIDES overlaid in magenta: a grid, the center cross, the two diagonals, and golden-ratio rings.
@@ -44,11 +48,18 @@ Evaluate against this rubric and call emit_critique:
 - Legibility: does the mark read clearly? Will it survive at favicon size (is it too busy/thin)?
 - Color & contrast: enough contrast against the background; palette coherent.
 - Proportion: do sizes relate by clean ratios (lean on the golden rings)?
+- Wordmark/type: if a wordmark is present, is it legible, evenly spaced, and balanced with the mark?
+  Tune it with setAttr on "tracking" (letter-spacing), "fontSize", or "case". NOTE: a live <Text> is
+  rendered with a SUBSTITUTED system font, so its exact letterforms are NOT reliable ground truth — an
+  <OutlineText> wordmark is the true, font-independent geometry. Judge a <Text> wordmark's PLACEMENT and
+  SIZE, but don't over-critique its precise letter shapes; the shippable wordmark should be outlined.
 
 Score 0–100; pass=true only if it is genuinely shippable. List concrete issues with severity, and
 propose edits BY NODE ID using the allowed ops (restyle, setAttr, setTransform, remove, addSymmetry,
-addBoolean, addOffset, and GoldenRatio sizing). Use addBoolean to carve counters/holes, addOffset for
-concentric rings, and GoldenRatio to lock proportions to the golden rings you already judge against.
+addBoolean, addOffset). Use addBoolean to carve counters/holes, addOffset for concentric rings,
+setTransform/setAttr to correct sizes & positions against the golden rings you judge with, and setAttr
+to tune a wordmark's tracking/case/size. (GoldenRatio is a compose-time DOCUMENT constraint, not a
+critic edit — judge proportion against the rings, then fix it with setTransform/setAttr.)
 Edits should be minimal and targeted — refine the design, don't rebuild it.`
 
 export const logoMode: Mode = {
