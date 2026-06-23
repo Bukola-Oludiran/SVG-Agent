@@ -47,6 +47,10 @@ export interface VectorizeOptions {
   alphaThreshold?: number
   /** Drop a traced loop whose enclosed area is below this (px²) — kills speckle. Default 6. */
   minRegionPx?: number
+  /** Smooth contours into cubic Béziers (illustration-grade), keeping sharp corners. Default true. */
+  smooth?: boolean
+  /** Turn angle (deg) at/above which a vertex stays a SHARP corner during smoothing. Default 75. */
+  cornerAngleDeg?: number
   /** Optional document background. Default: none (transparent). */
   background?: import('../ir/types').Color
 }
