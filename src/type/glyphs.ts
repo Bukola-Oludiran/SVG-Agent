@@ -16,7 +16,7 @@ import { dirname, join } from 'node:path'
 import * as pcNs from 'polygon-clipping'
 import type { MultiPolygon } from 'polygon-clipping'
 import { flattenToRings, FLATTEN_TOL } from '../compile/flatten'
-import type { PathCmd, Vec2 } from '../ir/types'
+import type { OutlineTextShape, PathCmd, Vec2 } from '../ir/types'
 import { FONTS, type FontName, type FontWeight } from './fonts/manifest'
 
 // ── opentype.js binding (minimal surface; import-shape unwrap like booleans.ts does for pc) ──
@@ -62,12 +62,26 @@ export function loadFont(name: FontName, weight: FontWeight = 'regular'): OtFont
   return font
 }
 
+/** Small-caps reduction: lowercase letters render as uppercase glyphs scaled to this fraction of the
+ *  cap height. A fixed constant (not authored) keeps the schema lean + the output deterministic. */
+export const SMALLCAPS_SCALE = 0.78
+/** Default line height (× fontSize) for multi-line content when `leading` is unset. */
+export const DEFAULT_LEADING_RATIO = 1.2
+
 export interface GlyphRunOpts {
   fontSize: number // normalized em height
   weight?: FontWeight
   anchor?: 'start' | 'middle' | 'end'
   tracking?: number // extra advance between glyphs, normalized
   kerning?: boolean // default true
+  /** Vertical baseline offset (normalized, +up). Straight: shifts the whole run; on-path: shifts each
+   *  glyph PERPENDICULAR to the spine (lift the badge text off the ring). Default 0 (byte-identical). */
+  baselineShift?: number
+  /** Line height (normalized) for multi-line content split on '\n'. Straight baseline only (on a path
+   *  newlines collapse to spaces). Unset + multi-line ⇒ DEFAULT_LEADING_RATIO × fontSize. */
+  leading?: number
+  /** Render cased lowercase letters as smaller uppercase glyphs (SMALLCAPS_SCALE). Default false. */
+  smallcaps?: boolean
   /** Type-on-a-path (S3): ride a spine curve instead of a straight baseline. `commands` is the spine
    *  (normalized, y-up, same space as `at`); `startOffset` shifts the run's anchor point along its
    *  arc-length. A glyph whose anchor falls past either spine end is dropped + reported.
@@ -75,6 +89,23 @@ export interface GlyphRunOpts {
    *  the `'outside'` run point-reflected 180° about its on-spine anchor — letters keep reading order but
    *  face inward, so a label on the bottom arc of a ring reads upright instead of upside down. */
   onPath?: { commands: PathCmd[]; startOffset?: number; side?: 'outside' | 'inside' }
+}
+
+/** Map an `outlineText` IR node to the glyph-run options — the SINGLE place the shape's typographic
+ *  fields become run opts, shared by the top-level lowering, the boolean-operand path, and the dropped-
+ *  glyph diagnostic scan (so they can never disagree on which fields drive the geometry). */
+export function glyphRunOptsOf(s: OutlineTextShape): GlyphRunOpts {
+  return {
+    fontSize: s.fontSize,
+    weight: s.weight,
+    anchor: s.anchor,
+    tracking: s.tracking,
+    kerning: s.kerning,
+    smallcaps: s.smallcaps,
+    baselineShift: s.baselineShift,
+    leading: s.leading,
+    onPath: s.onPath,
+  }
 }
 
 export interface PlacedGlyph {
@@ -100,20 +131,37 @@ function glyphToPathCmds(cmds: OtCmd[], scale: number, penX: number): PathCmd[] 
   return out
 }
 
-/** Lay out a run on a straight baseline (y=0), applying kerning + tracking to the advance. */
+/** A cased lowercase letter (has a distinct uppercase) — the chars small-caps shrinks. */
+function isLowerLetter(ch: string): boolean {
+  return ch !== ch.toUpperCase() && ch === ch.toLowerCase()
+}
+
+/** Lay out a run on a straight baseline (y=0), applying kerning + tracking to the advance. With
+ *  `smallcaps`, a cased lowercase char is substituted by its uppercase glyph at SMALLCAPS_SCALE — both
+ *  its outline and its advance shrink, so the run stays correctly spaced. (smallcaps off ⇒ byte-identical:
+ *  isLowerLetter is never consulted and gScale === scale for every glyph.) */
 export function layoutRun(content: string, name: FontName, opts: GlyphRunOpts): PlacedGlyph[] {
   const font = loadFont(name, opts.weight)
   const scale = opts.fontSize / font.unitsPerEm
   const tracking = opts.tracking ?? 0
   const kern = opts.kerning ?? true
+  const smallcaps = opts.smallcaps ?? false
   const placed: PlacedGlyph[] = []
   let penX = 0
   let prev: OtGlyph | null = null
   for (const ch of [...content]) {
-    const g = font.charToGlyph(ch)
-    if (prev && kern) penX += font.getKerningValue(prev, g) * scale
-    placed.push({ char: ch, originX: penX, advance: g.advanceWidth * scale, cmds: glyphToPathCmds(g.path.commands, scale, penX) })
-    penX += g.advanceWidth * scale + tracking
+    // Small-caps substitutes a SINGLE-codepoint uppercase (e.g. 'a'→'A'). A multi-char uppercase
+    // (German ß→'SS', etc.) can't be one glyph — render the original char unscaled rather than silently
+    // dropping the second codepoint (charToGlyph looks up only the first char of the string).
+    const up = ch.toUpperCase()
+    const small = smallcaps && isLowerLetter(ch) && up.length === 1
+    const g = font.charToGlyph(small ? up : ch)
+    const gScale = small ? scale * SMALLCAPS_SCALE : scale
+    // Kern at the CURRENT glyph's scale so the gap before a shrunken small-cap shrinks with it (no-op
+    // when smallcaps is off: gScale === scale for every glyph, so spacing is byte-identical).
+    if (prev && kern) penX += font.getKerningValue(prev, g) * gScale
+    placed.push({ char: ch, originX: penX, advance: g.advanceWidth * gScale, cmds: glyphToPathCmds(g.path.commands, gScale, penX) })
+    penX += g.advanceWidth * gScale + tracking
     prev = g
   }
   return placed
@@ -252,6 +300,7 @@ function placeOnPath(placed: PlacedGlyph[], at: Vec2, opts: GlyphRunOpts, tol: n
   // glyphs stay ON the spine but face inward (the badge-bottom label reads upright). The arc span is
   // unchanged, so off-path detection is identical either way.
   const flip = op.side === 'inside'
+  const bShift = opts.baselineShift ?? 0 // raises glyphs PERPENDICULAR to the spine (along glyph-up)
   const allRings: number[][][] = []
   const dropped: string[] = []
   const offPath: string[] = []
@@ -268,7 +317,7 @@ function placeOnPath(placed: PlacedGlyph[], at: Vec2, opts: GlyphRunOpts, tol: n
     const rings = flattenToRings(g.cmds, tol)
       .filter((r) => r.length >= 3)
       .map((r) => r.map(([x, y]) => {
-        const vx = x! - mid, vy = y! // recenter about the glyph's baseline midpoint, then rotate to tangent
+        const vx = x! - mid, vy = y! + bShift // recenter about the midpoint (+ baseline shift), then rotate to tangent
         return [at.x + hit.x + vx * ca - vy * sa, at.y + hit.y + vx * sa + vy * ca]
       }))
     if (rings.length === 0) {
@@ -280,25 +329,48 @@ function placeOnPath(placed: PlacedGlyph[], at: Vec2, opts: GlyphRunOpts, tol: n
   return { mp: healRings(allRings), droppedGlyphs: dropped, offPathGlyphs: offPath }
 }
 
-/** The keystone: a string → ONE clean unioned MultiPolygon in y-up space. Straight baseline anchored at
- *  `at`, OR — when `opts.onPath` is set — riding the spine curve (each glyph tangent-rotated). */
-export function glyphRunToMultiPolygon(content: string, name: FontName, at: Vec2, opts: GlyphRunOpts, tol: number = FLATTEN_TOL): GlyphRunResult {
-  const placed = layoutRun(content, name, opts)
-  if (opts.onPath) return placeOnPath(placed, at, opts, tol)
+/** Lay out ONE straight line at baseline `baselineY`, anchor-aligned, → its glyph rings (+ dropped). */
+function straightLineRings(line: string, name: FontName, at: Vec2, opts: GlyphRunOpts, baselineY: number, tol: number): { rings: number[][][]; dropped: string[] } {
+  const placed = layoutRun(line, name, opts)
   const dx = at.x + anchorShift(opts.anchor, runWidth(placed))
-  const dy = at.y
-  const allRings: number[][][] = []
+  const rings: number[][][] = []
   const dropped: string[] = []
   for (const g of placed) {
     if (g.char.trim() === '') continue // whitespace advances, no geometry
-    const rings = flattenToRings(g.cmds, tol)
+    const gr = flattenToRings(g.cmds, tol)
       .filter((r) => r.length >= 3)
-      .map((r) => r.map(([x, y]) => [x! + dx, y! + dy]))
-    if (rings.length === 0) {
+      .map((r) => r.map(([x, y]) => [x! + dx, y! + baselineY]))
+    if (gr.length === 0) {
       dropped.push(g.char) // a non-space glyph vanished sub-tolerance — caller must warn, not silently drop
       continue
     }
-    allRings.push(...rings)
+    rings.push(...gr)
   }
+  return { rings, dropped }
+}
+
+/** The keystone: a string → ONE clean unioned MultiPolygon in y-up space. Straight baseline anchored at
+ *  `at` (multi-line via '\n' + `leading`, baseline-shifted by `baselineShift`), OR — when `opts.onPath`
+ *  is set — riding the spine curve (single line; each glyph tangent-rotated). */
+export function glyphRunToMultiPolygon(content: string, name: FontName, at: Vec2, opts: GlyphRunOpts, tol: number = FLATTEN_TOL): GlyphRunResult {
+  if (opts.onPath) {
+    // Type-on-a-path is inherently one line: collapse any newlines to spaces (no per-line stacking).
+    return placeOnPath(layoutRun(content.replace(/\n/g, ' '), name, opts), at, opts, tol)
+  }
+  const shift = opts.baselineShift ?? 0
+  const lines = content.split('\n')
+  // A trailing newline ("X\n" → ['X','']) must NOT add a phantom blank line that silently grows the
+  // run's height (and a clip/mask box) by one `leading`. Interior blanks (intentional spacing) are kept.
+  while (lines.length > 1 && lines[lines.length - 1] === '') lines.pop()
+  // First line at the baseline; each subsequent line one `leading` lower (y-up ⇒ −). leading only
+  // matters when there's >1 line, so a single line stays at `at.y + shift` regardless of `leading`.
+  const leading = lines.length > 1 ? (opts.leading ?? opts.fontSize * DEFAULT_LEADING_RATIO) : 0
+  const allRings: number[][][] = []
+  const dropped: string[] = []
+  lines.forEach((line, i) => {
+    const { rings, dropped: d } = straightLineRings(line, name, at, opts, at.y + shift - i * leading, tol)
+    allRings.push(...rings)
+    dropped.push(...d)
+  })
   return { mp: healRings(allRings), droppedGlyphs: dropped, offPathGlyphs: [] }
 }

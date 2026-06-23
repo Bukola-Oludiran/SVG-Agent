@@ -107,8 +107,13 @@ compute the resulting outline yourself.
   font is a CLOSED set — "grotesk" (Inter), "serif" (Source Serif 4), "mono" (JetBrains Mono),
   "display" (Big Shoulders, tall/condensed). case transforms the letters (use case="upper" for an
   all-caps wordmark — do NOT type the caps yourself); tracking adds letter-spacing; kerning is on by
-  default. It lowers to ONE filled path, so PAINT THE outlineText NODE itself, and — unlike plain
-  text — it is a VALID boolean/offset/extrude/symmetry operand. Examples:
+  default. More typography: smallcaps="true" renders lowercase as smaller caps (a refined lockup — pair
+  with NO case); baselineShift raises/lowers the run (normalized, +up); for a STACKED multi-line
+  lockup put "\n" in content and set leading (line height, normalized). It lowers to ONE filled path, so
+  PAINT THE outlineText NODE itself, and — unlike plain text — it is a VALID boolean/offset/extrude/
+  symmetry operand. Examples:
+    <OutlineText content="acme labs" font="serif" fontSize="0.14" smallcaps="true" anchor="middle" fill="ink" />
+    <OutlineText content="NORTH\nSTAR" font="display" fontSize="0.2" leading="0.22" anchor="middle" fill="ink" />
     <OutlineText content="akili" font="grotesk" fontSize="0.16" case="upper" anchor="middle" fill="ink" />
     <Extrude depth="0.1" fill="accent"><OutlineText content="GO" font="display" fontSize="0.4" anchor="middle" /></Extrude>
     <Boolean op="subtract" fill="ink" fillRule="evenodd">      // letters KNOCKED OUT of a badge

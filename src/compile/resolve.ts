@@ -48,7 +48,7 @@ import { EXTRUDE_DEFAULT_ANGLE, FLATTEN_TOL, extrudeGeometry, foldBoolean, lower
 import { commandsToD } from './path'
 import { hashId, mulberry32 } from './prng'
 import { lensPreset } from '../ir/lens-presets'
-import { glyphRunToMultiPolygon, casedContent } from '../type/glyphs'
+import { glyphRunToMultiPolygon, glyphRunOptsOf, casedContent } from '../type/glyphs'
 import type { ResolvedDoc, SvgEl } from './svg'
 
 const identityConv = (p: Vec2): Vec2 => p
@@ -577,7 +577,7 @@ function warnOperandDroppedGlyphs(s: Shape, tolFallback: number, warnings: strin
           casedContent(s.content, s.case),
           s.font,
           s.at,
-          { fontSize: s.fontSize, weight: s.weight, anchor: s.anchor, tracking: s.tracking, kerning: s.kerning, onPath: s.onPath },
+          glyphRunOptsOf(s),
           s.flattenTol ?? tolFallback,
         )
         if (droppedGlyphs.length > 0) {
@@ -625,7 +625,7 @@ function lowerOutlineText(
       casedContent(node.content, node.case),
       node.font,
       node.at,
-      { fontSize: node.fontSize, weight: node.weight, anchor: node.anchor, tracking: node.tracking, kerning: node.kerning, onPath: node.onPath },
+      glyphRunOptsOf(node),
       tol,
     )
     // A non-space glyph that vanished sub-tolerance is a DROPPED letter — surface it (a pushed warning
@@ -1535,6 +1535,9 @@ function geometryOnly(s: Shape): Shape {
         ...(s.tracking != null ? { tracking: s.tracking } : {}),
         ...(s.kerning != null ? { kerning: s.kerning } : {}),
         ...(s.case != null ? { case: s.case } : {}),
+        ...(s.smallcaps != null ? { smallcaps: s.smallcaps } : {}),
+        ...(s.baselineShift != null ? { baselineShift: s.baselineShift } : {}),
+        ...(s.leading != null ? { leading: s.leading } : {}),
         ...(s.onPath != null ? { onPath: s.onPath } : {}),
         ...(s.flattenTol != null ? { flattenTol: s.flattenTol } : {}),
       }

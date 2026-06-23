@@ -551,6 +551,9 @@ function emitShape(w: Writer, s: Shape): void {
         ...(s.tracking != null ? { tracking: num(s.tracking) } : {}),
         ...(s.kerning === false ? { kerning: 'false' } : {}),
         ...(s.case ? { case: s.case } : {}),
+        ...(s.smallcaps === true ? { smallcaps: 'true' } : {}),
+        ...(s.baselineShift != null ? { baselineShift: num(s.baselineShift) } : {}),
+        ...(s.leading != null ? { leading: num(s.leading) } : {}),
         ...(s.flattenTol != null ? { flattenTol: num(s.flattenTol) } : {}),
         ...base,
       }
@@ -927,6 +930,9 @@ function parseShape(node: PoNode): Shape {
         ...(at.tracking != null ? { tracking: Number(at.tracking) } : {}),
         ...(at.kerning === 'false' ? { kerning: false } : {}),
         ...(at.case != null ? { case: at.case as TextCase } : {}),
+        ...(at.smallcaps === 'true' ? { smallcaps: true } : {}),
+        ...(at.baselineShift != null ? { baselineShift: Number(at.baselineShift) } : {}),
+        ...(at.leading != null ? { leading: Number(at.leading) } : {}),
         ...(onPath ? { onPath } : {}),
         ...(at.flattenTol != null ? { flattenTol: Number(at.flattenTol) } : {}),
       }
