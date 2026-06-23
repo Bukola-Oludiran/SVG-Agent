@@ -573,15 +573,21 @@ function warnOperandDroppedGlyphs(s: Shape, tolFallback: number, warnings: strin
   switch (s.kind) {
     case 'outlineText':
       try {
-        const { droppedGlyphs } = glyphRunToMultiPolygon(
+        const { droppedGlyphs, offPathGlyphs } = glyphRunToMultiPolygon(
           casedContent(s.content, s.case),
           s.font,
           s.at,
-          { fontSize: s.fontSize, weight: s.weight, anchor: s.anchor, tracking: s.tracking, kerning: s.kerning },
+          { fontSize: s.fontSize, weight: s.weight, anchor: s.anchor, tracking: s.tracking, kerning: s.kerning, onPath: s.onPath },
           s.flattenTol ?? tolFallback,
         )
         if (droppedGlyphs.length > 0) {
           warnings.push(`outlineText '${s.id ?? '<anon>'}' dropped sub-tolerance glyph(s): ${JSON.stringify(droppedGlyphs.join(''))}`)
+        }
+        if (offPathGlyphs.length > 0) {
+          warnings.push(`outlineText '${s.id ?? '<anon>'}' has glyph(s) past the path ends: ${JSON.stringify(offPathGlyphs.join(''))} (raise startOffset or lengthen the path)`)
+        }
+        if (s.onPath && s.onPath.commands.filter((c) => c.op === 'M').length > 1) {
+          warnings.push(`outlineText '${s.id ?? '<anon>'}' onPath spine has multiple subpaths — only the first is used`)
         }
       } catch {
         /* surfaced by the geometry path's try/catch — don't double-warn */
@@ -615,17 +621,25 @@ function lowerOutlineText(
 ): Shape | null {
   const tol = node.flattenTol ?? FLATTEN_TOL
   try {
-    const { mp, droppedGlyphs } = glyphRunToMultiPolygon(
+    const { mp, droppedGlyphs, offPathGlyphs } = glyphRunToMultiPolygon(
       casedContent(node.content, node.case),
       node.font,
       node.at,
-      { fontSize: node.fontSize, weight: node.weight, anchor: node.anchor, tracking: node.tracking, kerning: node.kerning },
+      { fontSize: node.fontSize, weight: node.weight, anchor: node.anchor, tracking: node.tracking, kerning: node.kerning, onPath: node.onPath },
       tol,
     )
     // A non-space glyph that vanished sub-tolerance is a DROPPED letter — surface it (a pushed warning
     // blocks the adopt gate), never let the word silently lose characters.
     if (droppedGlyphs.length > 0) {
       warnings.push(`outlineText '${node.id ?? '<anon>'}' dropped sub-tolerance glyph(s): ${JSON.stringify(droppedGlyphs.join(''))}`)
+    }
+    // A glyph whose on-path anchor ran past a spine end is silently missing — surface it too.
+    if (offPathGlyphs.length > 0) {
+      warnings.push(`outlineText '${node.id ?? '<anon>'}' has glyph(s) past the path ends: ${JSON.stringify(offPathGlyphs.join(''))} (raise startOffset or lengthen the path)`)
+    }
+    // The glyph engine rides only the FIRST spine subpath — surface a multi-M spine, never silently truncate.
+    if (node.onPath && node.onPath.commands.filter((c) => c.op === 'M').length > 1) {
+      warnings.push(`outlineText '${node.id ?? '<anon>'}' onPath spine has multiple subpaths — only the first is used`)
     }
     const rings = multiPolygonToRings(mp)
     const commands = ringsToCommands(rings)
@@ -1521,6 +1535,7 @@ function geometryOnly(s: Shape): Shape {
         ...(s.tracking != null ? { tracking: s.tracking } : {}),
         ...(s.kerning != null ? { kerning: s.kerning } : {}),
         ...(s.case != null ? { case: s.case } : {}),
+        ...(s.onPath != null ? { onPath: s.onPath } : {}),
         ...(s.flattenTol != null ? { flattenTol: s.flattenTol } : {}),
       }
     case 'boolean':

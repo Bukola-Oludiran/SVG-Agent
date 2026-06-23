@@ -68,6 +68,10 @@ export interface GlyphRunOpts {
   anchor?: 'start' | 'middle' | 'end'
   tracking?: number // extra advance between glyphs, normalized
   kerning?: boolean // default true
+  /** Type-on-a-path (S3): ride a spine curve instead of a straight baseline. `commands` is the spine
+   *  (normalized, y-up, same space as `at`); `startOffset` shifts the run's anchor point along its
+   *  arc-length. A glyph whose anchor falls past either spine end is dropped + reported. */
+  onPath?: { commands: PathCmd[]; startOffset?: number }
 }
 
 export interface PlacedGlyph {
@@ -187,11 +191,89 @@ export interface GlyphRunResult {
   mp: MultiPolygon
   /** Non-whitespace chars that produced no contours (sub-tolerance) — the lowering layer warns. */
   droppedGlyphs: string[]
+  /** Non-whitespace chars whose on-path anchor fell BEYOND the spine ends (onPath only) — warned. */
+  offPathGlyphs: string[]
 }
 
-/** The keystone: a string → ONE clean unioned MultiPolygon in y-up space, anchored at `at`. */
+/** UNION heal: per-glyph polygons merged into ONE clean MultiPolygon so overlapping/kerned glyphs +
+ *  diacritics don't cancel under even-odd. polygon-clipping normalizes winding + nesting on output. */
+function healRings(allRings: number[][][]): MultiPolygon {
+  const geoms = buildPolygons(allRings).map((p) => [p] as MultiPolygon)
+  return geoms.length === 0 ? [] : geoms.length === 1 ? union(geoms[0]!) : union(geoms[0]!, ...geoms.slice(1))
+}
+
+// ── type-on-a-path (S3): place each glyph at its arc-length along a spine, rotated to the tangent ──
+// y-up throughout; angles are RADIANS (atan2/cos/sin) — never the IR's degree `rotate`. The single
+// npMatrix flip at serialize time handles screen orientation, exactly like the straight-baseline path.
+
+/** Flatten the spine's FIRST subpath to a polyline + cumulative arc-lengths. */
+function spinePolyline(commands: PathCmd[], tol: number): { pts: number[][]; cum: number[]; total: number } {
+  const pts = flattenToRings(commands, tol)[0] ?? []
+  const cum = [0]
+  for (let i = 1; i < pts.length; i++) {
+    cum.push(cum[i - 1]! + Math.hypot(pts[i]![0]! - pts[i - 1]![0]!, pts[i]![1]! - pts[i - 1]![1]!))
+  }
+  return { pts, cum, total: cum.length > 1 ? cum[cum.length - 1]! : 0 }
+}
+
+/** Point + tangent ANGLE (radians) at arc-length s; null if s is off the spine or the spine is degenerate. */
+function pointAndTangentAt(pts: number[][], cum: number[], total: number, s: number): { x: number; y: number; angle: number } | null {
+  if (!Number.isFinite(s) || pts.length < 2 || total <= 0 || s < 0 || s > total) return null
+  let i = 1
+  while (i < pts.length - 1 && cum[i]! < s) i++
+  const a = pts[i - 1]!, b = pts[i]!
+  const segLen = cum[i]! - cum[i - 1]!
+  const t = segLen > 1e-12 ? (s - cum[i - 1]!) / segLen : 0
+  const x = a[0]! + (b[0]! - a[0]!) * t
+  const y = a[1]! + (b[1]! - a[1]!) * t
+  const angle = Math.atan2(b[1]! - a[1]!, b[0]! - a[0]!)
+  return Number.isFinite(x) && Number.isFinite(y) && Number.isFinite(angle) ? { x, y, angle } : null
+}
+
+/** Place glyphs along a spine: each anchored at its advance-midpoint to an arc-length position,
+ *  recentered about that midpoint, rotated to the tangent, then translated to the curve point (+ `at`).
+ *  A glyph whose anchor falls past either spine end is dropped + reported in offPathGlyphs. */
+function placeOnPath(placed: PlacedGlyph[], at: Vec2, opts: GlyphRunOpts, tol: number): GlyphRunResult {
+  const op = opts.onPath!
+  const { pts, cum, total } = spinePolyline(op.commands, tol)
+  // The reference arc-length follows the anchor so an un-offset run sits sensibly ON the spine:
+  // start→spine start, middle→spine MIDPOINT, end→spine end. (Without this, anchor='middle' would
+  // center the run at arc-length 0 and drop its whole left half off the START.) An explicit
+  // startOffset overrides the anchor default; anchorShift then aligns the run about that reference.
+  const ref = op.startOffset ?? (opts.anchor === 'middle' ? total / 2 : opts.anchor === 'end' ? total : 0)
+  const startArc = ref + anchorShift(opts.anchor, runWidth(placed))
+  const allRings: number[][][] = []
+  const dropped: string[] = []
+  const offPath: string[] = []
+  for (const g of placed) {
+    if (g.char.trim() === '') continue
+    const mid = g.originX + g.advance / 2
+    const hit = pointAndTangentAt(pts, cum, total, startArc + mid)
+    if (!hit) {
+      offPath.push(g.char) // anchor ran past a spine end — surfaced, never silently misplaced
+      continue
+    }
+    const ca = Math.cos(hit.angle), sa = Math.sin(hit.angle)
+    const rings = flattenToRings(g.cmds, tol)
+      .filter((r) => r.length >= 3)
+      .map((r) => r.map(([x, y]) => {
+        const vx = x! - mid, vy = y! // recenter about the glyph's baseline midpoint, then rotate to tangent
+        return [at.x + hit.x + vx * ca - vy * sa, at.y + hit.y + vx * sa + vy * ca]
+      }))
+    if (rings.length === 0) {
+      dropped.push(g.char)
+      continue
+    }
+    allRings.push(...rings)
+  }
+  return { mp: healRings(allRings), droppedGlyphs: dropped, offPathGlyphs: offPath }
+}
+
+/** The keystone: a string → ONE clean unioned MultiPolygon in y-up space. Straight baseline anchored at
+ *  `at`, OR — when `opts.onPath` is set — riding the spine curve (each glyph tangent-rotated). */
 export function glyphRunToMultiPolygon(content: string, name: FontName, at: Vec2, opts: GlyphRunOpts, tol: number = FLATTEN_TOL): GlyphRunResult {
   const placed = layoutRun(content, name, opts)
+  if (opts.onPath) return placeOnPath(placed, at, opts, tol)
   const dx = at.x + anchorShift(opts.anchor, runWidth(placed))
   const dy = at.y
   const allRings: number[][][] = []
@@ -207,10 +289,5 @@ export function glyphRunToMultiPolygon(content: string, name: FontName, at: Vec2
     }
     allRings.push(...rings)
   }
-  const polys = buildPolygons(allRings)
-  const geoms = polys.map((p) => [p] as MultiPolygon)
-  // UNION heal: overlapping/kerned glyphs + diacritics merge into one clean MultiPolygon so they
-  // don't cancel under even-odd. polygon-clipping normalizes winding + nesting on output.
-  const mp = geoms.length === 0 ? [] : geoms.length === 1 ? union(geoms[0]!) : union(geoms[0]!, ...geoms.slice(1))
-  return { mp, droppedGlyphs: dropped }
+  return { mp: healRings(allRings), droppedGlyphs: dropped, offPathGlyphs: [] }
 }

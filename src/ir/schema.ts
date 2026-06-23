@@ -119,13 +119,13 @@ const baseFields = {
   role: z.enum(['wordmark', 'mark']).optional(),
 }
 
-// Outlined text — a self-contained, NON-recursive construction leaf (no onPath/warp in S1b), so the
-// SAME object is valid in both the recursive union AND the flat weak-model schema (leafSchemas).
-// `font`/`weight` enums derive from the vendored-font manifest so the schema can't drift from the IR.
 // Case transform shared by `text` and `outlineText` (applied once via resolve.casedContent).
 const TextCaseEnum = z.enum(['upper', 'lower', 'title'])
 
-const OutlineText = z.object({
+// Outlined text CORE — self-contained + NON-recursive, so it lives in BOTH the recursive union AND the
+// flat weak-model schema (leafSchemas). `font`/`weight` enums derive from the vendored-font manifest so
+// the schema can't drift from the IR.
+const OutlineTextLeaf = z.object({
   ...baseFields,
   kind: z.literal('outlineText'),
   at: Vec2,
@@ -139,6 +139,12 @@ const OutlineText = z.object({
   case: TextCaseEnum.optional(),
   flattenTol: z.number().positive().optional(),
 })
+
+// Type-on-a-path (S3): the spine is a PathCmd[] (not a nested Shape, so still non-recursive), but it is
+// an ADVANCED feature kept OUT of the flat weak-model schema — the full `OutlineText` (with onPath) goes
+// only in the recursive Shape union; `OutlineTextLeaf` (no onPath) is what weak models get.
+const OnPath = z.object({ commands: z.array(PathCmd).min(2), startOffset: z.number().optional() })
+const OutlineText = OutlineTextLeaf.extend({ onPath: OnPath.optional() })
 
 // Recursive Shape union (group/symmetry contain shapes).
 export const Shape: z.ZodType<unknown> = z.lazy(() =>
@@ -290,7 +296,7 @@ const leafSchemas = [
   z.object({ ...baseFields, kind: z.literal('polygon'), points: z.array(Vec2) }),
   z.object({ ...baseFields, kind: z.literal('path'), commands: z.array(PathCmd) }),
   z.object({ ...baseFields, kind: z.literal('text'), at: Vec2, content: z.string(), fontSize: z.number(), fontFamily: z.string().optional(), fontWeight: z.number().optional(), anchor: z.enum(['start', 'middle', 'end']).optional(), case: TextCaseEnum.optional(), tracking: z.number().optional() }),
-  OutlineText,
+  OutlineTextLeaf,
 ] as const
 
 const GroupOfLeaves = z.object({ ...baseFields, kind: z.literal('group'), children: z.array(z.discriminatedUnion('kind', [...leafSchemas])) })

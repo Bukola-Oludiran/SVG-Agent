@@ -539,9 +539,9 @@ function emitShape(w: Writer, s: Shape): void {
         ...(s.tracking != null ? { tracking: num(s.tracking) } : {}),
         ...base,
       }, s)
-    case 'outlineText':
+    case 'outlineText': {
       // kerning defaults true → emit only the explicit `false` so round-trip stays minimal (mirrors lens).
-      return emitLeafShape(w, tag, {
+      const otAttrs = {
         at: v2(s.at),
         content: s.content,
         fontSize: num(s.fontSize),
@@ -553,7 +553,18 @@ function emitShape(w: Writer, s: Shape): void {
         ...(s.case ? { case: s.case } : {}),
         ...(s.flattenTol != null ? { flattenTol: num(s.flattenTol) } : {}),
         ...base,
-      }, s)
+      }
+      // No spine → a self-closing leaf (S1b/S2 form, byte-identical). With onPath, the spine rides in an
+      // <OnPath> child whose path commands reuse the same emit as <Path>.
+      if (!s.onPath) return emitLeafShape(w, tag, otAttrs, s)
+      w.open(tag, otAttrs)
+      w.open('OnPath', s.onPath.startOffset != null ? { startOffset: num(s.onPath.startOffset) } : {})
+      for (const cmd of s.onPath.commands) emitPathCmd(w, cmd)
+      w.close('OnPath')
+      emitAnimations(w, s.animate)
+      w.close(tag)
+      return
+    }
   }
 }
 function emitPathCmd(w: Writer, c: PathCmd): void {
@@ -888,9 +899,16 @@ function parseShape(node: PoNode): Shape {
         ...(at.case != null ? { case: at.case as TextCase } : {}),
         ...(at.tracking != null ? { tracking: Number(at.tracking) } : {}),
       }
-    case 'outlineText':
+    case 'outlineText': {
       // `font`/`weight` are validated downstream by the zod enum; the codec keeps them as the raw
       // strings (a bad value fails the schema, never silently). kerning defaults true (omit when absent).
+      const onPathNode = shapeChildren(node).find((n) => tagOf(n) === 'OnPath')
+      const onPath = onPathNode
+        ? {
+            commands: shapeChildren(onPathNode).map(parsePathCmd),
+            ...(attrsOf(onPathNode).startOffset != null ? { startOffset: Number(attrsOf(onPathNode).startOffset) } : {}),
+          }
+        : undefined
       return {
         kind,
         ...base,
@@ -903,8 +921,10 @@ function parseShape(node: PoNode): Shape {
         ...(at.tracking != null ? { tracking: Number(at.tracking) } : {}),
         ...(at.kerning === 'false' ? { kerning: false } : {}),
         ...(at.case != null ? { case: at.case as TextCase } : {}),
+        ...(onPath ? { onPath } : {}),
         ...(at.flattenTol != null ? { flattenTol: Number(at.flattenTol) } : {}),
       }
+    }
   }
 }
 function parsePathCmd(node: PoNode): PathCmd {

@@ -21,6 +21,7 @@ describe('teaching — the agent loop knows about outlineText', () => {
     for (const font of ['grotesk', 'serif', 'mono', 'display']) expect(g).toContain(font)
     expect(g).toContain('case')
     expect(g).toContain('font-INDEPENDENT')
+    expect(g).toContain('<OnPath') // type-on-a-path is taught
     // The boolean-operand rule must now STEER letters to outlineText (the old text-is-unsupported note).
     expect(g).toMatch(/letters[^.]*outlineText/i)
   })
@@ -55,7 +56,10 @@ describe('teaching — every pattern the guide teaches actually validates + comp
     ],
   }
 
-  for (const [name, shape] of [['plain wordmark (case upper)', wordmark], ['extruded monogram', extrudedMonogram], ['letters knocked out of a badge', knockedOutBadge]] as [string, Shape][]) {
+  // The guide's TYPE-ON-A-PATH example, authored as IR (proves the taught <OnPath> shape is real).
+  const onPathWordmark: Shape = { kind: 'outlineText', at: { x: 0, y: 0 }, content: 'EST 2024', font: 'grotesk', fontSize: 0.08, anchor: 'middle', paint: { fill: { kind: 'hex', value: '#101014' } }, onPath: { commands: [{ op: 'M', to: { x: -0.4, y: 0 } }, { op: 'C', c1: { x: -0.2, y: 0.3 }, c2: { x: 0.2, y: 0.3 }, to: { x: 0.4, y: 0 } }] } }
+
+  for (const [name, shape] of [['plain wordmark (case upper)', wordmark], ['extruded monogram', extrudedMonogram], ['letters knocked out of a badge', knockedOutBadge], ['type on a path', onPathWordmark]] as [string, Shape][]) {
     it(`taught pattern "${name}" validates AND compiles with zero warnings`, () => {
       const doc = docOf(shape)
       expect(validateDocument(doc).ok).toBe(true)
