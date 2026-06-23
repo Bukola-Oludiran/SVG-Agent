@@ -8,6 +8,7 @@
 
 import type { Color, Document, Group, PathCmd, PathShape, Vec2 } from '../ir/types'
 import { layeredTracer } from './trace'
+import { fitClosedLoop } from './curve-fit'
 import type { Pt, TracePart, Tracer, VectorizeOptions } from './types'
 
 /** Pixel-grid CORNER (gx∈[0,W], gy∈[0,H]) → Sanji normalized space, the subject centered in a square. */
@@ -16,14 +17,20 @@ function cornerToNorm(gx: number, gy: number, w: number, h: number, size: number
   return { x: ((gx + offX) / size) * 2 - 1, y: 1 - ((gy + offY) / size) * 2 }
 }
 
-/** A traced colour layer → a single even-odd `path` (its loops as subpaths). */
-function layerToPath(contours: Pt[][], fill: string, w: number, h: number, size: number): PathShape {
+/** A traced colour layer → a single even-odd `path` (its loops as subpaths). When `smooth`, each loop
+ *  is fitted to cubic Béziers (sharp corners preserved); otherwise it stays a polygon (M/L…Z). */
+function layerToPath(contours: Pt[][], fill: string, w: number, h: number, size: number, opts: VectorizeOptions): PathShape {
+  const n = (p: Pt): Vec2 => cornerToNorm(p.x, p.y, w, h, size)
+  const smooth = opts.smooth ?? true
   const commands: PathCmd[] = []
   for (const loop of contours) {
-    loop.forEach((p, i) => {
-      const to = cornerToNorm(p.x, p.y, w, h, size)
-      commands.push(i === 0 ? { op: 'M', to } : { op: 'L', to })
-    })
+    if (smooth) {
+      const { start, segs } = fitClosedLoop(loop, { cornerAngleDeg: opts.cornerAngleDeg })
+      commands.push({ op: 'M', to: n(start) })
+      for (const s of segs) commands.push('c1' in s ? { op: 'C', c1: n(s.c1), c2: n(s.c2), to: n(s.to) } : { op: 'L', to: n(s.to) })
+    } else {
+      loop.forEach((p, i) => commands.push(i === 0 ? { op: 'M', to: n(p) } : { op: 'L', to: n(p) }))
+    }
     commands.push({ op: 'Z' })
   }
   return { kind: 'path', commands, paint: { fill: { kind: 'hex', value: fill }, fillRule: 'evenodd' } }
@@ -33,7 +40,7 @@ function layerToPath(contours: Pt[][], fill: string, w: number, h: number, size:
 export function partToGroup(part: TracePart, size: number, opts: VectorizeOptions, tracer: Tracer): Group {
   const { width: w, height: h } = part.cutout
   const layers = tracer(part.cutout, opts)
-  const children: PathShape[] = layers.map((l) => layerToPath(l.contours, l.fill, w, h, size))
+  const children: PathShape[] = layers.map((l) => layerToPath(l.contours, l.fill, w, h, size, opts))
   return { kind: 'group', id: part.name, children }
 }
 
