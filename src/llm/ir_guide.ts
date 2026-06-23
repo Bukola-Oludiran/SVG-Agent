@@ -118,9 +118,13 @@ compute the resulting outline yourself.
   TYPE ON A PATH (text along a curve — e.g. around a badge): add an <OnPath> child holding the spine's
   path commands. Glyphs ride the spine, each rotated to the tangent. startOffset shifts the run along
   the curve; anchor="middle" centers it on the spine. Keep the run shorter than the spine (overflow is
-  dropped + warned).
+  dropped + warned). For a label on the BOTTOM arc of a ring, set side="inside" so it flips to read
+  upright (default side="outside" rides on top). Draw the bottom spine left→right and add side="inside".
     <OutlineText content="EST 2024" font="grotesk" fontSize="0.08" anchor="middle" fill="ink">
       <OnPath><M to="-0.4 0" /><C c1="-0.2 0.3" c2="0.2 0.3" to="0.4 0" /></OnPath>
+    </OutlineText>
+    <OutlineText content="SAN FRANCISCO" font="grotesk" fontSize="0.07" anchor="middle" fill="ink">
+      <OnPath side="inside"><M to="-0.42 0" /><C c1="-0.2 -0.34" c2="0.2 -0.34" to="0.42 0" /></OnPath>
     </OutlineText>
   PREFER outlineText for any real wordmark or lockup; use plain text only for a throwaway label.
 

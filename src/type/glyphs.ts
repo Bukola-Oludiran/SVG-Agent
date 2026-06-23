@@ -70,8 +70,11 @@ export interface GlyphRunOpts {
   kerning?: boolean // default true
   /** Type-on-a-path (S3): ride a spine curve instead of a straight baseline. `commands` is the spine
    *  (normalized, y-up, same space as `at`); `startOffset` shifts the run's anchor point along its
-   *  arc-length. A glyph whose anchor falls past either spine end is dropped + reported. */
-  onPath?: { commands: PathCmd[]; startOffset?: number }
+   *  arc-length. A glyph whose anchor falls past either spine end is dropped + reported.
+   *  `side` flips the run to the OTHER side of the spine (the badge-bottom case): `'inside'` is exactly
+   *  the `'outside'` run point-reflected 180° about its on-spine anchor — letters keep reading order but
+   *  face inward, so a label on the bottom arc of a ring reads upright instead of upside down. */
+  onPath?: { commands: PathCmd[]; startOffset?: number; side?: 'outside' | 'inside' }
 }
 
 export interface PlacedGlyph {
@@ -241,19 +244,27 @@ function placeOnPath(placed: PlacedGlyph[], at: Vec2, opts: GlyphRunOpts, tol: n
   // center the run at arc-length 0 and drop its whole left half off the START.) An explicit
   // startOffset overrides the anchor default; anchorShift then aligns the run about that reference.
   const ref = op.startOffset ?? (opts.anchor === 'middle' ? total / 2 : opts.anchor === 'end' ? total : 0)
-  const startArc = ref + anchorShift(opts.anchor, runWidth(placed))
+  const runW = runWidth(placed)
+  const startArc = ref + anchorShift(opts.anchor, runW)
+  // `side:'inside'` flips the run to the spine's other side, reading order preserved: mirror each
+  // glyph's arc position WITHIN the run [startArc, startArc+runW] AND rotate it an extra 180°. On a
+  // straight spine these compose to a global 180° point-reflection about the anchor; on a curve the
+  // glyphs stay ON the spine but face inward (the badge-bottom label reads upright). The arc span is
+  // unchanged, so off-path detection is identical either way.
+  const flip = op.side === 'inside'
   const allRings: number[][][] = []
   const dropped: string[] = []
   const offPath: string[] = []
   for (const g of placed) {
     if (g.char.trim() === '') continue
     const mid = g.originX + g.advance / 2
-    const hit = pointAndTangentAt(pts, cum, total, startArc + mid)
+    const hit = pointAndTangentAt(pts, cum, total, flip ? startArc + runW - mid : startArc + mid)
     if (!hit) {
       offPath.push(g.char) // anchor ran past a spine end — surfaced, never silently misplaced
       continue
     }
-    const ca = Math.cos(hit.angle), sa = Math.sin(hit.angle)
+    const ang = flip ? hit.angle + Math.PI : hit.angle
+    const ca = Math.cos(ang), sa = Math.sin(ang)
     const rings = flattenToRings(g.cmds, tol)
       .filter((r) => r.length >= 3)
       .map((r) => r.map(([x, y]) => {

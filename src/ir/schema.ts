@@ -143,7 +143,7 @@ const OutlineTextLeaf = z.object({
 // Type-on-a-path (S3): the spine is a PathCmd[] (not a nested Shape, so still non-recursive), but it is
 // an ADVANCED feature kept OUT of the flat weak-model schema — the full `OutlineText` (with onPath) goes
 // only in the recursive Shape union; `OutlineTextLeaf` (no onPath) is what weak models get.
-const OnPath = z.object({ commands: z.array(PathCmd).min(2), startOffset: z.number().optional() })
+const OnPath = z.object({ commands: z.array(PathCmd).min(2), startOffset: z.number().optional(), side: z.enum(['outside', 'inside']).optional() })
 const OutlineText = OutlineTextLeaf.extend({ onPath: OnPath.optional() })
 
 // Recursive Shape union (group/symmetry contain shapes).

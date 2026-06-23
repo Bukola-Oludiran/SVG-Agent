@@ -558,7 +558,12 @@ function emitShape(w: Writer, s: Shape): void {
       // <OnPath> child whose path commands reuse the same emit as <Path>.
       if (!s.onPath) return emitLeafShape(w, tag, otAttrs, s)
       w.open(tag, otAttrs)
-      w.open('OnPath', s.onPath.startOffset != null ? { startOffset: num(s.onPath.startOffset) } : {})
+      w.open('OnPath', {
+        ...(s.onPath.startOffset != null ? { startOffset: num(s.onPath.startOffset) } : {}),
+        // side defaults to 'outside' → emit only the non-default 'inside' (mirrors kerning/meniscus/glint
+        // default-suppression) so an explicit 'outside' round-trips as absent, byte-identical to the default.
+        ...(s.onPath.side === 'inside' ? { side: s.onPath.side } : {}),
+      })
       for (const cmd of s.onPath.commands) emitPathCmd(w, cmd)
       w.close('OnPath')
       emitAnimations(w, s.animate)
@@ -907,6 +912,7 @@ function parseShape(node: PoNode): Shape {
         ? {
             commands: shapeChildren(onPathNode).map(parsePathCmd),
             ...(attrsOf(onPathNode).startOffset != null ? { startOffset: Number(attrsOf(onPathNode).startOffset) } : {}),
+            ...(attrsOf(onPathNode).side != null ? { side: attrsOf(onPathNode).side as 'outside' | 'inside' } : {}),
           }
         : undefined
       return {
