@@ -1539,6 +1539,7 @@ function geometryOnly(s: Shape): Shape {
         ...(s.baselineShift != null ? { baselineShift: s.baselineShift } : {}),
         ...(s.leading != null ? { leading: s.leading } : {}),
         ...(s.onPath != null ? { onPath: s.onPath } : {}),
+        ...(s.warp != null ? { warp: s.warp } : {}),
         ...(s.flattenTol != null ? { flattenTol: s.flattenTol } : {}),
       }
     case 'boolean':

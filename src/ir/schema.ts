@@ -147,7 +147,13 @@ const OutlineTextLeaf = z.object({
 // an ADVANCED feature kept OUT of the flat weak-model schema — the full `OutlineText` (with onPath) goes
 // only in the recursive Shape union; `OutlineTextLeaf` (no onPath) is what weak models get.
 const OnPath = z.object({ commands: z.array(PathCmd).min(2), startOffset: z.number().optional(), side: z.enum(['outside', 'inside']).optional() })
-const OutlineText = OutlineTextLeaf.extend({ onPath: OnPath.optional() })
+// Envelope warp (S4): a per-vertex deformation of the whole outline. Like onPath, an ADVANCED feature
+// kept OUT of the flat weak-model schema — only the recursive `OutlineText` carries it.
+// bend is bounded in the schema (like intensity/elevation) so an out-of-range value fails LOUD at
+// validation rather than being silently clamped. `clampBend` in the glyph engine stays as defense in
+// depth for direct (non-validated) engine callers.
+const Warp = z.object({ style: z.enum(['arc', 'bulge', 'flag', 'rise']), bend: z.number().min(-1).max(1) })
+const OutlineText = OutlineTextLeaf.extend({ onPath: OnPath.optional(), warp: Warp.optional() })
 
 // Recursive Shape union (group/symmetry contain shapes).
 export const Shape: z.ZodType<unknown> = z.lazy(() =>
