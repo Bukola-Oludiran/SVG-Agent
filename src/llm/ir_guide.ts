@@ -131,6 +131,14 @@ compute the resulting outline yourself.
     <OutlineText content="SAN FRANCISCO" font="grotesk" fontSize="0.07" anchor="middle" fill="ink">
       <OnPath side="inside"><M to="-0.42 0" /><C c1="-0.2 -0.34" c2="0.2 -0.34" to="0.42 0" /></OnPath>
     </OutlineText>
+  ENVELOPE WARP (bend the WHOLE word as one piece — unlike OnPath which rigidly places each glyph): add a
+  <Warp style bend/> child. style="arc" (banner/rainbow: bend>0 arches ∩, <0 smiles ∪), "bulge" (vertical
+  fish-eye toward the center), "flag" (a wave along the baseline), "rise" (a tilt up to one end). bend is
+  −1..1 (intensity). Use arc for a curved banner WHERE THE LETTERS THEMSELVES BEND (OnPath keeps them
+  upright); bulge for a swollen/condensed display word.
+    <OutlineText content="ROLLER" font="display" fontSize="0.16" anchor="middle" fill="ink">
+      <Warp style="arc" bend="0.5" />
+    </OutlineText>
   PREFER outlineText for any real wordmark or lockup; use plain text only for a throwaway label.
 
 - LENS (a magnifying loupe over a detail) — a construction shape that wraps children and renders a

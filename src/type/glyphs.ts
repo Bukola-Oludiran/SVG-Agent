@@ -16,7 +16,7 @@ import { dirname, join } from 'node:path'
 import * as pcNs from 'polygon-clipping'
 import type { MultiPolygon } from 'polygon-clipping'
 import { flattenToRings, FLATTEN_TOL } from '../compile/flatten'
-import type { OutlineTextShape, PathCmd, Vec2 } from '../ir/types'
+import type { OutlineTextShape, PathCmd, Vec2, WarpSpec } from '../ir/types'
 import { FONTS, type FontName, type FontWeight } from './fonts/manifest'
 
 // ── opentype.js binding (minimal surface; import-shape unwrap like booleans.ts does for pc) ──
@@ -82,6 +82,8 @@ export interface GlyphRunOpts {
   leading?: number
   /** Render cased lowercase letters as smaller uppercase glyphs (SMALLCAPS_SCALE). Default false. */
   smallcaps?: boolean
+  /** Envelope warp (S4): a per-vertex deformation of the assembled outline. Absent ⇒ identity. */
+  warp?: WarpSpec
   /** Type-on-a-path (S3): ride a spine curve instead of a straight baseline. `commands` is the spine
    *  (normalized, y-up, same space as `at`); `startOffset` shifts the run's anchor point along its
    *  arc-length. A glyph whose anchor falls past either spine end is dropped + reported.
@@ -105,6 +107,7 @@ export function glyphRunOptsOf(s: OutlineTextShape): GlyphRunOpts {
     baselineShift: s.baselineShift,
     leading: s.leading,
     onPath: s.onPath,
+    warp: s.warp,
   }
 }
 
@@ -349,28 +352,104 @@ function straightLineRings(line: string, name: FontName, at: Vec2, opts: GlyphRu
   return { rings, dropped }
 }
 
+// ── envelope warp (S4): a deterministic per-vertex deformation of the whole lowered outline ──
+// Applied AFTER the union heal so the word bends as ONE piece of geometry (continuous, unlike onPath's
+// rigid per-glyph placement). All maps are pure sin/cos arithmetic over the run's bbox; bend is clamped
+// to [−1,1] and W is guarded > 0, so the output is finite + deterministic. bend≈0 ⇒ identity.
+const WARP_MAX_ARC = Math.PI * 0.8 // |bend|=1 → a 144° arc (strong but below the π self-overlap wall)
+const WARP_FLAG_WAVES = 2 // sinusoid cycles across the run width
+
+const clampBend = (b: number): number => (b < -1 ? -1 : b > 1 ? 1 : b)
+
+interface WarpBox { minX: number; maxX: number; minY: number; maxY: number; W: number; H: number; cx: number; yb: number }
+
+/** Per-vertex remap for one warp style over the run's bbox. `yb` is the run's BOTTOM (minY) — the
+ *  height-above-baseline reference. Deriving it from the geometry (not the `at` origin) keeps the warp
+ *  translation-equivariant AND keeps `h = y − yb ≥ 0`, so the arc radius `R + h` is always positive and
+ *  the polar map stays injective (no inside-out ring at high bend). */
+function warpVertex(style: WarpSpec['style'], bend: number, b: WarpBox): (x: number, y: number) => [number, number] {
+  switch (style) {
+    case 'arc': {
+      // Bend the baseline onto a circle: a vertex's x → arc angle, its height above the baseline → radius.
+      const phi = bend * WARP_MAX_ARC
+      const R = b.W / Math.abs(phi) // arc length along the baseline ≈ run width
+      return (x, y) => {
+        const t = (x - b.cx) / b.W
+        const a = t * phi
+        const h = y - b.yb // ≥ 0 ⇒ R + h ≥ R > 0, no inner-radius inversion
+        return [b.cx + (R + h) * Math.sin(a), b.yb - R + (R + h) * Math.cos(a)]
+      }
+    }
+    case 'bulge': {
+      // Vertical fish-eye: scale height ABOUT the baseline by a factor peaking (1+bend) at the center,
+      // →1 at the edges. bend∈[−1,1] ⇒ factor∈[0,2] (never negative ⇒ no flip).
+      return (x, y) => {
+        const u = (x - b.cx) / b.W // ∈ ~[−0.5, 0.5]
+        const factor = 1 + bend * (1 - (2 * u) * (2 * u))
+        return [x, b.yb + (y - b.yb) * factor]
+      }
+    }
+    case 'flag': {
+      // A sinusoidal wave runs along the baseline; amplitude scales with the run height.
+      const amp = bend * b.H
+      return (x, y) => [x, y + amp * Math.sin(2 * Math.PI * WARP_FLAG_WAVES * ((x - b.minX) / b.W))]
+    }
+    case 'rise': {
+      // Linear shear: the baseline tilts up toward the right end by bend·H.
+      return (x, y) => [x, y + bend * b.H * ((x - b.minX) / b.W)]
+    }
+    default: {
+      const _exhaustive: never = style // a new WarpStyle added without a case fails loud here
+      throw new Error(`warp: unhandled style ${String(_exhaustive)}`)
+    }
+  }
+}
+
+/** Deform an assembled MultiPolygon by an envelope warp. Pure + deterministic; identity at bend≈0. The
+ *  baseline reference is the run's own minY (geometry-derived) so the warp is translation-equivariant
+ *  and correct for onPath runs (which don't sit at the `at` origin). */
+function warpMultiPolygon(mp: MultiPolygon, warp: WarpSpec): MultiPolygon {
+  const bend = clampBend(warp.bend)
+  if (mp.length === 0 || Math.abs(bend) < 1e-6) return mp
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity
+  for (const poly of mp) for (const ring of poly) for (const [x, y] of ring) {
+    minX = Math.min(minX, x!); minY = Math.min(minY, y!); maxX = Math.max(maxX, x!); maxY = Math.max(maxY, y!)
+  }
+  const W = maxX - minX
+  if (!(W > 1e-9)) return mp // a degenerate (zero-width) run has no axis to warp along
+  const box: WarpBox = { minX, maxX, minY, maxY, W, H: maxY - minY, cx: (minX + maxX) / 2, yb: minY }
+  const f = warpVertex(warp.style, bend, box)
+  return mp.map((poly) => poly.map((ring) => ring.map(([x, y]) => f(x!, y!)))) as MultiPolygon
+}
+
 /** The keystone: a string → ONE clean unioned MultiPolygon in y-up space. Straight baseline anchored at
  *  `at` (multi-line via '\n' + `leading`, baseline-shifted by `baselineShift`), OR — when `opts.onPath`
- *  is set — riding the spine curve (single line; each glyph tangent-rotated). */
+ *  is set — riding the spine curve (single line; each glyph tangent-rotated). An optional `opts.warp`
+ *  then deforms the whole assembled outline (envelope warp). */
 export function glyphRunToMultiPolygon(content: string, name: FontName, at: Vec2, opts: GlyphRunOpts, tol: number = FLATTEN_TOL): GlyphRunResult {
+  let result: GlyphRunResult
   if (opts.onPath) {
     // Type-on-a-path is inherently one line: collapse any newlines to spaces (no per-line stacking).
-    return placeOnPath(layoutRun(content.replace(/\n/g, ' '), name, opts), at, opts, tol)
+    result = placeOnPath(layoutRun(content.replace(/\n/g, ' '), name, opts), at, opts, tol)
+  } else {
+    const shift = opts.baselineShift ?? 0
+    const lines = content.split('\n')
+    // A trailing newline ("X\n" → ['X','']) must NOT add a phantom blank line that silently grows the
+    // run's height (and a clip/mask box) by one `leading`. Interior blanks (intentional spacing) are kept.
+    while (lines.length > 1 && lines[lines.length - 1] === '') lines.pop()
+    // First line at the baseline; each subsequent line one `leading` lower (y-up ⇒ −). leading only
+    // matters when there's >1 line, so a single line stays at `at.y + shift` regardless of `leading`.
+    const leading = lines.length > 1 ? (opts.leading ?? opts.fontSize * DEFAULT_LEADING_RATIO) : 0
+    const allRings: number[][][] = []
+    const dropped: string[] = []
+    lines.forEach((line, i) => {
+      const { rings, dropped: d } = straightLineRings(line, name, at, opts, at.y + shift - i * leading, tol)
+      allRings.push(...rings)
+      dropped.push(...d)
+    })
+    result = { mp: healRings(allRings), droppedGlyphs: dropped, offPathGlyphs: [] }
   }
-  const shift = opts.baselineShift ?? 0
-  const lines = content.split('\n')
-  // A trailing newline ("X\n" → ['X','']) must NOT add a phantom blank line that silently grows the
-  // run's height (and a clip/mask box) by one `leading`. Interior blanks (intentional spacing) are kept.
-  while (lines.length > 1 && lines[lines.length - 1] === '') lines.pop()
-  // First line at the baseline; each subsequent line one `leading` lower (y-up ⇒ −). leading only
-  // matters when there's >1 line, so a single line stays at `at.y + shift` regardless of `leading`.
-  const leading = lines.length > 1 ? (opts.leading ?? opts.fontSize * DEFAULT_LEADING_RATIO) : 0
-  const allRings: number[][][] = []
-  const dropped: string[] = []
-  lines.forEach((line, i) => {
-    const { rings, dropped: d } = straightLineRings(line, name, at, opts, at.y + shift - i * leading, tol)
-    allRings.push(...rings)
-    dropped.push(...d)
-  })
-  return { mp: healRings(allRings), droppedGlyphs: dropped, offPathGlyphs: [] }
+  // Envelope warp deforms the FINAL outline (so the word bends as one piece); identity when absent.
+  if (opts.warp) result = { ...result, mp: warpMultiPolygon(result.mp, opts.warp) }
+  return result
 }

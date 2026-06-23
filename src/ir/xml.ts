@@ -32,6 +32,7 @@ import type {
   SymmetryOp,
   Transform,
   Vec2,
+  WarpSpec,
 } from './types'
 import type { WallpaperGroup } from '../coords/wallpaper'
 
@@ -557,18 +558,22 @@ function emitShape(w: Writer, s: Shape): void {
         ...(s.flattenTol != null ? { flattenTol: num(s.flattenTol) } : {}),
         ...base,
       }
-      // No spine → a self-closing leaf (S1b/S2 form, byte-identical). With onPath, the spine rides in an
-      // <OnPath> child whose path commands reuse the same emit as <Path>.
-      if (!s.onPath) return emitLeafShape(w, tag, otAttrs, s)
+      // No spine AND no warp → a self-closing leaf (S1b/S2 form, byte-identical). Otherwise a container:
+      // the spine rides in an <OnPath> child (path commands reuse the <Path> emit), the envelope warp in
+      // a <Warp> leaf child.
+      if (!s.onPath && !s.warp) return emitLeafShape(w, tag, otAttrs, s)
       w.open(tag, otAttrs)
-      w.open('OnPath', {
-        ...(s.onPath.startOffset != null ? { startOffset: num(s.onPath.startOffset) } : {}),
-        // side defaults to 'outside' → emit only the non-default 'inside' (mirrors kerning/meniscus/glint
-        // default-suppression) so an explicit 'outside' round-trips as absent, byte-identical to the default.
-        ...(s.onPath.side === 'inside' ? { side: s.onPath.side } : {}),
-      })
-      for (const cmd of s.onPath.commands) emitPathCmd(w, cmd)
-      w.close('OnPath')
+      if (s.onPath) {
+        w.open('OnPath', {
+          ...(s.onPath.startOffset != null ? { startOffset: num(s.onPath.startOffset) } : {}),
+          // side defaults to 'outside' → emit only the non-default 'inside' (mirrors kerning/meniscus/glint
+          // default-suppression) so an explicit 'outside' round-trips as absent, byte-identical to the default.
+          ...(s.onPath.side === 'inside' ? { side: s.onPath.side } : {}),
+        })
+        for (const cmd of s.onPath.commands) emitPathCmd(w, cmd)
+        w.close('OnPath')
+      }
+      if (s.warp) w.leaf('Warp', { style: s.warp.style, bend: num(s.warp.bend) })
       emitAnimations(w, s.animate)
       w.close(tag)
       return
@@ -918,6 +923,10 @@ function parseShape(node: PoNode): Shape {
             ...(attrsOf(onPathNode).side != null ? { side: attrsOf(onPathNode).side as 'outside' | 'inside' } : {}),
           }
         : undefined
+      const warpNode = shapeChildren(node).find((n) => tagOf(n) === 'Warp')
+      const warp: WarpSpec | undefined = warpNode
+        ? { style: attrsOf(warpNode).style as WarpSpec['style'], bend: Number(attrsOf(warpNode).bend) }
+        : undefined
       return {
         kind,
         ...base,
@@ -934,6 +943,7 @@ function parseShape(node: PoNode): Shape {
         ...(at.baselineShift != null ? { baselineShift: Number(at.baselineShift) } : {}),
         ...(at.leading != null ? { leading: Number(at.leading) } : {}),
         ...(onPath ? { onPath } : {}),
+        ...(warp ? { warp } : {}),
         ...(at.flattenTol != null ? { flattenTol: Number(at.flattenTol) } : {}),
       }
     }

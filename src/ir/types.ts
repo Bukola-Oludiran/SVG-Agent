@@ -257,6 +257,19 @@ export interface ExtrudeShape extends Base {
 // glyph SIZE per letter, not the codepoint.)
 export type TextCase = 'upper' | 'lower' | 'title'
 
+// Envelope warp (S4) — a deterministic per-vertex deformation of the WHOLE lowered wordmark (applied
+// after the union heal, so letters bend as one piece of geometry, not rigidly per-glyph like onPath):
+//   arc   — bend the baseline onto a circular arc (banner / rainbow text; bend>0 arches ∩, <0 smiles ∪)
+//   bulge — vertical fish-eye: glyph height scales up (bend>0) / down (<0) toward the run's center
+//   flag  — a sinusoidal wave runs along the baseline
+//   rise  — a linear shear that tilts the baseline up toward one end
+export type WarpStyle = 'arc' | 'bulge' | 'flag' | 'rise'
+/** Envelope warp. `bend` ∈ [−1,1] (clamped) is the intensity; 0 / absent is identity (byte-identical). */
+export interface WarpSpec {
+  style: WarpStyle
+  bend: number
+}
+
 export interface TextShape extends Base {
   kind: 'text'
   at: Vec2
@@ -312,6 +325,10 @@ export interface OutlineTextShape extends Base {
    *  `side:'inside'` flips the run to the spine's other side (reading order preserved) so a label on the
    *  bottom arc of a ring reads upright — the badge-bottom case. Default `'outside'` (byte-identical). */
   onPath?: { commands: PathCmd[]; startOffset?: number; side?: 'outside' | 'inside' }
+  /** Envelope warp (S4): a per-vertex deformation of the whole lowered outline (arc/bulge/flag/rise).
+   *  Unlike onPath (rigid per-glyph placement on a curve), warp bends the letters' own geometry, so the
+   *  word reads as one continuously-deformed piece. Recursive-only in the schema. Absent ⇒ identity. */
+  warp?: WarpSpec
   /** Curve flatten tolerance (normalized); default FLATTEN_TOL. */
   flattenTol?: number
 }
