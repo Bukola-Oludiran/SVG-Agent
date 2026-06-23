@@ -298,8 +298,10 @@ export interface OutlineTextShape extends Base {
   /** Type-on-a-path (S3): ride a spine curve instead of a straight baseline. Each glyph is placed at
    *  its arc-length along `commands` (normalized, y-up, same space as `at`) and rotated to the tangent;
    *  `startOffset` shifts the run's anchor along the arc-length. Glyphs past a spine end are dropped +
-   *  warned. Recursive-only in the schema (the flat weak-model outlineText core omits it). */
-  onPath?: { commands: PathCmd[]; startOffset?: number }
+   *  warned. Recursive-only in the schema (the flat weak-model outlineText core omits it).
+   *  `side:'inside'` flips the run to the spine's other side (reading order preserved) so a label on the
+   *  bottom arc of a ring reads upright — the badge-bottom case. Default `'outside'` (byte-identical). */
+  onPath?: { commands: PathCmd[]; startOffset?: number; side?: 'outside' | 'inside' }
   /** Curve flatten tolerance (normalized); default FLATTEN_TOL. */
   flattenTol?: number
 }
