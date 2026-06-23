@@ -115,6 +115,13 @@ compute the resulting outline yourself.
       <Rect center="0 0" width="0.9" height="0.42" rx="0.06" />
       <OutlineText content="CO" font="grotesk" fontSize="0.3" anchor="middle" />
     </Boolean>
+  TYPE ON A PATH (text along a curve — e.g. around a badge): add an <OnPath> child holding the spine's
+  path commands. Glyphs ride the spine, each rotated to the tangent. startOffset shifts the run along
+  the curve; anchor="middle" centers it on the spine. Keep the run shorter than the spine (overflow is
+  dropped + warned).
+    <OutlineText content="EST 2024" font="grotesk" fontSize="0.08" anchor="middle" fill="ink">
+      <OnPath><M to="-0.4 0" /><C c1="-0.2 0.3" c2="0.2 0.3" to="0.4 0" /></OnPath>
+    </OutlineText>
   PREFER outlineText for any real wordmark or lockup; use plain text only for a throwaway label.
 
 - LENS (a magnifying loupe over a detail) — a construction shape that wraps children and renders a

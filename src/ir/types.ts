@@ -295,6 +295,11 @@ export interface OutlineTextShape extends Base {
   /** Case transform applied to `content` BEFORE outlining (shared with `text` via casedContent), so a
    *  draft `<text>` and this outline cut the same letters. */
   case?: TextCase
+  /** Type-on-a-path (S3): ride a spine curve instead of a straight baseline. Each glyph is placed at
+   *  its arc-length along `commands` (normalized, y-up, same space as `at`) and rotated to the tangent;
+   *  `startOffset` shifts the run's anchor along the arc-length. Glyphs past a spine end are dropped +
+   *  warned. Recursive-only in the schema (the flat weak-model outlineText core omits it). */
+  onPath?: { commands: PathCmd[]; startOffset?: number }
   /** Curve flatten tolerance (normalized); default FLATTEN_TOL. */
   flattenTol?: number
 }

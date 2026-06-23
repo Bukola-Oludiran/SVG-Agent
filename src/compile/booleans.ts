@@ -342,7 +342,7 @@ function lowerToRingsUntransformed(shape: Shape, tol: number): MultiPolygon {
         casedContent(shape.content, shape.case),
         shape.font,
         shape.at,
-        { fontSize: shape.fontSize, weight: shape.weight, anchor: shape.anchor, tracking: shape.tracking, kerning: shape.kerning },
+        { fontSize: shape.fontSize, weight: shape.weight, anchor: shape.anchor, tracking: shape.tracking, kerning: shape.kerning, onPath: shape.onPath },
         shape.flattenTol ?? tol,
       ).mp
     default:
