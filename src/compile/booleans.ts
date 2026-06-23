@@ -39,7 +39,7 @@ import { flattenToRings } from './flatten'
 export { FLATTEN_TOL, MAX_FLATTEN_VERTS, flattenBezier, flattenToRings } from './flatten'
 // The glyph engine — outlineText lowers to a real glyph-outline MultiPolygon, composing through the
 // same ring pipeline as every construction shape. (booleans → glyphs → flatten; no cycle.)
-import { glyphRunToMultiPolygon } from '../type/glyphs'
+import { glyphRunToMultiPolygon, casedContent } from '../type/glyphs'
 
 // ---- transform (mirror resolve.ts transformToMat, kept local) -------------
 
@@ -339,7 +339,7 @@ function lowerToRingsUntransformed(shape: Shape, tol: number): MultiPolygon {
       // a wordmark all compose for free. droppedGlyphs is surfaced by the top-level lowerOutlineText
       // (resolve.ts); the operand path relies on lowerBoolean's "operand contributed no geometry" warning.
       return glyphRunToMultiPolygon(
-        shape.content,
+        casedContent(shape.content, shape.case),
         shape.font,
         shape.at,
         { fontSize: shape.fontSize, weight: shape.weight, anchor: shape.anchor, tracking: shape.tracking, kerning: shape.kerning },
