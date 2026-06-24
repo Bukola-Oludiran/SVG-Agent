@@ -138,6 +138,8 @@ const OutlineTextLeaf = z.object({
   kerning: z.boolean().optional(),
   case: TextCaseEnum.optional(),
   smallcaps: z.boolean().optional(),
+  ligatures: z.boolean().optional(),
+  vertical: z.boolean().optional(),
   baselineShift: z.number().optional(),
   leading: z.number().positive().optional(),
   flattenTol: z.number().positive().optional(),

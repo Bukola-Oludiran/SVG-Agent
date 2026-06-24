@@ -109,11 +109,15 @@ compute the resulting outline yourself.
   all-caps wordmark — do NOT type the caps yourself); tracking adds letter-spacing; kerning is on by
   default. More typography: smallcaps="true" renders lowercase as smaller caps (a refined lockup — pair
   with NO case); baselineShift raises/lowers the run (normalized, +up); for a STACKED multi-line
-  lockup put "\n" in content and set leading (line height, normalized). It lowers to ONE filled path, so
+  lockup put "\n" in content and set leading (line height, normalized); ligatures="true" applies the
+  font's standard ligatures (serif/display only — a no-op for grotesk/mono); vertical="true" stacks the
+  glyphs in a COLUMN (anchor then aligns it vertically). It lowers to ONE filled path, so
   PAINT THE outlineText NODE itself, and — unlike plain text — it is a VALID boolean/offset/extrude/
   symmetry operand. Examples:
     <OutlineText content="acme labs" font="serif" fontSize="0.14" smallcaps="true" anchor="middle" fill="ink" />
     <OutlineText content="NORTH\nSTAR" font="display" fontSize="0.2" leading="0.22" anchor="middle" fill="ink" />
+    <OutlineText content="grafix" font="serif" fontSize="0.16" ligatures="true" anchor="middle" fill="ink" />
+    <OutlineText content="VOID" font="display" fontSize="0.13" vertical="true" anchor="middle" fill="ink" />
     <OutlineText content="akili" font="grotesk" fontSize="0.16" case="upper" anchor="middle" fill="ink" />
     <Extrude depth="0.1" fill="accent"><OutlineText content="GO" font="display" fontSize="0.4" anchor="middle" /></Extrude>
     <Boolean op="subtract" fill="ink" fillRule="evenodd">      // letters KNOCKED OUT of a badge

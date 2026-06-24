@@ -130,6 +130,22 @@ describe('warp — robustness', () => {
   it('a whitespace-only run (no geometry) is byte-identical warped vs not — the empty-mp guard holds', () => {
     expect(compileToSvg(docOf(warped('   ', 'arc', 0.6))).svg).toBe(compileToSvg(docOf(ot('   '))).svg)
   })
+  it("arc at MAX bend keeps a counter intact (the warp is injective ⇒ no re-union needed)", () => {
+    // 'O' is an outer ring + a hole. An injective warp can't fold the hole out of the outer; a self-
+    // overlapping (non-injective) warp would. Assert the warped 'O' still has a hole CONTAINED in its
+    // outer — the topology survives, which is why glyphRunToMultiPolygon skips a post-warp re-heal.
+    const mp = lowerToRings(warped('O', 'arc', 1), FLATTEN_TOL)
+    const polyWithHole = mp.find((poly) => poly.length >= 2)
+    expect(polyWithHole).toBeDefined()
+    const outer = polyWithHole![0]!, hole = polyWithHole![1]!
+    const cx = mean(hole.map((p) => p[0]!)), cy = mean(hole.map((p) => p[1]!))
+    let inside = false // ray-cast: the hole's centroid must lie within the warped outer ring
+    for (let i = 0, j = outer.length - 1; i < outer.length; j = i++) {
+      const xi = outer[i]![0]!, yi = outer[i]![1]!, xj = outer[j]![0]!, yj = outer[j]![1]!
+      if (yi > cy !== yj > cy && cx < ((xj - xi) * (cy - yi)) / (yj - yi) + xi) inside = !inside
+    }
+    expect(inside).toBe(true)
+  })
   it('composes as a boolean operand (an arc-warped word knocked out of a plate)', () => {
     const cut: Shape = { kind: 'boolean', op: 'subtract', paint: { fill: INK }, children: [
       { kind: 'rect', center: { x: 0, y: 0 }, width: 1.4, height: 0.7, rx: 0.06 },

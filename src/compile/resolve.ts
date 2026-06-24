@@ -589,6 +589,9 @@ function warnOperandDroppedGlyphs(s: Shape, tolFallback: number, warnings: strin
         if (s.onPath && s.onPath.commands.filter((c) => c.op === 'M').length > 1) {
           warnings.push(`outlineText '${s.id ?? '<anon>'}' onPath spine has multiple subpaths — only the first is used`)
         }
+        if (s.onPath && s.vertical) {
+          warnings.push(`outlineText '${s.id ?? '<anon>'}' has both onPath and vertical — vertical is ignored (the run rides the spine)`)
+        }
       } catch {
         /* surfaced by the geometry path's try/catch — don't double-warn */
       }
@@ -640,6 +643,9 @@ function lowerOutlineText(
     // The glyph engine rides only the FIRST spine subpath — surface a multi-M spine, never silently truncate.
     if (node.onPath && node.onPath.commands.filter((c) => c.op === 'M').length > 1) {
       warnings.push(`outlineText '${node.id ?? '<anon>'}' onPath spine has multiple subpaths — only the first is used`)
+    }
+    if (node.onPath && node.vertical) {
+      warnings.push(`outlineText '${node.id ?? '<anon>'}' has both onPath and vertical — vertical is ignored (the run rides the spine)`)
     }
     const rings = multiPolygonToRings(mp)
     const commands = ringsToCommands(rings)
@@ -1536,6 +1542,8 @@ function geometryOnly(s: Shape): Shape {
         ...(s.kerning != null ? { kerning: s.kerning } : {}),
         ...(s.case != null ? { case: s.case } : {}),
         ...(s.smallcaps != null ? { smallcaps: s.smallcaps } : {}),
+        ...(s.ligatures != null ? { ligatures: s.ligatures } : {}),
+        ...(s.vertical != null ? { vertical: s.vertical } : {}),
         ...(s.baselineShift != null ? { baselineShift: s.baselineShift } : {}),
         ...(s.leading != null ? { leading: s.leading } : {}),
         ...(s.onPath != null ? { onPath: s.onPath } : {}),

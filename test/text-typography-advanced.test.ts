@@ -78,6 +78,18 @@ describe('typography — multi-line stacking via newlines + leading', () => {
     const two = bb(ot('HI\nHI')) // fontSize 0.2 → default leading 0.24
     expect(Math.abs(two.h - (single.h + 0.2 * 1.2))).toBeLessThan(1e-9)
   })
+  it('each line is anchored INDEPENDENTLY by its own width (anchor="middle" centers narrow + wide lines alike)', () => {
+    // A narrow line over a wide line, both centered → each line's own x-center sits at at.x (0), so they
+    // do NOT share a left edge. This pins the per-line anchorShift in straightLineRings.
+    const mp = lowerToRings(ot('I\nWWWW', { anchor: 'middle', leading: 0.3 }), FLATTEN_TOL)
+    const vs: [number, number][] = []
+    for (const poly of mp) for (const ring of poly) for (const [x, y] of ring) vs.push([x!, y!])
+    const topX = vs.filter((v) => v[1] > -0.08).map((v) => v[0]) // line 0 ("I") sits at baseline y≈0
+    const botX = vs.filter((v) => v[1] < -0.08).map((v) => v[0]) // line 1 ("WWWW") at baseline y≈−0.3
+    const center = (xs: number[]) => (Math.min(...xs) + Math.max(...xs)) / 2
+    expect(Math.abs(center(topX))).toBeLessThan(0.02) // narrow line centered on 0
+    expect(Math.abs(center(botX))).toBeLessThan(0.02) // wide line centered on 0 too
+  })
   it('a TRAILING newline does not add a phantom blank line (no silent height growth)', () => {
     const single = bb(ot('HI'))
     const trailing = bb(ot('HI\n')) // ['HI',''] — the empty line must be dropped, not stacked

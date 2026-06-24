@@ -21,8 +21,16 @@ import { FONTS, type FontName, type FontWeight } from './fonts/manifest'
 
 // ── opentype.js binding (minimal surface; import-shape unwrap like booleans.ts does for pc) ──
 interface OtCmd { type: string; x?: number; y?: number; x1?: number; y1?: number; x2?: number; y2?: number }
-interface OtGlyph { advanceWidth: number; path: { commands: OtCmd[] } }
-interface OtFont { unitsPerEm: number; charToGlyph(c: string): OtGlyph; getKerningValue(l: OtGlyph, r: OtGlyph): number }
+interface OtGlyph { index: number; advanceWidth: number; path: { commands: OtCmd[] } }
+/** One GSUB ligature rule: the input glyph-index sequence `sub` is replaced by the single glyph `by`. */
+interface OtLigature { sub: number[]; by: number }
+interface OtFont {
+  unitsPerEm: number
+  charToGlyph(c: string): OtGlyph
+  getKerningValue(l: OtGlyph, r: OtGlyph): number
+  glyphs: { get(index: number): OtGlyph | undefined } // out-of-range index → undefined (corrupt GSUB)
+  substitution: { getLigatures(feature: string): OtLigature[] }
+}
 const opentype = ((opentypeNs as { default?: unknown }).default ?? opentypeNs) as { loadSync(path: string): OtFont }
 const pc = ((pcNs as { default?: typeof pcNs }).default ?? pcNs) as typeof pcNs
 const { union } = pc
@@ -82,6 +90,13 @@ export interface GlyphRunOpts {
   leading?: number
   /** Render cased lowercase letters as smaller uppercase glyphs (SMALLCAPS_SCALE). Default false. */
   smallcaps?: boolean
+  /** Apply the font's standard OpenType ligatures (GSUB 'liga' — e.g. serif "fi"/"ffl"). Opt-in; a font
+   *  with no 'liga' table (grotesk/mono here) is a clean no-op. Default false (byte-identical). */
+  ligatures?: boolean
+  /** Stack the glyphs in a VERTICAL column (top→bottom) instead of a horizontal baseline. `anchor` then
+   *  aligns the column vertically (start=top, middle=center, end=bottom). Straight runs only (ignored
+   *  under onPath). Default false. */
+  vertical?: boolean
   /** Envelope warp (S4): a per-vertex deformation of the assembled outline. Absent ⇒ identity. */
   warp?: WarpSpec
   /** Type-on-a-path (S3): ride a spine curve instead of a straight baseline. `commands` is the spine
@@ -104,6 +119,8 @@ export function glyphRunOptsOf(s: OutlineTextShape): GlyphRunOpts {
     tracking: s.tracking,
     kerning: s.kerning,
     smallcaps: s.smallcaps,
+    ligatures: s.ligatures,
+    vertical: s.vertical,
     baselineShift: s.baselineShift,
     leading: s.leading,
     onPath: s.onPath,
@@ -139,32 +156,80 @@ function isLowerLetter(ch: string): boolean {
   return ch !== ch.toUpperCase() && ch === ch.toLowerCase()
 }
 
+/** A glyph chosen for one (or, after a ligature fold, several) source chars + the scale it renders at. */
+interface GlyphToken { glyph: OtGlyph; gScale: number; char: string }
+
+/** Fold consecutive full-scale tokens that match a font GSUB 'liga' rule into the single ligature glyph
+ *  (longest match first). A font with no 'liga' (or no GSUB) is a clean no-op. Small-caps-shrunk tokens
+ *  are never ligated — their glyph indices are the uppercase forms, which lowercase 'liga' rules don't
+ *  match anyway, and the explicit gScale === baseScale guard keeps that invariant. */
+function applyLigatures(font: OtFont, tokens: GlyphToken[], baseScale: number): GlyphToken[] {
+  // A font with no GSUB/'liga' returns [] cleanly (it does NOT throw) → the length check below handles
+  // it. We deliberately do NOT catch here: a real getLigatures throw means a CORRUPT table, which should
+  // propagate to lowerOutlineText's outer catch (→ a warning + null that blocks the adopt gate) rather
+  // than silently rendering unligated.
+  const ligs = font.substitution.getLigatures('liga')
+  if (ligs.length === 0) return tokens
+  const byLongest = [...ligs].sort((a, b) => b.sub.length - a.sub.length) // greedy longest-match
+  const out: GlyphToken[] = []
+  let i = 0
+  while (i < tokens.length) {
+    let matched: OtLigature | null = null
+    for (const lig of byLongest) {
+      const n = lig.sub.length
+      if (n < 1 || i + n > tokens.length) continue
+      let ok = true
+      for (let k = 0; k < n; k++) {
+        if (tokens[i + k]!.glyph.index !== lig.sub[k] || tokens[i + k]!.gScale !== baseScale) { ok = false; break }
+      }
+      if (ok) { matched = lig; break }
+    }
+    if (matched) {
+      const ligGlyph = font.glyphs.get(matched.by)
+      // A missing `by` index is a corrupt GSUB table — fail loud + named (not an opaque undefined.path crash).
+      if (!ligGlyph) throw new Error(`ligature 'liga' rule references missing glyph index ${matched.by} (corrupt font)`)
+      out.push({ glyph: ligGlyph, gScale: baseScale, char: tokens.slice(i, i + matched.sub.length).map((t) => t.char).join('') })
+      i += matched.sub.length
+    } else {
+      out.push(tokens[i]!)
+      i++
+    }
+  }
+  return out
+}
+
 /** Lay out a run on a straight baseline (y=0), applying kerning + tracking to the advance. With
  *  `smallcaps`, a cased lowercase char is substituted by its uppercase glyph at SMALLCAPS_SCALE — both
- *  its outline and its advance shrink, so the run stays correctly spaced. (smallcaps off ⇒ byte-identical:
- *  isLowerLetter is never consulted and gScale === scale for every glyph.) */
+ *  its outline and its advance shrink, so the run stays correctly spaced. With `ligatures`, standard
+ *  GSUB ligatures fold first. (Both off ⇒ byte-identical: isLowerLetter is never consulted, gScale ===
+ *  scale for every glyph, and the token list passes through unfolded.) */
 export function layoutRun(content: string, name: FontName, opts: GlyphRunOpts): PlacedGlyph[] {
   const font = loadFont(name, opts.weight)
   const scale = opts.fontSize / font.unitsPerEm
   const tracking = opts.tracking ?? 0
   const kern = opts.kerning ?? true
   const smallcaps = opts.smallcaps ?? false
-  const placed: PlacedGlyph[] = []
-  let penX = 0
-  let prev: OtGlyph | null = null
+  // Phase 1: chars → glyph tokens (with small-caps substitution).
+  const tokens: GlyphToken[] = []
   for (const ch of [...content]) {
     // Small-caps substitutes a SINGLE-codepoint uppercase (e.g. 'a'→'A'). A multi-char uppercase
     // (German ß→'SS', etc.) can't be one glyph — render the original char unscaled rather than silently
     // dropping the second codepoint (charToGlyph looks up only the first char of the string).
     const up = ch.toUpperCase()
     const small = smallcaps && isLowerLetter(ch) && up.length === 1
-    const g = font.charToGlyph(small ? up : ch)
-    const gScale = small ? scale * SMALLCAPS_SCALE : scale
-    // Kern at the CURRENT glyph's scale so the gap before a shrunken small-cap shrinks with it (no-op
-    // when smallcaps is off: gScale === scale for every glyph, so spacing is byte-identical).
-    if (prev && kern) penX += font.getKerningValue(prev, g) * gScale
-    placed.push({ char: ch, originX: penX, advance: g.advanceWidth * gScale, cmds: glyphToPathCmds(g.path.commands, gScale, penX) })
-    penX += g.advanceWidth * gScale + tracking
+    tokens.push({ glyph: font.charToGlyph(small ? up : ch), gScale: small ? scale * SMALLCAPS_SCALE : scale, char: ch })
+  }
+  // Phase 2: optional ligature fold over the token list.
+  const laid = opts.ligatures ? applyLigatures(font, tokens, scale) : tokens
+  // Phase 3: pen layout (kern at the CURRENT glyph's scale so a shrunken small-cap's lead-in shrinks too).
+  const placed: PlacedGlyph[] = []
+  let penX = 0
+  let prev: OtGlyph | null = null
+  for (const t of laid) {
+    const g = t.glyph
+    if (prev && kern) penX += font.getKerningValue(prev, g) * t.gScale
+    placed.push({ char: t.char, originX: penX, advance: g.advanceWidth * t.gScale, cmds: glyphToPathCmds(g.path.commands, t.gScale, penX) })
+    penX += g.advanceWidth * t.gScale + tracking
     prev = g
   }
   return placed
@@ -332,6 +397,35 @@ function placeOnPath(placed: PlacedGlyph[], at: Vec2, opts: GlyphRunOpts, tol: n
   return { mp: healRings(allRings), droppedGlyphs: dropped, offPathGlyphs: offPath }
 }
 
+/** Vertical line step (× fontSize) between stacked glyph baselines in `vertical` mode. */
+export const VERTICAL_STEP_RATIO = 1.0
+
+/** Stack the run's glyphs in a column: each glyph horizontally centered on `at.x`, baselines `step`
+ *  apart going DOWN (y-up ⇒ −). `anchor` aligns the column vertically by BASELINE: start = first
+ *  baseline at `at.y` (ink ascends above it), end = last baseline at `at.y`, middle = centered.
+ *  Whitespace chars hold a blank row (they advance the column like any glyph). */
+function verticalColumnRings(content: string, name: FontName, at: Vec2, opts: GlyphRunOpts, tol: number): { rings: number[][][]; dropped: string[] } {
+  const placed = layoutRun(content, name, opts)
+  const step = opts.fontSize * VERTICAL_STEP_RATIO
+  const n = placed.length
+  // `anchor` reinterpreted as VERTICAL alignment in column mode (by baseline): the first baseline sits
+  // at `at.y` (start), the column is centered on it (middle), or the last baseline sits at it (end).
+  const vShift = opts.anchor === 'middle' ? ((n - 1) * step) / 2 : opts.anchor === 'end' ? (n - 1) * step : 0
+  const rings: number[][][] = []
+  const dropped: string[] = []
+  placed.forEach((g, i) => {
+    if (g.char.trim() === '') return // whitespace holds its row but draws nothing
+    const dx = at.x - g.originX - g.advance / 2 // recenter the glyph (strip its run-local pen x, center its advance)
+    const dy = at.y + vShift - i * step
+    const gr = flattenToRings(g.cmds, tol)
+      .filter((r) => r.length >= 3)
+      .map((r) => r.map(([x, y]) => [x! + dx, y! + dy]))
+    if (gr.length === 0) { dropped.push(g.char); return }
+    rings.push(...gr)
+  })
+  return { rings, dropped }
+}
+
 /** Lay out ONE straight line at baseline `baselineY`, anchor-aligned, → its glyph rings (+ dropped). */
 function straightLineRings(line: string, name: FontName, at: Vec2, opts: GlyphRunOpts, baselineY: number, tol: number): { rings: number[][][]; dropped: string[] } {
   const placed = layoutRun(line, name, opts)
@@ -431,6 +525,10 @@ export function glyphRunToMultiPolygon(content: string, name: FontName, at: Vec2
   if (opts.onPath) {
     // Type-on-a-path is inherently one line: collapse any newlines to spaces (no per-line stacking).
     result = placeOnPath(layoutRun(content.replace(/\n/g, ' '), name, opts), at, opts, tol)
+  } else if (opts.vertical) {
+    // Vertical column: glyphs stacked top→bottom (newlines collapse to spaces — the column is one run).
+    const { rings, dropped } = verticalColumnRings(content.replace(/\n/g, ' '), name, at, opts, tol)
+    result = { mp: healRings(rings), droppedGlyphs: dropped, offPathGlyphs: [] }
   } else {
     const shift = opts.baselineShift ?? 0
     const lines = content.split('\n')
@@ -450,6 +548,9 @@ export function glyphRunToMultiPolygon(content: string, name: FontName, at: Vec2
     result = { mp: healRings(allRings), droppedGlyphs: dropped, offPathGlyphs: [] }
   }
   // Envelope warp deforms the FINAL outline (so the word bends as one piece); identity when absent.
+  // No re-union/heal is needed: every warp is injective within the clamped bend range — flag/rise/bulge
+  // are vertical-displacement fields (x↦x), and arc is an injective polar map (φ<2π, R+h>0) — so a valid
+  // input MultiPolygon stays valid (no self-overlap to clean up).
   if (opts.warp) result = { ...result, mp: warpMultiPolygon(result.mp, opts.warp) }
   return result
 }

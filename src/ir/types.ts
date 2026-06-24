@@ -312,6 +312,12 @@ export interface OutlineTextShape extends Base {
   /** Render cased lowercase letters as smaller uppercase glyphs (small caps). Pairs naturally with NO
    *  `case` (it does the upcasing itself); use it for refined lockups. Default false. */
   smallcaps?: boolean
+  /** Apply the font's standard OpenType ligatures (GSUB 'liga', e.g. serif "fi"/"ffl"). Opt-in; a no-op
+   *  for a font without a 'liga' table (grotesk/mono in the vendored set). Default false. */
+  ligatures?: boolean
+  /** Stack the glyphs as a VERTICAL column (top→bottom) — a vertical lockup/spine. `anchor` aligns the
+   *  column vertically (start=top, middle=center, end=bottom). Ignored under `onPath`. Default false. */
+  vertical?: boolean
   /** Vertical baseline offset (normalized, +up). Straight: lifts the whole run; on a path: lifts each
    *  glyph PERPENDICULAR to the spine (raise the badge text off the ring). Default 0. */
   baselineShift?: number
