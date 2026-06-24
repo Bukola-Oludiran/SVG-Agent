@@ -125,15 +125,18 @@ compute the resulting outline yourself.
       <OutlineText content="CO" font="grotesk" fontSize="0.3" anchor="middle" />
     </Boolean>
   TYPE ON A PATH (text along a curve — e.g. around a badge): add an <OnPath> child holding the spine's
-  path commands. Glyphs ride the spine, each rotated to the tangent. startOffset shifts the run along
-  the curve; anchor="middle" centers it on the spine. Keep the run shorter than the spine (overflow is
-  dropped + warned). For a label on the BOTTOM arc of a ring, set side="inside" so it flips to read
-  upright (default side="outside" rides on top). Draw the bottom spine left→right and add side="inside".
-    <OutlineText content="EST 2024" font="grotesk" fontSize="0.08" anchor="middle" fill="ink">
+  path commands. Glyphs ride the spine, each rotated to the tangent; the DEFAULT keeps them upright on a
+  left→right spine. startOffset shifts the run along the curve; anchor="middle" centers it on the spine.
+  Keep the run shorter than the spine (overflow is dropped + warned). TOP label: draw a ∩ arc L→R
+  (control points ABOVE) — default reads upright on top. BOTTOM label: draw a shallow ∪ arc L→R (control
+  points BELOW) — the default ALSO reads upright (curving along the bottom). side="inside" FLIPS the run
+  to the spine's other side; use it ONLY to rescue a run that comes out upside-down (e.g. a spine traced
+  the reverse rotational direction). If a wordmark renders inverted, toggle side — do NOT add it by default.
+    <OutlineText content="EST 2024" font="grotesk" fontSize="0.08" anchor="middle" fill="ink">  // TOP arc ∩
       <OnPath><M to="-0.4 0" /><C c1="-0.2 0.3" c2="0.2 0.3" to="0.4 0" /></OnPath>
     </OutlineText>
-    <OutlineText content="SAN FRANCISCO" font="grotesk" fontSize="0.07" anchor="middle" fill="ink">
-      <OnPath side="inside"><M to="-0.42 0" /><C c1="-0.2 -0.34" c2="0.2 -0.34" to="0.42 0" /></OnPath>
+    <OutlineText content="SAN FRANCISCO" font="grotesk" fontSize="0.07" anchor="middle" fill="ink">  // BOTTOM arc ∪ (default = upright)
+      <OnPath><M to="-0.42 0" /><C c1="-0.2 -0.34" c2="0.2 -0.34" to="0.42 0" /></OnPath>
     </OutlineText>
   ENVELOPE WARP (bend the WHOLE word as one piece — unlike OnPath which rigidly places each glyph): add a
   <Warp style bend/> child. style="arc" (banner/rainbow: bend>0 arches ∩, <0 smiles ∪), "bulge" (vertical
