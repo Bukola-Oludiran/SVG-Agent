@@ -3,7 +3,7 @@
 // logs every round.
 
 import type { Document, Shape } from '../ir/types'
-import { planBrief } from '../llm/plan'
+import { planBrief, type RefImage } from '../llm/plan'
 import { compose } from '../llm/compose'
 import { critique } from '../llm/critic'
 import { applyPatch } from '../ir/patch'
@@ -21,6 +21,8 @@ export interface GenerateOptions {
   rounds?: number
   /** Stop early once a round scores at least this. Default 88. */
   passScore?: number
+  /** Optional reference sketch shown to the PLAN stage (sketch → logo). */
+  refImage?: RefImage
   onLog?: (msg: string) => void
 }
 
@@ -61,8 +63,8 @@ export async function generate(brief: string, opts: GenerateOptions = {}): Promi
   const passScore = opts.passScore ?? 88
   const log = opts.onLog ?? (() => {})
 
-  log(`planning: "${brief}"`)
-  const spec = await planBrief(brief, mode)
+  log(`planning: "${brief}"${opts.refImage ? ' (with reference sketch)' : ''}`)
+  const spec = await planBrief(brief, mode, opts.refImage)
   log(`plan: ${spec.concept}`)
 
   log('composing IR…')
