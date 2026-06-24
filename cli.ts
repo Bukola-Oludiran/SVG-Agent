@@ -1,7 +1,7 @@
 #!/usr/bin/env -S npx tsx
 // svg-agent CLI.
 //   svg-agent agent    "<brief>" [--out dir]      (the dedicated agent on pi-coding-agent)
-//   svg-agent generate "<brief>" [--rounds N] [--out dir]   (legacy fixed pipeline)
+//   svg-agent generate "<brief>" [--rounds N] [--image sketch.png] [--out dir]   (legacy fixed pipeline)
 //   svg-agent render <ir.json> [--out file.svg]   (deterministic; no API key)
 
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs'
@@ -51,8 +51,24 @@ async function main() {
     const outDir = resolve(process.cwd(), flags.out ?? 'dist')
     mkdirSync(outDir, { recursive: true })
 
+    // Optional reference sketch (sketch → logo): load + base64-encode, infer the media type from the ext.
+    const MEDIA: Record<string, 'image/png' | 'image/jpeg' | 'image/webp' | 'image/gif'> = {
+      png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif',
+    }
+    let refImage: { base64: string; mediaType: 'image/png' | 'image/jpeg' | 'image/webp' | 'image/gif' } | undefined
+    if (flags.image && flags.image !== 'true') {
+      const ext = flags.image.split('.').pop()?.toLowerCase() ?? ''
+      const mediaType = MEDIA[ext]
+      if (!mediaType) {
+        console.error(`--image must be .png/.jpg/.webp/.gif (got .${ext}); convert HEIC first`)
+        process.exit(1)
+      }
+      refImage = { base64: readFileSync(resolve(process.cwd(), flags.image)).toString('base64'), mediaType }
+    }
+
     const result = await agent.generate(brief, {
       rounds: flags.rounds ? Number(flags.rounds) : undefined,
+      refImage,
       onLog: (m) => console.error(`· ${m}`),
     })
 
