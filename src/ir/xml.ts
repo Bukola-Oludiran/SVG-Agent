@@ -63,8 +63,10 @@ const DEF_TAG: Record<Def['kind'], string> = {
   dropShadow: 'DropShadow',
   innerShadow: 'InnerShadow',
   gaussianBlur: 'GaussianBlur',
+  pencilTexture: 'PencilTexture',
   chromaticAberration: 'ChromaticAberration',
   bevel: 'Bevel',
+  lighting: 'Lighting',
   clipPath: 'ClipPath',
   mask: 'Mask',
   grid: 'Grid',
@@ -127,6 +129,10 @@ function paintAttrs(p?: Paint): Record<string, string> {
   if (p.strokeWidth != null) a.strokeWidth = num(p.strokeWidth)
   if (p.opacity != null) a.opacity = num(p.opacity)
   if (p.fillRule) a.fillRule = p.fillRule
+  if (p.strokeDasharray?.length) a.strokeDasharray = p.strokeDasharray.map(num).join(' ')
+  if (p.strokeLinecap) a.strokeLinecap = p.strokeLinecap
+  if (p.strokeLinejoin) a.strokeLinejoin = p.strokeLinejoin
+  if (p.vectorEffect) a.vectorEffect = p.vectorEffect
   if (p.filter?.length) a.filter = p.filter.join(' ')
   return a
 }
@@ -137,6 +143,10 @@ function parsePaint(at: Attrs): Paint | undefined {
   if (at.strokeWidth != null) p.strokeWidth = Number(at.strokeWidth)
   if (at.opacity != null) p.opacity = Number(at.opacity)
   if (at.fillRule != null) p.fillRule = at.fillRule as Paint['fillRule']
+  if (at.strokeDasharray != null) p.strokeDasharray = at.strokeDasharray.trim().split(/[\s,]+/).filter(Boolean).map(Number)
+  if (at.strokeLinecap != null) p.strokeLinecap = at.strokeLinecap as Paint['strokeLinecap']
+  if (at.strokeLinejoin != null) p.strokeLinejoin = at.strokeLinejoin as Paint['strokeLinejoin']
+  if (at.vectorEffect != null) p.vectorEffect = at.vectorEffect as Paint['vectorEffect']
   if (at.filter != null) p.filter = at.filter.trim().split(/[\s,]+/).filter(Boolean)
   return Object.keys(p).length ? p : undefined
 }
@@ -270,6 +280,7 @@ export function documentToXml(doc: Document): string {
     if (g.elevation != null) rootAttrs.lightElevation = num(g.elevation)
   }
   if (doc.imperfection) rootAttrs.seed = String(doc.imperfection.seed)
+  if (doc.fit) rootAttrs.fit = num(doc.fit.margin)
   w.open('Document', rootAttrs)
 
   if (doc.palette && Object.keys(doc.palette).length) {
@@ -347,6 +358,21 @@ function emitDef(w: Writer, d: Def): void {
     case 'gaussianBlur':
       w.leaf(tag, { id: d.id, blur: num(d.blur) })
       return
+    case 'pencilTexture': {
+      // Optional scalars emitted only when present (absent → round-trip absent).
+      const a: Record<string, string> = { id: d.id }
+      if (d.roughnessPx != null) a.roughnessPx = num(d.roughnessPx)
+      if (d.edgePx != null) a.edgePx = num(d.edgePx)
+      if (d.grain != null) a.grain = num(d.grain)
+      if (d.grainPx != null) a.grainPx = num(d.grainPx)
+      if (d.stroke != null) a.stroke = num(d.stroke)
+      if (d.strokePx != null) a.strokePx = num(d.strokePx)
+      if (d.blotch != null) a.blotch = num(d.blotch)
+      if (d.blotchPx != null) a.blotchPx = num(d.blotchPx)
+      if (d.seed != null) a.seed = num(d.seed)
+      w.leaf(tag, a)
+      return
+    }
     case 'chromaticAberration':
       w.leaf(tag, { id: d.id, dx: num(d.dx), dy: num(d.dy) })
       return
@@ -358,6 +384,23 @@ function emitDef(w: Writer, d: Def): void {
       if (d.lightColor) a.lightColor = colorToAttr(d.lightColor)
       if (d.darkColor) a.darkColor = colorToAttr(d.darkColor)
       if (d.dir) a.dir = v2(d.dir)
+      w.leaf(tag, a)
+      return
+    }
+    case 'lighting': {
+      // Optional attrs emitted only when present, so absent fields round-trip as absent.
+      const a: Record<string, string> = { id: d.id }
+      if (d.depth != null) a.depth = num(d.depth)
+      if (d.relief != null) a.relief = d.relief
+      if (d.reliefPx != null) a.reliefPx = num(d.reliefPx)
+      if (d.lightDeg != null) a.lightDeg = num(d.lightDeg)
+      if (d.elevationDeg != null) a.elevationDeg = num(d.elevationDeg)
+      if (d.lightColor) a.lightColor = colorToAttr(d.lightColor)
+      if (d.diffuse != null) a.diffuse = num(d.diffuse)
+      if (d.specular != null) a.specular = num(d.specular)
+      if (d.shininess != null) a.shininess = num(d.shininess)
+      if (d.ambient != null) a.ambient = num(d.ambient)
+      if (d.seed != null) a.seed = num(d.seed)
       w.leaf(tag, a)
       return
     }
@@ -702,6 +745,7 @@ function parseDocument(node: PoNode): unknown {
     doc.globalLight = g
   }
   if (at.seed != null) doc.imperfection = { seed: Number(at.seed) }
+  if (at.fit != null) doc.fit = { margin: Number(at.fit) }
 
   const paletteNode = kids.find((n) => tagOf(n) === 'Palette')
   if (paletteNode) {
@@ -752,6 +796,19 @@ function parseDef(node: PoNode): Def {
       return { kind, id: at.id ?? '', dx: Number(at.dx), dy: Number(at.dy), blur: Number(at.blur), color: parseColor(at.color) }
     case 'gaussianBlur':
       return { kind, id: at.id ?? '', blur: Number(at.blur) }
+    case 'pencilTexture': {
+      const def: Extract<Def, { kind: 'pencilTexture' }> = { kind, id: at.id ?? '' }
+      if (at.roughnessPx != null) def.roughnessPx = Number(at.roughnessPx)
+      if (at.edgePx != null) def.edgePx = Number(at.edgePx)
+      if (at.grain != null) def.grain = Number(at.grain)
+      if (at.grainPx != null) def.grainPx = Number(at.grainPx)
+      if (at.stroke != null) def.stroke = Number(at.stroke)
+      if (at.strokePx != null) def.strokePx = Number(at.strokePx)
+      if (at.blotch != null) def.blotch = Number(at.blotch)
+      if (at.blotchPx != null) def.blotchPx = Number(at.blotchPx)
+      if (at.seed != null) def.seed = Number(at.seed)
+      return def
+    }
     case 'chromaticAberration':
       return { kind, id: at.id ?? '', dx: Number(at.dx), dy: Number(at.dy) }
     case 'bevel': {
@@ -761,6 +818,21 @@ function parseDef(node: PoNode): Def {
       if (at.lightColor != null) def.lightColor = parseColor(at.lightColor)
       if (at.darkColor != null) def.darkColor = parseColor(at.darkColor)
       if (at.dir != null) def.dir = parseVec2(at.dir)
+      return def
+    }
+    case 'lighting': {
+      const def: Extract<Def, { kind: 'lighting' }> = { kind, id: at.id ?? '' }
+      if (at.depth != null) def.depth = Number(at.depth)
+      if (at.relief != null) def.relief = at.relief as 'dome' | 'noise' | 'flat'
+      if (at.reliefPx != null) def.reliefPx = Number(at.reliefPx)
+      if (at.lightDeg != null) def.lightDeg = Number(at.lightDeg)
+      if (at.elevationDeg != null) def.elevationDeg = Number(at.elevationDeg)
+      if (at.lightColor != null) def.lightColor = parseColor(at.lightColor)
+      if (at.diffuse != null) def.diffuse = Number(at.diffuse)
+      if (at.specular != null) def.specular = Number(at.specular)
+      if (at.shininess != null) def.shininess = Number(at.shininess)
+      if (at.ambient != null) def.ambient = Number(at.ambient)
+      if (at.seed != null) def.seed = Number(at.seed)
       return def
     }
     case 'clipPath':

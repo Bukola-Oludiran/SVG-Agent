@@ -610,6 +610,18 @@ export function offsetMultiPolygon(
   return offsetPolys.length === 1 ? union(offsetPolys[0]!) : union(offsetPolys[0]!, ...offsetPolys.slice(1))
 }
 
+/**
+ * Heal a list of (possibly self-intersecting / overlapping) rings into a valid MultiPolygon via a
+ * polygon-clipping self-union. Used by the geometry module's open-stroke outliner to resolve the
+ * self-overlap an averaged-normal offset produces at tight concave corners. May throw on degenerate
+ * input (polygon-clipping's contract) — callers run inside the applyConstruction try/catch.
+ */
+export function unionRings(rings: number[][][]): MultiPolygon {
+  const polys = rings.filter((r) => r.length >= 3).map((r) => [r] as MultiPolygon[number])
+  if (polys.length === 0) return []
+  return polys.length === 1 ? union(polys[0]!) : union(polys[0]!, ...polys.slice(1))
+}
+
 /** Flatten a `polygon-clipping` MultiPolygon to a flat list of rings (outer + holes). */
 export function multiPolygonToRings(mp: MultiPolygon): number[][][] {
   const out: number[][][] = []

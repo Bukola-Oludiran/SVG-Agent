@@ -31,6 +31,10 @@ const Paint = z.object({
   strokeWidth: z.number().optional(),
   opacity: z.number().optional(),
   fillRule: z.enum(['nonzero', 'evenodd']).optional(),
+  strokeDasharray: z.array(z.number()).optional(),
+  strokeLinecap: z.enum(['butt', 'round', 'square']).optional(),
+  strokeLinejoin: z.enum(['miter', 'round', 'bevel']).optional(),
+  vectorEffect: z.enum(['none', 'non-scaling-stroke']).optional(),
   filter: z.array(z.string()).optional(),
 })
 
@@ -250,8 +254,40 @@ const gradientShadowDefs = [
   // `.finite()` rejects ±Infinity (zod's bare z.number() admits it) so it can't reach the SVG as
   // stdDeviation="Infinity"/dx="Infinity" — matching the finite-guarded Scopper twin (lensFilter bokeh/chroma).
   z.object({ kind: z.literal('gaussianBlur'), id: z.string(), blur: z.number().finite().min(0) }),
+  // Colored-pencil texture (edge waver + coarse blotch + directional strokes + fine tooth). px sizes
+  // finite/positive; strengths clamped 0..1.
+  z.object({
+    kind: z.literal('pencilTexture'),
+    id: z.string(),
+    roughnessPx: z.number().finite().min(0).optional(),
+    edgePx: z.number().finite().positive().optional(),
+    grain: z.number().finite().min(0).max(1).optional(),
+    grainPx: z.number().finite().positive().optional(),
+    stroke: z.number().finite().min(0).max(1).optional(),
+    strokePx: z.number().finite().positive().optional(),
+    blotch: z.number().finite().min(0).max(1).optional(),
+    blotchPx: z.number().finite().positive().optional(),
+    seed: z.number().finite().optional(),
+  }),
   z.object({ kind: z.literal('chromaticAberration'), id: z.string(), dx: z.number().finite(), dy: z.number().finite() }),
   z.object({ kind: z.literal('bevel'), id: z.string(), widthPx: z.number().optional(), intensity: z.number().optional(), lightColor: Color.optional(), darkColor: Color.optional(), dir: Vec2.optional() }),
+  // Relightable bump-map shading (height field from alpha → directional lamp → multiply over fill).
+  // px sizes finite (heightPx ≥0, reliefPx >0); strengths ≥0; elevation 0..90; ambient 0..1.
+  z.object({
+    kind: z.literal('lighting'),
+    id: z.string(),
+    depth: z.number().finite().min(0).optional(),
+    relief: z.enum(['dome', 'noise', 'flat']).optional(),
+    reliefPx: z.number().finite().positive().optional(),
+    lightDeg: z.number().finite().optional(),
+    elevationDeg: z.number().finite().min(0).max(90).optional(),
+    lightColor: Color.optional(),
+    diffuse: z.number().finite().min(0).optional(),
+    specular: z.number().finite().min(0).optional(),
+    shininess: z.number().finite().positive().optional(),
+    ambient: z.number().finite().min(0).max(1).optional(),
+    seed: z.number().finite().optional(),
+  }),
   // A construction frame the agent snaps to — non-recursive scalars, so it is safe
   // for BOTH the full Def union and the flat DefFlat (a flat leaf can snap to it).
   z.object({ kind: z.literal('grid'), id: z.string(), divisions: z.number().int().min(1).optional(), golden: z.boolean().optional(), extent: z.number().positive().optional() }),
@@ -288,6 +324,7 @@ export const DocumentSchema = z.object({
   defs: z.array(Def).optional(),
   root: GroupSchema,
   constraints: z.array(Constraint).optional(),
+  fit: z.object({ margin: z.number() }).optional(),
   globalLight: GlobalLight.optional(),
   imperfection: Imperfection.optional(),
 })

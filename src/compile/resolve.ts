@@ -19,6 +19,7 @@ import type {
   Ease,
   GlobalLight,
   GradientStop,
+  Group,
   Jitter,
   MaterialPreset,
   Paint,
@@ -32,6 +33,7 @@ import { lerpOklch, oklchLightness, shade } from './color'
 import {
   IDENT,
   type Mat,
+  apply,
   compose,
   fmt,
   isIdentity,
@@ -44,7 +46,7 @@ import {
 } from '../coords/mat'
 import { DEFAULT_GRID_DIVISIONS, GOLDEN_SNAP_RINGS, PHI, npMatrix, ring, round6 } from '../coords/space'
 import { cosets, latticeBasis } from '../coords/wallpaper'
-import { EXTRUDE_DEFAULT_ANGLE, FLATTEN_TOL, extrudeGeometry, foldBoolean, lowerToRings, multiPolygonToRings, offsetMultiPolygon, ringsToCommands } from './booleans'
+import { EXTRUDE_DEFAULT_ANGLE, FLATTEN_TOL, extrudeGeometry, flattenToRings, foldBoolean, lowerToRings, multiPolygonToRings, offsetMultiPolygon, ringsToCommands } from './booleans'
 import { commandsToD } from './path'
 import { hashId, mulberry32 } from './prng'
 import { lensPreset } from '../ir/lens-presets'
@@ -124,6 +126,12 @@ function paintAttrs(
   if (paint.strokeWidth != null) out['stroke-width'] = fmt(paint.strokeWidth, 4)
   if (paint.opacity != null) out.opacity = fmt(paint.opacity, 3)
   if (paint.fillRule != null) out['fill-rule'] = paint.fillRule
+  // Dash lengths are normalized — same units as stroke-width — so emit via the same fmt(.,4); the outer
+  // npMatrix scales them with everything else (unless vector-effect:non-scaling-stroke opts out).
+  if (paint.strokeDasharray?.length) out['stroke-dasharray'] = paint.strokeDasharray.map((n) => fmt(n, 4)).join(' ')
+  if (paint.strokeLinecap != null) out['stroke-linecap'] = paint.strokeLinecap
+  if (paint.strokeLinejoin != null) out['stroke-linejoin'] = paint.strokeLinejoin
+  if (paint.vectorEffect != null) out['vector-effect'] = paint.vectorEffect
   // `filter` is applied by emitShape via nested <g> wrappers, not as a shape attr.
   return out
 }
@@ -1772,7 +1780,7 @@ function stopEls(stops: GradientStop[], palette: Record<string, Color>, warnings
   }))
 }
 
-function defEl(d: MatDef, palette: Record<string, Color>, warnings: string[], size: number): SvgEl {
+function defEl(d: MatDef, palette: Record<string, Color>, warnings: string[], size: number, light: Required<GlobalLight>): SvgEl {
   switch (d.kind) {
     case 'linearGradient':
       return {
@@ -1842,6 +1850,52 @@ function defEl(d: MatDef, palette: Record<string, Color>, warnings: string[], si
         attrs: { id: d.id, x: '-100%', y: '-100%', width: '300%', height: '300%' },
         children: [{ tag: 'feGaussianBlur', attrs: { in: 'SourceGraphic', stdDeviation: fmt(d.blur, 4) } }],
       }
+    case 'pencilTexture': {
+      // Colored-pencil look = (1) a gentle EDGE WAVER + THREE stacked multiplicative noise layers at
+      // different scales: coarse BLOTCH (low-freq pigment unevenness = the layered depth), directional
+      // STROKES (anisotropic streaks = pencil marks), and fine TOOTH (high-freq paper grain). The
+      // multi-scale stack is what stops it reading as a smooth airbrush. Filter primitives run in the
+      // normalized user space INSIDE the npMatrix group (1 unit = size/2 px), so px params convert by
+      // dividing by `half` for magnitudes and by `half / px` for spatial frequencies (baseFrequency =
+      // cycles per user unit). color-interpolation-filters=sRGB keeps the texture from shifting the
+      // gradient's hue (default linearRGB darkens warm tones unevenly).
+      const half = size / 2
+      const clamp01 = (x: number) => Math.min(1, Math.max(0, x))
+      const dispScale = (d.roughnessPx ?? 1.4) / half // displacement magnitude, user units
+      const edgeFreq = half / (d.edgePx ?? 26) // low freq → long, gentle waver of the outline
+      const grainFreq = half / (d.grainPx ?? 2.4) // high freq → fine paper tooth
+      const blotchFreq = half / (d.blotchPx ?? 22) // very low freq → broad pigment patches
+      const strokePx = d.strokePx ?? 3.5
+      const strokeFy = half / strokePx // across the stroke (thickness)
+      const strokeFx = half / (strokePx * 3.5) // along the stroke (≈3.5× longer) → horizontal streaks
+      const grain = clamp01(d.grain ?? 0.18)
+      const stroke = clamp01(d.stroke ?? 0.16)
+      const blotch = clamp01(d.blotch ?? 0.14)
+      const seed = Math.trunc(d.seed ?? 1)
+      // A speckle whose ALPHA is the noise, scaled by strength. LIGHT = white (RGB 1 via the offset column)
+      // → screen-blended = the paper tooth showing through (the colored-pencil grain is LIGHTER, not dirt).
+      // DARK = black → multiply-blended = pigment pencil marks.
+      const speck = (s: number, light: boolean) =>
+        light ? `0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 ${fmt(s, 4)} 0` : `0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 ${fmt(s, 4)} 0`
+      // One texture layer: turbulence → alpha-scaled speckle → clip to the shape → screen/multiply onto acc.
+      const layer = (noiseFreq: string | number, strength: number, noiseSeed: number, nOct: string, tag: string, accIn: string, accOut: string, light: boolean): SvgEl[] => [
+        { tag: 'feTurbulence', attrs: { type: 'fractalNoise', baseFrequency: noiseFreq, numOctaves: nOct, seed: String(noiseSeed), result: `${tag}N` } },
+        { tag: 'feColorMatrix', attrs: { in: `${tag}N`, type: 'matrix', values: speck(strength, light), result: `${tag}A` } },
+        { tag: 'feComposite', attrs: { in: `${tag}A`, in2: 'pBase', operator: 'in', result: `${tag}C` } },
+        { tag: 'feBlend', attrs: { in: accIn, in2: `${tag}C`, mode: light ? 'screen' : 'multiply', result: accOut } },
+      ]
+      return {
+        tag: 'filter',
+        attrs: { id: d.id, x: '-12%', y: '-12%', width: '124%', height: '124%', 'color-interpolation-filters': 'sRGB' },
+        children: [
+          { tag: 'feTurbulence', attrs: { type: 'fractalNoise', baseFrequency: fmt(edgeFreq, 4), numOctaves: '2', seed: String(seed), result: 'pWarp' } },
+          { tag: 'feDisplacementMap', attrs: { in: 'SourceGraphic', in2: 'pWarp', scale: fmt(dispScale, 5), xChannelSelector: 'R', yChannelSelector: 'G', result: 'pBase' } },
+          ...layer(`${fmt(strokeFx, 4)} ${fmt(strokeFy, 4)}`, stroke, seed + 5, '1', 'pStroke', 'pBase', 'pS1', false), // directional pigment strokes (dark)
+          ...layer(fmt(blotchFreq, 4), blotch, seed + 9, '2', 'pBlotch', 'pS1', 'pS2', true), // coarse paper unevenness (light)
+          ...layer(fmt(grainFreq, 4), grain, seed + 17, '2', 'pTooth', 'pS2', 'pOut', true), // fine paper tooth (light)
+        ],
+      }
+    }
     case 'chromaticAberration': {
       // P5 uniform CA — ADD-THE-DIFFERENCE recombination. Isolate the R (and B) channel, offset it,
       // and add only the DELTA the offset introduced (offsetₓ − original) back onto the untouched
@@ -1995,6 +2049,93 @@ function defEl(d: MatDef, palette: Record<string, Color>, warnings: string[], si
         ],
       }
     }
+    case 'lighting': {
+      // Relightable BUMP-MAP shading. (1) derive a HEIGHT FIELD from the shape's own alpha — SVG lighting
+      // reads ALPHA, not luminance, as height (the probe's #1 rule); (2) light it with a directional lamp;
+      // (3) lift by an ambient floor so shadows aren't pure black; (4) MULTIPLY the shade over the shape's
+      // own fill so its colour survives (a lit 3D surface, not a recolor); (5) CLIP back to the silhouette
+      // with feComposite operator="in" against SourceAlpha — diffuse lighting is opaque and fills the whole
+      // filter region, so without the clip it bleeds past the shape (the probe's hard constraint). The light
+      // tracks the scene globalLight through the SAME single y-flip (toFilterDir) as bevel/specular, so a
+      // relit asset shares the design's light. Primitives run in the normalized user space inside the
+      // npMatrix group (1 unit = size/2 px); px params convert by /half. The slope that sets the shading is
+      // heightPx/reliefPx (both px), so the look is resolution-independent. sRGB keeps the base hue stable
+      // under the multiply (linearRGB — the spec default for lighting — shifts warm tones).
+      const half = size / 2
+      const clamp01 = (x: number) => Math.min(1, Math.max(0, x))
+      const relief = d.relief ?? 'dome'
+      // surfaceScale is the SVG lighting bump-STRENGTH — a unitless multiplier on the per-DEVICE-pixel
+      // alpha gradient (NOT a length, so it is NOT divided by half; the glossy material row likewise uses
+      // a bare constant). Higher = a steeper apparent surface = stronger shading.
+      const ss = fmt(Math.max(0, d.depth ?? 4), 3)
+      const reliefPx = d.reliefPx ?? 26
+      const lampColor = colorToCss(d.lightColor, palette, warnings) ?? '#ffffff'
+      // Scene light INTENSITY (default 1) scales the shading, exactly like the bevel/specular material rows
+      // (so dimming globalLight softens relit parts too = coherent across the design).
+      const specular = Math.max(0, d.specular ?? 0) * light.intensity
+      const shininess = fmt(Math.max(0, d.shininess ?? 20), 2)
+      const ambient = clamp01(d.ambient ?? 0.35)
+      const seed = Math.trunc(d.seed ?? 1)
+      // Light direction: authored override or the scene globalLight, through the ONE y-flip (matches the
+      // specularLighting material row — atan2 in the resolved y-down filter space).
+      const elevDeg = d.elevationDeg ?? light.elevation
+      const fdir = toFilterDir(lightDir({ angleDeg: d.lightDeg ?? light.angleDeg }))
+      const azimuth = fmt((Math.atan2(fdir.dy, fdir.dx) * 180) / Math.PI, 2)
+      const elevation = fmt(elevDeg, 2)
+      // NORMALIZE the diffuse response so a FLAT surface (normal straight up) renders at its FULL base
+      // colour instead of being dimmed by the elevation cosine (N·L = sin(elevation)). Without this,
+      // relighting a big flat region just darkens it uniformly and kills colour; with it, flat faces keep
+      // their colour and only CURVATURE shades — the lit face saturates to base, the away face darkens, so
+      // the effect reads as added 3D modelling, not global dimming. Clamp the divisor (grazing light).
+      // At near-grazing elevations (≲12°, where sin < the 0.2 clamp) the divisor can't fully lift a flat
+      // face, so flat regions DO dim there — physically correct for grazing light, and only reachable via a
+      // deliberately low elevation (default 45°). Intensity folds in here so flat full-colour ⇔ intensity 1.
+      const flatResponse = Math.max(0.2, Math.sin((elevDeg * Math.PI) / 180))
+      const diffuse = fmt((Math.max(0, d.diffuse ?? 1) * light.intensity) / flatResponse, 4)
+      const mkLight = (): SvgEl => ({ tag: 'feDistantLight', attrs: { azimuth, elevation } })
+
+      // (1) HEIGHT FIELD. 'dome' = blur the silhouette into a rounded inflate; 'noise' = bumpy turbulence
+      // clipped to the shape; 'flat' = raw alpha (a vertical cliff at the edge → rim-only emboss).
+      let heightIn = 'SourceAlpha'
+      const heightEls: SvgEl[] = []
+      if (relief === 'dome') {
+        heightEls.push({ tag: 'feGaussianBlur', attrs: { in: 'SourceAlpha', stdDeviation: fmt(reliefPx / half, 5), result: 'H' } })
+        heightIn = 'H'
+      } else if (relief === 'noise') {
+        heightEls.push(
+          { tag: 'feTurbulence', attrs: { type: 'fractalNoise', baseFrequency: fmt(half / reliefPx, 4), numOctaves: '2', seed: String(seed), result: 'Hn' } },
+          { tag: 'feComposite', attrs: { in: 'Hn', in2: 'SourceAlpha', operator: 'in', result: 'H' } },
+        )
+        heightIn = 'H'
+      }
+
+      // (2) DIFFUSE → (3) ambient lift → (4) multiply over the source colour → (5) clip to the shape.
+      const children: SvgEl[] = [
+        ...heightEls,
+        { tag: 'feDiffuseLighting', attrs: { in: heightIn, surfaceScale: ss, diffuseConstant: diffuse, 'lighting-color': lampColor, result: 'diff' }, children: [mkLight()] },
+        // shade = ambient + (1−ambient)·diff (per channel) so shadowed faces keep `ambient`× of the colour.
+        {
+          tag: 'feComponentTransfer',
+          attrs: { in: 'diff', result: 'shade' },
+          children: ['R', 'G', 'B'].map((ch) => ({ tag: `feFunc${ch}`, attrs: { type: 'linear', slope: fmt(1 - ambient, 4), intercept: fmt(ambient, 4) } })),
+        },
+        { tag: 'feBlend', attrs: { in: 'SourceGraphic', in2: 'shade', mode: 'multiply', result: 'lit' } },
+        { tag: 'feComposite', attrs: { in: 'lit', in2: 'SourceAlpha', operator: 'in', result: 'litClip' } },
+      ]
+      // (6) optional SPECULAR highlight branch, screen-blended over the diffuse term (glossy/wet look).
+      if (specular > 0) {
+        children.push(
+          { tag: 'feSpecularLighting', attrs: { in: heightIn, surfaceScale: ss, specularConstant: fmt(specular, 3), specularExponent: shininess, 'lighting-color': lampColor, result: 'spec' }, children: [mkLight()] },
+          { tag: 'feComposite', attrs: { in: 'spec', in2: 'SourceAlpha', operator: 'in', result: 'specClip' } },
+          { tag: 'feBlend', attrs: { in: 'litClip', in2: 'specClip', mode: 'screen' } },
+        )
+      }
+      return {
+        tag: 'filter',
+        attrs: { id: d.id, x: '-20%', y: '-20%', width: '140%', height: '140%', 'color-interpolation-filters': 'sRGB' },
+        children,
+      }
+    }
   }
 }
 
@@ -2059,6 +2200,9 @@ function applyAnimations(el: SvgEl, shape: Shape, warnings: string[]): void {
         const stroke = el.attrs.stroke
         if (stroke == null || stroke === 'none') {
           warnings.push(`drawOn on "${shape.id ?? shape.kind}" has no stroke — the draw-on will be invisible`)
+        }
+        if (el.attrs['stroke-dasharray'] != null) {
+          warnings.push(`drawOn on "${shape.id ?? shape.kind}" overrides its strokeDasharray — the static dash is dropped for the draw-on`)
         }
         // pathLength-normalize so dashoffset 1→0 draws the whole path regardless of geometry.
         // Resting (poster) state = fully drawn (dashoffset 0).
@@ -2294,6 +2438,95 @@ function buildShapeEl(
 
 // ---- entry ---------------------------------------------------------------
 
+// ---- content bbox + auto-fit (Document.fit) -------------------------------
+
+const FIT_SAMPLE_SEGS = 24 // circle/ellipse sampling for the fit AABB — deterministic, never size-derived
+
+interface AABB { minX: number; minY: number; maxX: number; maxY: number }
+
+function ellipsePts(c: Vec2, rx: number, ry: number): Vec2[] {
+  const out: Vec2[] = []
+  for (let i = 0; i < FIT_SAMPLE_SEGS; i++) {
+    const a = (2 * Math.PI * i) / FIT_SAMPLE_SEGS
+    out.push({ x: c.x + rx * Math.cos(a), y: c.y + ry * Math.sin(a) })
+  }
+  return out
+}
+
+/** Local-space sample points whose post-matrix AABB bounds the shape (curves flattened). */
+function fitSamplePoints(shape: Shape): Vec2[] {
+  switch (shape.kind) {
+    case 'circle':
+      return ellipsePts(shape.center, shape.r, shape.r)
+    case 'ellipse':
+      return ellipsePts(shape.center, shape.rx, shape.ry)
+    case 'rect': {
+      const hw = shape.width / 2
+      const hh = shape.height / 2
+      const c = shape.center
+      return [{ x: c.x - hw, y: c.y - hh }, { x: c.x + hw, y: c.y - hh }, { x: c.x + hw, y: c.y + hh }, { x: c.x - hw, y: c.y + hh }]
+    }
+    case 'line':
+      return [shape.a, shape.b]
+    case 'polyline':
+    case 'polygon':
+      return shape.points
+    case 'path':
+      return flattenToRings(shape.commands, FLATTEN_TOL).flat().map((p) => ({ x: p[0]!, y: p[1]! }))
+    case 'text':
+      return [shape.at] // plain <text> extent isn't measured — use outlineText for fit-accurate text
+    default:
+      return [] // group/symmetry recurse below; construction kinds are already lowered before fit runs
+  }
+}
+
+function accumulateBBox(shape: Shape, m: Mat, acc: AABB, warnings: string[]): void {
+  const lm = mul(m, transformToMat(shape.transform))
+  if (shape.kind === 'group') {
+    for (const c of shape.children) accumulateBBox(c, lm, acc, warnings)
+    return
+  }
+  if (shape.kind === 'symmetry') {
+    for (const im of symmetryInstances(shape.symmetry, shape.includeOriginal ?? true)) accumulateBBox(shape.child, mul(lm, im), acc, warnings)
+    return
+  }
+  if (shape.kind === 'text') {
+    // Only the anchor is measurable here — the glyph advance isn't — so fit may clip wide text.
+    warnings.push(`fit cannot measure plain text "${shape.id ?? shape.content.slice(0, 16)}" — use outlineText for fit-accurate bounds`)
+  }
+  for (const p of fitSamplePoints(shape)) {
+    const q = apply(lm, p)
+    if (q.x < acc.minX) acc.minX = q.x
+    if (q.x > acc.maxX) acc.maxX = q.x
+    if (q.y < acc.minY) acc.minY = q.y
+    if (q.y > acc.maxY) acc.maxY = q.y
+  }
+}
+
+/** AABB of the whole resolved root in normalized space, INCLUDING root's own transform. null if empty. */
+function contentBBox(root: Group, warnings: string[]): AABB | null {
+  const acc: AABB = { minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity }
+  accumulateBBox(root, IDENT, acc, warnings)
+  return Number.isFinite(acc.minX) ? acc : null
+}
+
+/** Map `box` into the [-(1-margin), 1-margin] square (aspect preserved, content recentred). */
+function fitMatrix(box: AABB, marginIn: number): Mat {
+  // Clamp to the documented (0..1) range: margin<0 would over-fill past the viewBox; margin≥1 would
+  // collapse fit to a silent no-op. Out-of-range inputs degrade predictably instead.
+  const margin = Math.min(Math.max(marginIn, 0), 0.999)
+  const cx = (box.minX + box.maxX) / 2
+  const cy = (box.minY + box.maxY) / 2
+  const halfW = (box.maxX - box.minX) / 2
+  const halfH = (box.maxY - box.minY) / 2
+  const target = 1 - margin
+  const kx = halfW > 1e-9 ? target / halfW : Infinity
+  const ky = halfH > 1e-9 ? target / halfH : Infinity
+  const k = Math.min(kx, ky)
+  const s = Number.isFinite(k) && k > 0 ? k : 1
+  return compose(scale(s, s), translate(-cx, -cy))
+}
+
 export function resolve(doc: Document): ResolvedDoc {
   const warnings: string[] = []
   const palette = doc.palette ?? {}
@@ -2305,12 +2538,27 @@ export function resolve(doc: Document): ResolvedDoc {
   const expanded = expandConics(materialized, palette)
   const imperfect = applyImperfection(expanded)
 
-  const defs = (imperfect.defs ?? []).map((d) => defEl(d, palette, warnings, doc.size))
+  // The resolved scene light (globalLight with defaults filled) — a directly-authored `lighting` Def
+  // without an explicit lightDeg/elevation tracks this, so every relit asset shares one light.
+  const sceneLight: Required<GlobalLight> = {
+    angleDeg: doc.globalLight?.angleDeg ?? DEFAULT_LIGHT.angleDeg,
+    intensity: doc.globalLight?.intensity ?? DEFAULT_LIGHT.intensity,
+    elevation: doc.globalLight?.elevation ?? DEFAULT_LIGHT.elevation,
+  }
+  const defs = (imperfect.defs ?? []).map((d) => defEl(d, palette, warnings, doc.size, sceneLight))
 
-  // One outer group carries the single normalized→pixel conversion.
+  // One outer group carries the single normalized→pixel conversion, the root's own transform (so a
+  // transform on the root group is honoured — not silently dropped), and the optional auto-fit.
+  const rootMat = transformToMat(imperfect.root.transform)
+  let outerMat = compose(npMatrix(doc.size), rootMat)
+  if (doc.fit) {
+    const box = contentBBox(imperfect.root, warnings)
+    if (box) outerMat = compose(npMatrix(doc.size), fitMatrix(box, doc.fit.margin), rootMat)
+    else warnings.push('fit requested but the document has no measurable content — skipping')
+  }
   const outer: SvgEl = {
     tag: 'g',
-    attrs: { transform: toSvgMatrix(npMatrix(doc.size)) },
+    attrs: { transform: toSvgMatrix(outerMat) },
     children: imperfect.root.children.map((c) => emitShape(c, palette, warnings)),
   }
 
