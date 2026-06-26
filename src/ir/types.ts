@@ -31,6 +31,17 @@ export interface Paint {
   opacity?: number // 0..1
   /** Fill winding rule. `evenodd` lets one path with an inner subpath punch a hole. */
   fillRule?: 'nonzero' | 'evenodd'
+  /** Dash pattern in NORMALIZED lengths (same space as strokeWidth): on,off,on,off… A single
+   * value [n] means dash = gap = n. Absent / [] = a solid stroke. (A `drawOn` animation on the same
+   * shape overrides this — they use different unit systems and can't coexist.) */
+  strokeDasharray?: number[]
+  /** End-cap of open strokes (and of each dash). Default 'butt'. 'round' makes dots from a [n] dash. */
+  strokeLinecap?: 'butt' | 'round' | 'square'
+  /** How stroke segments meet at corners. Default 'miter'. */
+  strokeLinejoin?: 'miter' | 'round' | 'bevel'
+  /** 'non-scaling-stroke' draws the stroke at a constant DEVICE width, ignoring the outer fit/size
+   * scale — so its width (and dash) are then in px, NOT normalized units. */
+  vectorEffect?: 'none' | 'non-scaling-stroke'
   /** Ordered list of Def ids to apply as filters (e.g. dropShadow/innerShadow). */
   filter?: string[]
 }
@@ -406,6 +417,38 @@ export type Def =
   // out-of-focus layer, keep the focal layer sharp) — the honest-ceiling analog of Scopper's focus
   // mask. `blur` = stdDeviation in normalized user units (same space as dropShadow.blur).
   | { kind: 'gaussianBlur'; id: string; blur: number }
+  // Colored-pencil / hand-drawn texture: a gentle edge waver (feTurbulence → feDisplacementMap) plus THREE
+  // stacked noise layers at different scales — directional pigment STROKES (dark, multiply), coarse paper
+  // BLOTCH (light, screen), and fine paper TOOTH (light, screen). Tooth/blotch LIGHTEN (the paper showing
+  // through, not dark grime); only the strokes darken (pencil marks). The multi-scale stack makes it read
+  // as layered, built-up pencil ("not a smooth airbrush"). Applied via `paint.filter`, so it textures a shape's
+  // fill AND stroke together over whatever gradient it carries. All sizes are in PIXELS at the doc's `size`
+  // (defEl divides by size/2 into the normalized filter space, like `bevel.widthPx`), so the look is
+  // resolution-independent. Use ONE shared instance across a scene → the noise field is global (one sheet
+  // of paper), giving spatially-coherent texture rather than per-shape reseeding.
+  | {
+      kind: 'pencilTexture'
+      id: string
+      /** Edge-waver displacement magnitude in px (default 1.4). 0 = no edge wobble. */
+      roughnessPx?: number
+      /** Wavelength of the edge waver in px (default 26); larger = a gentler, longer waver. */
+      edgePx?: number
+      /** Fine paper-tooth strength 0..1 (default 0.16) — peak darkening of the high-freq speckle. */
+      grain?: number
+      /** Tooth feature size in px (default 2.4); smaller = finer grain. */
+      grainPx?: number
+      /** Directional pencil-stroke strength 0..1 (default 0.22). 0 = no strokes. Streaks run ~horizontal
+       * (anisotropic noise); one shared instance = a consistent stroke direction across the scene. */
+      stroke?: number
+      /** Stroke thickness in px (default 3.5); the streaks are ~3.5× longer than thick. */
+      strokePx?: number
+      /** Coarse pigment-blotch strength 0..1 (default 0.14) — low-freq unevenness = the layered "depth". */
+      blotch?: number
+      /** Blotch feature size in px (default 22); larger = broader pigment patches. */
+      blotchPx?: number
+      /** Deterministic feTurbulence seed (default 1). */
+      seed?: number
+    }
   // Chromatic aberration: a UNIFORM per-channel lateral split (R offset +(dx,dy), B offset −(dx,dy),
   // recombined). This is the resvg-safe form; the RADIAL (r²-growing) CA Scopper's lensFilter does
   // needs 3 live taps and is browser-only in SVG. `dx`/`dy` are in normalized user units, filter-space
@@ -417,6 +460,45 @@ export type Def =
   // `dir` is absent the bevel defaults to a fixed down-right; edge colors default
   // white/black. `dir` is resolver-internal — it is NOT authored in MoonXML.
   | { kind: 'bevel'; id: string; widthPx?: number; intensity?: number; lightColor?: Color; darkColor?: Color; dir?: Vec2 }
+  // Relightable BUMP-MAP shading — "a flat region as a window into 3D". Derives a HEIGHT FIELD from the
+  // shape's own alpha (SVG lighting reads ALPHA as height), lights it with a directional lamp, and
+  // composites the shading back over the shape's EXISTING fill so its colour survives (the shape reads
+  // as a lit 3D surface, not a recolor). Light direction defaults to the scene `globalLight` — so every
+  // relit asset in a design shares ONE light = coherent shading — via the SAME single y-flip
+  // (toFilterDir) as bevel/specular. `relief` picks the height source: 'dome' (rounded inflate = blurred
+  // alpha — fully domes parts up to ~2×reliefPx wide, lights a soft rim on bigger ones), 'noise' (bumpy
+  // stucco = turbulence), or 'flat' (rim-only emboss = raw alpha). `reliefPx` is a PIXEL feature size at
+  // the doc's `size`; `depth` is a unitless bump STRENGTH (a multiplier on the per-device-pixel gradient,
+  // not a length). Applied via `paint.filter`; pairs with `pencilTexture` (surface texture) and `bevel`
+  // (edge). resvg-rendered (feDiffuseLighting/feSpecularLighting/feDistantLight all rasterize).
+  | {
+      kind: 'lighting'
+      id: string
+      /** Relief DEPTH / bump strength (unitless, default 4) — a multiplier on the surface gradient. Higher
+       * = a steeper apparent surface = stronger shading. 0 ≈ flat. Calibrated for typical render sizes; at
+       * very high raster resolutions the per-pixel gradient softens, so raise `depth`. */
+      depth?: number
+      /** Height-field source: 'dome' rounded inflate (default), 'noise' bumpy relief, 'flat' rim-only emboss. */
+      relief?: 'dome' | 'noise' | 'flat'
+      /** Relief feature size in px (default 26): gaussian blur radius for 'dome', noise wavelength for 'noise'. */
+      reliefPx?: number
+      /** Light azimuth in AUTHORING y-up degrees (0=east, 90=north/top). Absent → tracks scene globalLight. */
+      lightDeg?: number
+      /** Light elevation 0..90 degrees above the plane. Absent → tracks scene globalLight (default ~45). */
+      elevationDeg?: number
+      /** Lamp colour (default white). A tinted lamp tints the shading (warm sun, cool moonlight). */
+      lightColor?: Color
+      /** Diffuse (matte) strength (default 1). */
+      diffuse?: number
+      /** Specular/gloss strength (default 0 = matte). >0 adds a directional highlight (glossy/wet look). */
+      specular?: number
+      /** Specular exponent / shininess (default 20); higher = a tighter, sharper highlight. */
+      shininess?: number
+      /** Ambient floor 0..1 (default 0.35) so shadowed faces keep some base colour instead of going black. */
+      ambient?: number
+      /** Deterministic feTurbulence seed for relief='noise' (default 1). */
+      seed?: number
+    }
   // A conic (angular) gradient. SVG has no native conic primitive that resvg renders,
   // so the resolver's `expandConics` pass synthesizes it as a clipped wedge-fan: the
   // host fill is replaced by N colored wedge <path>s clipped to the host geometry.
@@ -454,6 +536,10 @@ export interface Document {
   defs?: Def[]
   root: Group
   constraints?: Constraint[]
+  /** Auto-fit the resolved content to the viewBox, leaving `margin` (0..1) of slack on each side
+   * (so content fills the [-(1-margin), 1-margin] box, aspect preserved). Absent = no fit (content
+   * is assumed to already fill [-1,1]). Use this instead of a manual scale-wrap. */
+  fit?: { margin: number }
   /** One scene light driving every derived shadow + bevel direction. */
   globalLight?: GlobalLight
   /** Seed for deterministic per-shape jitter (PRNG, never Math.random). */

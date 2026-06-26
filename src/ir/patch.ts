@@ -3,7 +3,7 @@
 // previous IR — convergent, and preserving what already works. `addSymmetry`
 // is the standout: it can promote a hand-placed pair into an exact mirror.
 
-import type { BooleanOp, Paint, Shape, SymmetryOp, Transform } from './types'
+import type { BooleanOp, Def, Paint, Shape, SymmetryOp, Transform } from './types'
 import type { Document } from './types'
 import { validateDocument } from './schema'
 
@@ -20,6 +20,9 @@ export type PatchOp =
   | { op: 'addBoolean'; ids: string[]; booleanOp: BooleanOp; flattenTol?: number }
   // Wrap exactly one node in an OffsetShape (concentric rings, stroke-outlining).
   | { op: 'addOffset'; id: string; by: number; join?: 'round' | 'miter' | 'bevel'; flattenTol?: number }
+  // Append a Def to doc.defs (or replace one with the same id — idempotent re-apply). For attaching a
+  // filter/material Def (e.g. `lighting`) that a node's paint.filter then references by id.
+  | { op: 'addDef'; def: Def }
 
 export interface PatchResult {
   doc: Document
@@ -164,6 +167,16 @@ function applyOne(doc: Document, op: PatchOp): void {
         ...(op.flattenTol != null ? { flattenTol: op.flattenTol } : {}),
       }
       sib.parent.children.splice(insertAt, 0, node)
+      return
+    }
+    case 'addDef': {
+      // The id becomes an SVG element id + url(#id) ref — reject the prototype keys (consistent with
+      // setNested's guard) so a hostile/garbage id never reaches the output.
+      if (UNSAFE_KEYS.has(op.def.id)) throw new Error(`unsafe def id "${op.def.id}"`)
+      if (!doc.defs) doc.defs = []
+      const i = doc.defs.findIndex((d) => d.id === op.def.id)
+      if (i >= 0) doc.defs[i] = op.def // idempotent: re-applying replaces the same-id Def
+      else doc.defs.push(op.def)
       return
     }
     case 'addOffset': {

@@ -72,6 +72,12 @@ function mapDefColors(d: Def, fn: (c: Color) => Color): Def {
     case 'clipPath':
     case 'mask':
       return { ...d, shape: mapShapeColors(d.shape, fn) }
+    case 'lighting':
+      // INTENTIONALLY not remapped: the lamp is a LIGHT SOURCE, not a pigment. The shape's fill
+      // (the pigment) is remapped on the shape and shows through the lighting's multiply, so the
+      // shading stays neutral across dark/mono/palette variations (recolouring the lamp to the mono
+      // ink would muddy the shade = ink×ink). Keep the lamp as authored.
+      return d
     default:
       return d
   }
