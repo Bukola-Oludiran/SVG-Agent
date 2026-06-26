@@ -5,25 +5,13 @@
 
 import { Type } from 'typebox'
 import { defineTool, type ToolDefinition } from '@earendil-works/pi-coding-agent'
-import type { Shape } from '../ir/types'
 import { xmlToDocument } from '../ir/xml'
 import { compileToSvg } from '../compile/resolve'
-import { rasterize } from '../raster/rasterize'
 import { withGuides } from '../raster/overlay'
 import { optimize } from '../finalize/optimize'
 import { makeVariations } from '../finalize/variations'
 import type { DesignStore } from './store'
-
-function countShapes(s: Shape): number {
-  if (s.kind === 'group') return 1 + s.children.reduce((n, c) => n + countShapes(c), 0)
-  if (s.kind === 'symmetry') return 1 + countShapes(s.child)
-  return 1
-}
-
-function pngToImageContent(svg: string, size: number): { type: 'image'; data: string; mimeType: string } {
-  const png = rasterize(svg, { width: Math.min(size, 512), background: '#ffffff' })
-  return { type: 'image', data: Buffer.from(png).toString('base64'), mimeType: 'image/png' }
-}
+import { countShapes, pngToImageContent } from './render-helpers'
 
 export interface ToolOptions {
   /** Whether the active model can see images (drives whether render returns a PNG). */

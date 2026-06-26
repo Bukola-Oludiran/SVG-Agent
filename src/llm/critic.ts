@@ -9,6 +9,7 @@ import type { Document } from '../ir/types'
 import { compileToSvg } from '../compile/resolve'
 import { rasterize } from '../raster/rasterize'
 import { withGuides } from '../raster/overlay'
+import { compositionReport, compositionSummary } from '../design/critique'
 
 /** Render a guide-overlaid PNG of the document as a base64 string. */
 export function renderGuidedPng(doc: Document, width = 512): string {
@@ -25,14 +26,16 @@ export async function critique(
   nodeIds: string[],
 ): Promise<Critique> {
   const pngBase64 = renderGuidedPng(doc)
+  const measured = compositionSummary(compositionReport(doc)) // deterministic aesthetics signal
   const content: Anthropic.ContentBlockParam[] = [
     { type: 'image', source: { type: 'base64', media_type: 'image/png', data: pngBase64 } },
     {
       type: 'text',
       text:
         `Design intent: ${intent}\n\n` +
+        `${measured}\n\n` +
         `Editable node ids: ${nodeIds.length ? nodeIds.join(', ') : '(none have ids)'}\n\n` +
-        `Critique the rendered logo against the guides and call emit_critique. ` +
+        `Critique the rendered logo against the guides AND the measured composition above, and call emit_critique. ` +
         `Reference only the node ids listed above in your edits.`,
     },
   ]

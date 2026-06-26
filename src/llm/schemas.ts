@@ -42,6 +42,8 @@ const Paint = z.object({
   stroke: Color.optional(),
   strokeWidth: z.number().optional(),
   opacity: z.number().optional(),
+  strokeDasharray: z.array(z.number()).optional(),
+  strokeLinecap: z.enum(['butt', 'round', 'square']).optional(),
 })
 
 const SymmetryOp = z.discriminatedUnion('op', [

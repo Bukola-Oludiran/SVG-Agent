@@ -22,6 +22,7 @@ All findings confirmed against source. The `align`/`distribute` stub, the `value
 | Add text-to-outline export | Medium | L | opentype/fontkit glyph→`PathCmd[]` pass + a bundled font so wordmarks are font-independent and deterministic. |
 | Handle blind critic when vision off | Low | S | Expose `backendHasVision()`; skip/cap critique when the backend can't see the PNG so a blind text judge can't auto-pass. |
 | Author an illustration mode | Low | S | Sequence AFTER clip + ribbon land — otherwise it is just prompts over the same impoverished shapes. |
+| Raster→vector ingest (vtracer) | Medium | M | Add a PNG→SVG trace path so a user can vectorize/reproduce an *existing* logo; the trace is ground-truth geometry, then re-author into clean named IR (see §3.4). |
 
 > Severity/effort fold in verifier corrections: the critic-`setAttr` gap is real but secondary (setTransform + addSymmetry already cover dominant logo wins), and the `align`/`distribute` model-emission likelihood is lower than first framed (the prose IR guide never teaches constraints) — but the advertised-but-stubbed honesty defect stands.
 
@@ -59,6 +60,30 @@ The honest fix — implement them; the machinery exists:
 - Add the `align`/`distribute` cases to `applyConstraint` alongside `centerOn`/`concentric`.
 
 If implementing is out of scope this cycle, the cheaper honest move is to **delete `align`/`distribute` from `Constraint` in `types.ts` and the zod schema** so the model cannot emit a constraint that is silently dropped. Do not leave it advertised-but-stubbed.
+
+### #4 (new capability) — Raster → vector INGEST via vtracer (reproduce/vectorize an existing logo)
+
+Today svg-agent only AUTHORS from a text brief; it has no way to take an existing raster logo (PNG/JPG) and turn it into IR. That is a real, recurring ask ("make THIS logo an SVG"), and a text-brief-only agent structurally cannot reproduce a specific reference — it has never seen it. The fix is a **trace-then-re-author** ingest path. Proven in-session on the AKILI mark (`dist-akili/akili_trace_poly.svg`): the autonomous text-brief agent and a hand-author both mis-read the icon as "5–6 flat towers"; **vtracer reproduced the true structure exactly** (two faceted buildings whose lit/shadow faces + negative-space corners imply 3D) because it reproduces what is actually there — there is no interpretation step to get wrong.
+
+**Tool.** [`vtracer`](https://github.com/visioncortex/vtracer) (visioncortex, MIT, Rust) — the best programmatic *color* tracer; also ships a WASM/lib build and a Node binding (`@neplex/vectorizer`). Verified working: `vtracer 0.6.5` via `cargo install vtracer` (no Homebrew formula — `brew install vtracer` resolves to unrelated casks). Alternatives considered: `potrace` (mono-only, needs pre-binarize; best curves), `autotrace` (color, older), `imagetracerjs` (pure-JS/npm, no native dep — likely the best fit to vendor since it runs in-process alongside resvg), Inkscape's Trace-Bitmap (potrace under the hood), and `vectorizer.ai` (paid REST API, highest quality). For a geometric logo, **polygon mode** is the right call.
+
+The command that worked (flat-color geometric mark):
+```bash
+vtracer -i icon.png -o trace.svg \
+  --mode polygon \        # straight edges (use 'spline' for the swoosh-type curves)
+  --filter_speckle 8 \    # discard anti-alias slivers < 8px
+  --color_precision 5 \   # fewer color buckets
+  --gradient_step 32      # merge gradient bands toward flat color
+```
+
+**The catch (why trace ≠ done).** Traced output is geometrically faithful but inert: anonymous `<path>`s with raw hex fills, no ids/layers, **wordmarks become outlined glyph paths (not editable `<text>`)**, stair-stepped edges when the source is low-res, and metallic gradients explode into ~12 near-duplicate shades unless you pre-quantize. So tracing is the *front* of the pipeline, not the product.
+
+**Proposed shape (Effort M), composes with everything in §4:**
+- A new `src/ingest/trace.ts` step: `tracePngToPaths(png, opts) → { paths: {d, fill}[], viewBox }`. Vendor `imagetracerjs` (no native dep, runs next to resvg) or shell out to `vtracer` if present; keep it behind a capability flag like the LLM backends.
+- **Pre-quantize** to ~4 colors before tracing (kills gradient banding) — `magick -colors N`, or an in-process k-means on the decoded pixels.
+- Lower the trace into IR as a `path` per region (reuse `compile/path.ts` typed `PathCmd[]`, NOT raw `d` strings — so the result stays inside the one `npMatrix` userSpace and is editable). Map each traced fill onto a **named palette** entry by nearest-color so dark/mono/favicon variations keep working.
+- **Trace the icon only; keep text as real `<text>`** (or as outlines once #2's text-to-outline export lands). Never trace a wordmark.
+- Best end state = **trace → (optional) vision-assisted re-author**: feed the traced regions back as ground-truth geometry and let the compose/critique loop clean them into semantic groups (`building1`/`building2`, lit/shadow faces, negative-space gaps) — exactly the manual rebuild done in `dist-akili/design.v3.xml`. Tracing buys fidelity; re-authoring buys editability; the pipeline should offer both.
 
 ## 4. Do not break
 

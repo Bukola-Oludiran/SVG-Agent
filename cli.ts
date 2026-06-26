@@ -89,7 +89,7 @@ async function main() {
   if (cmd === 'agent') {
     const brief = positional.join(' ').trim()
     if (!brief) {
-      console.error('usage: svg-agent agent "<brief>" [--mode logo|illustration] [--out dir]')
+      console.error('usage: svg-agent agent "<brief>" [--mode logo|illustration|design] [--out dir]')
       process.exit(1)
     }
     if (!hasApiKey()) {
@@ -101,9 +101,9 @@ async function main() {
     const { runAgent } = await import('./src/agent/run')
     const { documentToXml } = await import('./src/ir/xml')
 
-    // 'illustration' = the skeuomorphic Picasso agent (.pi/SYSTEM.illustration.md); default 'logo'.
-    const mode = flags.mode === 'illustration' ? 'illustration' as const : 'logo' as const
-    const outDir = resolve(process.cwd(), flags.out ?? (mode === 'illustration' ? 'dist-illustration' : 'dist-agent'))
+    // 'illustration' = skeuomorphic Picasso agent; 'design' = design-vocabulary agent; default 'logo'.
+    const mode = flags.mode === 'illustration' ? ('illustration' as const) : flags.mode === 'design' ? ('design' as const) : ('logo' as const)
+    const outDir = resolve(process.cwd(), flags.out ?? (mode === 'illustration' ? 'dist-illustration' : mode === 'design' ? 'dist-design' : 'dist-agent'))
     mkdirSync(outDir, { recursive: true })
 
     const INTERESTING = new Set(['agent_start', 'turn_start', 'tool_execution_start', 'tool_execution_end', 'auto_retry_start', 'agent_end'])
