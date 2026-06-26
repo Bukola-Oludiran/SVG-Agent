@@ -24,12 +24,16 @@ import { IR_AUTHORING_GUIDE } from '../llm/ir_guide'
 import { resolveAgentModel } from './model'
 import { DesignStore } from './store'
 import { makeTools } from './tools'
+import { DesignSession } from './session'
+import { makeDesignTools } from './design-tools'
+import { DESIGN_VOCAB_GUIDE } from './design-guide'
 
 // The project root holds .pi/SYSTEM.md (the agent's system prompt). src/agent/run.ts → up two.
 const PROJECT_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 
-/** Authoring mode: the default logo agent, or the skeuomorphic illustration ("Picasso") agent. */
-export type AgentMode = 'logo' | 'illustration'
+/** Authoring mode: the default logo agent, the skeuomorphic illustration ("Picasso") agent, or the
+ *  design-vocabulary agent (composes named parts + relationships via the Track-B tools). */
+export type AgentMode = 'logo' | 'illustration' | 'design'
 
 export interface RunAgentOptions {
   /** Observe the raw session event stream (for CLI/UI progress). */
@@ -54,13 +58,14 @@ export function makeResourceLoader(
   cwd: string,
   agentDir: string,
 ): DefaultResourceLoader | undefined {
-  if (mode !== 'illustration') return undefined
-  const systemPrompt = resolve(cwd, '.pi/SYSTEM.illustration.md')
+  // Logo uses the default loader (.pi/SYSTEM.md); other modes point at their own absolute prompt file.
+  const file = mode === 'illustration' ? '.pi/SYSTEM.illustration.md' : mode === 'design' ? '.pi/SYSTEM.design.md' : undefined
+  if (!file) return undefined
   return new DefaultResourceLoader({
     cwd,
     agentDir,
     settingsManager: SettingsManager.create(cwd, agentDir),
-    systemPrompt,
+    systemPrompt: resolve(cwd, file),
   })
 }
 
@@ -86,8 +91,10 @@ export async function runAgent(brief: string, opts: RunAgentOptions = {}): Promi
   authStorage.setRuntimeApiKey(provider, apiKey)
   const modelRegistry = ModelRegistry.create(authStorage)
 
-  const store = new DesignStore()
-  const tools = makeTools(store, { vision, mode })
+  const isDesign = mode === 'design'
+  const store = isDesign ? undefined : new DesignStore()
+  const designSession = isDesign ? new DesignSession() : undefined
+  const tools = isDesign ? makeDesignTools(designSession!, { vision }) : makeTools(store!, { vision, mode })
 
   const cwd = opts.cwd ?? PROJECT_ROOT
   const agentDir = resolve(homedir(), '.pi/agent')
@@ -108,13 +115,20 @@ export async function runAgent(brief: string, opts: RunAgentOptions = {}): Promi
 
   if (opts.onEvent) session.subscribe(opts.onEvent)
 
-  // The agent's MoonXML vocabulary. .pi/SYSTEM.md covers the basics; this is the FULL current
-  // reference (boolean/offset/extrude construction, the 17 wallpaper groups, animation, grid) so the
-  // agent can actually reach everything the codec accepts — these features post-date the .pi prompt.
-  const VOCAB = `\n\n## Full MoonXML vocabulary (use any of this)\n\n${IR_AUTHORING_GUIDE}`
+  // Vocabulary appended to the kickoff: the FULL MoonXML reference for logo/illustration; the
+  // design-tool doctrine for design mode (it never writes MoonXML).
+  const VOCAB = isDesign
+    ? `\n\n${DESIGN_VOCAB_GUIDE}`
+    : `\n\n## Full MoonXML vocabulary (use any of this)\n\n${IR_AUTHORING_GUIDE}`
 
-  await session.prompt(
-    (mode === 'illustration'
+  const kickoff = isDesign
+    ? `Design a logo for this brief:\n\n${brief}\n\n` +
+        `Build it by composing NAMED PARTS and RELATIONSHIPS with the design tools — never raw geometry. ` +
+        `Plan the focal point first; set_canvas, add_part the big masses, arrange them (place_at on a power ` +
+        `point from layout_points, nest, reads_as_one, echo for depth), then render() AND ` +
+        `measure_composition() to judge, revise with undo/place_at, and finalize() once it reads as one ` +
+        `coherent mark. Never finalize a blank canvas.`
+    : mode === 'illustration'
       ? `Illustrate this object as a skeuomorphic SVG:\n\n${brief}\n\n` +
           `Author a back-to-front layer stack in MoonXML with author_design (tag layers with ` +
           `material + elevation, set globalLight once; reach for boolean/offset/extrude for solid ` +
@@ -124,24 +138,37 @@ export async function runAgent(brief: string, opts: RunAgentOptions = {}): Promi
           `Author it in MoonXML with author_design, then render() to SEE it. You MUST critique your ` +
           `own render and revise with author_design at least once (fix centring, symmetry, contrast, ` +
           `and—if there is a wordmark—typography), then call finalize() before you stop. Never stop ` +
-          `after a single author_design; never finalize a blank or near-empty canvas.`) + VOCAB,
-  )
+          `after a single author_design; never finalize a blank or near-empty canvas.`
 
-  // Fallback: if the agent stopped without calling finalize but authored something, finalize it
-  // so the caller always gets a usable artifact.
-  if (!store.finalized && store.current) {
-    const { svg } = compileToSvg(store.current)
-    store.finalSvg = optimize(svg)
-    store.variations = makeVariations(store.current)
+  await session.prompt(kickoff + VOCAB)
+
+  if (isDesign) {
+    // Fallback finalize so the caller always gets an artifact, then read results off the session.
+    if (!designSession!.finalized && designSession!.partIds.length > 0) designSession!.finalize()
+    return {
+      svg: designSession!.finalSvg,
+      ir: designSession!.partIds.length > 0 ? designSession!.document : undefined,
+      variations: designSession!.variations,
+      finalized: designSession!.finalized,
+      authored: designSession!.authored,
+      rendered: designSession!.rendered,
+      model: label,
+    }
   }
 
+  // logo / illustration: read results off the DesignStore (behaviour unchanged).
+  if (!store!.finalized && store!.current) {
+    const { svg } = compileToSvg(store!.current)
+    store!.finalSvg = optimize(svg)
+    store!.variations = makeVariations(store!.current)
+  }
   return {
-    svg: store.finalSvg,
-    ir: store.current,
-    variations: store.variations,
-    finalized: store.finalized,
-    authored: store.authored,
-    rendered: store.rendered,
+    svg: store!.finalSvg,
+    ir: store!.current,
+    variations: store!.variations,
+    finalized: store!.finalized,
+    authored: store!.authored,
+    rendered: store!.rendered,
     model: label,
   }
 }

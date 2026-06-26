@@ -1,5 +1,5 @@
 import type { Mode } from './types'
-import { IR_AUTHORING_GUIDE } from '../llm/ir_guide'
+import { IR_AUTHORING_GUIDE, ARTIST_DESIGN_GUIDE } from '../llm/ir_guide'
 
 const PLAN_SYSTEM = `You are a senior brand designer planning a LOGO from a brief.
 Think about brand vibe, color psychology, and a single strong iconographic idea.
@@ -13,12 +13,16 @@ Produce a concrete plan:
 - symmetryPlan: choose mirror / radial / none and say why. Most strong marks have an axis of symmetry.
 - wordmark: the brand name to set in type, if a wordmark belongs in the lockup (often optional).
 - background hex.
+- composition: name the ONE focal element and where it sits — a rule-of-thirds / golden power point
+  (±0.33 or ±0.236), or dead-centre only if the mark is radially symmetric; everything else supports it.
 Keep the icon buildable from a handful of primitives.`
 
 const COMPOSE_SYSTEM = `You are a precise vector draftsman. Turn the design plan into an IR document
 by calling the emit_document tool.
 
 ${IR_AUTHORING_GUIDE}
+
+${ARTIST_DESIGN_GUIDE}
 
 LOGO-SPECIFIC GUIDANCE:
 - Center the mark on (0,0). Use symmetry nodes for any repeated or mirrored element — never hand-duplicate.
@@ -53,6 +57,15 @@ Evaluate against this rubric and call emit_critique:
   rendered with a SUBSTITUTED system font, so its exact letterforms are NOT reliable ground truth — an
   <OutlineText> wordmark is the true, font-independent geometry. Judge a <Text> wordmark's PLACEMENT and
   SIZE, but don't over-critique its precise letter shapes; the shippable wordmark should be outlined.
+- Composition & focal hierarchy — judge with the MEASURED COMPOSITION numbers in the message, do NOT
+  eyeball: is there ONE clear focal element, and does it sit on a power point (±0.33 or ±0.236), or
+  dead-centre only if the mark is radially symmetric? If balanceOffset is high / the centroid is off
+  centre, the mass is lopsided — propose a setTransform to recentre it (a HIGH issue). If coverage is
+  <3% (too small) or >60% (too heavy), propose a setTransform rescale. If there is NO weight hierarchy
+  across many stroked elements, propose restyle on strokeWidth to make the frame heavier and the detail
+  lighter (3 tiers max). Is the negative space even and the rhythm of any repeated elements regular?
+- Reads as intended — does the mark communicate the stated design intent at a glance and survive at
+  favicon size? If it doesn't read, say what's muddying it (clutter, weak focal, even weights).
 
 Score 0–100; pass=true only if it is genuinely shippable. List concrete issues with severity, and
 propose edits BY NODE ID using the allowed ops (restyle, setAttr, setTransform, remove, addSymmetry,

@@ -111,4 +111,9 @@ mark, 72/100). Design quality tracks model strength — the IR + vision-critic e
   defs + layer-stack/lighting rules. A second `Mode`, same pipeline.
 - `align`/`distribute` constraints are stubbed (best-effort, logged); v1 implements `centerOn`/`concentric`.
 - text→outline conversion for font-independent wordmarks (resvg uses system fonts today).
+- **raster → vector INGEST** (vectorize/reproduce an *existing* PNG logo): a `trace → re-author`
+  path via `vtracer` (polygon mode) or vendored `imagetracerjs`. The tracer captures ground-truth
+  geometry a text brief can't (it reproduces what's actually there); then re-author into clean named
+  IR + real `<text>`. Verified in-session — see `RESEARCH_IMPROVEMENTS.md` §3.4 for the design + the
+  exact command.
 - the M-Ingress HTTP daemon (the web `/api/generate` is the seam).

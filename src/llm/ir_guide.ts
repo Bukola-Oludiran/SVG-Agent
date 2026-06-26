@@ -41,9 +41,10 @@ SYMMETRY — DRAW ONCE, LET THE COMPILER REPLICATE (use this heavily, it is exac
   or p6m for a rich kaleidoscopic fill, p1 for a plain repeat. Pick the cell size so tiles abut.
 - For a left/right symmetric mark, draw only the right half and wrap it in a vertical mirror.
 
-PAINT: every shape may have paint:{ fill, stroke, strokeWidth, opacity }.
+PAINT: every shape may have paint:{ fill, stroke, strokeWidth, opacity, strokeDasharray, strokeLinecap }.
 - Color is { kind:"hex", value:"#1f6feb" } or { kind:"ref", ref:"<palette key>" } or { kind:"hsl", h,s,l } or { kind:"none" }.
 - strokeWidth is normalized (0.01 ≈ a thin line). Prefer flat fills for clean logos.
+- strokeDasharray is [on,off,…] in the SAME normalized units (e.g. [0.02,0.02] = dashed; [0.001,0.02] with strokeLinecap:"round" = dotted). Omit for a solid line.
 
 DOCUMENT shape:
 {
@@ -171,6 +172,20 @@ compute the resulting outline yourself.
   DoF in SVG is per-shape: blur the out-of-focus layer and keep the focal subject sharp. CA is a uniform
   lateral fringe (a stylized lens look, not true optics). Use both sparingly.
 
+- RELIEF / 3D LIGHTING (bump-map shading) — a Def filter that makes a region read as a lit 3D surface
+  (it keeps its own colour). The light tracks the scene light (set lightAngle="…" lightElevation="…" on
+  the <Document> root), so every relit shape shares one light = coherent depth. Declared in <Defs>,
+  referenced via filter="id":
+    <Lighting id="lit" relief="dome" depth="4" reliefPx="40" />  // rounded inflate (best on a SMALL part)
+    <Lighting id="coin" relief="dome" depth="6" specular="1" />  // + a glossy highlight (wet/metallic)
+    <Lighting id="bump" relief="noise" depth="3" />              // bumpy/organic surface relief
+  relief = "dome" (rounded inflate — fully domes a SMALL part; for a medium/large part raise reliefPx
+  toward the part's on-screen radius or it only catches a lit rim), "noise" (stucco), or "flat" (rim-only
+  emboss). depth = bump strength (default 4). Optional: specular>0 for gloss, lightColor (warm/cool lamp),
+  ambient (shadow floor, default 0.35), lightDeg/elevationDeg to override the scene light (keep elevation
+  ≳15° — a near-grazing light dims flat faces, as real grazing light does). Use on a FOCAL form for depth
+  — not on everything (shading reads as importance).
+
 - GRID / GOLDEN-RATIO CONSTRUCTION — snap the mark to a named frame the critic also judges
   against. Declare ONE grid in Defs and snap shapes to it; never hand-round coordinates.
     Defs:  <Grid id="g8" divisions="8" golden="true" />
@@ -201,3 +216,63 @@ RULES:
 - Keep it simple: a strong logo is usually 2–6 shapes plus optional symmetry and a wordmark.
 - For a wordmark, use outlineText (not text) — it composes, extrudes, and ships font-independently.
 - Use the palette: define 2–4 named colors and reference them, so dark/light variants are mechanical.`
+
+// The ARTIST guide (Track B4). IR_AUTHORING_GUIDE above teaches how to OPERATE the tools; this teaches
+// how to DESIGN with them — construction discipline, composition, weight hierarchy, relationships,
+// depth, and reference-reading. Principles the model applies while emitting IR (it can use the concrete
+// normalized numbers — thirds/golden points, weight tiers — directly).
+export const ARTIST_DESIGN_GUIDE = `HOW TO THINK LIKE A DESIGNER (not just operate the tools):
+The shapes above are your instrument. These are the principles for COMPOSING them into a deliberate
+design rather than a pile of individually-correct geometry.
+
+WORK IN PASSES — block in big, refine small; never start from detail:
+1. INTENT — say in one line what the mark communicates and how it should READ
+   ("a calm single-axis palm emblem; the waves recede into depth"). Design to that sentence.
+2. SILHOUETTE / big masses — the 2–4 shapes that read at favicon size. Balance these FIRST.
+3. STRUCTURE — how the masses relate (axis, symmetry, what connects to what).
+4. DETAIL — the smaller forms that sit ON the structure.
+5. TEXTURE — fringes / hatching / dashes (always the lightest weight).
+6. WEIGHT PASS — set the line-weight hierarchy (below).
+7. COLOR — last; a strong mark works in a single ink first.
+
+COMPOSITION:
+- ONE focal point. Decide what the eye hits first and make it dominant via size, weight, contrast, or isolation.
+- Place the focal element on a POWER POINT, not dead-centre, UNLESS the mark is radially symmetric.
+  Rule-of-thirds power points (normalized): (±0.33, ±0.33). Golden-section points: (±0.236, ±0.236).
+  Reserve dead-centre (0,0) for radial / mirror-symmetric marks.
+- BALANCE the visual mass about the optical centre; keep NEGATIVE SPACE even and intentional.
+- RULE OF ODDS — 3 or 5 of a thing reads more naturally than 2 or 4.
+- RHYTHM — repeated elements must be EVENLY spaced; use a symmetry / array node, never hand-space them.
+
+LINE-WEIGHT HIERARCHY — a deliberate pass, not one width everywhere (at most 3 tiers):
+- frame / primary form  → heaviest  (strokeWidth ~0.012)
+- secondary structure   → medium    (~0.008)
+- detail / texture      → lightest  (~0.005)
+  The eye reads heavy→light as near→far and important→incidental.
+
+MAKE FORMS READ AS ONE (relationships, not loose parts):
+- To CONNECT two forms into a single gesture, BRIDGE them: leave the first along its edge (tangentially)
+  and meet the second at ~90° (perpendicular to its edge where they touch). A clean join reads as
+  continuous; a glancing overlap reads as clutter.
+- NEST a motif inside a frame, centred with even margin.
+- ECHO a motif at a RECEDING scale + offset to imply depth (each copy smaller toward the back).
+
+DEPTH / PERSPECTIVE — receding elements get SMALLER toward the back and sit along a common line toward a
+vanishing direction; scale them down progressively (e.g. ×0.7 per step), never randomly.
+
+MATERIALS & DIRECTIONAL LIGHT (3D shading) — use a lighting/relief Def (or the relight verb) to make a
+form read as a lit 3D surface rather than a flat fill: the face toward the light keeps its full colour,
+the face away falls into shadow, so curvature becomes visible. Default the light to the scene globalLight
+so ALL shaded forms agree on one direction (incoherent per-element lighting is the tell of a flat
+composite). Reach for it on the ONE focal form (a coin, a leaf, a drop, a domed letter) — shading reads
+as importance, so lighting everything flattens the hierarchy. Add a small specular highlight only for a
+wet/glossy/metallic read; keep it matte otherwise. "dome" relief fully inflates a SMALL part; a medium or
+large form only catches a lit rim unless you raise the relief feature size toward its radius.
+
+READING A REFERENCE — extract STRUCTURE, never trace: pull how many elements, their arrangement, what
+connects to what, and the proportions, then rebuild with clean parametric shapes. Regularize hand-drawn
+wobble (a sketched circle becomes a TRUE circle). A trace reproduces the noise; you want the intent.
+
+BEFORE EMITTING, self-check: clear focal point? mass balanced? negative space even? weight hierarchy
+present? rhythm even? Anything that feels "off" is almost always a centring, spacing, or weight problem —
+fix it there, don't add more elements.`
