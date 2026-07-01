@@ -29,16 +29,96 @@ function walk(s: Shape, visit: (s: Shape) => void): void {
 
 const BALANCE_TOL = 0.22
 
+/** Detect the rendered background from the four corners (median per channel) so the ink metric measures
+ *  the MARK, not a full-frame brand-colour backdrop. A logo's IR usually paints a full-frame fill in the
+ *  brand bg colour; measuring ink as "differs from white" then counts that whole fill (coverage ≈ 100%)
+ *  and the critic wrongly judges every dark-bg mark "over-scaled". A transparent logo leaves white
+ *  corners, so this degrades to the old white-background behaviour. */
+function detectBackground(pixels: Uint8Array | Buffer, width: number, height: number): number[] {
+  const corners: Array<[number, number]> = [
+    [0, 0],
+    [width - 1, 0],
+    [0, height - 1],
+    [width - 1, height - 1],
+  ]
+  const channel = (k: number): number => {
+    const vals = corners
+      .map(([x, y]) => {
+        const idx = (y * width + x) * 4
+        return (pixels[idx + 3] ?? 0) < 16 ? 255 : (pixels[idx + k] ?? 255) // transparent corner → white
+      })
+      .sort((a, b) => a - b)
+    return (vals[1]! + vals[2]!) / 2 // median of 4 = mean of the middle two (robust to one corner of ink)
+  }
+  return [channel(0), channel(1), channel(2)]
+}
+
+const round3 = (n: number): number => Math.round(n * 1000) / 1000
+
+/**
+ * Reframe an SVG so its visible mark fills ~`fill` of the canvas, optically centred — a deterministic
+ * finalize that fixes under-scaled or off-centre marks regardless of the model (turbo/GLM rarely nail
+ * scale on its own). Rewrites ONLY the viewBox; the full-frame background fill still covers it and the
+ * geometry is untouched. No-ops if there's no mark, or if fitting would zoom OUT past the original frame
+ * (which would expose area outside the background fill).
+ */
+export function fitToFrame(svg: string, opts: { fill?: number; size?: number } = {}): string {
+  const fill = opts.fill ?? 0.82
+  const px = opts.size ?? 256
+  const vb = svg.match(/viewBox="(-?[\d.]+) (-?[\d.]+) (-?[\d.]+) (-?[\d.]+)"/)
+  if (!vb) return svg
+  const vx = parseFloat(vb[1]!),
+    vy = parseFloat(vb[2]!),
+    vw = parseFloat(vb[3]!),
+    vh = parseFloat(vb[4]!)
+  let img: ReturnType<Resvg['render']>
+  try {
+    img = new Resvg(svg, { fitTo: { mode: 'width', value: px }, background: 'white' }).render()
+  } catch {
+    return svg
+  }
+  const { pixels, width, height } = img
+  const bg = detectBackground(pixels, width, height)
+  let minX = width,
+    minY = height,
+    maxX = -1,
+    maxY = -1
+  for (let j = 0; j < height; j++) {
+    for (let i = 0; i < width; i++) {
+      const idx = (j * width + i) * 4
+      if ((pixels[idx + 3] ?? 0) < 16) continue
+      const diff = Math.abs((pixels[idx] ?? 0) - bg[0]!) + Math.abs((pixels[idx + 1] ?? 0) - bg[1]!) + Math.abs((pixels[idx + 2] ?? 0) - bg[2]!)
+      if (diff < 24) continue
+      if (i < minX) minX = i
+      if (i > maxX) maxX = i
+      if (j < minY) minY = j
+      if (j > maxY) maxY = j
+    }
+  }
+  if (maxX < minX || maxY < minY) return svg // empty mark — leave it
+  // ink bbox → viewBox user units
+  const bx0 = vx + (minX / width) * vw
+  const bx1 = vx + ((maxX + 1) / width) * vw
+  const by0 = vy + (minY / height) * vh
+  const by1 = vy + ((maxY + 1) / height) * vh
+  const cx = (bx0 + bx1) / 2
+  const cy = (by0 + by1) / 2
+  const side = Math.max(bx1 - bx0, by1 - by0) / fill
+  if (side >= Math.max(vw, vh)) return svg // already fills the frame (or larger) — don't zoom out
+  const nb = `${round3(cx - side / 2)} ${round3(cy - side / 2)} ${round3(side)} ${round3(side)}`
+  return svg.replace(/viewBox="-?[\d.]+ -?[\d.]+ -?[\d.]+ -?[\d.]+"/, `viewBox="${nb}"`)
+}
+
 /** Measure a document's composition from its deterministic raster + IR. `size` = analysis resolution. */
 export function compositionReport(doc: Document, opts: { size?: number } = {}): CompositionReport {
   const px = opts.size ?? 128
   const { svg } = compileToSvg(doc)
-  // Render on a forced WHITE background — exactly what the critic's guided PNG uses — so the metric
-  // measures the mark as the critic sees it AND dark/black ink is never mistaken for the background
-  // (a transparent canvas would make black ink RGB ≈ the [0,0,0] of a transparent pixel).
+  // Render on white, then DETECT the actual background from the corners — the IR's full-frame brand-bg
+  // fill must count as background, not ink, or coverage reads ≈ 100% and the (vision-off on GLM) critic
+  // wrongly flags every dark-bg mark as over-scaled. See detectBackground.
   const img = new Resvg(svg, { fitTo: { mode: 'width', value: px }, background: 'white' }).render()
   const { pixels, width, height } = img
-  const bg = [255, 255, 255]
+  const bg = detectBackground(pixels, width, height)
   let total = 0
   let sx = 0
   let sy = 0

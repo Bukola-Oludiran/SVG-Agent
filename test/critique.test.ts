@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import type { Document, Shape } from '../src/ir/types'
-import { compositionReport, compositionSummary } from '../src/design/critique'
+import { compositionReport, compositionSummary, fitToFrame } from '../src/design/critique'
+import { compileToSvg } from '../src/compile/resolve'
 
 const ink = { kind: 'hex' as const, value: '#111111' }
 const doc = (children: Shape[]): Document => ({ size: 256, background: { kind: 'hex', value: '#ffffff' }, root: { kind: 'group', children } })
@@ -64,6 +65,33 @@ describe('B5 compositionReport — deterministic aesthetics signal', () => {
   it('is deterministic (same doc → identical report)', () => {
     const d = doc([{ kind: 'circle', center: { x: 0.1, y: -0.1 }, r: 0.3, paint: { fill: ink } }])
     expect(JSON.stringify(compositionReport(d))).toBe(JSON.stringify(compositionReport(d)))
+  })
+
+  // The bug fix: a light mark on a DARK brand background must measure the MARK, not the full-frame
+  // background fill. Before the detectBackground fix this reported coverage ≈ 1.0 → false "over-scaled".
+  it('measures the mark, not the brand background (dark-bg logo is not 100% coverage)', () => {
+    const dark: Document = {
+      size: 256,
+      background: { kind: 'hex', value: '#0a0a0a' },
+      root: { kind: 'group', children: [{ kind: 'circle', center: { x: 0, y: 0 }, r: 0.2, paint: { fill: { kind: 'hex', value: '#f5f5f5' } } }] },
+    }
+    const r = compositionReport(dark)
+    expect(r.coverage).toBeLessThan(0.3) // the small mark, NOT the ~1.0 of the background fill
+    expect(r.notes.some((n) => /breathing room|>60%|heavy/i.test(n))).toBe(false)
+  })
+
+  it('fitToFrame reframes an under-scaled mark to fill the canvas (zooms the viewBox in)', () => {
+    const dark: Document = {
+      size: 256,
+      background: { kind: 'hex', value: '#0a0a0a' },
+      root: { kind: 'group', children: [{ kind: 'circle', center: { x: 0, y: 0 }, r: 0.15, paint: { fill: { kind: 'hex', value: '#f5f5f5' } } }] },
+    }
+    const { svg } = compileToSvg(dark)
+    const fitted = fitToFrame(svg)
+    const side = (s: string) => parseFloat(s.match(/viewBox="-?[\d.]+ -?[\d.]+ (-?[\d.]+) /)![1]!)
+    expect(side(fitted)).toBeLessThan(side(svg)) // zoomed in → mark fills more of the frame
+    const after = compositionReport({ ...dark }) // sanity: report still works post-change
+    expect(after.coverage).toBeGreaterThan(0)
   })
 
   it('compositionSummary renders the numbers for the critic prompt', () => {

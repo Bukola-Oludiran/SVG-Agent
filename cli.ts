@@ -9,6 +9,7 @@ import { resolve } from 'node:path'
 import { SvgAgent } from './src/engine'
 import { hasApiKey } from './src/llm/client'
 import { validateDocument } from './src/ir/schema'
+import { fitToFrame } from './src/design/critique'
 
 function parseFlags(args: string[]): { positional: string[]; flags: Record<string, string> } {
   const positional: string[] = []
@@ -72,14 +73,17 @@ async function main() {
       onLog: (m) => console.error(`· ${m}`),
     })
 
-    writeFileSync(resolve(outDir, 'logo.svg'), result.svg)
+    // Deterministic finalize: reframe so the mark fills the canvas with even margin (fast GLM models
+    // rarely nail scale). Opt out with --no-fit.
+    const fit = (s: string): string => (flags['no-fit'] ? s : fitToFrame(s))
+    writeFileSync(resolve(outDir, 'logo.svg'), fit(result.svg))
     writeFileSync(resolve(outDir, 'ir.json'), JSON.stringify(result.ir, null, 2))
     writeFileSync(
       resolve(outDir, 'critique.json'),
       JSON.stringify({ spec: result.spec, bestScore: result.bestScore, log: result.critiqueLog }, null, 2),
     )
     for (const v of result.variations) {
-      writeFileSync(resolve(outDir, `logo.${v.name}.svg`), v.svg)
+      writeFileSync(resolve(outDir, `logo.${v.name}.svg`), fit(v.svg))
     }
     console.error(`\n✓ best score ${result.bestScore} over ${result.rounds} round(s)`)
     console.error(`  wrote ${outDir}/logo.svg (+ ${result.variations.length} variations, ir.json, critique.json)`)
@@ -142,12 +146,15 @@ async function main() {
       process.exit(1)
     }
     const { svg, warnings } = agent.compile(v.doc)
+    // Match the generate path: reframe the mark to fill the canvas (opt out with --no-fit). This is the
+    // path ASA's per-variant recolor uses, so the hosted fan-out logos get the same framing.
+    const finalSvg = flags['no-fit'] ? agent.optimize(svg) : fitToFrame(agent.optimize(svg))
     const out = flags.out ? resolve(process.cwd(), flags.out) : null
     if (out) {
-      writeFileSync(out, agent.optimize(svg))
+      writeFileSync(out, finalSvg)
       console.error(`wrote ${out}`)
     } else {
-      process.stdout.write(agent.optimize(svg))
+      process.stdout.write(finalSvg)
     }
     if (warnings.length) console.error('warnings:', warnings.join('; '))
     return
