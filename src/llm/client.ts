@@ -153,7 +153,11 @@ async function forceToolCallAnthropic<T>(opts: ToolCallOptions<T>): Promise<T> {
     const res = await createWithEffortFallback(anthropic, {
       model,
       max_tokens: opts.maxTokens ?? 16000,
-      system: opts.system,
+      // Ephemeral cache breakpoint on the (single, static) system block. Tools render BEFORE
+      // system, so this caches the whole static prefix — recursive IR schema + system prompt,
+      // ~27k tokens re-sent on every compose/critique call — at ~0.1× read price after the
+      // first write. Anthropic path only; the pi path has no cache_control.
+      system: [{ type: 'text', text: opts.system, cache_control: { type: 'ephemeral' } }],
       messages,
       tools: [{ name: opts.toolName, description: opts.toolDescription, input_schema: unwrapRootRef(opts.inputSchema) as Anthropic.Tool.InputSchema }],
       tool_choice: { type: 'tool', name: opts.toolName },
@@ -187,7 +191,7 @@ async function forceToolCallAnthropic<T>(opts: ToolCallOptions<T>): Promise<T> {
 interface CreateArgs {
   model: string
   max_tokens: number
-  system: string
+  system: Anthropic.TextBlockParam[]
   messages: Anthropic.MessageParam[]
   tools: Anthropic.Tool[]
   tool_choice: Anthropic.ToolChoice
@@ -275,17 +279,25 @@ function stripImages(content: string | Anthropic.ContentBlockParam[]): string | 
 }
 
 async function forceToolCallPi<T>(opts: ToolCallOptions<T>, cfg: PiBackend): Promise<T> {
+  // GLM (z.ai) honors `max_tokens`, NOT OpenAI's newer `max_completion_tokens` (it silently
+  // ignores the latter — pi-ai's zai auto-detect sends it, so without the compat override the
+  // maxTokens cap never reaches GLM). `reasoning: true` makes pi-ai send an explicit `thinking`
+  // param on the zai path: disabled by default (GLM 5.x otherwise thinks unbounded; measured
+  // 24.7s → 6.0s per call), re-enabled with PI_THINKING=1 (A/B pending before the default is final).
+  const zai = cfg.provider === 'zai'
+  const thinking = zai && process.env.PI_THINKING === '1'
   const model: Model<Api> = {
     id: cfg.model,
     name: cfg.model,
     api: cfg.api,
     provider: cfg.provider,
     baseUrl: cfg.baseUrl,
-    reasoning: false,
+    reasoning: zai,
     input: cfg.vision ? ['text', 'image'] : ['text'],
     cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
     contextWindow: 128_000,
     maxTokens: 8192,
+    ...(zai ? { compat: { maxTokensField: 'max_tokens' as const } } : {}),
   }
   const tools = [{ name: opts.toolName, description: opts.toolDescription, parameters: unwrapRootRef(opts.inputSchema) as unknown as TSchema }]
   const messages: Message[] = [
@@ -298,7 +310,14 @@ async function forceToolCallPi<T>(opts: ToolCallOptions<T>, cfg: PiBackend): Pro
     const res = await completeRateAware(
       model,
       { systemPrompt: opts.system, messages, tools },
-      { apiKey: cfg.apiKey, maxTokens: opts.maxTokens ?? 8192, temperature: 0, toolChoice: 'required' },
+      {
+        apiKey: cfg.apiKey,
+        maxTokens: opts.maxTokens ?? 8192,
+        temperature: 0,
+        toolChoice: 'required',
+        // zai only: a truthy reasoningEffort flips pi-ai's `thinking` param to enabled.
+        ...(thinking ? { reasoningEffort: opts.effort ?? 'high' } : {}),
+      },
     )
     if (res.stopReason === 'error') throw new Error(`PI backend error: ${res.errorMessage ?? 'unknown'}`)
     const call = res.content.find((c) => c.type === 'toolCall')

@@ -70,6 +70,9 @@ async function main() {
     const result = await agent.generate(brief, {
       rounds: flags.rounds ? Number(flags.rounds) : undefined,
       refImage,
+      // Checkpoint ir.json + logo.svg into outDir as soon as compose succeeds, so a parent timeout that
+      // kills this process still leaves a salvageable asset (the caller reads them before giving up).
+      checkpointDir: outDir,
       onLog: (m) => console.error(`· ${m}`),
     })
 
