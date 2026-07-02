@@ -2,6 +2,8 @@
 // Keeps the best-scoring IR (only IRs that were actually critiqued can win) and
 // logs every round.
 
+import { renameSync, writeFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import type { Document, Shape } from '../ir/types'
 import { planBrief, type RefImage } from '../llm/plan'
 import { compose } from '../llm/compose'
@@ -23,6 +25,10 @@ export interface GenerateOptions {
   passScore?: number
   /** Optional reference sketch shown to the PLAN stage (sketch → logo). */
   refImage?: RefImage
+  /** Directory to checkpoint ir.json + logo.svg into (atomic tmp+rename) as soon as compose
+   *  succeeds, overwritten as critique rounds improve the best IR — so a parent timeout that
+   *  kills the process still leaves a salvageable asset. The final write path is the caller's. */
+  checkpointDir?: string
   onLog?: (msg: string) => void
 }
 
@@ -50,6 +56,24 @@ export interface GenerateResult {
   rounds: number
 }
 
+/** Write via a .tmp sibling then rename, so a kill mid-write can never leave a torn file. */
+function writeFileAtomic(path: string, data: string): void {
+  const tmp = `${path}.tmp`
+  writeFileSync(tmp, data)
+  renameSync(tmp, path)
+}
+
+/** Best-effort checkpoint of `doc` as ir.json + logo.svg; a failure logs and never aborts the run. */
+function writeCheckpoint(dir: string, doc: Document, log: (msg: string) => void): void {
+  try {
+    const { svg } = compileToSvg(doc)
+    writeFileAtomic(resolve(dir, 'ir.json'), JSON.stringify(doc, null, 2))
+    writeFileAtomic(resolve(dir, 'logo.svg'), optimize(svg))
+  } catch (e) {
+    log(`checkpoint write failed: ${e instanceof Error ? e.message : String(e)}`)
+  }
+}
+
 function collectIds(shape: Shape, acc: string[] = []): string[] {
   if (shape.id) acc.push(shape.id)
   if (shape.kind === 'group') shape.children.forEach((c) => collectIds(c, acc))
@@ -69,6 +93,8 @@ export async function generate(brief: string, opts: GenerateOptions = {}): Promi
 
   log('composing IR…')
   let current = await compose(spec, mode)
+  // A finished composition is already worth salvaging — checkpoint before the (slow) critique loop.
+  if (opts.checkpointDir) writeCheckpoint(opts.checkpointDir, current, log)
 
   let best = current
   let bestScore = -1
