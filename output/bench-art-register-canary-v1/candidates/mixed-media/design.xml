@@ -1,0 +1,141 @@
+<Document size="512" background="#ddd4c4" lightAngle="125" lightIntensity="0.95" lightElevation="52" seed="42">
+  <Palette>
+    <Color name="paper" hex="#efe6d6" />
+    <Color name="kraft" hex="#c9a66b" />
+    <Color name="ink" hex="#14161c" />
+    <Color name="rust" hex="#9a3c28" />
+    <Color name="olive" hex="#3d5232" />
+    <Color name="steel" hex="#8a919c" />
+    <Color name="seed" hex="#c86e2e" />
+    <Color name="sky" hex="#6a92b0" />
+    <Color name="cream" hex="#faf6ef" />
+    <Color name="stamp" hex="#1e3d34" />
+    <Color name="route" hex="#c24432" />
+    <Color name="shadow" hex="#25201c" />
+    <Color name="warm" hex="#e8dcc8" />
+    <Color name="slate" hex="#4a5160" />
+  </Palette>
+  <RasterAssets>
+    <RasterAsset id="owned-landscape-cutout" mediaType="image/png" dataBase64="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" width="192" height="128" sha256="9158446472f10a28acce04560384b6240760ece0ab8c76a29a82726e014c9941" description="Owned geometric landscape fragment generated for the scrapbook control" license="owned" sourceRef="bench-positive-control:collage-landscape-v1" attestedBy="Davinci Bench" />
+  </RasterAssets>
+  <Defs>
+    <Mask id="landscape-tear">
+      <Polygon points="-0.82 -0.465128, -0.761818 -0.438219, -0.703636 -0.5064, -0.645455 -0.46005, -0.587273 -0.479563, -0.529091 -0.517262, -0.470909 -0.506805, -0.412727 -0.487671, -0.354545 -0.434877, -0.296364 -0.513553, -0.238182 -0.452309, -0.18 -0.453147, -0.121818 -0.485196, -0.063636 -0.474245, -0.005455 -0.5155, 0.052727 -0.426349, 0.110909 -0.500848, 0.169091 -0.473196, 0.227273 -0.510057, 0.285455 -0.426984, 0.343636 -0.498733, 0.401818 -0.438157, 0.50148 -0.475, 0.422287 -0.427273, 0.461507 -0.379545, 0.462399 -0.331818, 0.42045 -0.284091, 0.435022 -0.236364, 0.415739 -0.188636, 0.425124 -0.140909, 0.485273 -0.093182, 0.449183 -0.045455, 0.503132 0.002273, 0.471087 0.05, 0.494625 0.097727, 0.501258 0.145455, 0.46835 0.193182, 0.416834 0.240909, 0.464469 0.288636, 0.460488 0.336364, 0.457558 0.384091, 0.506964 0.431818, 0.468576 0.479545, 0.444596 0.527273, 0.46 0.561282, 0.401818 0.609296, 0.343636 0.580873, 0.285455 0.525088, 0.227273 0.528032, 0.169091 0.609235, 0.110909 0.540441, 0.052727 0.590254, -0.005455 0.548652, -0.063636 0.572171, -0.121818 0.597156, -0.18 0.534863, -0.238182 0.549295, -0.296364 0.589014, -0.354545 0.529747, -0.412727 0.595696, -0.470909 0.554963, -0.529091 0.550133, -0.587273 0.603243, -0.645455 0.544543, -0.703636 0.553612, -0.761818 0.540906, -0.773555 0.575, -0.831562 0.527273, -0.810237 0.479545, -0.77571 0.431818, -0.791671 0.384091, -0.781274 0.336364, -0.853404 0.288636, -0.869404 0.240909, -0.81571 0.193182, -0.834996 0.145455, -0.869478 0.097727, -0.850011 0.05, -0.825262 0.002273, -0.86068 -0.045455, -0.812848 -0.093182, -0.793127 -0.140909, -0.789398 -0.188636, -0.84957 -0.236364, -0.787035 -0.284091, -0.847978 -0.331818, -0.794727 -0.379545, -0.781963 -0.427273" fill="#ffffff" />
+    </Mask>
+    <Mask id="pod-mask">
+      <Polygon points="-0.81 -0.73627, -0.768571 -0.71897, -0.727143 -0.699278, -0.685714 -0.754192, -0.644286 -0.729057, -0.602857 -0.756243, -0.561429 -0.720326, -0.52 -0.679588, -0.478571 -0.74549, -0.437143 -0.729127, -0.395714 -0.687569, -0.354286 -0.761046, -0.312857 -0.699263, -0.271429 -0.727506, -0.262309 -0.72, -0.255595 -0.685714, -0.219276 -0.651429, -0.235854 -0.617143, -0.210153 -0.582857, -0.236628 -0.548571, -0.193052 -0.514286, -0.206426 -0.48, -0.250669 -0.445714, -0.194878 -0.411429, -0.235062 -0.377143, -0.253107 -0.342857, -0.201281 -0.308571, -0.231498 -0.274286, -0.23 -0.266641, -0.271429 -0.248253, -0.312857 -0.199229, -0.354286 -0.212485, -0.395714 -0.199428, -0.437143 -0.268552, -0.478571 -0.235785, -0.52 -0.20446, -0.561429 -0.256671, -0.602857 -0.253487, -0.644286 -0.247733, -0.685714 -0.228547, -0.727143 -0.248963, -0.768571 -0.26853, -0.84594 -0.24, -0.851193 -0.274286, -0.814204 -0.308571, -0.820117 -0.342857, -0.824068 -0.377143, -0.814113 -0.411429, -0.812592 -0.445714, -0.76883 -0.48, -0.82351 -0.514286, -0.793559 -0.548571, -0.850565 -0.582857, -0.799311 -0.617143, -0.793949 -0.651429, -0.822434 -0.685714" fill="#ffffff" />
+    </Mask>
+  </Defs>
+  <Root>
+    <Group id="substrate">
+      <Rect center="0 0" width="2.2" height="2.2" fill="paper" />
+      <Rect center="0 -0.78" width="2.2" height="0.48" fill="kraft" opacity="0.28" />
+      <Rect center="0.7 0.72" width="0.7" height="0.55" fill="olive" opacity="0.1" />
+    </Group>
+    <Group id="landscape-layer">
+      <RasterFragment assetId="owned-landscape-cutout" center="-0.18 0.05" width="1.28" height="1.05" alt="geometric landscape fragment as field ground" mask="landscape-tear" />
+      <Polygon points="-0.82 -0.465128, -0.761818 -0.438219, -0.703636 -0.5064, -0.645455 -0.46005, -0.587273 -0.479563, -0.529091 -0.517262, -0.470909 -0.506805, -0.412727 -0.487671, -0.354545 -0.434877, -0.296364 -0.513553, -0.238182 -0.452309, -0.18 -0.453147, -0.121818 -0.485196, -0.063636 -0.474245, -0.005455 -0.5155, 0.052727 -0.426349, 0.110909 -0.500848, 0.169091 -0.473196, 0.227273 -0.510057, 0.285455 -0.426984, 0.343636 -0.498733, 0.401818 -0.438157, 0.50148 -0.475, 0.422287 -0.427273, 0.461507 -0.379545, 0.462399 -0.331818, 0.42045 -0.284091, 0.435022 -0.236364, 0.415739 -0.188636, 0.425124 -0.140909, 0.485273 -0.093182, 0.449183 -0.045455, 0.503132 0.002273, 0.471087 0.05, 0.494625 0.097727, 0.501258 0.145455, 0.46835 0.193182, 0.416834 0.240909, 0.464469 0.288636, 0.460488 0.336364, 0.457558 0.384091, 0.506964 0.431818, 0.468576 0.479545, 0.444596 0.527273, 0.46 0.561282, 0.401818 0.609296, 0.343636 0.580873, 0.285455 0.525088, 0.227273 0.528032, 0.169091 0.609235, 0.110909 0.540441, 0.052727 0.590254, -0.005455 0.548652, -0.063636 0.572171, -0.121818 0.597156, -0.18 0.534863, -0.238182 0.549295, -0.296364 0.589014, -0.354545 0.529747, -0.412727 0.595696, -0.470909 0.554963, -0.529091 0.550133, -0.587273 0.603243, -0.645455 0.544543, -0.703636 0.553612, -0.761818 0.540906, -0.773555 0.575, -0.831562 0.527273, -0.810237 0.479545, -0.77571 0.431818, -0.791671 0.384091, -0.781274 0.336364, -0.853404 0.288636, -0.869404 0.240909, -0.81571 0.193182, -0.834996 0.145455, -0.869478 0.097727, -0.850011 0.05, -0.825262 0.002273, -0.86068 -0.045455, -0.812848 -0.093182, -0.793127 -0.140909, -0.789398 -0.188636, -0.84957 -0.236364, -0.787035 -0.284091, -0.847978 -0.331818, -0.794727 -0.379545, -0.781963 -0.427273" fill="none" stroke="ink" strokeWidth="0.016" opacity="0.7" />
+      <Polygon points="-0.8 -0.495128, -0.741818 -0.468219, -0.683636 -0.5364, -0.625455 -0.49005, -0.567273 -0.509563, -0.509091 -0.547262, -0.450909 -0.536805, -0.392727 -0.517671, -0.334545 -0.464877, -0.276364 -0.543553, -0.218182 -0.482309, -0.16 -0.483147, -0.101818 -0.515196, -0.043636 -0.504245, 0.014545 -0.5455, 0.072727 -0.456349, 0.130909 -0.530848, 0.189091 -0.503196, 0.247273 -0.540057, 0.305455 -0.456984, 0.363636 -0.528733, 0.421818 -0.468157, 0.52148 -0.505, 0.442287 -0.457273, 0.481507 -0.409545, 0.482399 -0.361818, 0.44045 -0.314091, 0.455022 -0.266364, 0.435739 -0.218636, 0.445124 -0.170909, 0.505273 -0.123182, 0.469183 -0.075455, 0.523132 -0.027727, 0.491087 0.02, 0.514625 0.067727, 0.521258 0.115455, 0.48835 0.163182, 0.436834 0.210909, 0.484469 0.258636, 0.480488 0.306364, 0.477558 0.354091, 0.526964 0.401818, 0.488576 0.449545, 0.464596 0.497273, 0.48 0.531282, 0.421818 0.579296, 0.363636 0.550873, 0.305455 0.495088, 0.247273 0.498032, 0.189091 0.579235, 0.130909 0.510441, 0.072727 0.560254, 0.014545 0.518652, -0.043636 0.542171, -0.101818 0.567156, -0.16 0.504863, -0.218182 0.519295, -0.276364 0.559014, -0.334545 0.499747, -0.392727 0.565696, -0.450909 0.524963, -0.509091 0.520133, -0.567273 0.573243, -0.625455 0.514543, -0.683636 0.523612, -0.741818 0.510906, -0.753555 0.545, -0.811562 0.497273, -0.790237 0.449545, -0.75571 0.401818, -0.771671 0.354091, -0.761274 0.306364, -0.833404 0.258636, -0.849404 0.210909, -0.79571 0.163182, -0.814996 0.115455, -0.849478 0.067727, -0.830011 0.02, -0.805262 -0.027727, -0.84068 -0.075455, -0.792848 -0.123182, -0.773127 -0.170909, -0.769398 -0.218636, -0.82957 -0.266364, -0.767035 -0.314091, -0.827978 -0.361818, -0.774727 -0.409545, -0.761963 -0.457273" fill="none" stroke="shadow" strokeWidth="0.028" opacity="0.18" />
+    </Group>
+    <Group id="route-fragment">
+      <Path fill="none" stroke="route" strokeWidth="0.022" opacity="0.9" strokeLinecap="round">
+        <M to="-0.78 0.38" />
+        <C c1="-0.5 0.58" c2="-0.22 0.2" to="0.02 -0.02" />
+        <C c1="0.22 -0.2" c2="0.48 -0.08" to="0.72 0.28" />
+      </Path>
+      <Path fill="none" stroke="ink" strokeWidth="0.009" opacity="0.45" strokeDasharray="0.028 0.022" strokeLinecap="round">
+        <M to="-0.74 0.3" />
+        <C c1="-0.46 0.5" c2="-0.18 0.12" to="0.05 -0.1" />
+        <C c1="0.26 -0.28" c2="0.5 -0.14" to="0.7 0.2" />
+      </Path>
+      <Polygon points="-0.38 0.44, -0.3 0.5, -0.32 0.4" fill="route" />
+      <Polygon points="0.32 -0.12, 0.42 -0.08, 0.36 -0.18" fill="route" />
+    </Group>
+    <Group id="station" material="matte-plastic" elevation="0.1">
+      <Ellipse center="0.22 -0.42" rx="0.38" ry="0.06" fill="shadow" opacity="0.25" />
+      <Rect center="0.22 -0.06" width="0.78" height="0.52" rx="0.05" fill="ink" />
+      <Rect center="0.22 0.16" width="0.78" height="0.08" rx="0.02" fill="slate" />
+      <Rect center="0.22 0.28" width="0.56" height="0.26" rx="0.035" fill="steel" />
+      <Rect center="0.22 0.28" width="0.42" height="0.16" rx="0.018" fill="sky" />
+      <Line a="0.02 0.28" b="0.42 0.28" stroke="ink" strokeWidth="0.007" opacity="0.4" />
+      <Line a="0.22 0.2" b="0.22 0.36" stroke="ink" strokeWidth="0.007" opacity="0.4" />
+      <Circle center="0.12 0.24" r="0.018" fill="cream" opacity="0.7" />
+      <Circle center="0.32 0.32" r="0.014" fill="cream" opacity="0.55" />
+      <Circle center="0.28 0.22" r="0.01" fill="ink" opacity="0.35" />
+      <Rect center="0.22 -0.38" width="0.62" height="0.14" rx="0.025" fill="shadow" />
+      <Rect center="0.22 -0.34" width="0.5" height="0.04" rx="0.01" fill="slate" opacity="0.6" />
+      <Rect center="-0.22 -0.06" width="0.1" height="0.34" rx="0.02" fill="slate" />
+      <Rect center="-0.22 -0.06" width="0.05" height="0.22" rx="0.01" fill="steel" />
+      <Line a="-0.22 0.02" b="-0.22 -0.14" stroke="ink" strokeWidth="0.01" opacity="0.45" />
+    </Group>
+    <Group id="vane" material="brushed-metal" elevation="0.14">
+      <Rect center="0.22 0.52" width="0.04" height="0.28" rx="0.01" fill="steel" />
+      <Polygon points="0.22 0.78, 0.52 0.64, 0.22 0.54, 0.22 0.62" fill="rust" />
+      <Polygon points="0.22 0.64, -0.06 0.74, -0.06 0.54, 0.22 0.6" fill="ink" />
+      <Circle center="0.22 0.64" r="0.032" fill="cream" />
+      <Circle center="0.22 0.64" r="0.014" fill="ink" />
+      <Circle center="0.1 0.7" r="0.022" fill="steel" opacity="0.8" />
+      <Circle center="0.34 0.58" r="0.018" fill="steel" opacity="0.7" />
+    </Group>
+    <Group id="seed-pod" material="matte-paper" elevation="0.12">
+      <Polygon points="-0.81 -0.73627, -0.768571 -0.71897, -0.727143 -0.699278, -0.685714 -0.754192, -0.644286 -0.729057, -0.602857 -0.756243, -0.561429 -0.720326, -0.52 -0.679588, -0.478571 -0.74549, -0.437143 -0.729127, -0.395714 -0.687569, -0.354286 -0.761046, -0.312857 -0.699263, -0.271429 -0.727506, -0.262309 -0.72, -0.255595 -0.685714, -0.219276 -0.651429, -0.235854 -0.617143, -0.210153 -0.582857, -0.236628 -0.548571, -0.193052 -0.514286, -0.206426 -0.48, -0.250669 -0.445714, -0.194878 -0.411429, -0.235062 -0.377143, -0.253107 -0.342857, -0.201281 -0.308571, -0.231498 -0.274286, -0.23 -0.266641, -0.271429 -0.248253, -0.312857 -0.199229, -0.354286 -0.212485, -0.395714 -0.199428, -0.437143 -0.268552, -0.478571 -0.235785, -0.52 -0.20446, -0.561429 -0.256671, -0.602857 -0.253487, -0.644286 -0.247733, -0.685714 -0.228547, -0.727143 -0.248963, -0.768571 -0.26853, -0.84594 -0.24, -0.851193 -0.274286, -0.814204 -0.308571, -0.820117 -0.342857, -0.824068 -0.377143, -0.814113 -0.411429, -0.812592 -0.445714, -0.76883 -0.48, -0.82351 -0.514286, -0.793559 -0.548571, -0.850565 -0.582857, -0.799311 -0.617143, -0.793949 -0.651429, -0.822434 -0.685714" fill="kraft" />
+      <Polygon points="-0.81 -0.73627, -0.768571 -0.71897, -0.727143 -0.699278, -0.685714 -0.754192, -0.644286 -0.729057, -0.602857 -0.756243, -0.561429 -0.720326, -0.52 -0.679588, -0.478571 -0.74549, -0.437143 -0.729127, -0.395714 -0.687569, -0.354286 -0.761046, -0.312857 -0.699263, -0.271429 -0.727506, -0.262309 -0.72, -0.255595 -0.685714, -0.219276 -0.651429, -0.235854 -0.617143, -0.210153 -0.582857, -0.236628 -0.548571, -0.193052 -0.514286, -0.206426 -0.48, -0.250669 -0.445714, -0.194878 -0.411429, -0.235062 -0.377143, -0.253107 -0.342857, -0.201281 -0.308571, -0.231498 -0.274286, -0.23 -0.266641, -0.271429 -0.248253, -0.312857 -0.199229, -0.354286 -0.212485, -0.395714 -0.199428, -0.437143 -0.268552, -0.478571 -0.235785, -0.52 -0.20446, -0.561429 -0.256671, -0.602857 -0.253487, -0.644286 -0.247733, -0.685714 -0.228547, -0.727143 -0.248963, -0.768571 -0.26853, -0.84594 -0.24, -0.851193 -0.274286, -0.814204 -0.308571, -0.820117 -0.342857, -0.824068 -0.377143, -0.814113 -0.411429, -0.812592 -0.445714, -0.76883 -0.48, -0.82351 -0.514286, -0.793559 -0.548571, -0.850565 -0.582857, -0.799311 -0.617143, -0.793949 -0.651429, -0.822434 -0.685714" fill="none" stroke="ink" strokeWidth="0.012" opacity="0.5" />
+      <Ellipse center="-0.54 -0.46" rx="0.2" ry="0.14" fill="seed" />
+      <Ellipse center="-0.54 -0.46" rx="0.13" ry="0.09" fill="rust" opacity="0.55" />
+      <Line a="-0.68 -0.46" b="-0.4 -0.46" stroke="ink" strokeWidth="0.01" opacity="0.55" />
+      <Line a="-0.6 -0.56" b="-0.6 -0.36" stroke="ink" strokeWidth="0.008" opacity="0.4" />
+      <Line a="-0.48 -0.56" b="-0.48 -0.36" stroke="ink" strokeWidth="0.008" opacity="0.4" />
+      <Ellipse center="-0.34 -0.46" rx="0.045" ry="0.028" fill="olive" />
+      <Circle center="-0.58 -0.42" r="0.016" fill="cream" opacity="0.7" />
+      <Circle center="-0.5 -0.5" r="0.012" fill="cream" opacity="0.6" />
+    </Group>
+    <Group id="evidence-marks">
+      <Group id="mark-weather" material="matte-paper" elevation="0.08">
+        <Circle center="0.62 0.52" r="0.155" fill="cream" />
+        <Circle center="0.62 0.52" r="0.155" fill="none" stroke="stamp" strokeWidth="0.016" />
+        <Circle center="0.62 0.52" r="0.105" fill="none" stroke="stamp" strokeWidth="0.009" />
+        <Line a="0.62 0.52" b="0.72 0.58" stroke="stamp" strokeWidth="0.014" strokeLinecap="round" />
+        <Circle center="0.62 0.52" r="0.022" fill="stamp" />
+        <Line a="0.62 0.66" b="0.62 0.62" stroke="stamp" strokeWidth="0.008" strokeLinecap="round" />
+        <Line a="0.48 0.52" b="0.52 0.52" stroke="stamp" strokeWidth="0.008" strokeLinecap="round" />
+        <Line a="0.62 0.38" b="0.62 0.42" stroke="stamp" strokeWidth="0.008" strokeLinecap="round" />
+      </Group>
+      <Group id="mark-route" material="matte-paper" elevation="0.07">
+        <Rect center="-0.58 0.48" width="0.32" height="0.26" rx="0.025" fill="cream" />
+        <Rect center="-0.58 0.48" width="0.32" height="0.26" rx="0.025" fill="none" stroke="ink" strokeWidth="0.012" />
+        <Polyline points="-0.7 0.56, -0.58 0.6, -0.46 0.56" fill="none" stroke="route" strokeWidth="0.016" strokeLinecap="round" strokeLinejoin="round" />
+        <Polyline points="-0.7 0.48, -0.58 0.52, -0.46 0.48" fill="none" stroke="route" strokeWidth="0.016" strokeLinecap="round" strokeLinejoin="round" />
+        <Polyline points="-0.7 0.4, -0.58 0.44, -0.46 0.4" fill="none" stroke="ink" strokeWidth="0.012" opacity="0.65" strokeLinecap="round" strokeLinejoin="round" />
+      </Group>
+      <Group id="mark-catalog" material="matte-paper" elevation="0.09">
+        <Rect center="0.58 -0.55" width="0.28" height="0.28" rx="0.02" fill="stamp" />
+        <Line a="0.46 -0.55" b="0.7 -0.55" stroke="cream" strokeWidth="0.018" strokeLinecap="round" />
+        <Line a="0.58 -0.67" b="0.58 -0.43" stroke="cream" strokeWidth="0.018" strokeLinecap="round" />
+        <Line a="0.5 -0.62" b="0.54 -0.62" stroke="cream" strokeWidth="0.012" strokeLinecap="round" />
+        <Line a="0.62 -0.48" b="0.66 -0.48" stroke="cream" strokeWidth="0.012" strokeLinecap="round" />
+        <Line a="0.5 -0.48" b="0.54 -0.48" stroke="cream" strokeWidth="0.01" opacity="0.7" strokeLinecap="round" />
+        <Line a="0.62 -0.62" b="0.66 -0.62" stroke="cream" strokeWidth="0.01" opacity="0.7" strokeLinecap="round" />
+      </Group>
+    </Group>
+    <Group id="rupture">
+      <Path fill="none" stroke="ink" strokeWidth="0.03" opacity="0.85" strokeLinecap="square">
+        <M to="-0.22 -0.42" />
+        <L to="-0.08 -0.08" />
+        <L to="-0.18 0.22" />
+        <L to="-0.05 0.48" />
+      </Path>
+      <Path fill="none" stroke="cream" strokeWidth="0.01" opacity="0.75" strokeLinecap="square">
+        <M to="-0.19 -0.4" />
+        <L to="-0.05 -0.06" />
+        <L to="-0.15 0.22" />
+        <L to="-0.02 0.47" />
+      </Path>
+      <Polygon points="-0.12 0.05, 0.02 0.12, -0.08 0.22" fill="warm" stroke="ink" strokeWidth="0.008" />
+    </Group>
+    <Group id="field-ticks">
+      <Line a="-0.2 -0.68" b="-0.08 -0.68" stroke="ink" strokeWidth="0.01" opacity="0.35" />
+      <Line a="0.05 -0.72" b="0.2 -0.72" stroke="ink" strokeWidth="0.01" opacity="0.3" />
+      <Line a="0.35 -0.68" b="0.5 -0.68" stroke="ink" strokeWidth="0.01" opacity="0.35" />
+    </Group>
+  </Root>
+</Document>

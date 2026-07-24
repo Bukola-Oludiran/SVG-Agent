@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "registerId": "baroque-drama",
+  "concept": "A ceremonial baroque field emblem: the Seed Courier station rises from a deep central cartouche, crowned by its wind vane, cradling a seed pod, with three route markers arrayed as evidence of migratory cataloging.",
+  "focalElementId": "station",
+  "action": "Station erupts from the cartouche along a theatrical diagonal under hard directional light",
+  "viewpoint": "three-quarter",
+  "readingPath": [
+    "outer-frame",
+    "scroll-mass",
+    "cartouche",
+    "station",
+    "vane",
+    "seed-pod"
+  ],
+  "negativeSpace": "Dark tenebrist voids between scroll masses and cartouche rim keep ornament from choking the station silhouette",
+  "signatureMove": "A deep central cartouche erupts along one diagonal through scroll, foliage, and dramatic light while the outer frame retains symmetry.",
+  "elements": [
+    {
+      "id": "outer-frame",
+      "label": "Symmetric baroque outer frame",
+      "role": "ornament",
+      "layer": "background",
+      "purpose": "Establish bilateral symmetry and ceremonial border before diagonal drama"
+    },
+    {
+      "id": "scroll-mass",
+      "label": "Large scroll masses",
+      "role": "supporting",
+      "layer": "background",
+      "purpose": "Heavy baroque scrolls that push the eye diagonally into the cartouche"
+    },
+    {
+      "id": "foliage",
+      "label": "Foliage flourishes",
+      "role": "ornament",
+      "layer": "middle",
+      "purpose": "Secondary acanthus that reinforces structure without equal detail everywhere"
+    },
+    {
+      "id": "cartouche",
+      "label": "Deep central cartouche",
+      "role": "supporting",
+      "layer": "middle",
+      "purpose": "Deep relief oval that frames and elevates the station as ceremonial emblem"
+    },
+    {
+      "id": "station",
+      "label": "Seed Courier field station",
+      "role": "focal",
+      "layer": "foreground",
+      "purpose": "Compact wind-powered cataloging device—the coherent emblem subject"
+    },
+    {
+      "id": "vane",
+      "label": "Wind vane",
+      "role": "evidence",
+      "layer": "foreground",
+      "purpose": "Proves wind power; crowns the station along the theatrical diagonal"
+    },
+    {
+      "id": "seed-pod",
+      "label": "Seed pod",
+      "role": "evidence",
+      "layer": "foreground",
+      "purpose": "Held by the station to show seed cataloging"
+    },
+    {
+      "id": "markers",
+      "label": "Three route markers",
+      "role": "evidence",
+      "layer": "middle",
+      "purpose": "Mark migratory routes as cataloged evidence around the cartouche base"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "frame-holds-scrolls",
+      "from": "outer-frame",
+      "to": "scroll-mass",
+      "type": "frames",
+      "description": "Symmetric outer frame contains and orders the large scroll masses"
+    },
+    {
+      "id": "scrolls-erupt-cartouche",
+      "from": "scroll-mass",
+      "to": "cartouche",
+      "type": "emerges-from",
+      "description": "Scroll masses erupt diagonally into the deep central cartouche rim"
+    },
+    {
+      "id": "cartouche-holds-station",
+      "from": "cartouche",
+      "to": "station",
+      "type": "contains",
+      "description": "Deep cartouche cradles the station as the readable focal emblem"
+    },
+    {
+      "id": "vane-on-station",
+      "from": "vane",
+      "to": "station",
+      "type": "attached-to",
+      "description": "Vane sits atop the station mast with a clear junction"
+    },
+    {
+      "id": "station-holds-pod",
+      "from": "station",
+      "to": "seed-pod",
+      "type": "holds",
+      "description": "Station body cradles the seed pod in a readable carrying contact"
+    },
+    {
+      "id": "markers-measure-routes",
+      "from": "markers",
+      "to": "cartouche",
+      "type": "measures",
+      "description": "Three markers align to the cartouche base as migratory route evidence"
+    },
+    {
+      "id": "foliage-reinforces",
+      "from": "foliage",
+      "to": "scroll-mass",
+      "type": "follows",
+      "description": "Foliage trails the scroll diagonal without filling every gap"
+    }
+  ]
+}

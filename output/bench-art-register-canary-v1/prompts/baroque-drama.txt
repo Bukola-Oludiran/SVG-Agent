@@ -1,0 +1,14 @@
+Cell: seed-courier-field-station-v1--baroque-drama
+Family: historical-ornament
+Register: baroque-drama@1.0.0
+Role: hero-object
+Brief SHA-256: d3c80f97edf5fc7a045348f67c654649bd72af3bfae0cec49815befe51b41c2f
+
+Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Turn the station, seed pod, vane, and three markers into one coherent ceremonial field emblem. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay.
+
+Signature evidence required: A deep central cartouche erupts along one diagonal through scroll, foliage, and dramatic light while the outer frame retains symmetry.
+- Set one theatrical diagonal and central cartouche.
+- Layer large scroll masses before foliage and small flourishes.
+- Model deep relief with one hard directional light.
+
+The output is not accepted unless run.json proves at least two author operations, one render, and finalization.

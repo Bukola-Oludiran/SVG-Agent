@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect x="0" y="0" width="512" height="512" fill="#1a2418"/>
+  <g transform="matrix(256 0 0 -256 256 256)">
+    <g id="halo">
+      <ellipse cx="0" cy="0.06" rx="0.5" ry="0.7" fill="none" stroke="#d4b06a" stroke-width="0.02" opacity="0.65"/>
+      <ellipse cx="0" cy="0.06" rx="0.44" ry="0.64" fill="none" stroke="#8aa368" stroke-width="0.012" opacity="0.45"/>
+      <ellipse cx="0" cy="0.06" rx="0.38" ry="0.58" fill="#2f3f28" opacity="0.7"/>
+      <ellipse cx="0" cy="0.06" rx="0.34" ry="0.52" fill="none" stroke="#d4b06a" stroke-width="0.008" opacity="0.35"/>
+      <path d="M -0.36 0.32 C -0.4 0.08 -0.4 -0.12 -0.3 -0.36" fill="none" stroke="#d4b06a" stroke-width="0.014" opacity="0.75"/>
+      <path d="M 0.36 0.32 C 0.4 0.08 0.4 -0.12 0.3 -0.36" fill="none" stroke="#d4b06a" stroke-width="0.014" opacity="0.75"/>
+    </g>
+    <g id="botanical-frame">
+      <path d="M -0.88 -0.92 C -0.75 -0.5 -0.95 0.1 -0.72 0.45 C -0.55 0.75 -0.4 0.85 -0.22 0.92" fill="none" stroke="#8aa368" stroke-width="0.03"/>
+      <path d="M 0.88 -0.92 C 0.75 -0.5 0.95 0.1 0.72 0.45 C 0.55 0.75 0.4 0.85 0.22 0.92" fill="none" stroke="#8aa368" stroke-width="0.03"/>
+      <path d="M -0.28 0.9 C -0.1 1.02 0.1 1.02 0.28 0.9" fill="none" stroke="#d4b06a" stroke-width="0.018"/>
+      <path d="M -0.85 -0.88 C -0.3 -1.05 0.3 -1.05 0.85 -0.88" fill="none" stroke="#b47852" stroke-width="0.022"/>
+      <path d="M -0.86 -0.88 C -0.96 -0.76 -0.98 -0.62 -0.86 -0.54 C -0.8 -0.64 -0.76 -0.76 -0.86 -0.88" fill="#6a8c4a"/>
+      <path d="M -0.8 -0.9 C -0.68 -0.96 -0.54 -0.92 -0.48 -0.8 C -0.58 -0.82 -0.7 -0.84 -0.8 -0.9" fill="#8aa368"/>
+      <path d="M 0.86 -0.88 C 0.96 -0.76 0.98 -0.62 0.86 -0.54 C 0.8 -0.64 0.76 -0.76 0.86 -0.88" fill="#6a8c4a"/>
+      <path d="M 0.8 -0.9 C 0.68 -0.96 0.54 -0.92 0.48 -0.8 C 0.58 -0.82 0.7 -0.84 0.8 -0.9" fill="#8aa368"/>
+      <path d="M -0.24 0.9 C -0.38 1 -0.5 0.94 -0.54 0.8 C -0.42 0.86 -0.32 0.88 -0.24 0.9" fill="#6a8c4a"/>
+      <path d="M 0.24 0.9 C 0.38 1 0.5 0.94 0.54 0.8 C 0.42 0.86 0.32 0.88 0.24 0.9" fill="#6a8c4a"/>
+      <path d="M -0.78 0.2 C -0.92 0.28 -0.9 0.48 -0.76 0.52 C -0.78 0.4 -0.76 0.3 -0.78 0.2" fill="#6a8c4a" opacity="0.95"/>
+      <path d="M 0.78 0.2 C 0.92 0.28 0.9 0.48 0.76 0.52 C 0.78 0.4 0.76 0.3 0.78 0.2" fill="#8aa368" opacity="0.95"/>
+    </g>
+    <g id="whiplash-curve">
+      <path d="M -0.55 -0.72 C -0.12 -0.52 -0.32 0.08 0.06 0.28 C 0.36 0.44 0.5 0.58 0.6 0.84" fill="none" stroke="#d4b06a" stroke-width="0.036"/>
+      <path d="M -0.48 -0.68 C -0.1 -0.48 -0.26 0.1 0.12 0.3 C 0.4 0.46 0.52 0.6 0.54 0.8" fill="none" stroke="#f2e8d0" stroke-width="0.012" opacity="0.5"/>
+      <path d="M -0.55 -0.72 C -0.38 -0.86 -0.14 -0.9 0 -0.78" fill="none" stroke="#b47852" stroke-width="0.024"/>
+      <path d="M 0.6 0.84 C 0.52 0.9 0.36 0.94 0.22 0.92" fill="none" stroke="#d4b06a" stroke-width="0.03"/>
+    </g>
+    <g id="germinating-seed">
+      <ellipse cx="0" cy="-0.75" rx="0.245" ry="0.14" fill="#b47852" stroke="#d4b06a" stroke-width="0.012"/>
+      <ellipse cx="0" cy="-0.75" rx="0.17" ry="0.085" fill="#d09470" opacity="0.85"/>
+      <path d="M -0.02 -0.7 C -0.13 -0.6 -0.28 -0.62 -0.25 -0.79 C -0.15 -0.76 -0.08 -0.72 -0.02 -0.7" fill="#b47852" stroke="#d4b06a" stroke-width="0.01"/>
+      <path d="M 0.02 -0.7 C 0.13 -0.6 0.28 -0.62 0.25 -0.79 C 0.15 -0.76 0.08 -0.72 0.02 -0.7" fill="#b47852" stroke="#d4b06a" stroke-width="0.01"/>
+      <path d="M 0 -0.7 C -0.005 -0.59 0.005 -0.49 0 -0.39" fill="none" stroke="#6a8c4a" stroke-width="0.035"/>
+      <path d="M -0.005 -0.56 C -0.14 -0.55 -0.18 -0.44 -0.08 -0.41 C -0.04 -0.47 -0.02 -0.52 -0.005 -0.56" fill="#8aa368"/>
+      <path d="M 0.005 -0.54 C 0.13 -0.5 0.18 -0.4 0.08 -0.38 C 0.04 -0.44 0.02 -0.5 0.005 -0.54" fill="#6a8c4a"/>
+    </g>
+    <g id="station" transform="matrix(1.16 0 0 1 0 0)">
+      <path d="M -0.13 -0.38 C -0.2 -0.18 -0.2 0.16 -0.11 0.4 C -0.06 0.52 0.06 0.52 0.11 0.4 C 0.2 0.16 0.2 -0.18 0.13 -0.38 C 0.06 -0.48 -0.06 -0.48 -0.13 -0.38" fill="#5c7a48"/>
+      <path d="M -0.13 -0.38 C -0.2 -0.18 -0.2 0.16 -0.11 0.4 C -0.06 0.52 0.06 0.52 0.11 0.4 C 0.2 0.16 0.2 -0.18 0.13 -0.38 C 0.06 -0.48 -0.06 -0.48 -0.13 -0.38" fill="none" stroke="#d4b06a" stroke-width="0.014" opacity="0.85"/>
+      <path d="M -0.085 -0.3 C -0.135 -0.12 -0.135 0.14 -0.075 0.34 C -0.04 0.42 0.04 0.42 0.075 0.34 C 0.135 0.14 0.135 -0.12 0.085 -0.3 C 0.04 -0.36 -0.04 -0.36 -0.085 -0.3" fill="#24301e"/>
+      <rect x="-0.055" y="-0.005" width="0.11" height="0.17" rx="0.025" fill="#f2e8d0"/>
+      <rect x="-0.0375" y="0.0775" width="0.075" height="0.045" rx="0.008" fill="#8aa368"/>
+      <rect x="-0.0375" y="0.009" width="0.075" height="0.022" rx="0.005" fill="#d4b06a" opacity="0.75"/>
+      <circle cx="-0.032" cy="-0.12" r="0.02" fill="#d4b06a"/>
+      <circle cx="0.032" cy="-0.12" r="0.02" fill="#d4b06a"/>
+      <circle cx="-0.032" cy="-0.19" r="0.02" fill="#d09470"/>
+      <circle cx="0.032" cy="-0.19" r="0.02" fill="#6a8c4a"/>
+      <rect x="-0.02" y="0.42" width="0.04" height="0.2" rx="0.012" fill="#b47852"/>
+      <rect x="-0.009" y="0.42" width="0.018" height="0.2" rx="0.006" fill="#d4b06a" opacity="0.5"/>
+      <ellipse cx="0" cy="-0.4" rx="0.15" ry="0.05" fill="#b47852"/>
+      <ellipse cx="0" cy="-0.4" rx="0.11" ry="0.03" fill="#d4b06a" opacity="0.8"/>
+      <path d="M -0.12 -0.28 C -0.17 -0.08 -0.17 0.18 -0.1 0.38" fill="none" stroke="#d4b06a" stroke-width="0.01" opacity="0.8"/>
+      <path d="M 0.12 -0.28 C 0.17 -0.08 0.17 0.18 0.1 0.38" fill="none" stroke="#d4b06a" stroke-width="0.01" opacity="0.8"/>
+      <g>
+        <rect x="-0.09" y="-0.075" width="0.18" height="0.27" rx="0.045" fill="#f2e8d0" stroke="#d4b06a" stroke-width="0.014"/>
+        <ellipse cx="0" cy="0.13" rx="0.055" ry="0.035" fill="#8aa368" stroke="#4a6238" stroke-width="0.008"/>
+        <circle cx="-0.048" cy="0.025" r="0.022" fill="#d09470" stroke="#d4b06a" stroke-width="0.006"/>
+        <circle cx="0" cy="0.025" r="0.022" fill="#6a8c4a" stroke="#d4b06a" stroke-width="0.006"/>
+        <circle cx="0.048" cy="0.025" r="0.022" fill="#b47852" stroke="#d4b06a" stroke-width="0.006"/>
+        <path d="M -0.055 -0.055 C -0.018 -0.075 0.018 -0.035 0.055 -0.065" fill="none" stroke="#4a6238" stroke-width="0.01"/>
+      </g>
+    </g>
+    <g id="wind-vane">
+      <rect x="-0.0175" y="0.46" width="0.035" height="0.26" rx="0.01" fill="#b47852" stroke="#d4b06a" stroke-width="0.008"/>
+      <circle cx="0" cy="0.74" r="0.16" fill="none" stroke="#d4b06a" stroke-width="0.016"/>
+      <line x1="-0.15" y1="0.74" x2="0.15" y2="0.74" stroke="#b47852" stroke-width="0.018"/>
+      <line x1="0" y1="0.59" x2="0" y2="0.89" stroke="#b47852" stroke-width="0.018"/>
+      <circle cx="0" cy="0.74" r="0.052" fill="#d4b06a" stroke="#f2e8d0" stroke-width="0.01"/>
+      <ellipse cx="0.17" cy="0.74" rx="0.055" ry="0.032" fill="#8aa368" stroke="#d4b06a" stroke-width="0.007"/>
+      <ellipse cx="-0.17" cy="0.74" rx="0.055" ry="0.032" fill="#6a8c4a" stroke="#d4b06a" stroke-width="0.007"/>
+      <ellipse cx="0" cy="0.91" rx="0.032" ry="0.055" fill="#8aa368" stroke="#d4b06a" stroke-width="0.007"/>
+      <ellipse cx="0" cy="0.57" rx="0.032" ry="0.055" fill="#6a8c4a" stroke="#d4b06a" stroke-width="0.007"/>
+    </g>
+    <g id="wind-leaves">
+      <path d="M -0.08 -0.12 C -0.14 -0.1 -0.2 -0.08 -0.26 -0.06" fill="none" stroke="#b47852" stroke-width="0.016"/>
+      <path d="M -0.26 -0.06 C -0.46 0.02 -0.58 0.2 -0.52 0.38 C -0.44 0.26 -0.34 0.1 -0.26 -0.06" fill="#6a8c4a"/>
+      <path d="M -0.28 -0.04 C -0.4 0.06 -0.46 0.18 -0.48 0.3" fill="none" stroke="#2f3f28" stroke-width="0.009"/>
+      <path d="M -0.22 -0.4 C -0.28 -0.38 -0.34 -0.36 -0.38 -0.32" fill="none" stroke="#b47852" stroke-width="0.014"/>
+      <path d="M -0.38 -0.32 C -0.54 -0.26 -0.62 -0.08 -0.56 0.06 C -0.48 -0.06 -0.42 -0.2 -0.38 -0.32" fill="#8aa368"/>
+      <path d="M 0.18 0.38 C 0.24 0.42 0.3 0.46 0.34 0.5" fill="none" stroke="#b47852" stroke-width="0.014"/>
+      <path d="M 0.34 0.5 C 0.48 0.58 0.56 0.74 0.46 0.88 C 0.42 0.74 0.36 0.6 0.34 0.5" fill="#6a8c4a"/>
+      <path d="M 0.36 0.52 C 0.44 0.62 0.48 0.72 0.46 0.82" fill="none" stroke="#2f3f28" stroke-width="0.008"/>
+      <path d="M 0.42 0.7 C 0.36 0.68 0.3 0.66 0.26 0.64" fill="none" stroke="#b47852" stroke-width="0.012"/>
+      <path d="M 0.26 0.64 C 0.14 0.58 0.08 0.48 0.12 0.4 C 0.14 0.5 0.2 0.58 0.26 0.64" fill="#8aa368"/>
+      <g>
+        <circle cx="-0.09" cy="-0.12" r="0.024" fill="#b47852" stroke="#d4b06a" stroke-width="0.007"/>
+        <circle cx="0.18" cy="0.38" r="0.024" fill="#b47852" stroke="#d4b06a" stroke-width="0.007"/>
+      </g>
+    </g>
+    <g id="field-markers">
+      <g id="marker-1">
+        <line x1="-0.44" y1="-0.6" x2="-0.44" y2="-0.46" stroke="#d4b06a" stroke-width="0.016"/>
+        <circle cx="-0.44" cy="-0.44" r="0.038" fill="#f2e8d0" stroke="#d4b06a" stroke-width="0.012"/>
+        <circle cx="-0.44" cy="-0.44" r="0.016" fill="#b47852"/>
+      </g>
+      <g id="marker-2">
+        <line x1="0.34" y1="0.02" x2="0.34" y2="0.18" stroke="#d4b06a" stroke-width="0.016"/>
+        <circle cx="0.34" cy="0.2" r="0.038" fill="#f2e8d0" stroke="#d4b06a" stroke-width="0.012"/>
+        <circle cx="0.34" cy="0.2" r="0.016" fill="#6a8c4a"/>
+      </g>
+      <g id="marker-3">
+        <line x1="0.52" y1="0.52" x2="0.52" y2="0.66" stroke="#d4b06a" stroke-width="0.016"/>
+        <circle cx="0.52" cy="0.68" r="0.038" fill="#f2e8d0" stroke="#d4b06a" stroke-width="0.012"/>
+        <circle cx="0.52" cy="0.68" r="0.016" fill="#d09470"/>
+      </g>
+      <path d="M -0.44 -0.44 C -0.12 -0.28 0.12 0 0.34 0.2 C 0.42 0.36 0.48 0.52 0.52 0.68" fill="none" stroke="#d4b06a" stroke-width="0.014" opacity="0.5"/>
+      <circle cx="0" cy="-0.08" r="0.026" fill="#f2e8d0" stroke="#d4b06a" stroke-width="0.012"/>
+    </g>
+  </g>
+</svg>

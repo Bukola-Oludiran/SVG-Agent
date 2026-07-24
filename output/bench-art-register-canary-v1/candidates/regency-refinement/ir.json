@@ -1,0 +1,1510 @@
+{
+  "size": 512,
+  "background": {
+    "kind": "hex",
+    "value": "#f3ebe0"
+  },
+  "palette": {
+    "paper": {
+      "kind": "hex",
+      "value": "#f3ebe0"
+    },
+    "field": {
+      "kind": "hex",
+      "value": "#ebe2d4"
+    },
+    "ink": {
+      "kind": "hex",
+      "value": "#2c261f"
+    },
+    "rule": {
+      "kind": "hex",
+      "value": "#3a322a"
+    },
+    "cameo": {
+      "kind": "hex",
+      "value": "#f7f1e6"
+    },
+    "cameoShade": {
+      "kind": "hex",
+      "value": "#e0d5c4"
+    },
+    "brass": {
+      "kind": "hex",
+      "value": "#9a8260"
+    },
+    "seed": {
+      "kind": "hex",
+      "value": "#6a5638"
+    },
+    "leaf": {
+      "kind": "hex",
+      "value": "#4f5e42"
+    },
+    "sky": {
+      "kind": "hex",
+      "value": "#6d7f8c"
+    },
+    "accent": {
+      "kind": "hex",
+      "value": "#7a4a36"
+    },
+    "soft": {
+      "kind": "hex",
+      "value": "#c4b49a"
+    }
+  },
+  "rasterAssets": [],
+  "root": {
+    "kind": "group",
+    "children": [
+      {
+        "id": "paper-field",
+        "material": "matte-paper",
+        "elevation": 0,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "paper"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": 0
+            },
+            "width": 2.1,
+            "height": 2.1
+          }
+        ]
+      },
+      {
+        "id": "plate",
+        "material": "matte-paper",
+        "elevation": 0.01,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "field"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": 0
+            },
+            "width": 1.78,
+            "height": 1.78,
+            "rx": 0.025
+          }
+        ]
+      },
+      {
+        "id": "rule-system",
+        "material": "matte-paper",
+        "elevation": 0.025,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "rule"
+              },
+              "strokeWidth": 0.014
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": 0
+            },
+            "width": 1.78,
+            "height": 1.78,
+            "rx": 0.025
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "rule"
+              },
+              "strokeWidth": 0.0045
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": 0
+            },
+            "width": 1.7,
+            "height": 1.7,
+            "rx": 0.02
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "rule"
+              },
+              "strokeWidth": 0.0025,
+              "opacity": 0.65
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": 0
+            },
+            "width": 1.64,
+            "height": 1.64,
+            "rx": 0.016
+          }
+        ]
+      },
+      {
+        "id": "corner-junctions",
+        "material": "matte-paper",
+        "elevation": 0.03,
+        "kind": "group",
+        "children": [
+          {
+            "kind": "symmetry",
+            "symmetry": {
+              "op": "mirror",
+              "axis": "both"
+            },
+            "child": {
+              "id": "junction",
+              "kind": "group",
+              "children": [
+                {
+                  "paint": {
+                    "fill": {
+                      "kind": "none"
+                    },
+                    "stroke": {
+                      "kind": "ref",
+                      "ref": "rule"
+                    },
+                    "strokeWidth": 0.006
+                  },
+                  "kind": "path",
+                  "commands": [
+                    {
+                      "op": "M",
+                      "to": {
+                        "x": -0.78,
+                        "y": 0.68
+                      }
+                    },
+                    {
+                      "op": "L",
+                      "to": {
+                        "x": -0.78,
+                        "y": 0.78
+                      }
+                    },
+                    {
+                      "op": "L",
+                      "to": {
+                        "x": -0.68,
+                        "y": 0.78
+                      }
+                    }
+                  ]
+                },
+                {
+                  "paint": {
+                    "fill": {
+                      "kind": "none"
+                    },
+                    "stroke": {
+                      "kind": "ref",
+                      "ref": "rule"
+                    },
+                    "strokeWidth": 0.003,
+                    "opacity": 0.55
+                  },
+                  "kind": "path",
+                  "commands": [
+                    {
+                      "op": "M",
+                      "to": {
+                        "x": -0.75,
+                        "y": 0.7
+                      }
+                    },
+                    {
+                      "op": "L",
+                      "to": {
+                        "x": -0.75,
+                        "y": 0.75
+                      }
+                    },
+                    {
+                      "op": "L",
+                      "to": {
+                        "x": -0.7,
+                        "y": 0.75
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "corner-florals",
+        "material": "matte-paper",
+        "elevation": 0.035,
+        "kind": "group",
+        "children": [
+          {
+            "kind": "symmetry",
+            "symmetry": {
+              "op": "mirror",
+              "axis": "both"
+            },
+            "child": {
+              "id": "corner-floral",
+              "kind": "group",
+              "children": [
+                {
+                  "paint": {
+                    "fill": {
+                      "kind": "none"
+                    },
+                    "stroke": {
+                      "kind": "ref",
+                      "ref": "leaf"
+                    },
+                    "strokeWidth": 0.007
+                  },
+                  "kind": "path",
+                  "commands": [
+                    {
+                      "op": "M",
+                      "to": {
+                        "x": -0.72,
+                        "y": 0.72
+                      }
+                    },
+                    {
+                      "op": "Q",
+                      "c": {
+                        "x": -0.64,
+                        "y": 0.7
+                      },
+                      "to": {
+                        "x": -0.58,
+                        "y": 0.62
+                      }
+                    }
+                  ]
+                },
+                {
+                  "transform": {
+                    "rotate": 35
+                  },
+                  "paint": {
+                    "fill": {
+                      "kind": "ref",
+                      "ref": "leaf"
+                    }
+                  },
+                  "kind": "ellipse",
+                  "center": {
+                    "x": -0.66,
+                    "y": 0.7
+                  },
+                  "rx": 0.032,
+                  "ry": 0.013
+                },
+                {
+                  "transform": {
+                    "rotate": -30
+                  },
+                  "paint": {
+                    "fill": {
+                      "kind": "ref",
+                      "ref": "leaf"
+                    },
+                    "opacity": 0.9
+                  },
+                  "kind": "ellipse",
+                  "center": {
+                    "x": -0.62,
+                    "y": 0.66
+                  },
+                  "rx": 0.026,
+                  "ry": 0.011
+                },
+                {
+                  "paint": {
+                    "fill": {
+                      "kind": "ref",
+                      "ref": "seed"
+                    }
+                  },
+                  "kind": "circle",
+                  "center": {
+                    "x": -0.57,
+                    "y": 0.61
+                  },
+                  "r": 0.016
+                },
+                {
+                  "paint": {
+                    "fill": {
+                      "kind": "ref",
+                      "ref": "cameoShade"
+                    },
+                    "opacity": 0.55
+                  },
+                  "kind": "circle",
+                  "center": {
+                    "x": -0.57,
+                    "y": 0.61
+                  },
+                  "r": 0.007
+                },
+                {
+                  "paint": {
+                    "fill": {
+                      "kind": "none"
+                    },
+                    "stroke": {
+                      "kind": "ref",
+                      "ref": "brass"
+                    },
+                    "strokeWidth": 0.0045,
+                    "opacity": 0.85
+                  },
+                  "kind": "path",
+                  "commands": [
+                    {
+                      "op": "M",
+                      "to": {
+                        "x": -0.74,
+                        "y": 0.68
+                      }
+                    },
+                    {
+                      "op": "Q",
+                      "c": {
+                        "x": -0.78,
+                        "y": 0.64
+                      },
+                      "to": {
+                        "x": -0.72,
+                        "y": 0.62
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "side-ticks",
+        "material": "matte-paper",
+        "elevation": 0.025,
+        "kind": "group",
+        "children": [
+          {
+            "kind": "symmetry",
+            "symmetry": {
+              "op": "mirror",
+              "axis": "both"
+            },
+            "child": {
+              "kind": "group",
+              "children": [
+                {
+                  "paint": {
+                    "stroke": {
+                      "kind": "ref",
+                      "ref": "rule"
+                    },
+                    "strokeWidth": 0.0035,
+                    "opacity": 0.55
+                  },
+                  "kind": "line",
+                  "a": {
+                    "x": -0.1,
+                    "y": 0.85
+                  },
+                  "b": {
+                    "x": -0.1,
+                    "y": 0.89
+                  }
+                },
+                {
+                  "paint": {
+                    "stroke": {
+                      "kind": "ref",
+                      "ref": "rule"
+                    },
+                    "strokeWidth": 0.0045,
+                    "opacity": 0.7
+                  },
+                  "kind": "line",
+                  "a": {
+                    "x": 0,
+                    "y": 0.85
+                  },
+                  "b": {
+                    "x": 0,
+                    "y": 0.9
+                  }
+                },
+                {
+                  "paint": {
+                    "stroke": {
+                      "kind": "ref",
+                      "ref": "rule"
+                    },
+                    "strokeWidth": 0.0035,
+                    "opacity": 0.55
+                  },
+                  "kind": "line",
+                  "a": {
+                    "x": 0.1,
+                    "y": 0.85
+                  },
+                  "b": {
+                    "x": 0.1,
+                    "y": 0.89
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "cameo-ground",
+        "material": "matte-paper",
+        "elevation": 0.05,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "cameoShade"
+              }
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0,
+              "y": 0.04
+            },
+            "rx": 0.5,
+            "ry": 0.56
+          }
+        ]
+      },
+      {
+        "id": "cameo-face",
+        "material": "matte-paper",
+        "elevation": 0.065,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "cameo"
+              }
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0,
+              "y": 0.04
+            },
+            "rx": 0.46,
+            "ry": 0.52
+          }
+        ]
+      },
+      {
+        "id": "cameo-rim",
+        "material": "brushed-metal",
+        "elevation": 0.08,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "brass"
+              },
+              "strokeWidth": 0.012
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0,
+              "y": 0.04
+            },
+            "rx": 0.5,
+            "ry": 0.56
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "rule"
+              },
+              "strokeWidth": 0.0035,
+              "opacity": 0.5
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0,
+              "y": 0.04
+            },
+            "rx": 0.475,
+            "ry": 0.535
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "brass"
+              },
+              "strokeWidth": 0.005,
+              "opacity": 0.75
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0,
+              "y": 0.04
+            },
+            "rx": 0.46,
+            "ry": 0.52
+          }
+        ]
+      },
+      {
+        "id": "emblem",
+        "material": "matte-plastic",
+        "elevation": 0.1,
+        "kind": "group",
+        "children": [
+          {
+            "id": "vane",
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "brass"
+                  },
+                  "strokeWidth": 0.011
+                },
+                "kind": "line",
+                "a": {
+                  "x": 0,
+                  "y": 0.14
+                },
+                "b": {
+                  "x": 0,
+                  "y": 0.36
+                }
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "accent"
+                  }
+                },
+                "kind": "polygon",
+                "points": [
+                  {
+                    "x": 0.16,
+                    "y": 0.36
+                  },
+                  {
+                    "x": 0.26,
+                    "y": 0.385
+                  },
+                  {
+                    "x": 0.16,
+                    "y": 0.41
+                  }
+                ]
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "brass"
+                  }
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0.08,
+                  "y": 0.385
+                },
+                "width": 0.16,
+                "height": 0.028,
+                "rx": 0.004
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "brass"
+                  }
+                },
+                "kind": "polygon",
+                "points": [
+                  {
+                    "x": -0.02,
+                    "y": 0.385
+                  },
+                  {
+                    "x": -0.15,
+                    "y": 0.33
+                  },
+                  {
+                    "x": -0.15,
+                    "y": 0.36
+                  },
+                  {
+                    "x": -0.06,
+                    "y": 0.385
+                  }
+                ]
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "brass"
+                  }
+                },
+                "kind": "polygon",
+                "points": [
+                  {
+                    "x": -0.02,
+                    "y": 0.385
+                  },
+                  {
+                    "x": -0.15,
+                    "y": 0.44
+                  },
+                  {
+                    "x": -0.15,
+                    "y": 0.41
+                  },
+                  {
+                    "x": -0.06,
+                    "y": 0.385
+                  }
+                ]
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0,
+                  "y": 0.385
+                },
+                "r": 0.02
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "brass"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0,
+                  "y": 0.385
+                },
+                "r": 0.009
+              }
+            ]
+          },
+          {
+            "id": "station-body",
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  }
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0,
+                  "y": -0.06
+                },
+                "width": 0.32,
+                "height": 0.4,
+                "rx": 0.028
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "none"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "soft"
+                  },
+                  "strokeWidth": 0.006,
+                  "opacity": 0.55
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0,
+                  "y": -0.08
+                },
+                "width": 0.22,
+                "height": 0.28,
+                "rx": 0.014
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "sky"
+                  },
+                  "opacity": 0.45
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0,
+                  "y": 0
+                },
+                "width": 0.15,
+                "height": 0.11,
+                "rx": 0.01
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "none"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "cameo"
+                  },
+                  "strokeWidth": 0.006,
+                  "opacity": 0.7
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0,
+                  "y": 0
+                },
+                "width": 0.15,
+                "height": 0.11,
+                "rx": 0.01
+              },
+              {
+                "paint": {
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.0035,
+                  "opacity": 0.45
+                },
+                "kind": "line",
+                "a": {
+                  "x": -0.045,
+                  "y": 0.03
+                },
+                "b": {
+                  "x": 0.045,
+                  "y": 0.03
+                }
+              },
+              {
+                "paint": {
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.003,
+                  "opacity": 0.35
+                },
+                "kind": "line",
+                "a": {
+                  "x": -0.04,
+                  "y": 0
+                },
+                "b": {
+                  "x": 0.04,
+                  "y": 0
+                }
+              },
+              {
+                "paint": {
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.0025,
+                  "opacity": 0.3
+                },
+                "kind": "line",
+                "a": {
+                  "x": -0.03,
+                  "y": -0.03
+                },
+                "b": {
+                  "x": 0.03,
+                  "y": -0.03
+                }
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "brass"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0.09,
+                  "y": -0.14
+                },
+                "r": 0.012
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  }
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0,
+                  "y": -0.29
+                },
+                "width": 0.4,
+                "height": 0.055,
+                "rx": 0.012
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "rule"
+                  }
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0,
+                  "y": -0.335
+                },
+                "width": 0.48,
+                "height": 0.028,
+                "rx": 0.008
+              }
+            ]
+          },
+          {
+            "id": "seed-pod",
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "seed"
+                  }
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": -0.27,
+                  "y": -0.04
+                },
+                "rx": 0.085,
+                "ry": 0.135
+              },
+              {
+                "paint": {
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.004,
+                  "opacity": 0.35
+                },
+                "kind": "line",
+                "a": {
+                  "x": -0.27,
+                  "y": 0.08
+                },
+                "b": {
+                  "x": -0.27,
+                  "y": -0.16
+                }
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "cameo"
+                  },
+                  "opacity": 0.22
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": -0.3,
+                  "y": 0.02
+                },
+                "rx": 0.028,
+                "ry": 0.07
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "cameoShade"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": -0.27,
+                  "y": 0.03
+                },
+                "r": 0.016
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "cameoShade"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": -0.27,
+                  "y": -0.03
+                },
+                "r": 0.014
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "cameoShade"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": -0.27,
+                  "y": -0.09
+                },
+                "r": 0.012
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "none"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "leaf"
+                  },
+                  "strokeWidth": 0.009
+                },
+                "kind": "path",
+                "commands": [
+                  {
+                    "op": "M",
+                    "to": {
+                      "x": -0.19,
+                      "y": -0.04
+                    }
+                  },
+                  {
+                    "op": "Q",
+                    "c": {
+                      "x": -0.14,
+                      "y": -0.01
+                    },
+                    "to": {
+                      "x": -0.16,
+                      "y": -0.1
+                    }
+                  }
+                ]
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "leaf"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": -0.16,
+                  "y": -0.1
+                },
+                "r": 0.012
+              }
+            ]
+          },
+          {
+            "id": "markers",
+            "kind": "group",
+            "children": [
+              {
+                "id": "marker-seed",
+                "kind": "group",
+                "children": [
+                  {
+                    "paint": {
+                      "fill": {
+                        "kind": "ref",
+                        "ref": "cameoShade"
+                      }
+                    },
+                    "kind": "circle",
+                    "center": {
+                      "x": -0.17,
+                      "y": -0.46
+                    },
+                    "r": 0.052
+                  },
+                  {
+                    "paint": {
+                      "fill": {
+                        "kind": "none"
+                      },
+                      "stroke": {
+                        "kind": "ref",
+                        "ref": "rule"
+                      },
+                      "strokeWidth": 0.006
+                    },
+                    "kind": "circle",
+                    "center": {
+                      "x": -0.17,
+                      "y": -0.46
+                    },
+                    "r": 0.052
+                  },
+                  {
+                    "paint": {
+                      "fill": {
+                        "kind": "none"
+                      },
+                      "stroke": {
+                        "kind": "ref",
+                        "ref": "soft"
+                      },
+                      "strokeWidth": 0.003,
+                      "opacity": 0.7
+                    },
+                    "kind": "circle",
+                    "center": {
+                      "x": -0.17,
+                      "y": -0.46
+                    },
+                    "r": 0.04
+                  },
+                  {
+                    "paint": {
+                      "fill": {
+                        "kind": "ref",
+                        "ref": "leaf"
+                      }
+                    },
+                    "kind": "ellipse",
+                    "center": {
+                      "x": -0.17,
+                      "y": -0.46
+                    },
+                    "rx": 0.016,
+                    "ry": 0.026
+                  },
+                  {
+                    "paint": {
+                      "stroke": {
+                        "kind": "ref",
+                        "ref": "ink"
+                      },
+                      "strokeWidth": 0.0035,
+                      "opacity": 0.45
+                    },
+                    "kind": "line",
+                    "a": {
+                      "x": -0.17,
+                      "y": -0.43
+                    },
+                    "b": {
+                      "x": -0.17,
+                      "y": -0.5
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "marker-weather",
+                "kind": "group",
+                "children": [
+                  {
+                    "paint": {
+                      "fill": {
+                        "kind": "ref",
+                        "ref": "cameoShade"
+                      }
+                    },
+                    "kind": "circle",
+                    "center": {
+                      "x": 0,
+                      "y": -0.46
+                    },
+                    "r": 0.052
+                  },
+                  {
+                    "paint": {
+                      "fill": {
+                        "kind": "none"
+                      },
+                      "stroke": {
+                        "kind": "ref",
+                        "ref": "rule"
+                      },
+                      "strokeWidth": 0.006
+                    },
+                    "kind": "circle",
+                    "center": {
+                      "x": 0,
+                      "y": -0.46
+                    },
+                    "r": 0.052
+                  },
+                  {
+                    "paint": {
+                      "fill": {
+                        "kind": "none"
+                      },
+                      "stroke": {
+                        "kind": "ref",
+                        "ref": "soft"
+                      },
+                      "strokeWidth": 0.003,
+                      "opacity": 0.7
+                    },
+                    "kind": "circle",
+                    "center": {
+                      "x": 0,
+                      "y": -0.46
+                    },
+                    "r": 0.04
+                  },
+                  {
+                    "paint": {
+                      "fill": {
+                        "kind": "none"
+                      },
+                      "stroke": {
+                        "kind": "ref",
+                        "ref": "sky"
+                      },
+                      "strokeWidth": 0.007
+                    },
+                    "kind": "path",
+                    "commands": [
+                      {
+                        "op": "M",
+                        "to": {
+                          "x": -0.022,
+                          "y": -0.455
+                        }
+                      },
+                      {
+                        "op": "Q",
+                        "c": {
+                          "x": 0,
+                          "y": -0.405
+                        },
+                        "to": {
+                          "x": 0.022,
+                          "y": -0.455
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "paint": {
+                      "stroke": {
+                        "kind": "ref",
+                        "ref": "sky"
+                      },
+                      "strokeWidth": 0.0045
+                    },
+                    "kind": "line",
+                    "a": {
+                      "x": -0.018,
+                      "y": -0.485
+                    },
+                    "b": {
+                      "x": 0.018,
+                      "y": -0.485
+                    }
+                  },
+                  {
+                    "paint": {
+                      "stroke": {
+                        "kind": "ref",
+                        "ref": "sky"
+                      },
+                      "strokeWidth": 0.0035,
+                      "opacity": 0.75
+                    },
+                    "kind": "line",
+                    "a": {
+                      "x": -0.012,
+                      "y": -0.505
+                    },
+                    "b": {
+                      "x": 0.012,
+                      "y": -0.505
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "marker-route",
+                "kind": "group",
+                "children": [
+                  {
+                    "paint": {
+                      "fill": {
+                        "kind": "ref",
+                        "ref": "cameoShade"
+                      }
+                    },
+                    "kind": "circle",
+                    "center": {
+                      "x": 0.17,
+                      "y": -0.46
+                    },
+                    "r": 0.052
+                  },
+                  {
+                    "paint": {
+                      "fill": {
+                        "kind": "none"
+                      },
+                      "stroke": {
+                        "kind": "ref",
+                        "ref": "rule"
+                      },
+                      "strokeWidth": 0.006
+                    },
+                    "kind": "circle",
+                    "center": {
+                      "x": 0.17,
+                      "y": -0.46
+                    },
+                    "r": 0.052
+                  },
+                  {
+                    "paint": {
+                      "fill": {
+                        "kind": "none"
+                      },
+                      "stroke": {
+                        "kind": "ref",
+                        "ref": "soft"
+                      },
+                      "strokeWidth": 0.003,
+                      "opacity": 0.7
+                    },
+                    "kind": "circle",
+                    "center": {
+                      "x": 0.17,
+                      "y": -0.46
+                    },
+                    "r": 0.04
+                  },
+                  {
+                    "paint": {
+                      "fill": {
+                        "kind": "none"
+                      },
+                      "stroke": {
+                        "kind": "ref",
+                        "ref": "accent"
+                      },
+                      "strokeWidth": 0.007
+                    },
+                    "kind": "path",
+                    "commands": [
+                      {
+                        "op": "M",
+                        "to": {
+                          "x": 0.13,
+                          "y": -0.49
+                        }
+                      },
+                      {
+                        "op": "Q",
+                        "c": {
+                          "x": 0.15,
+                          "y": -0.42
+                        },
+                        "to": {
+                          "x": 0.21,
+                          "y": -0.44
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "paint": {
+                      "fill": {
+                        "kind": "ref",
+                        "ref": "accent"
+                      }
+                    },
+                    "kind": "polygon",
+                    "points": [
+                      {
+                        "x": 0.19,
+                        "y": -0.42
+                      },
+                      {
+                        "x": 0.23,
+                        "y": -0.44
+                      },
+                      {
+                        "x": 0.2,
+                        "y": -0.47
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cameo-beads",
+        "material": "brushed-metal",
+        "elevation": 0.07,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.5,
+              "y": 0.04
+            },
+            "r": 0.012
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.5,
+              "y": 0.04
+            },
+            "r": 0.012
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              },
+              "opacity": 0.85
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0,
+              "y": 0.6
+            },
+            "r": 0.01
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              },
+              "opacity": 0.85
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0,
+              "y": -0.52
+            },
+            "r": 0.01
+          }
+        ]
+      }
+    ]
+  },
+  "globalLight": {
+    "angleDeg": 105,
+    "intensity": 0.75,
+    "elevation": 62
+  },
+  "imperfection": {
+    "seed": 23
+  }
+}

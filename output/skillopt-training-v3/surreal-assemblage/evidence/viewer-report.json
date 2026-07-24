@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-45b56ffbf552a4666ca98122d5c1ff02",
+  "primarySubject": "A vertical totem: a round dial/gauge mounted atop a slender post, skewered through a large curled brown pod/leaf vessel on a dark plate, ending in a double-pointed arrow finial below.",
+  "secondarySubjects": [
+    "A grey T-bar/dumbbell finial with two ball ends capping the top of the central post",
+    "A curling stem-like hook on the left edge of the brown pod, like a leaf stalk or tail",
+    "Small orange and yellow oval beads scattered across the pod's surface",
+    "A folded white paper or cloth shape with a green sliver resting inside the pod's cupped interior",
+    "A cluster of small colored discs (orange, blue, purple) at the base of the dial tower"
+  ],
+  "action": "No clear action is depicted; the parts are static, stacked vertically and impaled on a single shared rod rather than implying motion or interaction.",
+  "relationships": [
+    {
+      "from": "dial/clock tower",
+      "to": "pod/leaf vessel",
+      "type": "pierces through, skewered on same central shaft",
+      "confidence": 0.8,
+      "evidence": "A continuous grey vertical rod runs from the dumbbell top through the tower base, into the pod, and out the bottom to the plate and arrow."
+    },
+    {
+      "from": "T-bar/dumbbell finial",
+      "to": "dial tower",
+      "type": "mounted atop",
+      "confidence": 0.85,
+      "evidence": "T-bar sits directly on a short grey neck stacked on the tower's rounded cap."
+    },
+    {
+      "from": "plate/disk",
+      "to": "pod vessel",
+      "type": "supports from beneath",
+      "confidence": 0.7,
+      "evidence": "Dark oval plate sits directly under the pod's lowest point, with the shaft passing through both."
+    },
+    {
+      "from": "arrow finial",
+      "to": "central shaft",
+      "type": "terminates the bottom end",
+      "confidence": 0.75,
+      "evidence": "Double-pointed arrow shape is centered on the rod's lower end, below the plate."
+    },
+    {
+      "from": "small oval beads",
+      "to": "pod surface",
+      "type": "attached to or embedded in",
+      "confidence": 0.5,
+      "evidence": "Orange and yellow ovals sit flush on the pod's brown surface at irregular intervals."
+    },
+    {
+      "from": "white folded shape",
+      "to": "pod interior",
+      "type": "contained within",
+      "confidence": 0.4,
+      "evidence": "A white paper-like form and green sliver sit inside the cupped left portion of the pod, as if held in a bowl."
+    }
+  ],
+  "focalPoint": "The round analog dial/clock face partway up the central post: its white face, dark rim, and blue needle create the highest local contrast against the dark tower and background.",
+  "silhouetteCoherence": 4,
+  "sceneCoherence": 2,
+  "recognizabilityConfidence": 0.35,
+  "visibleDefects": [
+    "Ambiguous depth/occlusion where the central rod meets the pod, unclear whether it pierces through or sits in front",
+    "Small decorative beads and the paper/green-sliver cluster lose legibility at thumbnail size, reading as indistinct smudges",
+    "Uneven outline weight on the pod shape, heavier at the bottom edge and thin at the curling left tip",
+    "Secondary dial cluster below the main clock face (orange sliver, blue dot, purple stud) reads as visual clutter with no clear function"
+  ],
+  "oneSentenceReading": "A surreal vertical totem where a clock-like dial tower, capped by a small dumbbell finial, skewers down through a large curled leaf-or-pod vessel scattered with bead-like ovals, resting on a dark plate and finished with an arrow point below."
+}

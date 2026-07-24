@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "jobId": "validation-art-nouveau-baseline",
+  "evidenceId": "blind-0d3582646f2e29954b2a3085cd574899",
+  "candidateSkillSha256": "d4f197e5614b4b7c5946fa24c7787a5cd9d0d9e5dc732fcbac0956f07d314df9",
+  "canonicalPlanSha256": "8e8f696ed012429c1b1067ab1a66ec0e46aa493a35aeee960a687e33f591c7ed",
+  "baseDocumentSha256": "70a98f5da690e2c1562dc10d493ff8c3d1dc3338f74e296e9feb783e4df962c8",
+  "finalDocumentSha256": "9ead4fb0b5974a7c5277564fc67cd05162c341ed1dc49d904c5b5adf3f75bbba",
+  "finalSvgSha256": "abc91a71a77c9cfac5af25dc9645837b4ecd977fad06816ff31cc974cbd64b9d",
+  "manifestSha256": "b8e89fefbd09814d017cd77640c7ae4d42323a6da2a0027f566d7c60cac8faa4",
+  "viewerPromptSha256": "35fa53c73e9fd99dde17d91713f8861d4fc9a5ff9e8872c7fe3913af8171169b",
+  "images": [
+    {
+      "filename": "frame-primary.png",
+      "sha256": "82d5ca88da4596d2a36eb7874d09ab0174c7ebdeba784fb65e7d7ed6645b100a"
+    },
+    {
+      "filename": "frame-thumbnail.png",
+      "sha256": "56cf58b9346c3af406dd34f2c8696cce3f6758b9b6259f210068d691ee798997"
+    }
+  ],
+  "liveRollout": true,
+  "authority": "quarantined-evidence-only"
+}

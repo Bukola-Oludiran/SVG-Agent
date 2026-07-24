@@ -157,6 +157,16 @@ function baseRings(shape: Shape, tol: number): number[][][] {
       }
       return [ring]
     }
+    case 'rasterFragment': {
+      const hw = shape.width / 2
+      const hh = shape.height / 2
+      return [[
+        [shape.center.x - hw, shape.center.y - hh],
+        [shape.center.x + hw, shape.center.y - hh],
+        [shape.center.x + hw, shape.center.y + hh],
+        [shape.center.x - hw, shape.center.y + hh],
+      ]]
+    }
     case 'polygon':
     case 'polyline': {
       if (shape.points.length < 3) return []

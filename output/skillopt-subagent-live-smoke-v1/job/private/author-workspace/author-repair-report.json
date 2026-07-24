@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "repair": "surreal-assemblage core-read repair",
+  "iterations": 4,
+  "edits": [
+    "Rebuilt the seed-pod as one tapered organic vessel with a long split cavity, curled husk lips, fibrous veins, a small stem, and four visible seeds.",
+    "Replaced the brushed-metal conic treatment on the station and vane with quiet brass/steel forms, removing the radiating-line obstruction.",
+    "Made the weather station compact and legible: a brass housing, round gauge, cross-cup anemometer, continuous mast, and connected arrow vane.",
+    "Placed the station root through the pod cavity and moved seed, weather, and route evidence marks onto the device.",
+    "Set pod, station, and vane elevation to zero to remove the heavy cast shadows that muddied their overlap."
+  ],
+  "preserved": [
+    "Every committed semantic element id exactly once; related instrument ids are nested to establish paint order",
+    "Surreal collage register",
+    "Route-map fragment and seed/weather/route evidence support",
+    "Original composition plan"
+  ],
+  "verification": {
+    "compilerWarnings": [],
+    "renderedWithProjectRasterizer": true,
+    "inspectedIterations": [
+      "iteration-1: core silhouette repair",
+      "iteration-2: shadow reduction",
+      "final-round-1: semantic structure, containment, and annotation repair",
+      "final-round-2: organic stem refinement"
+    ]
+  },
+  "finalRound": {
+    "inspections": 2,
+    "semanticRepair": [
+      "Replaced the separate oval husks with one continuous pointed pod back wall and a single elongated split cavity.",
+      "Added curling foreground lips, four seed forms, a hooked stem, and paired fibrous vein paths.",
+      "Nested the station between pod back and foreground layers so the central brass root is visibly occluded by the pod rim.",
+      "Reduced route evidence to a small readout under the dial and reduced the three evidence marks to colored panel annotations."
+    ],
+    "paintOrder": [
+      "pod back wall and cavity",
+      "station assembly, route readout, evidence panel, and vane",
+      "foreground husk lips and seeds"
+    ],
+    "compilerWarnings": []
+  },
+  "remainingUncertainty": "At very small sizes the open pod may still suggest a shell, but the pointed one-piece silhouette, hooked stem, split seam, fibrous cavity, four seeds, and occluded station root now provide multiple independent seed-pod and emergence cues."
+}

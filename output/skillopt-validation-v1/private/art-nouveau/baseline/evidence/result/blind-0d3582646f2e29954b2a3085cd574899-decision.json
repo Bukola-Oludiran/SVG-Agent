@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-0d3582646f2e29954b2a3085cd574899",
+  "accepted": false,
+  "findings": [
+    "Blind recognizability confidence 0.30 is below 0.65.",
+    "Required element \"whiplash-curve\" is not independently recognizable at the required confidence.",
+    "Required element \"germinating-seed\" is not independently recognizable at the required confidence.",
+    "Required element \"station\" is not independently recognizable at the required confidence.",
+    "Required element \"wind-vane\" is not independently recognizable at the required confidence.",
+    "Required element \"wind-leaves\" is not independently recognizable at the required confidence.",
+    "Required element \"field-markers\" is not independently recognizable at the required confidence.",
+    "Committed relationship \"seed-emerges\" is not independently legible at the required confidence.",
+    "Committed relationship \"leaves-from-curve\" is not independently legible at the required confidence.",
+    "Committed relationship \"curve-binds-station\" is not independently legible at the required confidence.",
+    "Committed relationship \"markers-measure\" is not independently legible at the required confidence.",
+    "Committed relationship \"frame-from-curve\" is not independently legible at the required confidence.",
+    "The blind focal point does not match the committed focal subject.",
+    "The blind one-sentence reading does not match the committed concept."
+  ],
+  "requiredElementIds": [
+    "whiplash-curve",
+    "germinating-seed",
+    "station",
+    "wind-vane",
+    "wind-leaves",
+    "field-markers"
+  ],
+  "relationshipIds": [
+    "seed-emerges",
+    "leaves-from-curve",
+    "curve-binds-station",
+    "halo-frames",
+    "vane-attached",
+    "markers-measure",
+    "frame-from-curve"
+  ]
+}

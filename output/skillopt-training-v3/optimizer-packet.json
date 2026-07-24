@@ -1,0 +1,488 @@
+{
+  "schemaVersion": 1,
+  "protocolId": "bench-composition-skillopt-v1",
+  "authority": "quarantined-training-only",
+  "round": 3,
+  "experiment": "render-feedback-iteration-2",
+  "candidateSkillSha256": "313fac91aa7ef7dbe1e4705958de8b9184c21068c38fd701b60386634bcfd5a5",
+  "candidateSkill": "# Bench Semantic Composition Author — Quarantined Candidate\n\nThis skill may guide candidate illustration authors. It cannot alter the compiler, visual judge,\nadjudicator, thresholds, canonical register skills, or promotion rules.\n\n## Build semantic structure before ornament\n\n- Make the focal subject and each required supporting subject recognizable in silhouette before\n  adding register texture, evidence marks, or collage fragments.\n- Express containment through actual document nesting and paint order: container back wall,\n  contained subject, then foreground rim or occluding lip.\n- Give one relationship most of the compositional contrast; subordinate evidence and context.\n- If a blind viewer would name a generic shape instead of the intended object, repair the object's\n  defining contour and parts rather than adding labels or decorative symbols.\n\n## Give every part a role-specific silhouette\n\n- Never build two different required parts from the same generic primitive (an arc used for both a\n  strap and a pipe; an arrow used for both a pointer and a fin-bearing vane; an oval used for both\n  an organic specimen and a mechanical housing). Each part's outline must carry at least one shape\n  feature unique to its role — asymmetric catching blades for a wind-sensing part, a stem-and-seam\n  contour for an organic specimen, a rounded reservoir mouth for a display case — so a viewer who\n  has never read the brief can still name the part from its contour alone.\n- When a small part is defined mainly by its function (a sensing vane, a directional indicator, a\n  reading dial), draw the feature that proves that function — asymmetric blade area, a needle\n  against a marked arc, a lens over a scale — not just a stick or symmetric rod standing in for it.\n\n## Draw every junction as continuous contour, not proximity\n\n- Two parts that are attached to, feed into, or are held by another part must share an unbroken\n  overlapping edge or an explicit collar, bracket, or fitting shape at the join. Never rely on two\n  parts merely ending near each other; a visible gap or an abrupt, fitting-less termination reads\n  as two disconnected objects even when the intended relationship is structural.\n- Do not let a cast shadow or an ornament seam cross directly along a part boundary; when a strong\n  shadow or texture line coincides with a joint, viewers report the joint itself as broken. Route\n  shadows and register seams to skirt junctions, or lighten them locally so the connecting contour\n  stays unbroken.\n- Ornament elements such as floating accents or scattered decorative shapes that are required to\n  overlap or touch the focal form must actually cross its silhouette edge in the document; ornament\n  that only surrounds the focal form at a distance will not satisfy an overlap or contact\n  relationship.\n\n## Keep contained, held, or displayed objects independently legible\n\n- An object that lives inside, is held by, or is displayed within another part needs its own\n  closed, distinguishing contour and at least one interior detail — a segment line, a seam, a\n  facet — that survives against the surrounding surface's color and texture. If the containing\n  part's material treatment (glow, chrome, wrapping) would flatten the inner object into a\n  silhouette-less glyph, give it a harder outline or a contrasting fill so it still reads as a\n  separate physical thing, not a mark on a surface.\n- Where two forms impossibly merge, keep each parent form's own signature contour intact outside\n  the seam — do not let the emergence obscure so much of either source shape that the combined\n  figure reads as one unfamiliar form instead of two recognizable objects joined at one clear seam.\n\n## Make small multi-part clusters individually legible\n\n- When several small parts share one function class (multiple dials, multiple tag marks, multiple\n  waypoint stakes), give each one a distinct position, a closed outline, and a shape or color\n  difference from its neighbors. Do not represent the group as one shaded panel or a repeated\n  identical tick — a viewer must be able to count and separately name them.\n- Check every required small part and every junction at a reduced thumbnail view as well as full\n  size; if a part's outline merges with its neighbor or its background at thumbnail scale, enlarge\n  it, raise local contrast, or isolate it with more surrounding negative space.\n\n## Repair discipline\n\n- Patch the durable document; do not restart from a new concept.\n- Preserve committed semantic IDs and relationships.\n- Treat blind descriptions as evidence. Do not reinterpret an adjacent generic silhouette as a\n  successful match for any promised subject, and do not count a relationship as fixed unless the\n  blind description now names the actual contact, junction, or containment — shared vague\n  proximity is not a repair.\n- Stop after the bounded repair budget and leave a rejected candidate unpromoted.\n",
+  "trajectories": [
+    {
+      "taskId": "skillopt-r3-surreal-assemblage",
+      "registerId": "surreal-assemblage",
+      "iteration": 2,
+      "blindReading": "A surreal vertical totem where a clock-like dial tower, capped by a small dumbbell finial, skewers down through a large curled leaf-or-pod vessel scattered with bead-like ovals, resting on a dark plate and finished with an arrow point below.",
+      "recognizabilityConfidence": 0.35,
+      "visibleDefects": [
+        "Ambiguous depth/occlusion where the central rod meets the pod, unclear whether it pierces through or sits in front",
+        "Small decorative beads and the paper/green-sliver cluster lose legibility at thumbnail size, reading as indistinct smudges",
+        "Uneven outline weight on the pod shape, heavier at the bottom edge and thin at the curling left tip",
+        "Secondary dial cluster below the main clock face (orange sliver, blue dot, purple stud) reads as visual clutter with no clear function"
+      ],
+      "elementChecks": [
+        {
+          "id": "ground-plane",
+          "recognized": true,
+          "confidence": 0.6,
+          "evidence": "'Dark oval plate sits directly under the pod's lowest point' supporting from beneath — base contact restored, read as a plate rather than ground."
+        },
+        {
+          "id": "route-fragment",
+          "recognized": false,
+          "confidence": 0.45,
+          "evidence": "'A folded white paper or cloth shape with a green sliver resting inside the pod's cupped interior' — paper-like and now inside the pod, but not a route map; loses legibility at thumbnail."
+        },
+        {
+          "id": "seed-pod",
+          "recognized": true,
+          "confidence": 0.6,
+          "evidence": "'A large curled brown pod/leaf vessel' — the pod word finally appears; the beads on it still read as beads, not seeds."
+        },
+        {
+          "id": "station-assembly",
+          "recognized": true,
+          "confidence": 0.55,
+          "evidence": "'A round dial/gauge mounted atop a slender post' — gauge now leads the reading, though 'clock-like' persists in the one-sentence reading."
+        },
+        {
+          "id": "vane",
+          "recognized": false,
+          "confidence": 0.45,
+          "evidence": "The finials read as 'T-bar/dumbbell' and 'double-pointed arrow' — the round-2 weathervane reading did not recur."
+        },
+        {
+          "id": "evidence-marks",
+          "recognized": false,
+          "confidence": 0.4,
+          "evidence": "'A cluster of small colored discs... reads as visual clutter with no clear function'."
+        }
+      ],
+      "relationshipChecks": [
+        {
+          "id": "pod-contains-station",
+          "visible": true,
+          "confidence": 0.65,
+          "evidence": "'Skewered through... a continuous grey vertical rod runs... into the pod and out the bottom' at 0.8; the defect list flags pierces-vs-in-front ambiguity."
+        },
+        {
+          "id": "station-bears-vane",
+          "visible": true,
+          "confidence": 0.65,
+          "evidence": "T-bar 'mounted atop' at 0.85 and the arrow terminates the shaft at 0.75 — structural bearing reads, vane identity does not."
+        },
+        {
+          "id": "assembly-on-ground",
+          "visible": true,
+          "confidence": 0.6,
+          "evidence": "The plate 'supports from beneath' at 0.7 — the restored ground contact reads."
+        },
+        {
+          "id": "route-measures-mission",
+          "visible": false,
+          "confidence": 0.4,
+          "evidence": "The paper is 'contained within' the pod at 0.4 — presence, not a measuring/cataloging relationship."
+        },
+        {
+          "id": "marks-prove-duties",
+          "visible": false,
+          "confidence": 0.4,
+          "evidence": "The disc cluster reads as clutter with no function."
+        }
+      ],
+      "findings": [
+        "Blind recognizability confidence 0.35 is below 0.65.",
+        "Blind scene coherence 2/5 is below 3/5.",
+        "Required element \"route-fragment\" is not independently recognizable at the required confidence.",
+        "Required element \"seed-pod\" is not independently recognizable at the required confidence.",
+        "Required element \"station-assembly\" is not independently recognizable at the required confidence.",
+        "Required element \"vane\" is not independently recognizable at the required confidence.",
+        "Required element \"evidence-marks\" is not independently recognizable at the required confidence.",
+        "Committed relationship \"route-measures-mission\" is not independently legible at the required confidence.",
+        "Committed relationship \"marks-prove-duties\" is not independently legible at the required confidence.",
+        "The blind one-sentence reading does not match the committed concept."
+      ],
+      "hard": 0,
+      "soft": 0.419333,
+      "round1Soft": 0.511,
+      "round2Soft": 0.39,
+      "deltaVsR2": 0.029333,
+      "deltaVsR1": -0.091667
+    },
+    {
+      "taskId": "skillopt-r3-y2k",
+      "registerId": "y2k",
+      "iteration": 2,
+      "blindReading": "A pastel-toned gray robot or UFO mascot with a bar-chart screen sits at the center of a purple scene, loosely tethered by a cable with colored nodes, surrounded by floating UI cards, a line-chart panel, stars, and bubbles that read as decorative rather than spatially connected.",
+      "recognizabilityConfidence": 0.5,
+      "visibleDefects": [
+        "Cable's attachment point to the robot body is ambiguous, appearing to emerge from behind a leg/strut without a clear anchor point",
+        "Heavy flat drop shadows beneath the cards and robot read as disconnected dark blobs rather than a consistent lighting logic",
+        "Top propeller/fin shape is ambiguous, reading variably as a plane, dragonfly, or antenna at both primary and thumbnail sizes",
+        "Green oval pouch beneath the main body has unclear attachment and purpose, appearing to float on thin struts",
+        "Composition reads as a flat collage of independently placed icons rather than a spatially coherent scene"
+      ],
+      "elementChecks": [
+        {
+          "id": "bg-field",
+          "recognized": true,
+          "confidence": 0.8,
+          "evidence": "Pastel purple scene read directly."
+        },
+        {
+          "id": "interface-collage",
+          "recognized": true,
+          "confidence": 0.75,
+          "evidence": "UI/ID-style cards and a line-chart panel itemized individually."
+        },
+        {
+          "id": "bubbles",
+          "recognized": true,
+          "confidence": 0.8,
+          "evidence": "'Scattered translucent blue bubbles and small diamond sparkles'."
+        },
+        {
+          "id": "stars",
+          "recognized": true,
+          "confidence": 0.85,
+          "evidence": "Pink, yellow, and teal stars itemized."
+        },
+        {
+          "id": "station",
+          "recognized": true,
+          "confidence": 0.6,
+          "evidence": "'A gray metallic robot or flying-saucer mascot with a glowing teal-green screen as its face' — a unified device read, improved from parts-that-do-not-resolve."
+        },
+        {
+          "id": "seed-pod",
+          "recognized": true,
+          "confidence": 0.5,
+          "evidence": "'A green oval POUCH hanging below' — now a carried container rather than a leaf, though not a seed vessel; the added seeds did not read at this size."
+        },
+        {
+          "id": "vane",
+          "recognized": true,
+          "confidence": 0.45,
+          "evidence": "'An antenna/propeller on top' — wind-spun reading available, but defect list keeps plane/dragonfly/antenna open."
+        },
+        {
+          "id": "markers",
+          "recognized": true,
+          "confidence": 0.65,
+          "evidence": "'Three lollipop-shaped colored connector nodes (pink, teal, yellow)' threaded along the cable — countable and individually colored."
+        }
+      ],
+      "relationshipChecks": [
+        {
+          "id": "pod-docked",
+          "visible": true,
+          "confidence": 0.5,
+          "evidence": "The pouch hangs below the body, though 'unclear attachment... appearing to float on thin struts'."
+        },
+        {
+          "id": "vane-mounted",
+          "visible": true,
+          "confidence": 0.55,
+          "evidence": "'An antenna/propeller on top' is read as part of the figure with no disconnection defect this round — the fillet closed the floating-blade gap."
+        },
+        {
+          "id": "markers-measure",
+          "visible": true,
+          "confidence": 0.6,
+          "evidence": "Cable attached-to body at 0.55 and nodes threaded-along at 0.7 — the tether system reads as one connected instrument run."
+        },
+        {
+          "id": "ui-frames",
+          "visible": true,
+          "confidence": 0.5,
+          "evidence": "Cards frame the figure from the corners with shared palette; no direct connector (0.3)."
+        },
+        {
+          "id": "bubbles-overlap",
+          "visible": false,
+          "confidence": 0.35,
+          "evidence": "Bubbles still 'float independently'; the relocated bubble did not register as crossing the silhouette."
+        }
+      ],
+      "findings": [
+        "Blind recognizability confidence 0.50 is below 0.65.",
+        "Blind scene coherence 2/5 is below 3/5.",
+        "Required element \"station\" is not independently recognizable at the required confidence.",
+        "Required element \"seed-pod\" is not independently recognizable at the required confidence.",
+        "Required element \"vane\" is not independently recognizable at the required confidence.",
+        "Committed relationship \"pod-docked\" is not independently legible at the required confidence.",
+        "Committed relationship \"vane-mounted\" is not independently legible at the required confidence.",
+        "Committed relationship \"ui-frames\" is not independently legible at the required confidence.",
+        "Committed relationship \"bubbles-overlap\" is not independently legible at the required confidence.",
+        "The blind one-sentence reading does not match the committed concept."
+      ],
+      "hard": 0,
+      "soft": 0.521,
+      "round1Soft": 0.636,
+      "round2Soft": 0.43575,
+      "deltaVsR2": 0.08525,
+      "deltaVsR1": -0.115
+    },
+    {
+      "taskId": "skillopt-r3-steampunk",
+      "registerId": "steampunk",
+      "iteration": 2,
+      "blindReading": "A gray brushed-metal, urn- or kettle-like object with a looping brown handle, a glowing amber porthole, a small label, and a scatter of plain knobs reads as some kind of stylized mechanical or steampunk vessel, but its exact identity stays ambiguous at both sizes.",
+      "recognizabilityConfidence": 0.25,
+      "visibleDefects": [
+        "Busy radial sunburst texture across the whole body reads as noisy/muddy, especially at thumbnail size where it becomes a gray smear",
+        "The four circles on the lower body vary in size and spacing with no apparent shared logic, giving a collaged/random look",
+        "A small stray white triangular sliver appears near the top-right of the circle cluster with no clear purpose",
+        "Shadow direction under the porthole and plaque is inconsistent with the softer ambient shadowing elsewhere on the body",
+        "At 256px the porthole's internal dark marks blur into an ambiguous smudge that could misread as eyes or as generic gauge dirt"
+      ],
+      "elementChecks": [
+        {
+          "id": "base-plinth",
+          "recognized": true,
+          "confidence": 0.7,
+          "evidence": "'Forked, claw-like base feet supporting the main body' — a supporting base reads, though as feet/stand rather than a plinth."
+        },
+        {
+          "id": "station-body",
+          "recognized": true,
+          "confidence": 0.5,
+          "evidence": "Read as a 'boxy/urn-like body'; the one-sentence reading names 'a stylized mechanical or steampunk vessel' — register recovered, identity still ambiguous."
+        },
+        {
+          "id": "drive-gear",
+          "recognized": false,
+          "confidence": 0.4,
+          "evidence": "Still 'plain gray circles (knob or rivet-like)... no clear mechanical linkage'; the deepened teeth did not produce a cog read."
+        },
+        {
+          "id": "steam-pipe",
+          "recognized": false,
+          "confidence": 0.3,
+          "evidence": "No pipe reported; the only arc reads as a carrying handle."
+        },
+        {
+          "id": "seed-chamber",
+          "recognized": true,
+          "confidence": 0.55,
+          "evidence": "'Porthole/gauge containing amber-teal fluid and dark blob marks' — a contents-bearing case; the seeds now read as blobs or 'loose facial features', not seeds."
+        },
+        {
+          "id": "vane",
+          "recognized": false,
+          "confidence": 0.2,
+          "evidence": "The vane is absent from the read entirely; only 'a small stray white triangular sliver' near the circle cluster remains of it."
+        },
+        {
+          "id": "readouts",
+          "recognized": false,
+          "confidence": 0.4,
+          "evidence": "The gauge cluster still reads as featureless knobs; no dial, needle, or scale is reported on them."
+        },
+        {
+          "id": "leather-strap",
+          "recognized": true,
+          "confidence": 0.6,
+          "evidence": "'Arched brown loop handle with a small gold clasp' — arc and buckle read, interpreted as a handle."
+        },
+        {
+          "id": "paper-label",
+          "recognized": true,
+          "confidence": 0.6,
+          "evidence": "'Cream rectangular plaque or label below the porthole with a red tab and faint horizontal ruled lines' — explicitly read as a label."
+        }
+      ],
+      "relationshipChecks": [
+        {
+          "id": "vane-drives-gear",
+          "visible": false,
+          "confidence": 0.2,
+          "evidence": "Neither the vane nor any drive linkage is read."
+        },
+        {
+          "id": "gear-in-body",
+          "visible": true,
+          "confidence": 0.45,
+          "evidence": "The circles 'stud' the body at 0.4 — attachment reads weakly, with no mechanism."
+        },
+        {
+          "id": "pipe-feeds-body",
+          "visible": false,
+          "confidence": 0.3,
+          "evidence": "No feed/conduit reading exists."
+        },
+        {
+          "id": "chamber-on-body",
+          "visible": true,
+          "confidence": 0.8,
+          "evidence": "Porthole 'embedded in' the body at 0.85, 'flush against the body's upper-right face with a small connecting stem'."
+        },
+        {
+          "id": "readouts-on-body",
+          "visible": true,
+          "confidence": 0.5,
+          "evidence": "The knob cluster sits on the body face; attachment reads, function does not."
+        },
+        {
+          "id": "body-on-base",
+          "visible": true,
+          "confidence": 0.65,
+          "evidence": "Feet support at 0.75, though 'separated from the main body by a shadow line' weakens the continuous-contact read."
+        },
+        {
+          "id": "strap-holds-body",
+          "visible": true,
+          "confidence": 0.8,
+          "evidence": "'Handle ends visibly merge into the body's left and right upper edges' at 0.9."
+        },
+        {
+          "id": "label-marks-chamber",
+          "visible": true,
+          "confidence": 0.7,
+          "evidence": "Plaque 'affixed below porthole' at 0.7, aligned to the same panel."
+        }
+      ],
+      "findings": [
+        "Blind recognizability confidence 0.25 is below 0.65.",
+        "Required element \"station-body\" is not independently recognizable at the required confidence.",
+        "Required element \"drive-gear\" is not independently recognizable at the required confidence.",
+        "Required element \"steam-pipe\" is not independently recognizable at the required confidence.",
+        "Required element \"seed-chamber\" is not independently recognizable at the required confidence.",
+        "Required element \"vane\" is not independently recognizable at the required confidence.",
+        "Required element \"readouts\" is not independently recognizable at the required confidence.",
+        "Required element \"paper-label\" is not independently recognizable at the required confidence.",
+        "Committed relationship \"vane-drives-gear\" is not independently legible at the required confidence.",
+        "Committed relationship \"gear-in-body\" is not independently legible at the required confidence.",
+        "Committed relationship \"pipe-feeds-body\" is not independently legible at the required confidence.",
+        "Committed relationship \"readouts-on-body\" is not independently legible at the required confidence.",
+        "The blind focal point does not match the committed focal subject.",
+        "The blind one-sentence reading does not match the committed concept."
+      ],
+      "hard": 0,
+      "soft": 0.448056,
+      "round1Soft": 0.622,
+      "round2Soft": 0.440556,
+      "deltaVsR2": 0.0075,
+      "deltaVsR1": -0.173944
+    },
+    {
+      "taskId": "skillopt-r3-monoline",
+      "registerId": "monoline",
+      "iteration": 2,
+      "blindReading": "A clean monoline stick figure reaches toward an ambiguous leaf-like shape while a shared ground path carries a row of small ascending posts toward a larger dialed box topped with a flag or antenna, forming a visually tidy but narratively ambiguous icon sequence.",
+      "recognizabilityConfidence": 0.3,
+      "visibleDefects": [
+        "The flag/antenna element atop the box is visually ambiguous, readable as a flag, bird, or weathervane.",
+        "The object the figure reaches toward could read as a leaf, balloon, paddle, or comma; its identity is unclear at both sizes.",
+        "At 256px the three small posts partially merge with the ground's tick marks, reducing their individual legibility.",
+        "The box's top pole junction (flag plus small triangular fin) is a cluttered node that loses clarity at thumbnail size."
+      ],
+      "elementChecks": [
+        {
+          "id": "station",
+          "recognized": true,
+          "confidence": 0.55,
+          "evidence": "'A tall rounded rectangular box with a small internal rectangle, a round dial, and a pole' — the added dial makes it read as an instrument cabinet, faintly."
+        },
+        {
+          "id": "vane",
+          "recognized": true,
+          "confidence": 0.45,
+          "evidence": "'A flag- or antenna-like shape' atop the pole; defects keep 'flag, bird, or weathervane' open — weathervane is one of the offered readings."
+        },
+        {
+          "id": "courier",
+          "recognized": true,
+          "confidence": 0.8,
+          "evidence": "'A monoline stick figure (circle head, thin limbs, V-shaped legs)' — instant read."
+        },
+        {
+          "id": "seed-pod",
+          "recognized": false,
+          "confidence": 0.35,
+          "evidence": "The almond rebuild removed the numeral misread but the object still reads as 'leaf, balloon, paddle, or comma' — no carried-pod identity."
+        },
+        {
+          "id": "route",
+          "recognized": false,
+          "confidence": 0.5,
+          "evidence": "Reads as 'one continuous undulating line with small tick marks' — the dashes read as ground ticks, not a plotted route."
+        },
+        {
+          "id": "markers",
+          "recognized": true,
+          "confidence": 0.6,
+          "evidence": "'Three small post-like markers (triangle-topped, square-topped, circle-topped)' — individually named, though they 'partially merge with the ground's tick marks' at 256px."
+        }
+      ],
+      "relationshipChecks": [
+        {
+          "id": "courier-holds-pod",
+          "visible": true,
+          "confidence": 0.55,
+          "evidence": "'The figure's raised forearm terminates directly at the base of the oval leaf outline' — contact reads as reaching/holding at 0.55."
+        },
+        {
+          "id": "courier-follows-route",
+          "visible": true,
+          "confidence": 0.55,
+          "evidence": "The figure stands on the same continuous line that strings all elements left to right."
+        },
+        {
+          "id": "markers-measure-route",
+          "visible": true,
+          "confidence": 0.55,
+          "evidence": "The three posts are mounted along the line in an even sequence."
+        },
+        {
+          "id": "vane-attached-station",
+          "visible": true,
+          "confidence": 0.55,
+          "evidence": "The pole rises from the box into the flag shape; the junction now reads as 'a cluttered node' that loses clarity at thumbnail."
+        },
+        {
+          "id": "route-to-station",
+          "visible": true,
+          "confidence": 0.6,
+          "evidence": "The line runs beneath and into the box; the ground connect reads at 0.8."
+        },
+        {
+          "id": "courier-faces-station",
+          "visible": true,
+          "confidence": 0.5,
+          "evidence": "The figure faces rightward along the sequence toward the box."
+        }
+      ],
+      "findings": [
+        "Blind recognizability confidence 0.30 is below 0.65.",
+        "Blind scene coherence 2/5 is below 3/5.",
+        "Required element \"station\" is not independently recognizable at the required confidence.",
+        "Required element \"vane\" is not independently recognizable at the required confidence.",
+        "Required element \"seed-pod\" is not independently recognizable at the required confidence.",
+        "Required element \"route\" is not independently recognizable at the required confidence.",
+        "Required element \"markers\" is not independently recognizable at the required confidence.",
+        "Committed relationship \"courier-holds-pod\" is not independently legible at the required confidence.",
+        "Committed relationship \"courier-follows-route\" is not independently legible at the required confidence.",
+        "Committed relationship \"markers-measure-route\" is not independently legible at the required confidence.",
+        "Committed relationship \"vane-attached-station\" is not independently legible at the required confidence.",
+        "Committed relationship \"courier-faces-station\" is not independently legible at the required confidence.",
+        "The blind focal point does not match the committed focal subject.",
+        "The blind one-sentence reading does not match the committed concept."
+      ],
+      "hard": 0,
+      "soft": 0.46,
+      "round1Soft": 0.718,
+      "round2Soft": 0.448333,
+      "deltaVsR2": 0.011667,
+      "deltaVsR1": -0.258
+    }
+  ],
+  "aggregate": {
+    "meanSoft": 0.462097,
+    "r1MeanSoft": 0.62175,
+    "r2MeanSoft": 0.42866,
+    "meanDeltaVsR2": 0.033437,
+    "meanDeltaVsR1": -0.159653,
+    "anyHard": false
+  },
+  "notes": "Round 3 = bounded iteration-2 repairs of the round-2 documents, with each author shown its own render, the blind viewer report, and the deterministic repair directive. Single changed variable vs round 2: visual feedback. All lanes remain the round-2 (rejected) candidate-v2 skill; v1 remains the reigning candidate."
+}

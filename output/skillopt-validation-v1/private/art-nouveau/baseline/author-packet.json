@@ -1,0 +1,2985 @@
+{
+  "schemaVersion": 1,
+  "jobId": "validation-art-nouveau-baseline",
+  "iteration": 1,
+  "candidateSkill": "# Bench Semantic Composition Author — Quarantined Candidate\n\nThis skill may guide candidate illustration authors. It cannot alter the compiler, visual judge,\nadjudicator, thresholds, canonical register skills, or promotion rules.\n\n## Build semantic structure before ornament\n\n- Make the focal subject and each required supporting subject recognizable in silhouette before\n  adding register texture, evidence marks, or collage fragments.\n- Express containment through actual document nesting and paint order: container back wall,\n  contained subject, then foreground rim or occluding lip.\n- Use attachment junctions that remain visible at thumbnail size.\n- Give one relationship most of the compositional contrast; subordinate evidence and context.\n- If a blind viewer would name a generic shape instead of the intended object, repair the object's\n  defining contour and parts rather than adding labels or decorative symbols.\n\n## Repair discipline\n\n- Patch the durable document; do not restart from a new concept.\n- Preserve committed semantic IDs and relationships.\n- Treat blind descriptions as evidence. Do not reinterpret an adjacent generic silhouette as a\n  successful match for any promised subject.\n- Stop after the bounded repair budget and leave a rejected candidate unpromoted.\n",
+  "candidateSkillSha256": "d4f197e5614b4b7c5946fa24c7787a5cd9d0d9e5dc732fcbac0956f07d314df9",
+  "plan": {
+    "schemaVersion": 1,
+    "registerId": "art-nouveau",
+    "concept": "A wind-powered seed-courier field station rises from a germinating seed; one continuous whiplash S-curve binds the elongated station body to wind-shaped leaves, a nested halo, and three route markers.",
+    "focalElementId": "station",
+    "action": "Station catalogs seeds while wind-leaves and markers grow from its structural curve",
+    "viewpoint": "front",
+    "readingPath": [
+      "germinating-seed",
+      "station",
+      "wind-vane",
+      "wind-leaves",
+      "field-markers"
+    ],
+    "negativeSpace": "Open arched voids between whiplash arms and halo keep the elongated station legible against the botanical frame",
+    "signatureMove": "One whiplash S-curve binds the elongated station to a botanical frame and nested halo, with leaves and markers growing from that curve",
+    "elements": [
+      {
+        "id": "halo",
+        "label": "Nested ornamental halo",
+        "role": "ornament",
+        "layer": "background",
+        "purpose": "Cartouche behind the station establishing Art Nouveau nested geometry"
+      },
+      {
+        "id": "botanical-frame",
+        "label": "Botanical border frame",
+        "role": "ornament",
+        "layer": "background",
+        "purpose": "Border grown from the structural whiplash curve enclosing the scene"
+      },
+      {
+        "id": "whiplash-curve",
+        "label": "Primary whiplash S-curve",
+        "role": "supporting",
+        "layer": "middle",
+        "purpose": "Single binding S-curve linking seed, station, leaves, and frame"
+      },
+      {
+        "id": "germinating-seed",
+        "label": "Germinating seed base",
+        "role": "evidence",
+        "layer": "middle",
+        "purpose": "Living origin from which the station and leaves visibly emerge"
+      },
+      {
+        "id": "station",
+        "label": "Seed Courier field station",
+        "role": "focal",
+        "layer": "middle",
+        "purpose": "Compact elongated cataloging device—the focal subject"
+      },
+      {
+        "id": "wind-vane",
+        "label": "Wind rotor vane",
+        "role": "supporting",
+        "layer": "foreground",
+        "purpose": "Shows wind power; tops the station mast"
+      },
+      {
+        "id": "wind-leaves",
+        "label": "Wind-shaped leaves",
+        "role": "evidence",
+        "layer": "foreground",
+        "purpose": "Botanicals grown from the whiplash that explain wind-driven function"
+      },
+      {
+        "id": "field-markers",
+        "label": "Three field route markers",
+        "role": "evidence",
+        "layer": "foreground",
+        "purpose": "Mark migratory routes cataloged by the station"
+      }
+    ],
+    "relationships": [
+      {
+        "id": "seed-emerges",
+        "from": "germinating-seed",
+        "to": "station",
+        "type": "emerges-from",
+        "description": "Station body rises directly from the split germinating seed at its base"
+      },
+      {
+        "id": "leaves-from-curve",
+        "from": "wind-leaves",
+        "to": "whiplash-curve",
+        "type": "emerges-from",
+        "description": "Wind-shaped leaves grow as offshoots of the primary whiplash curve"
+      },
+      {
+        "id": "curve-binds-station",
+        "from": "whiplash-curve",
+        "to": "station",
+        "type": "frames",
+        "description": "Long S-curve wraps and binds the elongated station to the botanical frame"
+      },
+      {
+        "id": "halo-frames",
+        "from": "halo",
+        "to": "station",
+        "type": "frames",
+        "description": "Nested halo cartouche sits behind and frames the station"
+      },
+      {
+        "id": "vane-attached",
+        "from": "wind-vane",
+        "to": "station",
+        "type": "attached-to",
+        "description": "Wind vane mounts on the station mast top"
+      },
+      {
+        "id": "markers-measure",
+        "from": "field-markers",
+        "to": "station",
+        "type": "measures",
+        "description": "Three markers align along the curve marking routes the station catalogs"
+      },
+      {
+        "id": "frame-from-curve",
+        "from": "botanical-frame",
+        "to": "whiplash-curve",
+        "type": "follows",
+        "description": "Botanical border elements grow outward from the structural whiplash"
+      }
+    ]
+  },
+  "planSha256": "8e8f696ed012429c1b1067ab1a66ec0e46aa493a35aeee960a687e33f591c7ed",
+  "baseDocument": {
+    "size": 512,
+    "background": {
+      "kind": "hex",
+      "value": "#1a2418"
+    },
+    "palette": {
+      "ink": {
+        "kind": "hex",
+        "value": "#1a2418"
+      },
+      "olive": {
+        "kind": "hex",
+        "value": "#4a6238"
+      },
+      "sage": {
+        "kind": "hex",
+        "value": "#8aa368"
+      },
+      "gold": {
+        "kind": "hex",
+        "value": "#d4b06a"
+      },
+      "cream": {
+        "kind": "hex",
+        "value": "#f2e8d0"
+      },
+      "copper": {
+        "kind": "hex",
+        "value": "#b47852"
+      },
+      "moss": {
+        "kind": "hex",
+        "value": "#2f3f28"
+      },
+      "leaf": {
+        "kind": "hex",
+        "value": "#6a8c4a"
+      },
+      "blush": {
+        "kind": "hex",
+        "value": "#d09470"
+      },
+      "pale": {
+        "kind": "hex",
+        "value": "#f7efe0"
+      },
+      "body": {
+        "kind": "hex",
+        "value": "#5c7a48"
+      },
+      "panel": {
+        "kind": "hex",
+        "value": "#24301e"
+      }
+    },
+    "rasterAssets": [],
+    "root": {
+      "kind": "group",
+      "children": [
+        {
+          "id": "halo",
+          "kind": "group",
+          "children": [
+            {
+              "paint": {
+                "fill": {
+                  "kind": "none"
+                },
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "gold"
+                },
+                "strokeWidth": 0.02,
+                "opacity": 0.65
+              },
+              "kind": "ellipse",
+              "center": {
+                "x": 0,
+                "y": 0.06
+              },
+              "rx": 0.5,
+              "ry": 0.7
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "none"
+                },
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "sage"
+                },
+                "strokeWidth": 0.012,
+                "opacity": 0.45
+              },
+              "kind": "ellipse",
+              "center": {
+                "x": 0,
+                "y": 0.06
+              },
+              "rx": 0.44,
+              "ry": 0.64
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "moss"
+                },
+                "opacity": 0.7
+              },
+              "kind": "ellipse",
+              "center": {
+                "x": 0,
+                "y": 0.06
+              },
+              "rx": 0.38,
+              "ry": 0.58
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "none"
+                },
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "gold"
+                },
+                "strokeWidth": 0.008,
+                "opacity": 0.35
+              },
+              "kind": "ellipse",
+              "center": {
+                "x": 0,
+                "y": 0.06
+              },
+              "rx": 0.34,
+              "ry": 0.52
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "none"
+                },
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "gold"
+                },
+                "strokeWidth": 0.014,
+                "opacity": 0.75
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": -0.36,
+                    "y": 0.32
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.4,
+                    "y": 0.08
+                  },
+                  "c2": {
+                    "x": -0.4,
+                    "y": -0.12
+                  },
+                  "to": {
+                    "x": -0.3,
+                    "y": -0.36
+                  }
+                }
+              ]
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "none"
+                },
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "gold"
+                },
+                "strokeWidth": 0.014,
+                "opacity": 0.75
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": 0.36,
+                    "y": 0.32
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": 0.4,
+                    "y": 0.08
+                  },
+                  "c2": {
+                    "x": 0.4,
+                    "y": -0.12
+                  },
+                  "to": {
+                    "x": 0.3,
+                    "y": -0.36
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "botanical-frame",
+          "kind": "group",
+          "children": [
+            {
+              "paint": {
+                "fill": {
+                  "kind": "none"
+                },
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "sage"
+                },
+                "strokeWidth": 0.03
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": -0.88,
+                    "y": -0.92
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.75,
+                    "y": -0.5
+                  },
+                  "c2": {
+                    "x": -0.95,
+                    "y": 0.1
+                  },
+                  "to": {
+                    "x": -0.72,
+                    "y": 0.45
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.55,
+                    "y": 0.75
+                  },
+                  "c2": {
+                    "x": -0.4,
+                    "y": 0.85
+                  },
+                  "to": {
+                    "x": -0.22,
+                    "y": 0.92
+                  }
+                }
+              ]
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "none"
+                },
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "sage"
+                },
+                "strokeWidth": 0.03
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": 0.88,
+                    "y": -0.92
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": 0.75,
+                    "y": -0.5
+                  },
+                  "c2": {
+                    "x": 0.95,
+                    "y": 0.1
+                  },
+                  "to": {
+                    "x": 0.72,
+                    "y": 0.45
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": 0.55,
+                    "y": 0.75
+                  },
+                  "c2": {
+                    "x": 0.4,
+                    "y": 0.85
+                  },
+                  "to": {
+                    "x": 0.22,
+                    "y": 0.92
+                  }
+                }
+              ]
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "none"
+                },
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "gold"
+                },
+                "strokeWidth": 0.018
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": -0.28,
+                    "y": 0.9
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.1,
+                    "y": 1.02
+                  },
+                  "c2": {
+                    "x": 0.1,
+                    "y": 1.02
+                  },
+                  "to": {
+                    "x": 0.28,
+                    "y": 0.9
+                  }
+                }
+              ]
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "none"
+                },
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "copper"
+                },
+                "strokeWidth": 0.022
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": -0.85,
+                    "y": -0.88
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.3,
+                    "y": -1.05
+                  },
+                  "c2": {
+                    "x": 0.3,
+                    "y": -1.05
+                  },
+                  "to": {
+                    "x": 0.85,
+                    "y": -0.88
+                  }
+                }
+              ]
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "leaf"
+                }
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": -0.86,
+                    "y": -0.88
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.96,
+                    "y": -0.76
+                  },
+                  "c2": {
+                    "x": -0.98,
+                    "y": -0.62
+                  },
+                  "to": {
+                    "x": -0.86,
+                    "y": -0.54
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.8,
+                    "y": -0.64
+                  },
+                  "c2": {
+                    "x": -0.76,
+                    "y": -0.76
+                  },
+                  "to": {
+                    "x": -0.86,
+                    "y": -0.88
+                  }
+                }
+              ]
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "sage"
+                }
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": -0.8,
+                    "y": -0.9
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.68,
+                    "y": -0.96
+                  },
+                  "c2": {
+                    "x": -0.54,
+                    "y": -0.92
+                  },
+                  "to": {
+                    "x": -0.48,
+                    "y": -0.8
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.58,
+                    "y": -0.82
+                  },
+                  "c2": {
+                    "x": -0.7,
+                    "y": -0.84
+                  },
+                  "to": {
+                    "x": -0.8,
+                    "y": -0.9
+                  }
+                }
+              ]
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "leaf"
+                }
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": 0.86,
+                    "y": -0.88
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": 0.96,
+                    "y": -0.76
+                  },
+                  "c2": {
+                    "x": 0.98,
+                    "y": -0.62
+                  },
+                  "to": {
+                    "x": 0.86,
+                    "y": -0.54
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": 0.8,
+                    "y": -0.64
+                  },
+                  "c2": {
+                    "x": 0.76,
+                    "y": -0.76
+                  },
+                  "to": {
+                    "x": 0.86,
+                    "y": -0.88
+                  }
+                }
+              ]
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "sage"
+                }
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": 0.8,
+                    "y": -0.9
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": 0.68,
+                    "y": -0.96
+                  },
+                  "c2": {
+                    "x": 0.54,
+                    "y": -0.92
+                  },
+                  "to": {
+                    "x": 0.48,
+                    "y": -0.8
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": 0.58,
+                    "y": -0.82
+                  },
+                  "c2": {
+                    "x": 0.7,
+                    "y": -0.84
+                  },
+                  "to": {
+                    "x": 0.8,
+                    "y": -0.9
+                  }
+                }
+              ]
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "leaf"
+                }
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": -0.24,
+                    "y": 0.9
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.38,
+                    "y": 1
+                  },
+                  "c2": {
+                    "x": -0.5,
+                    "y": 0.94
+                  },
+                  "to": {
+                    "x": -0.54,
+                    "y": 0.8
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.42,
+                    "y": 0.86
+                  },
+                  "c2": {
+                    "x": -0.32,
+                    "y": 0.88
+                  },
+                  "to": {
+                    "x": -0.24,
+                    "y": 0.9
+                  }
+                }
+              ]
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "leaf"
+                }
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": 0.24,
+                    "y": 0.9
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": 0.38,
+                    "y": 1
+                  },
+                  "c2": {
+                    "x": 0.5,
+                    "y": 0.94
+                  },
+                  "to": {
+                    "x": 0.54,
+                    "y": 0.8
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": 0.42,
+                    "y": 0.86
+                  },
+                  "c2": {
+                    "x": 0.32,
+                    "y": 0.88
+                  },
+                  "to": {
+                    "x": 0.24,
+                    "y": 0.9
+                  }
+                }
+              ]
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "leaf"
+                },
+                "opacity": 0.95
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": -0.78,
+                    "y": 0.2
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.92,
+                    "y": 0.28
+                  },
+                  "c2": {
+                    "x": -0.9,
+                    "y": 0.48
+                  },
+                  "to": {
+                    "x": -0.76,
+                    "y": 0.52
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.78,
+                    "y": 0.4
+                  },
+                  "c2": {
+                    "x": -0.76,
+                    "y": 0.3
+                  },
+                  "to": {
+                    "x": -0.78,
+                    "y": 0.2
+                  }
+                }
+              ]
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "sage"
+                },
+                "opacity": 0.95
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": 0.78,
+                    "y": 0.2
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": 0.92,
+                    "y": 0.28
+                  },
+                  "c2": {
+                    "x": 0.9,
+                    "y": 0.48
+                  },
+                  "to": {
+                    "x": 0.76,
+                    "y": 0.52
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": 0.78,
+                    "y": 0.4
+                  },
+                  "c2": {
+                    "x": 0.76,
+                    "y": 0.3
+                  },
+                  "to": {
+                    "x": 0.78,
+                    "y": 0.2
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "whiplash-curve",
+          "kind": "group",
+          "children": [
+            {
+              "paint": {
+                "fill": {
+                  "kind": "none"
+                },
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "gold"
+                },
+                "strokeWidth": 0.036
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": -0.55,
+                    "y": -0.72
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.12,
+                    "y": -0.52
+                  },
+                  "c2": {
+                    "x": -0.32,
+                    "y": 0.08
+                  },
+                  "to": {
+                    "x": 0.06,
+                    "y": 0.28
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": 0.36,
+                    "y": 0.44
+                  },
+                  "c2": {
+                    "x": 0.5,
+                    "y": 0.58
+                  },
+                  "to": {
+                    "x": 0.6,
+                    "y": 0.84
+                  }
+                }
+              ]
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "none"
+                },
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "cream"
+                },
+                "strokeWidth": 0.012,
+                "opacity": 0.5
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": -0.48,
+                    "y": -0.68
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.1,
+                    "y": -0.48
+                  },
+                  "c2": {
+                    "x": -0.26,
+                    "y": 0.1
+                  },
+                  "to": {
+                    "x": 0.12,
+                    "y": 0.3
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": 0.4,
+                    "y": 0.46
+                  },
+                  "c2": {
+                    "x": 0.52,
+                    "y": 0.6
+                  },
+                  "to": {
+                    "x": 0.54,
+                    "y": 0.8
+                  }
+                }
+              ]
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "none"
+                },
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "copper"
+                },
+                "strokeWidth": 0.024
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": -0.55,
+                    "y": -0.72
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.38,
+                    "y": -0.86
+                  },
+                  "c2": {
+                    "x": -0.14,
+                    "y": -0.9
+                  },
+                  "to": {
+                    "x": 0,
+                    "y": -0.78
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "germinating-seed",
+          "kind": "group",
+          "children": [
+            {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "copper"
+                }
+              },
+              "kind": "ellipse",
+              "center": {
+                "x": 0,
+                "y": -0.74
+              },
+              "rx": 0.17,
+              "ry": 0.13
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "blush"
+                }
+              },
+              "kind": "ellipse",
+              "center": {
+                "x": 0,
+                "y": -0.74
+              },
+              "rx": 0.12,
+              "ry": 0.09
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "copper"
+                }
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": -0.14,
+                    "y": -0.72
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.24,
+                    "y": -0.62
+                  },
+                  "c2": {
+                    "x": -0.26,
+                    "y": -0.8
+                  },
+                  "to": {
+                    "x": -0.18,
+                    "y": -0.88
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.1,
+                    "y": -0.84
+                  },
+                  "c2": {
+                    "x": -0.08,
+                    "y": -0.76
+                  },
+                  "to": {
+                    "x": -0.14,
+                    "y": -0.72
+                  }
+                }
+              ]
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "copper"
+                }
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": 0.14,
+                    "y": -0.72
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": 0.24,
+                    "y": -0.62
+                  },
+                  "c2": {
+                    "x": 0.26,
+                    "y": -0.8
+                  },
+                  "to": {
+                    "x": 0.18,
+                    "y": -0.88
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": 0.1,
+                    "y": -0.84
+                  },
+                  "c2": {
+                    "x": 0.08,
+                    "y": -0.76
+                  },
+                  "to": {
+                    "x": 0.14,
+                    "y": -0.72
+                  }
+                }
+              ]
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "none"
+                },
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "leaf"
+                },
+                "strokeWidth": 0.028
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": 0,
+                    "y": -0.68
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": 0,
+                    "y": -0.58
+                  },
+                  "c2": {
+                    "x": 0,
+                    "y": -0.5
+                  },
+                  "to": {
+                    "x": 0,
+                    "y": -0.42
+                  }
+                }
+              ]
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "sage"
+                }
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": 0,
+                    "y": -0.58
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.14,
+                    "y": -0.54
+                  },
+                  "c2": {
+                    "x": -0.16,
+                    "y": -0.44
+                  },
+                  "to": {
+                    "x": -0.08,
+                    "y": -0.42
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.04,
+                    "y": -0.48
+                  },
+                  "c2": {
+                    "x": -0.02,
+                    "y": -0.54
+                  },
+                  "to": {
+                    "x": 0,
+                    "y": -0.58
+                  }
+                }
+              ]
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "leaf"
+                }
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": 0,
+                    "y": -0.56
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": 0.12,
+                    "y": -0.5
+                  },
+                  "c2": {
+                    "x": 0.16,
+                    "y": -0.42
+                  },
+                  "to": {
+                    "x": 0.08,
+                    "y": -0.4
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": 0.04,
+                    "y": -0.46
+                  },
+                  "c2": {
+                    "x": 0.02,
+                    "y": -0.52
+                  },
+                  "to": {
+                    "x": 0,
+                    "y": -0.56
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "station",
+          "kind": "group",
+          "children": [
+            {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "body"
+                }
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": -0.13,
+                    "y": -0.38
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.2,
+                    "y": -0.18
+                  },
+                  "c2": {
+                    "x": -0.2,
+                    "y": 0.16
+                  },
+                  "to": {
+                    "x": -0.11,
+                    "y": 0.4
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.06,
+                    "y": 0.52
+                  },
+                  "c2": {
+                    "x": 0.06,
+                    "y": 0.52
+                  },
+                  "to": {
+                    "x": 0.11,
+                    "y": 0.4
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": 0.2,
+                    "y": 0.16
+                  },
+                  "c2": {
+                    "x": 0.2,
+                    "y": -0.18
+                  },
+                  "to": {
+                    "x": 0.13,
+                    "y": -0.38
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": 0.06,
+                    "y": -0.48
+                  },
+                  "c2": {
+                    "x": -0.06,
+                    "y": -0.48
+                  },
+                  "to": {
+                    "x": -0.13,
+                    "y": -0.38
+                  }
+                }
+              ]
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "none"
+                },
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "gold"
+                },
+                "strokeWidth": 0.014,
+                "opacity": 0.85
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": -0.13,
+                    "y": -0.38
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.2,
+                    "y": -0.18
+                  },
+                  "c2": {
+                    "x": -0.2,
+                    "y": 0.16
+                  },
+                  "to": {
+                    "x": -0.11,
+                    "y": 0.4
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.06,
+                    "y": 0.52
+                  },
+                  "c2": {
+                    "x": 0.06,
+                    "y": 0.52
+                  },
+                  "to": {
+                    "x": 0.11,
+                    "y": 0.4
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": 0.2,
+                    "y": 0.16
+                  },
+                  "c2": {
+                    "x": 0.2,
+                    "y": -0.18
+                  },
+                  "to": {
+                    "x": 0.13,
+                    "y": -0.38
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": 0.06,
+                    "y": -0.48
+                  },
+                  "c2": {
+                    "x": -0.06,
+                    "y": -0.48
+                  },
+                  "to": {
+                    "x": -0.13,
+                    "y": -0.38
+                  }
+                }
+              ]
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "panel"
+                }
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": -0.085,
+                    "y": -0.3
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.135,
+                    "y": -0.12
+                  },
+                  "c2": {
+                    "x": -0.135,
+                    "y": 0.14
+                  },
+                  "to": {
+                    "x": -0.075,
+                    "y": 0.34
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.04,
+                    "y": 0.42
+                  },
+                  "c2": {
+                    "x": 0.04,
+                    "y": 0.42
+                  },
+                  "to": {
+                    "x": 0.075,
+                    "y": 0.34
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": 0.135,
+                    "y": 0.14
+                  },
+                  "c2": {
+                    "x": 0.135,
+                    "y": -0.12
+                  },
+                  "to": {
+                    "x": 0.085,
+                    "y": -0.3
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": 0.04,
+                    "y": -0.36
+                  },
+                  "c2": {
+                    "x": -0.04,
+                    "y": -0.36
+                  },
+                  "to": {
+                    "x": -0.085,
+                    "y": -0.3
+                  }
+                }
+              ]
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "cream"
+                }
+              },
+              "kind": "rect",
+              "center": {
+                "x": 0,
+                "y": 0.08
+              },
+              "width": 0.11,
+              "height": 0.17,
+              "rx": 0.025
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "sage"
+                }
+              },
+              "kind": "rect",
+              "center": {
+                "x": 0,
+                "y": 0.1
+              },
+              "width": 0.075,
+              "height": 0.045,
+              "rx": 0.008
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "gold"
+                },
+                "opacity": 0.75
+              },
+              "kind": "rect",
+              "center": {
+                "x": 0,
+                "y": 0.02
+              },
+              "width": 0.075,
+              "height": 0.022,
+              "rx": 0.005
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "gold"
+                }
+              },
+              "kind": "circle",
+              "center": {
+                "x": -0.032,
+                "y": -0.12
+              },
+              "r": 0.02
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "gold"
+                }
+              },
+              "kind": "circle",
+              "center": {
+                "x": 0.032,
+                "y": -0.12
+              },
+              "r": 0.02
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "blush"
+                }
+              },
+              "kind": "circle",
+              "center": {
+                "x": -0.032,
+                "y": -0.19
+              },
+              "r": 0.02
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "leaf"
+                }
+              },
+              "kind": "circle",
+              "center": {
+                "x": 0.032,
+                "y": -0.19
+              },
+              "r": 0.02
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "copper"
+                }
+              },
+              "kind": "rect",
+              "center": {
+                "x": 0,
+                "y": 0.52
+              },
+              "width": 0.04,
+              "height": 0.2,
+              "rx": 0.012
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "gold"
+                },
+                "opacity": 0.5
+              },
+              "kind": "rect",
+              "center": {
+                "x": 0,
+                "y": 0.52
+              },
+              "width": 0.018,
+              "height": 0.2,
+              "rx": 0.006
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "copper"
+                }
+              },
+              "kind": "ellipse",
+              "center": {
+                "x": 0,
+                "y": -0.4
+              },
+              "rx": 0.15,
+              "ry": 0.05
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "gold"
+                },
+                "opacity": 0.8
+              },
+              "kind": "ellipse",
+              "center": {
+                "x": 0,
+                "y": -0.4
+              },
+              "rx": 0.11,
+              "ry": 0.03
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "none"
+                },
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "gold"
+                },
+                "strokeWidth": 0.01,
+                "opacity": 0.8
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": -0.12,
+                    "y": -0.28
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.17,
+                    "y": -0.08
+                  },
+                  "c2": {
+                    "x": -0.17,
+                    "y": 0.18
+                  },
+                  "to": {
+                    "x": -0.1,
+                    "y": 0.38
+                  }
+                }
+              ]
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "none"
+                },
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "gold"
+                },
+                "strokeWidth": 0.01,
+                "opacity": 0.8
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": 0.12,
+                    "y": -0.28
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": 0.17,
+                    "y": -0.08
+                  },
+                  "c2": {
+                    "x": 0.17,
+                    "y": 0.18
+                  },
+                  "to": {
+                    "x": 0.1,
+                    "y": 0.38
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wind-vane",
+          "kind": "group",
+          "children": [
+            {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "gold"
+                }
+              },
+              "kind": "circle",
+              "center": {
+                "x": 0,
+                "y": 0.64
+              },
+              "r": 0.045
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "cream"
+                }
+              },
+              "kind": "circle",
+              "center": {
+                "x": 0,
+                "y": 0.64
+              },
+              "r": 0.022
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "sage"
+                }
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": 0,
+                    "y": 0.64
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": 0.1,
+                    "y": 0.76
+                  },
+                  "c2": {
+                    "x": 0.2,
+                    "y": 0.82
+                  },
+                  "to": {
+                    "x": 0.32,
+                    "y": 0.78
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": 0.24,
+                    "y": 0.72
+                  },
+                  "c2": {
+                    "x": 0.14,
+                    "y": 0.68
+                  },
+                  "to": {
+                    "x": 0,
+                    "y": 0.64
+                  }
+                }
+              ]
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "leaf"
+                }
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": 0,
+                    "y": 0.64
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.04,
+                    "y": 0.5
+                  },
+                  "c2": {
+                    "x": 0,
+                    "y": 0.36
+                  },
+                  "to": {
+                    "x": 0.14,
+                    "y": 0.3
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": 0.08,
+                    "y": 0.42
+                  },
+                  "c2": {
+                    "x": 0.04,
+                    "y": 0.54
+                  },
+                  "to": {
+                    "x": 0,
+                    "y": 0.64
+                  }
+                }
+              ]
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "sage"
+                }
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": 0,
+                    "y": 0.64
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.14,
+                    "y": 0.7
+                  },
+                  "c2": {
+                    "x": -0.26,
+                    "y": 0.62
+                  },
+                  "to": {
+                    "x": -0.3,
+                    "y": 0.48
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.2,
+                    "y": 0.52
+                  },
+                  "c2": {
+                    "x": -0.1,
+                    "y": 0.58
+                  },
+                  "to": {
+                    "x": 0,
+                    "y": 0.64
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wind-leaves",
+          "kind": "group",
+          "children": [
+            {
+              "paint": {
+                "fill": {
+                  "kind": "none"
+                },
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "copper"
+                },
+                "strokeWidth": 0.016
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": -0.08,
+                    "y": -0.12
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.14,
+                    "y": -0.1
+                  },
+                  "c2": {
+                    "x": -0.2,
+                    "y": -0.08
+                  },
+                  "to": {
+                    "x": -0.26,
+                    "y": -0.06
+                  }
+                }
+              ]
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "leaf"
+                }
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": -0.26,
+                    "y": -0.06
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.46,
+                    "y": 0.02
+                  },
+                  "c2": {
+                    "x": -0.58,
+                    "y": 0.2
+                  },
+                  "to": {
+                    "x": -0.52,
+                    "y": 0.38
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.44,
+                    "y": 0.26
+                  },
+                  "c2": {
+                    "x": -0.34,
+                    "y": 0.1
+                  },
+                  "to": {
+                    "x": -0.26,
+                    "y": -0.06
+                  }
+                }
+              ]
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "none"
+                },
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "moss"
+                },
+                "strokeWidth": 0.009
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": -0.28,
+                    "y": -0.04
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.4,
+                    "y": 0.06
+                  },
+                  "c2": {
+                    "x": -0.46,
+                    "y": 0.18
+                  },
+                  "to": {
+                    "x": -0.48,
+                    "y": 0.3
+                  }
+                }
+              ]
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "none"
+                },
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "copper"
+                },
+                "strokeWidth": 0.014
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": -0.22,
+                    "y": -0.4
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.28,
+                    "y": -0.38
+                  },
+                  "c2": {
+                    "x": -0.34,
+                    "y": -0.36
+                  },
+                  "to": {
+                    "x": -0.38,
+                    "y": -0.32
+                  }
+                }
+              ]
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "sage"
+                }
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": -0.38,
+                    "y": -0.32
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.54,
+                    "y": -0.26
+                  },
+                  "c2": {
+                    "x": -0.62,
+                    "y": -0.08
+                  },
+                  "to": {
+                    "x": -0.56,
+                    "y": 0.06
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.48,
+                    "y": -0.06
+                  },
+                  "c2": {
+                    "x": -0.42,
+                    "y": -0.2
+                  },
+                  "to": {
+                    "x": -0.38,
+                    "y": -0.32
+                  }
+                }
+              ]
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "none"
+                },
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "copper"
+                },
+                "strokeWidth": 0.014
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": 0.18,
+                    "y": 0.38
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": 0.24,
+                    "y": 0.42
+                  },
+                  "c2": {
+                    "x": 0.3,
+                    "y": 0.46
+                  },
+                  "to": {
+                    "x": 0.34,
+                    "y": 0.5
+                  }
+                }
+              ]
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "leaf"
+                }
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": 0.34,
+                    "y": 0.5
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": 0.48,
+                    "y": 0.58
+                  },
+                  "c2": {
+                    "x": 0.56,
+                    "y": 0.74
+                  },
+                  "to": {
+                    "x": 0.46,
+                    "y": 0.88
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": 0.42,
+                    "y": 0.74
+                  },
+                  "c2": {
+                    "x": 0.36,
+                    "y": 0.6
+                  },
+                  "to": {
+                    "x": 0.34,
+                    "y": 0.5
+                  }
+                }
+              ]
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "none"
+                },
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "moss"
+                },
+                "strokeWidth": 0.008
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": 0.36,
+                    "y": 0.52
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": 0.44,
+                    "y": 0.62
+                  },
+                  "c2": {
+                    "x": 0.48,
+                    "y": 0.72
+                  },
+                  "to": {
+                    "x": 0.46,
+                    "y": 0.82
+                  }
+                }
+              ]
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "none"
+                },
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "copper"
+                },
+                "strokeWidth": 0.012
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": 0.42,
+                    "y": 0.7
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": 0.36,
+                    "y": 0.68
+                  },
+                  "c2": {
+                    "x": 0.3,
+                    "y": 0.66
+                  },
+                  "to": {
+                    "x": 0.26,
+                    "y": 0.64
+                  }
+                }
+              ]
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "sage"
+                }
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": 0.26,
+                    "y": 0.64
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": 0.14,
+                    "y": 0.58
+                  },
+                  "c2": {
+                    "x": 0.08,
+                    "y": 0.48
+                  },
+                  "to": {
+                    "x": 0.12,
+                    "y": 0.4
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": 0.14,
+                    "y": 0.5
+                  },
+                  "c2": {
+                    "x": 0.2,
+                    "y": 0.58
+                  },
+                  "to": {
+                    "x": 0.26,
+                    "y": 0.64
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "field-markers",
+          "kind": "group",
+          "children": [
+            {
+              "id": "marker-1",
+              "kind": "group",
+              "children": [
+                {
+                  "paint": {
+                    "stroke": {
+                      "kind": "ref",
+                      "ref": "gold"
+                    },
+                    "strokeWidth": 0.016
+                  },
+                  "kind": "line",
+                  "a": {
+                    "x": -0.44,
+                    "y": -0.6
+                  },
+                  "b": {
+                    "x": -0.44,
+                    "y": -0.46
+                  }
+                },
+                {
+                  "paint": {
+                    "fill": {
+                      "kind": "ref",
+                      "ref": "cream"
+                    },
+                    "stroke": {
+                      "kind": "ref",
+                      "ref": "gold"
+                    },
+                    "strokeWidth": 0.012
+                  },
+                  "kind": "circle",
+                  "center": {
+                    "x": -0.44,
+                    "y": -0.44
+                  },
+                  "r": 0.038
+                },
+                {
+                  "paint": {
+                    "fill": {
+                      "kind": "ref",
+                      "ref": "copper"
+                    }
+                  },
+                  "kind": "circle",
+                  "center": {
+                    "x": -0.44,
+                    "y": -0.44
+                  },
+                  "r": 0.016
+                }
+              ]
+            },
+            {
+              "id": "marker-2",
+              "kind": "group",
+              "children": [
+                {
+                  "paint": {
+                    "stroke": {
+                      "kind": "ref",
+                      "ref": "gold"
+                    },
+                    "strokeWidth": 0.016
+                  },
+                  "kind": "line",
+                  "a": {
+                    "x": 0.34,
+                    "y": 0.02
+                  },
+                  "b": {
+                    "x": 0.34,
+                    "y": 0.18
+                  }
+                },
+                {
+                  "paint": {
+                    "fill": {
+                      "kind": "ref",
+                      "ref": "cream"
+                    },
+                    "stroke": {
+                      "kind": "ref",
+                      "ref": "gold"
+                    },
+                    "strokeWidth": 0.012
+                  },
+                  "kind": "circle",
+                  "center": {
+                    "x": 0.34,
+                    "y": 0.2
+                  },
+                  "r": 0.038
+                },
+                {
+                  "paint": {
+                    "fill": {
+                      "kind": "ref",
+                      "ref": "leaf"
+                    }
+                  },
+                  "kind": "circle",
+                  "center": {
+                    "x": 0.34,
+                    "y": 0.2
+                  },
+                  "r": 0.016
+                }
+              ]
+            },
+            {
+              "id": "marker-3",
+              "kind": "group",
+              "children": [
+                {
+                  "paint": {
+                    "stroke": {
+                      "kind": "ref",
+                      "ref": "gold"
+                    },
+                    "strokeWidth": 0.016
+                  },
+                  "kind": "line",
+                  "a": {
+                    "x": 0.52,
+                    "y": 0.52
+                  },
+                  "b": {
+                    "x": 0.52,
+                    "y": 0.66
+                  }
+                },
+                {
+                  "paint": {
+                    "fill": {
+                      "kind": "ref",
+                      "ref": "cream"
+                    },
+                    "stroke": {
+                      "kind": "ref",
+                      "ref": "gold"
+                    },
+                    "strokeWidth": 0.012
+                  },
+                  "kind": "circle",
+                  "center": {
+                    "x": 0.52,
+                    "y": 0.68
+                  },
+                  "r": 0.038
+                },
+                {
+                  "paint": {
+                    "fill": {
+                      "kind": "ref",
+                      "ref": "blush"
+                    }
+                  },
+                  "kind": "circle",
+                  "center": {
+                    "x": 0.52,
+                    "y": 0.68
+                  },
+                  "r": 0.016
+                }
+              ]
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "none"
+                },
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "gold"
+                },
+                "strokeWidth": 0.007,
+                "opacity": 0.5
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": -0.44,
+                    "y": -0.44
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.12,
+                    "y": -0.28
+                  },
+                  "c2": {
+                    "x": 0.12,
+                    "y": 0
+                  },
+                  "to": {
+                    "x": 0.34,
+                    "y": 0.2
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": 0.42,
+                    "y": 0.36
+                  },
+                  "c2": {
+                    "x": 0.48,
+                    "y": 0.52
+                  },
+                  "to": {
+                    "x": 0.52,
+                    "y": 0.68
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "imperfection": {
+      "seed": 11
+    }
+  },
+  "baseDocumentSha256": "70a98f5da690e2c1562dc10d493ff8c3d1dc3338f74e296e9feb783e4df962c8",
+  "proposalContract": {
+    "jsonSchema": {
+      "$ref": "#/definitions/SkillOptAuthorPatchProposal",
+      "definitions": {
+        "SkillOptAuthorPatchProposal": {
+          "type": "object",
+          "properties": {
+            "schemaVersion": {
+              "type": "number",
+              "const": 1
+            },
+            "jobId": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            "iteration": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2
+            },
+            "candidateSkillSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "planSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "baseDocumentSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "rationale": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            },
+            "operations": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "op": {
+                        "type": "string",
+                        "const": "setAttr"
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "path": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "minItems": 1,
+                        "maxItems": 8
+                      },
+                      "value": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "boolean"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "op",
+                      "id",
+                      "path",
+                      "value"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "op": {
+                        "type": "string",
+                        "const": "setTransform"
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "transform": {
+                        "type": "object",
+                        "properties": {
+                          "translate": {
+                            "type": "object",
+                            "properties": {
+                              "x": {
+                                "type": "number"
+                              },
+                              "y": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "x",
+                              "y"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "rotate": {
+                            "type": "number"
+                          },
+                          "scale": {
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "x",
+                                  "y"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "op",
+                      "id",
+                      "transform"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "op": {
+                        "type": "string",
+                        "const": "remove"
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "op",
+                      "id"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "op": {
+                        "type": "string",
+                        "const": "replace"
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "shape": {
+                        "type": "object",
+                        "additionalProperties": {}
+                      }
+                    },
+                    "required": [
+                      "op",
+                      "id",
+                      "shape"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "op": {
+                        "type": "string",
+                        "const": "insert"
+                      },
+                      "parentId": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "shape": {
+                        "type": "object",
+                        "additionalProperties": {}
+                      },
+                      "index": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 10000
+                      }
+                    },
+                    "required": [
+                      "op",
+                      "parentId",
+                      "shape"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "op": {
+                        "type": "string",
+                        "const": "addBoolean"
+                      },
+                      "ids": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "minItems": 2,
+                        "maxItems": 16
+                      },
+                      "booleanOp": {
+                        "type": "string",
+                        "enum": [
+                          "union",
+                          "intersect",
+                          "subtract",
+                          "exclude"
+                        ]
+                      },
+                      "flattenTol": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 1
+                      }
+                    },
+                    "required": [
+                      "op",
+                      "ids",
+                      "booleanOp"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "op": {
+                        "type": "string",
+                        "const": "addOffset"
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "by": {
+                        "type": "number",
+                        "minimum": -2,
+                        "maximum": 2
+                      },
+                      "join": {
+                        "type": "string",
+                        "enum": [
+                          "round",
+                          "miter",
+                          "bevel"
+                        ]
+                      },
+                      "flattenTol": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 1
+                      }
+                    },
+                    "required": [
+                      "op",
+                      "id",
+                      "by"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 64
+            }
+          },
+          "required": [
+            "schemaVersion",
+            "jobId",
+            "iteration",
+            "candidateSkillSha256",
+            "planSha256",
+            "baseDocumentSha256",
+            "rationale",
+            "operations"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "jsonSchemaSha256": "7d0a84a8209d2188a5b741090e6b54245db9693ef7a94dd509361634ff8e018e",
+    "outputMode": "json-only"
+  },
+  "constraints": {
+    "durablePatchOnly": true,
+    "maxOperations": 32,
+    "preserveSemanticIds": true,
+    "noNetwork": true,
+    "noPromotionAuthority": true
+  }
+}

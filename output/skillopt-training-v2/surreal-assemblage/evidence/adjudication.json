@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-39a686e1776d21e059a599d521011b3b",
+  "planSha256": "9b43b086be1c9ea8d1725e68b2badb882c0c7a90171be780eb98a9fd2ccaed3f",
+  "blindReportSha256": "3cc75af8a8b753f4a4dfffb67a0d35f2072938ab8f821c73f154fb5832fa316b",
+  "canonicalPlanSha256": "dc640e1fafce1377a8d9edfdff1eea2a51e541de4ebe1e0f96c03c266eebe8cd",
+  "canonicalBlindReportSha256": "33dd7c35ee66c1b276c0376aafa3e6649b9f76a13de795797b0aa39b7ec9c10f",
+  "elementChecks": [
+    {
+      "id": "ground-plane",
+      "recognized": false,
+      "confidence": 0.25,
+      "evidence": "Defect list: 'No clear ground, base, or context anchors the object in space; it floats against a flat black background at both sizes'."
+    },
+    {
+      "id": "route-fragment",
+      "recognized": false,
+      "confidence": 0.4,
+      "evidence": "Reads as 'a white triangular flag/sail shape with a thin curved green line' resting on the disc — present and separately visible, but a sail/flag, not a torn route map; 'barely perceptible at 256px'."
+    },
+    {
+      "id": "seed-pod",
+      "recognized": false,
+      "confidence": 0.35,
+      "evidence": "Reads as 'a wide brown/tan saucer-hull disc' with 'scattered oval pebbles' — the husk and seeds are seen but read as saucer and pebbles."
+    },
+    {
+      "id": "station-assembly",
+      "recognized": true,
+      "confidence": 0.5,
+      "evidence": "Reads as 'a golden clock-tower column' with 'a round cream clock face... and a single blue hand' — a built apparatus with an instrument face, though named a clock tower."
+    },
+    {
+      "id": "vane",
+      "recognized": true,
+      "confidence": 0.55,
+      "evidence": "The finials read as 'a paired compass/weathervane motif' — the viewer names the weathervane reading unprompted, though split across top and bottom finials."
+    },
+    {
+      "id": "evidence-marks",
+      "recognized": false,
+      "confidence": 0.45,
+      "evidence": "Reads as 'a small cluster of ornaments (orange curved sliver, blue teardrop, pink/magenta bead)' that 'blur into an indistinct smudge' at thumbnail — attached but not legible as evidence marks."
+    }
+  ],
+  "relationshipChecks": [
+    {
+      "id": "pod-contains-station",
+      "visible": true,
+      "confidence": 0.6,
+      "evidence": "'The rod visibly continues below the tower straight through the center of the wide disc' at 0.85 — structural continuity through the husk reads strongly, though as piercing rather than emergence."
+    },
+    {
+      "id": "station-bears-vane",
+      "visible": true,
+      "confidence": 0.65,
+      "evidence": "Tower-to-rod 'mounted on / continuous with' at 0.9 and the rod terminates in the T-bar/dart finials read as a weathervane motif at 0.55."
+    },
+    {
+      "id": "assembly-on-ground",
+      "visible": false,
+      "confidence": 0.2,
+      "evidence": "No ground contact reads at all; the assemblage floats."
+    },
+    {
+      "id": "route-measures-mission",
+      "visible": false,
+      "confidence": 0.4,
+      "evidence": "The flag/sail rests on the disc 'but no clear mount point is visible' at 0.4; no measuring or cataloging relationship reads."
+    },
+    {
+      "id": "marks-prove-duties",
+      "visible": true,
+      "confidence": 0.5,
+      "evidence": "The bead cluster is 'mounted on a dark bar just under the clock housing' at 0.6, but reads as ornament rather than proof-of-duty marks."
+    }
+  ],
+  "focalMatched": true,
+  "focalConfidence": 0.7,
+  "conceptMatched": false,
+  "conceptConfidence": 0.4,
+  "notes": "The blind focal (the golden clock-tower at center) is the committed station-assembly — matched. The collar repair worked structurally: the vane no longer floats (round 1 read it as a detached crossbar) and the whole stack reads as one continuous rod-bound object with silhouette coherence 4/5. But identity drifted: the ticked dial reads as a clock, the husk as a saucer, and the ground-plane translation removed the readable ground contact (round 1 read 'stands on an oval base'), so the impossible-containment concept still does not read."
+}

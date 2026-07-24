@@ -1,0 +1,203 @@
+<Document size="512" background="#f0ebe3" lightAngle="125" lightIntensity="0.9" lightElevation="50">
+  <Palette>
+    <Color name="ink" hex="#15202b" />
+    <Color name="slate" hex="#4a5568" />
+    <Color name="steel" hex="#8b93a0" />
+    <Color name="steelDk" hex="#5c6570" />
+    <Color name="body" hex="#2f5f7a" />
+    <Color name="bodyMid" hex="#3d7594" />
+    <Color name="bodyDk" hex="#234a62" />
+    <Color name="chamber" hex="#d4b56a" />
+    <Color name="chamberDk" hex="#b8954a" />
+    <Color name="tray" hex="#f0e0b0" />
+    <Color name="vane" hex="#d45a22" />
+    <Color name="vaneDk" hex="#a84418" />
+    <Color name="marker" hex="#2a9b68" />
+    <Color name="markerDk" hex="#1e7a50" />
+    <Color name="panel" hex="#f7f4ed" />
+    <Color name="wire" hex="#6a7380" />
+    <Color name="ground" hex="#ddd6c8" />
+    <Color name="groundLine" hex="#b8b0a0" />
+    <Color name="accent" hex="#5a9bb8" />
+    <Color name="seed1" hex="#c45c26" />
+    <Color name="seed2" hex="#2a9b68" />
+    <Color name="seed3" hex="#15202b" />
+  </Palette>
+  <Root>
+    <Group id="ground-datum">
+      <Polygon points="-0.78 -0.48, 0.05 -0.88, 0.82 -0.42, -0.02 -0.02" fill="ground" stroke="groundLine" strokeWidth="0.01" />
+      <Polyline points="-0.6 -0.5, -0.45 -0.58, -0.3 -0.5, -0.15 -0.58, 0 -0.5, 0.15 -0.58, 0.3 -0.5, 0.45 -0.58, 0.6 -0.5" fill="none" stroke="groundLine" strokeWidth="0.005" opacity="0.6" />
+      <Polyline points="-0.5 -0.38, -0.35 -0.46, -0.2 -0.38, -0.05 -0.46, 0.1 -0.38, 0.25 -0.46, 0.4 -0.38, 0.55 -0.46" fill="none" stroke="groundLine" strokeWidth="0.005" opacity="0.45" />
+      <Polyline points="0.55 -0.22, 0.62 -0.18, 0.58 -0.26" fill="none" stroke="slate" strokeWidth="0.008" />
+      <Text at="0.68 -0.18" content="N" fontSize="0.035" fontWeight="700" anchor="middle" fill="slate" />
+    </Group>
+    <Group id="field-marker-a">
+      <Extrude depth="0.04" angleDeg="315" id="ma-plate" fill="steelDk">
+        <Polygon points="-0.62 -0.4, -0.54 -0.44, -0.46 -0.4, -0.54 -0.36" />
+      </Extrude>
+      <Extrude depth="0.14" angleDeg="315" id="ma-post" fill="marker">
+        <Rect center="-0.54 -0.3" width="0.04" height="0.04" />
+      </Extrude>
+      <Extrude depth="0.035" angleDeg="315" id="ma-flag" fill="markerDk">
+        <Polygon points="-0.54 -0.18, -0.62 -0.14, -0.54 -0.08, -0.46 -0.14" />
+      </Extrude>
+    </Group>
+    <Group id="field-marker-b">
+      <Extrude depth="0.04" angleDeg="315" id="mb-plate" fill="steelDk">
+        <Polygon points="-0.16 -0.68, -0.08 -0.72, 0 -0.68, -0.08 -0.64" />
+      </Extrude>
+      <Extrude depth="0.14" angleDeg="315" id="mb-post" fill="marker">
+        <Rect center="-0.08 -0.58" width="0.04" height="0.04" />
+      </Extrude>
+      <Extrude depth="0.035" angleDeg="315" id="mb-flag" fill="markerDk">
+        <Polygon points="-0.08 -0.46, -0.16 -0.42, -0.08 -0.36, 0 -0.42" />
+      </Extrude>
+    </Group>
+    <Group id="field-marker-c">
+      <Extrude depth="0.04" angleDeg="315" id="mc-plate" fill="steelDk">
+        <Polygon points="0.4 -0.48, 0.48 -0.52, 0.56 -0.48, 0.48 -0.44" />
+      </Extrude>
+      <Extrude depth="0.14" angleDeg="315" id="mc-post" fill="marker">
+        <Rect center="0.48 -0.38" width="0.04" height="0.04" />
+      </Extrude>
+      <Extrude depth="0.035" angleDeg="315" id="mc-flag" fill="markerDk">
+        <Polygon points="0.48 -0.26, 0.4 -0.22, 0.48 -0.16, 0.56 -0.22" />
+      </Extrude>
+    </Group>
+    <Group id="survey-rays">
+      <Line a="-0.54 -0.36" b="-0.1 -0.12" stroke="wire" strokeWidth="0.006" opacity="0.5" strokeDasharray="0.018 0.012" />
+      <Line a="-0.08 -0.64" b="0.06 -0.22" stroke="wire" strokeWidth="0.006" opacity="0.5" strokeDasharray="0.018 0.012" />
+      <Line a="0.48 -0.44" b="0.22 -0.1" stroke="wire" strokeWidth="0.006" opacity="0.5" strokeDasharray="0.018 0.012" />
+    </Group>
+    <Group id="base-platform">
+      <Extrude depth="0.11" angleDeg="315" id="plinth" fill="steel">
+        <Polygon points="-0.3 -0.14, 0.1 -0.36, 0.4 -0.08, 0 0.14" />
+      </Extrude>
+      <Polygon points="-0.26 -0.1, 0.08 -0.3, 0.34 -0.06, 0 0.14" fill="panel" stroke="ink" strokeWidth="0.007" />
+      <Line a="-0.13 0.02" b="0.21 -0.18" stroke="groundLine" strokeWidth="0.005" />
+      <Line a="-0.08 -0.16" b="0.12 0" stroke="groundLine" strokeWidth="0.005" />
+      <Circle center="-0.18 -0.08" r="0.016" fill="steelDk" stroke="ink" strokeWidth="0.004" />
+      <Circle center="0.06 -0.24" r="0.016" fill="steelDk" stroke="ink" strokeWidth="0.004" />
+      <Circle center="0.26 -0.06" r="0.016" fill="steelDk" stroke="ink" strokeWidth="0.004" />
+      <Circle center="0.02 0.06" r="0.016" fill="steelDk" stroke="ink" strokeWidth="0.004" />
+      <Polygon points="-0.3 -0.22, 0.1 -0.44, 0.4 -0.16, 0 0.06" fill="none" stroke="wire" strokeWidth="0.005" opacity="0.35" strokeDasharray="0.015 0.01" />
+    </Group>
+    <Group id="seed-chamber">
+      <Extrude depth="0.26" angleDeg="315" id="chamber-body" fill="body">
+        <Polygon points="-0.22 0.1, 0.1 -0.08, 0.32 0.14, 0 0.32" />
+      </Extrude>
+      <Polygon points="-0.14 0.16, 0.1 0, 0.1 0.3, -0.14 0.46" fill="chamber" stroke="ink" strokeWidth="0.006" />
+      <Group id="catalog-trays">
+        <Polygon points="-0.12 0.22, 0.08 0.08, 0.08 0.12, -0.12 0.26" fill="tray" stroke="chamberDk" strokeWidth="0.004" />
+        <Polygon points="-0.12 0.3, 0.08 0.16, 0.08 0.2, -0.12 0.34" fill="tray" stroke="chamberDk" strokeWidth="0.004" />
+        <Polygon points="-0.12 0.38, 0.08 0.24, 0.08 0.28, -0.12 0.42" fill="tray" stroke="chamberDk" strokeWidth="0.004" />
+        <Circle center="-0.06 0.18" r="0.012" fill="seed1" />
+        <Circle center="0.02 0.12" r="0.01" fill="seed2" />
+        <Circle center="-0.02 0.26" r="0.011" fill="seed3" />
+        <Circle center="0.04 0.2" r="0.009" fill="seed1" />
+        <Circle center="-0.08 0.34" r="0.01" fill="seed2" />
+        <Circle center="0 0.3" r="0.012" fill="seed3" />
+        <Circle center="-0.04 0.4" r="0.009" fill="seed1" />
+        <Circle center="0.04 0.28" r="0.01" fill="seed2" />
+      </Group>
+      <Polygon points="0.16 0.06, 0.28 0.18, 0.28 0.36, 0.16 0.24" fill="accent" stroke="ink" strokeWidth="0.006" opacity="0.75" />
+      <Line a="0.18 0.12" b="0.26 0.2" stroke="panel" strokeWidth="0.004" opacity="0.6" />
+      <Line a="0.18 0.18" b="0.26 0.26" stroke="panel" strokeWidth="0.004" opacity="0.6" />
+      <Extrude depth="0.055" angleDeg="315" id="chamber-lid" fill="bodyDk">
+        <Polygon points="-0.24 0.4, 0.08 0.22, 0.34 0.44, 0.02 0.62" />
+      </Extrude>
+      <Extrude depth="0.02" angleDeg="315" id="lid-handle" fill="steel">
+        <Rect center="0.04 0.5" width="0.1" height="0.025" />
+      </Extrude>
+      <Rect center="-0.12 0.44" width="0.07" height="0.018" fill="steelDk" />
+    </Group>
+    <Group id="wind-mast">
+      <Extrude depth="0.04" angleDeg="315" id="mast-socket" fill="steelDk">
+        <Rect center="0.08 0.58" width="0.07" height="0.07" />
+      </Extrude>
+      <Extrude depth="0.3" angleDeg="315" id="mast-column" fill="slate">
+        <Rect center="0.08 0.78" width="0.038" height="0.038" />
+      </Extrude>
+      <Extrude depth="0.05" angleDeg="315" id="weather-pod" fill="accent">
+        <Polygon points="0.02 0.7, 0.08 0.66, 0.14 0.7, 0.14 0.78, 0.08 0.82, 0.02 0.78" />
+      </Extrude>
+      <Circle center="0.06 0.74" r="0.01" fill="ink" />
+      <Circle center="0.1 0.72" r="0.01" fill="ink" />
+    </Group>
+    <Group id="wind-rotor">
+      <Extrude depth="0.045" angleDeg="315" id="rotor-hub" fill="panel">
+        <Circle center="0.08 0.98" r="0.038" />
+      </Extrude>
+      <Extrude depth="0.022" angleDeg="315" id="blade-n" fill="bodyMid">
+        <Polygon points="0.08 1.02, 0.02 1.16, 0.1 1.18, 0.12 1.04" />
+      </Extrude>
+      <Extrude depth="0.022" angleDeg="315" id="blade-e" fill="bodyMid">
+        <Polygon points="0.12 0.96, 0.28 0.92, 0.3 1, 0.14 1" />
+      </Extrude>
+      <Extrude depth="0.022" angleDeg="315" id="blade-sw" fill="bodyMid">
+        <Polygon points="0.04 0.96, -0.12 0.86, -0.08 0.8, 0.06 0.92" />
+      </Extrude>
+      <Circle center="0.08 0.98" r="0.014" fill="steelDk" />
+    </Group>
+    <Group id="directional-vane">
+      <Extrude depth="0.04" angleDeg="315" id="vane-pivot" fill="steelDk">
+        <Circle center="0.08 0.68" r="0.03" />
+      </Extrude>
+      <Extrude depth="0.035" angleDeg="315" id="vane-boom" fill="steel">
+        <Polygon points="0.12 0.66, 0.42 0.7, 0.42 0.74, 0.12 0.7" />
+      </Extrude>
+      <Extrude depth="0.03" angleDeg="315" id="vane-nose" fill="vane">
+        <Polygon points="0.1 0.68, 0 0.62, 0 0.74" />
+      </Extrude>
+      <Extrude depth="0.04" angleDeg="315" id="vane-fin" fill="vane">
+        <Polygon points="0.4 0.66, 0.6 0.58, 0.62 0.82, 0.4 0.76" />
+      </Extrude>
+      <Line a="0.46 0.68" b="0.56 0.68" stroke="panel" strokeWidth="0.01" />
+      <Line a="0.48 0.64" b="0.48 0.74" stroke="panel" strokeWidth="0.006" />
+    </Group>
+    <Group id="route-antenna">
+      <Extrude depth="0.04" angleDeg="315" id="ant-stem" fill="steel">
+        <Rect center="-0.08 0.58" width="0.022" height="0.022" />
+      </Extrude>
+      <Circle center="-0.08 0.68" r="0.06" fill="none" stroke="accent" strokeWidth="0.014" />
+      <Circle center="-0.08 0.68" r="0.028" fill="bodyDk" stroke="ink" strokeWidth="0.005" />
+      <Circle center="-0.08 0.68" r="0.01" fill="panel" />
+    </Group>
+    <Group id="callouts">
+      <Polyline points="-0.72 0.3, -0.42 0.3, -0.16 0.28" fill="none" stroke="ink" strokeWidth="0.007" />
+      <Circle center="-0.16 0.28" r="0.011" fill="ink" />
+      <Rect center="-0.72 0.3" width="0.34" height="0.1" rx="0.012" fill="panel" stroke="ink" strokeWidth="0.008" />
+      <Text at="-0.72 0.33" content="SEED CHAMBER" fontSize="0.04" fontWeight="700" anchor="middle" fill="ink" />
+      <Text at="-0.72 0.26" content="catalog trays ×3" fontSize="0.03" anchor="middle" fill="slate" />
+      <Polyline points="0.78 0.55, 0.68 0.55, 0.58 0.68" fill="none" stroke="ink" strokeWidth="0.007" />
+      <Circle center="0.58 0.68" r="0.011" fill="ink" />
+      <Rect center="0.82 0.55" width="0.28" height="0.1" rx="0.012" fill="panel" stroke="ink" strokeWidth="0.008" />
+      <Text at="0.82 0.58" content="DIR. VANE" fontSize="0.04" fontWeight="700" anchor="middle" fill="ink" />
+      <Text at="0.82 0.51" content="wind heading" fontSize="0.03" anchor="middle" fill="slate" />
+      <Polyline points="-0.82 -0.18, -0.7 -0.18, -0.56 -0.28" fill="none" stroke="ink" strokeWidth="0.007" />
+      <Circle center="-0.56 -0.28" r="0.011" fill="ink" />
+      <Rect center="-0.82 -0.12" width="0.28" height="0.095" rx="0.012" fill="panel" stroke="ink" strokeWidth="0.008" />
+      <Text at="-0.82 -0.09" content="MARKER A" fontSize="0.036" fontWeight="700" anchor="middle" fill="ink" />
+      <Text at="-0.82 -0.16" content="bearing 312°" fontSize="0.028" anchor="middle" fill="slate" />
+      <Polyline points="-0.42 -0.82, -0.22 -0.82, -0.1 -0.52" fill="none" stroke="ink" strokeWidth="0.007" />
+      <Circle center="-0.1 -0.52" r="0.011" fill="ink" />
+      <Rect center="-0.48 -0.86" width="0.28" height="0.095" rx="0.012" fill="panel" stroke="ink" strokeWidth="0.008" />
+      <Text at="-0.48 -0.83" content="MARKER B" fontSize="0.036" fontWeight="700" anchor="middle" fill="ink" />
+      <Text at="-0.48 -0.9" content="bearing 188°" fontSize="0.028" anchor="middle" fill="slate" />
+      <Polyline points="0.78 -0.3, 0.64 -0.3, 0.5 -0.34" fill="none" stroke="ink" strokeWidth="0.007" />
+      <Circle center="0.5 -0.34" r="0.011" fill="ink" />
+      <Rect center="0.82 -0.24" width="0.28" height="0.095" rx="0.012" fill="panel" stroke="ink" strokeWidth="0.008" />
+      <Text at="0.82 -0.21" content="MARKER C" fontSize="0.036" fontWeight="700" anchor="middle" fill="ink" />
+      <Text at="0.82 -0.28" content="bearing 064°" fontSize="0.028" anchor="middle" fill="slate" />
+      <Polyline points="-0.5 0.95, -0.2 0.95, 0.06 1" fill="none" stroke="ink" strokeWidth="0.006" />
+      <Circle center="0.06 1" r="0.01" fill="ink" />
+      <Rect center="-0.58 0.95" width="0.3" height="0.075" rx="0.01" fill="panel" stroke="ink" strokeWidth="0.007" />
+      <Text at="-0.58 0.95" content="WIND ROTOR" fontSize="0.034" fontWeight="700" anchor="middle" fill="ink" />
+    </Group>
+    <Group id="title-block">
+      <Line a="-0.88 -0.96" b="0.88 -0.96" stroke="ink" strokeWidth="0.009" />
+      <Text at="-0.88 -0.995" content="SEED COURIER  ·  FIELD STATION" fontSize="0.036" fontWeight="700" anchor="start" fill="ink" />
+      <Text at="0.88 -0.995" content="ISO  ·  EXPLODED" fontSize="0.03" anchor="end" fill="slate" />
+    </Group>
+  </Root>
+</Document>

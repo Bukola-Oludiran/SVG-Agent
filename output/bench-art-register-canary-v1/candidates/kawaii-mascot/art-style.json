@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "familyId": "character-cartoon",
+  "registerId": "kawaii-mascot",
+  "registerVersion": "1.0.0",
+  "selectionSource": "register",
+  "axes": {
+    "representation": "symbolic",
+    "depth": "layered",
+    "materiality": "clean",
+    "detail": "icon",
+    "lighting": "studio",
+    "texture": "clean"
+  },
+  "shortlist": [
+    {
+      "familyId": "character-cartoon",
+      "registerId": "kawaii-mascot",
+      "score": 17.5,
+      "evidence": [
+        "family-intent",
+        "register-intent",
+        "role:character"
+      ]
+    },
+    {
+      "familyId": "character-cartoon",
+      "registerId": "kidcore-toy",
+      "score": 5.5,
+      "evidence": [
+        "family-intent",
+        "role:character"
+      ]
+    }
+  ]
+}

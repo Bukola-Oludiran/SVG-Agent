@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-2aa3357564f852584a6c5a6b123c800a",
+  "planSha256": "f27f299b6a6a350b3402af2192d52e8455c604b8b72d60446c9a37b080215190",
+  "blindReportSha256": "ef337bccee8e76215df5919c47a936a8d4270a5dfeb250a8075b3d75e32def01",
+  "canonicalPlanSha256": "aad1e4d17c5d4ec4173f8dd3b204018d01a073637126a498686370d2b1b91326",
+  "canonicalBlindReportSha256": "a790d63c0207e0b336c6e62f8d9218a9250f4b591cf2576f7b331bd0fb1fb6d4",
+  "elementChecks": [
+    {
+      "id": "station",
+      "recognized": true,
+      "confidence": 0.55,
+      "evidence": "'A tall rounded rectangular box with a small internal rectangle, a round dial, and a pole' — the added dial makes it read as an instrument cabinet, faintly."
+    },
+    {
+      "id": "vane",
+      "recognized": true,
+      "confidence": 0.45,
+      "evidence": "'A flag- or antenna-like shape' atop the pole; defects keep 'flag, bird, or weathervane' open — weathervane is one of the offered readings."
+    },
+    {
+      "id": "courier",
+      "recognized": true,
+      "confidence": 0.8,
+      "evidence": "'A monoline stick figure (circle head, thin limbs, V-shaped legs)' — instant read."
+    },
+    {
+      "id": "seed-pod",
+      "recognized": false,
+      "confidence": 0.35,
+      "evidence": "The almond rebuild removed the numeral misread but the object still reads as 'leaf, balloon, paddle, or comma' — no carried-pod identity."
+    },
+    {
+      "id": "route",
+      "recognized": false,
+      "confidence": 0.5,
+      "evidence": "Reads as 'one continuous undulating line with small tick marks' — the dashes read as ground ticks, not a plotted route."
+    },
+    {
+      "id": "markers",
+      "recognized": true,
+      "confidence": 0.6,
+      "evidence": "'Three small post-like markers (triangle-topped, square-topped, circle-topped)' — individually named, though they 'partially merge with the ground's tick marks' at 256px."
+    }
+  ],
+  "relationshipChecks": [
+    {
+      "id": "courier-holds-pod",
+      "visible": true,
+      "confidence": 0.55,
+      "evidence": "'The figure's raised forearm terminates directly at the base of the oval leaf outline' — contact reads as reaching/holding at 0.55."
+    },
+    {
+      "id": "courier-follows-route",
+      "visible": true,
+      "confidence": 0.55,
+      "evidence": "The figure stands on the same continuous line that strings all elements left to right."
+    },
+    {
+      "id": "markers-measure-route",
+      "visible": true,
+      "confidence": 0.55,
+      "evidence": "The three posts are mounted along the line in an even sequence."
+    },
+    {
+      "id": "vane-attached-station",
+      "visible": true,
+      "confidence": 0.55,
+      "evidence": "The pole rises from the box into the flag shape; the junction now reads as 'a cluttered node' that loses clarity at thumbnail."
+    },
+    {
+      "id": "route-to-station",
+      "visible": true,
+      "confidence": 0.6,
+      "evidence": "The line runs beneath and into the box; the ground connect reads at 0.8."
+    },
+    {
+      "id": "courier-faces-station",
+      "visible": true,
+      "confidence": 0.5,
+      "evidence": "The figure faces rightward along the sequence toward the box."
+    }
+  ],
+  "focalMatched": false,
+  "focalConfidence": 0.4,
+  "conceptMatched": false,
+  "conceptConfidence": 0.4,
+  "notes": "The de-numeral repair worked (no more 'dial with digit 1') and silhouette coherence rose to 4/5. But the committed focal is the courier, and the fresh viewer's eye goes to the station box — 'the densest cluster of detail' after the dial insert — a focal steal the repair itself caused. The pod still lacks identity, the route dashes read as ground ticks and mildly interfere with the markers at thumbnail, and the vane-junction reads as cluttered."
+}

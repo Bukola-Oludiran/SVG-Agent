@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "registerId": "art-nouveau",
+  "concept": "A wind-powered seed-courier field station rises from a germinating seed; one continuous whiplash S-curve binds the elongated station body to wind-shaped leaves, a nested halo, and three route markers.",
+  "focalElementId": "station",
+  "action": "Station catalogs seeds while wind-leaves and markers grow from its structural curve",
+  "viewpoint": "front",
+  "readingPath": [
+    "germinating-seed",
+    "station",
+    "wind-vane",
+    "wind-leaves",
+    "field-markers"
+  ],
+  "negativeSpace": "Open arched voids between whiplash arms and halo keep the elongated station legible against the botanical frame",
+  "signatureMove": "One whiplash S-curve binds the elongated station to a botanical frame and nested halo, with leaves and markers growing from that curve",
+  "elements": [
+    {
+      "id": "halo",
+      "label": "Nested ornamental halo",
+      "role": "ornament",
+      "layer": "background",
+      "purpose": "Cartouche behind the station establishing Art Nouveau nested geometry"
+    },
+    {
+      "id": "botanical-frame",
+      "label": "Botanical border frame",
+      "role": "ornament",
+      "layer": "background",
+      "purpose": "Border grown from the structural whiplash curve enclosing the scene"
+    },
+    {
+      "id": "whiplash-curve",
+      "label": "Primary whiplash S-curve",
+      "role": "supporting",
+      "layer": "middle",
+      "purpose": "Single binding S-curve linking seed, station, leaves, and frame"
+    },
+    {
+      "id": "germinating-seed",
+      "label": "Germinating seed base",
+      "role": "evidence",
+      "layer": "middle",
+      "purpose": "Living origin from which the station and leaves visibly emerge"
+    },
+    {
+      "id": "station",
+      "label": "Seed Courier field station",
+      "role": "focal",
+      "layer": "middle",
+      "purpose": "Compact elongated cataloging device—the focal subject"
+    },
+    {
+      "id": "wind-vane",
+      "label": "Wind rotor vane",
+      "role": "supporting",
+      "layer": "foreground",
+      "purpose": "Shows wind power; tops the station mast"
+    },
+    {
+      "id": "wind-leaves",
+      "label": "Wind-shaped leaves",
+      "role": "evidence",
+      "layer": "foreground",
+      "purpose": "Botanicals grown from the whiplash that explain wind-driven function"
+    },
+    {
+      "id": "field-markers",
+      "label": "Three field route markers",
+      "role": "evidence",
+      "layer": "foreground",
+      "purpose": "Mark migratory routes cataloged by the station"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "seed-emerges",
+      "from": "germinating-seed",
+      "to": "station",
+      "type": "emerges-from",
+      "description": "Station body rises directly from the split germinating seed at its base"
+    },
+    {
+      "id": "leaves-from-curve",
+      "from": "wind-leaves",
+      "to": "whiplash-curve",
+      "type": "emerges-from",
+      "description": "Wind-shaped leaves grow as offshoots of the primary whiplash curve"
+    },
+    {
+      "id": "curve-binds-station",
+      "from": "whiplash-curve",
+      "to": "station",
+      "type": "frames",
+      "description": "Long S-curve wraps and binds the elongated station to the botanical frame"
+    },
+    {
+      "id": "halo-frames",
+      "from": "halo",
+      "to": "station",
+      "type": "frames",
+      "description": "Nested halo cartouche sits behind and frames the station"
+    },
+    {
+      "id": "vane-attached",
+      "from": "wind-vane",
+      "to": "station",
+      "type": "attached-to",
+      "description": "Wind vane mounts on the station mast top"
+    },
+    {
+      "id": "markers-measure",
+      "from": "field-markers",
+      "to": "station",
+      "type": "measures",
+      "description": "Three markers align along the curve marking routes the station catalogs"
+    },
+    {
+      "id": "frame-from-curve",
+      "from": "botanical-frame",
+      "to": "whiplash-curve",
+      "type": "follows",
+      "description": "Botanical border elements grow outward from the structural whiplash"
+    }
+  ]
+}

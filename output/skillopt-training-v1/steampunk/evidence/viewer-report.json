@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-ce8fe911663828283d3d090ab041a884",
+  "primarySubject": "A boxy freestanding mechanical apparatus or cabinet with a prominent oval glass reservoir on its upper-right front",
+  "secondarySubjects": [
+    "A small directional vane or propeller mounted on a short top mast",
+    "A thick brown tube or handle arcing across the top and down both sides",
+    "Several overlapping rectangular gray access panels",
+    "A small cream paper tag hanging below the oval reservoir",
+    "A dangling ribbed bulb-like component on the lower left",
+    "A wide pedestal base"
+  ],
+  "action": "The apparatus stands static while visibly displaying several colored oval pieces or bubbles inside its blue reservoir.",
+  "relationships": [
+    {
+      "from": "oval glass reservoir",
+      "to": "mechanical cabinet",
+      "type": "mounted on the upper-right front",
+      "confidence": 0.96,
+      "evidence": "The reservoir overlaps the cabinet face and sits on a gold bracket attached to it."
+    },
+    {
+      "from": "directional vane or propeller",
+      "to": "mechanical cabinet",
+      "type": "attached above by a short vertical mast",
+      "confidence": 0.94,
+      "evidence": "A gray vertical junction rises continuously from the cabinet roof into the vane hub."
+    },
+    {
+      "from": "brown arcing tube or handle",
+      "to": "mechanical cabinet",
+      "type": "wraps around and appears anchored near both upper sides",
+      "confidence": 0.83,
+      "evidence": "The brown band crosses the roof and curves downward on both sides, ending beside the cabinet edges."
+    },
+    {
+      "from": "paper tag",
+      "to": "oval glass reservoir",
+      "type": "hangs directly below",
+      "confidence": 0.92,
+      "evidence": "The tag touches the reservoir's gold lower bracket and remains aligned with it at both sizes."
+    },
+    {
+      "from": "rectangular gray panels",
+      "to": "mechanical cabinet",
+      "type": "overlap and cover portions of the front",
+      "confidence": 0.9,
+      "evidence": "Two raised square panels sit in front of a taller rectangular housing with strong cast shadows."
+    }
+  ],
+  "focalPoint": "The pale-blue oval reservoir with gold trim and colored contents in the upper-right quadrant",
+  "silhouetteCoherence": 4,
+  "sceneCoherence": 4,
+  "recognizabilityConfidence": 0.72,
+  "visibleDefects": [
+    "Dense radial spoke or seam artifacts are visible across most gray surfaces.",
+    "Heavy black cast shadows make several overlapping panel boundaries look detached.",
+    "The lower-left dangling bulb-like part has an unclear function and attachment.",
+    "The two ends of the brown arcing tube terminate abruptly and do not show definite fittings.",
+    "At thumbnail size the gray front panels merge into a block and the tag loses its internal detail."
+  ],
+  "oneSentenceReading": "A compact retro mechanical cabinet displays a blue oval specimen reservoir beneath a roof-mounted vane, surrounded by an arcing brown tube, layered access panels, and a hanging tag."
+}

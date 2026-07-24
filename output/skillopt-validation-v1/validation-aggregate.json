@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "protocolId": "bench-composition-skillopt-v1",
+  "authority": "quarantined-validation-aggregate-only",
+  "validationFeedback": "aggregate-only",
+  "candidateSkillSha256": "d4f197e5614b4b7c5946fa24c7787a5cd9d0d9e5dc732fcbac0956f07d314df9",
+  "families": {
+    "rubber-hose": {
+      "controlRole": "positive-control",
+      "baseline": {
+        "soft": 0.579,
+        "hard": 0
+      },
+      "candidate": {
+        "soft": 0.623,
+        "hard": 0
+      },
+      "softDelta": 0.044,
+      "positiveControlRegressed": false
+    },
+    "art-nouveau": {
+      "controlRole": "none",
+      "baseline": {
+        "soft": 0.443393,
+        "hard": 0
+      },
+      "candidate": {
+        "soft": 0.466429,
+        "hard": 0
+      },
+      "softDelta": 0.023036
+    }
+  },
+  "aggregate": {
+    "baselineMeanSoft": 0.511196,
+    "candidateMeanSoft": 0.544714,
+    "meanSoftDelta": 0.033518,
+    "anyHardImprovement": false
+  },
+  "decisionGradeSubjectGeneralization": false,
+  "notes": "All four arms remain hard=0 under the strict conjunction decision; deltas are soft-reward only. Same-lineage family transfer: not promotion evidence."
+}

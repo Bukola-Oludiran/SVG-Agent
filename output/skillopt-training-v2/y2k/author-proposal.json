@@ -1,0 +1,572 @@
+{
+ "schemaVersion": 1,
+ "jobId": "skillopt-r2-y2k",
+ "iteration": 1,
+ "candidateSkillSha256": "313fac91aa7ef7dbe1e4705958de8b9184c21068c38fd701b60386634bcfd5a5",
+ "planSha256": "77e432082ab28583aa9bf43750762a85c6d3deff46a7b80c9c046c47f8ad32b8",
+ "baseDocumentSha256": "6143f8a2e327d23a1601efa0f0142f69835287923b8ba929a517e9ee58dceb9b",
+ "rationale": "Targeted the two weakest attachment relationships and the weakest function-proving part. (1) vane-mounted: the vane stem only grazed the body's bottom edge tangentially; inserted vane-mount-collar (ellipse flange, collar-grad) + vane-mount-ring (fitting rim) into station spanning y0.295-0.405 so it deeply overlaps both the body (edge y0.38) and the stem (y0.31-0.49), an explicit bracket not proximity. (2) pod-docked: the seed-pod's own cradle arms only touched the body's top edge tangentially (both at y=-0.30); inserted pod-cradle-base (ellipse, y=-0.28) plus two rotated pod-cradle-clamp flanges into station so the arms now start embedded inside a chrome cup, reading as 'station cradle grips pod'. (3) vane silhouette reused a near-symmetric pennant (arrow-for-vane risk); replaced the vane node (same id/material/elevation, all prior parts kept) with an asymmetric offset-notch scoop blade plus a new marked dial ring with N/E/S/W ticks under the pivot, so the needle-against-a-marked-arc unambiguously proves wind-sensing function. (4) markers-measure 'tied back to station base': the route arc's first point floated outside the body; added route-tether-socket (rivet on station's left flank, inside the true ellipse boundary) and a route-tether path connecting it into marker-1, closing the gap so the arc reads as anchored, not adjacent. (5) Added one bubble+highlight straddling the station's right flank so bubbles-overlap crosses the silhouette rather than only approaching it. (6) Added a secondary pod seam for redundant interior legibility. All coordinates checked against the station ellipse (cx0,cy0.04,rx0.4,ry0.34) for genuine overlap depth, at full and thumbnail scale.",
+ "operations": [
+  {
+   "op": "insert",
+   "parentId": "station",
+   "shape": {
+    "id": "vane-mount-collar",
+    "paint": {
+     "fill": {
+      "kind": "url",
+      "id": "collar-grad"
+     },
+     "stroke": {
+      "kind": "ref",
+      "ref": "chrome-dark"
+     },
+     "strokeWidth": 0.014
+    },
+    "kind": "ellipse",
+    "center": {
+     "x": 0,
+     "y": 0.35
+    },
+    "rx": 0.085,
+    "ry": 0.055
+   }
+  },
+  {
+   "op": "insert",
+   "parentId": "station",
+   "shape": {
+    "id": "vane-mount-ring",
+    "paint": {
+     "fill": {
+      "kind": "none"
+     },
+     "stroke": {
+      "kind": "ref",
+      "ref": "white"
+     },
+     "strokeWidth": 0.01,
+     "opacity": 0.5
+    },
+    "kind": "ellipse",
+    "center": {
+     "x": 0,
+     "y": 0.35
+    },
+    "rx": 0.06,
+    "ry": 0.035
+   }
+  },
+  {
+   "op": "insert",
+   "parentId": "station",
+   "shape": {
+    "id": "pod-cradle-base",
+    "paint": {
+     "fill": {
+      "kind": "url",
+      "id": "collar-grad"
+     },
+     "stroke": {
+      "kind": "ref",
+      "ref": "chrome-dark"
+     },
+     "strokeWidth": 0.013
+    },
+    "kind": "ellipse",
+    "center": {
+     "x": 0,
+     "y": -0.28
+    },
+    "rx": 0.17,
+    "ry": 0.09
+   }
+  },
+  {
+   "op": "insert",
+   "parentId": "station",
+   "shape": {
+    "id": "pod-cradle-clamp-l",
+    "transform": {
+     "rotate": -25
+    },
+    "paint": {
+     "fill": {
+      "kind": "url",
+      "id": "chrome-body"
+     },
+     "stroke": {
+      "kind": "ref",
+      "ref": "chrome-dark"
+     },
+     "strokeWidth": 0.01
+    },
+    "kind": "ellipse",
+    "center": {
+     "x": -0.11,
+     "y": -0.34
+    },
+    "rx": 0.05,
+    "ry": 0.02
+   }
+  },
+  {
+   "op": "insert",
+   "parentId": "station",
+   "shape": {
+    "id": "pod-cradle-clamp-r",
+    "transform": {
+     "rotate": 25
+    },
+    "paint": {
+     "fill": {
+      "kind": "url",
+      "id": "chrome-body"
+     },
+     "stroke": {
+      "kind": "ref",
+      "ref": "chrome-dark"
+     },
+     "strokeWidth": 0.01
+    },
+    "kind": "ellipse",
+    "center": {
+     "x": 0.11,
+     "y": -0.34
+    },
+    "rx": 0.05,
+    "ry": 0.02
+   }
+  },
+  {
+   "op": "insert",
+   "parentId": "station",
+   "shape": {
+    "id": "route-tether-socket",
+    "paint": {
+     "fill": {
+      "kind": "url",
+      "id": "chrome-band"
+     },
+     "stroke": {
+      "kind": "ref",
+      "ref": "chrome-dark"
+     },
+     "strokeWidth": 0.008
+    },
+    "kind": "circle",
+    "center": {
+     "x": -0.37,
+     "y": -0.02
+    },
+    "r": 0.028
+   }
+  },
+  {
+   "op": "insert",
+   "parentId": "markers",
+   "index": 2,
+   "shape": {
+    "id": "route-tether",
+    "paint": {
+     "fill": {
+      "kind": "none"
+     },
+     "stroke": {
+      "kind": "ref",
+      "ref": "cyan"
+     },
+     "strokeWidth": 0.012,
+     "opacity": 0.8
+    },
+    "kind": "path",
+    "commands": [
+     {
+      "op": "M",
+      "to": {
+       "x": -0.37,
+       "y": -0.02
+      }
+     },
+     {
+      "op": "C",
+      "c1": {
+       "x": -0.42,
+       "y": -0.08
+      },
+      "c2": {
+       "x": -0.42,
+       "y": -0.13
+      },
+      "to": {
+       "x": -0.4,
+       "y": -0.16
+      }
+     }
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "vane",
+   "shape": {
+    "id": "vane",
+    "material": "brushed-metal",
+    "elevation": 0.16,
+    "kind": "group",
+    "children": [
+     {
+      "paint": {
+       "fill": {
+        "kind": "url",
+        "id": "chrome-band"
+       },
+       "stroke": {
+        "kind": "ref",
+        "ref": "chrome-dark"
+       },
+       "strokeWidth": 0.007
+      },
+      "kind": "rect",
+      "center": {
+       "x": 0,
+       "y": 0.4
+      },
+      "width": 0.032,
+      "height": 0.18,
+      "rx": 0.012
+     },
+     {
+      "paint": {
+       "fill": {
+        "kind": "url",
+        "id": "chrome-body"
+       },
+       "stroke": {
+        "kind": "ref",
+        "ref": "chrome-dark"
+       },
+       "strokeWidth": 0.01
+      },
+      "kind": "circle",
+      "center": {
+       "x": 0,
+       "y": 0.5
+      },
+      "r": 0.045
+     },
+     {
+      "paint": {
+       "fill": {
+        "kind": "ref",
+        "ref": "deep"
+       },
+       "opacity": 0.35
+      },
+      "kind": "circle",
+      "center": {
+       "x": 0,
+       "y": 0.5
+      },
+      "r": 0.02
+     },
+     {
+      "paint": {
+       "fill": {
+        "kind": "none"
+       },
+       "stroke": {
+        "kind": "ref",
+        "ref": "deep"
+       },
+       "strokeWidth": 0.009,
+       "opacity": 0.55
+      },
+      "kind": "circle",
+      "center": {
+       "x": 0,
+       "y": 0.5
+      },
+      "r": 0.078
+     },
+     {
+      "paint": {
+       "stroke": {
+        "kind": "ref",
+        "ref": "deep"
+       },
+       "strokeWidth": 0.009,
+       "opacity": 0.6
+      },
+      "kind": "line",
+      "a": {
+       "x": 0,
+       "y": 0.415
+      },
+      "b": {
+       "x": 0,
+       "y": 0.435
+      }
+     },
+     {
+      "paint": {
+       "stroke": {
+        "kind": "ref",
+        "ref": "deep"
+       },
+       "strokeWidth": 0.009,
+       "opacity": 0.6
+      },
+      "kind": "line",
+      "a": {
+       "x": 0.065,
+       "y": 0.5
+      },
+      "b": {
+       "x": 0.085,
+       "y": 0.5
+      }
+     },
+     {
+      "paint": {
+       "stroke": {
+        "kind": "ref",
+        "ref": "deep"
+       },
+       "strokeWidth": 0.007,
+       "opacity": 0.45
+      },
+      "kind": "line",
+      "a": {
+       "x": 0,
+       "y": 0.565
+      },
+      "b": {
+       "x": 0,
+       "y": 0.585
+      }
+     },
+     {
+      "paint": {
+       "stroke": {
+        "kind": "ref",
+        "ref": "deep"
+       },
+       "strokeWidth": 0.007,
+       "opacity": 0.45
+      },
+      "kind": "line",
+      "a": {
+       "x": -0.065,
+       "y": 0.5
+      },
+      "b": {
+       "x": -0.085,
+       "y": 0.5
+      }
+     },
+     {
+      "paint": {
+       "fill": {
+        "kind": "url",
+        "id": "vane-grad"
+       },
+       "stroke": {
+        "kind": "ref",
+        "ref": "chrome-dark"
+       },
+       "strokeWidth": 0.012
+      },
+      "kind": "path",
+      "commands": [
+       {
+        "op": "M",
+        "to": {
+         "x": 0.03,
+         "y": 0.5
+        }
+       },
+       {
+        "op": "L",
+        "to": {
+         "x": 0.27,
+         "y": 0.62
+        }
+       },
+       {
+        "op": "L",
+        "to": {
+         "x": 0.15,
+         "y": 0.515
+        }
+       },
+       {
+        "op": "L",
+        "to": {
+         "x": 0.22,
+         "y": 0.39
+        }
+       },
+       {
+        "op": "Z"
+       }
+      ]
+     },
+     {
+      "paint": {
+       "stroke": {
+        "kind": "ref",
+        "ref": "white"
+       },
+       "strokeWidth": 0.01,
+       "opacity": 0.5
+      },
+      "kind": "line",
+      "a": {
+       "x": 0.06,
+       "y": 0.5
+      },
+      "b": {
+       "x": 0.2,
+       "y": 0.56
+      }
+     },
+     {
+      "paint": {
+       "fill": {
+        "kind": "ref",
+        "ref": "cyan"
+       },
+       "stroke": {
+        "kind": "ref",
+        "ref": "white"
+       },
+       "strokeWidth": 0.01
+      },
+      "kind": "circle",
+      "center": {
+       "x": -0.11,
+       "y": 0.5
+      },
+      "r": 0.032
+     },
+     {
+      "paint": {
+       "fill": {
+        "kind": "ref",
+        "ref": "white"
+       },
+       "opacity": 0.55
+      },
+      "kind": "circle",
+      "center": {
+       "x": -0.12,
+       "y": 0.52
+      },
+      "r": 0.012
+     },
+     {
+      "paint": {
+       "fill": {
+        "kind": "ref",
+        "ref": "white"
+       },
+       "opacity": 0.75
+      },
+      "kind": "circle",
+      "center": {
+       "x": 0.01,
+       "y": 0.52
+      },
+      "r": 0.012
+     }
+    ]
+   }
+  },
+  {
+   "op": "insert",
+   "parentId": "seed-pod",
+   "shape": {
+    "id": "pod-seam-secondary",
+    "paint": {
+     "stroke": {
+      "kind": "ref",
+      "ref": "pod-leaf"
+     },
+     "strokeWidth": 0.008,
+     "opacity": 0.4
+    },
+    "kind": "path",
+    "commands": [
+     {
+      "op": "M",
+      "to": {
+       "x": -0.045,
+       "y": -0.44
+      }
+     },
+     {
+      "op": "C",
+      "c1": {
+       "x": -0.03,
+       "y": -0.5
+      },
+      "c2": {
+       "x": -0.02,
+       "y": -0.56
+      },
+      "to": {
+       "x": -0.01,
+       "y": -0.6
+      }
+     }
+    ]
+   }
+  },
+  {
+   "op": "insert",
+   "parentId": "bubbles",
+   "shape": {
+    "id": "bubble-station-glance",
+    "paint": {
+     "fill": {
+      "kind": "url",
+      "id": "bubble-fill"
+     },
+     "stroke": {
+      "kind": "ref",
+      "ref": "white"
+     },
+     "strokeWidth": 0.012,
+     "opacity": 0.6
+    },
+    "kind": "circle",
+    "center": {
+     "x": 0.4,
+     "y": -0.05
+    },
+    "r": 0.09
+   }
+  },
+  {
+   "op": "insert",
+   "parentId": "bubbles",
+   "shape": {
+    "id": "bubble-station-glance-hi",
+    "paint": {
+     "fill": {
+      "kind": "ref",
+      "ref": "white"
+     },
+     "opacity": 0.5
+    },
+    "kind": "circle",
+    "center": {
+     "x": 0.36,
+     "y": -0.09
+    },
+    "r": 0.024
+   }
+  }
+ ]
+}

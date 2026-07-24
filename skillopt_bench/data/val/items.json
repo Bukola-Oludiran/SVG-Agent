@@ -1,0 +1,10 @@
+[
+  {
+    "id": "surreal-repair-one",
+    "task_type": "containment",
+    "task_description": "Repair the pod/station containment without losing the readable instrument.",
+    "blind_report": "output/bench-blind-composition-v1/reports/blind-e6b5cf0ff0ddf594.json",
+    "adjudication": "output/bench-blind-composition-v1/adjudications/blind-e6b5cf0ff0ddf594.json",
+    "decision": "output/bench-blind-composition-v1/decisions/blind-e6b5cf0ff0ddf594-decision.json"
+  }
+]

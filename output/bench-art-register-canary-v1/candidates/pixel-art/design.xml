@@ -1,0 +1,589 @@
+<Document size="512" background="#1a1c2c">
+  <Palette>
+    <Color name="sky" hex="#252d48" />
+    <Color name="skyHi" hex="#3a4568" />
+    <Color name="ground" hex="#3a4a28" />
+    <Color name="groundHi" hex="#526836" />
+    <Color name="groundLo" hex="#2a361c" />
+    <Color name="body" hex="#8b93a5" />
+    <Color name="bodyHi" hex="#c4cad8" />
+    <Color name="bodyMid" hex="#6a7288" />
+    <Color name="bodyLo" hex="#4a5164" />
+    <Color name="screen" hex="#0c1f18" />
+    <Color name="lcd" hex="#3dd68a" />
+    <Color name="lcdDim" hex="#1a6b40" />
+    <Color name="pod" hex="#c9a84a" />
+    <Color name="podHi" hex="#e4cc6e" />
+    <Color name="podLo" hex="#8a7028" />
+    <Color name="seed" hex="#4e7e2c" />
+    <Color name="vane" hex="#d8dce6" />
+    <Color name="vaneLo" hex="#8e94a4" />
+    <Color name="markA" hex="#e05840" />
+    <Color name="markB" hex="#3a8ad0" />
+    <Color name="markC" hex="#e0b840" />
+    <Color name="ink" hex="#101218" />
+    <Color name="white" hex="#eef0f4" />
+  </Palette>
+  <Root>
+    <Group id="sky-layer">
+      <Rect center="0 0.3" width="2" height="1.4" fill="sky" />
+      <Group id="cloud-l" fill="skyHi">
+        <Rect center="-0.725 0.65125" width="0.0625" height="0.0625" id="cloud-l-r0c1" />
+        <Rect center="-0.6625 0.65125" width="0.0625" height="0.0625" id="cloud-l-r0c2" />
+        <Rect center="-0.6 0.65125" width="0.0625" height="0.0625" id="cloud-l-r0c3" />
+        <Rect center="-0.5375 0.65125" width="0.0625" height="0.0625" id="cloud-l-r0c4" />
+        <Rect center="-0.7875 0.58875" width="0.0625" height="0.0625" id="cloud-l-r1c0" />
+        <Rect center="-0.725 0.58875" width="0.0625" height="0.0625" id="cloud-l-r1c1" />
+        <Rect center="-0.6625 0.58875" width="0.0625" height="0.0625" id="cloud-l-r1c2" />
+        <Rect center="-0.6 0.58875" width="0.0625" height="0.0625" id="cloud-l-r1c3" />
+        <Rect center="-0.5375 0.58875" width="0.0625" height="0.0625" id="cloud-l-r1c4" />
+        <Rect center="-0.475 0.58875" width="0.0625" height="0.0625" id="cloud-l-r1c5" />
+      </Group>
+      <Group id="cloud-r" fill="skyHi">
+        <Rect center="0.40625 0.81125" width="0.0625" height="0.0625" id="cloud-r-r0c2" />
+        <Rect center="0.46875 0.81125" width="0.0625" height="0.0625" id="cloud-r-r0c3" />
+        <Rect center="0.53125 0.81125" width="0.0625" height="0.0625" id="cloud-r-r0c4" />
+        <Rect center="0.59375 0.81125" width="0.0625" height="0.0625" id="cloud-r-r0c5" />
+        <Rect center="0.34375 0.74875" width="0.0625" height="0.0625" id="cloud-r-r1c1" />
+        <Rect center="0.40625 0.74875" width="0.0625" height="0.0625" id="cloud-r-r1c2" />
+        <Rect center="0.46875 0.74875" width="0.0625" height="0.0625" id="cloud-r-r1c3" />
+        <Rect center="0.53125 0.74875" width="0.0625" height="0.0625" id="cloud-r-r1c4" />
+        <Rect center="0.59375 0.74875" width="0.0625" height="0.0625" id="cloud-r-r1c5" />
+        <Rect center="0.65625 0.74875" width="0.0625" height="0.0625" id="cloud-r-r1c6" />
+      </Group>
+    </Group>
+    <Group id="ground-layer">
+      <Rect center="0 -0.6" width="2" height="0.8" fill="ground" />
+      <Group id="horizon" fill="groundHi">
+        <Rect center="-0.96875 -0.22" width="0.0625" height="0.0625" id="horizon-r0c0" />
+        <Rect center="-0.90625 -0.22" width="0.0625" height="0.0625" id="horizon-r0c1" />
+        <Rect center="-0.84375 -0.22" width="0.0625" height="0.0625" id="horizon-r0c2" />
+        <Rect center="-0.78125 -0.22" width="0.0625" height="0.0625" id="horizon-r0c3" />
+        <Rect center="-0.71875 -0.22" width="0.0625" height="0.0625" id="horizon-r0c4" />
+        <Rect center="-0.65625 -0.22" width="0.0625" height="0.0625" id="horizon-r0c5" />
+        <Rect center="-0.59375 -0.22" width="0.0625" height="0.0625" id="horizon-r0c6" />
+        <Rect center="-0.53125 -0.22" width="0.0625" height="0.0625" id="horizon-r0c7" />
+        <Rect center="-0.46875 -0.22" width="0.0625" height="0.0625" id="horizon-r0c8" />
+        <Rect center="-0.40625 -0.22" width="0.0625" height="0.0625" id="horizon-r0c9" />
+        <Rect center="-0.34375 -0.22" width="0.0625" height="0.0625" id="horizon-r0c10" />
+        <Rect center="-0.28125 -0.22" width="0.0625" height="0.0625" id="horizon-r0c11" />
+        <Rect center="-0.21875 -0.22" width="0.0625" height="0.0625" id="horizon-r0c12" />
+        <Rect center="-0.15625 -0.22" width="0.0625" height="0.0625" id="horizon-r0c13" />
+        <Rect center="-0.09375 -0.22" width="0.0625" height="0.0625" id="horizon-r0c14" />
+        <Rect center="-0.03125 -0.22" width="0.0625" height="0.0625" id="horizon-r0c15" />
+        <Rect center="0.03125 -0.22" width="0.0625" height="0.0625" id="horizon-r0c16" />
+        <Rect center="0.09375 -0.22" width="0.0625" height="0.0625" id="horizon-r0c17" />
+        <Rect center="0.15625 -0.22" width="0.0625" height="0.0625" id="horizon-r0c18" />
+        <Rect center="0.21875 -0.22" width="0.0625" height="0.0625" id="horizon-r0c19" />
+        <Rect center="0.28125 -0.22" width="0.0625" height="0.0625" id="horizon-r0c20" />
+        <Rect center="0.34375 -0.22" width="0.0625" height="0.0625" id="horizon-r0c21" />
+        <Rect center="0.40625 -0.22" width="0.0625" height="0.0625" id="horizon-r0c22" />
+        <Rect center="0.46875 -0.22" width="0.0625" height="0.0625" id="horizon-r0c23" />
+        <Rect center="0.53125 -0.22" width="0.0625" height="0.0625" id="horizon-r0c24" />
+        <Rect center="0.59375 -0.22" width="0.0625" height="0.0625" id="horizon-r0c25" />
+        <Rect center="0.65625 -0.22" width="0.0625" height="0.0625" id="horizon-r0c26" />
+        <Rect center="0.71875 -0.22" width="0.0625" height="0.0625" id="horizon-r0c27" />
+        <Rect center="0.78125 -0.22" width="0.0625" height="0.0625" id="horizon-r0c28" />
+        <Rect center="0.84375 -0.22" width="0.0625" height="0.0625" id="horizon-r0c29" />
+        <Rect center="0.90625 -0.22" width="0.0625" height="0.0625" id="horizon-r0c30" />
+        <Rect center="0.96875 -0.22" width="0.0625" height="0.0625" id="horizon-r0c31" />
+      </Group>
+      <Group id="dither" fill="groundLo">
+        <Rect center="-0.8125 -0.3925" width="0.125" height="0.125" id="dither-r0c1" />
+        <Rect center="-0.4375 -0.3925" width="0.125" height="0.125" id="dither-r0c4" />
+        <Rect center="-0.0625 -0.3925" width="0.125" height="0.125" id="dither-r0c7" />
+        <Rect center="0.3125 -0.3925" width="0.125" height="0.125" id="dither-r0c10" />
+        <Rect center="0.6875 -0.3925" width="0.125" height="0.125" id="dither-r0c13" />
+        <Rect center="-0.5625 -0.5175" width="0.125" height="0.125" id="dither-r1c3" />
+        <Rect center="0.0625 -0.5175" width="0.125" height="0.125" id="dither-r1c8" />
+        <Rect center="0.5625 -0.5175" width="0.125" height="0.125" id="dither-r1c12" />
+        <Rect center="-0.9375 -0.6425" width="0.125" height="0.125" id="dither-r2c0" />
+        <Rect center="-0.3125 -0.6425" width="0.125" height="0.125" id="dither-r2c5" />
+        <Rect center="0.3125 -0.6425" width="0.125" height="0.125" id="dither-r2c10" />
+        <Rect center="0.9375 -0.6425" width="0.125" height="0.125" id="dither-r2c15" />
+        <Rect center="-0.6875 -0.7675" width="0.125" height="0.125" id="dither-r3c2" />
+        <Rect center="-0.1875 -0.7675" width="0.125" height="0.125" id="dither-r3c6" />
+        <Rect center="0.1875 -0.7675" width="0.125" height="0.125" id="dither-r3c9" />
+        <Rect center="0.6875 -0.7675" width="0.125" height="0.125" id="dither-r3c13" />
+      </Group>
+    </Group>
+    <Group id="shadows">
+      <Group id="st-shadow" fill="groundLo">
+        <Rect center="-0.34375 -0.36" width="0.0625" height="0.0625" id="st-shadow-r0c1" />
+        <Rect center="-0.28125 -0.36" width="0.0625" height="0.0625" id="st-shadow-r0c2" />
+        <Rect center="-0.21875 -0.36" width="0.0625" height="0.0625" id="st-shadow-r0c3" />
+        <Rect center="-0.15625 -0.36" width="0.0625" height="0.0625" id="st-shadow-r0c4" />
+        <Rect center="-0.09375 -0.36" width="0.0625" height="0.0625" id="st-shadow-r0c5" />
+        <Rect center="-0.03125 -0.36" width="0.0625" height="0.0625" id="st-shadow-r0c6" />
+        <Rect center="0.03125 -0.36" width="0.0625" height="0.0625" id="st-shadow-r0c7" />
+        <Rect center="0.09375 -0.36" width="0.0625" height="0.0625" id="st-shadow-r0c8" />
+        <Rect center="0.15625 -0.36" width="0.0625" height="0.0625" id="st-shadow-r0c9" />
+        <Rect center="0.21875 -0.36" width="0.0625" height="0.0625" id="st-shadow-r0c10" />
+        <Rect center="0.28125 -0.36" width="0.0625" height="0.0625" id="st-shadow-r0c11" />
+        <Rect center="0.34375 -0.36" width="0.0625" height="0.0625" id="st-shadow-r0c12" />
+      </Group>
+    </Group>
+    <Group id="station">
+      <Group id="chassis" fill="body">
+        <Rect center="-0.34375 0.30125" width="0.0625" height="0.0625" id="chassis-r0c1" />
+        <Rect center="-0.28125 0.30125" width="0.0625" height="0.0625" id="chassis-r0c2" />
+        <Rect center="-0.21875 0.30125" width="0.0625" height="0.0625" id="chassis-r0c3" />
+        <Rect center="-0.15625 0.30125" width="0.0625" height="0.0625" id="chassis-r0c4" />
+        <Rect center="-0.09375 0.30125" width="0.0625" height="0.0625" id="chassis-r0c5" />
+        <Rect center="-0.03125 0.30125" width="0.0625" height="0.0625" id="chassis-r0c6" />
+        <Rect center="0.03125 0.30125" width="0.0625" height="0.0625" id="chassis-r0c7" />
+        <Rect center="0.09375 0.30125" width="0.0625" height="0.0625" id="chassis-r0c8" />
+        <Rect center="0.15625 0.30125" width="0.0625" height="0.0625" id="chassis-r0c9" />
+        <Rect center="0.21875 0.30125" width="0.0625" height="0.0625" id="chassis-r0c10" />
+        <Rect center="0.28125 0.30125" width="0.0625" height="0.0625" id="chassis-r0c11" />
+        <Rect center="0.34375 0.30125" width="0.0625" height="0.0625" id="chassis-r0c12" />
+        <Rect center="-0.40625 0.23875" width="0.0625" height="0.0625" id="chassis-r1c0" />
+        <Rect center="-0.34375 0.23875" width="0.0625" height="0.0625" id="chassis-r1c1" />
+        <Rect center="-0.28125 0.23875" width="0.0625" height="0.0625" id="chassis-r1c2" />
+        <Rect center="-0.21875 0.23875" width="0.0625" height="0.0625" id="chassis-r1c3" />
+        <Rect center="-0.15625 0.23875" width="0.0625" height="0.0625" id="chassis-r1c4" />
+        <Rect center="-0.09375 0.23875" width="0.0625" height="0.0625" id="chassis-r1c5" />
+        <Rect center="-0.03125 0.23875" width="0.0625" height="0.0625" id="chassis-r1c6" />
+        <Rect center="0.03125 0.23875" width="0.0625" height="0.0625" id="chassis-r1c7" />
+        <Rect center="0.09375 0.23875" width="0.0625" height="0.0625" id="chassis-r1c8" />
+        <Rect center="0.15625 0.23875" width="0.0625" height="0.0625" id="chassis-r1c9" />
+        <Rect center="0.21875 0.23875" width="0.0625" height="0.0625" id="chassis-r1c10" />
+        <Rect center="0.28125 0.23875" width="0.0625" height="0.0625" id="chassis-r1c11" />
+        <Rect center="0.34375 0.23875" width="0.0625" height="0.0625" id="chassis-r1c12" />
+        <Rect center="0.40625 0.23875" width="0.0625" height="0.0625" id="chassis-r1c13" />
+        <Rect center="-0.40625 0.17625" width="0.0625" height="0.0625" id="chassis-r2c0" />
+        <Rect center="-0.34375 0.17625" width="0.0625" height="0.0625" id="chassis-r2c1" />
+        <Rect center="-0.28125 0.17625" width="0.0625" height="0.0625" id="chassis-r2c2" />
+        <Rect center="-0.21875 0.17625" width="0.0625" height="0.0625" id="chassis-r2c3" />
+        <Rect center="-0.15625 0.17625" width="0.0625" height="0.0625" id="chassis-r2c4" />
+        <Rect center="-0.09375 0.17625" width="0.0625" height="0.0625" id="chassis-r2c5" />
+        <Rect center="-0.03125 0.17625" width="0.0625" height="0.0625" id="chassis-r2c6" />
+        <Rect center="0.03125 0.17625" width="0.0625" height="0.0625" id="chassis-r2c7" />
+        <Rect center="0.09375 0.17625" width="0.0625" height="0.0625" id="chassis-r2c8" />
+        <Rect center="0.15625 0.17625" width="0.0625" height="0.0625" id="chassis-r2c9" />
+        <Rect center="0.21875 0.17625" width="0.0625" height="0.0625" id="chassis-r2c10" />
+        <Rect center="0.28125 0.17625" width="0.0625" height="0.0625" id="chassis-r2c11" />
+        <Rect center="0.34375 0.17625" width="0.0625" height="0.0625" id="chassis-r2c12" />
+        <Rect center="0.40625 0.17625" width="0.0625" height="0.0625" id="chassis-r2c13" />
+        <Rect center="-0.40625 0.11375" width="0.0625" height="0.0625" id="chassis-r3c0" />
+        <Rect center="-0.34375 0.11375" width="0.0625" height="0.0625" id="chassis-r3c1" />
+        <Rect center="-0.28125 0.11375" width="0.0625" height="0.0625" id="chassis-r3c2" />
+        <Rect center="-0.21875 0.11375" width="0.0625" height="0.0625" id="chassis-r3c3" />
+        <Rect center="-0.15625 0.11375" width="0.0625" height="0.0625" id="chassis-r3c4" />
+        <Rect center="-0.09375 0.11375" width="0.0625" height="0.0625" id="chassis-r3c5" />
+        <Rect center="-0.03125 0.11375" width="0.0625" height="0.0625" id="chassis-r3c6" />
+        <Rect center="0.03125 0.11375" width="0.0625" height="0.0625" id="chassis-r3c7" />
+        <Rect center="0.09375 0.11375" width="0.0625" height="0.0625" id="chassis-r3c8" />
+        <Rect center="0.15625 0.11375" width="0.0625" height="0.0625" id="chassis-r3c9" />
+        <Rect center="0.21875 0.11375" width="0.0625" height="0.0625" id="chassis-r3c10" />
+        <Rect center="0.28125 0.11375" width="0.0625" height="0.0625" id="chassis-r3c11" />
+        <Rect center="0.34375 0.11375" width="0.0625" height="0.0625" id="chassis-r3c12" />
+        <Rect center="0.40625 0.11375" width="0.0625" height="0.0625" id="chassis-r3c13" />
+        <Rect center="-0.40625 0.05125" width="0.0625" height="0.0625" id="chassis-r4c0" />
+        <Rect center="-0.34375 0.05125" width="0.0625" height="0.0625" id="chassis-r4c1" />
+        <Rect center="-0.28125 0.05125" width="0.0625" height="0.0625" id="chassis-r4c2" />
+        <Rect center="-0.21875 0.05125" width="0.0625" height="0.0625" id="chassis-r4c3" />
+        <Rect center="-0.15625 0.05125" width="0.0625" height="0.0625" id="chassis-r4c4" />
+        <Rect center="-0.09375 0.05125" width="0.0625" height="0.0625" id="chassis-r4c5" />
+        <Rect center="-0.03125 0.05125" width="0.0625" height="0.0625" id="chassis-r4c6" />
+        <Rect center="0.03125 0.05125" width="0.0625" height="0.0625" id="chassis-r4c7" />
+        <Rect center="0.09375 0.05125" width="0.0625" height="0.0625" id="chassis-r4c8" />
+        <Rect center="0.15625 0.05125" width="0.0625" height="0.0625" id="chassis-r4c9" />
+        <Rect center="0.21875 0.05125" width="0.0625" height="0.0625" id="chassis-r4c10" />
+        <Rect center="0.28125 0.05125" width="0.0625" height="0.0625" id="chassis-r4c11" />
+        <Rect center="0.34375 0.05125" width="0.0625" height="0.0625" id="chassis-r4c12" />
+        <Rect center="0.40625 0.05125" width="0.0625" height="0.0625" id="chassis-r4c13" />
+        <Rect center="-0.40625 -0.01125" width="0.0625" height="0.0625" id="chassis-r5c0" />
+        <Rect center="-0.34375 -0.01125" width="0.0625" height="0.0625" id="chassis-r5c1" />
+        <Rect center="-0.28125 -0.01125" width="0.0625" height="0.0625" id="chassis-r5c2" />
+        <Rect center="-0.21875 -0.01125" width="0.0625" height="0.0625" id="chassis-r5c3" />
+        <Rect center="-0.15625 -0.01125" width="0.0625" height="0.0625" id="chassis-r5c4" />
+        <Rect center="-0.09375 -0.01125" width="0.0625" height="0.0625" id="chassis-r5c5" />
+        <Rect center="-0.03125 -0.01125" width="0.0625" height="0.0625" id="chassis-r5c6" />
+        <Rect center="0.03125 -0.01125" width="0.0625" height="0.0625" id="chassis-r5c7" />
+        <Rect center="0.09375 -0.01125" width="0.0625" height="0.0625" id="chassis-r5c8" />
+        <Rect center="0.15625 -0.01125" width="0.0625" height="0.0625" id="chassis-r5c9" />
+        <Rect center="0.21875 -0.01125" width="0.0625" height="0.0625" id="chassis-r5c10" />
+        <Rect center="0.28125 -0.01125" width="0.0625" height="0.0625" id="chassis-r5c11" />
+        <Rect center="0.34375 -0.01125" width="0.0625" height="0.0625" id="chassis-r5c12" />
+        <Rect center="0.40625 -0.01125" width="0.0625" height="0.0625" id="chassis-r5c13" />
+        <Rect center="-0.40625 -0.07375" width="0.0625" height="0.0625" id="chassis-r6c0" />
+        <Rect center="-0.34375 -0.07375" width="0.0625" height="0.0625" id="chassis-r6c1" />
+        <Rect center="-0.28125 -0.07375" width="0.0625" height="0.0625" id="chassis-r6c2" />
+        <Rect center="-0.21875 -0.07375" width="0.0625" height="0.0625" id="chassis-r6c3" />
+        <Rect center="-0.15625 -0.07375" width="0.0625" height="0.0625" id="chassis-r6c4" />
+        <Rect center="-0.09375 -0.07375" width="0.0625" height="0.0625" id="chassis-r6c5" />
+        <Rect center="-0.03125 -0.07375" width="0.0625" height="0.0625" id="chassis-r6c6" />
+        <Rect center="0.03125 -0.07375" width="0.0625" height="0.0625" id="chassis-r6c7" />
+        <Rect center="0.09375 -0.07375" width="0.0625" height="0.0625" id="chassis-r6c8" />
+        <Rect center="0.15625 -0.07375" width="0.0625" height="0.0625" id="chassis-r6c9" />
+        <Rect center="0.21875 -0.07375" width="0.0625" height="0.0625" id="chassis-r6c10" />
+        <Rect center="0.28125 -0.07375" width="0.0625" height="0.0625" id="chassis-r6c11" />
+        <Rect center="0.34375 -0.07375" width="0.0625" height="0.0625" id="chassis-r6c12" />
+        <Rect center="0.40625 -0.07375" width="0.0625" height="0.0625" id="chassis-r6c13" />
+        <Rect center="-0.40625 -0.13625" width="0.0625" height="0.0625" id="chassis-r7c0" />
+        <Rect center="-0.34375 -0.13625" width="0.0625" height="0.0625" id="chassis-r7c1" />
+        <Rect center="-0.28125 -0.13625" width="0.0625" height="0.0625" id="chassis-r7c2" />
+        <Rect center="-0.21875 -0.13625" width="0.0625" height="0.0625" id="chassis-r7c3" />
+        <Rect center="-0.15625 -0.13625" width="0.0625" height="0.0625" id="chassis-r7c4" />
+        <Rect center="-0.09375 -0.13625" width="0.0625" height="0.0625" id="chassis-r7c5" />
+        <Rect center="-0.03125 -0.13625" width="0.0625" height="0.0625" id="chassis-r7c6" />
+        <Rect center="0.03125 -0.13625" width="0.0625" height="0.0625" id="chassis-r7c7" />
+        <Rect center="0.09375 -0.13625" width="0.0625" height="0.0625" id="chassis-r7c8" />
+        <Rect center="0.15625 -0.13625" width="0.0625" height="0.0625" id="chassis-r7c9" />
+        <Rect center="0.21875 -0.13625" width="0.0625" height="0.0625" id="chassis-r7c10" />
+        <Rect center="0.28125 -0.13625" width="0.0625" height="0.0625" id="chassis-r7c11" />
+        <Rect center="0.34375 -0.13625" width="0.0625" height="0.0625" id="chassis-r7c12" />
+        <Rect center="0.40625 -0.13625" width="0.0625" height="0.0625" id="chassis-r7c13" />
+        <Rect center="-0.40625 -0.19875" width="0.0625" height="0.0625" id="chassis-r8c0" />
+        <Rect center="-0.34375 -0.19875" width="0.0625" height="0.0625" id="chassis-r8c1" />
+        <Rect center="-0.28125 -0.19875" width="0.0625" height="0.0625" id="chassis-r8c2" />
+        <Rect center="-0.21875 -0.19875" width="0.0625" height="0.0625" id="chassis-r8c3" />
+        <Rect center="-0.15625 -0.19875" width="0.0625" height="0.0625" id="chassis-r8c4" />
+        <Rect center="-0.09375 -0.19875" width="0.0625" height="0.0625" id="chassis-r8c5" />
+        <Rect center="-0.03125 -0.19875" width="0.0625" height="0.0625" id="chassis-r8c6" />
+        <Rect center="0.03125 -0.19875" width="0.0625" height="0.0625" id="chassis-r8c7" />
+        <Rect center="0.09375 -0.19875" width="0.0625" height="0.0625" id="chassis-r8c8" />
+        <Rect center="0.15625 -0.19875" width="0.0625" height="0.0625" id="chassis-r8c9" />
+        <Rect center="0.21875 -0.19875" width="0.0625" height="0.0625" id="chassis-r8c10" />
+        <Rect center="0.28125 -0.19875" width="0.0625" height="0.0625" id="chassis-r8c11" />
+        <Rect center="0.34375 -0.19875" width="0.0625" height="0.0625" id="chassis-r8c12" />
+        <Rect center="0.40625 -0.19875" width="0.0625" height="0.0625" id="chassis-r8c13" />
+        <Rect center="-0.34375 -0.26125" width="0.0625" height="0.0625" id="chassis-r9c1" />
+        <Rect center="-0.28125 -0.26125" width="0.0625" height="0.0625" id="chassis-r9c2" />
+        <Rect center="-0.21875 -0.26125" width="0.0625" height="0.0625" id="chassis-r9c3" />
+        <Rect center="-0.15625 -0.26125" width="0.0625" height="0.0625" id="chassis-r9c4" />
+        <Rect center="-0.09375 -0.26125" width="0.0625" height="0.0625" id="chassis-r9c5" />
+        <Rect center="-0.03125 -0.26125" width="0.0625" height="0.0625" id="chassis-r9c6" />
+        <Rect center="0.03125 -0.26125" width="0.0625" height="0.0625" id="chassis-r9c7" />
+        <Rect center="0.09375 -0.26125" width="0.0625" height="0.0625" id="chassis-r9c8" />
+        <Rect center="0.15625 -0.26125" width="0.0625" height="0.0625" id="chassis-r9c9" />
+        <Rect center="0.21875 -0.26125" width="0.0625" height="0.0625" id="chassis-r9c10" />
+        <Rect center="0.28125 -0.26125" width="0.0625" height="0.0625" id="chassis-r9c11" />
+        <Rect center="0.34375 -0.26125" width="0.0625" height="0.0625" id="chassis-r9c12" />
+      </Group>
+      <Group id="top-hi" fill="bodyHi">
+        <Rect center="-0.34375 0.3" width="0.0625" height="0.0625" id="top-hi-r0c0" />
+        <Rect center="-0.28125 0.3" width="0.0625" height="0.0625" id="top-hi-r0c1" />
+        <Rect center="-0.21875 0.3" width="0.0625" height="0.0625" id="top-hi-r0c2" />
+        <Rect center="-0.15625 0.3" width="0.0625" height="0.0625" id="top-hi-r0c3" />
+        <Rect center="-0.09375 0.3" width="0.0625" height="0.0625" id="top-hi-r0c4" />
+        <Rect center="-0.03125 0.3" width="0.0625" height="0.0625" id="top-hi-r0c5" />
+        <Rect center="0.03125 0.3" width="0.0625" height="0.0625" id="top-hi-r0c6" />
+        <Rect center="0.09375 0.3" width="0.0625" height="0.0625" id="top-hi-r0c7" />
+        <Rect center="0.15625 0.3" width="0.0625" height="0.0625" id="top-hi-r0c8" />
+        <Rect center="0.21875 0.3" width="0.0625" height="0.0625" id="top-hi-r0c9" />
+        <Rect center="0.28125 0.3" width="0.0625" height="0.0625" id="top-hi-r0c10" />
+        <Rect center="0.34375 0.3" width="0.0625" height="0.0625" id="top-hi-r0c11" />
+      </Group>
+      <Group id="bot-lo" fill="bodyLo">
+        <Rect center="-0.34375 -0.26" width="0.0625" height="0.0625" id="bot-lo-r0c0" />
+        <Rect center="-0.28125 -0.26" width="0.0625" height="0.0625" id="bot-lo-r0c1" />
+        <Rect center="-0.21875 -0.26" width="0.0625" height="0.0625" id="bot-lo-r0c2" />
+        <Rect center="-0.15625 -0.26" width="0.0625" height="0.0625" id="bot-lo-r0c3" />
+        <Rect center="-0.09375 -0.26" width="0.0625" height="0.0625" id="bot-lo-r0c4" />
+        <Rect center="-0.03125 -0.26" width="0.0625" height="0.0625" id="bot-lo-r0c5" />
+        <Rect center="0.03125 -0.26" width="0.0625" height="0.0625" id="bot-lo-r0c6" />
+        <Rect center="0.09375 -0.26" width="0.0625" height="0.0625" id="bot-lo-r0c7" />
+        <Rect center="0.15625 -0.26" width="0.0625" height="0.0625" id="bot-lo-r0c8" />
+        <Rect center="0.21875 -0.26" width="0.0625" height="0.0625" id="bot-lo-r0c9" />
+        <Rect center="0.28125 -0.26" width="0.0625" height="0.0625" id="bot-lo-r0c10" />
+        <Rect center="0.34375 -0.26" width="0.0625" height="0.0625" id="bot-lo-r0c11" />
+      </Group>
+      <Group id="left-lo" fill="bodyLo">
+        <Rect center="-0.406 0.2075" width="0.0625" height="0.0625" id="left-lo-r0c0" />
+        <Rect center="-0.406 0.145" width="0.0625" height="0.0625" id="left-lo-r1c0" />
+        <Rect center="-0.406 0.0825" width="0.0625" height="0.0625" id="left-lo-r2c0" />
+        <Rect center="-0.406 0.02" width="0.0625" height="0.0625" id="left-lo-r3c0" />
+        <Rect center="-0.406 -0.0425" width="0.0625" height="0.0625" id="left-lo-r4c0" />
+        <Rect center="-0.406 -0.105" width="0.0625" height="0.0625" id="left-lo-r5c0" />
+        <Rect center="-0.406 -0.1675" width="0.0625" height="0.0625" id="left-lo-r6c0" />
+      </Group>
+      <Group id="right-hi" fill="bodyHi">
+        <Rect center="0.406 0.2075" width="0.0625" height="0.0625" id="right-hi-r0c0" />
+        <Rect center="0.406 0.145" width="0.0625" height="0.0625" id="right-hi-r1c0" />
+        <Rect center="0.406 0.0825" width="0.0625" height="0.0625" id="right-hi-r2c0" />
+        <Rect center="0.406 0.02" width="0.0625" height="0.0625" id="right-hi-r3c0" />
+        <Rect center="0.406 -0.0425" width="0.0625" height="0.0625" id="right-hi-r4c0" />
+        <Rect center="0.406 -0.105" width="0.0625" height="0.0625" id="right-hi-r5c0" />
+        <Rect center="0.406 -0.1675" width="0.0625" height="0.0625" id="right-hi-r6c0" />
+      </Group>
+      <Group id="bezel" fill="ink">
+        <Rect center="-0.25 0.225" width="0.0625" height="0.0625" id="bezel-r0c0" />
+        <Rect center="-0.1875 0.225" width="0.0625" height="0.0625" id="bezel-r0c1" />
+        <Rect center="-0.125 0.225" width="0.0625" height="0.0625" id="bezel-r0c2" />
+        <Rect center="-0.0625 0.225" width="0.0625" height="0.0625" id="bezel-r0c3" />
+        <Rect center="0 0.225" width="0.0625" height="0.0625" id="bezel-r0c4" />
+        <Rect center="0.0625 0.225" width="0.0625" height="0.0625" id="bezel-r0c5" />
+        <Rect center="0.125 0.225" width="0.0625" height="0.0625" id="bezel-r0c6" />
+        <Rect center="0.1875 0.225" width="0.0625" height="0.0625" id="bezel-r0c7" />
+        <Rect center="0.25 0.225" width="0.0625" height="0.0625" id="bezel-r0c8" />
+        <Rect center="-0.25 0.1625" width="0.0625" height="0.0625" id="bezel-r1c0" />
+        <Rect center="-0.1875 0.1625" width="0.0625" height="0.0625" id="bezel-r1c1" />
+        <Rect center="-0.125 0.1625" width="0.0625" height="0.0625" id="bezel-r1c2" />
+        <Rect center="-0.0625 0.1625" width="0.0625" height="0.0625" id="bezel-r1c3" />
+        <Rect center="0 0.1625" width="0.0625" height="0.0625" id="bezel-r1c4" />
+        <Rect center="0.0625 0.1625" width="0.0625" height="0.0625" id="bezel-r1c5" />
+        <Rect center="0.125 0.1625" width="0.0625" height="0.0625" id="bezel-r1c6" />
+        <Rect center="0.1875 0.1625" width="0.0625" height="0.0625" id="bezel-r1c7" />
+        <Rect center="0.25 0.1625" width="0.0625" height="0.0625" id="bezel-r1c8" />
+        <Rect center="-0.25 0.1" width="0.0625" height="0.0625" id="bezel-r2c0" />
+        <Rect center="-0.1875 0.1" width="0.0625" height="0.0625" id="bezel-r2c1" />
+        <Rect center="-0.125 0.1" width="0.0625" height="0.0625" id="bezel-r2c2" />
+        <Rect center="-0.0625 0.1" width="0.0625" height="0.0625" id="bezel-r2c3" />
+        <Rect center="0 0.1" width="0.0625" height="0.0625" id="bezel-r2c4" />
+        <Rect center="0.0625 0.1" width="0.0625" height="0.0625" id="bezel-r2c5" />
+        <Rect center="0.125 0.1" width="0.0625" height="0.0625" id="bezel-r2c6" />
+        <Rect center="0.1875 0.1" width="0.0625" height="0.0625" id="bezel-r2c7" />
+        <Rect center="0.25 0.1" width="0.0625" height="0.0625" id="bezel-r2c8" />
+        <Rect center="-0.25 0.0375" width="0.0625" height="0.0625" id="bezel-r3c0" />
+        <Rect center="-0.1875 0.0375" width="0.0625" height="0.0625" id="bezel-r3c1" />
+        <Rect center="-0.125 0.0375" width="0.0625" height="0.0625" id="bezel-r3c2" />
+        <Rect center="-0.0625 0.0375" width="0.0625" height="0.0625" id="bezel-r3c3" />
+        <Rect center="0 0.0375" width="0.0625" height="0.0625" id="bezel-r3c4" />
+        <Rect center="0.0625 0.0375" width="0.0625" height="0.0625" id="bezel-r3c5" />
+        <Rect center="0.125 0.0375" width="0.0625" height="0.0625" id="bezel-r3c6" />
+        <Rect center="0.1875 0.0375" width="0.0625" height="0.0625" id="bezel-r3c7" />
+        <Rect center="0.25 0.0375" width="0.0625" height="0.0625" id="bezel-r3c8" />
+        <Rect center="-0.25 -0.025" width="0.0625" height="0.0625" id="bezel-r4c0" />
+        <Rect center="-0.1875 -0.025" width="0.0625" height="0.0625" id="bezel-r4c1" />
+        <Rect center="-0.125 -0.025" width="0.0625" height="0.0625" id="bezel-r4c2" />
+        <Rect center="-0.0625 -0.025" width="0.0625" height="0.0625" id="bezel-r4c3" />
+        <Rect center="0 -0.025" width="0.0625" height="0.0625" id="bezel-r4c4" />
+        <Rect center="0.0625 -0.025" width="0.0625" height="0.0625" id="bezel-r4c5" />
+        <Rect center="0.125 -0.025" width="0.0625" height="0.0625" id="bezel-r4c6" />
+        <Rect center="0.1875 -0.025" width="0.0625" height="0.0625" id="bezel-r4c7" />
+        <Rect center="0.25 -0.025" width="0.0625" height="0.0625" id="bezel-r4c8" />
+      </Group>
+      <Group id="lcd-well" fill="screen">
+        <Rect center="-0.1875 0.1625" width="0.0625" height="0.0625" id="lcd-well-r0c0" />
+        <Rect center="-0.125 0.1625" width="0.0625" height="0.0625" id="lcd-well-r0c1" />
+        <Rect center="-0.0625 0.1625" width="0.0625" height="0.0625" id="lcd-well-r0c2" />
+        <Rect center="0 0.1625" width="0.0625" height="0.0625" id="lcd-well-r0c3" />
+        <Rect center="0.0625 0.1625" width="0.0625" height="0.0625" id="lcd-well-r0c4" />
+        <Rect center="0.125 0.1625" width="0.0625" height="0.0625" id="lcd-well-r0c5" />
+        <Rect center="0.1875 0.1625" width="0.0625" height="0.0625" id="lcd-well-r0c6" />
+        <Rect center="-0.1875 0.1" width="0.0625" height="0.0625" id="lcd-well-r1c0" />
+        <Rect center="-0.125 0.1" width="0.0625" height="0.0625" id="lcd-well-r1c1" />
+        <Rect center="-0.0625 0.1" width="0.0625" height="0.0625" id="lcd-well-r1c2" />
+        <Rect center="0 0.1" width="0.0625" height="0.0625" id="lcd-well-r1c3" />
+        <Rect center="0.0625 0.1" width="0.0625" height="0.0625" id="lcd-well-r1c4" />
+        <Rect center="0.125 0.1" width="0.0625" height="0.0625" id="lcd-well-r1c5" />
+        <Rect center="0.1875 0.1" width="0.0625" height="0.0625" id="lcd-well-r1c6" />
+        <Rect center="-0.1875 0.0375" width="0.0625" height="0.0625" id="lcd-well-r2c0" />
+        <Rect center="-0.125 0.0375" width="0.0625" height="0.0625" id="lcd-well-r2c1" />
+        <Rect center="-0.0625 0.0375" width="0.0625" height="0.0625" id="lcd-well-r2c2" />
+        <Rect center="0 0.0375" width="0.0625" height="0.0625" id="lcd-well-r2c3" />
+        <Rect center="0.0625 0.0375" width="0.0625" height="0.0625" id="lcd-well-r2c4" />
+        <Rect center="0.125 0.0375" width="0.0625" height="0.0625" id="lcd-well-r2c5" />
+        <Rect center="0.1875 0.0375" width="0.0625" height="0.0625" id="lcd-well-r2c6" />
+      </Group>
+      <Group id="lcd-data" fill="lcd">
+        <Rect center="-0.15625 0.1625" width="0.0625" height="0.0625" id="lcd-data-r0c0" />
+        <Rect center="-0.03125 0.1625" width="0.0625" height="0.0625" id="lcd-data-r0c2" />
+        <Rect center="0.03125 0.1625" width="0.0625" height="0.0625" id="lcd-data-r0c3" />
+        <Rect center="0.15625 0.1625" width="0.0625" height="0.0625" id="lcd-data-r0c5" />
+        <Rect center="-0.15625 0.1" width="0.0625" height="0.0625" id="lcd-data-r1c0" />
+        <Rect center="-0.09375 0.1" width="0.0625" height="0.0625" id="lcd-data-r1c1" />
+        <Rect center="0.03125 0.1" width="0.0625" height="0.0625" id="lcd-data-r1c3" />
+        <Rect center="0.09375 0.1" width="0.0625" height="0.0625" id="lcd-data-r1c4" />
+        <Rect center="-0.09375 0.0375" width="0.0625" height="0.0625" id="lcd-data-r2c1" />
+        <Rect center="-0.03125 0.0375" width="0.0625" height="0.0625" id="lcd-data-r2c2" />
+        <Rect center="0.09375 0.0375" width="0.0625" height="0.0625" id="lcd-data-r2c4" />
+        <Rect center="0.15625 0.0375" width="0.0625" height="0.0625" id="lcd-data-r2c5" />
+      </Group>
+      <Group id="led-a" fill="markA">
+        <Rect center="-0.125 -0.12" width="0.0625" height="0.0625" id="led-a-r0c0" />
+      </Group>
+      <Group id="led-b" fill="lcd">
+        <Rect center="0 -0.12" width="0.0625" height="0.0625" id="led-b-r0c0" />
+      </Group>
+      <Group id="led-c" fill="markB">
+        <Rect center="0.125 -0.12" width="0.0625" height="0.0625" id="led-c-r0c0" />
+      </Group>
+      <Group id="keys" fill="bodyMid">
+        <Rect center="-0.125 -0.2" width="0.0625" height="0.0625" id="keys-r0c0" />
+        <Rect center="0 -0.2" width="0.0625" height="0.0625" id="keys-r0c2" />
+        <Rect center="0.125 -0.2" width="0.0625" height="0.0625" id="keys-r0c4" />
+      </Group>
+      <Group id="foot-l" fill="ink">
+        <Rect center="-0.31125 -0.34" width="0.0625" height="0.0625" id="foot-l-r0c0" />
+        <Rect center="-0.24875 -0.34" width="0.0625" height="0.0625" id="foot-l-r0c1" />
+      </Group>
+      <Group id="foot-r" fill="ink">
+        <Rect center="0.24875 -0.34" width="0.0625" height="0.0625" id="foot-r-r0c0" />
+        <Rect center="0.31125 -0.34" width="0.0625" height="0.0625" id="foot-r-r0c1" />
+      </Group>
+      <Group id="mast-base" fill="bodyLo">
+        <Rect center="-0.31125 0.34" width="0.0625" height="0.0625" id="mast-base-r0c0" />
+        <Rect center="-0.24875 0.34" width="0.0625" height="0.0625" id="mast-base-r0c1" />
+      </Group>
+    </Group>
+    <Group id="vane">
+      <Group id="mast" fill="vaneLo">
+        <Rect center="-0.28 0.625" width="0.0625" height="0.0625" id="mast-r0c0" />
+        <Rect center="-0.28 0.5625" width="0.0625" height="0.0625" id="mast-r1c0" />
+        <Rect center="-0.28 0.5" width="0.0625" height="0.0625" id="mast-r2c0" />
+        <Rect center="-0.28 0.4375" width="0.0625" height="0.0625" id="mast-r3c0" />
+        <Rect center="-0.28 0.375" width="0.0625" height="0.0625" id="mast-r4c0" />
+      </Group>
+      <Group id="hub" fill="bodyHi">
+        <Rect center="-0.28 0.66" width="0.0625" height="0.0625" id="hub-r0c0" />
+      </Group>
+      <Group id="arrow" fill="vane">
+        <Rect center="-0.09125 0.7225" width="0.0625" height="0.0625" id="arrow-r0c3" />
+        <Rect center="-0.02875 0.7225" width="0.0625" height="0.0625" id="arrow-r0c4" />
+        <Rect center="0.03375 0.7225" width="0.0625" height="0.0625" id="arrow-r0c5" />
+        <Rect center="-0.27875 0.66" width="0.0625" height="0.0625" id="arrow-r1c0" />
+        <Rect center="-0.21625 0.66" width="0.0625" height="0.0625" id="arrow-r1c1" />
+        <Rect center="-0.15375 0.66" width="0.0625" height="0.0625" id="arrow-r1c2" />
+        <Rect center="-0.09125 0.66" width="0.0625" height="0.0625" id="arrow-r1c3" />
+        <Rect center="-0.02875 0.66" width="0.0625" height="0.0625" id="arrow-r1c4" />
+        <Rect center="0.03375 0.66" width="0.0625" height="0.0625" id="arrow-r1c5" />
+        <Rect center="0.09625 0.66" width="0.0625" height="0.0625" id="arrow-r1c6" />
+        <Rect center="0.15875 0.66" width="0.0625" height="0.0625" id="arrow-r1c7" />
+        <Rect center="-0.09125 0.5975" width="0.0625" height="0.0625" id="arrow-r2c3" />
+        <Rect center="-0.02875 0.5975" width="0.0625" height="0.0625" id="arrow-r2c4" />
+        <Rect center="0.03375 0.5975" width="0.0625" height="0.0625" id="arrow-r2c5" />
+      </Group>
+      <Group id="tail" fill="vane">
+        <Rect center="-0.43125 0.785" width="0.0625" height="0.0625" id="tail-r0c0" />
+        <Rect center="-0.43125 0.7225" width="0.0625" height="0.0625" id="tail-r1c0" />
+        <Rect center="-0.36875 0.7225" width="0.0625" height="0.0625" id="tail-r1c1" />
+        <Rect center="-0.43125 0.66" width="0.0625" height="0.0625" id="tail-r2c0" />
+        <Rect center="-0.36875 0.66" width="0.0625" height="0.0625" id="tail-r2c1" />
+        <Rect center="-0.43125 0.5975" width="0.0625" height="0.0625" id="tail-r3c0" />
+        <Rect center="-0.36875 0.5975" width="0.0625" height="0.0625" id="tail-r3c1" />
+        <Rect center="-0.43125 0.535" width="0.0625" height="0.0625" id="tail-r4c0" />
+      </Group>
+      <Group id="nose" fill="white">
+        <Rect center="0.16 0.66" width="0.0625" height="0.0625" id="nose-r0c0" />
+      </Group>
+    </Group>
+    <Group id="seed-pod">
+      <Group id="stem" fill="bodyMid">
+        <Rect center="0.46875 0.02" width="0.0625" height="0.0625" id="stem-r0c0" />
+        <Rect center="0.53125 0.02" width="0.0625" height="0.0625" id="stem-r0c1" />
+      </Group>
+      <Group id="pod" fill="pod">
+        <Rect center="0.68875 0.23875" width="0.0625" height="0.0625" id="pod-r0c2" />
+        <Rect center="0.75125 0.23875" width="0.0625" height="0.0625" id="pod-r0c3" />
+        <Rect center="0.62625 0.17625" width="0.0625" height="0.0625" id="pod-r1c1" />
+        <Rect center="0.68875 0.17625" width="0.0625" height="0.0625" id="pod-r1c2" />
+        <Rect center="0.75125 0.17625" width="0.0625" height="0.0625" id="pod-r1c3" />
+        <Rect center="0.81375 0.17625" width="0.0625" height="0.0625" id="pod-r1c4" />
+        <Rect center="0.56375 0.11375" width="0.0625" height="0.0625" id="pod-r2c0" />
+        <Rect center="0.62625 0.11375" width="0.0625" height="0.0625" id="pod-r2c1" />
+        <Rect center="0.68875 0.11375" width="0.0625" height="0.0625" id="pod-r2c2" />
+        <Rect center="0.75125 0.11375" width="0.0625" height="0.0625" id="pod-r2c3" />
+        <Rect center="0.81375 0.11375" width="0.0625" height="0.0625" id="pod-r2c4" />
+        <Rect center="0.87625 0.11375" width="0.0625" height="0.0625" id="pod-r2c5" />
+        <Rect center="0.56375 0.05125" width="0.0625" height="0.0625" id="pod-r3c0" />
+        <Rect center="0.62625 0.05125" width="0.0625" height="0.0625" id="pod-r3c1" />
+        <Rect center="0.68875 0.05125" width="0.0625" height="0.0625" id="pod-r3c2" />
+        <Rect center="0.75125 0.05125" width="0.0625" height="0.0625" id="pod-r3c3" />
+        <Rect center="0.81375 0.05125" width="0.0625" height="0.0625" id="pod-r3c4" />
+        <Rect center="0.87625 0.05125" width="0.0625" height="0.0625" id="pod-r3c5" />
+        <Rect center="0.56375 -0.01125" width="0.0625" height="0.0625" id="pod-r4c0" />
+        <Rect center="0.62625 -0.01125" width="0.0625" height="0.0625" id="pod-r4c1" />
+        <Rect center="0.68875 -0.01125" width="0.0625" height="0.0625" id="pod-r4c2" />
+        <Rect center="0.75125 -0.01125" width="0.0625" height="0.0625" id="pod-r4c3" />
+        <Rect center="0.81375 -0.01125" width="0.0625" height="0.0625" id="pod-r4c4" />
+        <Rect center="0.87625 -0.01125" width="0.0625" height="0.0625" id="pod-r4c5" />
+        <Rect center="0.56375 -0.07375" width="0.0625" height="0.0625" id="pod-r5c0" />
+        <Rect center="0.62625 -0.07375" width="0.0625" height="0.0625" id="pod-r5c1" />
+        <Rect center="0.68875 -0.07375" width="0.0625" height="0.0625" id="pod-r5c2" />
+        <Rect center="0.75125 -0.07375" width="0.0625" height="0.0625" id="pod-r5c3" />
+        <Rect center="0.81375 -0.07375" width="0.0625" height="0.0625" id="pod-r5c4" />
+        <Rect center="0.87625 -0.07375" width="0.0625" height="0.0625" id="pod-r5c5" />
+        <Rect center="0.62625 -0.13625" width="0.0625" height="0.0625" id="pod-r6c1" />
+        <Rect center="0.68875 -0.13625" width="0.0625" height="0.0625" id="pod-r6c2" />
+        <Rect center="0.75125 -0.13625" width="0.0625" height="0.0625" id="pod-r6c3" />
+        <Rect center="0.81375 -0.13625" width="0.0625" height="0.0625" id="pod-r6c4" />
+        <Rect center="0.68875 -0.19875" width="0.0625" height="0.0625" id="pod-r7c2" />
+        <Rect center="0.75125 -0.19875" width="0.0625" height="0.0625" id="pod-r7c3" />
+      </Group>
+      <Group id="pod-hi" fill="podHi">
+        <Rect center="0.81125 0.15125" width="0.0625" height="0.0625" id="pod-hi-r0c1" />
+        <Rect center="0.74875 0.08875" width="0.0625" height="0.0625" id="pod-hi-r1c0" />
+      </Group>
+      <Group id="pod-lo" fill="podLo">
+        <Rect center="0.62 0.07375" width="0.0625" height="0.0625" id="pod-lo-r0c0" />
+        <Rect center="0.62 0.01125" width="0.0625" height="0.0625" id="pod-lo-r1c0" />
+        <Rect center="0.62 -0.05125" width="0.0625" height="0.0625" id="pod-lo-r2c0" />
+        <Rect center="0.62 -0.11375" width="0.0625" height="0.0625" id="pod-lo-r3c0" />
+      </Group>
+      <Group id="seeds" fill="seed">
+        <Rect center="0.72 0.09375" width="0.0625" height="0.0625" id="seeds-r0c1" />
+        <Rect center="0.6575 0.03125" width="0.0625" height="0.0625" id="seeds-r1c0" />
+        <Rect center="0.7825 0.03125" width="0.0625" height="0.0625" id="seeds-r1c2" />
+        <Rect center="0.72 -0.03125" width="0.0625" height="0.0625" id="seeds-r2c1" />
+        <Rect center="0.6575 -0.09375" width="0.0625" height="0.0625" id="seeds-r3c0" />
+        <Rect center="0.7825 -0.09375" width="0.0625" height="0.0625" id="seeds-r3c2" />
+      </Group>
+      <Group id="clasp" fill="podLo">
+        <Rect center="0.53 0.05125" width="0.0625" height="0.0625" id="clasp-r0c0" />
+        <Rect center="0.53 -0.01125" width="0.0625" height="0.0625" id="clasp-r1c0" />
+      </Group>
+    </Group>
+    <Group id="markers">
+      <Group id="marker-route">
+        <Group id="ma-pole" fill="ink">
+          <Rect center="-0.72 -0.32375" width="0.0625" height="0.0625" id="ma-pole-r0c0" />
+          <Rect center="-0.72 -0.38625" width="0.0625" height="0.0625" id="ma-pole-r1c0" />
+          <Rect center="-0.72 -0.44875" width="0.0625" height="0.0625" id="ma-pole-r2c0" />
+          <Rect center="-0.72 -0.51125" width="0.0625" height="0.0625" id="ma-pole-r3c0" />
+          <Rect center="-0.72 -0.57375" width="0.0625" height="0.0625" id="ma-pole-r4c0" />
+          <Rect center="-0.72 -0.63625" width="0.0625" height="0.0625" id="ma-pole-r5c0" />
+        </Group>
+        <Group id="ma-head" fill="markA">
+          <Rect center="-0.72 -0.1575" width="0.0625" height="0.0625" id="ma-head-r0c1" />
+          <Rect center="-0.7825 -0.22" width="0.0625" height="0.0625" id="ma-head-r1c0" />
+          <Rect center="-0.72 -0.22" width="0.0625" height="0.0625" id="ma-head-r1c1" />
+          <Rect center="-0.6575 -0.22" width="0.0625" height="0.0625" id="ma-head-r1c2" />
+          <Rect center="-0.72 -0.2825" width="0.0625" height="0.0625" id="ma-head-r2c1" />
+        </Group>
+        <Group id="ma-core" fill="white">
+          <Rect center="-0.72 -0.22" width="0.0625" height="0.0625" id="ma-core-r0c0" />
+        </Group>
+      </Group>
+      <Group id="marker-weather">
+        <Group id="mb-pole" fill="ink">
+          <Rect center="-0.22 -0.45625" width="0.0625" height="0.0625" id="mb-pole-r0c0" />
+          <Rect center="-0.22 -0.51875" width="0.0625" height="0.0625" id="mb-pole-r1c0" />
+          <Rect center="-0.22 -0.58125" width="0.0625" height="0.0625" id="mb-pole-r2c0" />
+          <Rect center="-0.22 -0.64375" width="0.0625" height="0.0625" id="mb-pole-r3c0" />
+        </Group>
+        <Group id="mb-flag" fill="markB">
+          <Rect center="-0.2225 -0.3575" width="0.0625" height="0.0625" id="mb-flag-r0c0" />
+          <Rect center="-0.16 -0.3575" width="0.0625" height="0.0625" id="mb-flag-r0c1" />
+          <Rect center="-0.0975 -0.3575" width="0.0625" height="0.0625" id="mb-flag-r0c2" />
+          <Rect center="-0.2225 -0.42" width="0.0625" height="0.0625" id="mb-flag-r1c0" />
+          <Rect center="-0.16 -0.42" width="0.0625" height="0.0625" id="mb-flag-r1c1" />
+          <Rect center="-0.0975 -0.42" width="0.0625" height="0.0625" id="mb-flag-r1c2" />
+          <Rect center="-0.2225 -0.4825" width="0.0625" height="0.0625" id="mb-flag-r2c0" />
+          <Rect center="-0.16 -0.4825" width="0.0625" height="0.0625" id="mb-flag-r2c1" />
+        </Group>
+        <Group id="mb-pip" fill="white">
+          <Rect center="-0.16 -0.42" width="0.0625" height="0.0625" id="mb-pip-r0c0" />
+        </Group>
+      </Group>
+      <Group id="marker-seed">
+        <Group id="mc-pole" fill="ink">
+          <Rect center="0.38 -0.45625" width="0.0625" height="0.0625" id="mc-pole-r0c0" />
+          <Rect center="0.38 -0.51875" width="0.0625" height="0.0625" id="mc-pole-r1c0" />
+          <Rect center="0.38 -0.58125" width="0.0625" height="0.0625" id="mc-pole-r2c0" />
+          <Rect center="0.38 -0.64375" width="0.0625" height="0.0625" id="mc-pole-r3c0" />
+        </Group>
+        <Group id="mc-flag" fill="markC">
+          <Rect center="0.38 -0.3175" width="0.0625" height="0.0625" id="mc-flag-r0c1" />
+          <Rect center="0.3175 -0.38" width="0.0625" height="0.0625" id="mc-flag-r1c0" />
+          <Rect center="0.38 -0.38" width="0.0625" height="0.0625" id="mc-flag-r1c1" />
+          <Rect center="0.3175 -0.4425" width="0.0625" height="0.0625" id="mc-flag-r2c0" />
+          <Rect center="0.38 -0.4425" width="0.0625" height="0.0625" id="mc-flag-r2c1" />
+          <Rect center="0.4425 -0.4425" width="0.0625" height="0.0625" id="mc-flag-r2c2" />
+        </Group>
+      </Group>
+    </Group>
+  </Root>
+</Document>

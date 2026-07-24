@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-00b40da7e82ec2844433dd256911b317",
+  "primarySubject": "A stylized brown bird-like mechanical figure topped with a weather vane",
+  "secondarySubjects": [
+    "right-pointing weather-vane arrow",
+    "round dial gauge",
+    "oval ground shadow"
+  ],
+  "action": "The figure stands stationary beneath the weather vane.",
+  "relationships": [
+    {
+      "from": "weather vane",
+      "to": "bird-like figure",
+      "type": "mounted on top of",
+      "confidence": 0.99,
+      "evidence": "A vertical gray mast visually connects the arrow assembly to the figure's top."
+    },
+    {
+      "from": "round dial gauge",
+      "to": "bird-like figure",
+      "type": "attached to front of",
+      "confidence": 0.98,
+      "evidence": "The circular gauge is centered over the figure's upper front."
+    },
+    {
+      "from": "bird-like figure",
+      "to": "oval ground shadow",
+      "type": "positioned on",
+      "confidence": 0.97,
+      "evidence": "The figure overlaps a large outlined oval beneath it."
+    }
+  ],
+  "focalPoint": "The pale circular dial centered on the figure, framed by the broad brown silhouette and vertical mast.",
+  "silhouetteCoherence": 5,
+  "sceneCoherence": 5,
+  "recognizabilityConfidence": 0.78,
+  "visibleDefects": [],
+  "oneSentenceReading": "A clean, flat-color illustration shows a bird-like brown mechanical figure with a front dial and a tall weather vane above it, resting on a dark oval base."
+}

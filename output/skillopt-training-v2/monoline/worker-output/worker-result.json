@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "jobId": "skillopt-r2-monoline",
+  "iteration": 1,
+  "proposalSha256s": {
+    "candidateSkill": "313fac91aa7ef7dbe1e4705958de8b9184c21068c38fd701b60386634bcfd5a5",
+    "plan": "aad1e4d17c5d4ec4173f8dd3b204018d01a073637126a498686370d2b1b91326",
+    "baseDocument": "0bd969d904019f49e2f4971f71d769dcf5d3c771572af7b11239d4db3bd38417"
+  },
+  "documentSha256": "6a27562f0e59efb4e825aaff4f87e700ce3077d02f923f91d639c7ebeba88593",
+  "svgSha256": "cc0d99475be38982958860e565bfdf540ef2802bc6efe3486ad4766409bdfceb",
+  "composition": {
+    "acceptable": true,
+    "planSha256": "f27f299b6a6a350b3402af2192d52e8455c604b8b72d60446c9a37b080215190",
+    "missingElementIds": [],
+    "missingRelationshipIds": [],
+    "structurallyUnboundRelationshipIds": [],
+    "mechanical": {
+      "coverage": 0.0987548828125,
+      "centroid": {
+        "x": 0.02780245673671199,
+        "y": -0.03942946538936959
+      },
+      "balanceOffset": 0.048245822010700955,
+      "leftRight": 0.042027194066749075,
+      "topBottom": 0.14709517923362175,
+      "weightTiers": 1,
+      "elementCount": 27,
+      "balanced": true,
+      "hasWeightHierarchy": false,
+      "notes": [
+        "one stroke weight across 27 elements — add a weight hierarchy (heavier frame, lighter detail)"
+      ]
+    },
+    "findings": []
+  },
+  "warnings": [],
+  "authority": "quarantined-evidence-only"
+}

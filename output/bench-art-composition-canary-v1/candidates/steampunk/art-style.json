@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "familyId": "mechanical-retrofuture",
+  "registerId": "steampunk",
+  "registerVersion": "1.0.0",
+  "selectionSource": "register",
+  "axes": {
+    "representation": "representational",
+    "depth": "volumetric",
+    "materiality": "skeuomorphic",
+    "detail": "hero",
+    "lighting": "studio",
+    "texture": "grain"
+  },
+  "shortlist": [
+    {
+      "familyId": "mechanical-retrofuture",
+      "registerId": "steampunk",
+      "score": 17.5,
+      "evidence": [
+        "family-intent",
+        "register-intent",
+        "role:hero-object"
+      ]
+    },
+    {
+      "familyId": "mechanical-retrofuture",
+      "registerId": "cybernetic-apparatus",
+      "score": 5.5,
+      "evidence": [
+        "family-intent",
+        "role:hero-object"
+      ]
+    }
+  ]
+}

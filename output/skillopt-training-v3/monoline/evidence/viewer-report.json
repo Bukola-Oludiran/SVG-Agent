@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-2aa3357564f852584a6c5a6b123c800a",
+  "primarySubject": "A monoline stick figure (circle head, thin limbs, V-shaped legs) standing on an undulating ground line, one arm raised toward a small leaf- or paddle-shaped object.",
+  "secondarySubjects": [
+    "A row of three small post-like markers (triangle-topped, square-topped, circle-topped) of increasing height along the ground line.",
+    "A tall rounded rectangular box with a small internal rectangle, a round dial, and a pole topped by a flag- or antenna-like shape."
+  ],
+  "action": "The figure extends an arm toward the leaf shape; a single ground line strings the figure, the three ascending posts, and the larger box together left to right.",
+  "relationships": [
+    {
+      "from": "stick figure",
+      "to": "leaf/paddle shape",
+      "type": "reaching toward / holding",
+      "confidence": 0.55,
+      "evidence": "the figure's raised forearm terminates directly at the base of the oval leaf outline"
+    },
+    {
+      "from": "ground line",
+      "to": "figure, posts, and box",
+      "type": "physically connects/supports",
+      "confidence": 0.8,
+      "evidence": "one continuous undulating line with small tick marks runs beneath every element in the frame"
+    },
+    {
+      "from": "row of small posts",
+      "to": "tall box with antenna",
+      "type": "size progression leading toward",
+      "confidence": 0.4,
+      "evidence": "the triangle, square-on-stick, and circle-on-stick markers step up in height moving rightward into the taller box"
+    }
+  ],
+  "focalPoint": "The tall box on the right, with its nested rectangle, round dial, and flag/antenna topper, is the densest cluster of detail and draws the eye first at both sizes.",
+  "silhouetteCoherence": 4,
+  "sceneCoherence": 2,
+  "recognizabilityConfidence": 0.3,
+  "visibleDefects": [
+    "The flag/antenna element atop the box is visually ambiguous, readable as a flag, bird, or weathervane.",
+    "The object the figure reaches toward could read as a leaf, balloon, paddle, or comma; its identity is unclear at both sizes.",
+    "At 256px the three small posts partially merge with the ground's tick marks, reducing their individual legibility.",
+    "The box's top pole junction (flag plus small triangular fin) is a cluttered node that loses clarity at thumbnail size."
+  ],
+  "oneSentenceReading": "A clean monoline stick figure reaches toward an ambiguous leaf-like shape while a shared ground path carries a row of small ascending posts toward a larger dialed box topped with a flag or antenna, forming a visually tidy but narratively ambiguous icon sequence."
+}

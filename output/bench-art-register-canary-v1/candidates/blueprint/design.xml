@@ -1,0 +1,242 @@
+<Document size="512" background="#0b1d33">
+  <Palette>
+    <Color name="paper" hex="#0b1d33" />
+    <Color name="ink" hex="#d4e8f7" />
+    <Color name="dim" hex="#7eb3d4" />
+    <Color name="faint" hex="#2a4a66" />
+    <Color name="hatch" hex="#6aa0c0" />
+    <Color name="title" hex="#9ec9e6" />
+  </Palette>
+  <Root>
+    <Group id="title-block">
+      <Line a="-0.92 0.9" b="0.92 0.9" stroke="ink" strokeWidth="0.008" />
+      <Line a="-0.92 0.78" b="0.92 0.78" stroke="dim" strokeWidth="0.005" />
+      <Text at="-0.92 0.94" content="SEED COURIER  —  FIELD STATION" fontSize="0.038" fontFamily="monospace" fontWeight="700" anchor="start" fill="ink" />
+      <Text at="0.92 0.94" content="ELEVATION / SEC. A-A" fontSize="0.028" fontFamily="monospace" anchor="end" fill="title" />
+      <Text at="-0.92 0.83" content="DWG SC-FS-01    SCALE 1:12    ORTHOGRAPHIC" fontSize="0.022" fontFamily="monospace" anchor="start" fill="dim" />
+      <Text at="0.92 0.83" content="SHEET 1/1" fontSize="0.022" fontFamily="monospace" anchor="end" fill="dim" />
+    </Group>
+    <Group id="guides">
+      <Line a="-0.2 -0.28" b="-0.2 0.72" stroke="faint" strokeWidth="0.0035" strokeDasharray="0.02 0.012" />
+    </Group>
+    <Group id="field-markers">
+      <Group id="marker-a">
+        <Line a="-0.58 -0.32" b="-0.58 -0.58" stroke="ink" strokeWidth="0.014" />
+        <Polygon points="-0.58 -0.58, -0.62 -0.49, -0.54 -0.49" fill="paper" stroke="ink" strokeWidth="0.01" />
+        <Line a="-0.65 -0.32" b="-0.51 -0.32" stroke="ink" strokeWidth="0.007" />
+        <Line a="-0.615 -0.4" b="-0.545 -0.4" stroke="dim" strokeWidth="0.005" />
+        <Line a="-0.615 -0.48" b="-0.545 -0.48" stroke="dim" strokeWidth="0.005" />
+      </Group>
+      <Group id="marker-b">
+        <Line a="-0.1 -0.32" b="-0.1 -0.62" stroke="ink" strokeWidth="0.014" />
+        <Polygon points="-0.1 -0.62, -0.14 -0.53, -0.06 -0.53" fill="paper" stroke="ink" strokeWidth="0.01" />
+        <Line a="-0.17 -0.32" b="-0.03 -0.32" stroke="ink" strokeWidth="0.007" />
+        <Line a="-0.135 -0.42" b="-0.065 -0.42" stroke="dim" strokeWidth="0.005" />
+        <Line a="-0.135 -0.52" b="-0.065 -0.52" stroke="dim" strokeWidth="0.005" />
+      </Group>
+      <Group id="marker-c">
+        <Line a="0.3 -0.32" b="0.3 -0.58" stroke="ink" strokeWidth="0.014" />
+        <Polygon points="0.3 -0.58, 0.26 -0.49, 0.34 -0.49" fill="paper" stroke="ink" strokeWidth="0.01" />
+        <Line a="0.23 -0.32" b="0.37 -0.32" stroke="ink" strokeWidth="0.007" />
+        <Line a="0.265 -0.4" b="0.335 -0.4" stroke="dim" strokeWidth="0.005" />
+        <Line a="0.265 -0.48" b="0.335 -0.48" stroke="dim" strokeWidth="0.005" />
+      </Group>
+    </Group>
+    <Group id="ground">
+      <Line a="-0.74 -0.32" b="0.46 -0.32" stroke="ink" strokeWidth="0.012" />
+      <Line a="-0.72 -0.32" b="-0.78 -0.4" stroke="dim" strokeWidth="0.0045" />
+      <Line a="-0.62 -0.32" b="-0.68 -0.4" stroke="dim" strokeWidth="0.0045" />
+      <Line a="-0.52 -0.32" b="-0.58 -0.4" stroke="dim" strokeWidth="0.0045" />
+      <Line a="-0.42 -0.32" b="-0.48 -0.4" stroke="dim" strokeWidth="0.0045" />
+      <Line a="-0.32 -0.32" b="-0.38 -0.4" stroke="dim" strokeWidth="0.0045" />
+      <Line a="-0.22 -0.32" b="-0.28 -0.4" stroke="dim" strokeWidth="0.0045" />
+      <Line a="-0.12 -0.32" b="-0.18 -0.4" stroke="dim" strokeWidth="0.0045" />
+      <Line a="-0.02 -0.32" b="-0.08 -0.4" stroke="dim" strokeWidth="0.0045" />
+      <Line a="0.08 -0.32" b="0.02 -0.4" stroke="dim" strokeWidth="0.0045" />
+      <Line a="0.18 -0.32" b="0.12 -0.4" stroke="dim" strokeWidth="0.0045" />
+      <Line a="0.28 -0.32" b="0.22 -0.4" stroke="dim" strokeWidth="0.0045" />
+      <Line a="0.38 -0.32" b="0.32 -0.4" stroke="dim" strokeWidth="0.0045" />
+    </Group>
+    <Group id="base">
+      <Rect center="-0.2 -0.26" width="0.52" height="0.078" fill="paper" stroke="ink" strokeWidth="0.016" />
+      <Circle center="-0.38 -0.26" r="0.017" fill="none" stroke="dim" strokeWidth="0.006" />
+      <Circle center="-0.02 -0.26" r="0.017" fill="none" stroke="dim" strokeWidth="0.006" />
+      <Line a="-0.405 -0.26" b="-0.355 -0.26" stroke="faint" strokeWidth="0.003" />
+      <Line a="-0.38 -0.285" b="-0.38 -0.235" stroke="faint" strokeWidth="0.003" />
+      <Line a="-0.045 -0.26" b="0.005 -0.26" stroke="faint" strokeWidth="0.003" />
+      <Line a="-0.02 -0.285" b="-0.02 -0.235" stroke="faint" strokeWidth="0.003" />
+    </Group>
+    <Group id="mast">
+      <Rect center="-0.2 -0.04" width="0.068" height="0.38" fill="paper" stroke="ink" strokeWidth="0.014" />
+    </Group>
+    <Group id="seed-chamber">
+      <Rect center="-0.2 0.22" width="0.36" height="0.28" rx="0.016" fill="paper" stroke="ink" strokeWidth="0.018" />
+      <Rect center="-0.2 0.22" width="0.27" height="0.19" fill="none" stroke="dim" strokeWidth="0.007" />
+      <Group id="section-hatch">
+        <Line a="-0.365 0.34" b="-0.325 0.28" stroke="hatch" strokeWidth="0.005" />
+        <Line a="-0.365 0.3" b="-0.325 0.24" stroke="hatch" strokeWidth="0.005" />
+        <Line a="-0.365 0.26" b="-0.325 0.2" stroke="hatch" strokeWidth="0.005" />
+        <Line a="-0.365 0.22" b="-0.325 0.16" stroke="hatch" strokeWidth="0.005" />
+        <Line a="-0.365 0.18" b="-0.325 0.12" stroke="hatch" strokeWidth="0.005" />
+        <Line a="-0.365 0.14" b="-0.33 0.1" stroke="hatch" strokeWidth="0.005" />
+        <Line a="-0.36 0.36" b="-0.325 0.32" stroke="hatch" strokeWidth="0.005" />
+        <Line a="-0.075 0.34" b="-0.035 0.28" stroke="hatch" strokeWidth="0.005" />
+        <Line a="-0.075 0.3" b="-0.035 0.24" stroke="hatch" strokeWidth="0.005" />
+        <Line a="-0.075 0.26" b="-0.035 0.2" stroke="hatch" strokeWidth="0.005" />
+        <Line a="-0.075 0.22" b="-0.035 0.16" stroke="hatch" strokeWidth="0.005" />
+        <Line a="-0.075 0.18" b="-0.035 0.12" stroke="hatch" strokeWidth="0.005" />
+        <Line a="-0.075 0.14" b="-0.04 0.1" stroke="hatch" strokeWidth="0.005" />
+        <Line a="-0.07 0.36" b="-0.035 0.32" stroke="hatch" strokeWidth="0.005" />
+        <Line a="-0.32 0.125" b="-0.27 0.09" stroke="hatch" strokeWidth="0.005" />
+        <Line a="-0.26 0.125" b="-0.21 0.09" stroke="hatch" strokeWidth="0.005" />
+        <Line a="-0.2 0.125" b="-0.15 0.09" stroke="hatch" strokeWidth="0.005" />
+        <Line a="-0.14 0.125" b="-0.09 0.09" stroke="hatch" strokeWidth="0.005" />
+        <Line a="-0.08 0.125" b="-0.04 0.095" stroke="hatch" strokeWidth="0.005" />
+        <Line a="-0.32 0.355" b="-0.27 0.32" stroke="hatch" strokeWidth="0.005" />
+        <Line a="-0.26 0.355" b="-0.21 0.32" stroke="hatch" strokeWidth="0.005" />
+        <Line a="-0.2 0.355" b="-0.15 0.32" stroke="hatch" strokeWidth="0.005" />
+        <Line a="-0.14 0.355" b="-0.09 0.32" stroke="hatch" strokeWidth="0.005" />
+        <Line a="-0.08 0.355" b="-0.04 0.325" stroke="hatch" strokeWidth="0.005" />
+      </Group>
+      <Group id="seed-tray">
+        <Line a="-0.305 0.285" b="-0.095 0.285" stroke="dim" strokeWidth="0.005" />
+        <Line a="-0.305 0.22" b="-0.095 0.22" stroke="dim" strokeWidth="0.005" />
+        <Line a="-0.305 0.155" b="-0.095 0.155" stroke="dim" strokeWidth="0.005" />
+        <Line a="-0.235 0.315" b="-0.235 0.125" stroke="dim" strokeWidth="0.005" />
+        <Line a="-0.165 0.315" b="-0.165 0.125" stroke="dim" strokeWidth="0.005" />
+        <Circle center="-0.27 0.3" r="0.012" fill="none" stroke="title" strokeWidth="0.0045" />
+        <Circle center="-0.2 0.3" r="0.012" fill="none" stroke="title" strokeWidth="0.0045" />
+        <Circle center="-0.13 0.3" r="0.012" fill="none" stroke="title" strokeWidth="0.0045" />
+        <Circle center="-0.27 0.22" r="0.012" fill="none" stroke="title" strokeWidth="0.0045" />
+        <Circle center="-0.2 0.22" r="0.012" fill="none" stroke="title" strokeWidth="0.0045" />
+        <Circle center="-0.13 0.22" r="0.012" fill="none" stroke="title" strokeWidth="0.0045" />
+        <Circle center="-0.27 0.14" r="0.012" fill="none" stroke="title" strokeWidth="0.0045" />
+        <Circle center="-0.2 0.14" r="0.012" fill="none" stroke="title" strokeWidth="0.0045" />
+        <Circle center="-0.13 0.14" r="0.012" fill="none" stroke="title" strokeWidth="0.0045" />
+      </Group>
+      <Rect center="-0.04 0.22" width="0.036" height="0.12" fill="paper" stroke="ink" strokeWidth="0.008" />
+      <Circle center="-0.04 0.22" r="0.008" fill="ink" />
+    </Group>
+    <Group id="section-plane">
+      <Line a="-0.5 0.36" b="-0.4 0.36" stroke="dim" strokeWidth="0.007" />
+      <Line a="-0.5 0.08" b="-0.4 0.08" stroke="dim" strokeWidth="0.007" />
+      <Line a="-0.5 0.36" b="-0.5 0.08" stroke="dim" strokeWidth="0.005" strokeDasharray="0.016 0.01" />
+      <Polygon points="-0.5 0.36, -0.535 0.32, -0.465 0.32" fill="dim" />
+      <Polygon points="-0.5 0.08, -0.535 0.12, -0.465 0.12" fill="dim" />
+      <Text at="-0.58 0.26" content="A" fontSize="0.04" fontFamily="monospace" fontWeight="700" anchor="middle" fill="dim" />
+      <Text at="-0.58 0.18" content="A" fontSize="0.04" fontFamily="monospace" fontWeight="700" anchor="middle" fill="dim" />
+    </Group>
+    <Group id="instrument-head">
+      <Rect center="-0.2 0.43" width="0.21" height="0.105" rx="0.012" fill="paper" stroke="ink" strokeWidth="0.014" />
+      <Circle center="-0.27 0.43" r="0.023" fill="none" stroke="dim" strokeWidth="0.006" />
+      <Circle center="-0.2 0.43" r="0.023" fill="none" stroke="dim" strokeWidth="0.006" />
+      <Circle center="-0.13 0.43" r="0.023" fill="none" stroke="dim" strokeWidth="0.006" />
+      <Circle center="-0.27 0.43" r="0.008" fill="dim" />
+      <Circle center="-0.2 0.43" r="0.008" fill="dim" />
+      <Circle center="-0.13 0.43" r="0.008" fill="dim" />
+      <Line a="-0.1 0.43" b="0 0.49" stroke="ink" strokeWidth="0.007" />
+      <Circle center="0 0.49" r="0.014" fill="none" stroke="ink" strokeWidth="0.006" />
+    </Group>
+    <Group id="wind-rotor">
+      <Line a="-0.2 0.485" b="-0.2 0.54" stroke="ink" strokeWidth="0.012" />
+      <Circle center="-0.2 0.57" r="0.04" fill="paper" stroke="ink" strokeWidth="0.014" />
+      <Circle center="-0.2 0.57" r="0.015" fill="ink" />
+      <Ellipse center="-0.2 0.7" rx="0.03" ry="0.1" fill="paper" stroke="ink" strokeWidth="0.012" />
+      <Line a="-0.17 0.55" b="-0.02 0.45" stroke="ink" strokeWidth="0.015" strokeLinecap="round" />
+      <Ellipse center="0.02 0.42" rx="0.058" ry="0.024" fill="paper" stroke="ink" strokeWidth="0.011" />
+      <Line a="-0.23 0.55" b="-0.38 0.45" stroke="ink" strokeWidth="0.015" strokeLinecap="round" />
+      <Ellipse center="-0.42 0.42" rx="0.058" ry="0.024" fill="paper" stroke="ink" strokeWidth="0.011" />
+    </Group>
+    <Group id="directional-vane">
+      <Line a="-0.2 0.6" b="-0.2 0.74" stroke="ink" strokeWidth="0.009" />
+      <Line a="-0.2 0.72" b="-0.38 0.72" stroke="ink" strokeWidth="0.009" />
+      <Circle center="-0.4 0.72" r="0.024" fill="paper" stroke="ink" strokeWidth="0.009" />
+      <Polygon points="-0.2 0.76, -0.2 0.68, 0.08 0.72" fill="paper" stroke="ink" strokeWidth="0.012" />
+      <Text at="-0.02 0.715" content="N" fontSize="0.026" fontFamily="monospace" fontWeight="700" anchor="middle" fill="dim" />
+    </Group>
+    <Group id="dimensions">
+      <Line a="-0.74 -0.32" b="-0.74 0.76" stroke="dim" strokeWidth="0.0045" />
+      <Line a="-0.78 -0.32" b="-0.7 -0.32" stroke="dim" strokeWidth="0.0045" />
+      <Line a="-0.78 0.76" b="-0.7 0.76" stroke="dim" strokeWidth="0.0045" />
+      <Polygon points="-0.74 -0.32, -0.765 -0.27, -0.715 -0.27" fill="dim" />
+      <Polygon points="-0.74 0.76, -0.765 0.71, -0.715 0.71" fill="dim" />
+      <Text at="-0.85 0.26" content="1200" fontSize="0.032" fontFamily="monospace" anchor="middle" fill="dim" />
+      <Text at="-0.85 0.2" content="mm" fontSize="0.026" fontFamily="monospace" anchor="middle" fill="dim" />
+      <Line a="-0.38 0.02" b="-0.02 0.02" stroke="dim" strokeWidth="0.0045" />
+      <Line a="-0.38 0.05" b="-0.38 -0.01" stroke="dim" strokeWidth="0.004" />
+      <Line a="-0.02 0.05" b="-0.02 -0.01" stroke="dim" strokeWidth="0.004" />
+      <Polygon points="-0.38 0.02, -0.33 0.035, -0.33 0.005" fill="dim" />
+      <Polygon points="-0.02 0.02, -0.07 0.035, -0.07 0.005" fill="dim" />
+      <Text at="-0.2 -0.04" content="360 mm" fontSize="0.026" fontFamily="monospace" anchor="middle" fill="dim" />
+      <Line a="-0.46 -0.48" b="0.06 -0.48" stroke="dim" strokeWidth="0.0045" />
+      <Line a="-0.46 -0.45" b="-0.46 -0.51" stroke="dim" strokeWidth="0.004" />
+      <Line a="0.06 -0.45" b="0.06 -0.51" stroke="dim" strokeWidth="0.004" />
+      <Polygon points="-0.46 -0.48, -0.41 -0.465, -0.41 -0.495" fill="dim" />
+      <Polygon points="0.06 -0.48, 0.01 -0.465, 0.01 -0.495" fill="dim" />
+      <Text at="-0.2 -0.54" content="550 mm" fontSize="0.026" fontFamily="monospace" anchor="middle" fill="dim" />
+      <Line a="-0.58 -0.7" b="0.3 -0.7" stroke="dim" strokeWidth="0.0045" />
+      <Line a="-0.58 -0.67" b="-0.58 -0.73" stroke="dim" strokeWidth="0.004" />
+      <Line a="-0.1 -0.67" b="-0.1 -0.73" stroke="dim" strokeWidth="0.004" />
+      <Line a="0.3 -0.67" b="0.3 -0.73" stroke="dim" strokeWidth="0.004" />
+      <Polygon points="-0.58 -0.7, -0.53 -0.685, -0.53 -0.715" fill="dim" />
+      <Polygon points="0.3 -0.7, 0.25 -0.685, 0.25 -0.715" fill="dim" />
+      <Text at="-0.14 -0.76" content="MARKER SPACING 485 mm" fontSize="0.022" fontFamily="monospace" anchor="middle" fill="dim" />
+    </Group>
+    <Group id="callouts">
+      <Group id="callout-1">
+        <Line a="0.08 0.72" b="0.3 0.72" stroke="ink" strokeWidth="0.0055" />
+        <Line a="0.3 0.72" b="0.36 0.66" stroke="ink" strokeWidth="0.0055" />
+        <Circle center="0.42 0.66" r="0.038" fill="paper" stroke="ink" strokeWidth="0.009" />
+        <Text at="0.42 0.648" content="1" fontSize="0.042" fontFamily="monospace" fontWeight="700" anchor="middle" fill="ink" />
+      </Group>
+      <Group id="callout-4">
+        <Line a="0.08 0.42" b="0.3 0.42" stroke="ink" strokeWidth="0.0055" />
+        <Line a="0.3 0.42" b="0.36 0.5" stroke="ink" strokeWidth="0.0055" />
+        <Circle center="0.42 0.5" r="0.038" fill="paper" stroke="ink" strokeWidth="0.009" />
+        <Text at="0.42 0.488" content="4" fontSize="0.042" fontFamily="monospace" fontWeight="700" anchor="middle" fill="ink" />
+      </Group>
+      <Group id="callout-5">
+        <Line a="0 0.49" b="0.22 0.34" stroke="ink" strokeWidth="0.0055" />
+        <Line a="0.22 0.34" b="0.36 0.34" stroke="ink" strokeWidth="0.0055" />
+        <Circle center="0.42 0.34" r="0.038" fill="paper" stroke="ink" strokeWidth="0.009" />
+        <Text at="0.42 0.328" content="5" fontSize="0.042" fontFamily="monospace" fontWeight="700" anchor="middle" fill="ink" />
+      </Group>
+      <Group id="callout-2">
+        <Line a="-0.02 0.22" b="0.28 0.18" stroke="ink" strokeWidth="0.0055" />
+        <Line a="0.28 0.18" b="0.36 0.18" stroke="ink" strokeWidth="0.0055" />
+        <Circle center="0.42 0.18" r="0.038" fill="paper" stroke="ink" strokeWidth="0.009" />
+        <Text at="0.42 0.168" content="2" fontSize="0.042" fontFamily="monospace" fontWeight="700" anchor="middle" fill="ink" />
+      </Group>
+      <Group id="callout-3">
+        <Line a="0.3 -0.45" b="0.42 -0.45" stroke="ink" strokeWidth="0.0055" />
+        <Line a="0.42 -0.45" b="0.42 -0.02" stroke="ink" strokeWidth="0.0055" />
+        <Circle center="0.42 0.02" r="0.038" fill="paper" stroke="ink" strokeWidth="0.009" />
+        <Text at="0.42 0.008" content="3" fontSize="0.042" fontFamily="monospace" fontWeight="700" anchor="middle" fill="ink" />
+      </Group>
+    </Group>
+    <Group id="legend">
+      <Text at="0.52 0.66" content="1  DIRECTIONAL VANE" fontSize="0.024" fontFamily="monospace" fontWeight="700" anchor="start" fill="ink" />
+      <Text at="0.58 0.61" content="WIND AZIMUTH FIN" fontSize="0.02" fontFamily="monospace" anchor="start" fill="title" />
+      <Text at="0.52 0.5" content="4  WIND ROTOR" fontSize="0.024" fontFamily="monospace" fontWeight="700" anchor="start" fill="ink" />
+      <Text at="0.58 0.45" content="3-BLADE  ·  12V" fontSize="0.02" fontFamily="monospace" anchor="start" fill="title" />
+      <Text at="0.52 0.34" content="5  WEATHER HEAD" fontSize="0.024" fontFamily="monospace" fontWeight="700" anchor="start" fill="ink" />
+      <Text at="0.58 0.29" content="T / RH / PRESSURE" fontSize="0.02" fontFamily="monospace" anchor="start" fill="title" />
+      <Text at="0.52 0.18" content="2  SEED CHAMBER" fontSize="0.024" fontFamily="monospace" fontWeight="700" anchor="start" fill="ink" />
+      <Text at="0.58 0.13" content="12-CELL TRAY" fontSize="0.02" fontFamily="monospace" anchor="start" fill="title" />
+      <Text at="0.58 0.08" content="SECTION A-A" fontSize="0.02" fontFamily="monospace" anchor="start" fill="title" />
+      <Text at="0.52 0.02" content="3  FIELD MARKERS" fontSize="0.024" fontFamily="monospace" fontWeight="700" anchor="start" fill="ink" />
+      <Text at="0.58 -0.03" content="x3 SURVEY PEGS" fontSize="0.02" fontFamily="monospace" anchor="start" fill="title" />
+      <Text at="0.58 -0.08" content="ROUTE DATUMS" fontSize="0.02" fontFamily="monospace" anchor="start" fill="title" />
+      <Line a="0.52 -0.16" b="0.9 -0.16" stroke="faint" strokeWidth="0.003" />
+      <Text at="0.52 -0.22" content="SYSTEM NOTES" fontSize="0.02" fontFamily="monospace" fontWeight="700" anchor="start" fill="dim" />
+      <Text at="0.52 -0.28" content="· WIND-POWERED" fontSize="0.018" fontFamily="monospace" anchor="start" fill="title" />
+      <Text at="0.52 -0.33" content="· AUTONOMOUS LOG" fontSize="0.018" fontFamily="monospace" anchor="start" fill="title" />
+      <Text at="0.52 -0.38" content="· SEED / WX / PATH" fontSize="0.018" fontFamily="monospace" anchor="start" fill="title" />
+    </Group>
+    <Group id="footer">
+      <Line a="-0.92 -0.84" b="0.92 -0.84" stroke="dim" strokeWidth="0.005" />
+      <Text at="-0.92 -0.9" content="CATALOGS: SEED LOTS  ·  WEATHER  ·  MIGRATORY ROUTES" fontSize="0.02" fontFamily="monospace" anchor="start" fill="title" />
+      <Text at="0.92 -0.9" content="COMPACT FIELD UNIT" fontSize="0.02" fontFamily="monospace" anchor="end" fill="title" />
+    </Group>
+  </Root>
+</Document>

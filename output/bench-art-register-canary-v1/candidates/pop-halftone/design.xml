@@ -1,0 +1,359 @@
+<Document size="512" background="#efe6d0" seed="42">
+  <Palette>
+    <Color name="paper" hex="#efe6d0" />
+    <Color name="ink" hex="#14110e" />
+    <Color name="teal" hex="#1f6b58" />
+    <Color name="blue" hex="#2c4a7c" />
+    <Color name="orange" hex="#d35400" />
+    <Color name="gold" hex="#d4a017" />
+    <Color name="cream" hex="#f7f0e0" />
+    <Color name="burst" hex="#e85d04" />
+    <Color name="rust" hex="#a33b1a" />
+  </Palette>
+  <Root>
+    <Group id="paper-ground">
+      <Rect center="0 0" width="2.2" height="2.2" fill="paper" />
+    </Group>
+    <Group id="ground">
+      <Rect center="0.15 -0.82" width="2" height="0.28" fill="ink" opacity="0.08" />
+      <Line a="-0.95 -0.68" b="0.98 -0.78" stroke="ink" strokeWidth="0.018" />
+    </Group>
+    <Group id="impact-burst">
+      <Symmetry radial="14" around="-0.38 0.08">
+        <Polygon points="-0.38 0.08, -0.22 0.14, 0.42 0.06" fill="burst" />
+      </Symmetry>
+      <Circle center="-0.38 0.08" r="0.18" fill="gold" opacity="0.75" />
+      <Circle center="-0.38 0.08" r="0.09" fill="cream" />
+    </Group>
+    <Group id="station-flat">
+      <Rect center="0.48 -0.08" width="1.25" height="0.95" rx="0.07" fill="teal" />
+      <Rect center="0.38 0.42" width="0.78" height="0.32" rx="0.045" fill="blue" />
+      <Rect center="0.58 0.62" width="0.09" height="0.18" fill="ink" />
+      <Rect center="0.22 -0.05" width="0.48" height="0.46" rx="0.035" fill="cream" />
+      <Rect center="0.22 0.08" width="0.34" height="0.09" rx="0.012" fill="ink" />
+      <Rect center="0.22 -0.06" width="0.34" height="0.09" rx="0.012" fill="gold" />
+      <Rect center="0.22 -0.2" width="0.34" height="0.09" rx="0.012" fill="orange" />
+    </Group>
+    <Group id="halftone-station">
+      <Group fill="ink" opacity="0.48">
+        <Circle center="0.134687 0.001818" r="0.013914" />
+        <Circle center="0.194062 0.001818" r="0.012878" />
+        <Circle center="0.253437 0.001818" r="0.011751" />
+        <Circle center="0.312812 0.001818" r="0.010504" />
+        <Circle center="0.372187 0.001818" r="0.009088" />
+        <Circle center="0.431562 0.001818" r="0.007405" />
+        <Circle center="0.490937 0.001818" r="0.005204" />
+        <Circle center="0.134687 -0.054545" r="0.01585" />
+        <Circle center="0.194062 -0.054545" r="0.014949" />
+        <Circle center="0.253437 -0.054545" r="0.01399" />
+        <Circle center="0.312812 -0.054545" r="0.012961" />
+        <Circle center="0.372187 -0.054545" r="0.011842" />
+        <Circle center="0.431562 -0.054545" r="0.010606" />
+        <Circle center="0.490937 -0.054545" r="0.009205" />
+        <Circle center="0.550312 -0.054545" r="0.007548" />
+        <Circle center="0.609687 -0.054545" r="0.005406" />
+        <Circle center="0.669063 -0.054545" r="0.001215" />
+        <Circle center="0.134687 -0.110909" r="0.017575" />
+        <Circle center="0.194062 -0.110909" r="0.016767" />
+        <Circle center="0.253437 -0.110909" r="0.015918" />
+        <Circle center="0.312812 -0.110909" r="0.015021" />
+        <Circle center="0.372187 -0.110909" r="0.014067" />
+        <Circle center="0.431562 -0.110909" r="0.013043" />
+        <Circle center="0.490937 -0.110909" r="0.011932" />
+        <Circle center="0.550312 -0.110909" r="0.010706" />
+        <Circle center="0.609687 -0.110909" r="0.009321" />
+        <Circle center="0.669063 -0.110909" r="0.007689" />
+        <Circle center="0.728437 -0.110909" r="0.005601" />
+        <Circle center="0.787812 -0.110909" r="0.001903" />
+        <Circle center="0.134687 -0.167273" r="0.019145" />
+        <Circle center="0.194062 -0.167273" r="0.018406" />
+        <Circle center="0.253437 -0.167273" r="0.017636" />
+        <Circle center="0.312812 -0.167273" r="0.016831" />
+        <Circle center="0.372187 -0.167273" r="0.015985" />
+        <Circle center="0.431562 -0.167273" r="0.015092" />
+        <Circle center="0.490937 -0.167273" r="0.014143" />
+        <Circle center="0.550312 -0.167273" r="0.013125" />
+        <Circle center="0.609687 -0.167273" r="0.012022" />
+        <Circle center="0.669063 -0.167273" r="0.010806" />
+        <Circle center="0.728437 -0.167273" r="0.009435" />
+        <Circle center="0.787812 -0.167273" r="0.007827" />
+        <Circle center="0.847187 -0.167273" r="0.005789" />
+        <Circle center="0.906562 -0.167273" r="0.002401" />
+        <Circle center="0.134687 -0.223636" r="0.020595" />
+        <Circle center="0.194062 -0.223636" r="0.01991" />
+        <Circle center="0.253437 -0.223636" r="0.019201" />
+        <Circle center="0.312812 -0.223636" r="0.018464" />
+        <Circle center="0.372187 -0.223636" r="0.017697" />
+        <Circle center="0.431562 -0.223636" r="0.016894" />
+        <Circle center="0.490937 -0.223636" r="0.016052" />
+        <Circle center="0.550312 -0.223636" r="0.015163" />
+        <Circle center="0.609687 -0.223636" r="0.014219" />
+        <Circle center="0.669063 -0.223636" r="0.013207" />
+        <Circle center="0.728437 -0.223636" r="0.012111" />
+        <Circle center="0.787812 -0.223636" r="0.010905" />
+        <Circle center="0.847187 -0.223636" r="0.009548" />
+        <Circle center="0.906562 -0.223636" r="0.007963" />
+        <Circle center="0.965937 -0.223636" r="0.005972" />
+        <Circle center="1.025313 -0.223636" r="0.002813" />
+        <Circle center="0.134687 -0.28" r="0.02195" />
+        <Circle center="0.194062 -0.28" r="0.021309" />
+        <Circle center="0.253437 -0.28" r="0.020647" />
+        <Circle center="0.312812 -0.28" r="0.019964" />
+        <Circle center="0.372187 -0.28" r="0.019257" />
+        <Circle center="0.431562 -0.28" r="0.018522" />
+        <Circle center="0.490937 -0.28" r="0.017757" />
+        <Circle center="0.550312 -0.28" r="0.016958" />
+        <Circle center="0.609687 -0.28" r="0.016119" />
+        <Circle center="0.669063 -0.28" r="0.015234" />
+        <Circle center="0.728437 -0.28" r="0.014294" />
+        <Circle center="0.787812 -0.28" r="0.013288" />
+        <Circle center="0.847187 -0.28" r="0.012199" />
+        <Circle center="0.906562 -0.28" r="0.011003" />
+        <Circle center="0.965937 -0.28" r="0.00966" />
+        <Circle center="1.025313 -0.28" r="0.008097" />
+        <Circle center="0.134687 -0.336364" r="0.023226" />
+        <Circle center="0.194062 -0.336364" r="0.022621" />
+        <Circle center="0.253437 -0.336364" r="0.021999" />
+        <Circle center="0.312812 -0.336364" r="0.021359" />
+        <Circle center="0.372187 -0.336364" r="0.020699" />
+        <Circle center="0.431562 -0.336364" r="0.020018" />
+        <Circle center="0.490937 -0.336364" r="0.019312" />
+        <Circle center="0.550312 -0.336364" r="0.01858" />
+        <Circle center="0.609687 -0.336364" r="0.017817" />
+        <Circle center="0.669063 -0.336364" r="0.017021" />
+        <Circle center="0.728437 -0.336364" r="0.016185" />
+        <Circle center="0.787812 -0.336364" r="0.015304" />
+        <Circle center="0.847187 -0.336364" r="0.014369" />
+        <Circle center="0.906562 -0.336364" r="0.013368" />
+        <Circle center="0.965937 -0.336364" r="0.012286" />
+        <Circle center="1.025313 -0.336364" r="0.0111" />
+        <Circle center="0.134687 -0.392727" r="0.023396" />
+        <Circle center="0.194062 -0.392727" r="0.023396" />
+        <Circle center="0.253437 -0.392727" r="0.023273" />
+        <Circle center="0.312812 -0.392727" r="0.022669" />
+        <Circle center="0.372187 -0.392727" r="0.022048" />
+        <Circle center="0.431562 -0.392727" r="0.021409" />
+        <Circle center="0.490937 -0.392727" r="0.020751" />
+        <Circle center="0.550312 -0.392727" r="0.020071" />
+        <Circle center="0.609687 -0.392727" r="0.019368" />
+        <Circle center="0.669063 -0.392727" r="0.018638" />
+        <Circle center="0.728437 -0.392727" r="0.017878" />
+        <Circle center="0.787812 -0.392727" r="0.017084" />
+        <Circle center="0.847187 -0.392727" r="0.016251" />
+        <Circle center="0.906562 -0.392727" r="0.015374" />
+        <Circle center="0.965937 -0.392727" r="0.014443" />
+        <Circle center="1.025313 -0.392727" r="0.013448" />
+        <Circle center="0.134687 -0.449091" r="0.023396" />
+        <Circle center="0.194062 -0.449091" r="0.023396" />
+        <Circle center="0.253437 -0.449091" r="0.023396" />
+        <Circle center="0.312812 -0.449091" r="0.023396" />
+        <Circle center="0.372187 -0.449091" r="0.023319" />
+        <Circle center="0.431562 -0.449091" r="0.022716" />
+        <Circle center="0.490937 -0.449091" r="0.022097" />
+        <Circle center="0.550312 -0.449091" r="0.021459" />
+        <Circle center="0.609687 -0.449091" r="0.020803" />
+        <Circle center="0.669063 -0.449091" r="0.020125" />
+        <Circle center="0.728437 -0.449091" r="0.019423" />
+        <Circle center="0.787812 -0.449091" r="0.018695" />
+        <Circle center="0.847187 -0.449091" r="0.017937" />
+        <Circle center="0.906562 -0.449091" r="0.017146" />
+        <Circle center="0.965937 -0.449091" r="0.016317" />
+        <Circle center="1.025313 -0.449091" r="0.015443" />
+        <Circle center="0.134687 -0.505455" r="0.023396" />
+        <Circle center="0.194062 -0.505455" r="0.023396" />
+        <Circle center="0.253437 -0.505455" r="0.023396" />
+        <Circle center="0.312812 -0.505455" r="0.023396" />
+        <Circle center="0.372187 -0.505455" r="0.023396" />
+        <Circle center="0.431562 -0.505455" r="0.023396" />
+        <Circle center="0.490937 -0.505455" r="0.023365" />
+        <Circle center="0.550312 -0.505455" r="0.022763" />
+        <Circle center="0.609687 -0.505455" r="0.022145" />
+        <Circle center="0.669063 -0.505455" r="0.021509" />
+        <Circle center="0.728437 -0.505455" r="0.020854" />
+        <Circle center="0.787812 -0.505455" r="0.020178" />
+        <Circle center="0.847187 -0.505455" r="0.019478" />
+        <Circle center="0.906562 -0.505455" r="0.018752" />
+        <Circle center="0.965937 -0.505455" r="0.017997" />
+        <Circle center="1.025313 -0.505455" r="0.017209" />
+        <Circle center="0.134687 -0.561818" r="0.023396" />
+        <Circle center="0.194062 -0.561818" r="0.023396" />
+        <Circle center="0.253437 -0.561818" r="0.023396" />
+        <Circle center="0.312812 -0.561818" r="0.023396" />
+        <Circle center="0.372187 -0.561818" r="0.023396" />
+        <Circle center="0.431562 -0.561818" r="0.023396" />
+        <Circle center="0.490937 -0.561818" r="0.023396" />
+        <Circle center="0.550312 -0.561818" r="0.023396" />
+        <Circle center="0.609687 -0.561818" r="0.023396" />
+        <Circle center="0.669063 -0.561818" r="0.02281" />
+        <Circle center="0.728437 -0.561818" r="0.022193" />
+        <Circle center="0.787812 -0.561818" r="0.021559" />
+        <Circle center="0.847187 -0.561818" r="0.020906" />
+        <Circle center="0.906562 -0.561818" r="0.020231" />
+        <Circle center="0.965937 -0.561818" r="0.019533" />
+        <Circle center="1.025313 -0.561818" r="0.018809" />
+      </Group>
+    </Group>
+    <Group id="vane">
+      <Line a="0.58 0.68" b="0.58 0.98" stroke="ink" strokeWidth="0.03" />
+      <Polygon points="0.58 0.95, 0.86 0.84, 0.58 0.76" fill="orange" />
+      <Polygon points="0.58 0.95, 0.32 0.88, 0.58 0.82" fill="gold" />
+      <Circle center="0.58 0.95" r="0.038" fill="ink" />
+    </Group>
+    <Group id="field-markers">
+      <Line a="-0.78 -0.55" b="-0.78 -0.18" stroke="ink" strokeWidth="0.024" />
+      <Polygon points="-0.78 -0.18, -0.6 -0.06, -0.78 -0.02" fill="orange" />
+      <Line a="-0.52 -0.62" b="-0.52 -0.28" stroke="ink" strokeWidth="0.024" />
+      <Polygon points="-0.52 -0.28, -0.34 -0.16, -0.52 -0.12" fill="gold" />
+      <Line a="0.02 -0.72" b="0.02 -0.4" stroke="ink" strokeWidth="0.024" />
+      <Polygon points="0.02 -0.4, 0.2 -0.28, 0.02 -0.24" fill="blue" />
+    </Group>
+    <Group id="courier-flat">
+      <Ellipse center="-0.3 0.02" rx="0.175" ry="0.24" fill="blue" />
+      <Circle center="-0.3 0.34" r="0.115" fill="cream" />
+      <Rect center="-0.3 0.36" width="0.22" height="0.065" rx="0.02" fill="ink" />
+      <Rect center="-0.48 0.06" width="0.11" height="0.22" rx="0.025" fill="teal" />
+      <Line a="-0.38 -0.18" b="-0.52 -0.52" stroke="ink" strokeWidth="0.05" />
+      <Line a="-0.22 -0.18" b="-0.08 -0.54" stroke="ink" strokeWidth="0.05" />
+      <Line a="-0.18 0.08" b="0.06 0.16" stroke="ink" strokeWidth="0.042" />
+      <Ellipse center="0.16 0.18" rx="0.11" ry="0.155" fill="orange" />
+      <Ellipse center="0.16 0.22" rx="0.055" ry="0.08" fill="gold" />
+      <Line a="0.16 0.33" b="0.16 0.42" stroke="ink" strokeWidth="0.02" />
+      <Circle center="0.16 0.45" r="0.028" fill="teal" />
+    </Group>
+    <Group id="halftone-courier">
+      <Group fill="ink" opacity="0.52">
+        <Circle center="-0.44 0.2" r="0.006323" />
+        <Circle center="-0.4 0.2" r="0.007955" />
+        <Circle center="-0.36 0.2" r="0.009051" />
+        <Circle center="-0.32 0.2" r="0.009705" />
+        <Circle center="-0.28 0.2" r="0.009925" />
+        <Circle center="-0.24 0.2" r="0.009705" />
+        <Circle center="-0.2 0.2" r="0.009051" />
+        <Circle center="-0.16 0.2" r="0.007955" />
+        <Circle center="-0.12 0.2" r="0.006323" />
+        <Circle center="-0.44 0.16" r="0.007647" />
+        <Circle center="-0.4 0.16" r="0.009187" />
+        <Circle center="-0.36 0.16" r="0.010285" />
+        <Circle center="-0.32 0.16" r="0.01097" />
+        <Circle center="-0.28 0.16" r="0.011206" />
+        <Circle center="-0.24 0.16" r="0.01097" />
+        <Circle center="-0.2 0.16" r="0.010285" />
+        <Circle center="-0.16 0.16" r="0.009187" />
+        <Circle center="-0.12 0.16" r="0.007647" />
+        <Circle center="-0.44 0.12" r="0.008643" />
+        <Circle center="-0.4 0.12" r="0.010174" />
+        <Circle center="-0.36 0.12" r="0.011326" />
+        <Circle center="-0.32 0.12" r="0.012083" />
+        <Circle center="-0.28 0.12" r="0.012355" />
+        <Circle center="-0.24 0.12" r="0.012083" />
+        <Circle center="-0.2 0.12" r="0.011326" />
+        <Circle center="-0.16 0.12" r="0.010174" />
+        <Circle center="-0.12 0.12" r="0.008643" />
+        <Circle center="-0.44 0.08" r="0.009377" />
+        <Circle center="-0.4 0.08" r="0.010941" />
+        <Circle center="-0.36 0.08" r="0.012184" />
+        <Circle center="-0.32 0.08" r="0.013065" />
+        <Circle center="-0.28 0.08" r="0.013406" />
+        <Circle center="-0.24 0.08" r="0.013065" />
+        <Circle center="-0.2 0.08" r="0.012184" />
+        <Circle center="-0.16 0.08" r="0.010941" />
+        <Circle center="-0.12 0.08" r="0.009377" />
+        <Circle center="-0.44 0.04" r="0.00987" />
+        <Circle center="-0.4 0.04" r="0.011478" />
+        <Circle center="-0.36 0.04" r="0.012829" />
+        <Circle center="-0.32 0.04" r="0.013895" />
+        <Circle center="-0.28 0.04" r="0.01438" />
+        <Circle center="-0.24 0.04" r="0.013895" />
+        <Circle center="-0.2 0.04" r="0.012829" />
+        <Circle center="-0.16 0.04" r="0.011478" />
+        <Circle center="-0.12 0.04" r="0.00987" />
+        <Circle center="-0.44 0" r="0.010118" />
+        <Circle center="-0.4 0" r="0.011759" />
+        <Circle center="-0.36 0" r="0.013189" />
+        <Circle center="-0.32 0" r="0.014452" />
+        <Circle center="-0.28 0" r="0.015293" />
+        <Circle center="-0.24 0" r="0.014452" />
+        <Circle center="-0.2 0" r="0.013189" />
+        <Circle center="-0.16 0" r="0.011759" />
+        <Circle center="-0.12 0" r="0.010118" />
+        <Circle center="-0.44 -0.04" r="0.010118" />
+        <Circle center="-0.4 -0.04" r="0.011759" />
+        <Circle center="-0.36 -0.04" r="0.013189" />
+        <Circle center="-0.32 -0.04" r="0.014452" />
+        <Circle center="-0.28 -0.04" r="0.015293" />
+        <Circle center="-0.24 -0.04" r="0.014452" />
+        <Circle center="-0.2 -0.04" r="0.013189" />
+        <Circle center="-0.16 -0.04" r="0.011759" />
+        <Circle center="-0.12 -0.04" r="0.010118" />
+        <Circle center="-0.44 -0.08" r="0.00987" />
+        <Circle center="-0.4 -0.08" r="0.011478" />
+        <Circle center="-0.36 -0.08" r="0.012829" />
+        <Circle center="-0.32 -0.08" r="0.013895" />
+        <Circle center="-0.28 -0.08" r="0.01438" />
+        <Circle center="-0.24 -0.08" r="0.013895" />
+        <Circle center="-0.2 -0.08" r="0.012829" />
+        <Circle center="-0.16 -0.08" r="0.011478" />
+        <Circle center="-0.12 -0.08" r="0.00987" />
+        <Circle center="-0.44 -0.12" r="0.009377" />
+        <Circle center="-0.4 -0.12" r="0.010941" />
+        <Circle center="-0.36 -0.12" r="0.012184" />
+        <Circle center="-0.32 -0.12" r="0.013065" />
+        <Circle center="-0.28 -0.12" r="0.013406" />
+        <Circle center="-0.24 -0.12" r="0.013065" />
+        <Circle center="-0.2 -0.12" r="0.012184" />
+        <Circle center="-0.16 -0.12" r="0.010941" />
+        <Circle center="-0.12 -0.12" r="0.009377" />
+        <Circle center="-0.44 -0.16" r="0.008643" />
+        <Circle center="-0.4 -0.16" r="0.010174" />
+        <Circle center="-0.36 -0.16" r="0.011326" />
+        <Circle center="-0.32 -0.16" r="0.012083" />
+        <Circle center="-0.28 -0.16" r="0.012355" />
+        <Circle center="-0.24 -0.16" r="0.012083" />
+        <Circle center="-0.2 -0.16" r="0.011326" />
+        <Circle center="-0.16 -0.16" r="0.010174" />
+        <Circle center="-0.12 -0.16" r="0.008643" />
+        <Circle center="-0.44 -0.2" r="0.007647" />
+        <Circle center="-0.4 -0.2" r="0.009187" />
+        <Circle center="-0.36 -0.2" r="0.010285" />
+        <Circle center="-0.32 -0.2" r="0.01097" />
+        <Circle center="-0.28 -0.2" r="0.011206" />
+        <Circle center="-0.24 -0.2" r="0.01097" />
+        <Circle center="-0.2 -0.2" r="0.010285" />
+        <Circle center="-0.16 -0.2" r="0.009187" />
+        <Circle center="-0.12 -0.2" r="0.007647" />
+        <Circle center="-0.44 -0.24" r="0.006323" />
+        <Circle center="-0.4 -0.24" r="0.007955" />
+        <Circle center="-0.36 -0.24" r="0.009051" />
+        <Circle center="-0.32 -0.24" r="0.009705" />
+        <Circle center="-0.28 -0.24" r="0.009925" />
+        <Circle center="-0.24 -0.24" r="0.009705" />
+        <Circle center="-0.2 -0.24" r="0.009051" />
+        <Circle center="-0.16 -0.24" r="0.007955" />
+        <Circle center="-0.12 -0.24" r="0.006323" />
+      </Group>
+    </Group>
+    <Group id="contours">
+      <Rect center="0.48 -0.08" width="1.25" height="0.95" rx="0.07" fill="none" stroke="ink" strokeWidth="0.038" />
+      <Rect center="0.38 0.42" width="0.78" height="0.32" rx="0.045" fill="none" stroke="ink" strokeWidth="0.032" />
+      <Rect center="0.22 -0.05" width="0.48" height="0.46" rx="0.035" fill="none" stroke="ink" strokeWidth="0.026" />
+      <Ellipse center="-0.3 0.02" rx="0.175" ry="0.24" fill="none" stroke="ink" strokeWidth="0.034" />
+      <Circle center="-0.3 0.34" r="0.115" fill="none" stroke="ink" strokeWidth="0.03" />
+      <Ellipse center="0.16 0.18" rx="0.11" ry="0.155" fill="none" stroke="ink" strokeWidth="0.03" />
+      <Polygon points="0.58 0.95, 0.86 0.84, 0.58 0.76" fill="none" stroke="ink" strokeWidth="0.022" />
+      <Polygon points="0.58 0.95, 0.32 0.88, 0.58 0.82" fill="none" stroke="ink" strokeWidth="0.022" />
+      <Polygon points="-0.78 -0.18, -0.6 -0.06, -0.78 -0.02" fill="none" stroke="ink" strokeWidth="0.02" />
+      <Polygon points="-0.52 -0.28, -0.34 -0.16, -0.52 -0.12" fill="none" stroke="ink" strokeWidth="0.02" />
+      <Polygon points="0.02 -0.4, 0.2 -0.28, 0.02 -0.24" fill="none" stroke="ink" strokeWidth="0.02" />
+      <Rect center="-0.48 0.06" width="0.11" height="0.22" rx="0.025" fill="none" stroke="ink" strokeWidth="0.02" />
+    </Group>
+    <Group id="registration-offset" opacity="0.4">
+      <Rect center="0.24 -0.035" width="0.48" height="0.46" rx="0.035" fill="none" stroke="rust" strokeWidth="0.016" />
+    </Group>
+    <Group id="caption-panel">
+      <Rect center="0.52 -0.78" width="0.78" height="0.24" rx="0.025" fill="ink" />
+      <Rect center="0.52 -0.78" width="0.73" height="0.19" rx="0.018" fill="cream" />
+      <Text at="0.52 -0.73" content="SEED IN" fontSize="0.075" fontFamily="sans-serif" fontWeight="700" anchor="middle" fill="ink" />
+      <Text at="0.52 -0.84" content="ROUTE 07" fontSize="0.055" fontFamily="sans-serif" fontWeight="700" anchor="middle" fill="orange" />
+    </Group>
+  </Root>
+</Document>

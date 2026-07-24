@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-16fb3181ee9047a4cc7cb6ef7da9a77c",
+  "planSha256": "2699fee3ad2900c0c076221f5f757f0d73f92b7381616903b23e401d0a517baa",
+  "blindReportSha256": "fe97303eb2086eae208a00a00920672b07f6c77b54065ee21f42ad73ee7bd6ef",
+  "canonicalPlanSha256": "e19ed3f03eddda41d124468aaef4020342413b1a2459062f8423ac591a87e4b1",
+  "canonicalBlindReportSha256": "83aa3b7c96fdfcca5df62df0d33bb0f80359c1761d5ef2b335d6392402a4b1dd",
+  "elementChecks": [
+    {
+      "id": "sky-ground",
+      "recognized": true,
+      "confidence": 0.55,
+      "evidence": "The report places an arc 'floating in the sky' and the character 'stands in a wide bent-knee stance'; a minimal sky/ground context is read."
+    },
+    {
+      "id": "field-station",
+      "recognized": true,
+      "confidence": 0.6,
+      "evidence": "Read as 'a freestanding instrument on a pole... small brown box with a colored-dot screen and side knob, set on short feet'; defect notes the stacked dials' combined function is not legible."
+    },
+    {
+      "id": "weather-vane",
+      "recognized": true,
+      "confidence": 0.55,
+      "evidence": "Read as 'a red twin-arrow horizontal bar on a yellow pivot' - directional arrows closer to a vane than the baseline's flags, but never named as a wind instrument."
+    },
+    {
+      "id": "seed-courier",
+      "recognized": true,
+      "confidence": 0.9,
+      "evidence": "Primary subject fully articulated: green uniform, rounded cap, 'round peach head, oversized cartoon eyes, rosy cheeks, and a smile'."
+    },
+    {
+      "id": "seed-pod",
+      "recognized": false,
+      "confidence": 0.35,
+      "evidence": "Read as 'a round orange-brown object'; defect: 'no distinguishing features... reads as ball, loaf, or root vegetable interchangeably'. No seed identity."
+    },
+    {
+      "id": "courier-face",
+      "recognized": true,
+      "confidence": 0.85,
+      "evidence": "Eyes, cheeks, and smile are individually itemized; the face anchors the blind focal point."
+    }
+  ],
+  "relationshipChecks": [
+    {
+      "id": "carries-pod",
+      "visible": true,
+      "confidence": 0.8,
+      "evidence": "Viewer 'holding/cradling' at 0.8: 'nestled under the character's upper arm with a white-gloved hand cupped beneath it' - the grip junction is explicit."
+    },
+    {
+      "id": "reads-vane",
+      "visible": true,
+      "confidence": 0.55,
+      "evidence": "Viewer 'reaching toward / touching' at 0.55: 'fingers pinched near it, but contact is not unambiguous'."
+    },
+    {
+      "id": "vane-on-station",
+      "visible": true,
+      "confidence": 0.8,
+      "evidence": "Viewer relationship 'mounted on / connected via pole' at 0.8: 'a vertical rod runs from the yellow pivot down to the box'."
+    },
+    {
+      "id": "courier-at-station",
+      "visible": true,
+      "confidence": 0.7,
+      "evidence": "The character stands beside the instrument and reaches to its pivot."
+    },
+    {
+      "id": "face-on-courier",
+      "visible": true,
+      "confidence": 0.85,
+      "evidence": "The itemized face sits on the character's head and is the reported focal point."
+    }
+  ],
+  "focalMatched": true,
+  "focalConfidence": 0.8,
+  "conceptMatched": false,
+  "conceptConfidence": 0.5,
+  "notes": "The blind focal is 'the character's head/face' - squarely the committed seed-courier. The carry junction improved decisively over the sibling reading (cupped hand vs no visible grip). The concept still fails on evidence identity: the pod remains 'ball, loaf, or root vegetable' and the vane an unnamed dial, and a new defect appears (a disconnected motion arc floating in the sky). Interaction confidence with the vane dropped to 0.55."
+}

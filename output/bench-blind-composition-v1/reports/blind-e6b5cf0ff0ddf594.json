@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-e6b5cf0ff0ddf594",
+  "primarySubject": "A stylized upright golden-and-gray mechanical instrument with a circular dial and a tall arrow-tipped mast.",
+  "secondarySubjects": [
+    "Two large brown oval, wheel- or wing-like forms flanking the base",
+    "A pale irregular shape behind the main object",
+    "A dark oval ground shadow"
+  ],
+  "action": "The instrument stands centered between the two large brown forms, with its top arrow pointing right.",
+  "relationships": [
+    {
+      "from": "upright instrument",
+      "to": "brown oval forms",
+      "type": "positioned between and overlapping",
+      "confidence": 0.96,
+      "evidence": "The golden body and lower support are centered over the inner edges of both brown forms."
+    },
+    {
+      "from": "arrow-tipped mast",
+      "to": "upright instrument",
+      "type": "mounted above",
+      "confidence": 0.99,
+      "evidence": "A gray vertical post rises directly from the instrument body to a horizontal right-pointing arrow."
+    },
+    {
+      "from": "pale irregular shape",
+      "to": "upright instrument",
+      "type": "partially behind",
+      "confidence": 0.93,
+      "evidence": "The pale shape is visibly occluded by the brown forms and central body."
+    },
+    {
+      "from": "entire assembly",
+      "to": "dark oval shadow",
+      "type": "resting on",
+      "confidence": 0.9,
+      "evidence": "The large dark ellipse sits beneath all major forms."
+    }
+  ],
+  "focalPoint": "The central dial and the arrow-tipped mast above it.",
+  "silhouetteCoherence": 3,
+  "sceneCoherence": 2,
+  "recognizabilityConfidence": 0.43,
+  "visibleDefects": [
+    "The overall object identity is ambiguous because the brown side forms and pale rear shape do not resolve into a clearly unified subject.",
+    "Several overlaps around the lower center make supports and attachments difficult to separate.",
+    "At thumbnail size, the small dial, plus-like symbols, and thin internal lines lose clarity.",
+    "The pale rear shape reads as an indistinct, partially hidden mass rather than a clear secondary subject."
+  ],
+  "oneSentenceReading": "A whimsical, gauge-faced mechanical contraption stands on a dark oval base between two large brown wheel- or wing-like shapes, topped by a right-pointing arrow."
+}

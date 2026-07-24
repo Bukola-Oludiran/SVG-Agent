@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "jobId": "skillopt-steampunk-train-1",
+  "evidenceId": "blind-ce8fe911663828283d3d090ab041a884",
+  "candidateSkillSha256": "d4f197e5614b4b7c5946fa24c7787a5cd9d0d9e5dc732fcbac0956f07d314df9",
+  "canonicalPlanSha256": "1a1c817caad0c1e610d08c919515a7f415a56b4f1b37facf3e4b450acadfdc70",
+  "baseDocumentSha256": "5ef99128af39c1a2e36164bdac142d92bb32605ba0a794b5c644b13d5de7c466",
+  "finalDocumentSha256": "3e88659b3ef192fe3880daf7cba819aad444ea8bf93876ff43ae5b988a2652ed",
+  "finalSvgSha256": "0acbad32e053c5e454609c2df13dbff051f3403c8eff66113e32ceb7d8096f17",
+  "manifestSha256": "1829c3ca568e1be4bf88b4641f879f310cebe6b1845546a887a61aa8df3f6b91",
+  "viewerPromptSha256": "d03bb536d37623d70a176cf681e729247a34dacfd69b5a380bd2ddb6fa595bf8",
+  "images": [
+    {
+      "filename": "frame-primary.png",
+      "sha256": "b5ce78a48bf991d8968c366c33fa02247e5cb85858997749d60870817667d8d0"
+    },
+    {
+      "filename": "frame-thumbnail.png",
+      "sha256": "7450ea4fb07ccccaec1d17ee016ac733ab2637cf9bd5d893a89673293bb17eec"
+    }
+  ],
+  "liveRollout": true,
+  "authority": "quarantined-evidence-only"
+}

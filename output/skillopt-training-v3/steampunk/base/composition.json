@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "registerId": "steampunk",
+  "concept": "A portable brass-and-glass wind-powered field station that catalogs seeds, weather, and migratory routes as one working instrument.",
+  "focalElementId": "station-body",
+  "action": "Wind turns the vane, driving clockwork that feeds the seed chamber and three instrument readouts.",
+  "viewpoint": "three-quarter",
+  "readingPath": [
+    "vane",
+    "station-body",
+    "seed-chamber",
+    "readouts",
+    "drive-gear"
+  ],
+  "negativeSpace": "Open sky margin around the upper vane and slight ground clearance under the base so the instrument reads as a freestanding portable unit.",
+  "signatureMove": "A brass-and-glass instrument exposes one plausible steam or clockwork path and frames it with restrained Victorian craft.",
+  "elements": [
+    {
+      "id": "base-plinth",
+      "label": "Iron base plinth",
+      "role": "context",
+      "layer": "background",
+      "purpose": "Grounds the portable station and anchors the upright case."
+    },
+    {
+      "id": "station-body",
+      "label": "Brass station housing",
+      "role": "focal",
+      "layer": "middle",
+      "purpose": "Main case that unifies vane, chamber, mechanism, and readouts into one instrument."
+    },
+    {
+      "id": "drive-gear",
+      "label": "Clockwork drive gear",
+      "role": "evidence",
+      "layer": "middle",
+      "purpose": "Visible functional gear linking vane shaft energy into the instrument."
+    },
+    {
+      "id": "steam-pipe",
+      "label": "Copper steam pipe",
+      "role": "evidence",
+      "layer": "middle",
+      "purpose": "Exposes the energy path from base boiler niche toward the mechanism."
+    },
+    {
+      "id": "seed-chamber",
+      "label": "Glass seed chamber",
+      "role": "supporting",
+      "layer": "foreground",
+      "purpose": "Holds and displays cataloged seeds behind a meniscus glass dome."
+    },
+    {
+      "id": "vane",
+      "label": "Wind vane",
+      "role": "supporting",
+      "layer": "foreground",
+      "purpose": "Captures wind direction and power for the station drive."
+    },
+    {
+      "id": "readouts",
+      "label": "Triple gauge cluster",
+      "role": "supporting",
+      "layer": "foreground",
+      "purpose": "Three pressure/route/weather dials the courier reads in the field."
+    },
+    {
+      "id": "leather-strap",
+      "label": "Leather carry strap",
+      "role": "ornament",
+      "layer": "foreground",
+      "purpose": "Signals portability with worn field kit craft, subordinate to controls."
+    },
+    {
+      "id": "paper-label",
+      "label": "Paper data plate",
+      "role": "evidence",
+      "layer": "foreground",
+      "purpose": "Small field plate marking chamber contents without naming the style."
+    }
+  ],
+  "relationships": [
+    {
+      "id": "vane-drives-gear",
+      "from": "vane",
+      "to": "drive-gear",
+      "type": "attached-to",
+      "description": "Vane shaft drops into the exposed gear so wind energy visibly enters the clockwork."
+    },
+    {
+      "id": "gear-in-body",
+      "from": "drive-gear",
+      "to": "station-body",
+      "type": "emerges-from",
+      "description": "Drive gear sits in an open body bay, not a floating decoration."
+    },
+    {
+      "id": "pipe-feeds-body",
+      "from": "steam-pipe",
+      "to": "station-body",
+      "type": "attached-to",
+      "description": "Pipe junctions into the housing as the steam/energy path."
+    },
+    {
+      "id": "chamber-on-body",
+      "from": "seed-chamber",
+      "to": "station-body",
+      "type": "attached-to",
+      "description": "Glass seed chamber is mounted on the upper front of the brass case."
+    },
+    {
+      "id": "readouts-on-body",
+      "from": "readouts",
+      "to": "station-body",
+      "type": "attached-to",
+      "description": "Three gauges sit on the front face as operable controls/readouts."
+    },
+    {
+      "id": "body-on-base",
+      "from": "station-body",
+      "to": "base-plinth",
+      "type": "supports",
+      "description": "Housing rests on the iron plinth as a stable field instrument."
+    },
+    {
+      "id": "strap-holds-body",
+      "from": "leather-strap",
+      "to": "station-body",
+      "type": "holds",
+      "description": "Strap loops through side lugs on the case for portability."
+    },
+    {
+      "id": "label-marks-chamber",
+      "from": "paper-label",
+      "to": "seed-chamber",
+      "type": "measures",
+      "description": "Small plate sits at the chamber rim to catalog contents."
+    }
+  ]
+}

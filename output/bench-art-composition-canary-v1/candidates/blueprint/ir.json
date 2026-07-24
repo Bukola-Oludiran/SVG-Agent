@@ -1,0 +1,2817 @@
+{
+  "size": 512,
+  "background": {
+    "kind": "hex",
+    "value": "#0b1f3a"
+  },
+  "palette": {
+    "paper": {
+      "kind": "hex",
+      "value": "#0b1f3a"
+    },
+    "ink": {
+      "kind": "hex",
+      "value": "#c8e7ff"
+    },
+    "dim": {
+      "kind": "hex",
+      "value": "#6fa8d8"
+    },
+    "accent": {
+      "kind": "hex",
+      "value": "#ffffff"
+    },
+    "hatch": {
+      "kind": "hex",
+      "value": "#4a8ab8"
+    },
+    "hidden": {
+      "kind": "hex",
+      "value": "#3d6f9a"
+    },
+    "frame": {
+      "kind": "hex",
+      "value": "#1a3a5c"
+    }
+  },
+  "rasterAssets": [],
+  "root": {
+    "kind": "group",
+    "children": [
+      {
+        "id": "title-block",
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "frame"
+              },
+              "strokeWidth": 0.012
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": 0
+            },
+            "width": 1.92,
+            "height": 1.92
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.004
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": 0
+            },
+            "width": 1.84,
+            "height": 1.84
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.92,
+              "y": 0.8
+            },
+            "b": {
+              "x": -0.88,
+              "y": 0.8
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.92,
+              "y": 0.6
+            },
+            "b": {
+              "x": -0.88,
+              "y": 0.6
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.92,
+              "y": 0.4
+            },
+            "b": {
+              "x": -0.88,
+              "y": 0.4
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.92,
+              "y": 0.2
+            },
+            "b": {
+              "x": -0.88,
+              "y": 0.2
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.92,
+              "y": 0
+            },
+            "b": {
+              "x": -0.88,
+              "y": 0
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.92,
+              "y": -0.2
+            },
+            "b": {
+              "x": -0.88,
+              "y": -0.2
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.92,
+              "y": -0.4
+            },
+            "b": {
+              "x": -0.88,
+              "y": -0.4
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.92,
+              "y": -0.6
+            },
+            "b": {
+              "x": -0.88,
+              "y": -0.6
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.88,
+              "y": 0.8
+            },
+            "b": {
+              "x": 0.92,
+              "y": 0.8
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.88,
+              "y": 0.6
+            },
+            "b": {
+              "x": 0.92,
+              "y": 0.6
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.88,
+              "y": 0.4
+            },
+            "b": {
+              "x": 0.92,
+              "y": 0.4
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.88,
+              "y": 0.2
+            },
+            "b": {
+              "x": 0.92,
+              "y": 0.2
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.88,
+              "y": 0
+            },
+            "b": {
+              "x": 0.92,
+              "y": 0
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.88,
+              "y": -0.2
+            },
+            "b": {
+              "x": 0.92,
+              "y": -0.2
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.88,
+              "y": -0.4
+            },
+            "b": {
+              "x": 0.92,
+              "y": -0.4
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.88,
+              "y": -0.6
+            },
+            "b": {
+              "x": 0.92,
+              "y": -0.6
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.006
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.58,
+              "y": -0.78
+            },
+            "width": 0.58,
+            "height": 0.22
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.29,
+              "y": -0.72
+            },
+            "b": {
+              "x": 0.87,
+              "y": -0.72
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "accent"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": 0.58,
+              "y": -0.68
+            },
+            "content": "SEED COURIER",
+            "fontSize": 0.042,
+            "fontFamily": "monospace",
+            "fontWeight": 700,
+            "anchor": "middle"
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "ink"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": 0.58,
+              "y": -0.76
+            },
+            "content": "FIELD STATION — ELEVATION",
+            "fontSize": 0.028,
+            "fontFamily": "monospace",
+            "anchor": "middle"
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "dim"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": 0.58,
+              "y": -0.84
+            },
+            "content": "SCALE 1:20  ·  SHEET 01",
+            "fontSize": 0.024,
+            "fontFamily": "monospace",
+            "anchor": "middle"
+          }
+        ]
+      },
+      {
+        "id": "station-body",
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.014
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": -0.22
+            },
+            "width": 0.56,
+            "height": 0.08
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.016
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": 0.02
+            },
+            "width": 0.42,
+            "height": 0.48,
+            "rx": 0.02
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.012
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": 0.32
+            },
+            "width": 0.14,
+            "height": 0.12
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.014
+            },
+            "kind": "line",
+            "a": {
+              "x": 0,
+              "y": 0.38
+            },
+            "b": {
+              "x": 0,
+              "y": 0.58
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.004
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.21,
+              "y": -0.08
+            },
+            "b": {
+              "x": 0.21,
+              "y": -0.08
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.004
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.21,
+              "y": 0.14
+            },
+            "b": {
+              "x": 0.21,
+              "y": 0.14
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.005
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.12,
+              "y": 0.04
+            },
+            "width": 0.1,
+            "height": 0.14,
+            "rx": 0.01
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.006
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.2,
+              "y": -0.26
+            },
+            "r": 0.018
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.006
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.2,
+              "y": -0.26
+            },
+            "r": 0.018
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "ink"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.2,
+              "y": -0.26
+            },
+            "r": 0.006
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "ink"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.2,
+              "y": -0.26
+            },
+            "r": 0.006
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "hidden"
+              },
+              "strokeWidth": 0.004,
+              "strokeDasharray": [
+                0.02,
+                0.015
+              ]
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.08,
+              "y": 0.26
+            },
+            "b": {
+              "x": -0.08,
+              "y": 0.38
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "hidden"
+              },
+              "strokeWidth": 0.004,
+              "strokeDasharray": [
+                0.02,
+                0.015
+              ]
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.08,
+              "y": 0.26
+            },
+            "b": {
+              "x": 0.08,
+              "y": 0.38
+            }
+          }
+        ]
+      },
+      {
+        "id": "section-cut",
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "accent"
+              },
+              "strokeWidth": 0.006
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.38,
+              "y": -0.18
+            },
+            "b": {
+              "x": -0.38,
+              "y": 0.12
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "accent"
+              }
+            },
+            "kind": "polygon",
+            "points": [
+              {
+                "x": -0.38,
+                "y": 0.12
+              },
+              {
+                "x": -0.42,
+                "y": 0.06
+              },
+              {
+                "x": -0.34,
+                "y": 0.06
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "accent"
+              }
+            },
+            "kind": "polygon",
+            "points": [
+              {
+                "x": -0.38,
+                "y": -0.18
+              },
+              {
+                "x": -0.42,
+                "y": -0.12
+              },
+              {
+                "x": -0.34,
+                "y": -0.12
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "accent"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": -0.48,
+              "y": 0
+            },
+            "content": "A",
+            "fontSize": 0.045,
+            "fontFamily": "monospace",
+            "fontWeight": 700,
+            "anchor": "middle"
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "accent"
+              },
+              "strokeWidth": 0.006
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.38,
+              "y": -0.18
+            },
+            "b": {
+              "x": 0.38,
+              "y": 0.12
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "accent"
+              }
+            },
+            "kind": "polygon",
+            "points": [
+              {
+                "x": 0.38,
+                "y": 0.12
+              },
+              {
+                "x": 0.34,
+                "y": 0.06
+              },
+              {
+                "x": 0.42,
+                "y": 0.06
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "accent"
+              }
+            },
+            "kind": "polygon",
+            "points": [
+              {
+                "x": 0.38,
+                "y": -0.18
+              },
+              {
+                "x": 0.34,
+                "y": -0.12
+              },
+              {
+                "x": 0.42,
+                "y": -0.12
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "accent"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": 0.48,
+              "y": 0
+            },
+            "content": "A",
+            "fontSize": 0.045,
+            "fontFamily": "monospace",
+            "fontWeight": 700,
+            "anchor": "middle"
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "hatch"
+              },
+              "strokeWidth": 0.0035
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.18,
+              "y": -0.18
+            },
+            "b": {
+              "x": -0.06,
+              "y": -0.06
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "hatch"
+              },
+              "strokeWidth": 0.0035
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.12,
+              "y": -0.18
+            },
+            "b": {
+              "x": 0,
+              "y": -0.06
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "hatch"
+              },
+              "strokeWidth": 0.0035
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.06,
+              "y": -0.18
+            },
+            "b": {
+              "x": 0.06,
+              "y": -0.06
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "hatch"
+              },
+              "strokeWidth": 0.0035
+            },
+            "kind": "line",
+            "a": {
+              "x": 0,
+              "y": -0.18
+            },
+            "b": {
+              "x": 0.12,
+              "y": -0.06
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "hatch"
+              },
+              "strokeWidth": 0.0035
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.06,
+              "y": -0.18
+            },
+            "b": {
+              "x": 0.18,
+              "y": -0.06
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "hatch"
+              },
+              "strokeWidth": 0.0035
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.18,
+              "y": -0.12
+            },
+            "b": {
+              "x": -0.02,
+              "y": 0.04
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "hatch"
+              },
+              "strokeWidth": 0.0035
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.18,
+              "y": -0.06
+            },
+            "b": {
+              "x": 0.04,
+              "y": 0.04
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "hatch"
+              },
+              "strokeWidth": 0.0035
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.14,
+              "y": -0.18
+            },
+            "b": {
+              "x": 0.02,
+              "y": -0.02
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "hatch"
+              },
+              "strokeWidth": 0.0035
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.1,
+              "y": -0.18
+            },
+            "b": {
+              "x": 0.18,
+              "y": -0.1
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "hatch"
+              },
+              "strokeWidth": 0.0035
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.18,
+              "y": 0
+            },
+            "b": {
+              "x": -0.08,
+              "y": 0.1
+            }
+          }
+        ],
+        "opacity": 1
+      },
+      {
+        "id": "seed-chamber",
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "accent"
+              },
+              "strokeWidth": 0.008
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": -0.06
+            },
+            "width": 0.3,
+            "height": 0.2,
+            "rx": 0.015
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.005
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.14,
+              "y": -0.1
+            },
+            "b": {
+              "x": 0.14,
+              "y": -0.1
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.005
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.14,
+              "y": -0.02
+            },
+            "b": {
+              "x": 0.14,
+              "y": -0.02
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.08,
+              "y": -0.1
+            },
+            "width": 0.04,
+            "height": 0.025
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": -0.1
+            },
+            "width": 0.04,
+            "height": 0.025
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.08,
+              "y": -0.1
+            },
+            "width": 0.04,
+            "height": 0.025
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.08,
+              "y": -0.02
+            },
+            "width": 0.04,
+            "height": 0.025
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": -0.02
+            },
+            "width": 0.04,
+            "height": 0.025
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.08,
+              "y": -0.02
+            },
+            "width": 0.04,
+            "height": 0.025
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.006
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0,
+              "y": 0.06
+            },
+            "r": 0.025
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.018,
+              "y": 0.06
+            },
+            "b": {
+              "x": 0.018,
+              "y": 0.06
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "line",
+            "a": {
+              "x": 0,
+              "y": 0.042
+            },
+            "b": {
+              "x": 0,
+              "y": 0.078
+            }
+          }
+        ]
+      },
+      {
+        "id": "rotor-hub",
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.014
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0,
+              "y": 0.62
+            },
+            "r": 0.09
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.008
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0,
+              "y": 0.62
+            },
+            "r": 0.035
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.01
+            },
+            "kind": "line",
+            "a": {
+              "x": 0,
+              "y": 0.71
+            },
+            "b": {
+              "x": 0,
+              "y": 0.78
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.01
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.08,
+              "y": 0.57
+            },
+            "b": {
+              "x": -0.14,
+              "y": 0.52
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.01
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.08,
+              "y": 0.57
+            },
+            "b": {
+              "x": 0.14,
+              "y": 0.52
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.04,
+              "y": 0.64
+            },
+            "r": 0.008
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.04,
+              "y": 0.64
+            },
+            "r": 0.008
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0,
+              "y": 0.58
+            },
+            "r": 0.008
+          }
+        ],
+        "transform": {
+          "translate": {
+            "x": 0,
+            "y": 0.01
+          }
+        }
+      },
+      {
+        "id": "directional-vane",
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.012
+            },
+            "kind": "polygon",
+            "points": [
+              {
+                "x": 0.02,
+                "y": 0.5
+              },
+              {
+                "x": 0.28,
+                "y": 0.54
+              },
+              {
+                "x": 0.28,
+                "y": 0.46
+              },
+              {
+                "x": 0.02,
+                "y": 0.5
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.01
+            },
+            "kind": "polygon",
+            "points": [
+              {
+                "x": 0.28,
+                "y": 0.54
+              },
+              {
+                "x": 0.36,
+                "y": 0.5
+              },
+              {
+                "x": 0.28,
+                "y": 0.46
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.008
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.1,
+              "y": 0.5
+            },
+            "width": 0.12,
+            "height": 0.04
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "accent"
+              },
+              "strokeWidth": 0.007
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0,
+              "y": 0.5
+            },
+            "r": 0.022
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "ink"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0,
+              "y": 0.5
+            },
+            "r": 0.008
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.004
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.4,
+              "y": 0.5
+            },
+            "b": {
+              "x": 0.55,
+              "y": 0.5
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "dim"
+              }
+            },
+            "kind": "polygon",
+            "points": [
+              {
+                "x": 0.55,
+                "y": 0.5
+              },
+              {
+                "x": 0.5,
+                "y": 0.53
+              },
+              {
+                "x": 0.5,
+                "y": 0.47
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "dim"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": 0.48,
+              "y": 0.58
+            },
+            "content": "WIND",
+            "fontSize": 0.028,
+            "fontFamily": "monospace",
+            "anchor": "middle"
+          }
+        ],
+        "transform": {
+          "translate": {
+            "x": 0.02,
+            "y": 0
+          }
+        }
+      },
+      {
+        "id": "field-markers",
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.004
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.72,
+              "y": -0.42
+            },
+            "b": {
+              "x": 0.72,
+              "y": -0.42
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.01
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.48,
+              "y": -0.42
+            },
+            "b": {
+              "x": -0.48,
+              "y": -0.22
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.008
+            },
+            "kind": "polygon",
+            "points": [
+              {
+                "x": -0.48,
+                "y": -0.22
+              },
+              {
+                "x": -0.54,
+                "y": -0.3
+              },
+              {
+                "x": -0.42,
+                "y": -0.3
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "accent"
+              },
+              "strokeWidth": 0.005
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.48,
+              "y": -0.22
+            },
+            "r": 0.02
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "accent"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": -0.48,
+              "y": -0.48
+            },
+            "content": "M1",
+            "fontSize": 0.032,
+            "fontFamily": "monospace",
+            "fontWeight": 700,
+            "anchor": "middle"
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.01
+            },
+            "kind": "line",
+            "a": {
+              "x": 0,
+              "y": -0.42
+            },
+            "b": {
+              "x": 0,
+              "y": -0.18
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.008
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": -0.14
+            },
+            "width": 0.08,
+            "height": 0.06
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.025,
+              "y": -0.14
+            },
+            "b": {
+              "x": 0.025,
+              "y": -0.14
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "line",
+            "a": {
+              "x": 0,
+              "y": -0.165
+            },
+            "b": {
+              "x": 0,
+              "y": -0.115
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "accent"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": 0,
+              "y": -0.48
+            },
+            "content": "M2",
+            "fontSize": 0.032,
+            "fontFamily": "monospace",
+            "fontWeight": 700,
+            "anchor": "middle"
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.01
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.48,
+              "y": -0.42
+            },
+            "b": {
+              "x": 0.48,
+              "y": -0.22
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.008
+            },
+            "kind": "polygon",
+            "points": [
+              {
+                "x": 0.48,
+                "y": -0.22
+              },
+              {
+                "x": 0.42,
+                "y": -0.16
+              },
+              {
+                "x": 0.54,
+                "y": -0.16
+              },
+              {
+                "x": 0.48,
+                "y": -0.22
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.004
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.48,
+              "y": -0.28
+            },
+            "r": 0.015
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "accent"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": 0.48,
+              "y": -0.48
+            },
+            "content": "M3",
+            "fontSize": 0.032,
+            "fontFamily": "monospace",
+            "fontWeight": 700,
+            "anchor": "middle"
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.48,
+              "y": -0.55
+            },
+            "b": {
+              "x": 0,
+              "y": -0.55
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.48,
+              "y": -0.53
+            },
+            "b": {
+              "x": -0.48,
+              "y": -0.57
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "line",
+            "a": {
+              "x": 0,
+              "y": -0.53
+            },
+            "b": {
+              "x": 0,
+              "y": -0.57
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "dim"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": -0.24,
+              "y": -0.6
+            },
+            "content": "1200",
+            "fontSize": 0.026,
+            "fontFamily": "monospace",
+            "anchor": "middle"
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "line",
+            "a": {
+              "x": 0,
+              "y": -0.55
+            },
+            "b": {
+              "x": 0.48,
+              "y": -0.55
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.48,
+              "y": -0.53
+            },
+            "b": {
+              "x": 0.48,
+              "y": -0.57
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "dim"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": 0.24,
+              "y": -0.6
+            },
+            "content": "1200",
+            "fontSize": 0.026,
+            "fontFamily": "monospace",
+            "anchor": "middle"
+          }
+        ],
+        "opacity": 1,
+        "transform": {
+          "translate": {
+            "x": 0,
+            "y": -0.02
+          }
+        }
+      },
+      {
+        "id": "dimension-system",
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.004
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.62,
+              "y": -0.26
+            },
+            "b": {
+              "x": -0.62,
+              "y": 0.71
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.66,
+              "y": -0.26
+            },
+            "b": {
+              "x": -0.58,
+              "y": -0.26
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.66,
+              "y": 0.71
+            },
+            "b": {
+              "x": -0.58,
+              "y": 0.71
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.66,
+              "y": -0.26
+            },
+            "b": {
+              "x": -0.58,
+              "y": -0.22
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.66,
+              "y": 0.71
+            },
+            "b": {
+              "x": -0.58,
+              "y": 0.67
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "ink"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": -0.74,
+              "y": 0.22
+            },
+            "content": "1840",
+            "fontSize": 0.032,
+            "fontFamily": "monospace",
+            "fontWeight": 700,
+            "anchor": "middle"
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "dim"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": -0.74,
+              "y": 0.14
+            },
+            "content": "mm",
+            "fontSize": 0.022,
+            "fontFamily": "monospace",
+            "anchor": "middle"
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.004
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.21,
+              "y": 0.42
+            },
+            "b": {
+              "x": 0.21,
+              "y": 0.42
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.21,
+              "y": 0.38
+            },
+            "b": {
+              "x": -0.21,
+              "y": 0.46
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.21,
+              "y": 0.38
+            },
+            "b": {
+              "x": 0.21,
+              "y": 0.46
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "ink"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": 0,
+              "y": 0.48
+            },
+            "content": "620 mm",
+            "fontSize": 0.028,
+            "fontFamily": "monospace",
+            "anchor": "middle"
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "hatch"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.28,
+              "y": -0.16
+            },
+            "b": {
+              "x": 0.28,
+              "y": 0.04
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "hatch"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.25,
+              "y": -0.16
+            },
+            "b": {
+              "x": 0.31,
+              "y": -0.16
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "hatch"
+              },
+              "strokeWidth": 0.003
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.25,
+              "y": 0.04
+            },
+            "b": {
+              "x": 0.31,
+              "y": 0.04
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "hatch"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": 0.4,
+              "y": -0.06
+            },
+            "content": "280",
+            "fontSize": 0.024,
+            "fontFamily": "monospace",
+            "anchor": "middle"
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "accent"
+              },
+              "strokeWidth": 0.004
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.55,
+              "y": 0.28
+            },
+            "b": {
+              "x": 0.55,
+              "y": 0.1
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "accent"
+              },
+              "strokeWidth": 0.004
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.55,
+              "y": 0.1
+            },
+            "b": {
+              "x": 0.16,
+              "y": 0
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "paper"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "accent"
+              },
+              "strokeWidth": 0.006
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.55,
+              "y": 0.32
+            },
+            "r": 0.04
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "accent"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": 0.55,
+              "y": 0.32
+            },
+            "content": "1",
+            "fontSize": 0.036,
+            "fontFamily": "monospace",
+            "fontWeight": 700,
+            "anchor": "middle"
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "ink"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": 0.72,
+              "y": 0.32
+            },
+            "content": "SEED CHAMBER",
+            "fontSize": 0.026,
+            "fontFamily": "monospace",
+            "anchor": "start"
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "dim"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": 0.72,
+              "y": 0.26
+            },
+            "content": "catalog bay · M1",
+            "fontSize": 0.022,
+            "fontFamily": "monospace",
+            "anchor": "start"
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003,
+              "strokeDasharray": [
+                0.015,
+                0.01
+              ]
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.48,
+              "y": -0.22
+            },
+            "b": {
+              "x": -0.48,
+              "y": -0.08
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003,
+              "strokeDasharray": [
+                0.015,
+                0.01
+              ]
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.48,
+              "y": -0.08
+            },
+            "b": {
+              "x": -0.22,
+              "y": -0.06
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "accent"
+              },
+              "strokeWidth": 0.004
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.55,
+              "y": 0.72
+            },
+            "b": {
+              "x": 0.36,
+              "y": 0.54
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "paper"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "accent"
+              },
+              "strokeWidth": 0.006
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.55,
+              "y": 0.76
+            },
+            "r": 0.04
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "accent"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": 0.55,
+              "y": 0.76
+            },
+            "content": "2",
+            "fontSize": 0.036,
+            "fontFamily": "monospace",
+            "fontWeight": 700,
+            "anchor": "middle"
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "ink"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": 0.72,
+              "y": 0.78
+            },
+            "content": "DIR. VANE",
+            "fontSize": 0.026,
+            "fontFamily": "monospace",
+            "anchor": "start"
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "dim"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": 0.72,
+              "y": 0.72
+            },
+            "content": "weather · M2",
+            "fontSize": 0.022,
+            "fontFamily": "monospace",
+            "anchor": "start"
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003,
+              "strokeDasharray": [
+                0.015,
+                0.01
+              ]
+            },
+            "kind": "line",
+            "a": {
+              "x": 0,
+              "y": -0.14
+            },
+            "b": {
+              "x": 0.12,
+              "y": 0.12
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003,
+              "strokeDasharray": [
+                0.015,
+                0.01
+              ]
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.12,
+              "y": 0.12
+            },
+            "b": {
+              "x": 0.12,
+              "y": 0.4
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "accent"
+              },
+              "strokeWidth": 0.004
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.55,
+              "y": 0.7
+            },
+            "b": {
+              "x": -0.12,
+              "y": 0.62
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "paper"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "accent"
+              },
+              "strokeWidth": 0.006
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.55,
+              "y": 0.74
+            },
+            "r": 0.04
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "accent"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": -0.55,
+              "y": 0.74
+            },
+            "content": "3",
+            "fontSize": 0.036,
+            "fontFamily": "monospace",
+            "fontWeight": 700,
+            "anchor": "middle"
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "ink"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": -0.72,
+              "y": 0.78
+            },
+            "content": "ROTOR HUB",
+            "fontSize": 0.026,
+            "fontFamily": "monospace",
+            "anchor": "end"
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "dim"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": -0.72,
+              "y": 0.72
+            },
+            "content": "power · routes M3",
+            "fontSize": 0.022,
+            "fontFamily": "monospace",
+            "anchor": "end"
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003,
+              "strokeDasharray": [
+                0.015,
+                0.01
+              ]
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.48,
+              "y": -0.22
+            },
+            "b": {
+              "x": 0.48,
+              "y": 0.2
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.003,
+              "strokeDasharray": [
+                0.015,
+                0.01
+              ]
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.48,
+              "y": 0.2
+            },
+            "b": {
+              "x": 0.22,
+              "y": 0.28
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "dim"
+              },
+              "strokeWidth": 0.004
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.62,
+              "y": -0.78
+            },
+            "width": 0.5,
+            "height": 0.22
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "ink"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": -0.62,
+              "y": -0.7
+            },
+            "content": "MARKERS",
+            "fontSize": 0.024,
+            "fontFamily": "monospace",
+            "fontWeight": 700,
+            "anchor": "middle"
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "dim"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": -0.62,
+              "y": -0.76
+            },
+            "content": "M1 seed  M2 weather",
+            "fontSize": 0.02,
+            "fontFamily": "monospace",
+            "anchor": "middle"
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "dim"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": -0.62,
+              "y": -0.82
+            },
+            "content": "M3 migratory route",
+            "fontSize": 0.02,
+            "fontFamily": "monospace",
+            "anchor": "middle"
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "hatch"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": -0.62,
+              "y": -0.88
+            },
+            "content": "SECT. A–A chamber",
+            "fontSize": 0.02,
+            "fontFamily": "monospace",
+            "anchor": "middle"
+          }
+        ],
+        "opacity": 1
+      }
+    ]
+  }
+}

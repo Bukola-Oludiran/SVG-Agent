@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-e28487777ad1958469099e79c766c8d1",
+  "primarySubject": "A single stylized gray brushed-metal device with a boxy/urn-like body, forked feet, and a rounded top, dominated by a strong radial sunburst metal texture.",
+  "secondarySubjects": [
+    "Arched brown loop handle across the top with a small gold clasp at its apex",
+    "Circular gold-rimmed porthole/gauge on the upper right containing amber-teal fluid and dark blob marks resembling loose facial features",
+    "Cream rectangular plaque or label below the porthole with a red tab and faint horizontal ruled lines",
+    "Cluster of four unevenly sized plain gray circles (knob or rivet-like) studding the lower-center body",
+    "Forked, claw-like base feet supporting the main body"
+  ],
+  "action": "No motion or gesture is depicted; the object sits static, though the overhead handle implies it is meant to be lifted or carried.",
+  "relationships": [
+    {
+      "from": "arched handle",
+      "to": "body",
+      "type": "structural attachment",
+      "confidence": 0.9,
+      "evidence": "Handle ends visibly merge into the body's left and right upper edges."
+    },
+    {
+      "from": "porthole/gauge",
+      "to": "body",
+      "type": "embedded in",
+      "confidence": 0.85,
+      "evidence": "Gold-rimmed circle sits flush against the body's upper-right face with a small connecting stem below it."
+    },
+    {
+      "from": "plaque",
+      "to": "body",
+      "type": "affixed below porthole",
+      "confidence": 0.7,
+      "evidence": "Rectangular cream shape sits directly under the porthole, aligned to the same right-side panel."
+    },
+    {
+      "from": "circle cluster",
+      "to": "body",
+      "type": "decorative/functional studs",
+      "confidence": 0.4,
+      "evidence": "Four plain gray circles of differing size sit mid-body with no clear mechanical linkage drawn between them."
+    },
+    {
+      "from": "feet",
+      "to": "body",
+      "type": "supports",
+      "confidence": 0.75,
+      "evidence": "Lighter forked base shape sits beneath and separated from the main body by a shadow line, reading as a stand."
+    }
+  ],
+  "focalPoint": "The gold-rimmed circular porthole/gauge with warm amber-teal contents, which stands out sharply against the flat gray body via color and value contrast.",
+  "silhouetteCoherence": 4,
+  "sceneCoherence": 3,
+  "recognizabilityConfidence": 0.25,
+  "visibleDefects": [
+    "Busy radial sunburst texture across the whole body reads as noisy/muddy, especially at thumbnail size where it becomes a gray smear",
+    "The four circles on the lower body vary in size and spacing with no apparent shared logic, giving a collaged/random look",
+    "A small stray white triangular sliver appears near the top-right of the circle cluster with no clear purpose",
+    "Shadow direction under the porthole and plaque is inconsistent with the softer ambient shadowing elsewhere on the body",
+    "At 256px the porthole's internal dark marks blur into an ambiguous smudge that could misread as eyes or as generic gauge dirt"
+  ],
+  "oneSentenceReading": "A gray brushed-metal, urn- or kettle-like object with a looping brown handle, a glowing amber porthole, a small label, and a scatter of plain knobs reads as some kind of stylized mechanical or steampunk vessel, but its exact identity stays ambiguous at both sizes."
+}

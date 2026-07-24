@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "jobId": "job-44f15f5ebbbc5b15",
+  "state": "complete",
+  "evidenceId": "blind-00b40da7e82ec2844433dd256911b317",
+  "liveRollout": true,
+  "authority": "quarantined-evidence-only"
+}

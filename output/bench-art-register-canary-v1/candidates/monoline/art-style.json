@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "familyId": "printmaking-ink",
+  "registerId": "monoline",
+  "registerVersion": "1.0.0",
+  "selectionSource": "register",
+  "axes": {
+    "representation": "symbolic",
+    "depth": "flat",
+    "materiality": "clean",
+    "detail": "icon",
+    "lighting": "flat",
+    "texture": "clean"
+  },
+  "shortlist": [
+    {
+      "familyId": "printmaking-ink",
+      "registerId": "monoline",
+      "score": 17.5,
+      "evidence": [
+        "family-intent",
+        "register-intent",
+        "role:editorial-illustration"
+      ]
+    },
+    {
+      "familyId": "printmaking-ink",
+      "registerId": "pointillist-stipple",
+      "score": 5.5,
+      "evidence": [
+        "family-intent",
+        "role:editorial-illustration"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-59613412f97633d697a021ed9de59c82",
+  "primarySubject": "A tall, vertical capsule-shaped pod or device with a small digital screen on its front, reading as a stylized plant-machine hybrid figure",
+  "secondarySubjects": [
+    "symmetrical arched leaf/vine border frame",
+    "dark, wing- or propeller-like blades atop the pod",
+    "bulbous pink/tan root or bulb base with a small green sprout",
+    "thin gold thread-like lines crossing the scene, connecting small ringed circular medallions"
+  ],
+  "action": "The central figure stands upright and static at the middle of the frame; the splayed top blades suggest spinning or wing-like motion, but the overall pose is stationary and emblem-like.",
+  "relationships": [
+    {
+      "from": "pod/capsule body",
+      "to": "bulb base",
+      "type": "attached to / rests atop",
+      "confidence": 0.8,
+      "evidence": "the capsule's tapered lower end merges directly into the rounded pink-tan bulb shape below it"
+    },
+    {
+      "from": "blades",
+      "to": "pod/capsule body",
+      "type": "attached to top of",
+      "confidence": 0.75,
+      "evidence": "the blade shapes converge at a small hub sitting directly on the capsule's upper edge"
+    },
+    {
+      "from": "gold thread lines",
+      "to": "circular medallions",
+      "type": "connects",
+      "confidence": 0.5,
+      "evidence": "thin gold diagonal lines terminate at small ringed circular shapes at three separate points in the composition"
+    },
+    {
+      "from": "leaf/vine border",
+      "to": "central figure",
+      "type": "encircles / frames",
+      "confidence": 0.7,
+      "evidence": "the arched foliate border is symmetric and surrounds the central pod on left, right, top, and bottom"
+    }
+  ],
+  "focalPoint": "the small rectangular screen with a wavy-line icon on the upper front of the central pod",
+  "silhouetteCoherence": 3,
+  "sceneCoherence": 3,
+  "recognizabilityConfidence": 0.45,
+  "visibleDefects": [
+    "thin gold connecting threads nearly vanish at 256px thumbnail size",
+    "small circular medallions lose legibility and read as faint dots at thumbnail size",
+    "dark blade shapes blend partially into the dark green background, softening edge clarity",
+    "similar green tones between the border foliage and background compress contrast, making the frame harder to separate from the backdrop at small size"
+  ],
+  "oneSentenceReading": "A stylized capsule-bodied pod figure with a small screen 'face,' dark splayed blades on top, and a bulbous root base stands centered within a symmetrical leafy arched frame laced with thin gold threads and medallions."
+}

@@ -48,13 +48,14 @@ interface PiBackend {
 type Backend = { kind: 'anthropic' } | PiBackend | { kind: 'none' }
 
 function piKey(): string | undefined {
-  return process.env.PI_API_KEY || process.env.NVIDIA_API_KEY || process.env.OPENAI_API_KEY || undefined
+  return process.env.PI_API_KEY || process.env.XAI_API_KEY || process.env.NVIDIA_API_KEY || process.env.OPENAI_API_KEY || undefined
 }
 
 export function resolveBackend(): Backend {
   loadEnvLocal()
   const explicit = process.env.LLM_BACKEND?.toLowerCase()
-  const wantPi = explicit === 'pi' || explicit === 'nvidia' || explicit === 'openai'
+  const wantXai = explicit === 'xai' || explicit === 'grok'
+  const wantPi = explicit === 'pi' || explicit === 'nvidia' || explicit === 'openai' || wantXai
   const wantAnthropic = explicit === 'anthropic'
 
   if (!wantAnthropic && (wantPi || (!explicit && !process.env.ANTHROPIC_API_KEY && piKey()))) {
@@ -63,10 +64,10 @@ export function resolveBackend(): Backend {
     return {
       kind: 'pi',
       apiKey: key,
-      model: process.env.PI_MODEL ?? DEFAULT_PI_MODEL,
+      model: process.env.PI_MODEL ?? (wantXai ? 'grok-4.5' : DEFAULT_PI_MODEL),
       api: (process.env.PI_API ?? 'openai-completions') as Api,
-      provider: process.env.PI_PROVIDER ?? 'nvidia',
-      baseUrl: process.env.PI_BASE_URL ?? DEFAULT_PI_BASE_URL,
+      provider: process.env.PI_PROVIDER ?? (wantXai ? 'xai' : 'nvidia'),
+      baseUrl: process.env.PI_BASE_URL ?? (wantXai ? 'https://api.x.ai/v1' : DEFAULT_PI_BASE_URL),
       vision: process.env.PI_VISION !== '0',
     }
   }

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "familyId": "collage-counterculture",
+  "registerId": "mixed-media",
+  "registerVersion": "1.0.0",
+  "selectionSource": "register",
+  "axes": {
+    "representation": "representational",
+    "depth": "layered",
+    "materiality": "tactile",
+    "detail": "hero",
+    "lighting": "dramatic",
+    "texture": "collage"
+  },
+  "shortlist": [
+    {
+      "familyId": "collage-counterculture",
+      "registerId": "mixed-media",
+      "score": 17.5,
+      "evidence": [
+        "family-intent",
+        "register-intent",
+        "role:editorial-illustration"
+      ]
+    },
+    {
+      "familyId": "collage-counterculture",
+      "registerId": "anti-design",
+      "score": 5.5,
+      "evidence": [
+        "family-intent",
+        "role:editorial-illustration"
+      ]
+    }
+  ]
+}

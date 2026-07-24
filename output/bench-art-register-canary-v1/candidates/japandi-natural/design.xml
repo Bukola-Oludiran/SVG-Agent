@@ -1,0 +1,129 @@
+<Document size="512" background="#f0ebe1" lightAngle="118" lightIntensity="0.82" lightElevation="56" seed="17">
+  <Palette>
+    <Color name="paper" hex="#f0ebe1" />
+    <Color name="paperWarm" hex="#e4dccf" />
+    <Color name="paperDeep" hex="#d8cfc0" />
+    <Color name="ceramic" hex="#d6cdb8" />
+    <Color name="ceramicLite" hex="#e5ddd0" />
+    <Color name="ceramicShade" hex="#c2b6a0" />
+    <Color name="wood" hex="#a68b6e" />
+    <Color name="woodDark" hex="#856c52" />
+    <Color name="woodLite" hex="#c4a88a" />
+    <Color name="fiber" hex="#b5a48c" />
+    <Color name="leaf" hex="#6f8466" />
+    <Color name="leafMid" hex="#8a9d7e" />
+    <Color name="leafPale" hex="#a8b89a" />
+    <Color name="seed" hex="#c9ad88" />
+    <Color name="seedLite" hex="#e2cfb0" />
+    <Color name="metal" hex="#8f8a82" />
+    <Color name="inkSoft" hex="#6a6358" />
+    <Color name="stone" hex="#9c9486" />
+  </Palette>
+  <Root>
+    <Group id="paper-field" material="matte-paper" elevation="0">
+      <Rect center="0 0" width="2.2" height="2.2" fill="paper" />
+    </Group>
+    <Group id="ground-wash" material="matte-paper" elevation="0.01">
+      <Ellipse center="0.18 -0.48" rx="0.88" ry="0.28" fill="paperWarm" opacity="0.65" />
+      <Ellipse center="-0.42 0.22" rx="0.42" ry="0.55" fill="paperDeep" opacity="0.22" />
+    </Group>
+    <Group id="germinating-seed" material="matte-paper" elevation="0.05">
+      <Ellipse center="-0.52 -0.08" rx="0.095" ry="0.072" rotate="-22" fill="seed" />
+      <Ellipse center="-0.5 -0.07" rx="0.048" ry="0.036" rotate="-22" fill="seedLite" opacity="0.75" />
+      <Path fill="none" stroke="woodDark" strokeWidth="0.008" opacity="0.35">
+        <M to="-0.58 -0.1" />
+        <Q c="-0.52 -0.05" to="-0.46 -0.06" />
+      </Path>
+      <Path fill="none" stroke="leaf" strokeWidth="0.016">
+        <M to="-0.5 -0.02" />
+        <C c1="-0.54 0.08" c2="-0.48 0.2" to="-0.44 0.32" />
+      </Path>
+      <Path id="leaf-main" fill="leaf">
+        <M to="-0.44 0.3" />
+        <C c1="-0.62 0.34" c2="-0.7 0.52" to="-0.54 0.66" />
+        <C c1="-0.48 0.54" c2="-0.42 0.42" to="-0.44 0.3" />
+        <Z />
+      </Path>
+      <Path id="leaf-sec" fill="leafPale">
+        <M to="-0.42 0.28" />
+        <C c1="-0.3 0.36" c2="-0.22 0.5" to="-0.28 0.64" />
+        <C c1="-0.34 0.52" c2="-0.4 0.38" to="-0.42 0.28" />
+        <Z />
+      </Path>
+      <Path fill="leafMid" opacity="0.85">
+        <M to="-0.45 0.36" />
+        <C c1="-0.54 0.42" c2="-0.52 0.54" to="-0.42 0.56" />
+        <C c1="-0.44 0.48" c2="-0.44 0.4" to="-0.45 0.36" />
+        <Z />
+      </Path>
+      <Path fill="none" stroke="leafPale" strokeWidth="0.008" opacity="0.5">
+        <M to="-0.44 0.32" />
+        <Q c="-0.54 0.46" to="-0.54 0.62" />
+      </Path>
+    </Group>
+    <Group id="field-markers" material="matte-plastic" elevation="0.04">
+      <Group id="marker-1">
+        <Rect center="-0.12 -0.42" width="0.018" height="0.26" rx="0.006" fill="woodDark" />
+        <Ellipse center="-0.12 -0.28" rx="0.026" ry="0.022" fill="ceramicShade" />
+      </Group>
+      <Group id="marker-2">
+        <Rect center="0.22 -0.5" width="0.016" height="0.2" rx="0.006" fill="wood" />
+        <Ellipse center="0.22 -0.39" rx="0.022" ry="0.018" fill="stone" />
+      </Group>
+      <Group id="marker-3">
+        <Rect center="0.48 -0.38" width="0.018" height="0.24" rx="0.006" fill="woodDark" />
+        <Ellipse center="0.48 -0.25" rx="0.024" ry="0.02" fill="ceramic" />
+      </Group>
+    </Group>
+    <Group id="station-plinth" material="matte-plastic" elevation="0.07">
+      <Rect center="0.36 -0.08" width="0.58" height="0.11" rx="0.035" fill="wood" />
+      <Line a="0.12 -0.06" b="0.6 -0.06" stroke="woodDark" strokeWidth="0.005" opacity="0.3" />
+      <Line a="0.14 -0.09" b="0.58 -0.09" stroke="woodDark" strokeWidth="0.004" opacity="0.22" />
+      <Line a="0.16 -0.11" b="0.56 -0.11" stroke="woodLite" strokeWidth="0.004" opacity="0.25" />
+    </Group>
+    <Group id="station-body" material="matte-plastic" elevation="0.1">
+      <Rect center="0.36 0.16" width="0.5" height="0.4" rx="0.11" fill="ceramic" />
+      <Rect center="0.36 0.3" width="0.42" height="0.08" rx="0.04" fill="ceramicLite" opacity="0.45" />
+      <Rect center="0.28 0.16" width="0.2" height="0.16" rx="0.028" fill="inkSoft" opacity="0.12" />
+      <Rect center="0.28 0.16" width="0.16" height="0.12" rx="0.02" fill="paper" opacity="0.5" />
+      <Circle center="0.23 0.18" r="0.014" fill="seed" opacity="0.85" />
+      <Circle center="0.28 0.14" r="0.012" fill="leafMid" opacity="0.8" />
+      <Circle center="0.33 0.17" r="0.011" fill="wood" opacity="0.75" />
+      <Rect center="0.5 0.16" width="0.07" height="0.2" rx="0.022" fill="ceramicShade" />
+      <Circle center="0.5 0.24" r="0.015" fill="leafPale" opacity="0.75" />
+      <Circle center="0.5 0.16" r="0.012" fill="metal" opacity="0.55" />
+      <Circle center="0.5 0.09" r="0.01" fill="seedLite" opacity="0.7" />
+    </Group>
+    <Group id="wind-assembly" material="brushed-metal" elevation="0.14">
+      <Rect center="0.36 0.44" width="0.022" height="0.18" rx="0.008" fill="metal" />
+      <Circle center="0.36 0.54" r="0.032" fill="ceramicShade" />
+      <Circle center="0.36 0.54" r="0.014" fill="woodDark" />
+      <Path id="blade-1" fill="fiber" opacity="0.92">
+        <M to="0.36 0.54" />
+        <C c1="0.48 0.58" c2="0.64 0.52" to="0.72 0.4" />
+        <C c1="0.6 0.46" c2="0.46 0.5" to="0.36 0.54" />
+        <Z />
+      </Path>
+      <Path id="blade-2" fill="ceramicShade" opacity="0.9">
+        <M to="0.36 0.54" />
+        <C c1="0.3 0.64" c2="0.22 0.76" to="0.28 0.86" />
+        <C c1="0.32 0.74" c2="0.36 0.64" to="0.36 0.54" />
+        <Z />
+      </Path>
+      <Path id="blade-3" fill="fiber" opacity="0.88">
+        <M to="0.36 0.54" />
+        <C c1="0.28 0.46" c2="0.22 0.34" to="0.18 0.24" />
+        <C c1="0.26 0.32" c2="0.32 0.44" to="0.36 0.54" />
+        <Z />
+      </Path>
+    </Group>
+    <Group id="route-cue" material="matte-paper" elevation="0.03">
+      <Path fill="none" stroke="fiber" strokeWidth="0.009" opacity="0.35">
+        <M to="-0.3 0.5" />
+        <C c1="-0.08 0.62" c2="0.12 0.58" to="0.28 0.42" />
+      </Path>
+      <Circle center="-0.08 0.58" r="0.012" fill="stone" opacity="0.4" />
+      <Circle center="0.12 0.54" r="0.01" fill="stone" opacity="0.35" />
+    </Group>
+  </Root>
+</Document>

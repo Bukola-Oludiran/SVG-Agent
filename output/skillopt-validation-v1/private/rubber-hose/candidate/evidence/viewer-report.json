@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-16fb3181ee9047a4cc7cb6ef7da9a77c",
+  "primarySubject": "a rubber-hose-style cartoon character in a green uniform and rounded cap, with a round peach head, oversized cartoon eyes, rosy cheeks, and a smile",
+  "secondarySubjects": [
+    "a round orange-brown object cupped under the character's left arm",
+    "a freestanding pole instrument: a red twin-arrow bar on a yellow pivot, connected to a small brown box with a colored-dot screen and side knob, on short feet",
+    "a thin disconnected black arc/swoosh floating in the sky above the instrument"
+  ],
+  "action": "the character stands in a wide bent-knee stance, holding a round object against its body with one gloved hand while extending the other arm to touch or grasp near the pivot of a red arrow-dial instrument",
+  "relationships": [
+    {
+      "from": "character",
+      "to": "round orange object",
+      "type": "holding/cradling",
+      "confidence": 0.8,
+      "evidence": "the object is nestled under the character's upper arm with a white-gloved hand cupped beneath it"
+    },
+    {
+      "from": "character",
+      "to": "arrow-dial instrument",
+      "type": "reaching toward / touching",
+      "confidence": 0.55,
+      "evidence": "the extended arm's white-gloved hand is positioned at the yellow pivot atop the pole, fingers pinched near it, but contact is not unambiguous"
+    },
+    {
+      "from": "arrow bar",
+      "to": "brown box base",
+      "type": "mounted on / connected via pole",
+      "confidence": 0.8,
+      "evidence": "a vertical rod runs from the yellow pivot down to the box, passing a second smaller yellow knob partway down"
+    }
+  ],
+  "focalPoint": "the character's head/face, with a secondary pull toward the extended hand and red arrow dial to the right",
+  "silhouetteCoherence": 4,
+  "sceneCoherence": 3,
+  "recognizabilityConfidence": 0.5,
+  "visibleDefects": [
+    "a thin black arc line floats above the instrument with no visible attachment point or clear purpose",
+    "the gloved hand's contact with the dial pivot is ambiguous — unclear if grasping, pointing, or merely near it",
+    "the held round object under the arm has no distinguishing features to identify what it is (reads as ball, loaf, or root vegetable interchangeably)",
+    "the instrument stacks two dial-like elements (large twin-arrow bar plus a smaller yellow-knob crossbar) whose combined function is not legible as a single coherent object"
+  ],
+  "oneSentenceReading": "A cheerful green-uniformed cartoon figure cradles a round orange object in one arm while reaching out to touch a red twin-arrow dial mounted on a small instrument box, in a scene that reads as pleasant but whose object identities and interaction remain ambiguous."
+}

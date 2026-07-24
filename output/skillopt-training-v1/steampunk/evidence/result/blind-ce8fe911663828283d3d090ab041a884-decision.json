@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-ce8fe911663828283d3d090ab041a884",
+  "accepted": false,
+  "findings": [
+    "Required element \"drive-gear\" is not independently recognizable at the required confidence.",
+    "Required element \"readouts\" is not independently recognizable at the required confidence.",
+    "Committed relationship \"vane-drives-gear\" is not independently legible at the required confidence.",
+    "Committed relationship \"gear-in-body\" is not independently legible at the required confidence.",
+    "Committed relationship \"pipe-feeds-body\" is not independently legible at the required confidence.",
+    "Committed relationship \"readouts-on-body\" is not independently legible at the required confidence.",
+    "Committed relationship \"strap-holds-body\" is not independently legible at the required confidence.",
+    "Committed relationship \"label-marks-chamber\" is not independently legible at the required confidence.",
+    "The blind focal point does not match the committed focal subject.",
+    "The blind one-sentence reading does not match the committed concept."
+  ],
+  "requiredElementIds": [
+    "station-body",
+    "drive-gear",
+    "steam-pipe",
+    "seed-chamber",
+    "vane",
+    "readouts",
+    "paper-label"
+  ],
+  "relationshipIds": [
+    "vane-drives-gear",
+    "gear-in-body",
+    "pipe-feeds-body",
+    "chamber-on-body",
+    "readouts-on-body",
+    "body-on-base",
+    "strap-holds-body",
+    "label-marks-chamber"
+  ]
+}

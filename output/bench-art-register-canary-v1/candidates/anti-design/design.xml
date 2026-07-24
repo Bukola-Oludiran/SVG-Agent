@@ -1,0 +1,140 @@
+<Document size="512" background="#e8e2d6" seed="42">
+  <Palette>
+    <Color name="paper" hex="#e8e2d6" />
+    <Color name="ink" hex="#1a1a18" />
+    <Color name="grid" hex="#b0aa9c" />
+    <Color name="rule" hex="#cfc8ba" />
+    <Color name="station" hex="#2c3a2e" />
+    <Color name="metal" hex="#5a6358" />
+    <Color name="pod" hex="#c45a28" />
+    <Color name="podDark" hex="#8a3a14" />
+    <Color name="vane" hex="#1e4d6b" />
+    <Color name="route" hex="#b33a2a" />
+    <Color name="mark" hex="#d4a017" />
+    <Color name="markInk" hex="#3a2a08" />
+    <Color name="stamp" hex="#6b2a2a" />
+    <Color name="cream" hex="#f4efe6" />
+    <Color name="tape" hex="#d8c48a" />
+    <Color name="sky" hex="#8fadbc" />
+  </Palette>
+  <RasterAssets>
+    <RasterAsset id="owned-landscape-cutout" mediaType="image/png" dataBase64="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" width="192" height="128" sha256="9158446472f10a28acce04560384b6240760ece0ab8c76a29a82726e014c9941" description="Owned geometric landscape fragment generated for the scrapbook control" license="owned" sourceRef="bench-positive-control:collage-landscape-v1" attestedBy="Davinci Bench" />
+  </RasterAssets>
+  <Root>
+    <Group id="substrate">
+      <Rect center="0 0" width="2.1" height="2.1" fill="paper" />
+      <Group id="exposed-grid" opacity="0.65">
+        <Line a="-0.75 -0.9" b="-0.75 0.9" stroke="rule" strokeWidth="0.007" />
+        <Line a="-0.5 -0.9" b="-0.5 0.9" stroke="rule" strokeWidth="0.007" />
+        <Line a="-0.25 -0.9" b="-0.25 0.9" stroke="rule" strokeWidth="0.007" />
+        <Line a="0 -0.9" b="0 0.9" stroke="grid" strokeWidth="0.01" />
+        <Line a="0.25 -0.9" b="0.25 0.9" stroke="rule" strokeWidth="0.007" />
+        <Line a="0.5 -0.9" b="0.5 0.9" stroke="rule" strokeWidth="0.007" />
+        <Line a="0.75 -0.9" b="0.75 0.9" stroke="rule" strokeWidth="0.007" />
+        <Line a="-0.9 -0.75" b="0.9 -0.75" stroke="rule" strokeWidth="0.007" />
+        <Line a="-0.9 -0.5" b="0.9 -0.5" stroke="rule" strokeWidth="0.007" />
+        <Line a="-0.9 -0.25" b="0.9 -0.25" stroke="rule" strokeWidth="0.007" />
+        <Line a="-0.9 0" b="0.9 0" stroke="grid" strokeWidth="0.01" />
+        <Line a="-0.9 0.25" b="0.9 0.25" stroke="rule" strokeWidth="0.007" />
+        <Line a="-0.9 0.5" b="0.9 0.5" stroke="rule" strokeWidth="0.007" />
+        <Line a="-0.9 0.75" b="0.9 0.75" stroke="rule" strokeWidth="0.007" />
+      </Group>
+      <Group id="crop-marks">
+        <Polyline points="-0.92 0.82, -0.92 0.92, -0.82 0.92" fill="none" stroke="ink" strokeWidth="0.014" />
+        <Polyline points="0.92 0.82, 0.92 0.92, 0.82 0.92" fill="none" stroke="ink" strokeWidth="0.014" />
+        <Polyline points="-0.92 -0.82, -0.92 -0.92, -0.82 -0.92" fill="none" stroke="ink" strokeWidth="0.014" />
+        <Polyline points="0.92 -0.82, 0.92 -0.92, 0.82 -0.92" fill="none" stroke="ink" strokeWidth="0.014" />
+      </Group>
+    </Group>
+    <Group id="landscape-scrap">
+      <Rect center="0 0" width="0.78" height="0.48" fill="cream" stroke="ink" strokeWidth="0.016" />
+      <RasterFragment assetId="owned-landscape-cutout" center="0 0.02" width="0.7" height="0.4" alt="field landscape fragment" crop="0.08 0.12 0.84 0.76" />
+      <Polygon points="0.31 -0.256067, 0.324286 -0.241521, 0.338571 -0.258954, 0.352857 -0.239914, 0.367143 -0.2607, 0.381429 -0.242277, 0.395714 -0.239229, 0.399725 -0.25, 0.410554 -0.178571, 0.416878 -0.107143, 0.398854 -0.035714, 0.398708 0.035714, 0.415436 0.107143, 0.417175 0.178571, 0.41 0.242353, 0.395714 0.240953, 0.381429 0.244391, 0.367143 0.258048, 0.352857 0.244703, 0.338571 0.261172, 0.324286 0.256303, 0.303746 0.25, 0.307166 0.178571, 0.317758 0.107143, 0.2996 0.035714, 0.306886 -0.035714, 0.304404 -0.107143, 0.31636 -0.178571" fill="paper" />
+    </Group>
+    <Group id="route-fragment">
+      <Path fill="none" stroke="route" strokeWidth="0.03" strokeLinecap="round">
+        <M to="-0.88 -0.22" />
+        <C c1="-0.5 -0.55" c2="-0.15 -0.05" to="0.2 0.18" />
+        <C c1="0.5 0.38" c2="0.65 0.55" to="0.9 0.28" />
+      </Path>
+      <Path fill="none" stroke="ink" strokeWidth="0.01" opacity="0.55" strokeDasharray="0.035 0.022">
+        <M to="-0.85 -0.15" />
+        <C c1="-0.48 -0.48" c2="-0.12 0" to="0.22 0.24" />
+        <C c1="0.52 0.42" c2="0.68 0.5" to="0.88 0.34" />
+      </Path>
+      <Circle center="-0.62 -0.38" r="0.028" fill="route" stroke="ink" strokeWidth="0.006" />
+      <Circle center="0.2 0.18" r="0.028" fill="route" stroke="ink" strokeWidth="0.006" />
+      <Circle center="0.78 0.38" r="0.028" fill="route" stroke="ink" strokeWidth="0.006" />
+    </Group>
+    <Group id="station">
+      <Rect center="0 -0.32" width="0.58" height="0.11" rx="0.02" fill="station" stroke="ink" strokeWidth="0.014" />
+      <Rect center="0 -0.08" width="0.44" height="0.4" rx="0.035" fill="station" stroke="ink" strokeWidth="0.016" />
+      <Rect center="0 0" width="0.3" height="0.18" rx="0.02" fill="cream" stroke="ink" strokeWidth="0.01" />
+      <Line a="-0.11 0.05" b="0.11 0.05" stroke="metal" strokeWidth="0.014" />
+      <Line a="-0.11 -0.01" b="0.08 -0.01" stroke="metal" strokeWidth="0.014" />
+      <Line a="-0.11 -0.07" b="0.11 -0.07" stroke="metal" strokeWidth="0.014" />
+      <Rect center="0 0.28" width="0.05" height="0.28" fill="metal" stroke="ink" strokeWidth="0.009" />
+      <Circle center="0 0.44" r="0.06" fill="metal" stroke="ink" strokeWidth="0.012" />
+      <Ellipse center="0.15 -0.2" rx="0.045" ry="0.06" fill="podDark" stroke="ink" strokeWidth="0.009" />
+      <Rect center="-0.18 -0.38" width="0.1" height="0.04" rx="0.01" fill="ink" />
+      <Rect center="0.18 -0.38" width="0.1" height="0.04" rx="0.01" fill="ink" />
+    </Group>
+    <Group id="vane">
+      <Line a="-0.26 0" b="0.32 0" stroke="vane" strokeWidth="0.024" strokeLinecap="round" />
+      <Polygon points="0.32 0, 0.12 0.09, 0.12 -0.09" fill="vane" stroke="ink" strokeWidth="0.009" />
+      <Polygon points="-0.26 0, -0.1 0.13, -0.1 -0.13" fill="cream" stroke="vane" strokeWidth="0.014" />
+      <Circle center="0 0" r="0.035" fill="ink" />
+    </Group>
+    <Group id="seed-pod-collision">
+      <Ellipse center="0 0" rx="0.34" ry="0.46" fill="pod" stroke="ink" strokeWidth="0.02" />
+      <Line a="0 0.44" b="0 -0.44" stroke="podDark" strokeWidth="0.016" />
+      <Path fill="none" stroke="podDark" strokeWidth="0.012" opacity="0.75">
+        <M to="-0.26 0.14" />
+        <Q c="0 0.22" to="0.26 0.14" />
+      </Path>
+      <Path fill="none" stroke="podDark" strokeWidth="0.012" opacity="0.75">
+        <M to="-0.3 -0.04" />
+        <Q c="0 0.02" to="0.3 -0.04" />
+      </Path>
+      <Path fill="none" stroke="podDark" strokeWidth="0.012" opacity="0.75">
+        <M to="-0.24 -0.22" />
+        <Q c="0 -0.16" to="0.24 -0.22" />
+      </Path>
+      <Circle center="0 0.44" r="0.05" fill="podDark" stroke="ink" strokeWidth="0.009" />
+      <Ellipse center="-0.12 0.14" rx="0.07" ry="0.16" fill="cream" opacity="0.3" />
+      <Polyline points="-0.38 0.2, -0.48 0.28, -0.42 0.36, -0.52 0.42" fill="none" stroke="ink" strokeWidth="0.01" opacity="0.5" />
+    </Group>
+    <Group id="tape-a">
+      <Rect center="0 0" width="0.62" height="0.09" fill="tape" opacity="0.72" />
+    </Group>
+    <Group id="tape-b">
+      <Rect center="0 0" width="0.38" height="0.07" fill="tape" opacity="0.65" />
+    </Group>
+    <Group id="exposed-guides" opacity="0.45">
+      <Line a="-0.95 -0.72" b="0.95 0.78" stroke="route" strokeWidth="0.006" strokeDasharray="0.028 0.018" />
+      <Line a="0.12 -0.12" b="0.48 -0.12" stroke="ink" strokeWidth="0.009" />
+      <Line a="0.3 -0.3" b="0.3 0.06" stroke="ink" strokeWidth="0.009" />
+    </Group>
+    <Group id="evidence-marks">
+      <Group id="mark-01">
+        <Circle center="0 0" r="0.15" fill="cream" stroke="stamp" strokeWidth="0.022" />
+        <Circle center="0 0" r="0.115" fill="none" stroke="stamp" strokeWidth="0.007" strokeDasharray="0.018 0.012" />
+        <OutlineText at="0 0.015" content="01" fontSize="0.1" font="mono" anchor="middle" fill="stamp" />
+      </Group>
+      <Group id="mark-02">
+        <Rect center="0 0" width="0.3" height="0.3" fill="mark" stroke="ink" strokeWidth="0.016" />
+        <OutlineText at="0 0.02" content="02" fontSize="0.11" font="mono" anchor="middle" fill="markInk" />
+      </Group>
+      <Group id="mark-03">
+        <Polygon points="0 0.17, 0.16 -0.12, -0.16 -0.12" fill="cream" stroke="ink" strokeWidth="0.018" />
+        <OutlineText at="0 -0.03" content="03" fontSize="0.09" font="mono" anchor="middle" fill="ink" />
+      </Group>
+    </Group>
+    <Group id="catalog-label">
+      <Rect center="0 0" width="0.56" height="0.22" fill="cream" stroke="ink" strokeWidth="0.014" />
+      <Line a="-0.24 0.04" b="0.24 0.04" stroke="rule" strokeWidth="0.006" />
+      <OutlineText at="0 0.06" content="SEED" fontSize="0.075" font="mono" anchor="middle" fill="ink" />
+      <OutlineText at="0 -0.07" content="COURIER" fontSize="0.058" font="mono" anchor="middle" fill="metal" />
+    </Group>
+  </Root>
+</Document>

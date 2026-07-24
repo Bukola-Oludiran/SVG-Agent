@@ -1,0 +1,97 @@
+<Document size="512" background="#e8e2d6" lightAngle="105" lightIntensity="0.85" lightElevation="58" seed="11">
+  <Palette>
+    <Color name="stone" hex="#cfc6b4" />
+    <Color name="stoneDeep" hex="#9a917e" />
+    <Color name="stoneLite" hex="#e4ddd0" />
+    <Color name="ink" hex="#2c2820" />
+    <Color name="bronze" hex="#8a7355" />
+    <Color name="bronzeLite" hex="#b89a72" />
+    <Color name="field" hex="#f0ebe0" />
+    <Color name="accent" hex="#5c5346" />
+  </Palette>
+  <Root>
+    <Group id="tablet" material="matte-plastic" elevation="0">
+      <Rect center="0 0" width="1.7" height="1.7" rx="0.02" fill="stone" />
+    </Group>
+    <Group id="outer-moulding" material="matte-plastic" elevation="0.015">
+      <Rect center="0 0" width="1.56" height="1.56" rx="0.012" fill="stoneLite" />
+      <Rect center="0 0" width="1.46" height="1.46" rx="0.006" fill="none" stroke="stoneDeep" strokeWidth="0.009" />
+    </Group>
+    <Group id="recessed-field" material="matte-paper" elevation="0.01">
+      <Rect center="0 -0.05" width="1.14" height="1.08" rx="0.006" fill="field" />
+    </Group>
+    <Group id="classical-frame" material="matte-plastic" elevation="0.05">
+      <Polygon points="-0.6 0.46, 0 0.76, 0.6 0.46" fill="stone" />
+      <Polygon points="-0.48 0.48, 0 0.7, 0.48 0.48" fill="stoneLite" />
+      <Polyline points="-0.6 0.46, 0 0.76, 0.6 0.46" fill="none" stroke="stoneDeep" strokeWidth="0.013" />
+      <Circle center="0 0.58" r="0.034" fill="bronze" />
+      <Circle center="0 0.58" r="0.014" fill="bronzeLite" />
+      <Rect center="0 0.42" width="1.16" height="0.055" fill="stoneDeep" />
+      <Rect center="0 0.42" width="0.06" height="0.06" fill="bronze" />
+      <Rect center="-0.54 -0.04" width="0.07" height="0.88" fill="stone" />
+      <Rect center="-0.54 0.38" width="0.1" height="0.032" fill="stoneDeep" />
+      <Rect center="-0.54 -0.5" width="0.1" height="0.032" fill="stoneDeep" />
+      <Rect center="0.54 -0.04" width="0.07" height="0.88" fill="stone" />
+      <Rect center="0.54 0.38" width="0.1" height="0.032" fill="stoneDeep" />
+      <Rect center="0.54 -0.5" width="0.1" height="0.032" fill="stoneDeep" />
+      <Rect center="0 -0.54" width="1.16" height="0.05" fill="stoneDeep" />
+      <Rect center="0 -0.6" width="1.24" height="0.032" fill="stone" />
+    </Group>
+    <Group id="acroteria" material="matte-plastic" elevation="0.06">
+      <Symmetry mirror="vertical">
+        <Circle center="-0.56 0.46" r="0.024" fill="bronze" />
+      </Symmetry>
+    </Group>
+    <Group id="station-assembly" material="matte-plastic" elevation="0.09">
+      <Group id="vane" material="brushed-metal" elevation="0.14">
+        <Rect center="0.01 0.3" width="0.3" height="0.02" rx="0.005" fill="bronze" />
+        <Polygon points="0.16 0.3, 0.3 0.37, 0.3 0.23" fill="bronzeLite" />
+        <Polygon points="-0.14 0.3, -0.26 0.38, -0.2 0.3, -0.26 0.22" fill="bronze" />
+        <Circle center="0 0.3" r="0.03" fill="ink" />
+        <Circle center="0 0.3" r="0.012" fill="bronzeLite" />
+      </Group>
+      <Group id="mast" material="brushed-metal" elevation="0.11">
+        <Rect center="0 0.2" width="0.024" height="0.12" fill="bronzeLite" />
+      </Group>
+      <Group id="station-body">
+        <Rect center="0 -0.06" width="0.3" height="0.42" rx="0.04" fill="accent" />
+        <Rect center="0 0.16" width="0.36" height="0.06" rx="0.015" fill="ink" />
+        <Rect center="0 -0.3" width="0.4" height="0.08" rx="0.018" fill="ink" />
+        <Rect center="0 -0.04" width="0.17" height="0.15" rx="0.016" fill="stoneLite" />
+        <Rect center="0 -0.04" width="0.115" height="0.095" rx="0.01" fill="field" />
+      </Group>
+      <Group id="seed-pod" material="matte-plastic" elevation="0.12">
+        <Ellipse center="0 -0.04" rx="0.07" ry="0.105" fill="bronzeLite" />
+        <Line a="0 -0.13" b="0 0.05" stroke="bronze" strokeWidth="0.008" />
+        <Circle center="0 0.01" r="0.016" fill="ink" />
+        <Circle center="-0.026 -0.07" r="0.013" fill="ink" />
+        <Circle center="0.026 -0.07" r="0.013" fill="ink" />
+      </Group>
+    </Group>
+    <Group id="markers" material="matte-plastic" elevation="0.08">
+      <Group id="marker-seed">
+        <Circle center="-0.28 -0.42" r="0.062" fill="stoneLite" stroke="stoneDeep" strokeWidth="0.008" />
+        <Ellipse center="-0.28 -0.42" rx="0.022" ry="0.034" fill="bronze" />
+        <Circle center="-0.28 -0.405" r="0.006" fill="bronzeLite" />
+      </Group>
+      <Group id="marker-weather">
+        <Circle center="0 -0.42" r="0.062" fill="stoneLite" stroke="stoneDeep" strokeWidth="0.008" />
+        <Circle center="0 -0.42" r="0.024" fill="bronzeLite" />
+        <Symmetry radial="4" around="0 -0.42">
+          <Rect center="0 -0.35" width="0.009" height="0.022" fill="bronze" />
+        </Symmetry>
+      </Group>
+      <Group id="marker-route">
+        <Circle center="0.28 -0.42" r="0.062" fill="stoneLite" stroke="stoneDeep" strokeWidth="0.008" />
+        <Path fill="none" stroke="bronze" strokeWidth="0.012">
+          <M to="0.225 -0.44" />
+          <Q c="0.28 -0.33" to="0.335 -0.44" />
+        </Path>
+        <Path fill="none" stroke="bronzeLite" strokeWidth="0.009">
+          <M to="0.24 -0.455" />
+          <Q c="0.28 -0.36" to="0.32 -0.455" />
+        </Path>
+      </Group>
+    </Group>
+  </Root>
+</Document>

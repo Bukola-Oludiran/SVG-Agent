@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-803805fd046a899f",
+  "primarySubject": "A stylized gray vertical mechanical-looking device with a flared base and an arrowhead-like top",
+  "secondarySubjects": [
+    "Two large overlapping brown circular forms behind it",
+    "A cream paper-like shape at lower left",
+    "Small square icon tiles at upper left and right",
+    "A small purple pawn-like marker at lower right",
+    "A small brown shield-shaped piece at bottom center"
+  ],
+  "action": "The central device stands upright in front of the overlapping circular forms.",
+  "relationships": [
+    {
+      "from": "gray vertical device",
+      "to": "two large brown circular forms",
+      "type": "overlaps in foreground",
+      "confidence": 0.96,
+      "evidence": "The gray form visibly covers the meeting area of the two brown circles."
+    },
+    {
+      "from": "arrowhead-like top",
+      "to": "gray vertical device",
+      "type": "attached above",
+      "confidence": 0.92,
+      "evidence": "A narrow gray stem connects the top shape to the main body."
+    },
+    {
+      "from": "purple pawn-like marker",
+      "to": "right brown circular form",
+      "type": "positioned in front of",
+      "confidence": 0.9,
+      "evidence": "The purple marker sits over the lower edge of the right circle."
+    },
+    {
+      "from": "small square icon tiles",
+      "to": "brown circular forms",
+      "type": "rest on or overlay",
+      "confidence": 0.82,
+      "evidence": "Each tile is placed against the upper area of a brown circular form."
+    }
+  ],
+  "focalPoint": "The large gray vertical device at center",
+  "silhouetteCoherence": 3,
+  "sceneCoherence": 3,
+  "recognizabilityConfidence": 0.39,
+  "visibleDefects": [
+    "The central form's dense radiating line pattern makes its intended shape difficult to read.",
+    "Heavy black drop shadows create muddy overlaps around the central device.",
+    "Several small symbols and loose pieces do not form an obvious shared spatial system.",
+    "The upper arrowhead-like element appears visually disconnected from the body despite the narrow stem."
+  ],
+  "oneSentenceReading": "A layered, game-board-like abstract illustration centers on a gray mechanical totem in front of two large brown discs, with scattered icon markers around it."
+}

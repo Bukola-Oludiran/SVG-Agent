@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "edits": [
+    "Replaced the broad horizontal husk silhouette with an upright pear-shaped seed-pod back wall and a hooked botanical stem.",
+    "Reshaped the pale interior as a tall split seam behind the station, with converging fibrous veins that reinforce the opened pod anatomy.",
+    "Rebuilt the foreground husk as two tall valves and a lower rim, painted after the station so they visibly occlude the mast root.",
+    "Moved the four visible seeds into the opened lower cavity and made them vertically oriented to support the seed-pod reading."
+  ],
+  "meaningfulRasterIterations": 1,
+  "compilerWarnings": [],
+  "verification": {
+    "pinnedPlanSha256": "1c534265c575d9e0a9aa21c43c98ab687a56a05097333d0130ad394d60cac142",
+    "semanticIdsPresentExactlyOnce": {
+      "ground-plane": 1,
+      "route-fragment": 1,
+      "seed-pod": 1,
+      "station-assembly": 1,
+      "vane": 1,
+      "evidence-marks": 1
+    },
+    "inspected": [
+      "768px primary render",
+      "256px thumbnail render"
+    ]
+  },
+  "remainingUncertainty": "The near-symmetry of the two opened valves can still read somewhat ornamental at a glance, but the upright pear body, hooked stem, tall split seam, fibrous interior, vertical seed forms, and foreground overlap now provide several independent seed-pod and true-containment cues."
+}

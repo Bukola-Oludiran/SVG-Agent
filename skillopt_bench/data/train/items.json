@@ -1,0 +1,10 @@
+[
+  {
+    "id": "surreal-baseline",
+    "task_type": "semantic-composition",
+    "task_description": "Author a recognizable field station emerging from a split seed pod.",
+    "blind_report": "output/bench-blind-composition-v1/reports/blind-803805fd046a899f.json",
+    "adjudication": "output/bench-blind-composition-v1/adjudications/blind-803805fd046a899f.json",
+    "decision": "output/bench-blind-composition-v1/decisions/blind-803805fd046a899f-decision.json"
+  }
+]

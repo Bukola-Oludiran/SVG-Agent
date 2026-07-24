@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "briefSha256": "f43a5531668ca068161cdf8513966d94ea1650cb643e9f75e00ef457b9f6160d",
+  "model": "pi (xai) grok-4.5",
+  "authored": 2,
+  "rendered": 2,
+  "finalized": true,
+  "budgetAborted": false,
+  "usage": {
+    "input": 20034,
+    "output": 9750,
+    "cacheRead": 57088,
+    "cacheWrite": 0,
+    "totalTokens": 86872,
+    "costUsd": 0.11569439999999999,
+    "turns": 5
+  }
+}

@@ -5,6 +5,10 @@ export { generate, type GenerateOptions, type GenerateResult, type RoundLog } fr
 export { logoMode } from './modes/logo'
 export type { Mode } from './modes/types'
 
+// Versioned authoring grammars for Picasso. These compile subject/style/composition
+// selections into procedural guidance and provenance; they are not prompt-only presets.
+export * from './skills'
+
 // Deterministic core (usable with no API key).
 export * from './ir/types'
 export { validateDocument, documentJsonSchema, DocumentSchema } from './ir/schema'
@@ -12,7 +16,67 @@ export { applyPatch, type PatchOp } from './ir/patch'
 export { History } from './edit/history'
 export { compileToSvg, resolve, serialize } from './compile/resolve'
 export { makeVariations, type Variation, type VariationName } from './finalize/variations'
-export { optimize } from './finalize/optimize'
+export { optimize, optimizeToSourceBudget } from './finalize/optimize'
+export {
+  COMPOSITION_PLAN_SCHEMA_VERSION,
+  CompositionPlanSchema,
+  compositionPlanSha256,
+  inspectSemanticComposition,
+  parseCompositionPlan,
+  validateVisualJudgment,
+} from './agent/composition'
+export type {
+  CompositionPlan,
+  CompositionVisualJudgment,
+  SemanticCompositionReport,
+} from './agent/composition'
+export {
+  BLIND_COMPOSITION_SCHEMA_VERSION,
+  BlindCompositionEvidenceSchema,
+  BlindVisualReportSchema,
+  BlindCompositionAdjudicationSchema,
+  DEFAULT_BLIND_COMPOSITION_THRESHOLDS,
+  blindEvidenceIdForSvg,
+  blindVisualReportSha256,
+  canonicalBlindVisualReportSha256,
+  canonicalCompositionPlanSha256,
+  decideBlindComposition,
+  buildBlindRepairDirective,
+  compileBlindViewerPrompt,
+  compileBlindAdjudicatorPrompt,
+  compileBlindRepairPrompt,
+} from './agent/blind-composition'
+export { canonicalJsonSha256, canonicalJsonStringify } from './agent/canonical-json'
+export {
+  SKILLOPT_AUTHOR_PROPOSAL_SCHEMA_VERSION,
+  SkillOptAuthorPacketSchema,
+  SkillOptAuthorPatchProposalSchema,
+  createSkillOptAuthorPacket,
+  executeSkillOptAuthorProposal,
+  skillOptAuthorProposalJsonSchema,
+} from './agent/skillopt-author-worker'
+export type {
+  SkillOptAuthorPacket,
+  SkillOptAuthorPatchProposal,
+  SkillOptAuthorWorkerResult,
+} from './agent/skillopt-author-worker'
+export {
+  SUBAGENT_ATTESTATION_SCHEMA_VERSION,
+  SubagentAttestationSchema,
+  createSubagentAttestation,
+  verifySubagentAttestation,
+} from './agent/subagent-attestation'
+export type {
+  SubagentAttestation,
+  SubagentAttestationBody,
+} from './agent/subagent-attestation'
+export type {
+  BlindCompositionEvidence,
+  BlindVisualReport,
+  BlindCompositionAdjudication,
+  BlindCompositionDecision,
+  BlindCompositionThresholds,
+} from './agent/blind-composition'
 export { rasterize, rasterizeToDataUrl } from './raster/rasterize'
 export { withGuides, guideGroup } from './raster/overlay'
 
@@ -25,8 +89,20 @@ export { vec, buildArcTable, sampleArc, sampleAt, pointTangentNormal, lengthOf, 
 export type { ArcTable, Frame, BBox, SegHit, PathHit, Placement, DistributeOpts, StrokeOpts } from './geometry'
 
 // Components — reusable parametric generators (spiral, fringe, sunburst, dashed/dotted ring) harvested from TREE3.
-export { spiral, fringe, sunburst, dashedCircle } from './components'
-export type { SpiralOpts, FringeOpts, SunburstOpts, DashedCircleOpts } from './components'
+export { spiral, fringe, sunburst, dashedCircle, processField, halftoneField, stippleField, pixelGrid, tornPaper } from './components'
+export type { SpiralOpts, FringeOpts, SunburstOpts, DashedCircleOpts, ProcessFieldKind, ProcessFieldOpts, ProcessFieldTone, TornPaperOpts } from './components'
+export {
+  GOVERNED_RASTER_ASSET_SCHEMA_VERSION,
+  MAX_GOVERNED_RASTER_BYTES,
+  MAX_GOVERNED_RASTER_DIMENSION,
+  MAX_GOVERNED_RASTER_PIXELS,
+  createGovernedRasterAsset,
+  governedRasterDataUri,
+  indexGovernedRasterAssets,
+  validateGovernedRasterAsset,
+  validateGovernedRasterDocument,
+} from './raster/governed-fragment'
+export type { CreateGovernedRasterAssetInput } from './raster/governed-fragment'
 
 // Design layer (Track B) — semantic anchors + design-intent vocabulary (join/readsAsOne/nest/echo/placeAt)
 // + construction guides (thirds/golden power points, perspective recede).

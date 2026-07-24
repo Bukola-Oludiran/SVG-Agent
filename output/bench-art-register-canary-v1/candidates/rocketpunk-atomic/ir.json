@@ -1,0 +1,1203 @@
+{
+  "size": 512,
+  "background": {
+    "kind": "hex",
+    "value": "#c8c2b4"
+  },
+  "palette": {
+    "enamel": {
+      "kind": "hex",
+      "value": "#d4622a"
+    },
+    "enamelDeep": {
+      "kind": "hex",
+      "value": "#a04418"
+    },
+    "cream": {
+      "kind": "hex",
+      "value": "#f2ead8"
+    },
+    "chrome": {
+      "kind": "hex",
+      "value": "#d2dae2"
+    },
+    "chromeMid": {
+      "kind": "hex",
+      "value": "#9aa4ae"
+    },
+    "bakelite": {
+      "kind": "hex",
+      "value": "#1e2228"
+    },
+    "glass": {
+      "kind": "hex",
+      "value": "#8ec4d8"
+    },
+    "glassDeep": {
+      "kind": "hex",
+      "value": "#3a7088"
+    },
+    "seed": {
+      "kind": "hex",
+      "value": "#e0b040"
+    },
+    "seedDark": {
+      "kind": "hex",
+      "value": "#b88828"
+    },
+    "green": {
+      "kind": "hex",
+      "value": "#3caa5e"
+    },
+    "amber": {
+      "kind": "hex",
+      "value": "#f0a818"
+    },
+    "sky": {
+      "kind": "hex",
+      "value": "#4a9ec8"
+    },
+    "orbitLine": {
+      "kind": "hex",
+      "value": "#8a7a60"
+    }
+  },
+  "rasterAssets": [],
+  "root": {
+    "kind": "group",
+    "children": [
+      {
+        "id": "substrate",
+        "elevation": 0,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "hex",
+                "value": "#9a9284"
+              },
+              "opacity": 0.4
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0.03,
+              "y": -0.78
+            },
+            "rx": 0.48,
+            "ry": 0.07
+          }
+        ]
+      },
+      {
+        "id": "body",
+        "material": "matte-plastic",
+        "elevation": 0.05,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "enamel"
+              }
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0,
+              "y": -0.08
+            },
+            "rx": 0.48,
+            "ry": 0.58
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "enamel"
+              }
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0,
+              "y": 0.28
+            },
+            "rx": 0.36,
+            "ry": 0.32
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "enamel"
+              }
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0,
+              "y": 0.52
+            },
+            "rx": 0.18,
+            "ry": 0.14
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "cream"
+              }
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0,
+              "y": -0.32
+            },
+            "rx": 0.34,
+            "ry": 0.26
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "enamelDeep"
+              },
+              "strokeWidth": 0.008,
+              "opacity": 0.35
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0,
+              "y": -0.32
+            },
+            "rx": 0.34,
+            "ry": 0.26
+          }
+        ]
+      },
+      {
+        "id": "feet",
+        "material": "rubber",
+        "elevation": 0.06,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "bakelite"
+              }
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": -0.2,
+              "y": -0.72
+            },
+            "rx": 0.1,
+            "ry": 0.035
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "bakelite"
+              }
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0.2,
+              "y": -0.72
+            },
+            "rx": 0.1,
+            "ry": 0.035
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "chromeMid"
+              }
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": -0.2,
+              "y": -0.7
+            },
+            "rx": 0.07,
+            "ry": 0.018
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "chromeMid"
+              }
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0.2,
+              "y": -0.7
+            },
+            "rx": 0.07,
+            "ry": 0.018
+          }
+        ]
+      },
+      {
+        "id": "seed-chamber",
+        "material": "glass",
+        "elevation": 0.1,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "chrome"
+              }
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0,
+              "y": -0.34
+            },
+            "rx": 0.24,
+            "ry": 0.18
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "glassDeep"
+              }
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0,
+              "y": -0.34
+            },
+            "rx": 0.195,
+            "ry": 0.14
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "glass"
+              },
+              "opacity": 0.75
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0,
+              "y": -0.34
+            },
+            "rx": 0.185,
+            "ry": 0.13
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "seed"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.07,
+              "y": -0.32
+            },
+            "r": 0.032
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "seedDark"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.05,
+              "y": -0.38
+            },
+            "r": 0.028
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "seed"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.09,
+              "y": -0.3
+            },
+            "r": 0.03
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "seed"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.02,
+              "y": -0.4
+            },
+            "r": 0.022
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "seedDark"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0,
+              "y": -0.28
+            },
+            "r": 0.02
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "seedDark"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.1,
+              "y": -0.38
+            },
+            "r": 0.018
+          }
+        ]
+      },
+      {
+        "id": "chrome-ring",
+        "material": "brushed-metal",
+        "elevation": 0.12,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "chrome"
+              }
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0,
+              "y": 0.05
+            },
+            "rx": 0.52,
+            "ry": 0.11
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "bakelite"
+              }
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0,
+              "y": 0.05
+            },
+            "rx": 0.46,
+            "ry": 0.075
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "chromeMid"
+              },
+              "opacity": 0.5
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0,
+              "y": 0.05
+            },
+            "rx": 0.42,
+            "ry": 0.055
+          },
+          {
+            "kind": "symmetry",
+            "symmetry": {
+              "op": "radial",
+              "count": 12,
+              "around": {
+                "x": 0,
+                "y": 0.05
+              }
+            },
+            "child": {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "chromeMid"
+                }
+              },
+              "kind": "circle",
+              "center": {
+                "x": 0.49,
+                "y": 0.05
+              },
+              "r": 0.014
+            }
+          }
+        ]
+      },
+      {
+        "id": "readouts",
+        "material": "glossy-screen",
+        "elevation": 0.16,
+        "kind": "group",
+        "children": [
+          {
+            "id": "readout-weather",
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "chrome"
+                  }
+                },
+                "kind": "rect",
+                "center": {
+                  "x": -0.26,
+                  "y": 0.05
+                },
+                "width": 0.15,
+                "height": 0.085,
+                "rx": 0.018
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "hex",
+                    "value": "#0e1820"
+                  }
+                },
+                "kind": "rect",
+                "center": {
+                  "x": -0.26,
+                  "y": 0.05
+                },
+                "width": 0.12,
+                "height": 0.058,
+                "rx": 0.01
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "sky"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": -0.3,
+                  "y": 0.05
+                },
+                "r": 0.014
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "green"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": -0.22,
+                  "y": 0.05
+                },
+                "r": 0.011
+              }
+            ]
+          },
+          {
+            "id": "readout-seeds",
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "chrome"
+                  }
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0,
+                  "y": 0.05
+                },
+                "width": 0.17,
+                "height": 0.085,
+                "rx": 0.018
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "hex",
+                    "value": "#0e1820"
+                  }
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0,
+                  "y": 0.05
+                },
+                "width": 0.14,
+                "height": 0.058,
+                "rx": 0.01
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "seed"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": -0.04,
+                  "y": 0.05
+                },
+                "r": 0.012
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "seed"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0.01,
+                  "y": 0.05
+                },
+                "r": 0.012
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "green"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0.055,
+                  "y": 0.05
+                },
+                "r": 0.012
+              }
+            ]
+          },
+          {
+            "id": "readout-routes",
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "chrome"
+                  }
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0.26,
+                  "y": 0.05
+                },
+                "width": 0.15,
+                "height": 0.085,
+                "rx": 0.018
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "hex",
+                    "value": "#0e1820"
+                  }
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0.26,
+                  "y": 0.05
+                },
+                "width": 0.12,
+                "height": 0.058,
+                "rx": 0.01
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "amber"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0.22,
+                  "y": 0.05
+                },
+                "r": 0.012
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "green"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0.3,
+                  "y": 0.05
+                },
+                "r": 0.012
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "portholes",
+        "material": "glass",
+        "elevation": 0.11,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "chrome"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.4,
+              "y": -0.05
+            },
+            "r": 0.045
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "glass"
+              },
+              "opacity": 0.8
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.4,
+              "y": -0.05
+            },
+            "r": 0.03
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "chrome"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.4,
+              "y": -0.05
+            },
+            "r": 0.045
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "glass"
+              },
+              "opacity": 0.8
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.4,
+              "y": -0.05
+            },
+            "r": 0.03
+          }
+        ]
+      },
+      {
+        "id": "orbital-mechanism",
+        "material": "brushed-metal",
+        "elevation": 0.18,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "chrome"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0,
+              "y": 0.38
+            },
+            "r": 0.235
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "cream"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0,
+              "y": 0.38
+            },
+            "r": 0.195
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "orbitLine"
+              },
+              "strokeWidth": 0.006,
+              "opacity": 0.4
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0,
+              "y": 0.38
+            },
+            "r": 0.175
+          },
+          {
+            "transform": {
+              "rotate": 30
+            },
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "orbitLine"
+              },
+              "strokeWidth": 0.014
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0,
+              "y": 0.38
+            },
+            "rx": 0.145,
+            "ry": 0.065
+          },
+          {
+            "transform": {
+              "rotate": -40
+            },
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "orbitLine"
+              },
+              "strokeWidth": 0.014
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0,
+              "y": 0.38
+            },
+            "rx": 0.145,
+            "ry": 0.065
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "enamel"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0,
+              "y": 0.38
+            },
+            "r": 0.048
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "chrome"
+              },
+              "strokeWidth": 0.01
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0,
+              "y": 0.38
+            },
+            "r": 0.048
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "seed"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0,
+              "y": 0.38
+            },
+            "r": 0.022
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "sky"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.125,
+              "y": 0.42
+            },
+            "r": 0.024
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "cream"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.125,
+              "y": 0.42
+            },
+            "r": 0.01
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "green"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.115,
+              "y": 0.34
+            },
+            "r": 0.022
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "cream"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.115,
+              "y": 0.34
+            },
+            "r": 0.009
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "amber"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.05,
+              "y": 0.28
+            },
+            "r": 0.02
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "cream"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.05,
+              "y": 0.28
+            },
+            "r": 0.008
+          }
+        ]
+      },
+      {
+        "id": "crown",
+        "material": "brushed-metal",
+        "elevation": 0.14,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "chrome"
+              }
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0,
+              "y": 0.58
+            },
+            "rx": 0.15,
+            "ry": 0.055
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "bakelite"
+              }
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0,
+              "y": 0.58
+            },
+            "rx": 0.11,
+            "ry": 0.035
+          },
+          {
+            "kind": "symmetry",
+            "symmetry": {
+              "op": "radial",
+              "count": 8,
+              "around": {
+                "x": 0,
+                "y": 0.58
+              }
+            },
+            "child": {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "seed"
+                }
+              },
+              "kind": "circle",
+              "center": {
+                "x": 0,
+                "y": 0.655
+              },
+              "r": 0.012
+            }
+          }
+        ]
+      },
+      {
+        "id": "vane",
+        "material": "brushed-metal",
+        "elevation": 0.22,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "chrome"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": 0.7
+            },
+            "width": 0.032,
+            "height": 0.16,
+            "rx": 0.008
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "chrome"
+              }
+            },
+            "kind": "path",
+            "commands": [
+              {
+                "op": "M",
+                "to": {
+                  "x": 0,
+                  "y": 0.92
+                }
+              },
+              {
+                "op": "L",
+                "to": {
+                  "x": 0.26,
+                  "y": 0.78
+                }
+              },
+              {
+                "op": "L",
+                "to": {
+                  "x": 0.22,
+                  "y": 0.72
+                }
+              },
+              {
+                "op": "L",
+                "to": {
+                  "x": 0.02,
+                  "y": 0.76
+                }
+              },
+              {
+                "op": "L",
+                "to": {
+                  "x": -0.02,
+                  "y": 0.76
+                }
+              },
+              {
+                "op": "L",
+                "to": {
+                  "x": -0.08,
+                  "y": 0.8
+                }
+              },
+              {
+                "op": "Z"
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "chromeMid"
+              }
+            },
+            "kind": "path",
+            "commands": [
+              {
+                "op": "M",
+                "to": {
+                  "x": 0.04,
+                  "y": 0.86
+                }
+              },
+              {
+                "op": "L",
+                "to": {
+                  "x": 0.22,
+                  "y": 0.76
+                }
+              },
+              {
+                "op": "L",
+                "to": {
+                  "x": 0.18,
+                  "y": 0.73
+                }
+              },
+              {
+                "op": "L",
+                "to": {
+                  "x": 0.04,
+                  "y": 0.8
+                }
+              },
+              {
+                "op": "Z"
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "chrome"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0,
+              "y": 0.78
+            },
+            "r": 0.032
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "bakelite"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0,
+              "y": 0.78
+            },
+            "r": 0.014
+          }
+        ]
+      }
+    ]
+  },
+  "globalLight": {
+    "angleDeg": 125,
+    "intensity": 1,
+    "elevation": 55
+  },
+  "imperfection": {
+    "seed": 17
+  }
+}

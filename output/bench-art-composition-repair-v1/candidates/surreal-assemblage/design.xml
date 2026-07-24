@@ -1,0 +1,152 @@
+<Document size="512" background="#1a1814" lightAngle="125" lightIntensity="0.95" lightElevation="52" seed="11">
+  <Palette>
+    <Color name="soil" hex="#3a3228" />
+    <Color name="soil-lit" hex="#5c4e3c" />
+    <Color name="pod" hex="#8b5a2b" />
+    <Color name="pod-dark" hex="#5c3a18" />
+    <Color name="pod-inner" hex="#c4a06a" />
+    <Color name="pod-edge" hex="#a07040" />
+    <Color name="brass" hex="#b8974e" />
+    <Color name="brass-dark" hex="#7a6230" />
+    <Color name="brass-bright" hex="#d4b86a" />
+    <Color name="steel" hex="#8a9098" />
+    <Color name="paper" hex="#e8dcc4" />
+    <Color name="ink" hex="#2a241c" />
+    <Color name="route" hex="#4a7a52" />
+    <Color name="mark-seed" hex="#c4783a" />
+    <Color name="mark-weather" hex="#5a8a9a" />
+    <Color name="mark-route" hex="#8a5a6a" />
+  </Palette>
+  <RasterAssets>
+    <RasterAsset id="owned-landscape-cutout" mediaType="image/png" dataBase64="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" width="192" height="128" sha256="9158446472f10a28acce04560384b6240760ece0ab8c76a29a82726e014c9941" description="Owned geometric landscape fragment generated for the scrapbook control" license="owned" sourceRef="bench-positive-control:collage-landscape-v1" attestedBy="Davinci Bench" />
+  </RasterAssets>
+  <Root>
+    <Group id="ground-plane" material="matte-plastic" elevation="0">
+      <Ellipse center="0.05 -0.62" rx="0.95" ry="0.24" fill="soil" />
+      <Ellipse center="0.12 -0.58" rx="0.5" ry="0.1" fill="soil-lit" opacity="0.4" />
+    </Group>
+    <Group id="seed-pod" material="matte-plastic" elevation="0">
+      <!-- Back wall: one continuous, tapered organic pod silhouette. -->
+      <Path jitterRot="0.4" jitterOff="0.003" fill="pod-dark">
+        <M to="-0.82 -0.43" />
+        <C c1="-0.65 -0.18" c2="-0.34 -0.18" to="0 -0.26" />
+        <C c1="0.34 -0.18" c2="0.65 -0.18" to="0.82 -0.43" />
+        <C c1="0.59 -0.69" c2="0.31 -0.76" to="0 -0.72" />
+        <C c1="-0.31 -0.76" c2="-0.59 -0.69" to="-0.82 -0.43" />
+        <Z />
+      </Path>
+      <Path fill="none" stroke="pod-dark" strokeWidth="0.045">
+        <M to="-0.79 -0.41" />
+        <C c1="-0.91 -0.35" c2="-0.92 -0.24" to="-0.84 -0.19" />
+      </Path>
+      <!-- The long pale slit is the opened inner cavity. -->
+      <Path fill="pod-inner">
+        <M to="-0.68 -0.41" />
+        <C c1="-0.50 -0.27" c2="-0.25 -0.30" to="0 -0.34" />
+        <C c1="0.25 -0.30" c2="0.50 -0.27" to="0.68 -0.41" />
+        <C c1="0.48 -0.58" c2="0.24 -0.62" to="0 -0.59" />
+        <C c1="-0.24 -0.62" c2="-0.48 -0.58" to="-0.68 -0.41" />
+        <Z />
+      </Path>
+      <!-- Fibrous veins converge toward the split seam. -->
+      <Path fill="none" stroke="pod-dark" strokeWidth="0.012" opacity="0.65">
+        <M to="-0.72 -0.48" />
+        <C c1="-0.52 -0.46" c2="-0.31 -0.39" to="-0.12 -0.34" />
+      </Path>
+      <Path fill="none" stroke="pod-dark" strokeWidth="0.012" opacity="0.55">
+        <M to="-0.66 -0.58" />
+        <C c1="-0.47 -0.53" c2="-0.29 -0.46" to="-0.10 -0.39" />
+      </Path>
+      <Path fill="none" stroke="pod-dark" strokeWidth="0.012" opacity="0.65">
+        <M to="0.72 -0.48" />
+        <C c1="0.52 -0.46" c2="0.31 -0.39" to="0.12 -0.34" />
+      </Path>
+      <Path fill="none" stroke="pod-dark" strokeWidth="0.012" opacity="0.55">
+        <M to="0.66 -0.58" />
+        <C c1="0.47 -0.53" c2="0.29 -0.46" to="0.10 -0.39" />
+      </Path>
+
+      <!-- Middle layer: the instrument grows through the open cavity. -->
+      <Group id="station-assembly" material="matte-plastic" elevation="0">
+        <Rect center="0 -0.35" width="0.10" height="0.48" rx="0.025" fill="brass-dark" />
+        <Rect center="0 0.04" width="0.28" height="0.42" rx="0.045" fill="brass" />
+        <Ellipse center="0 0.28" rx="0.18" ry="0.055" fill="brass-bright" />
+        <Rect center="0 -0.13" width="0.34" height="0.07" rx="0.02" fill="brass-dark" />
+        <Group material="glossy-screen" elevation="0">
+          <Circle center="0 0.055" r="0.095" fill="#1a2420" />
+          <Circle center="0 0.055" r="0.070" fill="paper" />
+          <Line a="0 0.055" b="0.045 0.098" stroke="mark-weather" strokeWidth="0.013" />
+          <Circle center="0 0.055" r="0.012" fill="brass-dark" />
+        </Group>
+        <Circle center="-0.105 -0.045" r="0.018" fill="brass-dark" />
+        <Circle center="0.105 -0.045" r="0.018" fill="brass-dark" />
+        <Rect center="0 0.43" width="0.055" height="0.25" rx="0.012" fill="steel" />
+        <Line a="-0.18 0.49" b="0.18 0.49" stroke="steel" strokeWidth="0.02" />
+        <Circle center="-0.20 0.49" r="0.035" fill="brass-dark" />
+        <Circle center="0.20 0.49" r="0.035" fill="brass-dark" />
+        <Circle center="0 0.49" r="0.028" fill="brass-bright" />
+
+        <!-- Route evidence is now a tiny instrument readout. -->
+        <Group id="route-fragment" material="matte-paper" elevation="0">
+          <Rect center="0 -0.075" width="0.18" height="0.038" rx="0.009" fill="paper" />
+          <Path fill="none" stroke="route" strokeWidth="0.009">
+            <M to="-0.065 -0.078" />
+            <C c1="-0.025 -0.045" c2="0.015 -0.105" to="0.060 -0.070" />
+          </Path>
+          <Circle center="0.060 -0.070" r="0.009" fill="mark-route" />
+        </Group>
+
+        <!-- Seed, weather, and route duties read as panel annotations. -->
+        <Group id="evidence-marks" material="matte-paper" elevation="0">
+          <Group id="mark-seed-tag">
+            <Ellipse center="-0.085 -0.132" rx="0.012" ry="0.018" fill="mark-seed" />
+          </Group>
+          <Group id="mark-weather-tag">
+            <Circle center="0 -0.132" r="0.012" fill="mark-weather" />
+          </Group>
+          <Group id="mark-route-pin">
+            <Circle center="0.085 -0.132" r="0.012" fill="mark-route" />
+          </Group>
+        </Group>
+      </Group>
+
+      <Group id="vane" material="matte-plastic" elevation="0">
+        <Rect center="0 0.72" width="0.038" height="0.40" rx="0.01" fill="steel" />
+        <Line a="-0.25 0.89" b="0.23 0.89" stroke="brass-bright" strokeWidth="0.024" />
+        <Circle center="-0.25 0.89" r="0.040" fill="brass-dark" />
+        <Circle center="0 0.89" r="0.034" fill="steel" />
+        <Polygon points="0.31 0.89, 0.17 0.98, 0.17 0.80" fill="brass-bright" />
+      </Group>
+
+      <!-- Foreground husk lips occlude the station root and curl away from the seam. -->
+      <Path fill="pod">
+        <M to="-0.80 -0.42" />
+        <C c1="-0.61 -0.22" c2="-0.33 -0.23" to="-0.07 -0.33" />
+        <C c1="-0.25 -0.38" c2="-0.50 -0.42" to="-0.70 -0.50" />
+        <C c1="-0.79 -0.51" c2="-0.85 -0.47" to="-0.80 -0.42" />
+        <Z />
+      </Path>
+      <Path fill="pod-edge">
+        <M to="0.80 -0.42" />
+        <C c1="0.61 -0.22" c2="0.33 -0.23" to="0.07 -0.33" />
+        <C c1="0.25 -0.38" c2="0.50 -0.42" to="0.70 -0.50" />
+        <C c1="0.79 -0.51" c2="0.85 -0.47" to="0.80 -0.42" />
+        <Z />
+      </Path>
+      <Path fill="pod-edge">
+        <M to="-0.36 -0.42" />
+        <C c1="-0.19 -0.49" c2="-0.08 -0.51" to="0 -0.48" />
+        <C c1="0.08 -0.51" c2="0.19 -0.49" to="0.36 -0.42" />
+        <C c1="0.23 -0.58" c2="0.10 -0.61" to="0 -0.58" />
+        <C c1="-0.10 -0.61" c2="-0.23 -0.58" to="-0.36 -0.42" />
+        <Z />
+      </Path>
+
+      <!-- Visible seeds sit in the cavity in front of the lower lip. -->
+      <Ellipse center="-0.43 -0.42" rx="0.055" ry="0.030" fill="mark-seed" />
+      <Ellipse center="-0.25 -0.46" rx="0.050" ry="0.028" fill="brass-bright" />
+      <Ellipse center="0.27 -0.46" rx="0.050" ry="0.028" fill="brass-bright" />
+      <Ellipse center="0.45 -0.42" rx="0.055" ry="0.030" fill="mark-seed" />
+    </Group>
+  </Root>
+</Document>

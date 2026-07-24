@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-803805fd046a899f",
+  "planSha256": "9b43b086be1c9ea8d1725e68b2badb882c0c7a90171be780eb98a9fd2ccaed3f",
+  "blindReportSha256": "e53f10bd5dcde4f987659c66c5d0f19483ff68385a6a91ce91bf6b74ee2dea5c",
+  "elementChecks": [
+    {
+      "id": "ground-plane",
+      "recognized": false,
+      "confidence": 0.03,
+      "evidence": "The blind report describes no ground plane or shared cast shadow."
+    },
+    {
+      "id": "route-fragment",
+      "recognized": false,
+      "confidence": 0.22,
+      "evidence": "A cream paper-like shape at lower left is reported, but no migratory route or torn map fragment is identified."
+    },
+    {
+      "id": "seed-pod",
+      "recognized": false,
+      "confidence": 0.14,
+      "evidence": "The report identifies two overlapping brown circular forms, not a split seed pod or husk."
+    },
+    {
+      "id": "station-assembly",
+      "recognized": false,
+      "confidence": 0.34,
+      "evidence": "The central form is only recognized as a gray mechanical-looking device or totem, not a brass field station."
+    },
+    {
+      "id": "vane",
+      "recognized": false,
+      "confidence": 0.43,
+      "evidence": "An arrowhead-like top is visible, but the report does not identify it as a wind-catching vane."
+    },
+    {
+      "id": "evidence-marks",
+      "recognized": false,
+      "confidence": 0.08,
+      "evidence": "Scattered tiles and small markers are reported, but not three duty-specific evidence marks."
+    }
+  ],
+  "relationshipChecks": [
+    {
+      "id": "pod-contains-station",
+      "visible": false,
+      "confidence": 0.06,
+      "evidence": "The blind viewer reports foreground overlap of a gray device and two brown circles; this does not establish pod containment or emergence."
+    },
+    {
+      "id": "station-bears-vane",
+      "visible": true,
+      "confidence": 0.92,
+      "evidence": "The blind viewer explicitly reports a narrow gray stem connecting the arrowhead-like top to the gray vertical device."
+    },
+    {
+      "id": "assembly-on-ground",
+      "visible": false,
+      "confidence": 0.03,
+      "evidence": "No ground contact or unified cast shadow is described."
+    },
+    {
+      "id": "route-measures-mission",
+      "visible": false,
+      "confidence": 0.04,
+      "evidence": "No route, migratory path, or alignment behind the central device is reported."
+    },
+    {
+      "id": "marks-prove-duties",
+      "visible": false,
+      "confidence": 0.05,
+      "evidence": "The reported symbols and loose pieces do not form an obvious shared system and are not linked to seed, weather, or route duties."
+    }
+  ],
+  "focalMatched": true,
+  "focalConfidence": 0.94,
+  "conceptMatched": false,
+  "conceptConfidence": 0.03,
+  "notes": "The central emphasis is independently visible, and the top-to-device attachment is explicit. However, the blind reading does not recognize the intended seed pod, brass field station, wind vane, route fragment, evidence duties, containment, emergence, or coherent hybrid concept."
+}

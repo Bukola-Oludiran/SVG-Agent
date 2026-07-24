@@ -1,0 +1,262 @@
+<Document size="512" background="#0a0618" seed="42">
+  <Palette>
+    <Color name="void" hex="#0a0618" />
+    <Color name="deep" hex="#1a0a2e" />
+    <Color name="purple" hex="#4a1c6b" />
+    <Color name="magenta" hex="#ff2e97" />
+    <Color name="pink" hex="#ff71ce" />
+    <Color name="cyan" hex="#01cdfe" />
+    <Color name="mint" hex="#05ffa1" />
+    <Color name="peach" hex="#ffb86c" />
+    <Color name="cream" hex="#f8e9a1" />
+    <Color name="chrome" hex="#c0c0c0" />
+    <Color name="chromeDark" hex="#7a7a7a" />
+    <Color name="chromeFace" hex="#d4d0c8" />
+    <Color name="titleBlue" hex="#000080" />
+    <Color name="white" hex="#ffffff" />
+    <Color name="black" hex="#000000" />
+    <Color name="wire" hex="#b967ff" />
+    <Color name="terminal" hex="#0c1020" />
+    <Color name="device" hex="#2a2832" />
+    <Color name="deviceHi" hex="#4a4658" />
+  </Palette>
+  <Defs>
+    <LinearGradient id="skyGrad" from="0.5 0" to="0.5 1">
+      <Stop offset="0" color="#120428" />
+      <Stop offset="0.4" color="#3d1570" />
+      <Stop offset="0.65" color="#c44569" />
+      <Stop offset="1" color="#ff6b35" />
+    </LinearGradient>
+    <LinearGradient id="titleBar" from="0 0.5" to="1 0.5">
+      <Stop offset="0" color="#000080" />
+      <Stop offset="1" color="#1084d0" />
+    </LinearGradient>
+    <LinearGradient id="screenGlow" from="0.5 0" to="0.5 1">
+      <Stop offset="0" color="#0a4a58" />
+      <Stop offset="0.4" color="#01cdfe" />
+      <Stop offset="1" color="#053540" />
+    </LinearGradient>
+    <LinearGradient id="podGrad" from="0.25 0.15" to="0.75 0.9">
+      <Stop offset="0" color="#05ffa1" />
+      <Stop offset="0.45" color="#01cdfe" />
+      <Stop offset="1" color="#b967ff" />
+    </LinearGradient>
+    <LinearGradient id="vaneGrad" from="0 0.5" to="1 0.5">
+      <Stop offset="0" color="#ff71ce" />
+      <Stop offset="0.5" color="#ff2e97" />
+      <Stop offset="1" color="#b967ff" />
+    </LinearGradient>
+    <LinearGradient id="deviceBody" from="0.2 0" to="0.8 1">
+      <Stop offset="0" color="#4a4658" />
+      <Stop offset="0.5" color="#2a2832" />
+      <Stop offset="1" color="#1a1820" />
+    </LinearGradient>
+    <GaussianBlur id="softGhost" blur="0.012" />
+    <ChromaticAberration id="ca" dx="0.01" dy="0" />
+  </Defs>
+  <Root>
+    <Group id="landscape">
+      <Rect center="0 0" width="2.2" height="2.2" fill="url(skyGrad)" />
+      <Circle center="0.05 -0.08" r="0.32" fill="#ff8c42" opacity="0.95" />
+      <Circle center="0.05 -0.08" r="0.24" fill="#ffd27a" opacity="0.7" />
+      <Circle center="0.05 -0.08" r="0.14" fill="#fff0c0" opacity="0.5" />
+      <Group id="sun-bands" opacity="0.55">
+        <Rect center="0.05 -0.02" width="0.7" height="0.025" fill="void" />
+        <Rect center="0.05 -0.1" width="0.7" height="0.02" fill="void" />
+        <Rect center="0.05 -0.17" width="0.65" height="0.018" fill="void" />
+        <Rect center="0.05 0.05" width="0.6" height="0.015" fill="void" />
+      </Group>
+      <Group id="grid-plane">
+        <Polygon points="-1.2 -0.28, 1.2 -0.28, 1.6 -1.2, -1.6 -1.2" fill="#12082a" opacity="0.75" />
+        <Line a="-1.15 -0.35" b="1.15 -0.35" stroke="magenta" strokeWidth="0.01" opacity="0.7" />
+        <Line a="-1.2 -0.45" b="1.2 -0.45" stroke="magenta" strokeWidth="0.009" opacity="0.6" />
+        <Line a="-1.28 -0.58" b="1.28 -0.58" stroke="cyan" strokeWidth="0.008" opacity="0.55" />
+        <Line a="-1.35 -0.74" b="1.35 -0.74" stroke="cyan" strokeWidth="0.007" opacity="0.45" />
+        <Line a="-1.45 -0.94" b="1.45 -0.94" stroke="wire" strokeWidth="0.006" opacity="0.4" />
+        <Line a="0 -0.28" b="0 -1.15" stroke="pink" strokeWidth="0.007" opacity="0.5" />
+        <Line a="-0.18 -0.28" b="-0.6 -1.15" stroke="cyan" strokeWidth="0.006" opacity="0.45" />
+        <Line a="0.18 -0.28" b="0.6 -1.15" stroke="cyan" strokeWidth="0.006" opacity="0.45" />
+        <Line a="-0.36 -0.28" b="-1.1 -1.15" stroke="wire" strokeWidth="0.005" opacity="0.4" />
+        <Line a="0.36 -0.28" b="1.1 -1.15" stroke="wire" strokeWidth="0.005" opacity="0.4" />
+        <Line a="-0.55 -0.28" b="-1.5 -1.1" stroke="magenta" strokeWidth="0.004" opacity="0.3" />
+        <Line a="0.55 -0.28" b="1.5 -1.1" stroke="magenta" strokeWidth="0.004" opacity="0.3" />
+        <Polygon points="-0.6 -0.45, -0.18 -0.45, -0.25 -0.58, -0.75 -0.58" fill="purple" opacity="0.55" />
+        <Polygon points="0.18 -0.45, 0.6 -0.45, 0.75 -0.58, 0.25 -0.58" fill="purple" opacity="0.55" />
+        <Polygon points="-0.25 -0.58, 0.25 -0.58, 0.32 -0.74, -0.32 -0.74" fill="titleBlue" opacity="0.3" />
+        <Polygon points="-1.05 -0.74, -0.32 -0.74, -0.42 -0.94, -1.25 -0.94" fill="purple" opacity="0.4" />
+        <Polygon points="0.32 -0.74, 1.05 -0.74, 1.25 -0.94, 0.42 -0.94" fill="purple" opacity="0.4" />
+      </Group>
+      <Group id="wire-mountains">
+        <Polyline points="-1.15 -0.28, -0.85 0.22, -0.55 -0.08, -0.22 0.42, 0.12 0.02, 0.38 0.35, 0.62 -0.05, 0.92 0.28, 1.15 -0.28" fill="none" stroke="wire" strokeWidth="0.016" />
+        <Polyline points="-1.15 -0.28, -0.85 0.22, -0.55 -0.08, -0.22 0.42, 0.12 0.02, 0.38 0.35, 0.62 -0.05, 0.92 0.28, 1.15 -0.28" fill="none" stroke="cyan" strokeWidth="0.006" opacity="0.7" />
+        <Line a="-0.22 0.42" b="-0.22 -0.28" stroke="pink" strokeWidth="0.005" opacity="0.45" />
+        <Line a="0.38 0.35" b="0.38 -0.28" stroke="mint" strokeWidth="0.005" opacity="0.4" />
+        <Line a="-0.85 0.22" b="-0.85 -0.28" stroke="cyan" strokeWidth="0.004" opacity="0.3" />
+        <Line a="0.92 0.28" b="0.92 -0.28" stroke="wire" strokeWidth="0.004" opacity="0.3" />
+        <Polygon points="-1.15 -0.28, -0.85 0.22, -0.55 -0.08, -0.22 0.42, 0.12 0.02, 0.38 0.35, 0.62 -0.05, 0.92 0.28, 1.15 -0.28" fill="wire" opacity="0.08" />
+      </Group>
+    </Group>
+    <Group id="desktop-ui">
+      <Group id="main-window">
+        <Rect center="-0.12 0.48" width="1.28" height="0.62" rx="0.008" fill="chromeFace" stroke="chromeDark" strokeWidth="0.01" />
+        <Rect center="-0.12 0.74" width="1.26" height="0.09" fill="url(titleBar)" />
+        <Text at="-0.68 0.73" content="SEED_COURIER.exe" fontSize="0.052" fontFamily="monospace" fontWeight="700" anchor="start" fill="white" />
+        <Rect center="0.32 0.74" width="0.065" height="0.055" fill="chromeFace" stroke="chromeDark" strokeWidth="0.007" />
+        <Rect center="0.4 0.74" width="0.065" height="0.055" fill="chromeFace" stroke="chromeDark" strokeWidth="0.007" />
+        <Rect center="0.48 0.74" width="0.065" height="0.055" fill="chromeFace" stroke="chromeDark" strokeWidth="0.007" />
+        <Line a="0.455 0.725" b="0.505 0.755" stroke="black" strokeWidth="0.009" />
+        <Line a="0.505 0.725" b="0.455 0.755" stroke="black" strokeWidth="0.009" />
+        <Rect center="-0.12 0.44" width="1.18" height="0.46" fill="terminal" />
+        <Text at="-0.64 0.58" content="&gt; CATALOG: seed/wx/route" fontSize="0.038" fontFamily="monospace" anchor="start" fill="mint" />
+        <Text at="-0.64 0.5" content="&gt; WIND: 14kn NE   OK" fontSize="0.036" fontFamily="monospace" anchor="start" fill="cyan" />
+        <Text at="-0.64 0.42" content="&gt; POD_LINK: ACTIVE" fontSize="0.036" fontFamily="monospace" anchor="start" fill="pink" />
+        <Text at="-0.64 0.34" content="&gt; MARKERS: 3 LOCKED" fontSize="0.036" fontFamily="monospace" anchor="start" fill="cream" />
+        <Text at="-0.64 0.26" content="&gt; _" fontSize="0.04" fontFamily="monospace" anchor="start" fill="white" />
+        <Rect center="-0.12 0.22" width="1.18" height="0.055" fill="chrome" />
+        <Text at="-0.64 0.21" content="COM1 | 9600 baud | FIELD" fontSize="0.028" fontFamily="monospace" anchor="start" fill="black" />
+      </Group>
+      <Group id="route-dialog">
+        <Rect center="0.52 0.58" width="0.58" height="0.42" fill="chromeFace" stroke="chromeDark" strokeWidth="0.01" />
+        <Rect center="0.52 0.74" width="0.56" height="0.08" fill="url(titleBar)" />
+        <Text at="0.28 0.73" content="route.map" fontSize="0.036" fontFamily="monospace" anchor="start" fill="white" />
+        <Rect center="0.7 0.74" width="0.06" height="0.05" fill="chromeFace" stroke="chromeDark" strokeWidth="0.006" />
+        <Line a="0.68 0.725" b="0.72 0.755" stroke="black" strokeWidth="0.008" />
+        <Line a="0.72 0.725" b="0.68 0.755" stroke="black" strokeWidth="0.008" />
+        <Rect center="0.52 0.52" width="0.5" height="0.28" fill="#0a1420" />
+        <Circle center="0.35 0.55" r="0.03" fill="magenta" />
+        <Circle center="0.52 0.45" r="0.03" fill="cyan" />
+        <Circle center="0.68 0.58" r="0.03" fill="mint" />
+        <Line a="0.35 0.55" b="0.52 0.45" stroke="wire" strokeWidth="0.01" />
+        <Line a="0.52 0.45" b="0.68 0.58" stroke="wire" strokeWidth="0.01" />
+      </Group>
+      <Group id="route-ghost" opacity="0.3" filter="ca">
+        <Rect center="0.58 0.62" width="0.58" height="0.42" fill="none" stroke="cyan" strokeWidth="0.012" />
+      </Group>
+      <Group id="taskbar">
+        <Rect center="0 -0.93" width="2.2" height="0.13" fill="chromeFace" />
+        <Rect center="0 -0.93" width="2.2" height="0.01" fill="white" opacity="0.5" />
+        <Rect center="-0.78 -0.93" width="0.3" height="0.09" rx="0.015" fill="chrome" stroke="white" strokeWidth="0.008" />
+        <Text at="-0.78 -0.94" content="Start" fontSize="0.04" fontFamily="sans-serif" fontWeight="700" anchor="middle" fill="black" />
+        <Rect center="-0.32 -0.93" width="0.48" height="0.08" fill="chrome" stroke="chromeDark" strokeWidth="0.005" />
+        <Text at="-0.32 -0.94" content="SEED_COURIER" fontSize="0.028" fontFamily="monospace" anchor="middle" fill="black" />
+        <Rect center="0.22 -0.93" width="0.36" height="0.08" fill="chrome" stroke="chromeDark" strokeWidth="0.005" />
+        <Text at="0.22 -0.94" content="route.map" fontSize="0.028" fontFamily="monospace" anchor="middle" fill="black" />
+        <Rect center="0.78 -0.93" width="0.3" height="0.08" fill="chrome" stroke="chromeDark" strokeWidth="0.004" />
+        <Text at="0.78 -0.94" content="3:33 PM" fontSize="0.03" fontFamily="monospace" anchor="middle" fill="black" />
+      </Group>
+    </Group>
+    <Group id="station">
+      <Rect center="-0.18 -0.18" width="0.78" height="0.58" rx="0.07" fill="url(deviceBody)" stroke="#15141a" strokeWidth="0.014" />
+      <Rect center="-0.18 -0.18" width="0.72" height="0.52" rx="0.055" fill="none" stroke="deviceHi" strokeWidth="0.01" />
+      <Rect center="-0.18 -0.12" width="0.58" height="0.34" rx="0.025" fill="#0a0c10" />
+      <Rect center="-0.18 -0.12" width="0.52" height="0.28" rx="0.015" fill="url(screenGlow)" />
+      <Text at="-0.18 -0.02" content="FIELD OK" fontSize="0.048" fontFamily="monospace" fontWeight="700" anchor="middle" fill="mint" />
+      <Text at="-0.18 -0.11" content="SEED x247" fontSize="0.042" fontFamily="monospace" anchor="middle" fill="white" />
+      <Text at="-0.18 -0.19" content="WX 18C" fontSize="0.036" fontFamily="monospace" anchor="middle" fill="cyan" />
+      <Text at="-0.18 -0.26" content="MIG ▲ NE" fontSize="0.034" fontFamily="monospace" anchor="middle" fill="pink" />
+      <Circle center="-0.38 -0.38" r="0.04" fill="chrome" stroke="chromeDark" strokeWidth="0.007" />
+      <Circle center="-0.18 -0.38" r="0.04" fill="cyan" stroke="#0a3d4a" strokeWidth="0.007" />
+      <Circle center="0.02 -0.38" r="0.04" fill="chrome" stroke="chromeDark" strokeWidth="0.007" />
+      <Rect center="-0.54 -0.12" width="0.045" height="0.14" rx="0.012" fill="#0e0c14" />
+      <Rect center="-0.54 -0.28" width="0.045" height="0.08" rx="0.01" fill="#0e0c14" />
+      <Rect center="0.18 0.02" width="0.028" height="0.22" rx="0.01" fill="chrome" stroke="chromeDark" strokeWidth="0.005" />
+      <Circle center="0.18 0.15" r="0.032" fill="magenta" stroke="pink" strokeWidth="0.008" />
+      <Rect center="-0.54 0.08" width="0.04" height="0.04" fill="white" stroke="black" strokeWidth="0.006" />
+      <Rect center="0.18 0.08" width="0.04" height="0.04" fill="white" stroke="black" strokeWidth="0.006" />
+      <Rect center="-0.54 -0.44" width="0.04" height="0.04" fill="white" stroke="black" strokeWidth="0.006" />
+      <Rect center="0.18 -0.44" width="0.04" height="0.04" fill="white" stroke="black" strokeWidth="0.006" />
+      <Rect center="-0.18 -0.18" width="0.78" height="0.58" rx="0.07" fill="none" stroke="white" strokeWidth="0.006" opacity="0.5" strokeDasharray="0.025 0.015" />
+    </Group>
+    <Group id="vane">
+      <Rect center="0.15 0.12" width="0.032" height="0.62" rx="0.01" fill="chrome" stroke="chromeDark" strokeWidth="0.007" />
+      <Polygon points="0.15 0.48, 0.48 0.4, 0.15 0.32, 0.15 0.36, -0.12 0.36, -0.12 0.44, 0.15 0.44" fill="url(vaneGrad)" stroke="#ff71ce" strokeWidth="0.01" />
+      <Circle center="-0.16 0.4" r="0.045" fill="cream" stroke="peach" strokeWidth="0.01" />
+      <Circle center="0.15 0.4" r="0.04" fill="white" stroke="magenta" strokeWidth="0.012" />
+      <Circle center="0.15 0.4" r="0.016" fill="magenta" />
+      <Polygon points="0.22 0.54, 0.55 0.46, 0.22 0.38, 0.22 0.42, -0.05 0.42, -0.05 0.5, 0.22 0.5" fill="cyan" opacity="0.28" />
+      <Polygon points="0.08 0.56, 0.41 0.48, 0.08 0.4, 0.08 0.44, -0.19 0.44, -0.19 0.52, 0.08 0.52" fill="mint" opacity="0.18" />
+    </Group>
+    <Group id="seed-pod">
+      <Ellipse center="0.58 -0.22" rx="0.18" ry="0.26" fill="none" stroke="magenta" strokeWidth="0.014" opacity="0.55" />
+      <Ellipse center="0.42 -0.32" rx="0.18" ry="0.26" fill="none" stroke="cyan" strokeWidth="0.012" opacity="0.45" />
+      <Ellipse center="0.5 -0.27" rx="0.175" ry="0.25" fill="url(podGrad)" stroke="mint" strokeWidth="0.014" />
+      <Ellipse center="0.5 -0.27" rx="0.055" ry="0.22" fill="none" stroke="white" strokeWidth="0.01" opacity="0.55" />
+      <Circle center="0.46 -0.18" r="0.035" fill="#0a2030" opacity="0.75" />
+      <Circle center="0.55 -0.28" r="0.03" fill="#0a2030" opacity="0.75" />
+      <Circle center="0.47 -0.36" r="0.032" fill="#0a2030" opacity="0.75" />
+      <Rect center="0.5 -0.54" width="0.035" height="0.09" rx="0.012" fill="peach" />
+      <Ellipse center="0.62 -0.52" rx="0.07" ry="0.028" fill="mint" opacity="0.85" />
+      <Group id="pod-pixels" opacity="0.4">
+        <Group fill="white">
+          <Rect center="0.481667 -0.21" width="0.036667" height="0.04" />
+          <Rect center="0.518333 -0.21" width="0.036667" height="0.04" />
+          <Rect center="0.445 -0.25" width="0.036667" height="0.04" />
+          <Rect center="0.481667 -0.25" width="0.036667" height="0.04" />
+          <Rect center="0.518333 -0.25" width="0.036667" height="0.04" />
+          <Rect center="0.555 -0.25" width="0.036667" height="0.04" />
+          <Rect center="0.445 -0.29" width="0.036667" height="0.04" />
+          <Rect center="0.481667 -0.29" width="0.036667" height="0.04" />
+          <Rect center="0.518333 -0.29" width="0.036667" height="0.04" />
+          <Rect center="0.555 -0.29" width="0.036667" height="0.04" />
+          <Rect center="0.481667 -0.33" width="0.036667" height="0.04" />
+          <Rect center="0.518333 -0.33" width="0.036667" height="0.04" />
+        </Group>
+      </Group>
+      <Rect center="0.5 -0.42" width="0.14" height="0.05" rx="0.008" fill="chromeFace" opacity="0.9" />
+      <Text at="0.5 -0.43" content="ID:07" fontSize="0.028" fontFamily="monospace" fontWeight="700" anchor="middle" fill="black" />
+    </Group>
+    <Group id="markers">
+      <Group id="marker-seed">
+        <Circle center="-0.68 0.02" r="0.1" fill="mint" stroke="white" strokeWidth="0.014" />
+        <Polygon points="-0.68 -0.18, -0.58 -0.02, -0.78 -0.02" fill="mint" stroke="white" strokeWidth="0.008" />
+        <Text at="-0.68 0.03" content="S" fontSize="0.08" fontFamily="monospace" fontWeight="700" anchor="middle" fill="#0a2030" />
+        <Circle center="-0.63 0.08" r="0.1" fill="none" stroke="cyan" strokeWidth="0.01" opacity="0.4" />
+      </Group>
+      <Group id="marker-wx">
+        <Rect center="0 -0.62" width="0.18" height="0.18" rx="0.025" fill="cyan" stroke="white" strokeWidth="0.014" />
+        <Polygon points="0 -0.8, 0.09 -0.64, -0.09 -0.64" fill="cyan" stroke="white" strokeWidth="0.006" />
+        <Text at="0 -0.63" content="W" fontSize="0.08" fontFamily="monospace" fontWeight="700" anchor="middle" fill="#0a2030" />
+        <Rect center="0.06 -0.57" width="0.18" height="0.18" rx="0.025" fill="none" stroke="magenta" strokeWidth="0.01" opacity="0.4" />
+      </Group>
+      <Group id="marker-mig">
+        <Circle center="0.72 0.12" r="0.1" fill="pink" stroke="white" strokeWidth="0.014" />
+        <Polygon points="0.72 -0.08, 0.82 0.08, 0.62 0.08" fill="pink" stroke="white" strokeWidth="0.008" />
+        <Text at="0.72 0.13" content="M" fontSize="0.08" fontFamily="monospace" fontWeight="700" anchor="middle" fill="#0a2030" />
+        <Circle center="0.78 0.17" r="0.1" fill="none" stroke="mint" strokeWidth="0.01" opacity="0.4" />
+      </Group>
+      <Polyline points="-0.68 0.02, 0 -0.62, 0.72 0.12" fill="none" stroke="cream" strokeWidth="0.012" opacity="0.75" strokeDasharray="0.035 0.02" />
+      <Polyline points="-0.63 0.08, 0.06 -0.57, 0.78 0.17" fill="none" stroke="magenta" strokeWidth="0.007" opacity="0.4" strokeDasharray="0.025 0.022" />
+    </Group>
+    <Group id="fracture">
+      <Group id="scanlines" opacity="0.1">
+        <Symmetry repeat="22" step="0 0.09">
+          <Rect center="0 0.95" width="2.2" height="0.03" fill="black" />
+        </Symmetry>
+      </Group>
+      <Group id="error-dialog">
+        <Rect center="-0.58 0.28" width="0.44" height="0.22" fill="chromeFace" stroke="chromeDark" strokeWidth="0.01" />
+        <Rect center="-0.58 0.36" width="0.42" height="0.055" fill="titleBlue" />
+        <Text at="-0.76 0.35" content="Catalog.exe" fontSize="0.028" fontFamily="monospace" anchor="start" fill="white" />
+        <Circle center="-0.72 0.22" r="0.035" fill="#ffcc00" stroke="black" strokeWidth="0.006" />
+        <Text at="-0.72 0.21" content="!" fontSize="0.04" fontFamily="sans-serif" fontWeight="700" anchor="middle" fill="black" />
+        <Text at="-0.48 0.22" content="SEED NOT FOUND" fontSize="0.03" fontFamily="monospace" fontWeight="700" anchor="middle" fill="black" />
+      </Group>
+      <Polygon points="0.28 -0.48, 0.28 -0.28, 0.35 -0.35, 0.42 -0.22, 0.47 -0.25, 0.38 -0.38, 0.48 -0.38" fill="white" stroke="black" strokeWidth="0.01" />
+      <Group id="jpeg-blocks">
+        <Rect center="0.78 -0.48" width="0.09" height="0.09" fill="magenta" opacity="0.7" />
+        <Rect center="0.87 -0.48" width="0.09" height="0.09" fill="cyan" opacity="0.7" />
+        <Rect center="0.96 -0.48" width="0.09" height="0.09" fill="peach" opacity="0.7" />
+        <Rect center="0.78 -0.57" width="0.09" height="0.09" fill="mint" opacity="0.7" />
+        <Rect center="0.87 -0.57" width="0.09" height="0.09" fill="purple" opacity="0.7" />
+        <Rect center="0.96 -0.57" width="0.09" height="0.09" fill="pink" opacity="0.7" />
+      </Group>
+      <Group id="desktop-icon" opacity="0.85">
+        <Rect center="0.78 0.38" width="0.12" height="0.1" rx="0.01" fill="#e8c84a" />
+        <Rect center="0.76 0.42" width="0.06" height="0.03" fill="#d4a820" />
+        <Text at="0.78 0.28" content="seeds/" fontSize="0.03" fontFamily="monospace" anchor="middle" fill="white" />
+      </Group>
+      <Rect center="0.1 -0.72" width="1.8" height="0.02" fill="cyan" opacity="0.25" />
+      <Rect center="-0.2 0.85" width="1.4" height="0.015" fill="magenta" opacity="0.2" />
+    </Group>
+  </Root>
+</Document>

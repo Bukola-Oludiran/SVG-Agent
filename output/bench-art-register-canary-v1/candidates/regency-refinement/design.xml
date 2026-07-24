@@ -1,0 +1,155 @@
+<Document size="512" background="#f3ebe0" lightAngle="105" lightIntensity="0.75" lightElevation="62" seed="23">
+  <Palette>
+    <Color name="paper" hex="#f3ebe0" />
+    <Color name="field" hex="#ebe2d4" />
+    <Color name="ink" hex="#2c261f" />
+    <Color name="rule" hex="#3a322a" />
+    <Color name="cameo" hex="#f7f1e6" />
+    <Color name="cameoShade" hex="#e0d5c4" />
+    <Color name="brass" hex="#9a8260" />
+    <Color name="seed" hex="#6a5638" />
+    <Color name="leaf" hex="#4f5e42" />
+    <Color name="sky" hex="#6d7f8c" />
+    <Color name="accent" hex="#7a4a36" />
+    <Color name="soft" hex="#c4b49a" />
+  </Palette>
+  <Root>
+    <Group id="paper-field" material="matte-paper" elevation="0">
+      <Rect center="0 0" width="2.1" height="2.1" fill="paper" />
+    </Group>
+    <Group id="plate" material="matte-paper" elevation="0.01">
+      <Rect center="0 0" width="1.78" height="1.78" rx="0.025" fill="field" />
+    </Group>
+    <Group id="rule-system" material="matte-paper" elevation="0.025">
+      <Rect center="0 0" width="1.78" height="1.78" rx="0.025" fill="none" stroke="rule" strokeWidth="0.014" />
+      <Rect center="0 0" width="1.7" height="1.7" rx="0.02" fill="none" stroke="rule" strokeWidth="0.0045" />
+      <Rect center="0 0" width="1.64" height="1.64" rx="0.016" fill="none" stroke="rule" strokeWidth="0.0025" opacity="0.65" />
+    </Group>
+    <Group id="corner-junctions" material="matte-paper" elevation="0.03">
+      <Symmetry mirror="both">
+        <Group id="junction">
+          <Path fill="none" stroke="rule" strokeWidth="0.006">
+            <M to="-0.78 0.68" />
+            <L to="-0.78 0.78" />
+            <L to="-0.68 0.78" />
+          </Path>
+          <Path fill="none" stroke="rule" strokeWidth="0.003" opacity="0.55">
+            <M to="-0.75 0.7" />
+            <L to="-0.75 0.75" />
+            <L to="-0.7 0.75" />
+          </Path>
+        </Group>
+      </Symmetry>
+    </Group>
+    <Group id="corner-florals" material="matte-paper" elevation="0.035">
+      <Symmetry mirror="both">
+        <Group id="corner-floral">
+          <Path fill="none" stroke="leaf" strokeWidth="0.007">
+            <M to="-0.72 0.72" />
+            <Q c="-0.64 0.7" to="-0.58 0.62" />
+          </Path>
+          <Ellipse center="-0.66 0.7" rx="0.032" ry="0.013" rotate="35" fill="leaf" />
+          <Ellipse center="-0.62 0.66" rx="0.026" ry="0.011" rotate="-30" fill="leaf" opacity="0.9" />
+          <Circle center="-0.57 0.61" r="0.016" fill="seed" />
+          <Circle center="-0.57 0.61" r="0.007" fill="cameoShade" opacity="0.55" />
+          <Path fill="none" stroke="brass" strokeWidth="0.0045" opacity="0.85">
+            <M to="-0.74 0.68" />
+            <Q c="-0.78 0.64" to="-0.72 0.62" />
+          </Path>
+        </Group>
+      </Symmetry>
+    </Group>
+    <Group id="side-ticks" material="matte-paper" elevation="0.025">
+      <Symmetry mirror="both">
+        <Group>
+          <Line a="-0.1 0.85" b="-0.1 0.89" stroke="rule" strokeWidth="0.0035" opacity="0.55" />
+          <Line a="0 0.85" b="0 0.9" stroke="rule" strokeWidth="0.0045" opacity="0.7" />
+          <Line a="0.1 0.85" b="0.1 0.89" stroke="rule" strokeWidth="0.0035" opacity="0.55" />
+        </Group>
+      </Symmetry>
+    </Group>
+    <Group id="cameo-ground" material="matte-paper" elevation="0.05">
+      <Ellipse center="0 0.04" rx="0.5" ry="0.56" fill="cameoShade" />
+    </Group>
+    <Group id="cameo-face" material="matte-paper" elevation="0.065">
+      <Ellipse center="0 0.04" rx="0.46" ry="0.52" fill="cameo" />
+    </Group>
+    <Group id="cameo-rim" material="brushed-metal" elevation="0.08">
+      <Ellipse center="0 0.04" rx="0.5" ry="0.56" fill="none" stroke="brass" strokeWidth="0.012" />
+      <Ellipse center="0 0.04" rx="0.475" ry="0.535" fill="none" stroke="rule" strokeWidth="0.0035" opacity="0.5" />
+      <Ellipse center="0 0.04" rx="0.46" ry="0.52" fill="none" stroke="brass" strokeWidth="0.005" opacity="0.75" />
+    </Group>
+    <Group id="emblem" material="matte-plastic" elevation="0.1">
+      <Group id="vane">
+        <Line a="0 0.14" b="0 0.36" stroke="brass" strokeWidth="0.011" />
+        <Polygon points="0.16 0.36, 0.26 0.385, 0.16 0.41" fill="accent" />
+        <Rect center="0.08 0.385" width="0.16" height="0.028" rx="0.004" fill="brass" />
+        <Polygon points="-0.02 0.385, -0.15 0.33, -0.15 0.36, -0.06 0.385" fill="brass" />
+        <Polygon points="-0.02 0.385, -0.15 0.44, -0.15 0.41, -0.06 0.385" fill="brass" />
+        <Circle center="0 0.385" r="0.02" fill="ink" />
+        <Circle center="0 0.385" r="0.009" fill="brass" />
+      </Group>
+      <Group id="station-body">
+        <Rect center="0 -0.06" width="0.32" height="0.4" rx="0.028" fill="ink" />
+        <Rect center="0 -0.08" width="0.22" height="0.28" rx="0.014" fill="none" stroke="soft" strokeWidth="0.006" opacity="0.55" />
+        <Rect center="0 0" width="0.15" height="0.11" rx="0.01" fill="sky" opacity="0.45" />
+        <Rect center="0 0" width="0.15" height="0.11" rx="0.01" fill="none" stroke="cameo" strokeWidth="0.006" opacity="0.7" />
+        <Line a="-0.045 0.03" b="0.045 0.03" stroke="ink" strokeWidth="0.0035" opacity="0.45" />
+        <Line a="-0.04 0" b="0.04 0" stroke="ink" strokeWidth="0.003" opacity="0.35" />
+        <Line a="-0.03 -0.03" b="0.03 -0.03" stroke="ink" strokeWidth="0.0025" opacity="0.3" />
+        <Circle center="0.09 -0.14" r="0.012" fill="brass" />
+        <Rect center="0 -0.29" width="0.4" height="0.055" rx="0.012" fill="ink" />
+        <Rect center="0 -0.335" width="0.48" height="0.028" rx="0.008" fill="rule" />
+      </Group>
+      <Group id="seed-pod">
+        <Ellipse center="-0.27 -0.04" rx="0.085" ry="0.135" fill="seed" />
+        <Line a="-0.27 0.08" b="-0.27 -0.16" stroke="ink" strokeWidth="0.004" opacity="0.35" />
+        <Ellipse center="-0.3 0.02" rx="0.028" ry="0.07" fill="cameo" opacity="0.22" />
+        <Circle center="-0.27 0.03" r="0.016" fill="cameoShade" />
+        <Circle center="-0.27 -0.03" r="0.014" fill="cameoShade" />
+        <Circle center="-0.27 -0.09" r="0.012" fill="cameoShade" />
+        <Path fill="none" stroke="leaf" strokeWidth="0.009">
+          <M to="-0.19 -0.04" />
+          <Q c="-0.14 -0.01" to="-0.16 -0.1" />
+        </Path>
+        <Circle center="-0.16 -0.1" r="0.012" fill="leaf" />
+      </Group>
+      <Group id="markers">
+        <Group id="marker-seed">
+          <Circle center="-0.17 -0.46" r="0.052" fill="cameoShade" />
+          <Circle center="-0.17 -0.46" r="0.052" fill="none" stroke="rule" strokeWidth="0.006" />
+          <Circle center="-0.17 -0.46" r="0.04" fill="none" stroke="soft" strokeWidth="0.003" opacity="0.7" />
+          <Ellipse center="-0.17 -0.46" rx="0.016" ry="0.026" fill="leaf" />
+          <Line a="-0.17 -0.43" b="-0.17 -0.5" stroke="ink" strokeWidth="0.0035" opacity="0.45" />
+        </Group>
+        <Group id="marker-weather">
+          <Circle center="0 -0.46" r="0.052" fill="cameoShade" />
+          <Circle center="0 -0.46" r="0.052" fill="none" stroke="rule" strokeWidth="0.006" />
+          <Circle center="0 -0.46" r="0.04" fill="none" stroke="soft" strokeWidth="0.003" opacity="0.7" />
+          <Path fill="none" stroke="sky" strokeWidth="0.007">
+            <M to="-0.022 -0.455" />
+            <Q c="0 -0.405" to="0.022 -0.455" />
+          </Path>
+          <Line a="-0.018 -0.485" b="0.018 -0.485" stroke="sky" strokeWidth="0.0045" />
+          <Line a="-0.012 -0.505" b="0.012 -0.505" stroke="sky" strokeWidth="0.0035" opacity="0.75" />
+        </Group>
+        <Group id="marker-route">
+          <Circle center="0.17 -0.46" r="0.052" fill="cameoShade" />
+          <Circle center="0.17 -0.46" r="0.052" fill="none" stroke="rule" strokeWidth="0.006" />
+          <Circle center="0.17 -0.46" r="0.04" fill="none" stroke="soft" strokeWidth="0.003" opacity="0.7" />
+          <Path fill="none" stroke="accent" strokeWidth="0.007">
+            <M to="0.13 -0.49" />
+            <Q c="0.15 -0.42" to="0.21 -0.44" />
+          </Path>
+          <Polygon points="0.19 -0.42, 0.23 -0.44, 0.2 -0.47" fill="accent" />
+        </Group>
+      </Group>
+    </Group>
+    <Group id="cameo-beads" material="brushed-metal" elevation="0.07">
+      <Circle center="-0.5 0.04" r="0.012" fill="brass" />
+      <Circle center="0.5 0.04" r="0.012" fill="brass" />
+      <Circle center="0 0.6" r="0.01" fill="brass" opacity="0.85" />
+      <Circle center="0 -0.52" r="0.01" fill="brass" opacity="0.85" />
+    </Group>
+  </Root>
+</Document>

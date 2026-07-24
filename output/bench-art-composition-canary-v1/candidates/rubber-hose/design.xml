@@ -1,0 +1,129 @@
+<Document size="512" background="#f3e6c8" lightAngle="110" lightIntensity="0.55" lightElevation="60" seed="42">
+  <Palette>
+    <Color name="sky" hex="#c8dce8" />
+    <Color name="ground" hex="#d4b896" />
+    <Color name="ink" hex="#2a1f18" />
+    <Color name="skin" hex="#f0c9a0" />
+    <Color name="suit" hex="#3d6b4f" />
+    <Color name="glove" hex="#f7f2e8" />
+    <Color name="shoe" hex="#2a1f18" />
+    <Color name="pod" hex="#c45c26" />
+    <Color name="pod-leaf" hex="#5a8f3c" />
+    <Color name="station" hex="#8b7355" />
+    <Color name="metal" hex="#9aa3ad" />
+    <Color name="vane" hex="#c43c2b" />
+    <Color name="accent" hex="#e8b84a" />
+    <Color name="cheek" hex="#e89b7a" />
+  </Palette>
+  <Root>
+    <Group id="sky-ground" scale="1">
+      <Rect center="0 0.35" width="2.2" height="1.4" fill="sky" />
+      <Ellipse center="0 -0.72" rx="1.2" ry="0.38" fill="ground" />
+      <Ellipse center="-0.55 -0.55" rx="0.22" ry="0.06" fill="#c4a87a" opacity="0.45" />
+      <Ellipse center="0.48 -0.62" rx="0.18" ry="0.05" fill="#c4a87a" opacity="0.4" />
+    </Group>
+    <Group id="field-station" translate="0.02 0.02" scale="0.88">
+      <Ellipse center="0.42 -0.48" rx="0.22" ry="0.07" fill="ink" opacity="0.25" />
+      <Rect center="0.42 -0.32" width="0.28" height="0.28" rx="0.04" fill="station" stroke="ink" strokeWidth="0.018" />
+      <Rect center="0.42 -0.28" width="0.16" height="0.12" rx="0.02" fill="#dfe8ee" stroke="ink" strokeWidth="0.012" />
+      <Circle center="0.37 -0.28" r="0.02" fill="pod" />
+      <Circle center="0.42 -0.26" r="0.015" fill="accent" />
+      <Circle center="0.47 -0.29" r="0.018" fill="pod-leaf" />
+      <Rect center="0.58 -0.34" width="0.08" height="0.14" rx="0.02" fill="metal" stroke="ink" strokeWidth="0.012" />
+      <Rect center="0.42 -0.02" width="0.045" height="0.36" rx="0.02" fill="metal" stroke="ink" strokeWidth="0.012" />
+      <Circle center="0.32 0.08" r="0.035" fill="accent" stroke="ink" strokeWidth="0.01" />
+      <Circle center="0.52 0.08" r="0.035" fill="accent" stroke="ink" strokeWidth="0.01" />
+      <Line a="0.32 0.08" b="0.52 0.08" stroke="ink" strokeWidth="0.012" />
+    </Group>
+    <Group id="weather-vane" translate="0.02 0.02" scale="0.88">
+      <Circle center="0.42 0.22" r="0.03" fill="metal" stroke="ink" strokeWidth="0.012" />
+      <Line a="0.18 0.28" b="0.66 0.16" stroke="ink" strokeWidth="0.028" />
+      <Polygon points="0.18 0.28, 0.28 0.34, 0.26 0.22" fill="vane" stroke="ink" strokeWidth="0.012" />
+      <Polygon points="0.66 0.16, 0.78 0.28, 0.72 0.14, 0.78 0.04" fill="vane" stroke="ink" strokeWidth="0.012" />
+      <Circle center="0.42 0.38" r="0.055" fill="glove" stroke="ink" strokeWidth="0.012" />
+      <Circle center="0.42 0.38" r="0.02" fill="ink" />
+    </Group>
+    <Group id="seed-courier" translate="-0.06 0.02" scale="0.88">
+      <Ellipse center="-0.22 -0.58" rx="0.28" ry="0.06" fill="ink" opacity="0.2" />
+      <Path jitterRot="1.5" fill="suit" stroke="ink" strokeWidth="0.02">
+        <M to="-0.38 -0.18" />
+        <C c1="-0.52 -0.28" c2="-0.55 -0.42" to="-0.42 -0.52" />
+        <C c1="-0.38 -0.56" c2="-0.3 -0.54" to="-0.28 -0.48" />
+        <C c1="-0.34 -0.38" c2="-0.32 -0.28" to="-0.22 -0.18" />
+        <Z />
+      </Path>
+      <Path jitterRot="1" fill="suit" stroke="ink" strokeWidth="0.02">
+        <M to="-0.12 -0.18" />
+        <C c1="-0.02 -0.3" c2="0.08 -0.4" to="0.02 -0.52" />
+        <C c1="0.06 -0.56" c2="0.14 -0.54" to="0.16 -0.48" />
+        <C c1="0.12 -0.36" c2="0.02 -0.26" to="-0.06 -0.16" />
+        <Z />
+      </Path>
+      <Ellipse center="-0.4 -0.55" rx="0.14" ry="0.07" fill="shoe" stroke="ink" strokeWidth="0.016" />
+      <Ellipse center="-0.48 -0.52" rx="0.05" ry="0.04" fill="shoe" stroke="ink" strokeWidth="0.01" />
+      <Ellipse center="0.1 -0.55" rx="0.15" ry="0.07" fill="shoe" stroke="ink" strokeWidth="0.016" />
+      <Ellipse center="0.02 -0.52" rx="0.05" ry="0.04" fill="shoe" stroke="ink" strokeWidth="0.01" />
+      <Ellipse center="-0.22 -0.02" rx="0.2" ry="0.24" fill="suit" stroke="ink" strokeWidth="0.022" />
+      <Ellipse center="-0.18 0" rx="0.1" ry="0.16" fill="#5f8f6a" stroke="ink" strokeWidth="0.01" />
+      <Circle center="-0.16 0.06" r="0.018" fill="accent" stroke="ink" strokeWidth="0.008" />
+      <Circle center="-0.16 -0.02" r="0.018" fill="accent" stroke="ink" strokeWidth="0.008" />
+      <Circle center="-0.16 -0.1" r="0.018" fill="accent" stroke="ink" strokeWidth="0.008" />
+      <Path jitterRot="2" fill="suit" stroke="ink" strokeWidth="0.02">
+        <M to="-0.38 0.06" />
+        <C c1="-0.55 0.02" c2="-0.6 -0.12" to="-0.48 -0.22" />
+        <C c1="-0.42 -0.28" c2="-0.34 -0.24" to="-0.32 -0.16" />
+        <C c1="-0.4 -0.1" c2="-0.38 0" to="-0.3 0.08" />
+        <Z />
+      </Path>
+      <Path jitterRot="1.5" fill="suit" stroke="ink" strokeWidth="0.02">
+        <M to="-0.06 0.08" />
+        <C c1="0.08 0.18" c2="0.22 0.22" to="0.3 0.14" />
+        <C c1="0.34 0.1" c2="0.32 0.04" to="0.26 0.02" />
+        <C c1="0.16 0.1" c2="0.04 0.08" to="-0.04 0.02" />
+        <Z />
+      </Path>
+      <Ellipse center="-0.42 -0.22" rx="0.09" ry="0.08" fill="glove" stroke="ink" strokeWidth="0.016" />
+      <Circle center="-0.48 -0.16" r="0.035" fill="glove" stroke="ink" strokeWidth="0.012" />
+      <Circle center="-0.5 -0.24" r="0.03" fill="glove" stroke="ink" strokeWidth="0.01" />
+      <Circle center="-0.44 -0.3" r="0.028" fill="glove" stroke="ink" strokeWidth="0.01" />
+      <Ellipse center="0.32 0.08" rx="0.09" ry="0.075" fill="glove" stroke="ink" strokeWidth="0.016" />
+      <Circle center="0.4 0.12" r="0.032" fill="glove" stroke="ink" strokeWidth="0.011" />
+      <Circle center="0.4 0.04" r="0.03" fill="glove" stroke="ink" strokeWidth="0.01" />
+      <Circle center="0.34 0" r="0.028" fill="glove" stroke="ink" strokeWidth="0.01" />
+      <Rect center="-0.2 0.22" width="0.08" height="0.08" rx="0.03" fill="skin" stroke="ink" strokeWidth="0.012" />
+      <Circle center="-0.18 0.42" r="0.22" fill="skin" stroke="ink" strokeWidth="0.022" />
+      <Ellipse center="-0.18 0.58" rx="0.18" ry="0.08" fill="suit" stroke="ink" strokeWidth="0.016" />
+      <Rect center="-0.18 0.64" width="0.14" height="0.08" rx="0.03" fill="suit" stroke="ink" strokeWidth="0.012" />
+      <Ellipse center="-0.18 0.68" rx="0.07" ry="0.03" fill="accent" stroke="ink" strokeWidth="0.01" />
+      <Circle center="-0.38 0.4" r="0.045" fill="skin" stroke="ink" strokeWidth="0.012" />
+    </Group>
+    <Group id="seed-pod" translate="-0.06 0.02" scale="0.88">
+      <Ellipse center="-0.36 -0.18" rx="0.09" ry="0.13" rotate="-18" fill="pod" stroke="ink" strokeWidth="0.016" />
+      <Line a="-0.4 -0.08" b="-0.32 -0.28" stroke="ink" strokeWidth="0.01" opacity="0.55" />
+      <Ellipse center="-0.3 -0.05" rx="0.045" ry="0.025" rotate="35" fill="pod-leaf" stroke="ink" strokeWidth="0.01" />
+      <Ellipse center="-0.36 -0.02" rx="0.04" ry="0.022" rotate="-10" fill="pod-leaf" stroke="ink" strokeWidth="0.01" />
+      <Ellipse center="-0.4 -0.14" rx="0.025" ry="0.04" fill="#e8884a" opacity="0.7" />
+    </Group>
+    <Group id="courier-face" translate="-0.06 0.02" scale="0.88">
+      <Circle center="-0.26 0.46" r="0.055" fill="glove" stroke="ink" strokeWidth="0.014" />
+      <Circle center="-0.08 0.46" r="0.055" fill="glove" stroke="ink" strokeWidth="0.014" />
+      <Polygon points="-0.26 0.46, -0.21 0.51, -0.2 0.46, -0.21 0.41" fill="ink" />
+      <Polygon points="-0.08 0.46, -0.03 0.51, -0.02 0.46, -0.03 0.41" fill="ink" />
+      <Path fill="none" stroke="ink" strokeWidth="0.016">
+        <M to="-0.34 0.54" />
+        <Q c="-0.26 0.58" to="-0.18 0.54" />
+      </Path>
+      <Path fill="none" stroke="ink" strokeWidth="0.016">
+        <M to="-0.14 0.54" />
+        <Q c="-0.08 0.59" to="0 0.55" />
+      </Path>
+      <Ellipse center="-0.16 0.38" rx="0.025" ry="0.02" fill="cheek" stroke="ink" strokeWidth="0.008" />
+      <Path fill="none" stroke="ink" strokeWidth="0.016">
+        <M to="-0.28 0.32" />
+        <Q c="-0.16 0.24" to="-0.04 0.34" />
+      </Path>
+      <Circle center="-0.32 0.36" r="0.022" fill="cheek" opacity="0.7" />
+      <Circle center="-0.02 0.36" r="0.022" fill="cheek" opacity="0.7" />
+    </Group>
+  </Root>
+</Document>

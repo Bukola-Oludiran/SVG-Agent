@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect x="0" y="0" width="512" height="512" fill="#f3eddf"/>
+  <g transform="matrix(256 0 0 -256 256 256)">
+    <ellipse id="ground" cx="0" cy="-0.7" rx="0.62" ry="0.12" fill="#d9cfbd" opacity="0.65"/>
+    <g id="mascot" fill="#68b86b" stroke="#123c2d" stroke-width="0.035" stroke-linejoin="round">
+      <ellipse id="body" cx="0" cy="-0.08" rx="0.56" ry="0.68"/>
+      <g>
+        <ellipse cx="-0.44" cy="0.47" rx="0.19" ry="0.24" fill="#ef7184"/>
+        <g transform="matrix(-1 0 0 1 0 0)">
+          <ellipse cx="-0.44" cy="0.47" rx="0.19" ry="0.24" fill="#ef7184"/>
+        </g>
+      </g>
+      <ellipse id="belly" cx="0" cy="-0.28" rx="0.36" ry="0.3" fill="#fff9eb" stroke="none"/>
+      <g>
+        <ellipse cx="-0.53" cy="-0.12" rx="0.13" ry="0.29" transform="matrix(0.9272 -0.3746 0.3746 0.9272 0 0)"/>
+        <g transform="matrix(-1 0 0 1 0 0)">
+          <ellipse cx="-0.53" cy="-0.12" rx="0.13" ry="0.29" transform="matrix(0.9272 -0.3746 0.3746 0.9272 0 0)"/>
+        </g>
+      </g>
+      <g>
+        <ellipse cx="-0.27" cy="-0.66" rx="0.22" ry="0.12" fill="#f2a33a"/>
+        <g transform="matrix(-1 0 0 1 0 0)">
+          <ellipse cx="-0.27" cy="-0.66" rx="0.22" ry="0.12" fill="#f2a33a"/>
+        </g>
+      </g>
+    </g>
+    <g id="face" fill="#123c2d">
+      <g>
+        <ellipse cx="-0.2" cy="0.16" rx="0.12" ry="0.15" fill="#fff9eb" stroke="#123c2d" stroke-width="0.025"/>
+        <g transform="matrix(-1 0 0 1 0 0)">
+          <ellipse cx="-0.2" cy="0.16" rx="0.12" ry="0.15" fill="#fff9eb" stroke="#123c2d" stroke-width="0.025"/>
+        </g>
+      </g>
+      <g>
+        <circle cx="-0.19" cy="0.14" r="0.065"/>
+        <g transform="matrix(-1 0 0 1 0 0)">
+          <circle cx="-0.19" cy="0.14" r="0.065"/>
+        </g>
+      </g>
+      <g>
+        <circle cx="-0.17" cy="0.19" r="0.021" fill="#ffffff"/>
+        <g transform="matrix(-1 0 0 1 0 0)">
+          <circle cx="-0.17" cy="0.19" r="0.021" fill="#ffffff"/>
+        </g>
+      </g>
+      <path id="smile" d="M -0.16 -0.03 Q 0 -0.18 0.16 -0.03" fill="none" stroke="#123c2d" stroke-width="0.035" stroke-linecap="round"/>
+      <ellipse cx="0" cy="0.03" rx="0.055" ry="0.035" fill="#f2a33a"/>
+    </g>
+    <g id="identity-prop" transform="matrix(0.9848 -0.1736 0.1736 0.9848 0.47 -0.31)">
+      <path d="M 0 0.26 L 0.075 0.07 L 0.28 0.06 L 0.12 -0.07 L 0.18 -0.28 L 0 -0.16 L -0.18 -0.28 L -0.12 -0.07 L -0.28 0.06 L -0.075 0.07 Z" fill="#f2a33a" stroke="#123c2d" stroke-width="0.025"/>
+    </g>
+  </g>
+</svg>

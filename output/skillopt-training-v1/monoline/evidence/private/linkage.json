@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "jobId": "skillopt-monoline-train-1",
+  "evidenceId": "blind-9747ece8d53536d57d8031ad3b70d218",
+  "candidateSkillSha256": "d4f197e5614b4b7c5946fa24c7787a5cd9d0d9e5dc732fcbac0956f07d314df9",
+  "canonicalPlanSha256": "aad1e4d17c5d4ec4173f8dd3b204018d01a073637126a498686370d2b1b91326",
+  "baseDocumentSha256": "0bd969d904019f49e2f4971f71d769dcf5d3c771572af7b11239d4db3bd38417",
+  "finalDocumentSha256": "7b08f391db020f21e3a31694b48569013a5f1147e5d45530d54fbd41d7f57f0e",
+  "finalSvgSha256": "55d4f1f4bb45832484e27567f85bb5bf1499ecfde8a8c8ef1bc9d809791a48bc",
+  "manifestSha256": "34ce57bd335074670d169182b363174de159304452a8362076f09c12979b2117",
+  "viewerPromptSha256": "b2da087e160ad3fbdb20328b21913021421e58fb7d7f5c0c4ef5f7d2ce6d1c3d",
+  "images": [
+    {
+      "filename": "frame-primary.png",
+      "sha256": "157d58da341fde11d3165ffb4dcb023e05a503c666cdb19a0d91250a64baf775"
+    },
+    {
+      "filename": "frame-thumbnail.png",
+      "sha256": "955de30d6c2d419fe6a950ed2bc6430614d44aeb5538b74ce25981e5d43ad60d"
+    }
+  ],
+  "liveRollout": true,
+  "authority": "quarantined-evidence-only"
+}

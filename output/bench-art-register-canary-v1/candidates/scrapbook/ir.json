@@ -1,0 +1,3020 @@
+{
+  "size": 512,
+  "background": {
+    "kind": "hex",
+    "value": "#cfc4b0"
+  },
+  "palette": {
+    "paper": {
+      "kind": "hex",
+      "value": "#f4efe4"
+    },
+    "paper2": {
+      "kind": "hex",
+      "value": "#ebe3d2"
+    },
+    "paper3": {
+      "kind": "hex",
+      "value": "#d9cbb0"
+    },
+    "kraft": {
+      "kind": "hex",
+      "value": "#c4a574"
+    },
+    "darkkraft": {
+      "kind": "hex",
+      "value": "#a88858"
+    },
+    "ink": {
+      "kind": "hex",
+      "value": "#2a2420"
+    },
+    "inkfade": {
+      "kind": "hex",
+      "value": "#5c5348"
+    },
+    "seed": {
+      "kind": "hex",
+      "value": "#6b8f3c"
+    },
+    "seeddark": {
+      "kind": "hex",
+      "value": "#3f5c22"
+    },
+    "metal": {
+      "kind": "hex",
+      "value": "#6e6960"
+    },
+    "tape": {
+      "kind": "hex",
+      "value": "#e8d89a"
+    },
+    "tapered": {
+      "kind": "hex",
+      "value": "#d4c47a"
+    },
+    "blueink": {
+      "kind": "hex",
+      "value": "#2c4a6e"
+    },
+    "redmark": {
+      "kind": "hex",
+      "value": "#a33a2a"
+    },
+    "cream": {
+      "kind": "hex",
+      "value": "#faf6ee"
+    },
+    "shadow": {
+      "kind": "hex",
+      "value": "#a89878"
+    },
+    "station": {
+      "kind": "hex",
+      "value": "#4f6142"
+    },
+    "vane": {
+      "kind": "hex",
+      "value": "#b85c38"
+    },
+    "route": {
+      "kind": "hex",
+      "value": "#3d5a80"
+    },
+    "photoedge": {
+      "kind": "hex",
+      "value": "#f7f2e8"
+    },
+    "screen": {
+      "kind": "hex",
+      "value": "#8fad7a"
+    },
+    "screendark": {
+      "kind": "hex",
+      "value": "#243222"
+    }
+  },
+  "rasterAssets": [
+    {
+      "id": "owned-landscape-cutout",
+      "mediaType": "image/png",
+      "dataBase64": "iVBORw0KGgoAAAANSUhEUgAAAMAAAACACAYAAABdhGZrAAAIWUlEQVR4nO3cTYhVZRzH8f+tdCw1jVEspdR8Q8UsHDcOhEI2K12kbYzaBEU7KWihbZJslwRtqlVQtMqI2iQJSpEQGoWCpZFpoBk6vo4v42vP98rVSa9zz73n5XnOeX4fcDyjq3vO/3fO//mfZ6a274dPrptIpBQAiZoCIFFTACRqCoBETQGQqCkAEjUFQKKmAEjUFACJmgIgUVMAJGoKgERNAZCoKQCSSG3wso3855iNOnjY7j17rv79iP5T7n/MLnePt+tdI+zq2NF2cdoUu/TIxPr3ZaAAyLDuO37Kxvy8t1747SAIA4vm2ZUJ49134VIApCnu8hT+/fsOWhoX5kyrB4GnQ4gUALlDl7vbj9u+y+4ZvGRZuNY10k4v7bFB91QIjQJQcd/v+9d9NXt6ziT3tbUH9vxhD+741R1l78ySJ+38glnuKBwKQIUdO3vR3vriFzs3eMVeWTa7ZQjyLP6G0EKgAFTYelf8h44PuKMb1vbNs57p3e7oTrQ9D23ZYUU42bckmHZIAaioT388YFv2HHZHt4zuus/WrVhgUyeMcd/dwoK3e/PWzHr+VlgT9K96JoiFsQJQQbv+6rf3t+x1R3dqFoJx23ba/fsPWpEuzJ5mp5ctdkd+KQAVQ7//+uc763/fDSHYtGZx/W/m/BM2f+f+tXjHVy33/p5AAaiYjV/vtt+OnHZHw+MJwJNgyvaf3EuuI+5findx2mQ71dfrjvxRACrky12H3J+/3VEyc7sfsA9OHHBH/hx99Xn31R8FoCKY9jD1aUevDdrbtZPuyB/fEyEFoALo95n3M/dvx5u10/asXXBH/vheDCsAFcDEh8lPu96rnbCFVszo827YOXpi5VLzRQEouW93H7bPdnTWx39Y67eZdtkd+cNW6v7Vy92RHwpAidH3v/vNnnoL1ImttaPuq38+F8IKQElR9BQ/IeiUAqAAlFazrQ7t+si1QDPUAikAZcOCl4VvWloEKwClw6iTkSctUFoagyoApcPLrjR9/1B6EaYAlEq7Wx1aGWPX7avajZ8Y88XnAhgKQEmwwY2NblnbUDtlS6y9N8hZ0WY4SYR+v9UW507NtCvuhdhxd1Q8bYeWRJj4MPnJi4/FsO/Fb4MCELg0Wx2Setiu1t8JjLZr7rv8XRs5oj77149EyrCY9jD1KUKRE6ETK5bapckT3ZF/pQ4Av/Pmd7c45Fd+VA39PvN+5v5FWVU7b6/ZGXeUH/1alIxQ/B9v2++Obv14Hz/jWhV8Nj5j0fIMQWjFj1IGoFlrQPETAsJQdhQ+AfCFdoiFcVZrAnp+xp2htD1DlS4AFD+7IGkRmqEdavUb0EJGy0Prc7fPVxQWxi/VBlJPh5j2DPTol+NmgqJIMg8nAAShjHiyEfJQ8J6AILT7soyXXAOL5nuf87dSmgBQ9Nz5kxYHrRAtEa1RWWSxxTkvbJtg52hv7aJNck8Hvm9spf7TRtiA1Wyga5TN6J1nNutR96/lUJoAdHJnpPgJAWEIHS+6eOFVdpzrjaufckflUIoAsCBkYdgp2iHaolDxdEvS2pUF55pzXgbBByBt8TeEfFHY5MZmtyoJ+XwPFXQAKHwCkBUez7REtEahyHqLc0ie63nM/ZnqjsIVbACyLv4Gip8QEAbfWNOwtqkyngI8DUIVZACKKAzfF4Z+n3k/c/+q832uhxNcACh+xp0USN64KFwcH5j4MPmJBZOhEJ66twsqABR90dMQLgotEa1RUYrY4hwazi/nmfMdkmACQNFz5+cJULQiLw6fj8/J541Nkec5qWACQM9PcfhEO0RblBeKnuL3/Tl9ovgJAWEIQRABYNrD1CcEBIAg5CHkrQ5FCikE3gMQUvE35HGBWPCy8JUbOMcsjH3zGgAKnwCEiOInBFyotBh1MvKkBZJb8nzaJuUtACEX/1BcIC5UGiGsb0LFueUc++IlABQDRVEWaS5Slbc6ZMXnlonCA0DxMwkpWztAK0RLRGuUFBvc2OgmrXGD4UZTtEIDQNEX/aIrSxQ/ISAMrfAZy/xZffARgsICQCFw5+cJUHZJLhQTHyY/0h4mQ0luMFkpLAD0/FUo/gYCQBCaiXGrQ1baecpmoZAAMO1h6lM1XCQuFhetgZATdukc55PzyvnNW+4BqGrxNwy9WLR5zPuZ+0s6E8eOsndcO8T5zVOuAaDwCUAMaIf4NY18ZskGNxVuLnmGILcAUAixFL/kJ+8Q5BIA9cGSpeEGDmllHgCKn3En/bBIVvIKQaYBoOj18kfy0rdgir3Y+7g7yk5mAaDoufPzBBDJC08BngZZySwA9PwqfilCliHIJABMe5j6iBRl/conbO7kce4ondQBUPGLD4xFGY8yJk0jVQAofAIg4kMWIeg4ACp+CUHaLRMdBYDFLotekRDwBOBJ0EkI2g4Axc+4k7GnSCg6DUFbAaDo9aJLQsVolBFpOxIHgKLnzs8TQCRU7YYgcQDo+VX8UgbtbJlIFACmPUx9RMqCpwBPg1ZaBkDFL2WVJATDBoDCJwAiZbW2b571TO92R83dNQAqfqkCxqKMRxmTNtM0ACx2WfSKVMFwIbgjABQ/407GniJVQQg2rVlc/3uo/wWAoteLLqkqngA8CYaG4GYAKHru/DwBRKrq9hDcDAA9v4pfYsBUiOkQ6gFg2sPURyQWvB/gPUHtjQ3rrqv4JUaEoLb4hZfrLZBIjBQAiZoCIFFTACRqCoBETQGQqCkAErXa1PkLFQCJlgIgUVMAJGoKgERNAZCoKQASNQVAoqYASNQUAImaAiBRUwAkagqARE0BkKgpABI1BUCipgBI1BQAiZoCIFFTACRqCoBETQGQqCkAEjUFQKKmAEjUFACJ2n8mfAF1duYXYgAAAABJRU5ErkJggg==",
+      "width": 192,
+      "height": 128,
+      "sha256": "9158446472f10a28acce04560384b6240760ece0ab8c76a29a82726e014c9941",
+      "description": "Owned geometric landscape fragment generated for the scrapbook control",
+      "provenance": {
+        "license": "owned",
+        "sourceRef": "bench-positive-control:collage-landscape-v1",
+        "attestedBy": "Davinci Bench"
+      }
+    }
+  ],
+  "root": {
+    "kind": "group",
+    "children": [
+      {
+        "id": "page-base",
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "paper3"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": 0
+            },
+            "width": 2.1,
+            "height": 2.1
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "paper"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": 0
+            },
+            "width": 1.95,
+            "height": 1.95
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "kraft"
+              },
+              "strokeWidth": 0.006,
+              "opacity": 0.35
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.9,
+              "y": 0.55
+            },
+            "b": {
+              "x": 0.9,
+              "y": 0.55
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "kraft"
+              },
+              "strokeWidth": 0.006,
+              "opacity": 0.3
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.9,
+              "y": 0.7
+            },
+            "b": {
+              "x": 0.9,
+              "y": 0.7
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "kraft"
+              },
+              "strokeWidth": 0.006,
+              "opacity": 0.25
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.9,
+              "y": 0.85
+            },
+            "b": {
+              "x": 0.9,
+              "y": 0.85
+            }
+          }
+        ]
+      },
+      {
+        "id": "stains",
+        "paint": {
+          "opacity": 0.3
+        },
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "kraft"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.8,
+              "y": -0.75
+            },
+            "r": 0.4
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "darkkraft"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.75,
+              "y": 0.8
+            },
+            "r": 0.35
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "shadow"
+              }
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0.7,
+              "y": -0.7
+            },
+            "rx": 0.25,
+            "ry": 0.18
+          }
+        ]
+      },
+      {
+        "id": "kraft-under",
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "kraft"
+              }
+            },
+            "kind": "polygon",
+            "points": [
+              {
+                "x": -0.35,
+                "y": -0.4206561603639275
+              },
+              {
+                "x": -0.30624999999999997,
+                "y": -0.4088165662754327
+              },
+              {
+                "x": -0.26249999999999996,
+                "y": -0.4388159558363259
+              },
+              {
+                "x": -0.21875,
+                "y": -0.41842198300175365
+              },
+              {
+                "x": -0.175,
+                "y": -0.42700782760139555
+              },
+              {
+                "x": -0.13124999999999998,
+                "y": -0.44359511114284395
+              },
+              {
+                "x": -0.08750000000000002,
+                "y": -0.4389942633267492
+              },
+              {
+                "x": -0.04375000000000001,
+                "y": -0.4305752375610173
+              },
+              {
+                "x": 0,
+                "y": -0.4073459311015904
+              },
+              {
+                "x": 0.04375000000000001,
+                "y": -0.4419632807159796
+              },
+              {
+                "x": 0.08750000000000002,
+                "y": -0.41501595823932436
+              },
+              {
+                "x": 0.13124999999999998,
+                "y": -0.4153848821371794
+              },
+              {
+                "x": 0.17499999999999993,
+                "y": -0.42948632541391996
+              },
+              {
+                "x": 0.21875,
+                "y": -0.4246679944219068
+              },
+              {
+                "x": 0.26249999999999996,
+                "y": -0.4428201567633077
+              },
+              {
+                "x": 0.30625,
+                "y": -0.40359336051996797
+              },
+              {
+                "x": 0.33862697549629955,
+                "y": -0.425
+              },
+              {
+                "x": 0.35079372362140565,
+                "y": -0.371875
+              },
+              {
+                "x": 0.33457475163042544,
+                "y": -0.31875
+              },
+              {
+                "x": 0.3711268939655274,
+                "y": -0.265625
+              },
+              {
+                "x": 0.3395575707396492,
+                "y": -0.2125
+              },
+              {
+                "x": 0.3662110690595582,
+                "y": -0.159375
+              },
+              {
+                "x": 0.36825120056979355,
+                "y": -0.10625000000000001
+              },
+              {
+                "x": 0.33340646577812727,
+                "y": -0.05312499999999998
+              },
+              {
+                "x": 0.3506629210542887,
+                "y": 0
+              },
+              {
+                "x": 0.3510553695289418,
+                "y": 0.05312499999999998
+              },
+              {
+                "x": 0.3325981633653864,
+                "y": 0.10625000000000001
+              },
+              {
+                "x": 0.33900960270687935,
+                "y": 0.159375
+              },
+              {
+                "x": 0.33052513069938866,
+                "y": 0.21249999999999997
+              },
+              {
+                "x": 0.33465464800223704,
+                "y": 0.26562499999999994
+              },
+              {
+                "x": 0.36112014366779477,
+                "y": 0.31875000000000003
+              },
+              {
+                "x": 0.34524068122263996,
+                "y": 0.371875
+              },
+              {
+                "x": 0.35,
+                "y": 0.44397816648334265
+              },
+              {
+                "x": 0.30624999999999997,
+                "y": 0.4298784250412136
+              },
+              {
+                "x": 0.26249999999999996,
+                "y": 0.4402351709585637
+              },
+              {
+                "x": 0.21875,
+                "y": 0.4431534428587183
+              },
+              {
+                "x": 0.175,
+                "y": 0.42867411182727666
+              },
+              {
+                "x": 0.13124999999999998,
+                "y": 0.406007174029015
+              },
+              {
+                "x": 0.08750000000000002,
+                "y": 0.4269664051840082
+              },
+              {
+                "x": 0.04375000000000001,
+                "y": 0.4252145261177793
+              },
+              {
+                "x": 0,
+                "y": 0.4239254215946421
+              },
+              {
+                "x": -0.04375000000000001,
+                "y": 0.4456641057459637
+              },
+              {
+                "x": -0.08750000000000002,
+                "y": 0.4287734498316422
+              },
+              {
+                "x": -0.13124999999999998,
+                "y": 0.41822221337724474
+              },
+              {
+                "x": -0.17499999999999993,
+                "y": 0.41896390956826507
+              },
+              {
+                "x": -0.21875,
+                "y": 0.44009007887542245
+              },
+              {
+                "x": -0.26249999999999996,
+                "y": 0.42758415603730826
+              },
+              {
+                "x": -0.30625,
+                "y": 0.40303890959359706
+              },
+              {
+                "x": -0.3706660844599828,
+                "y": 0.425
+              },
+              {
+                "x": -0.33493641412071884,
+                "y": 0.371875
+              },
+              {
+                "x": -0.3652057655192911,
+                "y": 0.31875
+              },
+              {
+                "x": -0.34328823658172036,
+                "y": 0.265625
+              },
+              {
+                "x": -0.36159307294525206,
+                "y": 0.2125
+              },
+              {
+                "x": -0.3512449632845819,
+                "y": 0.159375
+              },
+              {
+                "x": -0.34025125195179134,
+                "y": 0.10625000000000001
+              },
+              {
+                "x": -0.3676602680282667,
+                "y": 0.05312499999999998
+              },
+              {
+                "x": -0.3613101227004081,
+                "y": 0
+              },
+              {
+                "x": -0.34383381823915987,
+                "y": -0.05312499999999998
+              },
+              {
+                "x": -0.3699113856218755,
+                "y": -0.10625000000000001
+              },
+              {
+                "x": -0.340893692586571,
+                "y": -0.159375
+              },
+              {
+                "x": -0.3588162655131891,
+                "y": -0.21249999999999997
+              },
+              {
+                "x": -0.3609415124086663,
+                "y": -0.26562499999999994
+              },
+              {
+                "x": -0.3375730467401445,
+                "y": -0.31875000000000003
+              },
+              {
+                "x": -0.36340103829093273,
+                "y": -0.371875
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "photo-memory",
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "shadow"
+              },
+              "opacity": 0.4
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.025,
+              "y": -0.025
+            },
+            "width": 0.62,
+            "height": 0.44
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "photoedge"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": 0
+            },
+            "width": 0.62,
+            "height": 0.44
+          },
+          {
+            "kind": "rasterFragment",
+            "assetId": "owned-landscape-cutout",
+            "center": {
+              "x": 0,
+              "y": 0.02
+            },
+            "width": 0.54,
+            "height": 0.34,
+            "alt": "field landscape"
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "photoedge"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": -0.18
+            },
+            "width": 0.54,
+            "height": 0.055
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "inkfade"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": 0,
+              "y": -0.18
+            },
+            "content": "site · ridge 4",
+            "fontSize": 0.032,
+            "fontFamily": "serif",
+            "anchor": "middle"
+          }
+        ]
+      },
+      {
+        "id": "route-fragment",
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "shadow"
+              },
+              "opacity": 0.35
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.02,
+              "y": -0.02
+            },
+            "width": 0.7,
+            "height": 0.32
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "cream"
+              }
+            },
+            "kind": "polygon",
+            "points": [
+              {
+                "x": -0.35,
+                "y": -0.15544300835579633
+              },
+              {
+                "x": -0.29166666666666663,
+                "y": -0.1555794694274664
+              },
+              {
+                "x": -0.23333333333333334,
+                "y": -0.1778609100636095
+              },
+              {
+                "x": -0.17500000000000002,
+                "y": -0.1416848126426339
+              },
+              {
+                "x": -0.11666666666666667,
+                "y": -0.1596202705707401
+              },
+              {
+                "x": -0.05833333333333329,
+                "y": -0.16427758499979972
+              },
+              {
+                "x": -5.551115123125783e-17,
+                "y": -0.16999210103414952
+              },
+              {
+                "x": 0.05833333333333329,
+                "y": -0.14573893227614462
+              },
+              {
+                "x": 0.11666666666666664,
+                "y": -0.14999338604509832
+              },
+              {
+                "x": 0.17500000000000004,
+                "y": -0.1414750970993191
+              },
+              {
+                "x": 0.2333333333333334,
+                "y": -0.16287140406668185
+              },
+              {
+                "x": 0.29166666666666663,
+                "y": -0.160004580328241
+              },
+              {
+                "x": 0.3337896274961531,
+                "y": -0.16
+              },
+              {
+                "x": 0.346491219419986,
+                "y": -0.13333333333333333
+              },
+              {
+                "x": 0.3519339517597109,
+                "y": -0.10666666666666666
+              },
+              {
+                "x": 0.33619671567343173,
+                "y": -0.08
+              },
+              {
+                "x": 0.3526271328702569,
+                "y": -0.05333333333333333
+              },
+              {
+                "x": 0.33942910218611355,
+                "y": -0.026666666666666672
+              },
+              {
+                "x": 0.3549496625643223,
+                "y": 0
+              },
+              {
+                "x": 0.3620749322324991,
+                "y": 0.026666666666666672
+              },
+              {
+                "x": 0.34025795493274924,
+                "y": 0.053333333333333344
+              },
+              {
+                "x": 0.3500338642299175,
+                "y": 0.07999999999999999
+              },
+              {
+                "x": 0.33454369504004716,
+                "y": 0.10666666666666666
+              },
+              {
+                "x": 0.3399540789984166,
+                "y": 0.13333333333333333
+              },
+              {
+                "x": 0.35,
+                "y": 0.1464664784260094
+              },
+              {
+                "x": 0.29166666666666663,
+                "y": 0.17724728806875648
+              },
+              {
+                "x": 0.23333333333333334,
+                "y": 0.1633038587961346
+              },
+              {
+                "x": 0.17500000000000002,
+                "y": 0.17068358348682522
+              },
+              {
+                "x": 0.11666666666666667,
+                "y": 0.14543540596961976
+              },
+              {
+                "x": 0.05833333333333329,
+                "y": 0.16899529567919672
+              },
+              {
+                "x": 5.551115123125783e-17,
+                "y": 0.1754737878870219
+              },
+              {
+                "x": -0.05833333333333329,
+                "y": 0.16019899293780326
+              },
+              {
+                "x": -0.11666666666666664,
+                "y": 0.15954698502086104
+              },
+              {
+                "x": -0.17500000000000004,
+                "y": 0.15802976613864303
+              },
+              {
+                "x": -0.2333333333333334,
+                "y": 0.1521471723355353
+              },
+              {
+                "x": -0.29166666666666663,
+                "y": 0.1561601890530437
+              },
+              {
+                "x": -0.35858548140153285,
+                "y": 0.16
+              },
+              {
+                "x": -0.34846863836981357,
+                "y": 0.13333333333333333
+              },
+              {
+                "x": -0.3419062840472907,
+                "y": 0.10666666666666666
+              },
+              {
+                "x": -0.3633180350251496,
+                "y": 0.08
+              },
+              {
+                "x": -0.33400765314698216,
+                "y": 0.05333333333333333
+              },
+              {
+                "x": -0.33072477178648113,
+                "y": 0.026666666666666672
+              },
+              {
+                "x": -0.3433016761858016,
+                "y": 0
+              },
+              {
+                "x": -0.3587083893455565,
+                "y": -0.026666666666666672
+              },
+              {
+                "x": -0.3650987726263702,
+                "y": -0.053333333333333344
+              },
+              {
+                "x": -0.3562413537874818,
+                "y": -0.07999999999999999
+              },
+              {
+                "x": -0.3387896994594484,
+                "y": -0.10666666666666666
+              },
+              {
+                "x": -0.3615464992355555,
+                "y": -0.13333333333333333
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "route"
+              },
+              "strokeWidth": 0.018,
+              "strokeDasharray": [
+                0.04,
+                0.024
+              ]
+            },
+            "kind": "path",
+            "commands": [
+              {
+                "op": "M",
+                "to": {
+                  "x": -0.26,
+                  "y": -0.02
+                }
+              },
+              {
+                "op": "Q",
+                "c": {
+                  "x": -0.08,
+                  "y": 0.1
+                },
+                "to": {
+                  "x": 0.04,
+                  "y": 0.02
+                }
+              },
+              {
+                "op": "Q",
+                "c": {
+                  "x": 0.14,
+                  "y": -0.08
+                },
+                "to": {
+                  "x": 0.26,
+                  "y": 0.04
+                }
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "route"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.26,
+              "y": -0.02
+            },
+            "r": 0.024
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "route"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.04,
+              "y": 0.02
+            },
+            "r": 0.018
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "route"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.26,
+              "y": 0.04
+            },
+            "r": 0.024
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "route"
+              },
+              "strokeWidth": 0.012
+            },
+            "kind": "polyline",
+            "points": [
+              {
+                "x": -0.08,
+                "y": 0.05
+              },
+              {
+                "x": -0.04,
+                "y": 0.09
+              },
+              {
+                "x": 0,
+                "y": 0.05
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "route"
+              },
+              "strokeWidth": 0.012
+            },
+            "kind": "polyline",
+            "points": [
+              {
+                "x": 0.1,
+                "y": -0.02
+              },
+              {
+                "x": 0.14,
+                "y": 0.02
+              },
+              {
+                "x": 0.18,
+                "y": -0.02
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "blueink"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": 0,
+              "y": -0.1
+            },
+            "content": "migratory arc",
+            "fontSize": 0.036,
+            "fontFamily": "serif",
+            "anchor": "middle"
+          }
+        ]
+      },
+      {
+        "id": "station-keepsake",
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "shadow"
+              },
+              "opacity": 0.4
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.035,
+              "y": -0.04
+            },
+            "width": 0.88,
+            "height": 1,
+            "rx": 0.018
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "cream"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": 0
+            },
+            "width": 0.88,
+            "height": 1,
+            "rx": 0.018
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "paper2"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": 0.1
+            },
+            "width": 0.76,
+            "height": 0.72
+          },
+          {
+            "id": "station-body",
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "station"
+                  }
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0,
+                  "y": 0.05
+                },
+                "width": 0.36,
+                "height": 0.42,
+                "rx": 0.03
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "seeddark"
+                  },
+                  "opacity": 0.5
+                },
+                "kind": "rect",
+                "center": {
+                  "x": -0.15,
+                  "y": 0.05
+                },
+                "width": 0.035,
+                "height": 0.36,
+                "rx": 0.008
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "seeddark"
+                  }
+                },
+                "kind": "polygon",
+                "points": [
+                  {
+                    "x": -0.22,
+                    "y": 0.26
+                  },
+                  {
+                    "x": 0,
+                    "y": 0.42
+                  },
+                  {
+                    "x": 0.22,
+                    "y": 0.26
+                  }
+                ]
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "station"
+                  },
+                  "opacity": 0.9
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0,
+                  "y": 0.25
+                },
+                "width": 0.46,
+                "height": 0.035,
+                "rx": 0.008
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "screen"
+                  }
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0.02,
+                  "y": 0.08
+                },
+                "width": 0.22,
+                "height": 0.16,
+                "rx": 0.018
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "screendark"
+                  },
+                  "opacity": 0.5
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0.02,
+                  "y": 0.08
+                },
+                "width": 0.18,
+                "height": 0.12,
+                "rx": 0.01
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "seed"
+                  }
+                },
+                "kind": "rect",
+                "center": {
+                  "x": -0.03,
+                  "y": 0.04
+                },
+                "width": 0.055,
+                "height": 0.028,
+                "rx": 0.005
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "seed"
+                  },
+                  "opacity": 0.75
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0.04,
+                  "y": 0.04
+                },
+                "width": 0.055,
+                "height": 0.028,
+                "rx": 0.005
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "seed"
+                  },
+                  "opacity": 0.5
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0.1,
+                  "y": 0.04
+                },
+                "width": 0.04,
+                "height": 0.028,
+                "rx": 0.005
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "seed"
+                  },
+                  "opacity": 0.6
+                },
+                "kind": "rect",
+                "center": {
+                  "x": -0.03,
+                  "y": 0.09
+                },
+                "width": 0.055,
+                "height": 0.028,
+                "rx": 0.005
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "seed"
+                  },
+                  "opacity": 0.4
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0.04,
+                  "y": 0.09
+                },
+                "width": 0.055,
+                "height": 0.028,
+                "rx": 0.005
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "seeddark"
+                  },
+                  "opacity": 0.55
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0.02,
+                  "y": -0.1
+                },
+                "width": 0.18,
+                "height": 0.07,
+                "rx": 0.012
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "metal"
+                  }
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0,
+                  "y": -0.24
+                },
+                "width": 0.46,
+                "height": 0.09,
+                "rx": 0.018
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "inkfade"
+                  },
+                  "opacity": 0.4
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0,
+                  "y": -0.3
+                },
+                "width": 0.32,
+                "height": 0.04,
+                "rx": 0.01
+              }
+            ]
+          },
+          {
+            "id": "vane-assembly",
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "metal"
+                  },
+                  "strokeWidth": 0.02
+                },
+                "kind": "line",
+                "a": {
+                  "x": 0,
+                  "y": 0.4
+                },
+                "b": {
+                  "x": 0,
+                  "y": 0.55
+                }
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "vane"
+                  }
+                },
+                "kind": "polygon",
+                "points": [
+                  {
+                    "x": 0.01,
+                    "y": 0.51
+                  },
+                  {
+                    "x": 0.18,
+                    "y": 0.56
+                  },
+                  {
+                    "x": 0.18,
+                    "y": 0.47
+                  }
+                ]
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "metal"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": -0.08,
+                  "y": 0.52
+                },
+                "r": 0.028
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0,
+                  "y": 0.52
+                },
+                "r": 0.016
+              }
+            ]
+          },
+          {
+            "id": "anemometer",
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "metal"
+                  },
+                  "strokeWidth": 0.012
+                },
+                "kind": "line",
+                "a": {
+                  "x": 0.1,
+                  "y": 0.46
+                },
+                "b": {
+                  "x": 0.24,
+                  "y": 0.46
+                }
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "vane"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0.09,
+                  "y": 0.46
+                },
+                "r": 0.02
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "vane"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0.25,
+                  "y": 0.46
+                },
+                "r": 0.02
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "opacity": 0.85
+            },
+            "kind": "text",
+            "at": {
+              "x": 0,
+              "y": -0.42
+            },
+            "content": "seed courier · field station",
+            "fontSize": 0.042,
+            "fontFamily": "serif",
+            "anchor": "middle"
+          }
+        ]
+      },
+      {
+        "id": "seed-pod-cluster",
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "paper2"
+              }
+            },
+            "kind": "polygon",
+            "points": [
+              {
+                "x": -0.2,
+                "y": -0.27942599818110464
+              },
+              {
+                "x": -0.16363636363636364,
+                "y": -0.28130077865906056
+              },
+              {
+                "x": -0.12727272727272726,
+                "y": -0.2817025864031166
+              },
+              {
+                "x": -0.0909090909090909,
+                "y": -0.30284003533422943
+              },
+              {
+                "x": -0.054545454545454536,
+                "y": -0.3003709761518985
+              },
+              {
+                "x": -0.018181818181818188,
+                "y": -0.3087799911107868
+              },
+              {
+                "x": 0.018181818181818216,
+                "y": -0.29806769818998874
+              },
+              {
+                "x": 0.054545454545454564,
+                "y": -0.2903224819432944
+              },
+              {
+                "x": 0.09090909090909094,
+                "y": -0.2985283887386322
+              },
+              {
+                "x": 0.12727272727272726,
+                "y": -0.285792644713074
+              },
+              {
+                "x": 0.16363636363636364,
+                "y": -0.2738929035607725
+              },
+              {
+                "x": 0.1998843274638057,
+                "y": -0.29
+              },
+              {
+                "x": 0.1836333784274757,
+                "y": -0.24636363636363634
+              },
+              {
+                "x": 0.21567676501348615,
+                "y": -0.2027272727272727
+              },
+              {
+                "x": 0.18133947500027717,
+                "y": -0.1590909090909091
+              },
+              {
+                "x": 0.20417956199496987,
+                "y": -0.11545454545454545
+              },
+              {
+                "x": 0.19027063501998784,
+                "y": -0.07181818181818181
+              },
+              {
+                "x": 0.1889142203424126,
+                "y": -0.028181818181818197
+              },
+              {
+                "x": 0.1938468284532428,
+                "y": 0.015454545454545443
+              },
+              {
+                "x": 0.2035841748304665,
+                "y": 0.05909090909090908
+              },
+              {
+                "x": 0.20944334145635368,
+                "y": 0.10272727272727278
+              },
+              {
+                "x": 0.21898169927299024,
+                "y": 0.14636363636363636
+              },
+              {
+                "x": 0.2,
+                "y": 0.2090386766847223
+              },
+              {
+                "x": 0.16363636363636364,
+                "y": 0.18598245522007345
+              },
+              {
+                "x": 0.12727272727272726,
+                "y": 0.2079995532426983
+              },
+              {
+                "x": 0.0909090909090909,
+                "y": 0.20092900399118663
+              },
+              {
+                "x": 0.054545454545454536,
+                "y": 0.1786927811987698
+              },
+              {
+                "x": 0.018181818181818188,
+                "y": 0.17544108987785875
+              },
+              {
+                "x": -0.018181818181818216,
+                "y": 0.1854063925985247
+              },
+              {
+                "x": -0.054545454545454564,
+                "y": 0.20900171561166644
+              },
+              {
+                "x": -0.09090909090909094,
+                "y": 0.1708633674774319
+              },
+              {
+                "x": -0.12727272727272726,
+                "y": 0.20476372335106136
+              },
+              {
+                "x": -0.16363636363636364,
+                "y": 0.20400907712057234
+              },
+              {
+                "x": -0.21093443728983402,
+                "y": 0.19
+              },
+              {
+                "x": -0.21104733031243086,
+                "y": 0.14636363636363636
+              },
+              {
+                "x": -0.20044799054972828,
+                "y": 0.10272727272727274
+              },
+              {
+                "x": -0.19648084299638868,
+                "y": 0.05909090909090911
+              },
+              {
+                "x": -0.1822876895032823,
+                "y": 0.01545454545454547
+              },
+              {
+                "x": -0.21776171050034465,
+                "y": -0.02818181818181817
+              },
+              {
+                "x": -0.19077510001137854,
+                "y": -0.07181818181818178
+              },
+              {
+                "x": -0.19040363237261773,
+                "y": -0.11545454545454542
+              },
+              {
+                "x": -0.19257196089252832,
+                "y": -0.15909090909090906
+              },
+              {
+                "x": -0.2072013687249273,
+                "y": -0.20272727272727276
+              },
+              {
+                "x": -0.19067624624818563,
+                "y": -0.24636363636363634
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "seed"
+              }
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0,
+              "y": 0.02
+            },
+            "rx": 0.13,
+            "ry": 0.175
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "seeddark"
+              },
+              "opacity": 0.35
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": -0.03,
+              "y": 0.04
+            },
+            "rx": 0.048,
+            "ry": 0.08
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "seeddark"
+              },
+              "strokeWidth": 0.011,
+              "opacity": 0.55
+            },
+            "kind": "line",
+            "a": {
+              "x": 0,
+              "y": 0.16
+            },
+            "b": {
+              "x": 0,
+              "y": -0.13
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "kraft"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.035,
+              "y": 0
+            },
+            "r": 0.024
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "kraft"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.04,
+              "y": -0.04
+            },
+            "r": 0.02
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "hex",
+                "value": "#a67c3d"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.015,
+              "y": 0.08
+            },
+            "r": 0.016
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "seeddark"
+              },
+              "strokeWidth": 0.02
+            },
+            "kind": "line",
+            "a": {
+              "x": 0,
+              "y": 0.18
+            },
+            "b": {
+              "x": 0.04,
+              "y": 0.25
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "ink"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": 0,
+              "y": -0.22
+            },
+            "content": "pod #07",
+            "fontSize": 0.038,
+            "fontFamily": "mono",
+            "anchor": "middle"
+          }
+        ]
+      },
+      {
+        "id": "weather-slip",
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "shadow"
+              },
+              "opacity": 0.35
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.02,
+              "y": -0.015
+            },
+            "width": 0.4,
+            "height": 0.32
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "cream"
+              }
+            },
+            "kind": "polygon",
+            "points": [
+              {
+                "x": -0.2,
+                "y": -0.1552833892405033
+              },
+              {
+                "x": -0.15555555555555556,
+                "y": -0.14497298829257488
+              },
+              {
+                "x": -0.11111111111111112,
+                "y": -0.14777581978589296
+              },
+              {
+                "x": -0.06666666666666665,
+                "y": -0.17475643864832818
+              },
+              {
+                "x": -0.022222222222222227,
+                "y": -0.17521494621410966
+              },
+              {
+                "x": 0.0222222222222222,
+                "y": -0.15325916250236332
+              },
+              {
+                "x": 0.06666666666666671,
+                "y": -0.155737502835691
+              },
+              {
+                "x": 0.1111111111111111,
+                "y": -0.1560426625981927
+              },
+              {
+                "x": 0.15555555555555556,
+                "y": -0.14753904837183654
+              },
+              {
+                "x": 0.18386502380482853,
+                "y": -0.16
+              },
+              {
+                "x": 0.18909163914620877,
+                "y": -0.12444444444444444
+              },
+              {
+                "x": 0.1936303609702736,
+                "y": -0.08888888888888889
+              },
+              {
+                "x": 0.18924735768698156,
+                "y": -0.053333333333333344
+              },
+              {
+                "x": 0.18654588175937534,
+                "y": -0.01777777777777778
+              },
+              {
+                "x": 0.18131373522803187,
+                "y": 0.01777777777777778
+              },
+              {
+                "x": 0.2123308646399528,
+                "y": 0.053333333333333316
+              },
+              {
+                "x": 0.2004700053948909,
+                "y": 0.0888888888888889
+              },
+              {
+                "x": 0.1813369781151414,
+                "y": 0.12444444444444444
+              },
+              {
+                "x": 0.2,
+                "y": 0.1792667094618082
+              },
+              {
+                "x": 0.15555555555555556,
+                "y": 0.14677746951580048
+              },
+              {
+                "x": 0.11111111111111112,
+                "y": 0.1405350822582841
+              },
+              {
+                "x": 0.06666666666666665,
+                "y": 0.1421275009494275
+              },
+              {
+                "x": 0.022222222222222227,
+                "y": 0.14947515229694547
+              },
+              {
+                "x": -0.0222222222222222,
+                "y": 0.1587137529067695
+              },
+              {
+                "x": -0.06666666666666671,
+                "y": 0.16754931793548167
+              },
+              {
+                "x": -0.1111111111111111,
+                "y": 0.16701693231239914
+              },
+              {
+                "x": -0.15555555555555556,
+                "y": 0.16720280727371573
+              },
+              {
+                "x": -0.18037472350522876,
+                "y": 0.16
+              },
+              {
+                "x": -0.203333507925272,
+                "y": 0.12444444444444444
+              },
+              {
+                "x": -0.20586096663959325,
+                "y": 0.08888888888888889
+              },
+              {
+                "x": -0.18495898884721101,
+                "y": 0.053333333333333344
+              },
+              {
+                "x": -0.2003228113334626,
+                "y": 0.01777777777777778
+              },
+              {
+                "x": -0.19477328069508076,
+                "y": -0.01777777777777778
+              },
+              {
+                "x": -0.19386552275158467,
+                "y": -0.053333333333333316
+              },
+              {
+                "x": -0.20056092634797099,
+                "y": -0.0888888888888889
+              },
+              {
+                "x": -0.19090669012628497,
+                "y": -0.12444444444444444
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "blueink"
+              },
+              "strokeWidth": 0.014
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.08,
+              "y": 0.03
+            },
+            "r": 0.07
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "blueink"
+              },
+              "strokeWidth": 0.014
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.08,
+              "y": 0.03
+            },
+            "b": {
+              "x": -0.035,
+              "y": 0.09
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "blueink"
+              },
+              "strokeWidth": 0.01,
+              "opacity": 0.5
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.08,
+              "y": 0.03
+            },
+            "b": {
+              "x": -0.12,
+              "y": -0.02
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "blueink"
+              },
+              "strokeWidth": 0.012
+            },
+            "kind": "polyline",
+            "points": [
+              {
+                "x": 0.04,
+                "y": 0.08
+              },
+              {
+                "x": 0.14,
+                "y": 0.08
+              },
+              {
+                "x": 0.11,
+                "y": 0.115
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "blueink"
+              },
+              "strokeWidth": 0.012,
+              "opacity": 0.65
+            },
+            "kind": "polyline",
+            "points": [
+              {
+                "x": 0.04,
+                "y": 0.01
+              },
+              {
+                "x": 0.14,
+                "y": 0.01
+              },
+              {
+                "x": 0.11,
+                "y": 0.045
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "blueink"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": 0.04,
+              "y": -0.09
+            },
+            "content": "NW 12kt",
+            "fontSize": 0.038,
+            "fontFamily": "mono",
+            "anchor": "middle"
+          }
+        ]
+      },
+      {
+        "id": "tape-photo",
+        "paint": {
+          "opacity": 0.78
+        },
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "tape"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": 0
+            },
+            "width": 0.36,
+            "height": 0.095,
+            "rx": 0.012
+          }
+        ]
+      },
+      {
+        "id": "tape-photo-2",
+        "paint": {
+          "opacity": 0.72
+        },
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "tape"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": 0
+            },
+            "width": 0.3,
+            "height": 0.085,
+            "rx": 0.01
+          }
+        ]
+      },
+      {
+        "id": "tape-station",
+        "paint": {
+          "opacity": 0.75
+        },
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "tape"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": 0
+            },
+            "width": 0.42,
+            "height": 0.09,
+            "rx": 0.012
+          }
+        ]
+      },
+      {
+        "id": "tape-route",
+        "paint": {
+          "opacity": 0.74
+        },
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "tapered"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": 0
+            },
+            "width": 0.32,
+            "height": 0.085,
+            "rx": 0.01
+          }
+        ]
+      },
+      {
+        "id": "tape-seed",
+        "paint": {
+          "opacity": 0.72
+        },
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "tape"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": 0
+            },
+            "width": 0.28,
+            "height": 0.08,
+            "rx": 0.01
+          }
+        ]
+      },
+      {
+        "id": "tape-weather",
+        "paint": {
+          "opacity": 0.7
+        },
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "tape"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": 0
+            },
+            "width": 0.26,
+            "height": 0.075,
+            "rx": 0.01
+          }
+        ]
+      },
+      {
+        "id": "evidence-verify",
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "redmark"
+              },
+              "strokeWidth": 0.018,
+              "opacity": 0.88
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0,
+              "y": 0
+            },
+            "r": 0.1
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "redmark"
+              },
+              "strokeWidth": 0.009,
+              "opacity": 0.5
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0,
+              "y": 0
+            },
+            "r": 0.07
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "redmark"
+              },
+              "strokeWidth": 0.02,
+              "opacity": 0.9
+            },
+            "kind": "polyline",
+            "points": [
+              {
+                "x": -0.04,
+                "y": -0.008
+              },
+              {
+                "x": -0.01,
+                "y": -0.04
+              },
+              {
+                "x": 0.05,
+                "y": 0.04
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "evidence-tally",
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "shadow"
+              },
+              "opacity": 0.35
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.015,
+              "y": -0.012
+            },
+            "width": 0.32,
+            "height": 0.24,
+            "rx": 0.012
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "paper"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.011
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": 0
+            },
+            "width": 0.32,
+            "height": 0.24,
+            "rx": 0.012
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.014
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.09,
+              "y": 0.055
+            },
+            "b": {
+              "x": -0.09,
+              "y": -0.05
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.014
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.045,
+              "y": 0.055
+            },
+            "b": {
+              "x": -0.045,
+              "y": -0.05
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.014
+            },
+            "kind": "line",
+            "a": {
+              "x": 0,
+              "y": 0.055
+            },
+            "b": {
+              "x": 0,
+              "y": -0.05
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.014
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.045,
+              "y": 0.055
+            },
+            "b": {
+              "x": 0.045,
+              "y": -0.05
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.014
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.11,
+              "y": -0.04
+            },
+            "b": {
+              "x": 0.065,
+              "y": 0.045
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.014
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.1,
+              "y": 0.055
+            },
+            "b": {
+              "x": 0.1,
+              "y": -0.05
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "inkfade"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": 0,
+              "y": -0.09
+            },
+            "content": "x seeds",
+            "fontSize": 0.032,
+            "fontFamily": "serif",
+            "anchor": "middle"
+          }
+        ]
+      },
+      {
+        "id": "evidence-logged",
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "redmark"
+              },
+              "strokeWidth": 0.015,
+              "opacity": 0.85
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0,
+              "y": 0
+            },
+            "rx": 0.13,
+            "ry": 0.07
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "redmark"
+              },
+              "opacity": 0.88
+            },
+            "kind": "text",
+            "at": {
+              "x": 0,
+              "y": 0
+            },
+            "content": "LOGGED",
+            "fontSize": 0.036,
+            "fontFamily": "mono",
+            "anchor": "middle"
+          }
+        ]
+      },
+      {
+        "id": "anno-date",
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "inkfade"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": 0,
+              "y": 0
+            },
+            "content": "field log · 04.12",
+            "fontSize": 0.052,
+            "fontFamily": "serif",
+            "anchor": "middle"
+          }
+        ]
+      },
+      {
+        "id": "anno-vane",
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "inkfade"
+              },
+              "opacity": 0.75
+            },
+            "kind": "text",
+            "at": {
+              "x": 0,
+              "y": 0
+            },
+            "content": "vane true",
+            "fontSize": 0.036,
+            "fontFamily": "serif",
+            "anchor": "middle"
+          }
+        ]
+      },
+      {
+        "id": "doodle-wind",
+        "paint": {
+          "opacity": 0.55
+        },
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "inkfade"
+              },
+              "strokeWidth": 0.013
+            },
+            "kind": "path",
+            "commands": [
+              {
+                "op": "M",
+                "to": {
+                  "x": 0,
+                  "y": 0.09
+                }
+              },
+              {
+                "op": "Q",
+                "c": {
+                  "x": 0.09,
+                  "y": 0.09
+                },
+                "to": {
+                  "x": 0.09,
+                  "y": 0
+                }
+              },
+              {
+                "op": "Q",
+                "c": {
+                  "x": 0.09,
+                  "y": -0.11
+                },
+                "to": {
+                  "x": -0.02,
+                  "y": -0.11
+                }
+              },
+              {
+                "op": "Q",
+                "c": {
+                  "x": -0.14,
+                  "y": -0.11
+                },
+                "to": {
+                  "x": -0.12,
+                  "y": 0.03
+                }
+              },
+              {
+                "op": "Q",
+                "c": {
+                  "x": -0.11,
+                  "y": 0.1
+                },
+                "to": {
+                  "x": -0.04,
+                  "y": 0.07
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "clip",
+        "paint": {
+          "opacity": 0.8
+        },
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "metal"
+              },
+              "strokeWidth": 0.022
+            },
+            "kind": "path",
+            "commands": [
+              {
+                "op": "M",
+                "to": {
+                  "x": 0,
+                  "y": -0.09
+                }
+              },
+              {
+                "op": "L",
+                "to": {
+                  "x": 0,
+                  "y": 0.11
+                }
+              },
+              {
+                "op": "C",
+                "c1": {
+                  "x": 0,
+                  "y": 0.18
+                },
+                "c2": {
+                  "x": 0.09,
+                  "y": 0.18
+                },
+                "to": {
+                  "x": 0.09,
+                  "y": 0.11
+                }
+              },
+              {
+                "op": "L",
+                "to": {
+                  "x": 0.09,
+                  "y": -0.04
+                }
+              },
+              {
+                "op": "C",
+                "c1": {
+                  "x": 0.09,
+                  "y": -0.09
+                },
+                "c2": {
+                  "x": 0.045,
+                  "y": -0.09
+                },
+                "to": {
+                  "x": 0.045,
+                  "y": -0.04
+                }
+              },
+              {
+                "op": "L",
+                "to": {
+                  "x": 0.045,
+                  "y": 0.09
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "corner-scrap",
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "paper2"
+              }
+            },
+            "kind": "polygon",
+            "points": [
+              {
+                "x": -0.16,
+                "y": -0.11365768940094859
+              },
+              {
+                "x": -0.12,
+                "y": -0.1218398731937632
+              },
+              {
+                "x": -0.08,
+                "y": -0.13495530498027802
+              },
+              {
+                "x": -0.04000000000000001,
+                "y": -0.13744154860265553
+              },
+              {
+                "x": 0,
+                "y": -0.1272271672813222
+              },
+              {
+                "x": 0.04000000000000001,
+                "y": -0.11878792114648969
+              },
+              {
+                "x": 0.07999999999999999,
+                "y": -0.11573862983379514
+              },
+              {
+                "x": 0.12000000000000002,
+                "y": -0.12762592735607178
+              },
+              {
+                "x": 0.1498990169186145,
+                "y": -0.13
+              },
+              {
+                "x": 0.17130508909467607,
+                "y": -0.0975
+              },
+              {
+                "x": 0.15820426139980556,
+                "y": -0.065
+              },
+              {
+                "x": 0.14576341151725503,
+                "y": -0.0325
+              },
+              {
+                "x": 0.15125794017873706,
+                "y": 0
+              },
+              {
+                "x": 0.1622773025240749,
+                "y": 0.0325
+              },
+              {
+                "x": 0.15850875455141067,
+                "y": 0.065
+              },
+              {
+                "x": 0.16013529151119293,
+                "y": 0.0975
+              },
+              {
+                "x": 0.16,
+                "y": 0.11653517335746438
+              },
+              {
+                "x": 0.12,
+                "y": 0.1362341492306441
+              },
+              {
+                "x": 0.08,
+                "y": 0.13905529514700174
+              },
+              {
+                "x": 0.04000000000000001,
+                "y": 0.14573560104705394
+              },
+              {
+                "x": 0,
+                "y": 0.11275957661494614
+              },
+              {
+                "x": -0.04000000000000001,
+                "y": 0.11466404334362597
+              },
+              {
+                "x": -0.07999999999999999,
+                "y": 0.11874876123014838
+              },
+              {
+                "x": -0.12000000000000002,
+                "y": 0.14221214264724405
+              },
+              {
+                "x": -0.1746990597974509,
+                "y": 0.13
+              },
+              {
+                "x": -0.16607733998261393,
+                "y": 0.0975
+              },
+              {
+                "x": -0.1736606759792194,
+                "y": 0.065
+              },
+              {
+                "x": -0.1639706854885444,
+                "y": 0.0325
+              },
+              {
+                "x": -0.1501470446670428,
+                "y": 0
+              },
+              {
+                "x": -0.15835408988874405,
+                "y": -0.0325
+              },
+              {
+                "x": -0.16800466939993203,
+                "y": -0.065
+              },
+              {
+                "x": -0.14243429310806097,
+                "y": -0.0975
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "edge-scrap",
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "darkkraft"
+              },
+              "opacity": 0.65
+            },
+            "kind": "polygon",
+            "points": [
+              {
+                "x": -0.11,
+                "y": -0.20123178409785034
+              },
+              {
+                "x": -0.08555555555555555,
+                "y": -0.18440962026268246
+              },
+              {
+                "x": -0.06111111111111111,
+                "y": -0.21216710402071476
+              },
+              {
+                "x": -0.03666666666666667,
+                "y": -0.20582736399024726
+              },
+              {
+                "x": -0.012222222222222218,
+                "y": -0.20144752302765848
+              },
+              {
+                "x": 0.012222222222222232,
+                "y": -0.19727861951291562
+              },
+              {
+                "x": 0.03666666666666667,
+                "y": -0.21336188621073962
+              },
+              {
+                "x": 0.0611111111111111,
+                "y": -0.20540118699520826
+              },
+              {
+                "x": 0.08555555555555557,
+                "y": -0.20884087644517424
+              },
+              {
+                "x": 0.10431177716702222,
+                "y": -0.2
+              },
+              {
+                "x": 0.1109638876542449,
+                "y": -0.15555555555555556
+              },
+              {
+                "x": 0.10704231799393893,
+                "y": -0.11111111111111112
+              },
+              {
+                "x": 0.09832812927663326,
+                "y": -0.06666666666666665
+              },
+              {
+                "x": 0.10905714110285043,
+                "y": -0.022222222222222227
+              },
+              {
+                "x": 0.10799660094082356,
+                "y": 0.0222222222222222
+              },
+              {
+                "x": 0.11208068277686835,
+                "y": 0.06666666666666671
+              },
+              {
+                "x": 0.11312798152863979,
+                "y": 0.1111111111111111
+              },
+              {
+                "x": 0.10072419283539057,
+                "y": 0.15555555555555556
+              },
+              {
+                "x": 0.11,
+                "y": 0.20967948267608882
+              },
+              {
+                "x": 0.08555555555555555,
+                "y": 0.21154170747101309
+              },
+              {
+                "x": 0.06111111111111111,
+                "y": 0.19315498580038548
+              },
+              {
+                "x": 0.03666666666666667,
+                "y": 0.18647913707047703
+              },
+              {
+                "x": 0.012222222222222218,
+                "y": 0.2131249444782734
+              },
+              {
+                "x": -0.012222222222222232,
+                "y": 0.2052682882025838
+              },
+              {
+                "x": -0.03666666666666667,
+                "y": 0.20500717367976906
+              },
+              {
+                "x": -0.0611111111111111,
+                "y": 0.20780599201470615
+              },
+              {
+                "x": -0.08555555555555557,
+                "y": 0.19769513852149248
+              },
+              {
+                "x": -0.09952901116758585,
+                "y": 0.2
+              },
+              {
+                "x": -0.10753503963351249,
+                "y": 0.15555555555555556
+              },
+              {
+                "x": -0.10231704410165549,
+                "y": 0.11111111111111112
+              },
+              {
+                "x": -0.12328795140981674,
+                "y": 0.06666666666666665
+              },
+              {
+                "x": -0.10846443809568881,
+                "y": 0.022222222222222227
+              },
+              {
+                "x": -0.10293128935992718,
+                "y": -0.0222222222222222
+              },
+              {
+                "x": -0.10978751342743635,
+                "y": -0.06666666666666671
+              },
+              {
+                "x": -0.12229657949507236,
+                "y": -0.1111111111111111
+              },
+              {
+                "x": -0.10534154137969017,
+                "y": -0.15555555555555556
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "imperfection": {
+    "seed": 42
+  }
+}

@@ -1,0 +1,227 @@
+<Document size="512" background="#c8b8e8" lightAngle="120" lightIntensity="1" lightElevation="60" seed="42">
+  <Palette>
+    <Color name="lavender" hex="#c8b8e8" />
+    <Color name="lilac" hex="#a890d0" />
+    <Color name="chrome" hex="#e8eef6" />
+    <Color name="chrome-dark" hex="#7a8a9e" />
+    <Color name="cyan" hex="#7ee8f8" />
+    <Color name="pink" hex="#ff9ec8" />
+    <Color name="mint" hex="#9ef0c8" />
+    <Color name="silver" hex="#d0d8e4" />
+    <Color name="ink" hex="#2a3040" />
+    <Color name="panel" hex="#f4f0ff" />
+    <Color name="panel-edge" hex="#b8a0e0" />
+    <Color name="gold" hex="#ffe08a" />
+    <Color name="pod-green" hex="#6bcf8e" />
+    <Color name="pod-leaf" hex="#3a9860" />
+    <Color name="white" hex="#ffffff" />
+    <Color name="star-y" hex="#fff06a" />
+    <Color name="deep" hex="#5a6a80" />
+  </Palette>
+  <Defs>
+    <LinearGradient id="chrome-body" from="0.15 0" to="0.85 1">
+      <Stop offset="0" color="#ffffff" />
+      <Stop offset="0.18" color="#f0f6fc" />
+      <Stop offset="0.4" color="#b8c8d8" />
+      <Stop offset="0.55" color="#e8f0f8" />
+      <Stop offset="0.72" color="#98a8bc" />
+      <Stop offset="1" color="#d0dce8" />
+    </LinearGradient>
+    <LinearGradient id="chrome-band" from="0.5 0" to="0.5 1">
+      <Stop offset="0" color="#ffffff" />
+      <Stop offset="0.35" color="#d0dce8" />
+      <Stop offset="1" color="#8090a4" />
+    </LinearGradient>
+    <RadialGradient id="bubble-fill" center="0.32 0.28" r="0.72">
+      <Stop offset="0" color="#ffffff" />
+      <Stop offset="0.4" color="#c8f4ff" />
+      <Stop offset="1" color="#88c8e0" />
+    </RadialGradient>
+    <RadialGradient id="bg-glow" center="0.5 0.42" r="0.75">
+      <Stop offset="0" color="#ece4ff" />
+      <Stop offset="0.5" color="#c8b8e8" />
+      <Stop offset="1" color="#a090c8" />
+    </RadialGradient>
+    <LinearGradient id="panel-grad" from="0.5 0" to="0.5 1">
+      <Stop offset="0" color="#ffffff" />
+      <Stop offset="1" color="#e0d4f8" />
+    </LinearGradient>
+    <LinearGradient id="vane-grad" from="0 0.5" to="1 0.5">
+      <Stop offset="0" color="#ffffff" />
+      <Stop offset="0.45" color="#7ee8f8" />
+      <Stop offset="1" color="#38a8c8" />
+    </LinearGradient>
+    <LinearGradient id="pod-grad" from="0.3 0" to="0.7 1">
+      <Stop offset="0" color="#b8f8d0" />
+      <Stop offset="0.45" color="#6bcf8e" />
+      <Stop offset="1" color="#2e8a52" />
+    </LinearGradient>
+    <RadialGradient id="screen-glow" center="0.5 0.35" r="0.7">
+      <Stop offset="0" color="#d0fff4" />
+      <Stop offset="0.55" color="#48d0b0" />
+      <Stop offset="1" color="#208878" />
+    </RadialGradient>
+    <LinearGradient id="collar-grad" from="0.5 0" to="0.5 1">
+      <Stop offset="0" color="#f0f4f8" />
+      <Stop offset="0.5" color="#a8b4c4" />
+      <Stop offset="1" color="#708090" />
+    </LinearGradient>
+    <RadialGradient id="led-mint" center="0.4 0.35" r="0.6">
+      <Stop offset="0" color="#e0ffe8" />
+      <Stop offset="1" color="#40c878" />
+    </RadialGradient>
+    <ChromaticAberration id="ca" dx="0.006" dy="0" />
+  </Defs>
+  <Root>
+    <Group id="bg-field">
+      <Rect center="0 0" width="2.2" height="2.2" fill="url(bg-glow)" />
+      <Symmetry array="5x5" step="0.38 0.38">
+        <Circle center="0 0" r="0.01" fill="white" opacity="0.22" />
+      </Symmetry>
+    </Group>
+    <Group id="interface-collage">
+      <Group id="ui-weather" material="matte-plastic" elevation="0.05">
+        <Rect center="-0.62 0.58" width="0.5" height="0.38" rx="0.08" fill="url(panel-grad)" stroke="panel-edge" strokeWidth="0.014" />
+        <Rect center="-0.62 0.69" width="0.5" height="0.12" rx="0.06" fill="#c4b0e8" />
+        <Circle center="-0.76 0.52" r="0.06" fill="gold" />
+        <Circle center="-0.76 0.52" r="0.032" fill="white" opacity="0.75" />
+        <Rect center="-0.52 0.56" width="0.2" height="0.024" rx="0.01" fill="ink" opacity="0.3" />
+        <Rect center="-0.52 0.49" width="0.16" height="0.024" rx="0.01" fill="ink" opacity="0.22" />
+        <Rect center="-0.54 0.42" width="0.12" height="0.022" rx="0.01" fill="cyan" opacity="0.7" />
+      </Group>
+      <Group id="ui-routes" material="matte-plastic" elevation="0.05">
+        <Rect center="0.64 -0.52" width="0.46" height="0.42" rx="0.09" fill="url(panel-grad)" stroke="panel-edge" strokeWidth="0.014" />
+        <Rect center="0.64 -0.38" width="0.46" height="0.12" rx="0.06" fill="#a8e8f4" opacity="0.75" />
+        <Circle center="0.5 -0.56" r="0.032" fill="pink" />
+        <Circle center="0.62 -0.6" r="0.032" fill="mint" />
+        <Circle center="0.76 -0.54" r="0.032" fill="gold" />
+        <Polyline points="0.5 -0.56, 0.62 -0.6, 0.76 -0.54" fill="none" stroke="ink" strokeWidth="0.014" opacity="0.4" />
+        <Rect center="0.64 -0.7" width="0.3" height="0.02" rx="0.008" fill="ink" opacity="0.28" />
+      </Group>
+      <Group id="ui-seedlog" material="matte-plastic" elevation="0.06">
+        <Rect center="-0.68 -0.38" width="0.36" height="0.24" rx="0.06" fill="pink" stroke="white" strokeWidth="0.016" />
+        <Circle center="-0.78 -0.38" r="0.045" fill="white" opacity="0.9" />
+        <Rect center="-0.6 -0.33" width="0.15" height="0.018" rx="0.006" fill="white" opacity="0.8" />
+        <Rect center="-0.6 -0.4" width="0.12" height="0.018" rx="0.006" fill="white" opacity="0.6" />
+        <Rect center="-0.6 -0.46" width="0.09" height="0.016" rx="0.006" fill="white" opacity="0.45" />
+      </Group>
+    </Group>
+    <Group id="bubbles">
+      <Circle center="-0.36 0.26" r="0.15" fill="url(bubble-fill)" stroke="white" strokeWidth="0.014" opacity="0.7" />
+      <Circle center="-0.41 0.32" r="0.04" fill="white" opacity="0.55" />
+      <Circle center="0.5 0.4" r="0.11" fill="url(bubble-fill)" stroke="white" strokeWidth="0.012" opacity="0.62" />
+      <Circle center="0.46 0.45" r="0.028" fill="white" opacity="0.5" />
+      <Circle center="0.3 -0.58" r="0.085" fill="url(bubble-fill)" stroke="white" strokeWidth="0.01" opacity="0.58" />
+      <Circle center="0.27 -0.54" r="0.022" fill="white" opacity="0.5" />
+      <Circle center="-0.2 -0.68" r="0.058" fill="url(bubble-fill)" stroke="white" strokeWidth="0.009" opacity="0.52" />
+      <Circle center="0.74 0.2" r="0.065" fill="url(bubble-fill)" stroke="white" strokeWidth="0.009" opacity="0.48" />
+      <Circle center="-0.55 -0.05" r="0.045" fill="url(bubble-fill)" stroke="white" strokeWidth="0.008" opacity="0.45" />
+    </Group>
+    <Group id="stars">
+      <Polygon points="0.56 0.74, 0.582 0.675, 0.65 0.675, 0.595 0.635, 0.617 0.57, 0.56 0.605, 0.503 0.57, 0.525 0.635, 0.47 0.675, 0.538 0.675" fill="star-y" stroke="white" strokeWidth="0.01" />
+      <Polygon points="-0.12 0.76, -0.105 0.715, -0.055 0.715, -0.095 0.685, -0.08 0.64, -0.12 0.665, -0.16 0.64, -0.145 0.685, -0.185 0.715, -0.135 0.715" fill="pink" stroke="white" strokeWidth="0.008" />
+      <Polygon points="0.8 -0.16, 0.812 0.205, 0.855 -0.205, 0.822 -0.232, 0.838 -0.275, 0.8 -0.252, 0.762 -0.275, 0.778 -0.232, 0.745 -0.205, 0.788 -0.205" fill="mint" stroke="white" strokeWidth="0.007" />
+      <Polygon points="-0.8 0.16, -0.79 0.125, -0.755 0.125, -0.78 0.1, -0.768 0.065, -0.8 0.085, -0.832 0.065, -0.82 0.1, -0.845 0.125, -0.81 0.125" fill="cyan" stroke="white" strokeWidth="0.006" />
+      <Polygon points="0.2 0.7, 0.215 0.665, 0.2 0.63, 0.185 0.665" fill="white" opacity="0.9" />
+      <Polygon points="-0.48 -0.72, -0.468 -0.745, -0.48 -0.77, -0.492 -0.745" fill="white" opacity="0.85" />
+      <Polygon points="0.42 -0.22, 0.432 -0.245, 0.42 -0.27, 0.408 -0.245" fill="white" opacity="0.75" />
+    </Group>
+    <Group id="station" filter="ca">
+      <Ellipse center="0.02 -0.04" rx="0.42" ry="0.36" fill="deep" opacity="0.18" />
+      <Group id="station-body" material="brushed-metal" elevation="0.14">
+        <Ellipse center="0 0.04" rx="0.4" ry="0.34" fill="url(chrome-body)" stroke="chrome-dark" strokeWidth="0.016" />
+        <Ellipse center="0 0.04" rx="0.36" ry="0.3" fill="none" stroke="white" strokeWidth="0.02" opacity="0.45" />
+        <Ellipse center="0 0.16" rx="0.32" ry="0.12" fill="url(chrome-band)" opacity="0.7" />
+        <Ellipse center="0 -0.08" rx="0.3" ry="0.1" fill="deep" opacity="0.15" />
+      </Group>
+      <Group id="station-screen" material="glossy-screen" elevation="0.06">
+        <Rect center="0 0.05" width="0.44" height="0.3" rx="0.07" fill="url(screen-glow)" stroke="#1a6050" strokeWidth="0.012" />
+        <Rect center="-0.06 0.12" width="0.28" height="0.06" rx="0.03" fill="white" opacity="0.28" />
+        <Rect center="-0.12 0.02" width="0.045" height="0.13" rx="0.012" fill="white" opacity="0.75" />
+        <Rect center="-0.04 0.04" width="0.045" height="0.17" rx="0.012" fill="white" opacity="0.9" />
+        <Rect center="0.04 0" width="0.045" height="0.11" rx="0.012" fill="white" opacity="0.7" />
+        <Rect center="0.12 0.05" width="0.045" height="0.19" rx="0.012" fill="white" opacity="0.95" />
+        <Ellipse center="-0.12 0.12" rx="0.03" ry="0.042" fill="#b8ffd0" opacity="0.9" />
+      </Group>
+      <Rect center="-0.39 0.04" width="0.045" height="0.15" rx="0.018" fill="url(chrome-band)" stroke="chrome-dark" strokeWidth="0.006" />
+      <Rect center="0.39 0.04" width="0.045" height="0.15" rx="0.018" fill="url(chrome-band)" stroke="chrome-dark" strokeWidth="0.006" />
+      <Line a="-0.39 0" b="-0.39 0.08" stroke="deep" strokeWidth="0.008" opacity="0.5" />
+      <Line a="0.39 0" b="0.39 0.08" stroke="deep" strokeWidth="0.008" opacity="0.5" />
+      <Group id="station-collar" material="brushed-metal" elevation="0.08">
+        <Ellipse center="0 -0.24" rx="0.3" ry="0.09" fill="url(collar-grad)" stroke="chrome-dark" strokeWidth="0.012" />
+        <Ellipse center="0 -0.24" rx="0.2" ry="0.05" fill="url(chrome-body)" />
+        <Ellipse center="0 -0.22" rx="0.12" ry="0.028" fill="deep" opacity="0.2" />
+      </Group>
+      <Circle center="-0.1 -0.14" r="0.02" fill="url(led-mint)" />
+      <Circle center="0 -0.14" r="0.02" fill="cyan" />
+      <Circle center="0.1 -0.14" r="0.02" fill="pink" />
+      <Circle center="-0.1 -0.14" r="0.008" fill="white" opacity="0.7" />
+      <Circle center="0 -0.14" r="0.008" fill="white" opacity="0.7" />
+      <Circle center="0.1 -0.14" r="0.008" fill="white" opacity="0.7" />
+      <Ellipse center="-0.14 0.22" rx="0.1" ry="0.04" rotate="-25" fill="white" opacity="0.65" />
+      <Ellipse center="0.16 0.18" rx="0.04" ry="0.018" rotate="20" fill="white" opacity="0.4" />
+    </Group>
+    <Group id="seed-pod" material="matte-plastic" elevation="0.12">
+      <Path fill="url(collar-grad)" stroke="chrome-dark" strokeWidth="0.01">
+        <M to="-0.13 -0.3" />
+        <C c1="-0.18 -0.4" c2="-0.16 -0.5" to="-0.07 -0.55" />
+        <L to="-0.03 -0.52" />
+        <C c1="-0.1 -0.48" c2="-0.11 -0.4" to="-0.07 -0.32" />
+        <Z />
+      </Path>
+      <Path fill="url(collar-grad)" stroke="chrome-dark" strokeWidth="0.01">
+        <M to="0.13 -0.3" />
+        <C c1="0.18 -0.4" c2="0.16 -0.5" to="0.07 -0.55" />
+        <L to="0.03 -0.52" />
+        <C c1="0.1 -0.48" c2="0.11 -0.4" to="0.07 -0.32" />
+        <Z />
+      </Path>
+      <Ellipse center="0 -0.5" rx="0.105" ry="0.145" fill="url(pod-grad)" stroke="pod-leaf" strokeWidth="0.014" />
+      <Ellipse center="-0.035 -0.54" rx="0.038" ry="0.065" fill="white" opacity="0.35" />
+      <Line a="0 -0.38" b="0 -0.62" stroke="pod-leaf" strokeWidth="0.012" opacity="0.55" />
+      <Ellipse center="0.065 -0.38" rx="0.042" ry="0.02" rotate="30" fill="pod-leaf" opacity="0.9" />
+      <Circle center="-0.04 -0.48" r="0.015" fill="white" opacity="0.5" />
+    </Group>
+    <Group id="vane" material="brushed-metal" elevation="0.16">
+      <Rect center="0 0.4" width="0.032" height="0.18" rx="0.012" fill="url(chrome-band)" stroke="chrome-dark" strokeWidth="0.007" />
+      <Circle center="0 0.5" r="0.045" fill="url(chrome-body)" stroke="chrome-dark" strokeWidth="0.01" />
+      <Circle center="0 0.5" r="0.02" fill="deep" opacity="0.35" />
+      <Path fill="url(vane-grad)" stroke="chrome-dark" strokeWidth="0.012">
+        <M to="0.03 0.5" />
+        <L to="0.24 0.62" />
+        <L to="0.2 0.5" />
+        <L to="0.24 0.38" />
+        <Z />
+      </Path>
+      <Line a="0.06 0.5" b="0.2 0.56" stroke="white" strokeWidth="0.01" opacity="0.5" />
+      <Circle center="-0.11 0.5" r="0.032" fill="cyan" stroke="white" strokeWidth="0.01" />
+      <Circle center="-0.12 0.52" r="0.012" fill="white" opacity="0.55" />
+      <Circle center="0.01 0.52" r="0.012" fill="white" opacity="0.75" />
+    </Group>
+    <Group id="markers" material="matte-plastic" elevation="0.1">
+      <Path fill="none" stroke="white" strokeWidth="0.018" opacity="0.5">
+        <M to="-0.4 -0.16" />
+        <C c1="-0.52 -0.42" c2="-0.22 -0.8" to="0.2 -0.8" />
+      </Path>
+      <Path fill="none" stroke="cyan" strokeWidth="0.01" opacity="0.75">
+        <M to="-0.4 -0.16" />
+        <C c1="-0.52 -0.42" c2="-0.22 -0.8" to="0.2 -0.8" />
+      </Path>
+      <Group id="marker-1">
+        <Rect center="-0.4 -0.24" width="0.018" height="0.07" rx="0.006" fill="pink" />
+        <Circle center="-0.4 -0.16" r="0.048" fill="pink" stroke="white" strokeWidth="0.014" />
+        <Circle center="-0.4 -0.16" r="0.02" fill="white" />
+      </Group>
+      <Group id="marker-2">
+        <Rect center="-0.3 -0.62" width="0.018" height="0.07" rx="0.006" fill="mint" />
+        <Circle center="-0.3 -0.54" r="0.048" fill="mint" stroke="white" strokeWidth="0.014" />
+        <Circle center="-0.3 -0.54" r="0.02" fill="white" />
+      </Group>
+      <Group id="marker-3">
+        <Rect center="0.2 -0.88" width="0.018" height="0.07" rx="0.006" fill="gold" />
+        <Circle center="0.2 -0.8" r="0.048" fill="gold" stroke="white" strokeWidth="0.014" />
+        <Circle center="0.2 -0.8" r="0.02" fill="white" />
+      </Group>
+    </Group>
+  </Root>
+</Document>

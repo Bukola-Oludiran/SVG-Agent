@@ -1,0 +1,306 @@
+<Document size="512" background="#cfc4b0" lightAngle="110" lightIntensity="0.85" lightElevation="58" seed="42">
+  <Palette>
+    <Color name="paper" hex="#f4ecdf" />
+    <Color name="paperEdge" hex="#e0d4c0" />
+    <Color name="paperShadow" hex="#b9a890" />
+    <Color name="ink" hex="#2a2218" />
+    <Color name="stem" hex="#5c6e3c" />
+    <Color name="leaf" hex="#6f8c44" />
+    <Color name="leafDark" hex="#3f5228" />
+    <Color name="leafLite" hex="#8aa85a" />
+    <Color name="seedCoat" hex="#8a5528" />
+    <Color name="seedCoatDark" hex="#6b3f1c" />
+    <Color name="cotyledon" hex="#c9a84e" />
+    <Color name="cotyledonLite" hex="#dcc47a" />
+    <Color name="root" hex="#c4a07a" />
+    <Color name="rootDark" hex="#9a7858" />
+    <Color name="wood" hex="#9a7348" />
+    <Color name="woodDark" hex="#6e5232" />
+    <Color name="metal" hex="#8a8e84" />
+    <Color name="metalDark" hex="#5a5e56" />
+    <Color name="flag" hex="#c24a32" />
+    <Color name="flagDark" hex="#8a3020" />
+    <Color name="labelPaper" hex="#faf6ec" />
+    <Color name="labelRule" hex="#b09878" />
+    <Color name="deviceBody" hex="#5e584c" />
+    <Color name="deviceFace" hex="#7a7466" />
+    <Color name="deviceAccent" hex="#7d9260" />
+    <Color name="screen" hex="#c5d4a8" />
+    <Color name="twine" hex="#8b7355" />
+    <Color name="soil" hex="#a08060" />
+  </Palette>
+  <Root>
+    <Group id="sheet-shadow" material="matte-paper" elevation="0">
+      <Rect center="0.03 -0.04" width="1.7" height="1.76" rx="0.015" fill="paperShadow" opacity="0.45" />
+    </Group>
+    <Group id="paper-sheet" material="matte-paper" elevation="0.01">
+      <Rect center="0 0.02" width="1.7" height="1.76" rx="0.012" fill="paper" stroke="paperEdge" strokeWidth="0.01" />
+      <Rect center="0 0.02" width="1.58" height="1.64" rx="0.006" fill="none" stroke="paperEdge" strokeWidth="0.004" opacity="0.55" />
+    </Group>
+    <Group id="paper-grain" material="matte-paper" elevation="0.012" opacity="0.2">
+      <Circle center="-0.58 0.58" r="0.007" jitterOff="0.02" fill="ink" />
+      <Circle center="0.42 0.64" r="0.005" jitterOff="0.015" fill="ink" />
+      <Circle center="-0.38 -0.52" r="0.006" jitterOff="0.02" fill="ink" />
+      <Circle center="0.52 -0.38" r="0.005" jitterOff="0.018" fill="ink" />
+      <Circle center="0.1 0.72" r="0.006" jitterOff="0.012" fill="ink" />
+      <Circle center="-0.68 -0.08" r="0.006" jitterOff="0.02" fill="ink" />
+      <Circle center="0.64 0.22" r="0.005" jitterOff="0.015" fill="ink" />
+      <Circle center="-0.18 0.42" r="0.005" jitterOff="0.01" fill="ink" />
+      <Circle center="0.28 -0.62" r="0.007" jitterOff="0.02" fill="ink" />
+      <Circle center="-0.48 0.12" r="0.005" jitterOff="0.014" fill="ink" />
+      <Circle center="0.15 0.15" r="0.004" jitterOff="0.01" fill="ink" />
+      <Circle center="-0.25 -0.25" r="0.005" jitterOff="0.012" fill="ink" />
+    </Group>
+    <Group id="wind-leaves" material="matte-paper" elevation="0.025">
+      <Path id="blade-1" jitterRot="1.2" fill="leaf" stroke="leafDark" strokeWidth="0.005" opacity="0.92">
+        <M to="-0.7 0.42" />
+        <C c1="-0.48 0.58" c2="-0.22 0.48" to="0.02 0.55" />
+        <C c1="-0.02 0.48" c2="-0.08 0.46" to="-0.12 0.48" />
+        <C c1="-0.28 0.42" c2="-0.5 0.48" to="-0.68 0.36" />
+        <C c1="-0.72 0.36" c2="-0.74 0.38" to="-0.7 0.42" />
+        <Z />
+      </Path>
+      <Path fill="none" stroke="leafDark" strokeWidth="0.0035" opacity="0.55">
+        <M to="-0.66 0.4" />
+        <C c1="-0.45 0.52" c2="-0.22 0.46" to="-0.02 0.52" />
+      </Path>
+      <Path fill="none" stroke="leafDark" strokeWidth="0.0025" opacity="0.3">
+        <M to="-0.64 0.36" />
+        <C c1="-0.44 0.48" c2="-0.24 0.42" to="-0.06 0.48" />
+      </Path>
+      <Path id="blade-2" jitterRot="-1.5" fill="leafLite" stroke="leafDark" strokeWidth="0.0045" opacity="0.88">
+        <M to="-0.15 0.68" />
+        <C c1="0.12 0.78" c2="0.4 0.7" to="0.62 0.58" />
+        <C c1="0.58 0.52" c2="0.5 0.54" to="0.42 0.56" />
+        <C c1="0.2 0.64" c2="-0.02 0.68" to="-0.12 0.62" />
+        <C c1="-0.16 0.62" c2="-0.18 0.65" to="-0.15 0.68" />
+        <Z />
+      </Path>
+      <Path fill="none" stroke="leafDark" strokeWidth="0.003" opacity="0.45">
+        <M to="-0.1 0.65" />
+        <C c1="0.14 0.74" c2="0.38 0.66" to="0.58 0.56" />
+      </Path>
+      <Path id="blade-3" jitterRot="2" fill="stem" stroke="leafDark" strokeWidth="0.004" opacity="0.85">
+        <M to="-0.72 -0.05" />
+        <C c1="-0.55 0.12" c2="-0.38 0.02" to="-0.22 0.14" />
+        <C c1="-0.28 0.06" c2="-0.35 0.02" to="-0.42 0" />
+        <C c1="-0.55 -0.06" c2="-0.65 -0.12" to="-0.74 -0.1" />
+        <C c1="-0.76 -0.08" c2="-0.74 -0.06" to="-0.72 -0.05" />
+        <Z />
+      </Path>
+      <Path fill="none" stroke="leafDark" strokeWidth="0.0025" opacity="0.4">
+        <M to="-0.7 -0.06" />
+        <C c1="-0.54 0.08" c2="-0.4 0" to="-0.26 0.1" />
+      </Path>
+      <Path fill="none" stroke="stem" strokeWidth="0.007" opacity="0.7">
+        <M to="0 0.54" />
+        <C c1="0.08 0.62" c2="0.12 0.72" to="0.14 0.8" />
+      </Path>
+      <Path fill="none" stroke="stem" strokeWidth="0.006" opacity="0.55">
+        <M to="-0.04 0.52" />
+        <C c1="0.04 0.6" c2="0.1 0.68" to="0.08 0.78" />
+      </Path>
+      <Path fill="none" stroke="leafDark" strokeWidth="0.005" opacity="0.5">
+        <M to="0.6 0.56" />
+        <C c1="0.7 0.52" c2="0.76 0.44" to="0.78 0.34" />
+      </Path>
+      <Path fill="none" stroke="stem" strokeWidth="0.005" opacity="0.45">
+        <M to="0.58 0.58" />
+        <C c1="0.68 0.56" c2="0.74 0.5" to="0.8 0.42" />
+      </Path>
+    </Group>
+    <Group id="germinating-seed" material="matte-paper" elevation="0.04">
+      <Ellipse center="-0.06 -0.4" rx="0.26" ry="0.07" fill="soil" opacity="0.28" />
+      <Ellipse center="-0.14 -0.38" rx="0.04" ry="0.025" jitterOff="0.01" fill="soil" opacity="0.35" />
+      <Ellipse center="0.04 -0.42" rx="0.035" ry="0.02" jitterOff="0.01" fill="soil" opacity="0.3" />
+      <Ellipse center="-0.02 -0.36" rx="0.03" ry="0.018" fill="woodDark" opacity="0.25" />
+      <Path id="radicle" jitterOff="0.006" fill="root" stroke="rootDark" strokeWidth="0.004" opacity="0.95">
+        <M to="-0.04 -0.14" />
+        <C c1="0 -0.26" c2="0.08 -0.36" to="0.16 -0.48" />
+        <C c1="0.12 -0.5" c2="0.04 -0.42" to="-0.02 -0.3" />
+        <C c1="-0.06 -0.24" c2="-0.08 -0.18" to="-0.04 -0.14" />
+        <Z />
+      </Path>
+      <Path id="radicle-tip" fill="root" stroke="rootDark" strokeWidth="0.003">
+        <M to="0.14 -0.46" />
+        <C c1="0.2 -0.52" c2="0.24 -0.56" to="0.26 -0.6" />
+        <C c1="0.22 -0.58" c2="0.16 -0.52" to="0.12 -0.48" />
+        <Z />
+      </Path>
+      <Path fill="none" stroke="rootDark" strokeWidth="0.01" opacity="0.7">
+        <M to="0.04 -0.3" />
+        <C c1="0.12 -0.32" c2="0.2 -0.28" to="0.28 -0.24" />
+      </Path>
+      <Path fill="none" stroke="root" strokeWidth="0.008" opacity="0.65">
+        <M to="0.08 -0.38" />
+        <C c1="0.02 -0.46" c2="-0.08 -0.5" to="-0.16 -0.48" />
+      </Path>
+      <Path fill="none" stroke="rootDark" strokeWidth="0.006" opacity="0.55">
+        <M to="0 -0.22" />
+        <C c1="-0.08 -0.24" c2="-0.14 -0.2" to="-0.2 -0.16" />
+      </Path>
+      <Ellipse center="-0.2 -0.02" rx="0.15" ry="0.115" id="seed-coat-left" jitterRot="1" rotate="-20" fill="seedCoat" stroke="ink" strokeWidth="0.005" />
+      <Ellipse center="-0.24 -0.04" rx="0.08" ry="0.07" rotate="-20" fill="seedCoatDark" opacity="0.35" />
+      <Ellipse center="-0.28 -0.05" rx="0.022" ry="0.038" rotate="-20" fill="ink" opacity="0.4" />
+      <Ellipse center="0.04 0" rx="0.13" ry="0.105" id="seed-coat-right" jitterRot="-0.8" rotate="14" fill="seedCoat" stroke="ink" strokeWidth="0.005" opacity="0.95" />
+      <Ellipse center="0.08 0.02" rx="0.06" ry="0.055" rotate="14" fill="seedCoatDark" opacity="0.25" />
+      <Ellipse center="-0.14 0.2" rx="0.14" ry="0.095" id="cotyledon-a" jitterRot="1.2" rotate="-28" fill="cotyledon" stroke="ink" strokeWidth="0.005" />
+      <Ellipse center="-0.16 0.18" rx="0.08" ry="0.05" rotate="-28" fill="cotyledonLite" opacity="0.45" />
+      <Path fill="none" stroke="ink" strokeWidth="0.003" opacity="0.3">
+        <M to="-0.22 0.16" />
+        <C c1="-0.16 0.22" c2="-0.1 0.24" to="-0.05 0.26" />
+      </Path>
+      <Ellipse center="0.1 0.18" rx="0.13" ry="0.09" id="cotyledon-b" jitterRot="-1" rotate="24" fill="cotyledon" stroke="ink" strokeWidth="0.005" />
+      <Ellipse center="0.12 0.16" rx="0.07" ry="0.045" rotate="24" fill="cotyledonLite" opacity="0.4" />
+      <Path fill="none" stroke="ink" strokeWidth="0.003" opacity="0.3">
+        <M to="0.04 0.14" />
+        <C c1="0.08 0.18" c2="0.14 0.2" to="0.18 0.22" />
+      </Path>
+      <Path fill="root" stroke="rootDark" strokeWidth="0.003" opacity="0.85">
+        <M to="-0.08 0.06" />
+        <C c1="-0.06 0.12" c2="-0.02 0.14" to="0.02 0.1" />
+        <C c1="0 0.06" c2="-0.04 0.04" to="-0.08 0.06" />
+        <Z />
+      </Path>
+      <Path id="plumule-stem" fill="none" stroke="stem" strokeWidth="0.016">
+        <M to="-0.02 0.24" />
+        <C c1="0 0.34" c2="0.02 0.42" to="0.04 0.5" />
+      </Path>
+      <Path id="leaflet-L" rotate="-35" fill="leaf" stroke="leafDark" strokeWidth="0.0035">
+        <M to="-0.08 0.48" />
+        <C c1="-0.14 0.52" c2="-0.16 0.58" to="-0.1 0.6" />
+        <C c1="-0.04 0.62" c2="-0.02 0.54" to="-0.04 0.5" />
+        <C c1="-0.05 0.48" c2="-0.06 0.47" to="-0.08 0.48" />
+        <Z />
+      </Path>
+      <Path id="leaflet-C" fill="leaf" stroke="leafDark" strokeWidth="0.0035">
+        <M to="0.02 0.52" />
+        <C c1="-0.02 0.58" c2="0 0.66" to="0.06 0.68" />
+        <C c1="0.12 0.66" c2="0.12 0.58" to="0.08 0.52" />
+        <C c1="0.06 0.5" c2="0.04 0.5" to="0.02 0.52" />
+        <Z />
+      </Path>
+      <Path id="leaflet-R" rotate="40" fill="leaf" stroke="leafDark" strokeWidth="0.0035">
+        <M to="0.12 0.48" />
+        <C c1="0.16 0.52" c2="0.22 0.54" to="0.2 0.6" />
+        <C c1="0.16 0.64" c2="0.1 0.58" to="0.1 0.52" />
+        <C c1="0.1 0.5" c2="0.11 0.48" to="0.12 0.48" />
+        <Z />
+      </Path>
+      <Path fill="none" stroke="leafDark" strokeWidth="0.002" opacity="0.45">
+        <M to="0.04 0.52" />
+        <L to="0.06 0.66" />
+      </Path>
+    </Group>
+    <Group id="twine" material="matte-paper" elevation="0.045">
+      <Path jitterOff="0.005" fill="none" stroke="twine" strokeWidth="0.014" opacity="0.75">
+        <M to="-0.42 0.12" />
+        <C c1="-0.3 -0.02" c2="-0.12 -0.1" to="0.12 -0.06" />
+        <C c1="0.22 -0.04" c2="0.28 0.02" to="0.3 0.08" />
+      </Path>
+      <Path fill="none" stroke="woodDark" strokeWidth="0.006" opacity="0.35">
+        <M to="-0.4 0.14" />
+        <C c1="-0.28 0" c2="-0.1 -0.08" to="0.1 -0.04" />
+      </Path>
+      <Circle center="-0.42 0.12" r="0.02" fill="twine" stroke="ink" strokeWidth="0.003" opacity="0.85" />
+      <Circle center="-0.4 0.1" r="0.012" fill="woodDark" opacity="0.4" />
+      <Path fill="none" stroke="twine" strokeWidth="0.01" opacity="0.65">
+        <M to="-0.42 0.12" />
+        <C c1="-0.48 0.08" c2="-0.52 0.02" to="-0.5 -0.04" />
+      </Path>
+    </Group>
+    <Group id="field-station" material="matte-plastic" elevation="0.07">
+      <Rect center="0.4 -0.28" width="0.36" height="0.07" rx="0.015" id="plinth" jitterRot="0.5" fill="wood" stroke="ink" strokeWidth="0.005" />
+      <Rect center="0.4 -0.3" width="0.32" height="0.025" rx="0.008" fill="woodDark" opacity="0.35" />
+      <Rect center="0.4 -0.08" width="0.4" height="0.3" rx="0.035" id="device-body" fill="deviceBody" stroke="ink" strokeWidth="0.006" />
+      <Rect center="0.4 -0.06" width="0.32" height="0.2" rx="0.02" fill="deviceFace" stroke="ink" strokeWidth="0.0035" opacity="0.9" />
+      <Rect center="0.4 -0.04" width="0.24" height="0.12" rx="0.015" id="screen" fill="screen" stroke="ink" strokeWidth="0.004" />
+      <Line a="0.32 0" b="0.48 0" stroke="leafDark" strokeWidth="0.005" opacity="0.45" />
+      <Line a="0.32 -0.035" b="0.46 -0.035" stroke="leafDark" strokeWidth="0.004" opacity="0.4" />
+      <Line a="0.32 -0.07" b="0.44 -0.07" stroke="leafDark" strokeWidth="0.0035" opacity="0.35" />
+      <Ellipse center="0.34 0" rx="0.012" ry="0.008" fill="seedCoat" opacity="0.55" />
+      <Path id="hopper" fill="wood" stroke="ink" strokeWidth="0.004">
+        <M to="0.6 -0.02" />
+        <L to="0.7 -0.08" />
+        <L to="0.7 -0.18" />
+        <L to="0.6 -0.2" />
+        <Z />
+      </Path>
+      <Ellipse center="0.7 -0.13" rx="0.018" ry="0.04" fill="woodDark" stroke="ink" strokeWidth="0.003" />
+      <Circle center="0.28 -0.16" r="0.028" fill="metal" stroke="ink" strokeWidth="0.0035" />
+      <Line a="0.28 -0.16" b="0.28 -0.14" stroke="ink" strokeWidth="0.004" />
+      <Rect center="0.4 0.12" width="0.03" height="0.14" rx="0.008" id="mast" fill="metalDark" stroke="ink" strokeWidth="0.003" />
+      <Circle center="0.4 0.24" r="0.04" id="hub" fill="metal" stroke="ink" strokeWidth="0.005" />
+      <Circle center="0.4 0.24" r="0.018" fill="metalDark" stroke="ink" strokeWidth="0.003" />
+      <Symmetry radial="3" around="0.4 0.24">
+        <Path id="rotor-cup" fill="deviceAccent" stroke="ink" strokeWidth="0.0035" opacity="0.95">
+          <M to="0.4 0.28" />
+          <C c1="0.44 0.36" c2="0.52 0.4" to="0.56 0.36" />
+          <C c1="0.54 0.32" c2="0.48 0.3" to="0.44 0.28" />
+          <C c1="0.42 0.27" c2="0.4 0.27" to="0.4 0.28" />
+          <Z />
+        </Path>
+      </Symmetry>
+      <Line a="0.55 0.08" b="0.62 0.22" stroke="metal" strokeWidth="0.012" />
+      <Polygon points="0.62 0.24, 0.7 0.16, 0.6 0.16" fill="flag" stroke="ink" strokeWidth="0.003" />
+      <Circle center="0.54 0.06" r="0.015" fill="metalDark" stroke="ink" strokeWidth="0.0025" />
+    </Group>
+    <Group id="field-markers" material="matte-paper" elevation="0.055">
+      <Group id="marker-1">
+        <Line a="-0.55 -0.58" b="-0.5 -0.2" stroke="wood" strokeWidth="0.024" />
+        <Line a="-0.55 -0.58" b="-0.5 -0.2" stroke="woodDark" strokeWidth="0.008" opacity="0.4" />
+        <Polygon points="-0.56 -0.58, -0.54 -0.66, -0.52 -0.58" fill="woodDark" stroke="ink" strokeWidth="0.003" />
+        <Polygon points="-0.5 -0.2, -0.32 -0.14, -0.48 -0.08" jitterRot="2" fill="flag" stroke="ink" strokeWidth="0.004" />
+        <Polygon points="-0.5 -0.2, -0.38 -0.16, -0.48 -0.12" fill="flagDark" opacity="0.35" />
+        <Line a="-0.54 -0.42" b="-0.48 -0.4" stroke="ink" strokeWidth="0.005" opacity="0.5" />
+        <Line a="-0.535 -0.36" b="-0.48 -0.34" stroke="ink" strokeWidth="0.004" opacity="0.4" />
+      </Group>
+      <Group id="marker-2">
+        <Line a="0.02 -0.64" b="0.08 -0.3" stroke="wood" strokeWidth="0.022" />
+        <Line a="0.02 -0.64" b="0.08 -0.3" stroke="woodDark" strokeWidth="0.007" opacity="0.4" />
+        <Polygon points="0.01 -0.64, 0.03 -0.72, 0.05 -0.64" fill="woodDark" stroke="ink" strokeWidth="0.003" />
+        <Polygon points="0.08 -0.3, 0.26 -0.26, 0.1 -0.18" jitterRot="-1.5" fill="flag" stroke="ink" strokeWidth="0.004" />
+        <Polygon points="0.08 -0.3, 0.18 -0.27, 0.1 -0.22" fill="flagDark" opacity="0.3" />
+        <Line a="0.03 -0.5" b="0.09 -0.48" stroke="ink" strokeWidth="0.005" opacity="0.45" />
+      </Group>
+      <Group id="marker-3">
+        <Line a="0.62 -0.55" b="0.58 -0.26" stroke="wood" strokeWidth="0.022" />
+        <Line a="0.62 -0.55" b="0.58 -0.26" stroke="woodDark" strokeWidth="0.007" opacity="0.4" />
+        <Polygon points="0.61 -0.55, 0.63 -0.63, 0.65 -0.55" fill="woodDark" stroke="ink" strokeWidth="0.003" />
+        <Polygon points="0.58 -0.26, 0.74 -0.32, 0.6 -0.16" jitterRot="1.2" fill="flag" stroke="ink" strokeWidth="0.004" />
+        <Line a="0.6 -0.42" b="0.66 -0.44" stroke="ink" strokeWidth="0.004" opacity="0.4" />
+      </Group>
+    </Group>
+    <Group id="labels" material="matte-paper" elevation="0.08">
+      <Group id="label-main">
+        <Rect center="-0.4 -0.7" width="0.52" height="0.24" rx="0.012" jitterRot="1" jitterPeel="br" fill="labelPaper" stroke="ink" strokeWidth="0.005" />
+        <Line a="-0.6 -0.62" b="-0.2 -0.62" stroke="labelRule" strokeWidth="0.004" opacity="0.7" />
+        <Line a="-0.6 -0.635" b="-0.2 -0.635" stroke="labelRule" strokeWidth="0.002" opacity="0.4" />
+        <Text at="-0.4 -0.58" content="Phaseolus vulgaris" fontSize="0.042" fontFamily="serif" anchor="middle" fill="ink" />
+        <Text at="-0.4 -0.7" content="germ. — day 4" fontSize="0.032" fontFamily="serif" anchor="middle" fill="ink" opacity="0.78" />
+        <Text at="-0.4 -0.78" content="plot B · wind SW 12kt" fontSize="0.028" fontFamily="serif" anchor="middle" fill="ink" opacity="0.58" />
+      </Group>
+      <Group id="label-device">
+        <Rect center="0.48 0.62" width="0.46" height="0.2" rx="0.01" jitterRot="-1.6" jitterPeel="tl" fill="labelPaper" stroke="ink" strokeWidth="0.0045" />
+        <Line a="0.3 0.68" b="0.66 0.68" stroke="labelRule" strokeWidth="0.003" opacity="0.55" />
+        <Text at="0.48 0.7" content="Seed Courier" fontSize="0.038" fontFamily="serif" anchor="middle" fill="ink" />
+        <Text at="0.48 0.6" content="stn. SC-07 · route cat." fontSize="0.026" fontFamily="serif" anchor="middle" fill="ink" opacity="0.7" />
+        <Text at="0.48 0.54" content="wx · seed · migrate" fontSize="0.024" fontFamily="serif" anchor="middle" fill="ink" opacity="0.55" />
+      </Group>
+      <Group id="label-marker">
+        <Rect center="0.52 -0.72" width="0.36" height="0.14" rx="0.008" jitterRot="1.8" jitterOff="0.006" fill="labelPaper" stroke="ink" strokeWidth="0.004" />
+        <Text at="0.52 -0.68" content="mkrs ×3" fontSize="0.034" fontFamily="serif" anchor="middle" fill="ink" />
+        <Text at="0.52 -0.76" content="field pins · route" fontSize="0.024" fontFamily="serif" anchor="middle" fill="ink" opacity="0.62" />
+      </Group>
+    </Group>
+    <Group id="sheet-number" material="matte-paper" elevation="0.03">
+      <Text at="0.72 0.8" content="No. 214" fontSize="0.038" fontFamily="serif" anchor="end" fill="ink" opacity="0.4" />
+    </Group>
+    <Group id="pressed-pod" material="matte-paper" elevation="0.03">
+      <Ellipse center="-0.62 0.72" rx="0.06" ry="0.028" jitterRot="2" rotate="-30" fill="seedCoat" stroke="ink" strokeWidth="0.003" opacity="0.55" />
+      <Line a="-0.68 0.7" b="-0.56 0.74" stroke="stem" strokeWidth="0.006" opacity="0.5" />
+      <Circle center="-0.64 0.72" r="0.01" fill="seedCoatDark" opacity="0.5" />
+      <Circle center="-0.6 0.73" r="0.008" fill="seedCoatDark" opacity="0.45" />
+    </Group>
+  </Root>
+</Document>

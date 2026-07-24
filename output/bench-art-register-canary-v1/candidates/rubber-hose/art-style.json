@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "familyId": "character-cartoon",
+  "registerId": "rubber-hose",
+  "registerVersion": "1.0.0",
+  "selectionSource": "register",
+  "axes": {
+    "representation": "stylized",
+    "depth": "layered",
+    "materiality": "tactile",
+    "detail": "editorial",
+    "lighting": "flat",
+    "texture": "grain"
+  },
+  "shortlist": [
+    {
+      "familyId": "character-cartoon",
+      "registerId": "rubber-hose",
+      "score": 17.5,
+      "evidence": [
+        "family-intent",
+        "register-intent",
+        "role:character"
+      ]
+    },
+    {
+      "familyId": "character-cartoon",
+      "registerId": "kawaii-mascot",
+      "score": 5.5,
+      "evidence": [
+        "family-intent",
+        "role:character"
+      ]
+    }
+  ]
+}

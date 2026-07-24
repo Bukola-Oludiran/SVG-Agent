@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect x="0" y="0" width="512" height="512" fill="#1a1814"/>
+  <defs>
+    <linearGradient id="__mat_fill_ground-plane" gradientUnits="objectBoundingBox" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#6b6b6b"/>
+      <stop offset="1" stop-color="#a6a6a6"/>
+    </linearGradient>
+    <filter id="__mat_bevel_ground-plane" x="-20%" y="-20%" width="140%" height="140%">
+      <feOffset in="SourceAlpha" dx="0.0067" dy="-0.0096" result="o1"/>
+      <feComposite in="SourceAlpha" in2="o1" operator="out" result="darkEdge"/>
+      <feFlood flood-color="#5f5f5f" flood-opacity="0.475"/>
+      <feComposite in2="darkEdge" operator="in" result="dark"/>
+      <feOffset in="SourceAlpha" dx="-0.0067" dy="0.0096" result="o2"/>
+      <feComposite in="SourceAlpha" in2="o2" operator="out" result="lightEdge"/>
+      <feFlood flood-color="#adadad" flood-opacity="0.475"/>
+      <feComposite in2="lightEdge" operator="in" result="light"/>
+      <feMerge>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="dark"/>
+        <feMergeNode in="light"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="__mat_fill_seed-pod" gradientUnits="objectBoundingBox" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#6b6b6b"/>
+      <stop offset="1" stop-color="#a6a6a6"/>
+    </linearGradient>
+    <filter id="__mat_bevel_seed-pod" x="-20%" y="-20%" width="140%" height="140%">
+      <feOffset in="SourceAlpha" dx="0.0067" dy="-0.0096" result="o1"/>
+      <feComposite in="SourceAlpha" in2="o1" operator="out" result="darkEdge"/>
+      <feFlood flood-color="#5f5f5f" flood-opacity="0.475"/>
+      <feComposite in2="darkEdge" operator="in" result="dark"/>
+      <feOffset in="SourceAlpha" dx="-0.0067" dy="0.0096" result="o2"/>
+      <feComposite in="SourceAlpha" in2="o2" operator="out" result="lightEdge"/>
+      <feFlood flood-color="#adadad" flood-opacity="0.475"/>
+      <feComposite in2="lightEdge" operator="in" result="light"/>
+      <feMerge>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="dark"/>
+        <feMergeNode in="light"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="__mat_fill_station-assembly" gradientUnits="objectBoundingBox" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#6b6b6b"/>
+      <stop offset="1" stop-color="#a6a6a6"/>
+    </linearGradient>
+    <filter id="__mat_bevel_station-assembly" x="-20%" y="-20%" width="140%" height="140%">
+      <feOffset in="SourceAlpha" dx="0.0067" dy="-0.0096" result="o1"/>
+      <feComposite in="SourceAlpha" in2="o1" operator="out" result="darkEdge"/>
+      <feFlood flood-color="#5f5f5f" flood-opacity="0.475"/>
+      <feComposite in2="darkEdge" operator="in" result="dark"/>
+      <feOffset in="SourceAlpha" dx="-0.0067" dy="0.0096" result="o2"/>
+      <feComposite in="SourceAlpha" in2="o2" operator="out" result="lightEdge"/>
+      <feFlood flood-color="#adadad" flood-opacity="0.475"/>
+      <feComposite in2="lightEdge" operator="in" result="light"/>
+      <feMerge>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="dark"/>
+        <feMergeNode in="light"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="__mat_fill_idx19" gradientUnits="objectBoundingBox" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#545454"/>
+      <stop offset="1" stop-color="#2f2f2f"/>
+    </linearGradient>
+    <filter id="__mat_lit_idx19" x="-20%" y="-20%" width="140%" height="140%">
+      <feSpecularLighting in="SourceAlpha" surfaceScale="5" specularConstant="0.855" specularExponent="20" lighting-color="#ffffff" result="spec">
+        <feDistantLight azimuth="-125" elevation="52"/>
+      </feSpecularLighting>
+      <feComposite in="spec" in2="SourceAlpha" operator="in" result="specClip"/>
+      <feComposite in="SourceGraphic" in2="specClip" operator="arithmetic" k1="0" k2="1" k3="1" k4="0"/>
+    </filter>
+    <linearGradient id="__mat_fill_vane" gradientUnits="objectBoundingBox" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#6b6b6b"/>
+      <stop offset="1" stop-color="#a6a6a6"/>
+    </linearGradient>
+    <filter id="__mat_bevel_vane" x="-20%" y="-20%" width="140%" height="140%">
+      <feOffset in="SourceAlpha" dx="0.0067" dy="-0.0096" result="o1"/>
+      <feComposite in="SourceAlpha" in2="o1" operator="out" result="darkEdge"/>
+      <feFlood flood-color="#5f5f5f" flood-opacity="0.475"/>
+      <feComposite in2="darkEdge" operator="in" result="dark"/>
+      <feOffset in="SourceAlpha" dx="-0.0067" dy="0.0096" result="o2"/>
+      <feComposite in="SourceAlpha" in2="o2" operator="out" result="lightEdge"/>
+      <feFlood flood-color="#adadad" flood-opacity="0.475"/>
+      <feComposite in2="lightEdge" operator="in" result="light"/>
+      <feMerge>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="dark"/>
+        <feMergeNode in="light"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g transform="matrix(256 0 0 -256 256 256)">
+    <g filter="url(#__mat_bevel_ground-plane)">
+      <g id="ground-plane" fill="url(#__mat_fill_ground-plane)">
+        <ellipse cx="0.05" cy="-0.62" rx="0.95" ry="0.24" fill="#3a3228"/>
+        <ellipse cx="0.12" cy="-0.58" rx="0.5" ry="0.1" fill="#5c4e3c" opacity="0.4"/>
+      </g>
+    </g>
+    <g filter="url(#__mat_bevel_seed-pod)">
+      <g id="seed-pod" fill="url(#__mat_fill_seed-pod)">
+        <path d="M 0 -0.78 C -0.36 -0.72 -0.61 -0.48 -0.58 -0.18 C -0.56 0.04 -0.4 0.2 -0.2 0.15 C -0.1 0.12 -0.04 0.06 0 0 C 0.04 0.06 0.1 0.12 0.2 0.15 C 0.4 0.2 0.56 0.04 0.58 -0.18 C 0.61 -0.48 0.36 -0.72 0 -0.78 Z" transform="matrix(1 0.0037 -0.0037 1 0.0029 0.0008)" fill="#5c3a18"/>
+        <path d="M 0.16 0.12 C 0.25 0.28 0.43 0.25 0.4 0.11" fill="none" stroke="#5c3a18" stroke-width="0.045"/>
+        <path d="M 0 -0.69 C -0.22 -0.58 -0.34 -0.37 -0.31 -0.16 C -0.29 0 -0.17 0.09 0 0 C 0.17 0.09 0.29 0 0.31 -0.16 C 0.34 -0.37 0.22 -0.58 0 -0.69 Z" fill="#c4a06a"/>
+        <path d="M -0.5 -0.43 C -0.38 -0.34 -0.22 -0.24 -0.08 -0.16" fill="none" stroke="#5c3a18" stroke-width="0.012" opacity="0.65"/>
+        <path d="M 0.5 -0.43 C 0.38 -0.34 0.22 -0.24 0.08 -0.16" fill="none" stroke="#5c3a18" stroke-width="0.012" opacity="0.65"/>
+        <g id="route-fragment">
+          <polygon points="0.16,0.02 0.33,0.08 0.48,0.04 0.62,0.13 0.57,0.42 0.4,0.37 0.25,0.43" fill="#e8dcc4" stroke="#2a241c" stroke-width="0.008"/>
+          <path d="M 0.23 0.1 C 0.3 0.28 0.47 0.17 0.54 0.34" fill="none" stroke="#4a7a52" stroke-width="0.018"/>
+          <circle cx="0.54" cy="0.34" r="0.018" fill="#8a5a6a"/>
+        </g>
+        <g filter="url(#__mat_bevel_station-assembly)">
+          <g id="station-assembly" fill="url(#__mat_fill_station-assembly)">
+            <rect x="-0.06" y="-0.6" width="0.12" height="0.5" rx="0.025" fill="#7a6230"/>
+            <rect x="-0.17" y="-0.17" width="0.34" height="0.44" rx="0.045" fill="#b8974e" stroke="#7a6230" stroke-width="0.012"/>
+            <ellipse cx="0" cy="0.3" rx="0.2" ry="0.06" fill="#d4b86a"/>
+            <rect x="-0.18" y="-0.1675" width="0.36" height="0.075" rx="0.018" fill="#7a6230"/>
+            <g filter="url(#__mat_lit_idx19)">
+              <g fill="url(#__mat_fill_idx19)">
+                <circle cx="0" cy="0.08" r="0.11" fill="#1a2420"/>
+                <circle cx="0" cy="0.08" r="0.082" fill="#e8dcc4"/>
+                <path d="M -0.052 0.055 L -0.064 0.075 M 0 0.014 L 0 0.03 M 0.052 0.055 L 0.064 0.075" fill="none" stroke="#2a241c" stroke-width="0.009"/>
+                <line x1="0" y1="0.08" x2="0.05" y2="0.13" stroke="#5a8a9a" stroke-width="0.014"/>
+                <circle cx="0" cy="0.08" r="0.013" fill="#7a6230"/>
+              </g>
+            </g>
+            <g id="evidence-marks">
+              <g id="mark-seed-tag">
+                <ellipse cx="-0.1" cy="-0.13" rx="0.018" ry="0.026" fill="#c4783a"/>
+              </g>
+              <g id="mark-weather-tag">
+                <path d="M -0.018 -0.15 L 0 -0.105 L 0.018 -0.15 Z" fill="#5a8a9a"/>
+              </g>
+              <g id="mark-route-pin">
+                <circle cx="0.1" cy="-0.13" r="0.019" fill="#8a5a6a"/>
+              </g>
+            </g>
+            <rect x="-0.0275" y="0.29" width="0.055" height="0.46" rx="0.012" fill="#8a9098"/>
+            <line x1="-0.2" y1="0.62" x2="0.2" y2="0.62" stroke="#8a9098" stroke-width="0.024"/>
+            <circle cx="-0.22" cy="0.62" r="0.042" fill="#7a6230"/>
+            <circle cx="0.22" cy="0.62" r="0.042" fill="#7a6230"/>
+            <circle cx="0" cy="0.62" r="0.03" fill="#d4b86a"/>
+            <g filter="url(#__mat_bevel_vane)">
+              <g id="vane" fill="url(#__mat_fill_vane)">
+                <line x1="-0.27" y1="0.9" x2="0.22" y2="0.9" stroke="#d4b86a" stroke-width="0.026"/>
+                <polygon points="-0.28,0.9 -0.17,0.97 -0.17,0.83" fill="#7a6230"/>
+                <circle cx="0" cy="0.9" r="0.034" fill="#8a9098"/>
+                <polygon points="0.34,0.9 0.2,1 0.2,0.8" fill="#d4b86a"/>
+              </g>
+            </g>
+          </g>
+        </g>
+        <path d="M -0.56 -0.3 C -0.46 -0.06 -0.27 0.1 -0.07 -0.02 C -0.16 -0.22 -0.18 -0.43 0 -0.69 C -0.23 -0.59 -0.44 -0.48 -0.56 -0.3 Z" fill="#8b5a2b"/>
+        <path d="M 0.56 -0.3 C 0.46 -0.06 0.27 0.1 0.07 -0.02 C 0.16 -0.22 0.18 -0.43 0 -0.69 C 0.23 -0.59 0.44 -0.48 0.56 -0.3 Z" fill="#a07040"/>
+        <path d="M -0.16 -0.55 C -0.08 -0.62 0.08 -0.62 0.16 -0.55 C 0.08 -0.47 -0.08 -0.47 -0.16 -0.55 Z" fill="#a07040"/>
+        <ellipse cx="-0.31" cy="-0.47" rx="0.04" ry="0.057" fill="#c4783a"/>
+        <ellipse cx="-0.17" cy="-0.54" rx="0.037" ry="0.052" fill="#d4b86a"/>
+        <ellipse cx="0.17" cy="-0.54" rx="0.037" ry="0.052" fill="#d4b86a"/>
+        <ellipse cx="0.31" cy="-0.47" rx="0.04" ry="0.057" fill="#c4783a"/>
+      </g>
+    </g>
+  </g>
+</svg>

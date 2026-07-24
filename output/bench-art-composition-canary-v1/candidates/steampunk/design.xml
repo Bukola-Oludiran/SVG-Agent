@@ -1,0 +1,168 @@
+<Document size="512" background="#1a1814" lightAngle="125" lightIntensity="0.95" lightElevation="52" seed="11">
+  <Palette>
+    <Color name="iron" hex="#3a3632" />
+    <Color name="iron-dark" hex="#242018" />
+    <Color name="brass" hex="#c9a24a" />
+    <Color name="brass-light" hex="#e0c060" />
+    <Color name="brass-dark" hex="#8f6e2a" />
+    <Color name="copper" hex="#b06848" />
+    <Color name="copper-dark" hex="#7a4430" />
+    <Color name="glass" hex="#b0d4d4" />
+    <Color name="glass-tint" hex="#7aabab" />
+    <Color name="seed" hex="#d4a848" />
+    <Color name="seed-dark" hex="#9a7028" />
+    <Color name="leather" hex="#6a4228" />
+    <Color name="paper" hex="#f0e6d0" />
+    <Color name="ink" hex="#1e1810" />
+    <Color name="gauge-face" hex="#f4ecdc" />
+    <Color name="needle" hex="#a01818" />
+    <Color name="rivet" hex="#5a4a30" />
+    <Color name="cream" hex="#ddd0b0" />
+  </Palette>
+  <Root>
+    <Group id="base-plinth" material="brushed-metal" elevation="0.02">
+      <Rect center="0 -0.74" width="1.18" height="0.16" rx="0.035" fill="iron" />
+      <Rect center="0 -0.64" width="0.98" height="0.07" rx="0.02" fill="iron-dark" />
+      <Rect center="-0.44 -0.84" width="0.18" height="0.07" rx="0.018" fill="iron-dark" />
+      <Rect center="0.44 -0.84" width="0.18" height="0.07" rx="0.018" fill="iron-dark" />
+      <Circle center="-0.44 -0.8" r="0.03" fill="rivet" />
+      <Circle center="0.44 -0.8" r="0.03" fill="rivet" />
+      <Ellipse center="-0.3 -0.62" rx="0.1" ry="0.04" fill="iron-dark" />
+    </Group>
+    <Group id="station-body" material="brushed-metal" elevation="0.08">
+      <Rect center="0.02 -0.1" width="0.96" height="0.98" rx="0.055" fill="brass" />
+      <Rect center="-0.42 -0.1" width="0.12" height="0.9" rx="0.03" fill="brass-dark" />
+      <Rect center="0.46 -0.1" width="0.1" height="0.9" rx="0.03" fill="brass-dark" />
+      <Rect center="-0.18 0.45" width="0.28" height="0.18" rx="0.04" fill="brass-dark" />
+      <Circle center="-0.18 0.55" r="0.08" fill="brass" />
+      <Rect center="-0.2 -0.12" width="0.4" height="0.48" rx="0.035" fill="iron-dark" />
+      <Rect center="-0.2 -0.12" width="0.36" height="0.44" rx="0.028" fill="none" stroke="brass-dark" strokeWidth="0.012" />
+      <Rect center="0.24 -0.18" width="0.48" height="0.62" rx="0.04" fill="brass-light" opacity="0.25" />
+      <Circle center="-0.42 0.28" r="0.025" fill="rivet" />
+      <Circle center="-0.42 0.05" r="0.025" fill="rivet" />
+      <Circle center="-0.42 -0.2" r="0.025" fill="rivet" />
+      <Circle center="-0.42 -0.42" r="0.025" fill="rivet" />
+      <Circle center="0.46 0.28" r="0.025" fill="rivet" />
+      <Circle center="0.46 0.05" r="0.025" fill="rivet" />
+      <Circle center="0.46 -0.2" r="0.025" fill="rivet" />
+      <Circle center="0.46 -0.42" r="0.025" fill="rivet" />
+      <Circle center="-0.5 0.12" r="0.042" fill="none" stroke="brass-light" strokeWidth="0.02" />
+      <Circle center="0.52 0.12" r="0.042" fill="none" stroke="brass-light" strokeWidth="0.02" />
+      <Circle center="-0.5 0.12" r="0.018" fill="brass-dark" />
+      <Circle center="0.52 0.12" r="0.018" fill="brass-dark" />
+    </Group>
+    <Group id="steam-pipe" material="brushed-metal" elevation="0.1">
+      <Ellipse center="-0.3 -0.55" rx="0.095" ry="0.075" fill="copper" />
+      <Circle center="-0.3 -0.52" r="0.028" fill="iron-dark" />
+      <Circle center="-0.3 -0.52" r="0.012" fill="brass-light" />
+      <Rect center="-0.3 -0.38" width="0.065" height="0.26" rx="0.028" fill="copper" />
+      <Circle center="-0.3 -0.24" r="0.05" fill="copper" />
+      <Rect center="-0.16 -0.24" width="0.26" height="0.055" rx="0.022" fill="copper" />
+      <Circle center="-0.02 -0.24" r="0.042" fill="brass-dark" />
+      <Circle center="-0.02 -0.24" r="0.022" fill="copper-dark" />
+      <Rect center="-0.3 -0.44" width="0.08" height="0.02" rx="0.005" fill="brass-dark" />
+      <Rect center="-0.3 -0.32" width="0.08" height="0.02" rx="0.005" fill="brass-dark" />
+    </Group>
+    <Group id="drive-gear" material="brushed-metal" elevation="0.13">
+      <Circle center="-0.2 -0.08" r="0.155" fill="brass-dark" />
+      <Symmetry radial="12" around="-0.2 -0.08">
+        <Rect center="-0.2 0.095" width="0.048" height="0.06" rx="0.006" fill="brass" />
+      </Symmetry>
+      <Circle center="-0.2 -0.08" r="0.07" fill="brass-light" />
+      <Circle center="-0.2 -0.08" r="0.035" fill="iron-dark" />
+      <Circle center="-0.2 -0.08" r="0.014" fill="brass" />
+      <Circle center="-0.18 0.18" r="0.065" fill="brass" />
+      <Symmetry radial="8" around="-0.18 0.18">
+        <Rect center="-0.18 0.25" width="0.032" height="0.038" rx="0.004" fill="brass-light" />
+      </Symmetry>
+      <Circle center="-0.18 0.18" r="0.028" fill="iron" />
+      <Circle center="-0.18 0.18" r="0.012" fill="brass-dark" />
+      <Rect center="-0.18 0.38" width="0.04" height="0.28" rx="0.012" fill="brass-dark" />
+      <Rect center="-0.18 0.28" width="0.07" height="0.035" rx="0.008" fill="brass" />
+      <Rect center="-0.18 0.18" width="0.055" height="0.014" rx="0.004" fill="rivet" />
+    </Group>
+    <Group id="seed-chamber" material="glass" elevation="0.17">
+      <Circle center="0.26 0.3" r="0.2" fill="brass" />
+      <Circle center="0.26 0.3" r="0.175" fill="brass-dark" />
+      <Circle center="0.26 0.32" r="0.155" fill="glass" opacity="0.65" />
+      <Circle center="0.26 0.3" r="0.13" fill="glass-tint" opacity="0.35" />
+      <Ellipse center="0.26 0.22" rx="0.115" ry="0.048" fill="brass-dark" opacity="0.55" />
+      <Ellipse center="0.2 0.3" rx="0.038" ry="0.024" fill="seed" />
+      <Ellipse center="0.3 0.34" rx="0.032" ry="0.02" fill="seed-dark" />
+      <Ellipse center="0.28 0.26" rx="0.028" ry="0.018" fill="seed" />
+      <Ellipse center="0.22 0.24" rx="0.024" ry="0.015" fill="seed-dark" />
+      <Circle center="0.32 0.29" r="0.02" fill="seed" />
+      <Circle center="0.18 0.35" r="0.016" fill="seed-dark" />
+      <Ellipse center="0.18 0.4" rx="0.055" ry="0.028" fill="#ffffff" opacity="0.4" />
+      <Circle center="0.12 0.18" r="0.018" fill="brass-light" />
+      <Circle center="0.4 0.18" r="0.018" fill="brass-light" />
+    </Group>
+    <Group id="readouts" material="brushed-metal" elevation="0.15">
+      <Circle center="0.08 -0.18" r="0.115" fill="brass" />
+      <Circle center="0.08 -0.18" r="0.095" fill="brass-dark" />
+      <Circle center="0.08 -0.18" r="0.085" fill="gauge-face" />
+      <Line a="0.08 -0.105" b="0.08 -0.09" stroke="ink" strokeWidth="0.01" />
+      <Line a="0.145 -0.18" b="0.16 -0.18" stroke="ink" strokeWidth="0.01" />
+      <Line a="0.08 -0.255" b="0.08 -0.27" stroke="ink" strokeWidth="0.01" />
+      <Line a="0.015 -0.18" b="0 -0.18" stroke="ink" strokeWidth="0.01" />
+      <Line a="0.125 -0.13" b="0.135 -0.12" stroke="ink" strokeWidth="0.006" />
+      <Line a="0.125 -0.23" b="0.135 -0.24" stroke="ink" strokeWidth="0.006" />
+      <Line a="0.08 -0.18" b="0.08 -0.115" stroke="needle" strokeWidth="0.014" />
+      <Circle center="0.08 -0.18" r="0.016" fill="iron" />
+      <Circle center="0.08 -0.18" r="0.007" fill="brass-light" />
+      <Circle center="0.34 -0.18" r="0.115" fill="brass" />
+      <Circle center="0.34 -0.18" r="0.095" fill="brass-dark" />
+      <Circle center="0.34 -0.18" r="0.085" fill="gauge-face" />
+      <Line a="0.34 -0.105" b="0.34 -0.09" stroke="ink" strokeWidth="0.01" />
+      <Line a="0.405 -0.18" b="0.42 -0.18" stroke="ink" strokeWidth="0.01" />
+      <Line a="0.34 -0.255" b="0.34 -0.27" stroke="ink" strokeWidth="0.01" />
+      <Line a="0.275 -0.18" b="0.26 -0.18" stroke="ink" strokeWidth="0.01" />
+      <Line a="0.385 -0.13" b="0.395 -0.12" stroke="ink" strokeWidth="0.006" />
+      <Line a="0.34 -0.18" b="0.395 -0.135" stroke="needle" strokeWidth="0.014" />
+      <Circle center="0.34 -0.18" r="0.016" fill="iron" />
+      <Circle center="0.34 -0.18" r="0.007" fill="brass-light" />
+      <Circle center="0.21 -0.42" r="0.1" fill="brass" />
+      <Circle center="0.21 -0.42" r="0.082" fill="brass-dark" />
+      <Circle center="0.21 -0.42" r="0.072" fill="gauge-face" />
+      <Line a="0.21 -0.355" b="0.21 -0.342" stroke="ink" strokeWidth="0.009" />
+      <Line a="0.27 -0.42" b="0.283 -0.42" stroke="ink" strokeWidth="0.009" />
+      <Line a="0.21 -0.485" b="0.21 -0.498" stroke="ink" strokeWidth="0.009" />
+      <Line a="0.15 -0.42" b="0.137 -0.42" stroke="ink" strokeWidth="0.009" />
+      <Line a="0.21 -0.42" b="0.165 -0.375" stroke="needle" strokeWidth="0.012" />
+      <Circle center="0.21 -0.42" r="0.014" fill="iron" />
+      <Circle center="0.21 -0.42" r="0.006" fill="brass-light" />
+    </Group>
+    <Group id="vane" material="brushed-metal" elevation="0.19">
+      <Rect center="-0.18 0.62" width="0.038" height="0.22" rx="0.01" fill="brass-dark" />
+      <Circle center="-0.18 0.55" r="0.055" fill="brass" />
+      <Circle center="-0.18 0.55" r="0.028" fill="iron-dark" />
+      <Circle center="-0.18 0.74" r="0.05" fill="brass-light" />
+      <Circle center="-0.18 0.74" r="0.022" fill="iron-dark" />
+      <Polygon points="-0.18 0.74, 0.18 0.7, -0.18 0.66" fill="brass" />
+      <Circle center="0.18 0.7" r="0.028" fill="brass-light" />
+      <Polygon points="-0.18 0.74, -0.48 0.84, -0.48 0.64" fill="copper" />
+      <Line a="-0.48 0.74" b="-0.18 0.74" stroke="brass-dark" strokeWidth="0.022" />
+      <Line a="-0.4 0.8" b="-0.4 0.68" stroke="brass-dark" strokeWidth="0.012" />
+    </Group>
+    <Group id="leather-strap" material="rubber" elevation="0.16">
+      <Path fill="none" stroke="leather" strokeWidth="0.048">
+        <M to="-0.5 0.12" />
+        <C c1="-0.75 0.28" c2="-0.72 0.58" to="-0.32 0.68" />
+      </Path>
+      <Path fill="none" stroke="leather" strokeWidth="0.048">
+        <M to="0.52 0.12" />
+        <C c1="0.76 0.28" c2="0.74 0.58" to="0.34 0.68" />
+      </Path>
+      <Rect center="0.01 0.7" width="0.68" height="0.058" rx="0.028" fill="leather" />
+      <Rect center="0.01 0.7" width="0.13" height="0.075" rx="0.012" fill="brass-dark" />
+      <Rect center="0.01 0.7" width="0.07" height="0.04" rx="0.006" fill="brass" />
+    </Group>
+    <Group id="paper-label" material="matte-paper" elevation="0.18">
+      <Rect center="0.26 0.08" width="0.3" height="0.095" rx="0.014" jitterRot="1.8" jitterOff="0.01" jitterPeel="br" fill="paper" />
+      <Line a="0.13 0.105" b="0.39 0.105" stroke="ink" strokeWidth="0.007" opacity="0.6" />
+      <Line a="0.13 0.07" b="0.36 0.07" stroke="ink" strokeWidth="0.006" opacity="0.45" />
+      <Line a="0.13 0.055" b="0.32 0.055" stroke="ink" strokeWidth="0.005" opacity="0.35" />
+      <Rect center="0.14 0.08" width="0.025" height="0.07" rx="0.004" fill="needle" opacity="0.75" />
+    </Group>
+  </Root>
+</Document>

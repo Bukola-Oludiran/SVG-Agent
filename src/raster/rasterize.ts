@@ -5,7 +5,7 @@
 import { Resvg } from '@resvg/resvg-js'
 
 export interface RasterizeOptions {
-  /** Output width in px (height follows the square viewBox). Default 512. */
+  /** Output width in px; height follows the SVG viewBox aspect ratio. Default 512. */
   width?: number
   /** Background painted under the SVG (e.g. for transparent designs). */
   background?: string

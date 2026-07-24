@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-dabb32241157cecdc039e4750dc5ce9e",
+  "planSha256": "58e257eda0c664af64c0fd2e1b81d37c257e611803777d36cc86445c37fb0ad3",
+  "blindReportSha256": "e6c5a2565ae1052fea12ba8466cbe57678b81e074b26ddf76271e69123b0b122",
+  "canonicalPlanSha256": "77e432082ab28583aa9bf43750762a85c6d3deff46a7b80c9c046c47f8ad32b8",
+  "canonicalBlindReportSha256": "075e12af64eb4bf04584291c0748b0800331646febcf0a137ee431a577d8d2c2",
+  "elementChecks": [
+    {
+      "id": "bg-field",
+      "recognized": false,
+      "confidence": 0.3,
+      "evidence": "The report notes an open background around the cluster but does not identify a soft gradient field or a distinct background treatment."
+    },
+    {
+      "id": "interface-collage",
+      "recognized": true,
+      "confidence": 0.94,
+      "evidence": "The viewer clearly identifies three floating information cards and describes the scene as a playful floating interface surrounding the terminal."
+    },
+    {
+      "id": "bubbles",
+      "recognized": true,
+      "confidence": 0.98,
+      "evidence": "Translucent bubbles are explicitly identified among the secondary subjects and as framing the central cluster."
+    },
+    {
+      "id": "stars",
+      "recognized": true,
+      "confidence": 0.98,
+      "evidence": "Colored stars and sparkles are explicitly identified and reported as occupying the background around the terminal and cards."
+    },
+    {
+      "id": "station",
+      "recognized": true,
+      "confidence": 0.91,
+      "evidence": "The primary subject is a large central terminal-like machine with a housing, screen, pedestal shell, and mounted mast, recovering the planned focal device even though its specific purpose is unclear."
+    },
+    {
+      "id": "seed-pod",
+      "recognized": false,
+      "confidence": 0.08,
+      "evidence": "No seed pod is reported; the only possible central specimen is described as an ambiguous white figure-like glyph that cannot be identified confidently."
+    },
+    {
+      "id": "vane",
+      "recognized": false,
+      "confidence": 0.38,
+      "evidence": "The viewer recognizes an upright antenna mounted on the terminal and a detached circular control with triangular pointer, but does not recover either form as a wind vane."
+    },
+    {
+      "id": "markers",
+      "recognized": true,
+      "confidence": 0.98,
+      "evidence": "Three colored waypoint pins are explicitly identified at successive positions along one curved route."
+    }
+  ],
+  "relationshipChecks": [
+    {
+      "id": "pod-docked",
+      "visible": false,
+      "confidence": 0.06,
+      "evidence": "The viewer sees an ambiguous glyph contained by a glowing screen, not a recognizable seed pod gripped by a station cradle."
+    },
+    {
+      "id": "vane-mounted",
+      "visible": true,
+      "confidence": 0.82,
+      "evidence": "A dark vertical stem visibly connects the antenna-like form to the top center of the terminal housing, strongly recovering the mounting junction despite uncertain vane identity."
+    },
+    {
+      "id": "markers-measure",
+      "visible": true,
+      "confidence": 0.84,
+      "evidence": "Three waypoint pins lie on a single curved line that visibly begins at the terminal's lower-left edge, recovering the planned linked route arrangement."
+    },
+    {
+      "id": "ui-frames",
+      "visible": true,
+      "confidence": 0.81,
+      "evidence": "One information card sits above-left and two sit below-left and below-right while leaving the terminal central and unobscured."
+    },
+    {
+      "id": "bubbles-overlap",
+      "visible": false,
+      "confidence": 0.28,
+      "evidence": "Bubbles are reported as framing the central cluster in the open background, but no bubble is described as visibly overlapping or glancing the station itself."
+    }
+  ],
+  "focalMatched": true,
+  "focalConfidence": 0.93,
+  "conceptMatched": false,
+  "conceptConfidence": 0.49,
+  "notes": "The blind report strongly recovers a central retro terminal, surrounding interface cards, bubbles, stars, and a connected three-stop route. It does not recover the cataloged seed pod, a legible wind vane, or the seed-cataloging action, and it reads the focal object as a generic screen terminal rather than a specifically identifiable field station. The visual framing half of the concept is legible, but its defining specimen-and-weather function is not."
+}

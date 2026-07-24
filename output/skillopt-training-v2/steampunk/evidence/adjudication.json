@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-a4cfa8cb10a2e87de5817338ebcd1088",
+  "planSha256": "c87804882e80ff2fa1487d630a8754fe8520a9c40923e38e316d3d2b9d162857",
+  "blindReportSha256": "3c437ab3afbb75cb27b811d9da51bd0606ef10784183ffa5f4020c230752980b",
+  "canonicalPlanSha256": "1a1c817caad0c1e610d08c919515a7f415a56b4f1b37facf3e4b450acadfdc70",
+  "canonicalBlindReportSha256": "ee35a16e3ad99a3ca5d60c25c32e2ad4fee24fafd0b6d4ebe00188b145e04e39",
+  "elementChecks": [
+    {
+      "id": "base-plinth",
+      "recognized": true,
+      "confidence": 0.8,
+      "evidence": "'Footed rectangular base supporting the main body' — read directly as a supporting base."
+    },
+    {
+      "id": "station-body",
+      "recognized": true,
+      "confidence": 0.5,
+      "evidence": "Read as 'a stylized gray metallic vessel-like apparatus' — a machine body, but 'its precise identity and function remain ambiguous'."
+    },
+    {
+      "id": "drive-gear",
+      "recognized": false,
+      "confidence": 0.4,
+      "evidence": "The gear train reads as 'a cluster of gray domed circular knobs' fused to the surface — no toothed-wheel or drive reading."
+    },
+    {
+      "id": "steam-pipe",
+      "recognized": false,
+      "confidence": 0.3,
+      "evidence": "No pipe is reported anywhere; the only arc reads as a carrying handle with a clasp."
+    },
+    {
+      "id": "seed-chamber",
+      "recognized": true,
+      "confidence": 0.5,
+      "evidence": "Read as 'a circular gold-rimmed porthole containing teal liquid with tan bubble shapes' — a contents-bearing display case, though the contents read as bubbles, not specimens."
+    },
+    {
+      "id": "vane",
+      "recognized": false,
+      "confidence": 0.3,
+      "evidence": "Read only as 'a small pale triangular flag or fin shape... disconnected from the rest of the form, with no visible attachment point'."
+    },
+    {
+      "id": "readouts",
+      "recognized": false,
+      "confidence": 0.45,
+      "evidence": "The gauges read as featureless 'domed knobs'; no dial, needle, or scale is reported."
+    },
+    {
+      "id": "leather-strap",
+      "recognized": true,
+      "confidence": 0.6,
+      "evidence": "'Brown arched handle with a gold rectangular clasp at its apex' — the strap's arc and buckle are read, interpreted as a handle."
+    },
+    {
+      "id": "paper-label",
+      "recognized": true,
+      "confidence": 0.55,
+      "evidence": "'Cream-colored rectangular plate with thin horizontal lines and a red vertical mark' — a lined label plate, read as mounted beneath the porthole."
+    }
+  ],
+  "relationshipChecks": [
+    {
+      "id": "vane-drives-gear",
+      "visible": false,
+      "confidence": 0.25,
+      "evidence": "The vane reads as fully disconnected; no drive linkage to anything is reported."
+    },
+    {
+      "id": "gear-in-body",
+      "visible": true,
+      "confidence": 0.55,
+      "evidence": "Knob cluster 'fused into the lower-center surface of the body' at 0.75 — attachment reads, though as decoration rather than an internal mechanism."
+    },
+    {
+      "id": "pipe-feeds-body",
+      "visible": false,
+      "confidence": 0.35,
+      "evidence": "No pipe/feed reading exists; the arc terminating at the body's sides reads as a handle, not a conduit."
+    },
+    {
+      "id": "chamber-on-body",
+      "visible": true,
+      "confidence": 0.8,
+      "evidence": "Porthole 'mounted-on' the body at 0.85 'with a small mounting tab beneath it' — the mount reads explicitly."
+    },
+    {
+      "id": "readouts-on-body",
+      "visible": true,
+      "confidence": 0.6,
+      "evidence": "Knobs read as fused to the body face; the cream plate reads as mounted in the same column."
+    },
+    {
+      "id": "body-on-base",
+      "visible": true,
+      "confidence": 0.8,
+      "evidence": "'The footed rectangular base sits directly beneath and wider than the tapered bottom' at 0.85 — support contact is continuous."
+    },
+    {
+      "id": "strap-holds-body",
+      "visible": true,
+      "confidence": 0.75,
+      "evidence": "The arc's 'two ends terminate at the left and right sides of the gray body, visually anchoring it like a carrying handle' at 0.9."
+    },
+    {
+      "id": "label-marks-chamber",
+      "visible": true,
+      "confidence": 0.7,
+      "evidence": "The plate 'sits directly under the porthole's mounting tab, aligned in the same column' at 0.8 — the label now reads as attached to the chamber assembly."
+    }
+  ],
+  "focalMatched": true,
+  "focalConfidence": 0.55,
+  "conceptMatched": false,
+  "conceptConfidence": 0.35,
+  "notes": "The committed focal is the station body; the blind focal is the porthole — a sub-part of the body face, so a partial match. Several inserted junctions did land (chamber mount 0.85, base support, label-under-chamber, strap anchoring), but whole-object identity regressed: the vane reads as a detached flag, the pipe as a handle, the gears as knobs, and the author's added geometry produced new artifact reads (offset shadow echo, stair-step notch, stray stem)."
+}

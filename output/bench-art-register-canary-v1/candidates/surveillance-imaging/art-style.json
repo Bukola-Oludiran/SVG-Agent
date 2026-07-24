@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "familyId": "technical-information",
+  "registerId": "surveillance-imaging",
+  "registerVersion": "1.0.0",
+  "selectionSource": "register",
+  "axes": {
+    "representation": "representational",
+    "depth": "layered",
+    "materiality": "clean",
+    "detail": "editorial",
+    "lighting": "dramatic",
+    "texture": "pixel"
+  },
+  "shortlist": [
+    {
+      "familyId": "technical-information",
+      "registerId": "surveillance-imaging",
+      "score": 17.5,
+      "evidence": [
+        "family-intent",
+        "register-intent",
+        "role:diagram"
+      ]
+    },
+    {
+      "familyId": "technical-information",
+      "registerId": "blueprint",
+      "score": 5.5,
+      "evidence": [
+        "family-intent",
+        "role:diagram"
+      ]
+    }
+  ]
+}

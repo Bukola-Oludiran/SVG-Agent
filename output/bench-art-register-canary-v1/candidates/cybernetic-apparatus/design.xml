@@ -1,0 +1,168 @@
+<Document size="512" background="#0a0c10" lightAngle="125" lightIntensity="1" lightElevation="60" seed="42">
+  <Palette>
+    <Color name="chassis" hex="#161a22" />
+    <Color name="chassisMid" hex="#222832" />
+    <Color name="chassisHi" hex="#2e3542" />
+    <Color name="metal" hex="#9aa3b0" />
+    <Color name="metalDark" hex="#555d6c" />
+    <Color name="port" hex="#2a303c" />
+    <Color name="glass" hex="#0e1c24" />
+    <Color name="seedAmber" hex="#d4b06a" />
+    <Color name="seedDark" hex="#8a6840" />
+    <Color name="emitTeal" hex="#2ed9b0" />
+    <Color name="emitWarm" hex="#e8b84a" />
+    <Color name="emitBlue" hex="#4ab0e8" />
+    <Color name="cable" hex="#1e242e" />
+    <Color name="mark" hex="#5a6270" />
+    <Color name="rubber" hex="#0e1014" />
+    <Color name="deep" hex="#080a0e" />
+  </Palette>
+  <Root>
+    <Group id="substrate" material="matte-plastic" elevation="0">
+      <Rect center="0 -0.78" width="1.62" height="0.22" rx="0.05" fill="chassis" />
+      <Rect center="0 -0.68" width="1.4" height="0.1" rx="0.03" fill="chassisMid" />
+      <Rect center="-0.58 -0.88" width="0.26" height="0.07" rx="0.02" fill="rubber" />
+      <Rect center="0.58 -0.88" width="0.26" height="0.07" rx="0.02" fill="rubber" />
+      <Rect center="0 -0.88" width="0.32" height="0.055" rx="0.015" fill="rubber" />
+    </Group>
+    <Group id="chassis-body" material="matte-plastic" elevation="0.05">
+      <Rect center="0 -0.12" width="1.36" height="1.02" rx="0.08" fill="chassis" />
+      <Rect center="0 0.42" width="1.22" height="0.22" rx="0.06" fill="chassisMid" />
+      <Rect center="0.1 0.05" width="0.88" height="0.38" rx="0.04" fill="deep" />
+      <Rect center="-0.42 -0.12" width="0.48" height="0.58" rx="0.05" fill="deep" />
+      <Line a="-0.62 0.28" b="0.62 0.28" stroke="chassisHi" strokeWidth="0.007" opacity="0.5" />
+      <Line a="-0.62 -0.42" b="0.62 -0.42" stroke="chassisHi" strokeWidth="0.007" opacity="0.4" />
+      <Rect center="0.58 -0.18" width="0.16" height="0.48" rx="0.03" fill="chassisMid" />
+      <Rect center="-0.64 -0.05" width="0.12" height="0.28" rx="0.03" fill="chassisMid" />
+      <Polygon points="-0.7 0.08, -0.58 0.02, -0.58 -0.12, -0.7 -0.06" fill="chassisHi" />
+    </Group>
+    <Group id="seed-chamber" material="glass" elevation="0.1">
+      <Rect center="-0.42 -0.1" width="0.4" height="0.5" rx="0.045" fill="metalDark" />
+      <Rect center="-0.42 -0.1" width="0.33" height="0.43" rx="0.035" fill="glass" />
+      <Ellipse center="-0.5 -0.02" rx="0.038" ry="0.03" fill="seedAmber" />
+      <Circle center="-0.38 -0.14" r="0.032" fill="seedDark" />
+      <Ellipse center="-0.34 0" rx="0.03" ry="0.036" fill="seedAmber" />
+      <Circle center="-0.46 -0.2" r="0.026" fill="seedDark" />
+      <Circle center="-0.4 -0.06" r="0.02" fill="seedAmber" opacity="0.85" />
+      <Ellipse center="-0.52 -0.16" rx="0.022" ry="0.018" fill="seedAmber" opacity="0.7" />
+      <Rect center="-0.42 0.18" width="0.22" height="0.055" rx="0.012" fill="metal" />
+      <Rect center="-0.42 0.18" width="0.08" height="0.02" rx="0.005" fill="metalDark" />
+      <Rect center="-0.42 -0.1" width="0.33" height="0.43" rx="0.035" fill="none" stroke="emitWarm" strokeWidth="0.008" opacity="0.35" />
+    </Group>
+    <Group id="vane-assembly" material="brushed-metal" elevation="0.14">
+      <Rect center="0.32 0.48" width="0.12" height="0.1" rx="0.025" fill="metalDark" />
+      <Rect center="0.32 0.68" width="0.06" height="0.38" rx="0.015" fill="metal" />
+      <Circle center="0.32 0.9" r="0.07" fill="metalDark" />
+      <Circle center="0.32 0.9" r="0.042" fill="chassisMid" />
+      <Circle center="0.32 0.9" r="0.02" fill="metal" />
+      <Path fill="metal">
+        <M to="0.32 0.9" />
+        <L to="0.62 0.78" />
+        <L to="0.68 0.88" />
+        <L to="0.38 0.98" />
+        <Z />
+      </Path>
+      <Path fill="metalDark">
+        <M to="0.32 0.9" />
+        <L to="0.06 0.84" />
+        <L to="0.04 0.92" />
+        <L to="0.28 0.96" />
+        <Z />
+      </Path>
+      <Line a="0.32 0.58" b="0.48 0.52" stroke="metalDark" strokeWidth="0.014" />
+      <Line a="0.32 0.58" b="0.16 0.52" stroke="metalDark" strokeWidth="0.014" />
+      <Circle center="0.48 0.52" r="0.028" fill="metalDark" />
+      <Circle center="0.16 0.52" r="0.028" fill="metalDark" />
+      <Circle center="0.32 0.58" r="0.016" fill="metal" />
+      <Circle center="0.32 0.48" r="0.035" fill="none" stroke="emitTeal" strokeWidth="0.012" opacity="0.85" />
+    </Group>
+    <Group id="signal-routing" material="matte-plastic" elevation="0.08">
+      <Rect center="0.32 0.36" width="0.045" height="0.16" rx="0.01" fill="cable" />
+      <Rect center="0.32 0.36" width="0.018" height="0.14" rx="0.005" fill="emitTeal" opacity="0.9" />
+      <Rect center="0.02 0.26" width="0.68" height="0.04" rx="0.012" fill="cable" />
+      <Rect center="0.02 0.26" width="0.62" height="0.018" rx="0.006" fill="emitTeal" opacity="0.85" />
+      <Rect center="-0.18 0.16" width="0.022" height="0.12" rx="0.005" fill="cable" />
+      <Rect center="-0.18 0.16" width="0.01" height="0.1" rx="0.003" fill="emitWarm" opacity="0.9" />
+      <Rect center="0.08 0.16" width="0.022" height="0.12" rx="0.005" fill="cable" />
+      <Rect center="0.08 0.16" width="0.01" height="0.1" rx="0.003" fill="emitTeal" opacity="0.9" />
+      <Rect center="0.34 0.16" width="0.022" height="0.12" rx="0.005" fill="cable" />
+      <Rect center="0.34 0.16" width="0.01" height="0.1" rx="0.003" fill="emitBlue" opacity="0.9" />
+      <Rect center="-0.22 0" width="0.016" height="0.3" rx="0.004" fill="cable" />
+      <Rect center="-0.22 0" width="0.007" height="0.26" rx="0.002" fill="emitWarm" opacity="0.65" />
+      <Circle center="0.32 0.26" r="0.022" fill="chassisHi" />
+      <Circle center="0.32 0.26" r="0.01" fill="emitTeal" />
+      <Circle center="-0.18 0.26" r="0.018" fill="chassisHi" />
+      <Circle center="-0.18 0.26" r="0.008" fill="emitWarm" />
+      <Circle center="0.08 0.26" r="0.018" fill="chassisHi" />
+      <Circle center="0.08 0.26" r="0.008" fill="emitTeal" />
+      <Circle center="0.34 0.26" r="0.018" fill="chassisHi" />
+      <Circle center="0.34 0.26" r="0.008" fill="emitBlue" />
+    </Group>
+    <Group id="controls" material="brushed-metal" elevation="0.11">
+      <Rect center="-0.42 -0.48" width="0.34" height="0.2" rx="0.03" fill="port" />
+      <Rect center="-0.42 -0.48" width="0.3" height="0.16" rx="0.02" fill="deep" />
+      <Circle center="-0.52 -0.44" r="0.024" fill="chassis" />
+      <Circle center="-0.42 -0.44" r="0.024" fill="chassis" />
+      <Circle center="-0.32 -0.44" r="0.024" fill="chassis" />
+      <Circle center="-0.52 -0.52" r="0.024" fill="chassis" />
+      <Circle center="-0.42 -0.52" r="0.024" fill="chassis" />
+      <Circle center="-0.32 -0.52" r="0.024" fill="chassis" />
+      <Circle center="-0.42 -0.44" r="0.03" fill="none" stroke="emitTeal" strokeWidth="0.008" opacity="0.7" />
+      <Circle center="-0.42 -0.44" r="0.01" fill="emitTeal" opacity="0.5" />
+      <Circle center="0.48 -0.48" r="0.095" fill="metalDark" />
+      <Circle center="0.48 -0.48" r="0.068" fill="chassisMid" />
+      <Circle center="0.48 -0.48" r="0.04" fill="chassis" />
+      <Rect center="0.48 -0.43" width="0.02" height="0.055" rx="0.005" fill="metal" />
+      <Circle center="0.48 -0.36" r="0.012" fill="metal" />
+      <Circle center="0.56 -0.44" r="0.01" fill="metal" opacity="0.55" />
+      <Circle center="0.4 -0.44" r="0.01" fill="metal" opacity="0.55" />
+      <Circle center="0.54 -0.54" r="0.009" fill="metal" opacity="0.4" />
+      <Circle center="0.42 -0.54" r="0.009" fill="metal" opacity="0.4" />
+      <Circle center="-0.18 -0.22" r="0.032" fill="metal" />
+      <Circle center="-0.18 -0.22" r="0.016" fill="emitWarm" opacity="0.95" />
+      <Rect center="0.58 -0.08" width="0.1" height="0.014" rx="0.004" fill="deep" />
+      <Rect center="0.58 -0.14" width="0.1" height="0.014" rx="0.004" fill="deep" />
+      <Rect center="0.58 -0.2" width="0.1" height="0.014" rx="0.004" fill="deep" />
+      <Rect center="0.58 -0.26" width="0.1" height="0.014" rx="0.004" fill="deep" />
+      <Rect center="0.58 -0.32" width="0.1" height="0.014" rx="0.004" fill="deep" />
+    </Group>
+    <Group id="readouts" material="glossy-screen" elevation="0.16">
+      <Rect center="0.08 0.02" width="0.78" height="0.24" rx="0.035" fill="metalDark" />
+      <Rect center="0.08 0.02" width="0.74" height="0.2" rx="0.028" fill="chassis" />
+      <Rect center="-0.18 0.02" width="0.22" height="0.16" rx="0.02" fill="deep" />
+      <Rect center="-0.18 0.02" width="0.19" height="0.13" rx="0.014" fill="#0c1410" />
+      <Circle center="-0.24 0.055" r="0.014" fill="emitWarm" />
+      <Rect center="-0.15 0.055" width="0.1" height="0.018" rx="0.004" fill="emitWarm" opacity="0.95" />
+      <Rect center="-0.16 0.015" width="0.08" height="0.014" rx="0.003" fill="emitWarm" opacity="0.7" />
+      <Rect center="-0.17 -0.02" width="0.055" height="0.012" rx="0.003" fill="emitWarm" opacity="0.45" />
+      <Rect center="-0.18 0.02" width="0.22" height="0.16" rx="0.02" fill="none" stroke="emitWarm" strokeWidth="0.006" opacity="0.4" />
+      <Rect center="0.08 0.02" width="0.22" height="0.16" rx="0.02" fill="deep" />
+      <Rect center="0.08 0.02" width="0.19" height="0.13" rx="0.014" fill="#061412" />
+      <Polyline points="0.005 0, 0.035 0.055, 0.06 -0.025, 0.09 0.06, 0.12 -0.015, 0.155 0.035" fill="none" stroke="emitTeal" strokeWidth="0.015" />
+      <Rect center="0.08 -0.035" width="0.13" height="0.01" rx="0.003" fill="emitTeal" opacity="0.4" />
+      <Rect center="0.08 0.02" width="0.22" height="0.16" rx="0.02" fill="none" stroke="emitTeal" strokeWidth="0.006" opacity="0.4" />
+      <Rect center="0.34 0.02" width="0.22" height="0.16" rx="0.02" fill="deep" />
+      <Rect center="0.34 0.02" width="0.19" height="0.13" rx="0.014" fill="#060e18" />
+      <Circle center="0.28 -0.005" r="0.038" fill="none" stroke="emitBlue" strokeWidth="0.011" opacity="0.85" />
+      <Circle center="0.4 0.04" r="0.03" fill="none" stroke="emitBlue" strokeWidth="0.01" opacity="0.7" />
+      <Line a="0.28 -0.005" b="0.4 0.04" stroke="emitBlue" strokeWidth="0.011" opacity="0.8" />
+      <Circle center="0.28 -0.005" r="0.012" fill="emitBlue" />
+      <Circle center="0.4 0.04" r="0.01" fill="emitBlue" />
+      <Rect center="0.34 0.02" width="0.22" height="0.16" rx="0.02" fill="none" stroke="emitBlue" strokeWidth="0.006" opacity="0.4" />
+    </Group>
+    <Group id="markings" material="matte-plastic" elevation="0.06">
+      <Circle center="-0.58 0.42" r="0.028" fill="metalDark" />
+      <Circle center="0.58 0.42" r="0.028" fill="metalDark" />
+      <Circle center="-0.58 -0.55" r="0.028" fill="metalDark" />
+      <Circle center="0.58 -0.55" r="0.028" fill="metalDark" />
+      <Line a="-0.595 0.42" b="-0.565 0.42" stroke="metal" strokeWidth="0.007" />
+      <Line a="0.565 0.42" b="0.595 0.42" stroke="metal" strokeWidth="0.007" />
+      <Line a="-0.595 -0.55" b="-0.565 -0.55" stroke="metal" strokeWidth="0.007" />
+      <Line a="0.565 -0.55" b="0.595 -0.55" stroke="metal" strokeWidth="0.007" />
+      <Rect center="0.22 -0.58" width="0.32" height="0.07" rx="0.012" fill="metalDark" />
+      <Line a="0.1 -0.575" b="0.34 -0.575" stroke="mark" strokeWidth="0.006" opacity="0.55" />
+      <Line a="0.12 -0.555" b="0.32 -0.555" stroke="mark" strokeWidth="0.004" opacity="0.35" />
+      <Polyline points="-0.7 0, -0.62 -0.04, -0.7 -0.08" fill="none" stroke="mark" strokeWidth="0.012" opacity="0.65" />
+    </Group>
+  </Root>
+</Document>

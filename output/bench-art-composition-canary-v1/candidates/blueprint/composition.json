@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "registerId": "blueprint",
+  "concept": "Orthographic blueprint of a compact wind-powered Seed Courier field station with sectioned seed chamber, directional vane, and three measured field markers tied by leaders to catalog, weather, and route functions.",
+  "focalElementId": "station-body",
+  "action": "Measure and call out the station so seed chamber, vane, and three field markers read as one instrumented system.",
+  "viewpoint": "orthographic",
+  "readingPath": [
+    "station-body",
+    "seed-chamber",
+    "directional-vane",
+    "field-markers",
+    "dimension-system"
+  ],
+  "negativeSpace": "Open blueprint margins hold aligned dimensions and numbered leaders clear of the measured silhouette.",
+  "signatureMove": "One measured orthographic subject is crossed by section logic and surrounded by aligned dimensions and numbered leaders.",
+  "elements": [
+    {
+      "id": "station-body",
+      "label": "Station housing",
+      "role": "focal",
+      "layer": "middle",
+      "purpose": "Primary orthographic mass of the wind-powered field station"
+    },
+    {
+      "id": "seed-chamber",
+      "label": "Seed chamber",
+      "role": "evidence",
+      "layer": "middle",
+      "purpose": "Sectioned internal bay that catalogs collected seeds"
+    },
+    {
+      "id": "directional-vane",
+      "label": "Directional vane",
+      "role": "supporting",
+      "layer": "foreground",
+      "purpose": "Wind-alignment fin mounted on the station mast"
+    },
+    {
+      "id": "rotor-hub",
+      "label": "Rotor hub",
+      "role": "supporting",
+      "layer": "middle",
+      "purpose": "Compact wind-power intake crowning the housing"
+    },
+    {
+      "id": "field-markers",
+      "label": "Field marker set",
+      "role": "evidence",
+      "layer": "foreground",
+      "purpose": "Three measured stakes that sample seed, weather, and migratory data"
+    },
+    {
+      "id": "section-cut",
+      "label": "Section plane",
+      "role": "evidence",
+      "layer": "middle",
+      "purpose": "Cutting plane and hatch revealing chamber interior logic"
+    },
+    {
+      "id": "dimension-system",
+      "label": "Dimension and leader set",
+      "role": "supporting",
+      "layer": "foreground",
+      "purpose": "Aligned dimensions and numbered leaders binding markers to named functions"
+    },
+    {
+      "id": "title-block",
+      "label": "Title block",
+      "role": "context",
+      "layer": "background",
+      "purpose": "Drawing frame and sheet identity without naming style families"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "vane-on-body",
+      "from": "directional-vane",
+      "to": "station-body",
+      "type": "attached-to",
+      "description": "Vane mounts to the top mast of the station housing"
+    },
+    {
+      "id": "chamber-in-body",
+      "from": "seed-chamber",
+      "to": "station-body",
+      "type": "contains",
+      "description": "Seed chamber occupies the sectioned lower bay inside the housing"
+    },
+    {
+      "id": "section-reveals-chamber",
+      "from": "section-cut",
+      "to": "seed-chamber",
+      "type": "emerges-from",
+      "description": "Section plane crosses the body and hatches the chamber interior"
+    },
+    {
+      "id": "rotor-on-body",
+      "from": "rotor-hub",
+      "to": "station-body",
+      "type": "attached-to",
+      "description": "Rotor hub crowns the housing as the wind-power intake"
+    },
+    {
+      "id": "markers-measure-functions",
+      "from": "field-markers",
+      "to": "station-body",
+      "type": "measures",
+      "description": "Three markers sit on a baseline with leaders tying each to a named station function"
+    },
+    {
+      "id": "dims-frame-body",
+      "from": "dimension-system",
+      "to": "station-body",
+      "type": "measures",
+      "description": "Overall height and width dimensions anchor to housing extents"
+    },
+    {
+      "id": "leaders-name-parts",
+      "from": "dimension-system",
+      "to": "field-markers",
+      "type": "points-to",
+      "description": "Numbered leaders from the callout stack point to each marker and major part"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+<Document size="512" background="#c8c2b4" lightAngle="125" lightIntensity="1" lightElevation="55" seed="17">
+  <Palette>
+    <Color name="enamel" hex="#d4622a" />
+    <Color name="enamelDeep" hex="#a04418" />
+    <Color name="cream" hex="#f2ead8" />
+    <Color name="chrome" hex="#d2dae2" />
+    <Color name="chromeMid" hex="#9aa4ae" />
+    <Color name="bakelite" hex="#1e2228" />
+    <Color name="glass" hex="#8ec4d8" />
+    <Color name="glassDeep" hex="#3a7088" />
+    <Color name="seed" hex="#e0b040" />
+    <Color name="seedDark" hex="#b88828" />
+    <Color name="green" hex="#3caa5e" />
+    <Color name="amber" hex="#f0a818" />
+    <Color name="sky" hex="#4a9ec8" />
+    <Color name="orbitLine" hex="#8a7a60" />
+  </Palette>
+  <Root>
+    <Group id="substrate" elevation="0">
+      <Ellipse center="0.03 -0.78" rx="0.48" ry="0.07" fill="#9a9284" opacity="0.4" />
+    </Group>
+    <Group id="body" material="matte-plastic" elevation="0.05">
+      <Ellipse center="0 -0.08" rx="0.48" ry="0.58" fill="enamel" />
+      <Ellipse center="0 0.28" rx="0.36" ry="0.32" fill="enamel" />
+      <Ellipse center="0 0.52" rx="0.18" ry="0.14" fill="enamel" />
+      <Ellipse center="0 -0.32" rx="0.34" ry="0.26" fill="cream" />
+      <Ellipse center="0 -0.32" rx="0.34" ry="0.26" fill="none" stroke="enamelDeep" strokeWidth="0.008" opacity="0.35" />
+    </Group>
+    <Group id="feet" material="rubber" elevation="0.06">
+      <Ellipse center="-0.2 -0.72" rx="0.1" ry="0.035" fill="bakelite" />
+      <Ellipse center="0.2 -0.72" rx="0.1" ry="0.035" fill="bakelite" />
+      <Ellipse center="-0.2 -0.7" rx="0.07" ry="0.018" fill="chromeMid" />
+      <Ellipse center="0.2 -0.7" rx="0.07" ry="0.018" fill="chromeMid" />
+    </Group>
+    <Group id="seed-chamber" material="glass" elevation="0.1">
+      <Ellipse center="0 -0.34" rx="0.24" ry="0.18" fill="chrome" />
+      <Ellipse center="0 -0.34" rx="0.195" ry="0.14" fill="glassDeep" />
+      <Ellipse center="0 -0.34" rx="0.185" ry="0.13" fill="glass" opacity="0.75" />
+      <Circle center="-0.07 -0.32" r="0.032" fill="seed" />
+      <Circle center="0.05 -0.38" r="0.028" fill="seedDark" />
+      <Circle center="0.09 -0.3" r="0.03" fill="seed" />
+      <Circle center="-0.02 -0.4" r="0.022" fill="seed" />
+      <Circle center="0 -0.28" r="0.02" fill="seedDark" />
+      <Circle center="-0.1 -0.38" r="0.018" fill="seedDark" />
+    </Group>
+    <Group id="chrome-ring" material="brushed-metal" elevation="0.12">
+      <Ellipse center="0 0.05" rx="0.52" ry="0.11" fill="chrome" />
+      <Ellipse center="0 0.05" rx="0.46" ry="0.075" fill="bakelite" />
+      <Ellipse center="0 0.05" rx="0.42" ry="0.055" fill="chromeMid" opacity="0.5" />
+      <Symmetry radial="12" around="0 0.05">
+        <Circle center="0.49 0.05" r="0.014" fill="chromeMid" />
+      </Symmetry>
+    </Group>
+    <Group id="readouts" material="glossy-screen" elevation="0.16">
+      <Group id="readout-weather">
+        <Rect center="-0.26 0.05" width="0.15" height="0.085" rx="0.018" fill="chrome" />
+        <Rect center="-0.26 0.05" width="0.12" height="0.058" rx="0.01" fill="#0e1820" />
+        <Circle center="-0.3 0.05" r="0.014" fill="sky" />
+        <Circle center="-0.22 0.05" r="0.011" fill="green" />
+      </Group>
+      <Group id="readout-seeds">
+        <Rect center="0 0.05" width="0.17" height="0.085" rx="0.018" fill="chrome" />
+        <Rect center="0 0.05" width="0.14" height="0.058" rx="0.01" fill="#0e1820" />
+        <Circle center="-0.04 0.05" r="0.012" fill="seed" />
+        <Circle center="0.01 0.05" r="0.012" fill="seed" />
+        <Circle center="0.055 0.05" r="0.012" fill="green" />
+      </Group>
+      <Group id="readout-routes">
+        <Rect center="0.26 0.05" width="0.15" height="0.085" rx="0.018" fill="chrome" />
+        <Rect center="0.26 0.05" width="0.12" height="0.058" rx="0.01" fill="#0e1820" />
+        <Circle center="0.22 0.05" r="0.012" fill="amber" />
+        <Circle center="0.3 0.05" r="0.012" fill="green" />
+      </Group>
+    </Group>
+    <Group id="portholes" material="glass" elevation="0.11">
+      <Circle center="-0.4 -0.05" r="0.045" fill="chrome" />
+      <Circle center="-0.4 -0.05" r="0.03" fill="glass" opacity="0.8" />
+      <Circle center="0.4 -0.05" r="0.045" fill="chrome" />
+      <Circle center="0.4 -0.05" r="0.03" fill="glass" opacity="0.8" />
+    </Group>
+    <Group id="orbital-mechanism" material="brushed-metal" elevation="0.18">
+      <Circle center="0 0.38" r="0.235" fill="chrome" />
+      <Circle center="0 0.38" r="0.195" fill="cream" />
+      <Circle center="0 0.38" r="0.175" fill="none" stroke="orbitLine" strokeWidth="0.006" opacity="0.4" />
+      <Ellipse center="0 0.38" rx="0.145" ry="0.065" rotate="30" fill="none" stroke="orbitLine" strokeWidth="0.014" />
+      <Ellipse center="0 0.38" rx="0.145" ry="0.065" rotate="-40" fill="none" stroke="orbitLine" strokeWidth="0.014" />
+      <Circle center="0 0.38" r="0.048" fill="enamel" />
+      <Circle center="0 0.38" r="0.048" fill="none" stroke="chrome" strokeWidth="0.01" />
+      <Circle center="0 0.38" r="0.022" fill="seed" />
+      <Circle center="0.125 0.42" r="0.024" fill="sky" />
+      <Circle center="0.125 0.42" r="0.01" fill="cream" />
+      <Circle center="-0.115 0.34" r="0.022" fill="green" />
+      <Circle center="-0.115 0.34" r="0.009" fill="cream" />
+      <Circle center="0.05 0.28" r="0.02" fill="amber" />
+      <Circle center="0.05 0.28" r="0.008" fill="cream" />
+    </Group>
+    <Group id="crown" material="brushed-metal" elevation="0.14">
+      <Ellipse center="0 0.58" rx="0.15" ry="0.055" fill="chrome" />
+      <Ellipse center="0 0.58" rx="0.11" ry="0.035" fill="bakelite" />
+      <Symmetry radial="8" around="0 0.58">
+        <Circle center="0 0.655" r="0.012" fill="seed" />
+      </Symmetry>
+    </Group>
+    <Group id="vane" material="brushed-metal" elevation="0.22">
+      <Rect center="0 0.7" width="0.032" height="0.16" rx="0.008" fill="chrome" />
+      <Path fill="chrome">
+        <M to="0 0.92" />
+        <L to="0.26 0.78" />
+        <L to="0.22 0.72" />
+        <L to="0.02 0.76" />
+        <L to="-0.02 0.76" />
+        <L to="-0.08 0.8" />
+        <Z />
+      </Path>
+      <Path fill="chromeMid">
+        <M to="0.04 0.86" />
+        <L to="0.22 0.76" />
+        <L to="0.18 0.73" />
+        <L to="0.04 0.8" />
+        <Z />
+      </Path>
+      <Circle center="0 0.78" r="0.032" fill="chrome" />
+      <Circle center="0 0.78" r="0.014" fill="bakelite" />
+    </Group>
+  </Root>
+</Document>

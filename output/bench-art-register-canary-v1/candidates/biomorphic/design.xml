@@ -1,0 +1,243 @@
+<Document size="512" background="#e6e2d6" seed="42">
+  <Palette>
+    <Color name="pod" hex="#1e3d32" />
+    <Color name="podMid" hex="#2f5c48" />
+    <Color name="membrane" hex="#4a7d62" />
+    <Color name="leaf" hex="#6a9e72" />
+    <Color name="leafLite" hex="#9bbb8e" />
+    <Color name="seed" hex="#c9a84c" />
+    <Color name="seedDark" hex="#8a6a18" />
+    <Color name="sprout" hex="#5a9a3e" />
+    <Color name="cavity" hex="#ddd8c8" />
+    <Color name="channel" hex="#3d6b55" />
+    <Color name="marker" hex="#b56a28" />
+    <Color name="markerLite" hex="#d4a04a" />
+    <Color name="wind" hex="#7aaf92" />
+    <Color name="core" hex="#f2ede4" />
+    <Color name="ink" hex="#142820" />
+    <Color name="halo" hex="#c8d4bc" />
+  </Palette>
+  <Root>
+    <Group id="ambient-field">
+      <Ellipse center="0 0" rx="0.95" ry="0.92" fill="halo" opacity="0.45" />
+      <Ellipse center="0.02 -0.02" rx="0.78" ry="0.76" fill="cavity" opacity="0.55" />
+    </Group>
+    <Group id="station-masses">
+      <Path id="mass-a" fill="pod">
+        <M to="-0.55 0.2" />
+        <C c1="-0.72 0.48" c2="-0.62 0.82" to="-0.28 0.88" />
+        <C c1="0.02 0.92" c2="0.18 0.7" to="0.12 0.42" />
+        <C c1="0.08 0.2" c2="-0.08 0.02" to="-0.28 -0.05" />
+        <C c1="-0.5 -0.12" c2="-0.52 0" to="-0.55 0.2" />
+        <Z />
+      </Path>
+      <Path id="mass-b" fill="podMid">
+        <M to="0.05 0.38" />
+        <C c1="0.18 0.7" c2="0.48 0.85" to="0.7 0.58" />
+        <C c1="0.88 0.35" c2="0.85 -0.05" to="0.62 -0.28" />
+        <C c1="0.42 -0.48" c2="0.12 -0.42" to="-0.02 -0.22" />
+        <C c1="-0.12 -0.05" c2="-0.05 0.18" to="0.05 0.38" />
+        <Z />
+      </Path>
+      <Path id="mass-c" fill="pod">
+        <M to="-0.35 -0.05" />
+        <C c1="-0.55 -0.28" c2="-0.48 -0.65" to="-0.12 -0.75" />
+        <C c1="0.25 -0.85" c2="0.58 -0.6" to="0.58 -0.28" />
+        <C c1="0.58 -0.05" c2="0.35 0.1" to="0.1 0" />
+        <C c1="-0.08 -0.08" c2="-0.2 0.08" to="-0.35 -0.05" />
+        <Z />
+      </Path>
+    </Group>
+    <Group id="cavities">
+      <Ellipse center="-0.22 0.42" rx="0.175" ry="0.22" id="cav-a" fill="cavity" />
+      <Ellipse center="0.42 0.22" rx="0.14" ry="0.175" id="cav-b" fill="cavity" />
+      <Ellipse center="0.18 -0.42" rx="0.155" ry="0.12" id="cav-c" fill="cavity" />
+      <Circle center="-0.42 0.65" r="0.055" id="cav-micro-1" fill="cavity" />
+      <Circle center="0.62 -0.02" r="0.048" id="cav-micro-2" fill="cavity" />
+      <Circle center="-0.38 -0.42" r="0.05" id="cav-micro-3" fill="cavity" />
+    </Group>
+    <Group id="membrane-contours">
+      <Path id="ridge-a" fill="membrane" opacity="0.75">
+        <M to="-0.08 0.72" />
+        <C c1="0 0.5" c2="0.02 0.25" to="-0.05 0.05" />
+        <C c1="-0.1 0.02" c2="-0.14 0.08" to="-0.12 0.15" />
+        <C c1="-0.05 0.35" c2="-0.08 0.55" to="-0.15 0.7" />
+        <C c1="-0.13 0.74" c2="-0.1 0.74" to="-0.08 0.72" />
+        <Z />
+      </Path>
+      <Path id="ridge-b" fill="membrane" opacity="0.65">
+        <M to="0.22 0.48" />
+        <C c1="0.35 0.4" c2="0.48 0.22" to="0.5 0" />
+        <C c1="0.45 -0.02" c2="0.4 0.02" to="0.38 0.08" />
+        <C c1="0.36 0.25" c2="0.28 0.38" to="0.18 0.45" />
+        <C c1="0.18 0.48" c2="0.2 0.5" to="0.22 0.48" />
+        <Z />
+      </Path>
+    </Group>
+    <Group id="channels">
+      <Path id="ch-transverse" fill="channel">
+        <M to="-0.28 0.12" />
+        <C c1="-0.1 0.28" c2="0.15 0.3" to="0.32 0.12" />
+        <C c1="0.36 0.05" c2="0.32 -0.02" to="0.26 -0.04" />
+        <C c1="0.1 0.12" c2="-0.1 0.1" to="-0.24 0" />
+        <C c1="-0.3 0.02" c2="-0.32 0.08" to="-0.28 0.12" />
+        <Z />
+      </Path>
+      <Path id="ch-vertical" fill="channel">
+        <M to="0 -0.08" />
+        <C c1="0.1 -0.2" c2="0.12 -0.38" to="0.06 -0.52" />
+        <C c1="0 -0.56" c2="-0.08 -0.52" to="-0.1 -0.45" />
+        <C c1="-0.04 -0.32" c2="-0.06 -0.18" to="-0.08 -0.08" />
+        <C c1="-0.06 -0.04" c2="-0.02 -0.04" to="0 -0.08" />
+        <Z />
+      </Path>
+    </Group>
+    <Group id="wind-leaves">
+      <Path id="leaf-sail-top" fill="leaf">
+        <M to="-0.18 0.78" />
+        <C c1="-0.3 1.02" c2="0.15 1.12" to="0.52 0.95" />
+        <C c1="0.72 0.85" c2="0.7 0.65" to="0.5 0.58" />
+        <C c1="0.28 0.7" c2="0.02 0.78" to="-0.18 0.78" />
+        <Z />
+      </Path>
+      <Path id="leaf-blade-left" fill="membrane">
+        <M to="-0.52 0.28" />
+        <C c1="-0.78 0.48" c2="-0.92 0.18" to="-0.85 -0.15" />
+        <C c1="-0.8 -0.35" c2="-0.58 -0.28" to="-0.48 -0.08" />
+        <C c1="-0.52 0.05" c2="-0.42 0.18" to="-0.52 0.28" />
+        <Z />
+      </Path>
+      <Path id="leaf-blade-right" fill="leaf">
+        <M to="0.48 -0.22" />
+        <C c1="0.68 -0.42" c2="0.92 -0.35" to="0.95 -0.05" />
+        <C c1="0.97 0.18" c2="0.75 0.28" to="0.55 0.15" />
+        <C c1="0.52 0" c2="0.48 -0.1" to="0.48 -0.22" />
+        <Z />
+      </Path>
+      <Path id="leaf-trail" fill="leafLite" opacity="0.9">
+        <M to="-0.22 -0.55" />
+        <C c1="-0.4 -0.75" c2="-0.15 -0.95" to="0.15 -0.88" />
+        <C c1="0.32 -0.82" c2="0.28 -0.65" to="0.12 -0.58" />
+        <C c1="-0.02 -0.65" c2="-0.12 -0.58" to="-0.22 -0.55" />
+        <Z />
+      </Path>
+      <Path id="vein-top" fill="none" stroke="pod" strokeWidth="0.013" opacity="0.4">
+        <M to="-0.05 0.82" />
+        <C c1="0.12 0.95" c2="0.32 0.92" to="0.48 0.78" />
+      </Path>
+      <Path id="vein-left" fill="none" stroke="pod" strokeWidth="0.011" opacity="0.4">
+        <M to="-0.55 0.15" />
+        <C c1="-0.72 0.22" c2="-0.78 0" to="-0.72 -0.18" />
+      </Path>
+    </Group>
+    <Group id="wind-rotor">
+      <Circle center="0.12 0.72" r="0.06" id="hub" fill="ink" />
+      <Circle center="0.12 0.72" r="0.025" id="hub-core" fill="wind" />
+      <Path id="rotor-vane-1" fill="wind">
+        <M to="0.12 0.72" />
+        <C c1="0.22 0.9" c2="0.42 0.95" to="0.55 0.82" />
+        <C c1="0.48 0.75" c2="0.3 0.72" to="0.18 0.7" />
+        <C c1="0.14 0.7" c2="0.12 0.71" to="0.12 0.72" />
+        <Z />
+      </Path>
+      <Path id="rotor-vane-2" fill="leafLite">
+        <M to="0.12 0.72" />
+        <C c1="0.28 0.62" c2="0.38 0.42" to="0.32 0.28" />
+        <C c1="0.22 0.35" c2="0.14 0.5" to="0.12 0.65" />
+        <C c1="0.11 0.68" c2="0.11 0.71" to="0.12 0.72" />
+        <Z />
+      </Path>
+      <Path id="rotor-vane-3" fill="wind">
+        <M to="0.12 0.72" />
+        <C c1="-0.05 0.82" c2="-0.22 0.72" to="-0.25 0.52" />
+        <C c1="-0.12 0.55" c2="0 0.6" to="0.1 0.68" />
+        <C c1="0.11 0.7" c2="0.12 0.71" to="0.12 0.72" />
+        <Z />
+      </Path>
+    </Group>
+    <Group id="field-markers">
+      <Path id="stem-1" fill="channel">
+        <M to="-0.48 0.52" />
+        <C c1="-0.62 0.62" c2="-0.78 0.55" to="-0.82 0.38" />
+        <C c1="-0.78 0.32" c2="-0.7 0.35" to="-0.65 0.4" />
+        <C c1="-0.58 0.5" c2="-0.5 0.52" to="-0.48 0.52" />
+        <Z />
+      </Path>
+      <Ellipse center="-0.86 0.3" rx="0.1" ry="0.11" id="marker-1" fill="marker" />
+      <Circle center="-0.86 0.3" r="0.04" id="m1-core" fill="markerLite" />
+      <Circle center="-0.86 0.3" r="0.015" id="m1-dot" fill="ink" />
+      <Path id="stem-2" fill="channel">
+        <M to="-0.4 -0.38" />
+        <C c1="-0.55 -0.52" c2="-0.72 -0.62" to="-0.82 -0.52" />
+        <C c1="-0.8 -0.45" c2="-0.7 -0.42" to="-0.62 -0.4" />
+        <C c1="-0.52 -0.45" c2="-0.42 -0.4" to="-0.4 -0.38" />
+        <Z />
+      </Path>
+      <Ellipse center="-0.88 -0.55" rx="0.095" ry="0.105" id="marker-2" fill="marker" />
+      <Circle center="-0.88 -0.55" r="0.038" id="m2-core" fill="core" />
+      <Circle center="-0.88 -0.55" r="0.014" id="m2-dot" fill="ink" />
+      <Path id="stem-3" fill="channel">
+        <M to="0.45 -0.45" />
+        <C c1="0.58 -0.62" c2="0.72 -0.75" to="0.85 -0.68" />
+        <C c1="0.85 -0.6" c2="0.75 -0.55" to="0.65 -0.52" />
+        <C c1="0.55 -0.55" c2="0.48 -0.48" to="0.45 -0.45" />
+        <Z />
+      </Path>
+      <Ellipse center="0.9 -0.7" rx="0.1" ry="0.11" id="marker-3" fill="marker" />
+      <Circle center="0.9 -0.7" r="0.04" id="m3-core" fill="markerLite" />
+      <Circle center="0.9 -0.7" r="0.015" id="m3-dot" fill="ink" />
+    </Group>
+    <Group id="focal-seed">
+      <Ellipse center="0 0.02" rx="0.24" ry="0.27" id="seed-halo" fill="membrane" opacity="0.35" />
+      <Ellipse center="0 0.02" rx="0.185" ry="0.215" id="seed-body" fill="seed" />
+      <Path id="seed-cleft" fill="seedDark" opacity="0.5">
+        <M to="0 0.2" />
+        <C c1="-0.035 0.08" c2="-0.035 -0.06" to="0 -0.16" />
+        <C c1="0.03 -0.06" c2="0.03 0.08" to="0 0.2" />
+        <Z />
+      </Path>
+      <Path id="radicle" fill="sprout">
+        <M to="-0.02 -0.16" />
+        <C c1="-0.08 -0.32" c2="-0.02 -0.5" to="0.1 -0.58" />
+        <C c1="0.14 -0.52" c2="0.1 -0.38" to="0.05 -0.26" />
+        <C c1="0.02 -0.2" c2="0.02 -0.16" to="-0.02 -0.16" />
+        <Z />
+      </Path>
+      <Path id="plumule" fill="sprout">
+        <M to="0 0.2" />
+        <C c1="-0.04 0.35" c2="0 0.48" to="0.1 0.55" />
+        <C c1="0.14 0.48" c2="0.1 0.35" to="0.06 0.25" />
+        <C c1="0.04 0.2" c2="0.02 0.2" to="0 0.2" />
+        <Z />
+      </Path>
+      <Path id="cotyledon" fill="leafLite">
+        <M to="0.1 0.52" />
+        <C c1="0.22 0.65" c2="0.35 0.55" to="0.36 0.4" />
+        <C c1="0.32 0.35" c2="0.2 0.38" to="0.12 0.45" />
+        <C c1="0.1 0.48" c2="0.09 0.5" to="0.1 0.52" />
+        <Z />
+      </Path>
+      <Ellipse center="-0.06 0.1" rx="0.055" ry="0.075" id="seed-shine" fill="core" opacity="0.5" />
+    </Group>
+    <Group id="sensor">
+      <Circle center="0.48 0.05" r="0.08" id="ap-outer" fill="ink" />
+      <Circle center="0.48 0.05" r="0.055" id="ap-mid" fill="wind" />
+      <Circle center="0.48 0.05" r="0.028" id="ap-inner" fill="ink" />
+      <Circle center="0.46 0.08" r="0.012" id="ap-glint" fill="core" opacity="0.7" />
+    </Group>
+    <Group id="skin-lines">
+      <Path id="skin-a" fill="none" stroke="membrane" strokeWidth="0.012" opacity="0.5">
+        <M to="-0.5 0.3" />
+        <C c1="-0.58 0.5" c2="-0.45 0.72" to="-0.22 0.8" />
+      </Path>
+      <Path id="skin-b" fill="none" stroke="leaf" strokeWidth="0.011" opacity="0.4">
+        <M to="0.55 0.4" />
+        <C c1="0.72 0.28" c2="0.75 0" to="0.62 -0.2" />
+      </Path>
+      <Path id="skin-c" fill="none" stroke="membrane" strokeWidth="0.011" opacity="0.4">
+        <M to="-0.25 -0.5" />
+        <C c1="0 -0.68" c2="0.3 -0.65" to="0.48 -0.42" />
+      </Path>
+    </Group>
+  </Root>
+</Document>

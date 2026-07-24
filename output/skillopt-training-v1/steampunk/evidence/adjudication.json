@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-ce8fe911663828283d3d090ab041a884",
+  "planSha256": "c87804882e80ff2fa1487d630a8754fe8520a9c40923e38e316d3d2b9d162857",
+  "blindReportSha256": "0d7a390a8b0662d68af86f3e1f029d746490b58869992cb24311ac029b2dc219",
+  "canonicalPlanSha256": "1a1c817caad0c1e610d08c919515a7f415a56b4f1b37facf3e4b450acadfdc70",
+  "canonicalBlindReportSha256": "336b4c46b4ea6894daa8321cd7a478f33a2bb10a6862b510d6ad7225bd48f60b",
+  "elementChecks": [
+    {
+      "id": "base-plinth",
+      "recognized": true,
+      "confidence": 0.91,
+      "evidence": "The blind report independently identifies a wide pedestal base grounding the freestanding apparatus."
+    },
+    {
+      "id": "station-body",
+      "recognized": true,
+      "confidence": 0.96,
+      "evidence": "The primary subject is described as a boxy freestanding mechanical apparatus or cabinet."
+    },
+    {
+      "id": "drive-gear",
+      "recognized": false,
+      "confidence": 0.93,
+      "evidence": "No gear or clockwork drive is named; the only lower mechanical part is an unclear dangling ribbed bulb-like component."
+    },
+    {
+      "id": "steam-pipe",
+      "recognized": true,
+      "confidence": 0.68,
+      "evidence": "A thick brown tube or handle is independently visible, although its material and steam function remain ambiguous."
+    },
+    {
+      "id": "seed-chamber",
+      "recognized": true,
+      "confidence": 0.97,
+      "evidence": "The report clearly identifies a prominent oval glass reservoir containing several colored oval pieces or bubbles."
+    },
+    {
+      "id": "vane",
+      "recognized": true,
+      "confidence": 0.95,
+      "evidence": "A small directional vane or propeller is identified on a short top mast."
+    },
+    {
+      "id": "readouts",
+      "recognized": false,
+      "confidence": 0.94,
+      "evidence": "The report sees overlapping rectangular access panels but no three-gauge cluster or readable instrument dials."
+    },
+    {
+      "id": "leather-strap",
+      "recognized": false,
+      "confidence": 0.78,
+      "evidence": "The brown arc is read ambiguously as a tube or handle, not specifically as a leather carry strap."
+    },
+    {
+      "id": "paper-label",
+      "recognized": true,
+      "confidence": 0.94,
+      "evidence": "A small cream paper tag is clearly identified hanging below the oval reservoir."
+    }
+  ],
+  "relationshipChecks": [
+    {
+      "id": "vane-drives-gear",
+      "visible": false,
+      "confidence": 0.96,
+      "evidence": "The viewer sees the vane mast join the cabinet roof, but no drive gear or visible power path from vane to gear."
+    },
+    {
+      "id": "gear-in-body",
+      "visible": false,
+      "confidence": 0.97,
+      "evidence": "No drive gear is recognized inside or emerging from the cabinet."
+    },
+    {
+      "id": "pipe-feeds-body",
+      "visible": false,
+      "confidence": 0.82,
+      "evidence": "The brown tube appears to wrap around the cabinet, but its ends terminate abruptly and lack definite feed fittings."
+    },
+    {
+      "id": "chamber-on-body",
+      "visible": true,
+      "confidence": 0.96,
+      "evidence": "The reservoir visibly overlaps the upper-right cabinet face and sits on a gold bracket attached to it."
+    },
+    {
+      "id": "readouts-on-body",
+      "visible": false,
+      "confidence": 0.95,
+      "evidence": "No triple gauge cluster is recognized on the cabinet face."
+    },
+    {
+      "id": "body-on-base",
+      "visible": true,
+      "confidence": 0.87,
+      "evidence": "The primary apparatus is described as freestanding and paired with a wide pedestal base beneath it."
+    },
+    {
+      "id": "strap-holds-body",
+      "visible": false,
+      "confidence": 0.79,
+      "evidence": "The arc appears anchored near the cabinet sides, but the viewer cannot identify it as a strap or see a clear carrying relationship."
+    },
+    {
+      "id": "label-marks-chamber",
+      "visible": false,
+      "confidence": 0.76,
+      "evidence": "The paper tag is visibly aligned below the reservoir, but no content-marking or measurement function is legible."
+    }
+  ],
+  "focalMatched": false,
+  "focalConfidence": 0.96,
+  "conceptMatched": false,
+  "conceptConfidence": 0.87,
+  "notes": "The blind reading recovers a coherent mechanical cabinet, glass reservoir, mast-mounted vane, paper tag, and pedestal. It does not recover the planned clockwork drive, triple readouts, clear pipe energy path, carry strap, or seed/weather/route cataloging action. The viewer's focal point is the reservoir rather than the committed station housing, and the apparatus reads as static rather than visibly powered."
+}

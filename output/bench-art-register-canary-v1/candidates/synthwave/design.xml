@@ -1,0 +1,178 @@
+<Document size="512" background="#0a0118" seed="42">
+  <Palette>
+    <Color name="void" hex="#080112" />
+    <Color name="deep" hex="#120620" />
+    <Color name="purple" hex="#2a0d48" />
+    <Color name="skyTop" hex="#3d1460" />
+    <Color name="magenta" hex="#ff2a6d" />
+    <Color name="hotpink" hex="#ff6ec7" />
+    <Color name="cyan" hex="#05d9e8" />
+    <Color name="ice" hex="#9af7ff" />
+    <Color name="sunOrange" hex="#ff5c2b" />
+    <Color name="sunYellow" hex="#ffc94a" />
+    <Color name="sunCore" hex="#ffe6a0" />
+    <Color name="chrome" hex="#100818" />
+    <Color name="chromeMid" hex="#241832" />
+    <Color name="chromeHi" hex="#6e5e82" />
+    <Color name="chromeEdge" hex="#9a88b0" />
+    <Color name="gridNear" hex="#ff2a6d" />
+    <Color name="gridMid" hex="#a82478" />
+    <Color name="gridFar" hex="#5a1868" />
+  </Palette>
+  <Defs>
+    <LinearGradient id="skyGrad" from="0.5 1" to="0.5 0">
+      <Stop offset="0" color="void" />
+      <Stop offset="0.4" color="deep" />
+      <Stop offset="0.72" color="purple" />
+      <Stop offset="1" color="skyTop" />
+    </LinearGradient>
+    <LinearGradient id="sunBand" from="0.5 0" to="0.5 1">
+      <Stop offset="0" color="sunCore" />
+      <Stop offset="0.28" color="sunYellow" />
+      <Stop offset="0.62" color="sunOrange" />
+      <Stop offset="1" color="#e03020" />
+    </LinearGradient>
+    <LinearGradient id="chromeFace" from="0.35 0.95" to="0.7 0.05">
+      <Stop offset="0" color="#050208" />
+      <Stop offset="0.22" color="chrome" />
+      <Stop offset="0.48" color="chromeMid" />
+      <Stop offset="0.7" color="#1a1028" />
+      <Stop offset="0.88" color="chromeHi" />
+      <Stop offset="1" color="chromeEdge" />
+    </LinearGradient>
+    <LinearGradient id="chromeDark" from="0.5 0" to="0.5 1">
+      <Stop offset="0" color="chromeMid" />
+      <Stop offset="0.5" color="chrome" />
+      <Stop offset="1" color="#050208" />
+    </LinearGradient>
+    <RadialGradient id="glowSun" center="0.5 0.58" r="0.6">
+      <Stop offset="0" color="#ff6b3580" />
+      <Stop offset="0.45" color="#ff2a6d30" />
+      <Stop offset="1" color="#ff2a6d00" />
+    </RadialGradient>
+    <LinearGradient id="horizonGlow" from="0.5 0" to="0.5 1">
+      <Stop offset="0" color="#ff2a6d00" />
+      <Stop offset="0.55" color="#ff2a6d50" />
+      <Stop offset="1" color="#05d9e830" />
+    </LinearGradient>
+    <LinearGradient id="groundFade" from="0.5 1" to="0.5 0">
+      <Stop offset="0" color="void" />
+      <Stop offset="1" color="#10051c" />
+    </LinearGradient>
+  </Defs>
+  <Root>
+    <Group id="sky">
+      <Rect center="0 0" width="2.2" height="2.2" fill="url(skyGrad)" />
+    </Group>
+    <Group id="sun-glow">
+      <Circle center="0 0.18" r="0.78" fill="url(glowSun)" />
+    </Group>
+    <Group id="sun">
+      <Circle center="0 0.18" r="0.5" fill="url(sunBand)" />
+      <Rect center="0 0.4" width="1.05" height="0.038" fill="deep" opacity="0.88" />
+      <Rect center="0 0.32" width="1.05" height="0.034" fill="deep" opacity="0.8" />
+      <Rect center="0 0.245" width="1.05" height="0.03" fill="deep" opacity="0.72" />
+      <Rect center="0 0.175" width="1.05" height="0.028" fill="deep" opacity="0.62" />
+      <Rect center="0 0.11" width="1.05" height="0.026" fill="deep" opacity="0.52" />
+      <Rect center="0 0.05" width="1.05" height="0.024" fill="deep" opacity="0.42" />
+      <Rect center="0 -0.005" width="1.05" height="0.022" fill="deep" opacity="0.32" />
+      <Rect center="0 -0.36" width="2.2" height="0.78" fill="url(groundFade)" />
+    </Group>
+    <Group id="horizon">
+      <Rect center="0 -0.01" width="2.2" height="0.14" fill="url(horizonGlow)" />
+      <Line a="-1.1 -0.01" b="1.1 -0.01" stroke="magenta" strokeWidth="0.01" opacity="0.95" />
+      <Line a="-1.1 -0.025" b="1.1 -0.025" stroke="cyan" strokeWidth="0.004" opacity="0.45" />
+    </Group>
+    <Group id="ground-grid">
+      <Rect center="0 -0.55" width="2.2" height="0.95" fill="void" opacity="0.35" />
+      <Line a="-1.1 -0.09" b="1.1 -0.09" stroke="gridFar" strokeWidth="0.0035" opacity="0.4" />
+      <Line a="-1.1 -0.18" b="1.1 -0.18" stroke="gridFar" strokeWidth="0.004" opacity="0.48" />
+      <Line a="-1.1 -0.29" b="1.1 -0.29" stroke="gridMid" strokeWidth="0.0045" opacity="0.55" />
+      <Line a="-1.1 -0.42" b="1.1 -0.42" stroke="gridMid" strokeWidth="0.005" opacity="0.65" />
+      <Line a="-1.1 -0.57" b="1.1 -0.57" stroke="gridNear" strokeWidth="0.006" opacity="0.78" />
+      <Line a="-1.1 -0.74" b="1.1 -0.74" stroke="gridNear" strokeWidth="0.007" opacity="0.88" />
+      <Line a="-1.1 -0.92" b="1.1 -0.92" stroke="hotpink" strokeWidth="0.008" opacity="0.95" />
+      <Line a="-1.1 -1.05" b="0 -0.01" stroke="gridFar" strokeWidth="0.003" opacity="0.35" />
+      <Line a="-0.88 -1.05" b="0 -0.01" stroke="gridFar" strokeWidth="0.0035" opacity="0.4" />
+      <Line a="-0.68 -1.05" b="0 -0.01" stroke="gridMid" strokeWidth="0.0035" opacity="0.48" />
+      <Line a="-0.5 -1.05" b="0 -0.01" stroke="gridMid" strokeWidth="0.004" opacity="0.55" />
+      <Line a="-0.34 -1.05" b="0 -0.01" stroke="gridNear" strokeWidth="0.004" opacity="0.62" />
+      <Line a="-0.2 -1.05" b="0 -0.01" stroke="gridNear" strokeWidth="0.0045" opacity="0.7" />
+      <Line a="-0.08 -1.05" b="0 -0.01" stroke="hotpink" strokeWidth="0.0045" opacity="0.75" />
+      <Line a="0 -1.05" b="0 -0.01" stroke="cyan" strokeWidth="0.004" opacity="0.4" />
+      <Line a="0.08 -1.05" b="0 -0.01" stroke="hotpink" strokeWidth="0.0045" opacity="0.75" />
+      <Line a="0.2 -1.05" b="0 -0.01" stroke="gridNear" strokeWidth="0.0045" opacity="0.7" />
+      <Line a="0.34 -1.05" b="0 -0.01" stroke="gridNear" strokeWidth="0.004" opacity="0.62" />
+      <Line a="0.5 -1.05" b="0 -0.01" stroke="gridMid" strokeWidth="0.004" opacity="0.55" />
+      <Line a="0.68 -1.05" b="0 -0.01" stroke="gridMid" strokeWidth="0.0035" opacity="0.48" />
+      <Line a="0.88 -1.05" b="0 -0.01" stroke="gridFar" strokeWidth="0.0035" opacity="0.4" />
+      <Line a="1.1 -1.05" b="0 -0.01" stroke="gridFar" strokeWidth="0.003" opacity="0.35" />
+    </Group>
+    <Group id="station-silhouette">
+      <Rect center="-0.32 -0.4" width="0.18" height="0.055" rx="0.012" fill="#050208" />
+      <Rect center="0.32 -0.4" width="0.18" height="0.055" rx="0.012" fill="#050208" />
+      <Rect center="0 -0.41" width="0.16" height="0.045" rx="0.01" fill="#050208" />
+      <Rect center="0 -0.3" width="0.92" height="0.13" rx="0.04" fill="url(chromeDark)" />
+      <Rect center="0 -0.12" width="0.74" height="0.3" rx="0.045" fill="url(chromeFace)" />
+      <Ellipse center="0 0.1" rx="0.3" ry="0.175" fill="url(chromeFace)" />
+      <Rect center="0 0" width="0.58" height="0.1" rx="0.02" fill="url(chromeDark)" />
+      <Rect center="0 0.3" width="0.038" height="0.38" rx="0.01" fill="url(chromeDark)" />
+      <Group id="vane">
+        <Polygon points="0.02 0.5, 0.3 0.545, 0.02 0.59, 0.07 0.545" fill="chromeMid" />
+        <Polygon points="-0.02 0.505, -0.2 0.53, -0.02 0.575, -0.055 0.545" fill="chrome" />
+        <Circle center="0 0.545" r="0.032" fill="chromeHi" />
+      </Group>
+      <Group id="seed-pod">
+        <Ellipse center="0.44 -0.02" rx="0.105" ry="0.15" fill="url(chromeFace)" />
+        <Ellipse center="0.44 0.05" rx="0.068" ry="0.048" fill="chromeMid" />
+        <Rect center="0.3 -0.06" width="0.08" height="0.03" rx="0.008" fill="chromeHi" />
+        <Line a="0.37 -0.08" b="0.51 -0.08" stroke="chromeEdge" strokeWidth="0.007" opacity="0.45" />
+        <Line a="0.36 0" b="0.52 0" stroke="chromeEdge" strokeWidth="0.006" opacity="0.35" />
+      </Group>
+      <Group id="sensor">
+        <Rect center="-0.4 0.02" width="0.115" height="0.2" rx="0.02" fill="url(chromeDark)" />
+        <Rect center="-0.4 0.06" width="0.07" height="0.035" rx="0.008" fill="chromeMid" />
+        <Circle center="-0.4 -0.05" r="0.022" fill="chromeHi" opacity="0.7" />
+      </Group>
+    </Group>
+    <Group id="neon-rim">
+      <Rect center="0 -0.12" width="0.74" height="0.3" rx="0.045" fill="none" stroke="magenta" strokeWidth="0.013" opacity="0.9" />
+      <Ellipse center="0 0.1" rx="0.3" ry="0.175" fill="none" stroke="magenta" strokeWidth="0.011" opacity="0.8" />
+      <Rect center="0 -0.3" width="0.92" height="0.13" rx="0.04" fill="none" stroke="cyan" strokeWidth="0.009" opacity="0.75" />
+      <Ellipse center="0.44 -0.02" rx="0.105" ry="0.15" fill="none" stroke="cyan" strokeWidth="0.01" opacity="0.85" />
+      <Circle center="0 0.545" r="0.038" fill="none" stroke="ice" strokeWidth="0.009" opacity="0.9" />
+      <Polygon points="0.02 0.5, 0.3 0.545, 0.02 0.59, 0.07 0.545" fill="none" stroke="magenta" strokeWidth="0.007" opacity="0.75" />
+      <Rect center="-0.4 0.02" width="0.115" height="0.2" rx="0.02" fill="none" stroke="magenta" strokeWidth="0.007" opacity="0.55" />
+      <Line a="-0.46 -0.37" b="0.46 -0.37" stroke="cyan" strokeWidth="0.01" opacity="0.5" />
+    </Group>
+    <Group id="markers">
+      <Group id="marker-1">
+        <Rect center="-0.64 -0.58" width="0.032" height="0.24" rx="0.007" fill="chrome" />
+        <Circle center="-0.64 -0.44" r="0.048" fill="magenta" />
+        <Circle center="-0.64 -0.44" r="0.024" fill="ice" />
+        <Circle center="-0.64 -0.44" r="0.062" fill="none" stroke="magenta" strokeWidth="0.007" opacity="0.45" />
+      </Group>
+      <Group id="marker-2">
+        <Rect center="0.58 -0.5" width="0.028" height="0.19" rx="0.006" fill="chrome" />
+        <Circle center="0.58 -0.385" r="0.04" fill="cyan" />
+        <Circle center="0.58 -0.385" r="0.018" fill="ice" />
+        <Circle center="0.58 -0.385" r="0.052" fill="none" stroke="cyan" strokeWidth="0.006" opacity="0.45" />
+      </Group>
+      <Group id="marker-3">
+        <Rect center="0.8 -0.28" width="0.02" height="0.12" rx="0.005" fill="chrome" />
+        <Circle center="0.8 -0.2" r="0.026" fill="hotpink" />
+        <Circle center="0.8 -0.2" r="0.012" fill="sunYellow" />
+        <Circle center="0.8 -0.2" r="0.036" fill="none" stroke="hotpink" strokeWidth="0.005" opacity="0.4" />
+      </Group>
+    </Group>
+    <Group id="hud-detail">
+      <Rect center="-0.12 -0.1" width="0.15" height="0.065" rx="0.012" fill="void" stroke="cyan" strokeWidth="0.005" opacity="0.92" />
+      <Line a="-0.175 -0.1" b="-0.065 -0.1" stroke="ice" strokeWidth="0.007" opacity="0.85" />
+      <Line a="-0.175 -0.078" b="-0.095 -0.078" stroke="magenta" strokeWidth="0.004" opacity="0.7" />
+      <Rect center="0.15 -0.12" width="0.11" height="0.042" rx="0.01" fill="void" stroke="magenta" strokeWidth="0.004" opacity="0.85" />
+      <Circle center="-0.22 -0.23" r="0.014" fill="cyan" opacity="0.95" />
+      <Circle center="-0.13 -0.23" r="0.014" fill="magenta" opacity="0.95" />
+      <Circle center="-0.04 -0.23" r="0.014" fill="sunYellow" opacity="0.9" />
+    </Group>
+  </Root>
+</Document>

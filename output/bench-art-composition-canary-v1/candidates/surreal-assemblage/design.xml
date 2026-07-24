@@ -1,0 +1,158 @@
+<Document size="512" background="#1a1814" lightAngle="125" lightIntensity="0.95" lightElevation="52" seed="11">
+  <Palette>
+    <Color name="soil" hex="#3a3228" />
+    <Color name="soil-lit" hex="#5c4e3c" />
+    <Color name="pod" hex="#8b5a2b" />
+    <Color name="pod-dark" hex="#5c3a18" />
+    <Color name="pod-inner" hex="#c4a06a" />
+    <Color name="pod-edge" hex="#a07040" />
+    <Color name="brass" hex="#b8974e" />
+    <Color name="brass-dark" hex="#7a6230" />
+    <Color name="brass-bright" hex="#d4b86a" />
+    <Color name="steel" hex="#8a9098" />
+    <Color name="paper" hex="#e8dcc4" />
+    <Color name="ink" hex="#2a241c" />
+    <Color name="route" hex="#4a7a52" />
+    <Color name="mark-seed" hex="#c4783a" />
+    <Color name="mark-weather" hex="#5a8a9a" />
+    <Color name="mark-route" hex="#8a5a6a" />
+  </Palette>
+  <RasterAssets>
+    <RasterAsset id="owned-landscape-cutout" mediaType="image/png" dataBase64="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" width="192" height="128" sha256="9158446472f10a28acce04560384b6240760ece0ab8c76a29a82726e014c9941" description="Owned geometric landscape fragment generated for the scrapbook control" license="owned" sourceRef="bench-positive-control:collage-landscape-v1" attestedBy="Davinci Bench" />
+  </RasterAssets>
+  <Root>
+    <Group id="ground-plane" material="matte-plastic" elevation="0">
+      <Ellipse center="0.05 -0.62" rx="0.95" ry="0.24" fill="soil" />
+      <Ellipse center="0.12 -0.58" rx="0.5" ry="0.1" fill="soil-lit" opacity="0.4" />
+    </Group>
+    <Group id="route-fragment" material="matte-paper" elevation="0.025">
+      <Polygon points="-0.81 -0.531802, -0.745 -0.565414, -0.68 -0.517299, -0.615 -0.526004, -0.55 -0.545333, -0.485 -0.505151, -0.42 -0.536964, -0.355 -0.537483, -0.29 -0.577363, -0.225 -0.552362, -0.16 -0.551166, -0.095 -0.513437, -0.046274 -0.54, -0.031864 -0.496667, -0.058766 -0.453333, -0.036599 -0.41, -0.002252 -0.366667, 0.008004 -0.323333, -0.053412 -0.28, -0.052527 -0.236667, -0.022635 -0.193333, -0.001349 -0.15, -0.046518 -0.106667, -0.045795 -0.063333, -0.03 0.00207, -0.095 -0.033851, -0.16 -0.043536, -0.225 -0.019978, -0.29 -0.021185, -0.355 -0.003179, -0.42 -0.007353, -0.485 -0.033342, -0.55 -0.045954, -0.615 -0.00077, -0.68 0.017852, -0.745 0.018763, -0.788136 -0.02, -0.813056 -0.063333, -0.822147 -0.106667, -0.796397 -0.15, -0.794325 -0.193333, -0.840849 -0.236667, -0.771937 -0.28, -0.794989 -0.323333, -0.818678 -0.366667, -0.813501 -0.41, -0.797888 -0.453333, -0.813163 -0.496667" jitterRot="2.5" jitterOff="0.01" fill="paper" />
+      <Path fill="none" stroke="route" strokeWidth="0.022" opacity="0.9">
+        <M to="-0.7 -0.4" />
+        <C c1="-0.55 -0.15" c2="-0.4 -0.48" to="-0.22 -0.22" />
+        <C c1="-0.1 -0.08" c2="-0.05 -0.35" to="-0.12 -0.45" />
+      </Path>
+      <Path fill="none" stroke="ink" strokeWidth="0.01" opacity="0.45" strokeDasharray="0.03 0.018">
+        <M to="-0.65 -0.18" />
+        <C c1="-0.48 -0.35" c2="-0.35 -0.05" to="-0.2 -0.32" />
+      </Path>
+      <Line a="-0.68 -0.48" b="-0.68 -0.1" stroke="ink" strokeWidth="0.006" opacity="0.25" />
+      <Line a="-0.55 -0.5" b="-0.55 -0.08" stroke="ink" strokeWidth="0.006" opacity="0.2" />
+      <Line a="-0.72 -0.42" b="-0.18 -0.42" stroke="ink" strokeWidth="0.006" opacity="0.2" />
+      <Circle center="-0.68 -0.48" r="0.02" fill="ink" opacity="0.3" />
+    </Group>
+    <Group id="seed-pod" material="matte-plastic" elevation="0.05">
+      <Ellipse center="0 -0.28" rx="0.38" ry="0.16" fill="pod-dark" />
+      <Ellipse center="0 -0.25" rx="0.32" ry="0.11" fill="pod-inner" />
+      <Path jitterRot="1.2" jitterOff="0.006" fill="pod">
+        <M to="-0.08 0.45" />
+        <C c1="-0.35 0.55" c2="-0.62 0.35" to="-0.68 0.05" />
+        <C c1="-0.72 -0.2" c2="-0.58 -0.42" to="-0.32 -0.48" />
+        <C c1="-0.15 -0.5" c2="-0.05 -0.4" to="-0.02 -0.28" />
+        <C c1="-0.08 -0.05" c2="-0.05 0.2" to="-0.08 0.45" />
+        <Z />
+      </Path>
+      <Path fill="pod-inner" opacity="0.95">
+        <M to="-0.1 0.32" />
+        <C c1="-0.28 0.4" c2="-0.48 0.25" to="-0.52 0.02" />
+        <C c1="-0.54 -0.15" c2="-0.42 -0.32" to="-0.22 -0.35" />
+        <C c1="-0.1 -0.35" c2="-0.06 -0.2" to="-0.08 -0.08" />
+        <C c1="-0.1 0.08" c2="-0.06 0.22" to="-0.1 0.32" />
+        <Z />
+      </Path>
+      <Path jitterRot="1" jitterOff="0.005" fill="pod-dark">
+        <M to="0.1 0.4" />
+        <C c1="0.38 0.52" c2="0.65 0.3" to="0.7 0" />
+        <C c1="0.74 -0.25" c2="0.55 -0.48" to="0.28 -0.5" />
+        <C c1="0.12 -0.5" c2="0.04 -0.38" to="0.02 -0.26" />
+        <C c1="0.08 -0.02" c2="0.06 0.18" to="0.1 0.4" />
+        <Z />
+      </Path>
+      <Path fill="pod-edge" opacity="0.85">
+        <M to="0.12 0.28" />
+        <C c1="0.32 0.38" c2="0.5 0.2" to="0.52 -0.02" />
+        <C c1="0.52 -0.18" c2="0.38 -0.34" to="0.18 -0.36" />
+        <C c1="0.08 -0.34" c2="0.06 -0.18" to="0.08 -0.06" />
+        <C c1="0.1 0.08" c2="0.08 0.2" to="0.12 0.28" />
+        <Z />
+      </Path>
+      <Path fill="pod-edge">
+        <M to="-0.12 0.42" />
+        <C c1="-0.06 0.5" c2="0.06 0.5" to="0.12 0.42" />
+        <C c1="0.08 0.36" c2="-0.08 0.36" to="-0.12 0.42" />
+        <Z />
+      </Path>
+      <Path fill="none" stroke="pod-dark" strokeWidth="0.01" opacity="0.55">
+        <M to="-0.45 0.15" />
+        <C c1="-0.35 0.05" c2="-0.28 -0.05" to="-0.22 -0.18" />
+      </Path>
+      <Path fill="none" stroke="pod-dark" strokeWidth="0.008" opacity="0.4">
+        <M to="-0.55 -0.05" />
+        <C c1="-0.42 -0.12" c2="-0.3 -0.2" to="-0.18 -0.28" />
+      </Path>
+      <Path fill="pod-dark">
+        <M to="-0.06 -0.48" />
+        <C c1="-0.08 -0.58" c2="-0.04 -0.68" to="0.02 -0.7" />
+        <C c1="0.08 -0.68" c2="0.1 -0.58" to="0.08 -0.48" />
+        <C c1="0.04 -0.5" c2="0 -0.5" to="-0.06 -0.48" />
+        <Z />
+      </Path>
+    </Group>
+    <Group id="station-assembly" material="brushed-metal" elevation="0.12">
+      <Ellipse center="0 -0.18" rx="0.2" ry="0.1" fill="brass-dark" />
+      <Rect center="0 0.08" width="0.3" height="0.48" rx="0.05" fill="brass" />
+      <Rect center="0 0.36" width="0.36" height="0.11" rx="0.03" fill="brass-bright" />
+      <Rect center="0 0" width="0.32" height="0.04" rx="0.01" fill="brass-dark" />
+      <Group material="glossy-screen" elevation="0.04">
+        <Rect center="0 0.14" width="0.2" height="0.16" rx="0.025" fill="#1a2420" />
+        <Circle center="-0.05 0.16" r="0.02" fill="mark-seed" opacity="0.95" />
+        <Circle center="0 0.12" r="0.016" fill="mark-weather" opacity="0.9" />
+        <Circle center="0.05 0.17" r="0.014" fill="mark-route" opacity="0.9" />
+        <Line a="-0.08 0.08" b="0.08 0.08" stroke="#3a5048" strokeWidth="0.006" opacity="0.6" />
+      </Group>
+      <Circle center="-0.17 0.08" r="0.03" fill="steel" />
+      <Circle center="0.17 0.2" r="0.025" fill="steel" />
+      <Rect center="0 0.46" width="0.07" height="0.09" rx="0.015" fill="brass-dark" />
+      <Circle center="-0.1 -0.05" r="0.012" fill="brass-dark" />
+      <Circle center="0.1 -0.05" r="0.012" fill="brass-dark" />
+      <Circle center="-0.1 0.22" r="0.012" fill="brass-dark" />
+      <Circle center="0.1 0.22" r="0.012" fill="brass-dark" />
+      <Path fill="pod-inner" opacity="0.7">
+        <M to="-0.12 -0.2" />
+        <C c1="-0.14 -0.12" c2="-0.1 -0.08" to="-0.06 -0.1" />
+        <C c1="-0.08 -0.16" c2="-0.1 -0.2" to="-0.12 -0.2" />
+        <Z />
+      </Path>
+      <Path fill="pod" opacity="0.55">
+        <M to="0.1 -0.18" />
+        <C c1="0.14 -0.1" c2="0.12 -0.06" to="0.06 -0.08" />
+        <C c1="0.08 -0.14" c2="0.1 -0.18" to="0.1 -0.18" />
+        <Z />
+      </Path>
+    </Group>
+    <Group id="vane" material="brushed-metal" elevation="0.16">
+      <Rect center="0 0.62" width="0.038" height="0.26" rx="0.01" fill="steel" />
+      <Polygon points="0 0.82, 0.32 0.7, 0 0.58, -0.1 0.68" fill="brass-bright" />
+      <Circle center="-0.14 0.68" r="0.042" fill="brass-dark" />
+      <Circle center="0 0.7" r="0.032" fill="steel" />
+    </Group>
+    <Group id="evidence-marks" material="matte-paper" elevation="0.1">
+      <Group id="mark-seed-tag">
+        <Rect center="-0.48 0.28" width="0.17" height="0.13" rx="0.02" jitterRot="5" jitterOff="0.012" jitterPeel="bl" fill="paper" />
+        <Ellipse center="-0.48 0.29" rx="0.038" ry="0.052" fill="mark-seed" />
+        <Line a="-0.48 0.24" b="-0.48 0.18" stroke="pod-dark" strokeWidth="0.009" />
+      </Group>
+      <Group id="mark-weather-tag">
+        <Rect center="0.48 0.12" width="0.15" height="0.15" rx="0.02" jitterRot="-4" jitterOff="0.01" jitterPeel="tr" fill="paper" />
+        <Circle center="0.48 0.12" r="0.042" fill="none" stroke="mark-weather" strokeWidth="0.013" />
+        <Line a="0.48 0.12" b="0.54 0.17" stroke="mark-weather" strokeWidth="0.011" />
+        <Circle center="0.48 0.12" r="0.012" fill="mark-weather" />
+      </Group>
+      <Group id="mark-route-pin">
+        <Circle center="0.3 -0.38" r="0.048" fill="mark-route" />
+        <Circle center="0.3 -0.38" r="0.02" fill="paper" />
+        <Polygon points="0.3 -0.42, 0.255 -0.54, 0.345 -0.54" fill="mark-route" />
+      </Group>
+    </Group>
+  </Root>
+</Document>

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-ce8fe911663828283d3d090ab041a884",
+  "planSha256": "c87804882e80ff2fa1487d630a8754fe8520a9c40923e38e316d3d2b9d162857",
+  "maxRepairAttempts": 2,
+  "preserveElementIds": [
+    "base-plinth",
+    "station-body",
+    "drive-gear",
+    "steam-pipe",
+    "seed-chamber",
+    "vane",
+    "readouts",
+    "leather-strap",
+    "paper-label"
+  ],
+  "preserveRelationshipIds": [
+    "vane-drives-gear",
+    "gear-in-body",
+    "pipe-feeds-body",
+    "chamber-on-body",
+    "readouts-on-body",
+    "body-on-base",
+    "strap-holds-body",
+    "label-marks-chamber"
+  ],
+  "findings": [
+    "Required element \"drive-gear\" is not independently recognizable at the required confidence.",
+    "Required element \"readouts\" is not independently recognizable at the required confidence.",
+    "Committed relationship \"vane-drives-gear\" is not independently legible at the required confidence.",
+    "Committed relationship \"gear-in-body\" is not independently legible at the required confidence.",
+    "Committed relationship \"pipe-feeds-body\" is not independently legible at the required confidence.",
+    "Committed relationship \"readouts-on-body\" is not independently legible at the required confidence.",
+    "Committed relationship \"strap-holds-body\" is not independently legible at the required confidence.",
+    "Committed relationship \"label-marks-chamber\" is not independently legible at the required confidence.",
+    "The blind focal point does not match the committed focal subject.",
+    "The blind one-sentence reading does not match the committed concept."
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-f49a7925b36dc9ad56a16953f36fc857",
+  "primarySubject": "A minimalist black-line stick figure reaching toward a circular dial marked with the digit '1', beside a row of small icon-topped posts and a tall rectangular panel topped with a flag-like vane, all linked by one wavy ground line.",
+  "secondarySubjects": [
+    "A row of three small shapes (upward triangle, rectangle, circle) each mounted on a short vertical post along the ground line.",
+    "A tall rounded rectangular panel/box containing a smaller rounded rectangle, with a small circle above it.",
+    "A two-pronged flag or weathervane-like shape mounted on a vertical stem atop the box."
+  ],
+  "action": "The stick figure extends one arm to touch or point at the adjacent circular dial; the posted icons and boxed panel remain static, connected only by the continuous undulating ground line beneath everything.",
+  "relationships": [
+    {
+      "from": "stick figure",
+      "to": "circular dial with digit 1",
+      "type": "reaching/touching",
+      "confidence": 0.7,
+      "evidence": "The figure's raised arm line terminates directly at the edge of the circle, with overlapping strokes suggesting contact."
+    },
+    {
+      "from": "circular dial",
+      "to": "row of stemmed icons",
+      "type": "spatial adjacency along ground line",
+      "confidence": 0.5,
+      "evidence": "Both sit on the same wavy ground line in a left-to-right sequence with even spacing."
+    },
+    {
+      "from": "row of stemmed icons",
+      "to": "boxed panel",
+      "type": "spatial adjacency along ground line",
+      "confidence": 0.5,
+      "evidence": "The stemmed icons lead rightward into the taller box, all resting on the same continuous ground contour."
+    },
+    {
+      "from": "boxed panel",
+      "to": "flag/vane shape",
+      "type": "surmounted by / physically attached",
+      "confidence": 0.75,
+      "evidence": "A vertical line rises from the top of the box directly into the two-pronged flag shape, with a small hub/joint drawn where they meet."
+    }
+  ],
+  "focalPoint": "The stick figure's arm-to-circle contact point, where line density and the dark filled digit create the strongest visual weight in the frame.",
+  "silhouetteCoherence": 3,
+  "sceneCoherence": 2,
+  "recognizabilityConfidence": 0.35,
+  "visibleDefects": [
+    "At 256px the digit inside the circle is nearly illegible, reading as a dark smudge rather than a numeral.",
+    "The diagonal line crossing near the top of the circle is ambiguous at both sizes — could read as an antenna, arrow, or stray mark.",
+    "The flag/vane shape atop the box is ambiguous between a weathervane, flag, signpost, or airplane silhouette.",
+    "The three stemmed shapes in the middle lose individual distinctness at thumbnail size, blurring into a single toothed row."
+  ],
+  "oneSentenceReading": "A simple line-drawn stick figure reaches toward a numbered dial beside a row of small stemmed icons and a tall paneled box topped with a flag-like vane, all resting on one continuous wavy ground line."
+}

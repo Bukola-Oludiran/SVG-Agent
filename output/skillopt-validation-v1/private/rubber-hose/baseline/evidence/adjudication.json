@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-070b5d57b009621178e090e8e22b8a59",
+  "planSha256": "2699fee3ad2900c0c076221f5f757f0d73f92b7381616903b23e401d0a517baa",
+  "blindReportSha256": "151a99f517e0662596af786ffdad15d5c54cae71d75094562bf60485b5dd986c",
+  "canonicalPlanSha256": "e19ed3f03eddda41d124468aaef4020342413b1a2459062f8423ac591a87e4b1",
+  "canonicalBlindReportSha256": "86d999411d9cf9d7784a45b043bc65f967e681aef4c85bef212efb53eeb4aff5",
+  "elementChecks": [
+    {
+      "id": "sky-ground",
+      "recognized": false,
+      "confidence": 0.4,
+      "evidence": "The blind report describes no background, ground plane, or sky; only the post implies a ground contact."
+    },
+    {
+      "id": "field-station",
+      "recognized": true,
+      "confidence": 0.6,
+      "evidence": "Read as 'a post-mounted mechanical device... a small box with three colored dots and a side knob', but a listed defect says its overall function is not conveyed."
+    },
+    {
+      "id": "weather-vane",
+      "recognized": true,
+      "confidence": 0.5,
+      "evidence": "Read as 'a pivoting bar with a yellow left-pointing and red right-pointing triangular flag'; the defect list offers weathervane only as one of three guesses (flag/lever primary reading)."
+    },
+    {
+      "id": "seed-courier",
+      "recognized": true,
+      "confidence": 0.85,
+      "evidence": "Primary subject: 'a green-uniformed rubber-hose-style cartoon character (worker/attendant figure) wearing a small round cap'."
+    },
+    {
+      "id": "seed-pod",
+      "recognized": false,
+      "confidence": 0.3,
+      "evidence": "Read only as 'a small orange-and-white rounded object or creature'; defect: 'could read as a bundle, bag, or small animal'. No seed identity."
+    },
+    {
+      "id": "courier-face",
+      "recognized": true,
+      "confidence": 0.6,
+      "evidence": "'Cheerful' reading and cap/head description imply a legible face, but no facial features are itemized."
+    }
+  ],
+  "relationshipChecks": [
+    {
+      "id": "carries-pod",
+      "visible": true,
+      "confidence": 0.55,
+      "evidence": "Viewer relationship 'holding/carrying' at 0.55: 'pinned against the character's torso/hip... but no gripping hand is visible on it'."
+    },
+    {
+      "id": "reads-vane",
+      "visible": true,
+      "confidence": 0.65,
+      "evidence": "Viewer reads 'touching/operating' at 0.7 with the hand at the vane pivot; engagement visible though reading-the-wind is not conveyed."
+    },
+    {
+      "id": "vane-on-station",
+      "visible": true,
+      "confidence": 0.75,
+      "evidence": "'A pivoting bar... above a small box' on one post: attachment is structurally continuous."
+    },
+    {
+      "id": "courier-at-station",
+      "visible": true,
+      "confidence": 0.7,
+      "evidence": "The character stands at the device and touches its pivot; co-location is unambiguous."
+    },
+    {
+      "id": "face-on-courier",
+      "visible": true,
+      "confidence": 0.7,
+      "evidence": "The face/cap sits on the character; nothing reads detached."
+    }
+  ],
+  "focalMatched": true,
+  "focalConfidence": 0.6,
+  "conceptMatched": false,
+  "conceptConfidence": 0.45,
+  "notes": "The committed focal is the seed-courier; the blind focal is 'the character's outstretched hand at the pivot' - part of the courier's action line but pulled toward the mechanism, so the match is partial. The concept fails on both evidence elements: the seed pod reads as an ambiguous bundle and the vane as a flag/lever, so 'courier carries seed pod while reading the wind vane' is not recovered. Character legibility is the composition's strength."
+}

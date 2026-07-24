@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-e28487777ad1958469099e79c766c8d1",
+  "planSha256": "c87804882e80ff2fa1487d630a8754fe8520a9c40923e38e316d3d2b9d162857",
+  "blindReportSha256": "ddf4436f1ead8e3bb265b86c8b172b8f71719579df245810834a80a7b799527b",
+  "canonicalPlanSha256": "1a1c817caad0c1e610d08c919515a7f415a56b4f1b37facf3e4b450acadfdc70",
+  "canonicalBlindReportSha256": "98623a9a8df9ac458b0d89732fdee3fbf73d6a80c97b3a8ff666de73b3f1b489",
+  "elementChecks": [
+    {
+      "id": "base-plinth",
+      "recognized": true,
+      "confidence": 0.7,
+      "evidence": "'Forked, claw-like base feet supporting the main body' — a supporting base reads, though as feet/stand rather than a plinth."
+    },
+    {
+      "id": "station-body",
+      "recognized": true,
+      "confidence": 0.5,
+      "evidence": "Read as a 'boxy/urn-like body'; the one-sentence reading names 'a stylized mechanical or steampunk vessel' — register recovered, identity still ambiguous."
+    },
+    {
+      "id": "drive-gear",
+      "recognized": false,
+      "confidence": 0.4,
+      "evidence": "Still 'plain gray circles (knob or rivet-like)... no clear mechanical linkage'; the deepened teeth did not produce a cog read."
+    },
+    {
+      "id": "steam-pipe",
+      "recognized": false,
+      "confidence": 0.3,
+      "evidence": "No pipe reported; the only arc reads as a carrying handle."
+    },
+    {
+      "id": "seed-chamber",
+      "recognized": true,
+      "confidence": 0.55,
+      "evidence": "'Porthole/gauge containing amber-teal fluid and dark blob marks' — a contents-bearing case; the seeds now read as blobs or 'loose facial features', not seeds."
+    },
+    {
+      "id": "vane",
+      "recognized": false,
+      "confidence": 0.2,
+      "evidence": "The vane is absent from the read entirely; only 'a small stray white triangular sliver' near the circle cluster remains of it."
+    },
+    {
+      "id": "readouts",
+      "recognized": false,
+      "confidence": 0.4,
+      "evidence": "The gauge cluster still reads as featureless knobs; no dial, needle, or scale is reported on them."
+    },
+    {
+      "id": "leather-strap",
+      "recognized": true,
+      "confidence": 0.6,
+      "evidence": "'Arched brown loop handle with a small gold clasp' — arc and buckle read, interpreted as a handle."
+    },
+    {
+      "id": "paper-label",
+      "recognized": true,
+      "confidence": 0.6,
+      "evidence": "'Cream rectangular plaque or label below the porthole with a red tab and faint horizontal ruled lines' — explicitly read as a label."
+    }
+  ],
+  "relationshipChecks": [
+    {
+      "id": "vane-drives-gear",
+      "visible": false,
+      "confidence": 0.2,
+      "evidence": "Neither the vane nor any drive linkage is read."
+    },
+    {
+      "id": "gear-in-body",
+      "visible": true,
+      "confidence": 0.45,
+      "evidence": "The circles 'stud' the body at 0.4 — attachment reads weakly, with no mechanism."
+    },
+    {
+      "id": "pipe-feeds-body",
+      "visible": false,
+      "confidence": 0.3,
+      "evidence": "No feed/conduit reading exists."
+    },
+    {
+      "id": "chamber-on-body",
+      "visible": true,
+      "confidence": 0.8,
+      "evidence": "Porthole 'embedded in' the body at 0.85, 'flush against the body's upper-right face with a small connecting stem'."
+    },
+    {
+      "id": "readouts-on-body",
+      "visible": true,
+      "confidence": 0.5,
+      "evidence": "The knob cluster sits on the body face; attachment reads, function does not."
+    },
+    {
+      "id": "body-on-base",
+      "visible": true,
+      "confidence": 0.65,
+      "evidence": "Feet support at 0.75, though 'separated from the main body by a shadow line' weakens the continuous-contact read."
+    },
+    {
+      "id": "strap-holds-body",
+      "visible": true,
+      "confidence": 0.8,
+      "evidence": "'Handle ends visibly merge into the body's left and right upper edges' at 0.9."
+    },
+    {
+      "id": "label-marks-chamber",
+      "visible": true,
+      "confidence": 0.7,
+      "evidence": "Plaque 'affixed below porthole' at 0.7, aligned to the same panel."
+    }
+  ],
+  "focalMatched": true,
+  "focalConfidence": 0.55,
+  "conceptMatched": false,
+  "conceptConfidence": 0.35,
+  "notes": "The iteration-2 artifact repairs verifiably landed: the shadow echo, stair-step notch, disconnected flag, and stray stem-and-ball defects are all gone from the fresh blind read, and 'steampunk vessel' recovers the register. But the repair could not recover what never read: the vane has now vanished from perception entirely (absorbed into the enlarged hub/collar), the gears remain knobs, the pipe remains a handle, and recognizability fell to 0.25 as the object settled into a kettle/urn identity."
+}

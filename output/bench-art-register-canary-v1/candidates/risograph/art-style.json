@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "familyId": "printmaking-ink",
+  "registerId": "risograph",
+  "registerVersion": "1.0.0",
+  "selectionSource": "register",
+  "axes": {
+    "representation": "stylized",
+    "depth": "layered",
+    "materiality": "tactile",
+    "detail": "editorial",
+    "lighting": "flat",
+    "texture": "grain"
+  },
+  "shortlist": [
+    {
+      "familyId": "printmaking-ink",
+      "registerId": "risograph",
+      "score": 17.5,
+      "evidence": [
+        "family-intent",
+        "register-intent",
+        "role:editorial-illustration"
+      ]
+    },
+    {
+      "familyId": "printmaking-ink",
+      "registerId": "monoline",
+      "score": 5.5,
+      "evidence": [
+        "family-intent",
+        "role:editorial-illustration"
+      ]
+    }
+  ]
+}

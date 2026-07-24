@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-0d3582646f2e29954b2a3085cd574899",
+  "primarySubject": "A vertical, symmetrical ornamental emblem centered on a nested-oval (mandorla-like) frame enclosing an elongated pod shape, with a small pale rectangular panel bearing a green oval and three small dots inset at its middle",
+  "secondarySubjects": [
+    "Four-lobed cross/compass medallion at the top, connected to the pod by a short stem",
+    "Cup-and-pedestal base at the bottom, with a segmented petal-like platform",
+    "Symmetrical arching vine-and-leaf border framing the whole composition top-to-bottom",
+    "Thin diagonal branch lines with small ring/bead ornaments crossing the central oval"
+  ],
+  "action": "No discernible action; a static, badge-like or heraldic composition where vines arch around a central pod and thin branches cross diagonally over it",
+  "relationships": [
+    {
+      "from": "vine border",
+      "to": "central emblem",
+      "type": "frames/encloses",
+      "confidence": 0.8,
+      "evidence": "leafy arch curves from bottom-left up over the top and down to bottom-right, enclosing the central oval"
+    },
+    {
+      "from": "cross medallion",
+      "to": "central oval pod",
+      "type": "surmounts, attached above",
+      "confidence": 0.7,
+      "evidence": "the four-petal cross sits directly above the oval and joins it via a short vertical stem"
+    },
+    {
+      "from": "pedestal base",
+      "to": "central oval pod",
+      "type": "supports",
+      "confidence": 0.6,
+      "evidence": "a stem descends from the bottom of the oval into a cup/platform base, suggesting the pod rests on a stand"
+    },
+    {
+      "from": "diagonal branch lines",
+      "to": "central oval pod",
+      "type": "crosses over",
+      "confidence": 0.5,
+      "evidence": "thin gold and brown diagonal lines with small ring beads pass across the oval from lower-left toward upper-right"
+    },
+    {
+      "from": "small dotted panel",
+      "to": "central oval pod",
+      "type": "embedded within, inset",
+      "confidence": 0.6,
+      "evidence": "the pale rectangular panel with green oval and dots sits centered inside the pod like an inset plaque or face"
+    }
+  ],
+  "focalPoint": "The pale rectangular panel with a green oval and small dots at the vertical center, where the concentric oval rings converge",
+  "silhouetteCoherence": 4,
+  "sceneCoherence": 3,
+  "recognizabilityConfidence": 0.3,
+  "visibleDefects": [
+    "At thumbnail size the inset panel's dots and oval blur into an indistinct pale smudge, losing legibility",
+    "Diagonal branch lines crossing the oval create visual clutter where they intersect the concentric rings",
+    "Several thin tan/brown diagonal strokes nearly disappear at 256px",
+    "Repeated concentric oval banding reads as slightly muddy/repetitive rather than a clean single form at small size"
+  ],
+  "oneSentenceReading": "A symmetrical, vine-framed emblem centers on a pod-like oval holding a small dotted plaque, topped by a four-lobed cross and resting on a pedestal, crossed by thin diagonal branch lines, reading overall as a decorative badge whose central device's identity stays ambiguous."
+}

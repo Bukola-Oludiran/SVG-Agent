@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-b80d2c64dc49b34d518796c3f08070d0",
+  "primarySubject": "A gray metallic robot or flying-saucer mascot with a glowing teal-green screen (showing a white bar-chart icon) as its face, an antenna/propeller on top, side wing fins, and a green oval pouch hanging below",
+  "secondarySubjects": [
+    "Two rounded UI/ID-style cards (top-left purple-topped, bottom-left pink) each with a circular avatar dot and gray text-line placeholders",
+    "Bottom-right rounded panel showing a small line chart with three colored dots connected by lines",
+    "Curved cable/wire strung with three lollipop-shaped colored connector nodes (pink, teal, yellow)",
+    "Scattered five-pointed stars in pink, yellow, and teal outline",
+    "Scattered translucent blue bubbles and small diamond sparkles"
+  ],
+  "action": "The central robot/saucer figure sits motionless at the hub of the composition while a curved cable threads down and away from its body, and decorative UI cards, a chart panel, stars, and bubbles float independently around it",
+  "relationships": [
+    {
+      "from": "cable",
+      "to": "robot body",
+      "type": "attached-to",
+      "confidence": 0.55,
+      "evidence": "A thin teal-gray cable emerges near the robot's lower-left side and curves downward across the frame"
+    },
+    {
+      "from": "cable",
+      "to": "colored connector nodes",
+      "type": "threaded-along",
+      "confidence": 0.7,
+      "evidence": "Three lollipop-shaped nodes (pink, teal, yellow) sit spaced along the cable's curved path"
+    },
+    {
+      "from": "corner UI cards",
+      "to": "robot",
+      "type": "thematic-grouping-no-direct-link",
+      "confidence": 0.3,
+      "evidence": "Cards float in each corner sharing the pastel palette and rounded-card style but have no line or contact connecting them to the central figure"
+    },
+    {
+      "from": "bottom-right chart panel",
+      "to": "robot's chest screen",
+      "type": "visual-motif-echo",
+      "confidence": 0.35,
+      "evidence": "Both the panel and the robot's screen display chart iconography (line chart vs bar chart), suggesting a shared 'data' theme"
+    }
+  ],
+  "focalPoint": "The glowing teal-green screen with white bar-chart icon on the central robot/saucer's chest, high-contrast against its gray body",
+  "silhouetteCoherence": 3,
+  "sceneCoherence": 2,
+  "recognizabilityConfidence": 0.5,
+  "visibleDefects": [
+    "Cable's attachment point to the robot body is ambiguous, appearing to emerge from behind a leg/strut without a clear anchor point",
+    "Heavy flat drop shadows beneath the cards and robot read as disconnected dark blobs rather than a consistent lighting logic",
+    "Top propeller/fin shape is ambiguous, reading variably as a plane, dragonfly, or antenna at both primary and thumbnail sizes",
+    "Green oval pouch beneath the main body has unclear attachment and purpose, appearing to float on thin struts",
+    "Composition reads as a flat collage of independently placed icons rather than a spatially coherent scene"
+  ],
+  "oneSentenceReading": "A pastel-toned gray robot or UFO mascot with a bar-chart screen sits at the center of a purple scene, loosely tethered by a cable with colored nodes, surrounded by floating UI cards, a line-chart panel, stars, and bubbles that read as decorative rather than spatially connected."
+}

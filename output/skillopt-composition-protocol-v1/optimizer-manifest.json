@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "protocolId": "bench-composition-skillopt-v1",
+  "protocolSha256": "53154692f18f3890afee63e50b1a2fb91d6062fe031395d32160b0d580453517",
+  "studyConcept": {
+    "id": "seed-courier-field-station-v1",
+    "briefTemplateId": "composition-canary-seed-courier-v1",
+    "allowedSharedFacts": [
+      "compact wind-powered field station",
+      "seed cataloguing",
+      "weather observation",
+      "migratory routes"
+    ]
+  },
+  "train": [
+    {
+      "taskId": "skillopt-surreal-assemblage",
+      "split": "train",
+      "visibility": "optimizer",
+      "familyId": "collage-counterculture",
+      "registerId": "surreal-assemblage",
+      "compositionObjectiveId": "impossible-object-containment",
+      "difficultyClass": "challenge",
+      "controlRole": "none",
+      "rootLineageId": "0f26e6c09decd7aa9f49fabd55cd6db0e6477fc06153ff8edef3ede2e3a23cce",
+      "familyCellKey": "seed-courier-field-station-v1::collage-counterculture::surreal-assemblage::impossible-object-containment",
+      "briefSha256": "96a7e5d49f792cb26cca054d37ad424b7b78c0bbbd4ea4decc798adb7d84c56e",
+      "compositionSha256": "1c534265c575d9e0a9aa21c43c98ab687a56a05097333d0130ad394d60cac142",
+      "artStyleSha256": "6615d40515a4e9bfde7ac235dd1da0709c0fda57674e7cbb9215422d4f583d69",
+      "designXmlSha256": "fd08e228adea3ccae48e98f6b90e6c4a128b960d2138d4311e40dea3588dbf8c",
+      "irSha256": "a891a5de377f0d0a44f46ed354a1d4616bf77aea805fff0fbfc3dd19be3b852e",
+      "svgSha256": "803805fd046a899fd5d7099f2761e9ea78c1c649eef5020d9b681fb89609bb89",
+      "externalAssetSha256s": []
+    },
+    {
+      "taskId": "skillopt-y2k",
+      "split": "train",
+      "visibility": "optimizer",
+      "familyId": "digital-nostalgia",
+      "registerId": "y2k",
+      "compositionObjectiveId": "interface-preserved-action",
+      "difficultyClass": "challenge",
+      "controlRole": "none",
+      "rootLineageId": "cd37a134c1ac960be883b01048bca4bdfb70d96bd658acb10bbe2f808b1aed5f",
+      "familyCellKey": "seed-courier-field-station-v1::digital-nostalgia::y2k::interface-preserved-action",
+      "briefSha256": "4be881338dfb1bf24ed282e799b2696bb55f524979ef3f901b7af18e38e6093f",
+      "compositionSha256": "52d03e7452c0f0ddffeae368d389298b6b183d6683c93c2c7ac4b52afd42045d",
+      "artStyleSha256": "90d0e2a35e94f730ac5464c13db181d0eaafe91e5fb8b485aec06c40ecfef3d8",
+      "designXmlSha256": "9d7e1c687a16079abed5b3f1e4817cd3bbe3ae779c85ba3fd1042a53ea2fdebf",
+      "irSha256": "f4c12947e8c606d896e599b09dbdffa2da5655315a0dbb8925ba31b597769afd",
+      "svgSha256": "8d35c3e50657633418c9fd841f67cd3ddce2d02dab238903163ad4ced7dc6dd0",
+      "externalAssetSha256s": []
+    },
+    {
+      "taskId": "skillopt-steampunk",
+      "split": "train",
+      "visibility": "optimizer",
+      "familyId": "mechanical-retrofuture",
+      "registerId": "steampunk",
+      "compositionObjectiveId": "mechanical-working-instrument",
+      "difficultyClass": "mixed",
+      "controlRole": "none",
+      "rootLineageId": "6982234b6c82bf82bf2d4f9fccd86fcb0b3ebb737083a59021a417e66ec86b37",
+      "familyCellKey": "seed-courier-field-station-v1::mechanical-retrofuture::steampunk::mechanical-working-instrument",
+      "briefSha256": "628c6a1c3c5561fc214685a274f24e218f28315aa67da10266795c0f16372453",
+      "compositionSha256": "d86d2c73bf7163e438e165a02f06c220d17bfb2d10f3f75868aeb7231b7d3208",
+      "artStyleSha256": "792cc076e5cde0d9e9e0bd6e5f23132a6064c5de76b14a0790dd8d2398bc6765",
+      "designXmlSha256": "f4c36ef7970475eef4a8de07006f029c5ca3957bf8c50259dd301a4e3f5dca79",
+      "irSha256": "81a430c511eb96fdfbf79b267f1277923a752d4f7816241e48d7e2b1245f3dd4",
+      "svgSha256": "7554459dfb0fcef1f913d375ab3f6d6d26a4d45e8ced56876025ac40be9df1be",
+      "externalAssetSha256s": []
+    },
+    {
+      "taskId": "skillopt-monoline",
+      "split": "train",
+      "visibility": "optimizer",
+      "familyId": "printmaking-ink",
+      "registerId": "monoline",
+      "compositionObjectiveId": "narrative-arrival-path",
+      "difficultyClass": "anchor",
+      "controlRole": "none",
+      "rootLineageId": "e1db50bce2665c5451702907acf150219b86271c9bb142bdd13f5294140e5f88",
+      "familyCellKey": "seed-courier-field-station-v1::printmaking-ink::monoline::narrative-arrival-path",
+      "briefSha256": "5dc1599e26822986d90d645fd27a7641c9f6bd00fc16a615d803b295f7dd26d9",
+      "compositionSha256": "c4bc860e7f4e8d14b0d9bddfc31fefe0e4b77ffcb6b17d78bf3af13837f90afc",
+      "artStyleSha256": "c4211b2cdf27a96c08821065d40d34f4387804392e00c16420ff6470fdce922f",
+      "designXmlSha256": "2b04ca10d049d66987a8c35a29b0a55b7a2b549cf0b492e2f2b23cdff29bcb6e",
+      "irSha256": "8b343d2333bbdca6df82f9bef460ac654c3cb94954b6d1596f4a047f229ee378",
+      "svgSha256": "0aec5e1b6722b3293e8c7a653662a045b2856c8c3640253f9a6a237cd68ab6f5",
+      "externalAssetSha256s": []
+    }
+  ],
+  "validation": {
+    "count": 2,
+    "aggregateOnly": true,
+    "taskSetSha256": "95f984d1d65fc02139ed514c38ec4c39dcc855eb1ea60fc7465d4d7d1815d62a"
+  },
+  "lockedTest": {
+    "count": 2,
+    "released": false,
+    "taskSetSha256": "84eca9516c707d9332e2c29c8547c1de85ad5ca608a5a14ee49b8c2c7c74457e"
+  }
+}

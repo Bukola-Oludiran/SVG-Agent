@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-0d3582646f2e29954b2a3085cd574899",
+  "planSha256": "1543cd266c4b9bbe675df760fa0b0559b3d5d3731fa27fecafd71f2768cb97da",
+  "blindReportSha256": "f52cfc8fc476d19cc00ffb1f3e1c2063e19a39de62b11c3d6f20c9fb429f3395",
+  "canonicalPlanSha256": "8e8f696ed012429c1b1067ab1a66ec0e46aa493a35aeee960a687e33f591c7ed",
+  "canonicalBlindReportSha256": "fa293e9edbdfbb81be93465369968e5089ea06af644e35da507a4518de73e3a4",
+  "elementChecks": [
+    {
+      "id": "halo",
+      "recognized": true,
+      "confidence": 0.7,
+      "evidence": "The 'nested-oval (mandorla-like) frame' of concentric rings is the report's central framing device."
+    },
+    {
+      "id": "botanical-frame",
+      "recognized": true,
+      "confidence": 0.8,
+      "evidence": "'Symmetrical arching vine-and-leaf border framing the whole composition top-to-bottom'."
+    },
+    {
+      "id": "whiplash-curve",
+      "recognized": false,
+      "confidence": 0.35,
+      "evidence": "No continuous S-curve is reported; the viewer sees symmetric arches and straight diagonal branch lines instead."
+    },
+    {
+      "id": "germinating-seed",
+      "recognized": true,
+      "confidence": 0.55,
+      "evidence": "An 'elongated pod shape' is read at center, but nothing reads as germinating; the base reads as a cup-and-pedestal stand."
+    },
+    {
+      "id": "station",
+      "recognized": false,
+      "confidence": 0.35,
+      "evidence": "The station reads only as 'a small pale rectangular panel... like an inset plaque or face'; the one-sentence reading calls the central device's identity ambiguous."
+    },
+    {
+      "id": "wind-vane",
+      "recognized": false,
+      "confidence": 0.4,
+      "evidence": "Read as a 'four-lobed cross/compass medallion' - a static emblem, not a wind instrument."
+    },
+    {
+      "id": "wind-leaves",
+      "recognized": true,
+      "confidence": 0.5,
+      "evidence": "Leaves are present throughout the border, but none read as wind-driven or as distinct evidence elements."
+    },
+    {
+      "id": "field-markers",
+      "recognized": true,
+      "confidence": 0.5,
+      "evidence": "'Thin diagonal branch lines with small ring/bead ornaments' correspond to the markers but read as decorative branches."
+    }
+  ],
+  "relationshipChecks": [
+    {
+      "id": "seed-emerges",
+      "visible": false,
+      "confidence": 0.35,
+      "evidence": "The viewer reads the panel as embedded INSIDE the pod ('inset plaque'), not a station rising from a germinating seed; the base reads as a pedestal supporting the pod."
+    },
+    {
+      "id": "leaves-from-curve",
+      "visible": false,
+      "confidence": 0.4,
+      "evidence": "Leaves belong to the symmetric border; no emergence from a whiplash line is read."
+    },
+    {
+      "id": "curve-binds-station",
+      "visible": true,
+      "confidence": 0.5,
+      "evidence": "The vine border 'frames/encloses' the central emblem at 0.8, but via a symmetric border rather than the committed single whiplash curve."
+    },
+    {
+      "id": "halo-frames",
+      "visible": true,
+      "confidence": 0.7,
+      "evidence": "The concentric mandorla rings enclose the central content."
+    },
+    {
+      "id": "vane-attached",
+      "visible": true,
+      "confidence": 0.6,
+      "evidence": "'The four-petal cross sits directly above the oval and joins it via a short vertical stem' - attachment visible, though to the pod rather than a recognized station."
+    },
+    {
+      "id": "markers-measure",
+      "visible": false,
+      "confidence": 0.4,
+      "evidence": "Branch lines 'cross over' the oval as clutter; no measuring or cataloging relationship is read."
+    },
+    {
+      "id": "frame-from-curve",
+      "visible": true,
+      "confidence": 0.55,
+      "evidence": "The border's arches follow curved paths, loosely consistent with the committed derivation."
+    }
+  ],
+  "focalMatched": true,
+  "focalConfidence": 0.5,
+  "conceptMatched": false,
+  "conceptConfidence": 0.3,
+  "notes": "The blind focal ('the pale rectangular panel... at the vertical center') is spatially the station's face, so the focal location matches even though the viewer cannot name it - a weak match. The concept fails comprehensively: 'no discernible action', the station reads as a plaque, the seed as a generic pod, the vane as a compass medallion, and the whole reads as 'a decorative badge'. Ornament has swallowed the semantics."
+}

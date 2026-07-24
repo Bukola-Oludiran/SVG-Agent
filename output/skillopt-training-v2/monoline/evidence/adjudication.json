@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-f49a7925b36dc9ad56a16953f36fc857",
+  "planSha256": "f27f299b6a6a350b3402af2192d52e8455c604b8b72d60446c9a37b080215190",
+  "blindReportSha256": "1b24e92f0d92fd0444345b2a8667ce9906b4afca8e2f44ea95824959bee1def3",
+  "canonicalPlanSha256": "aad1e4d17c5d4ec4173f8dd3b204018d01a073637126a498686370d2b1b91326",
+  "canonicalBlindReportSha256": "53a8edc4356eaa3f8bf28a60897d768e971266b53445280bf92051da5b6bd52f",
+  "elementChecks": [
+    {
+      "id": "station",
+      "recognized": true,
+      "confidence": 0.5,
+      "evidence": "'A tall rounded rectangular panel/box containing a smaller rounded rectangle, with a small circle above it' — a cabinet/panel read, machine identity weak."
+    },
+    {
+      "id": "vane",
+      "recognized": true,
+      "confidence": 0.5,
+      "evidence": "'A two-pronged flag or weathervane-like shape mounted on a vertical stem' — weathervane is offered, though the defect list keeps flag/signpost/airplane alternatives open."
+    },
+    {
+      "id": "courier",
+      "recognized": true,
+      "confidence": 0.8,
+      "evidence": "'A minimalist black-line stick figure' with an extended reaching arm — the figure reads instantly."
+    },
+    {
+      "id": "seed-pod",
+      "recognized": false,
+      "confidence": 0.25,
+      "evidence": "The pod now reads as 'a circular dial marked with the digit 1' — the carried-capsule identity is destroyed; the added grip curves and seam read as dial furniture."
+    },
+    {
+      "id": "route",
+      "recognized": false,
+      "confidence": 0.45,
+      "evidence": "The route curve reads as 'one wavy ground line' — connective, but as terrain rather than a mapped route."
+    },
+    {
+      "id": "markers",
+      "recognized": true,
+      "confidence": 0.65,
+      "evidence": "'A row of three small shapes (upward triangle, rectangle, circle) each mounted on a short vertical post' — individually shaped and countable, as committed."
+    }
+  ],
+  "relationshipChecks": [
+    {
+      "id": "courier-holds-pod",
+      "visible": true,
+      "confidence": 0.6,
+      "evidence": "'The figure's raised arm line terminates directly at the edge of the circle, with overlapping strokes suggesting contact' at 0.7 — contact reads, though as touching a dial rather than holding a pod."
+    },
+    {
+      "id": "courier-follows-route",
+      "visible": true,
+      "confidence": 0.5,
+      "evidence": "The figure stands on and moves along the same continuous wavy line as everything else."
+    },
+    {
+      "id": "markers-measure-route",
+      "visible": true,
+      "confidence": 0.5,
+      "evidence": "The three posts are read as mounted along the wavy line in sequence at 0.5."
+    },
+    {
+      "id": "vane-attached-station",
+      "visible": true,
+      "confidence": 0.75,
+      "evidence": "'A vertical line rises from the top of the box directly into the two-pronged flag shape, with a small hub/joint drawn where they meet' at 0.75 — the committed fitting reads explicitly."
+    },
+    {
+      "id": "route-to-station",
+      "visible": true,
+      "confidence": 0.5,
+      "evidence": "'The stemmed icons lead rightward into the taller box, all resting on the same continuous ground contour' at 0.5."
+    },
+    {
+      "id": "courier-faces-station",
+      "visible": true,
+      "confidence": 0.5,
+      "evidence": "The figure faces rightward along the reading sequence toward the box; direct facing is implicit, not strong."
+    }
+  ],
+  "focalMatched": true,
+  "focalConfidence": 0.6,
+  "conceptMatched": false,
+  "conceptConfidence": 0.45,
+  "notes": "The blind focal is the arm-to-circle contact point — part of the committed courier's action line, a partial match. The vane-attached-station junction (collar + hub) and the countable distinct markers are clear wins from the committed repairs. The catastrophic loss is the pod: the grip fingers and seam turned it into 'a numbered dial', erasing the carried-object reading that round 1's viewer recovered as 'a tethered fish-like capsule'."
+}

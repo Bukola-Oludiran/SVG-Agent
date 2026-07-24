@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-a4cfa8cb10a2e87de5817338ebcd1088",
+  "primarySubject": "A stylized gray metallic vessel-like apparatus with a large brown arched handle over the top and a circular gold-rimmed porthole containing teal liquid with tan bubble shapes on its upper-right face.",
+  "secondarySubjects": [
+    "Brown arched handle with a gold rectangular clasp at its apex",
+    "Cluster of gray domed circular knobs of varying sizes across the lower front of the body",
+    "Cream-colored rectangular plate with thin horizontal lines and a red vertical mark, mounted beneath the porthole",
+    "Small pale triangular flag or fin shape near the top-left edge",
+    "Thin vertical stem topped with a small gray sphere rising near the upper-left of the body",
+    "Footed rectangular base supporting the main body"
+  ],
+  "action": "The object appears static with no implied motion; the only hint of activity is the bubble-like shapes suspended in the porthole, suggesting liquid or gas movement inside.",
+  "relationships": [
+    {
+      "from": "handle",
+      "to": "body",
+      "type": "attached-to / arches-over",
+      "confidence": 0.9,
+      "evidence": "The brown arc's two ends terminate at the left and right sides of the gray body, visually anchoring it like a carrying handle."
+    },
+    {
+      "from": "porthole",
+      "to": "body",
+      "type": "mounted-on",
+      "confidence": 0.85,
+      "evidence": "The gold-rimmed circular porthole is inset into the upper-right area of the gray body with a small mounting tab beneath it."
+    },
+    {
+      "from": "cream plate",
+      "to": "porthole",
+      "type": "positioned-below",
+      "confidence": 0.8,
+      "evidence": "The rectangular cream plate sits directly under the porthole's mounting tab, aligned in the same column."
+    },
+    {
+      "from": "knob cluster",
+      "to": "body",
+      "type": "attached-to / decorates",
+      "confidence": 0.75,
+      "evidence": "Multiple overlapping gray circles of different sizes appear fused into the lower-center surface of the body."
+    },
+    {
+      "from": "base",
+      "to": "body",
+      "type": "supports",
+      "confidence": 0.85,
+      "evidence": "The footed rectangular base sits directly beneath and wider than the tapered bottom of the main body."
+    },
+    {
+      "from": "vertical stem+ball",
+      "to": "body",
+      "type": "rises-from (ambiguous)",
+      "confidence": 0.5,
+      "evidence": "A thin stem appears to emerge from the body's upper contour but its exact attachment point is unclear."
+    }
+  ],
+  "focalPoint": "The gold-rimmed circular porthole with teal-and-tan contents in the upper-right, the only saturated color region against an otherwise monochrome gray body and dark background.",
+  "silhouetteCoherence": 3,
+  "sceneCoherence": 3,
+  "recognizabilityConfidence": 0.3,
+  "visibleDefects": [
+    "A dark, slightly offset duplicate silhouette beneath the main gray shape reads as an unintended shadow echo rather than a clean cast shadow.",
+    "The small triangular flag shape at top-left appears disconnected from the rest of the form, with no visible attachment point.",
+    "The thin vertical stem with a ball on top lacks a clear structural connection to the body, reading as a stray appendage.",
+    "A stair-step notch cut into the lower-left of the body breaks the silhouette in a way that reads as an artifact rather than an intentional feature.",
+    "At thumbnail size the radial surface texture on the gray body dissolves into faint noise, slightly muddying the edges of overlapping knob shapes."
+  ],
+  "oneSentenceReading": "A gray, radially textured vessel-like device with a brown loop handle, a colorful gold-rimmed porthole, and a cluster of domed knobs reads as some kind of mechanical apparatus, though its precise identity and function remain ambiguous, especially at thumbnail scale."
+}

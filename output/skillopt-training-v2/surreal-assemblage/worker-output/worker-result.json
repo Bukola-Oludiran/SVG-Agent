@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "jobId": "skillopt-r2-surreal-assemblage",
+  "iteration": 1,
+  "proposalSha256s": {
+    "candidateSkill": "313fac91aa7ef7dbe1e4705958de8b9184c21068c38fd701b60386634bcfd5a5",
+    "plan": "dc640e1fafce1377a8d9edfdff1eea2a51e541de4ebe1e0f96c03c266eebe8cd",
+    "baseDocument": "f58194df6830d41503c692023a64818876272743b3263f78aa2e740f94f6e438"
+  },
+  "documentSha256": "62488e6d5273169f6ee398248980075024a2f866e0c130619682f0c897ad0963",
+  "svgSha256": "b303ea6ac0b38c9273ced17ccb206bf1b9e38cf73991484a9529cf49ac0b9e68",
+  "composition": {
+    "acceptable": true,
+    "planSha256": "9b43b086be1c9ea8d1725e68b2badb882c0c7a90171be780eb98a9fd2ccaed3f",
+    "missingElementIds": [],
+    "missingRelationshipIds": [],
+    "structurallyUnboundRelationshipIds": [],
+    "mechanical": {
+      "coverage": 0.26934814453125,
+      "centroid": {
+        "x": 0.02143347779288466,
+        "y": -0.3424346391343757
+      },
+      "balanceOffset": 0.3431047595842824,
+      "leftRight": 0.025606163607523227,
+      "topBottom": 0.7543621119419895,
+      "weightTiers": 9,
+      "elementCount": 54,
+      "balanced": false,
+      "hasWeightHierarchy": true,
+      "notes": [
+        "mass is pulled toward (0.02, -0.34) — recentre it on the optical centre"
+      ]
+    },
+    "findings": []
+  },
+  "warnings": [],
+  "authority": "quarantined-evidence-only"
+}

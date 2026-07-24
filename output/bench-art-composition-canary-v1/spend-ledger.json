@@ -1,0 +1,1168 @@
+{
+  "schemaVersion": 1,
+  "canaryId": "bench-art-composition-canary-v1",
+  "provider": "xai",
+  "model": "grok-4.5",
+  "authorizedBudgetUsd": 1.91313,
+  "authorizationSource": "Unspent balance of the user-approved $4 Grok tranche",
+  "hardStopReserveUsd": 0.1,
+  "accountedCostUsd": 1.8001247999999994,
+  "tokens": {
+    "input": 261546,
+    "output": 121850,
+    "cacheRead": 1819776,
+    "cacheWrite": 0
+  },
+  "attempts": [
+    {
+      "registerId": "rubber-hose",
+      "startedAt": "2026-07-23T23:05:43.683Z",
+      "status": "accepted-for-intake",
+      "turns": [
+        {
+          "input": 11668,
+          "output": 656,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 11796,
+          "standardCostUsd": 0.0273104,
+          "longContext": false,
+          "accountedCostUsd": 0.0273104
+        },
+        {
+          "input": 12322,
+          "output": 692,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 12450,
+          "standardCostUsd": 0.0288344,
+          "longContext": false,
+          "accountedCostUsd": 0.0288344
+        },
+        {
+          "input": 745,
+          "output": 4061,
+          "cacheRead": 12416,
+          "cacheWrite": 0,
+          "promptTokens": 13161,
+          "standardCostUsd": 0.029580800000000004,
+          "longContext": false,
+          "accountedCostUsd": 0.029580800000000004
+        },
+        {
+          "input": 4179,
+          "output": 3696,
+          "cacheRead": 13056,
+          "cacheWrite": 0,
+          "promptTokens": 17235,
+          "standardCostUsd": 0.0344508,
+          "longContext": false,
+          "accountedCostUsd": 0.0344508
+        },
+        {
+          "input": 3826,
+          "output": 24,
+          "cacheRead": 17152,
+          "cacheWrite": 0,
+          "promptTokens": 20978,
+          "standardCostUsd": 0.012941600000000001,
+          "longContext": false,
+          "accountedCostUsd": 0.012941600000000001
+        },
+        {
+          "input": 485,
+          "output": 320,
+          "cacheRead": 20864,
+          "cacheWrite": 0,
+          "promptTokens": 21349,
+          "standardCostUsd": 0.0091492,
+          "longContext": false,
+          "accountedCostUsd": 0.0091492
+        },
+        {
+          "input": 531,
+          "output": 283,
+          "cacheRead": 21248,
+          "cacheWrite": 0,
+          "promptTokens": 21779,
+          "standardCostUsd": 0.0091344,
+          "longContext": false,
+          "accountedCostUsd": 0.0091344
+        },
+        {
+          "input": 298,
+          "output": 4133,
+          "cacheRead": 21760,
+          "cacheWrite": 0,
+          "promptTokens": 22058,
+          "standardCostUsd": 0.031922,
+          "longContext": false,
+          "accountedCostUsd": 0.031922
+        },
+        {
+          "input": 4201,
+          "output": 17,
+          "cacheRead": 22016,
+          "cacheWrite": 0,
+          "promptTokens": 26217,
+          "standardCostUsd": 0.015108799999999999,
+          "longContext": false,
+          "accountedCostUsd": 0.015108799999999999
+        },
+        {
+          "input": 139,
+          "output": 14,
+          "cacheRead": 26112,
+          "cacheWrite": 0,
+          "promptTokens": 26251,
+          "standardCostUsd": 0.008195599999999999,
+          "longContext": false,
+          "accountedCostUsd": 0.008195599999999999
+        },
+        {
+          "input": 382,
+          "output": 256,
+          "cacheRead": 26240,
+          "cacheWrite": 0,
+          "promptTokens": 26622,
+          "standardCostUsd": 0.010171999999999999,
+          "longContext": false,
+          "accountedCostUsd": 0.010171999999999999
+        },
+        {
+          "input": 502,
+          "output": 11,
+          "cacheRead": 26496,
+          "cacheWrite": 0,
+          "promptTokens": 26998,
+          "standardCostUsd": 0.009018799999999999,
+          "longContext": false,
+          "accountedCostUsd": 0.009018799999999999
+        }
+      ],
+      "completedAt": "2026-07-23T23:09:35.061Z"
+    },
+    {
+      "registerId": "monoline",
+      "startedAt": "2026-07-23T23:09:35.067Z",
+      "status": "running",
+      "turns": [
+        {
+          "input": 11624,
+          "output": 747,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 11752,
+          "standardCostUsd": 0.0277684,
+          "longContext": false,
+          "accountedCostUsd": 0.0277684
+        },
+        {
+          "input": 864,
+          "output": 1906,
+          "cacheRead": 11648,
+          "cacheWrite": 0,
+          "promptTokens": 12512,
+          "standardCostUsd": 0.0166584,
+          "longContext": false,
+          "accountedCostUsd": 0.0166584
+        },
+        {
+          "input": 2049,
+          "output": 4,
+          "cacheRead": 12416,
+          "cacheWrite": 0,
+          "promptTokens": 14465,
+          "standardCostUsd": 0.0078468,
+          "longContext": false,
+          "accountedCostUsd": 0.0078468
+        },
+        {
+          "input": 351,
+          "output": 321,
+          "cacheRead": 14464,
+          "cacheWrite": 0,
+          "promptTokens": 14815,
+          "standardCostUsd": 0.0069672,
+          "longContext": false,
+          "accountedCostUsd": 0.0069672
+        },
+        {
+          "input": 529,
+          "output": 72,
+          "cacheRead": 14720,
+          "cacheWrite": 0,
+          "promptTokens": 15249,
+          "standardCostUsd": 0.005906,
+          "longContext": false,
+          "accountedCostUsd": 0.005906
+        },
+        {
+          "input": 117,
+          "output": 1940,
+          "cacheRead": 15232,
+          "cacheWrite": 0,
+          "promptTokens": 15349,
+          "standardCostUsd": 0.016443600000000003,
+          "longContext": false,
+          "accountedCostUsd": 0.016443600000000003
+        },
+        {
+          "input": 2083,
+          "output": 19,
+          "cacheRead": 15232,
+          "cacheWrite": 0,
+          "promptTokens": 17315,
+          "standardCostUsd": 0.0088496,
+          "longContext": false,
+          "accountedCostUsd": 0.0088496
+        },
+        {
+          "input": 71,
+          "output": 4,
+          "cacheRead": 17280,
+          "cacheWrite": 0,
+          "promptTokens": 17351,
+          "standardCostUsd": 0.00535,
+          "longContext": false,
+          "accountedCostUsd": 0.00535
+        },
+        {
+          "input": 431,
+          "output": 288,
+          "cacheRead": 17280,
+          "cacheWrite": 0,
+          "promptTokens": 17711,
+          "standardCostUsd": 0.007774,
+          "longContext": false,
+          "accountedCostUsd": 0.007774
+        },
+        {
+          "input": 676,
+          "output": 1766,
+          "cacheRead": 17664,
+          "cacheWrite": 0,
+          "promptTokens": 18340,
+          "standardCostUsd": 0.0172472,
+          "longContext": false,
+          "accountedCostUsd": 0.0172472
+        },
+        {
+          "input": 1828,
+          "output": 45,
+          "cacheRead": 18304,
+          "cacheWrite": 0,
+          "promptTokens": 20132,
+          "standardCostUsd": 0.0094172,
+          "longContext": false,
+          "accountedCostUsd": 0.0094172
+        },
+        {
+          "input": 105,
+          "output": 17,
+          "cacheRead": 20096,
+          "cacheWrite": 0,
+          "promptTokens": 20201,
+          "standardCostUsd": 0.0063408,
+          "longContext": false,
+          "accountedCostUsd": 0.0063408
+        },
+        {
+          "input": 148,
+          "output": 14,
+          "cacheRead": 20096,
+          "cacheWrite": 0,
+          "promptTokens": 20244,
+          "standardCostUsd": 0.0064088,
+          "longContext": false,
+          "accountedCostUsd": 0.0064088
+        },
+        {
+          "input": 61,
+          "output": 242,
+          "cacheRead": 20224,
+          "cacheWrite": 0,
+          "promptTokens": 20285,
+          "standardCostUsd": 0.0076412,
+          "longContext": false,
+          "accountedCostUsd": 0.0076412
+        },
+        {
+          "input": 504,
+          "output": 1689,
+          "cacheRead": 20224,
+          "cacheWrite": 0,
+          "promptTokens": 20728,
+          "standardCostUsd": 0.0172092,
+          "longContext": false,
+          "accountedCostUsd": 0.0172092
+        },
+        {
+          "input": 1835,
+          "output": 4,
+          "cacheRead": 20608,
+          "cacheWrite": 0,
+          "promptTokens": 22443,
+          "standardCostUsd": 0.009876399999999999,
+          "longContext": false,
+          "accountedCostUsd": 0.009876399999999999
+        },
+        {
+          "input": 70,
+          "output": 1640,
+          "cacheRead": 22400,
+          "cacheWrite": 0,
+          "promptTokens": 22470,
+          "standardCostUsd": 0.0167,
+          "longContext": false,
+          "accountedCostUsd": 0.0167
+        }
+      ]
+    },
+    {
+      "registerId": "monoline",
+      "startedAt": "2026-07-23T23:14:15.319Z",
+      "status": "accepted-for-intake",
+      "turns": [
+        {
+          "input": 104,
+          "output": 712,
+          "cacheRead": 11648,
+          "cacheWrite": 0,
+          "promptTokens": 11752,
+          "standardCostUsd": 0.0079744,
+          "longContext": false,
+          "accountedCostUsd": 0.0079744
+        },
+        {
+          "input": 834,
+          "output": 1795,
+          "cacheRead": 11648,
+          "cacheWrite": 0,
+          "promptTokens": 12482,
+          "standardCostUsd": 0.0159324,
+          "longContext": false,
+          "accountedCostUsd": 0.0159324
+        },
+        {
+          "input": 1908,
+          "output": 4,
+          "cacheRead": 12416,
+          "cacheWrite": 0,
+          "promptTokens": 14324,
+          "standardCostUsd": 0.0075648,
+          "longContext": false,
+          "accountedCostUsd": 0.0075648
+        },
+        {
+          "input": 472,
+          "output": 294,
+          "cacheRead": 14208,
+          "cacheWrite": 0,
+          "promptTokens": 14680,
+          "standardCostUsd": 0.0069704,
+          "longContext": false,
+          "accountedCostUsd": 0.0069704
+        },
+        {
+          "input": 495,
+          "output": 64,
+          "cacheRead": 14592,
+          "cacheWrite": 0,
+          "promptTokens": 15087,
+          "standardCostUsd": 0.0057516,
+          "longContext": false,
+          "accountedCostUsd": 0.0057516
+        },
+        {
+          "input": 204,
+          "output": 1748,
+          "cacheRead": 14976,
+          "cacheWrite": 0,
+          "promptTokens": 15180,
+          "standardCostUsd": 0.015388800000000001,
+          "longContext": false,
+          "accountedCostUsd": 0.015388800000000001
+        },
+        {
+          "input": 1871,
+          "output": 4,
+          "cacheRead": 15104,
+          "cacheWrite": 0,
+          "promptTokens": 16975,
+          "standardCostUsd": 0.0082972,
+          "longContext": false,
+          "accountedCostUsd": 0.0082972
+        },
+        {
+          "input": 435,
+          "output": 276,
+          "cacheRead": 16896,
+          "cacheWrite": 0,
+          "promptTokens": 17331,
+          "standardCostUsd": 0.0075948000000000005,
+          "longContext": false,
+          "accountedCostUsd": 0.0075948000000000005
+        },
+        {
+          "input": 440,
+          "output": 31,
+          "cacheRead": 17280,
+          "cacheWrite": 0,
+          "promptTokens": 17720,
+          "standardCostUsd": 0.0062499999999999995,
+          "longContext": false,
+          "accountedCostUsd": 0.0062499999999999995
+        }
+      ],
+      "completedAt": "2026-07-23T23:16:11.054Z"
+    },
+    {
+      "registerId": "blueprint",
+      "startedAt": "2026-07-23T23:16:11.059Z",
+      "status": "accepted-for-intake",
+      "turns": [
+        {
+          "input": 11631,
+          "output": 931,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 11759,
+          "standardCostUsd": 0.0288864,
+          "longContext": false,
+          "accountedCostUsd": 0.0288864
+        },
+        {
+          "input": 1059,
+          "output": 6412,
+          "cacheRead": 11648,
+          "cacheWrite": 0,
+          "promptTokens": 12707,
+          "standardCostUsd": 0.0440844,
+          "longContext": false,
+          "accountedCostUsd": 0.0440844
+        },
+        {
+          "input": 6494,
+          "output": 19,
+          "cacheRead": 12672,
+          "cacheWrite": 0,
+          "promptTokens": 19166,
+          "standardCostUsd": 0.016903599999999998,
+          "longContext": false,
+          "accountedCostUsd": 0.016903599999999998
+        },
+        {
+          "input": 471,
+          "output": 396,
+          "cacheRead": 19072,
+          "cacheWrite": 0,
+          "promptTokens": 19543,
+          "standardCostUsd": 0.009039599999999998,
+          "longContext": false,
+          "accountedCostUsd": 0.009039599999999998
+        },
+        {
+          "input": 567,
+          "output": 12,
+          "cacheRead": 19456,
+          "cacheWrite": 0,
+          "promptTokens": 20023,
+          "standardCostUsd": 0.0070428,
+          "longContext": false,
+          "accountedCostUsd": 0.0070428
+        },
+        {
+          "input": 162,
+          "output": 4,
+          "cacheRead": 19968,
+          "cacheWrite": 0,
+          "promptTokens": 20130,
+          "standardCostUsd": 0.0063384,
+          "longContext": false,
+          "accountedCostUsd": 0.0063384
+        },
+        {
+          "input": 393,
+          "output": 303,
+          "cacheRead": 20096,
+          "cacheWrite": 0,
+          "promptTokens": 20489,
+          "standardCostUsd": 0.0086328,
+          "longContext": false,
+          "accountedCostUsd": 0.0086328
+        },
+        {
+          "input": 393,
+          "output": 74,
+          "cacheRead": 20480,
+          "cacheWrite": 0,
+          "promptTokens": 20873,
+          "standardCostUsd": 0.007374,
+          "longContext": false,
+          "accountedCostUsd": 0.007374
+        },
+        {
+          "input": 103,
+          "output": 135,
+          "cacheRead": 20864,
+          "cacheWrite": 0,
+          "promptTokens": 20967,
+          "standardCostUsd": 0.007275199999999999,
+          "longContext": false,
+          "accountedCostUsd": 0.007275199999999999
+        },
+        {
+          "input": 251,
+          "output": 4,
+          "cacheRead": 20864,
+          "cacheWrite": 0,
+          "promptTokens": 21115,
+          "standardCostUsd": 0.0067852,
+          "longContext": false,
+          "accountedCostUsd": 0.0067852
+        },
+        {
+          "input": 492,
+          "output": 290,
+          "cacheRead": 20992,
+          "cacheWrite": 0,
+          "promptTokens": 21484,
+          "standardCostUsd": 0.0090216,
+          "longContext": false,
+          "accountedCostUsd": 0.0090216
+        },
+        {
+          "input": 493,
+          "output": 4,
+          "cacheRead": 21376,
+          "cacheWrite": 0,
+          "promptTokens": 21869,
+          "standardCostUsd": 0.007422799999999999,
+          "longContext": false,
+          "accountedCostUsd": 0.007422799999999999
+        }
+      ],
+      "completedAt": "2026-07-23T23:19:06.300Z"
+    },
+    {
+      "registerId": "steampunk",
+      "startedAt": "2026-07-23T23:19:06.311Z",
+      "status": "accepted-for-intake",
+      "turns": [
+        {
+          "input": 11684,
+          "output": 1062,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 11812,
+          "standardCostUsd": 0.0297784,
+          "longContext": false,
+          "accountedCostUsd": 0.0297784
+        },
+        {
+          "input": 1090,
+          "output": 3747,
+          "cacheRead": 11776,
+          "cacheWrite": 0,
+          "promptTokens": 12866,
+          "standardCostUsd": 0.028194800000000002,
+          "longContext": false,
+          "accountedCostUsd": 0.028194800000000002
+        },
+        {
+          "input": 3860,
+          "output": 4,
+          "cacheRead": 12800,
+          "cacheWrite": 0,
+          "promptTokens": 16660,
+          "standardCostUsd": 0.011583999999999999,
+          "longContext": false,
+          "accountedCostUsd": 0.011583999999999999
+        },
+        {
+          "input": 366,
+          "output": 457,
+          "cacheRead": 16640,
+          "cacheWrite": 0,
+          "promptTokens": 17006,
+          "standardCostUsd": 0.008466,
+          "longContext": false,
+          "accountedCostUsd": 0.008466
+        },
+        {
+          "input": 690,
+          "output": 103,
+          "cacheRead": 16896,
+          "cacheWrite": 0,
+          "promptTokens": 17586,
+          "standardCostUsd": 0.0070668,
+          "longContext": false,
+          "accountedCostUsd": 0.0070668
+        },
+        {
+          "input": 179,
+          "output": 5061,
+          "cacheRead": 17536,
+          "cacheWrite": 0,
+          "promptTokens": 17715,
+          "standardCostUsd": 0.0359848,
+          "longContext": false,
+          "accountedCostUsd": 0.0359848
+        },
+        {
+          "input": 5159,
+          "output": 21,
+          "cacheRead": 17664,
+          "cacheWrite": 0,
+          "promptTokens": 22823,
+          "standardCostUsd": 0.0157432,
+          "longContext": false,
+          "accountedCostUsd": 0.0157432
+        },
+        {
+          "input": 405,
+          "output": 425,
+          "cacheRead": 22784,
+          "cacheWrite": 0,
+          "promptTokens": 23189,
+          "standardCostUsd": 0.0101952,
+          "longContext": false,
+          "accountedCostUsd": 0.0101952
+        },
+        {
+          "input": 544,
+          "output": 12,
+          "cacheRead": 23168,
+          "cacheWrite": 0,
+          "promptTokens": 23712,
+          "standardCostUsd": 0.0081104,
+          "longContext": false,
+          "accountedCostUsd": 0.0081104
+        }
+      ],
+      "completedAt": "2026-07-23T23:22:12.206Z"
+    },
+    {
+      "registerId": "baroque-drama",
+      "startedAt": "2026-07-23T23:22:12.227Z",
+      "status": "incomplete",
+      "turns": [
+        {
+          "input": 11655,
+          "output": 882,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 11783,
+          "standardCostUsd": 0.028640399999999996,
+          "longContext": false,
+          "accountedCostUsd": 0.028640399999999996
+        },
+        {
+          "input": 1903,
+          "output": 829,
+          "cacheRead": 11776,
+          "cacheWrite": 0,
+          "promptTokens": 13679,
+          "standardCostUsd": 0.012312799999999999,
+          "longContext": false,
+          "accountedCostUsd": 0.012312799999999999
+        },
+        {
+          "input": 966,
+          "output": 4555,
+          "cacheRead": 13568,
+          "cacheWrite": 0,
+          "promptTokens": 14534,
+          "standardCostUsd": 0.0333324,
+          "longContext": false,
+          "accountedCostUsd": 0.0333324
+        },
+        {
+          "input": 4672,
+          "output": 4,
+          "cacheRead": 14464,
+          "cacheWrite": 0,
+          "promptTokens": 19136,
+          "standardCostUsd": 0.0137072,
+          "longContext": false,
+          "accountedCostUsd": 0.0137072
+        },
+        {
+          "input": 425,
+          "output": 6265,
+          "cacheRead": 19072,
+          "cacheWrite": 0,
+          "promptTokens": 19497,
+          "standardCostUsd": 0.044161599999999995,
+          "longContext": false,
+          "accountedCostUsd": 0.044161599999999995
+        },
+        {
+          "input": 6353,
+          "output": 4,
+          "cacheRead": 19456,
+          "cacheWrite": 0,
+          "promptTokens": 25809,
+          "standardCostUsd": 0.0185668,
+          "longContext": false,
+          "accountedCostUsd": 0.0185668
+        },
+        {
+          "input": 442,
+          "output": 6605,
+          "cacheRead": 25728,
+          "cacheWrite": 0,
+          "promptTokens": 26170,
+          "standardCostUsd": 0.0482324,
+          "longContext": false,
+          "accountedCostUsd": 0.0482324
+        },
+        {
+          "input": 6710,
+          "output": 15,
+          "cacheRead": 26112,
+          "cacheWrite": 0,
+          "promptTokens": 32822,
+          "standardCostUsd": 0.021343599999999997,
+          "longContext": false,
+          "accountedCostUsd": 0.021343599999999997
+        },
+        {
+          "input": 439,
+          "output": 360,
+          "cacheRead": 32768,
+          "cacheWrite": 0,
+          "promptTokens": 33207,
+          "standardCostUsd": 0.012868399999999999,
+          "longContext": false,
+          "accountedCostUsd": 0.012868399999999999
+        },
+        {
+          "input": 523,
+          "output": 12,
+          "cacheRead": 33152,
+          "cacheWrite": 0,
+          "promptTokens": 33675,
+          "standardCostUsd": 0.0110636,
+          "longContext": false,
+          "accountedCostUsd": 0.0110636
+        }
+      ],
+      "completedAt": "2026-07-23T23:27:03.079Z"
+    },
+    {
+      "registerId": "art-nouveau",
+      "startedAt": "2026-07-23T23:27:03.096Z",
+      "status": "accepted-for-intake",
+      "turns": [
+        {
+          "input": 11647,
+          "output": 953,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 11775,
+          "standardCostUsd": 0.0290504,
+          "longContext": false,
+          "accountedCostUsd": 0.0290504
+        },
+        {
+          "input": 1099,
+          "output": 5236,
+          "cacheRead": 11648,
+          "cacheWrite": 0,
+          "promptTokens": 12747,
+          "standardCostUsd": 0.0371084,
+          "longContext": false,
+          "accountedCostUsd": 0.0371084
+        },
+        {
+          "input": 5358,
+          "output": 4,
+          "cacheRead": 12672,
+          "cacheWrite": 0,
+          "promptTokens": 18030,
+          "standardCostUsd": 0.0145416,
+          "longContext": false,
+          "accountedCostUsd": 0.0145416
+        },
+        {
+          "input": 472,
+          "output": 398,
+          "cacheRead": 17920,
+          "cacheWrite": 0,
+          "promptTokens": 18392,
+          "standardCostUsd": 0.008708,
+          "longContext": false,
+          "accountedCostUsd": 0.008708
+        },
+        {
+          "input": 570,
+          "output": 80,
+          "cacheRead": 18304,
+          "cacheWrite": 0,
+          "promptTokens": 18874,
+          "standardCostUsd": 0.0071112,
+          "longContext": false,
+          "accountedCostUsd": 0.0071112
+        },
+        {
+          "input": 163,
+          "output": 5940,
+          "cacheRead": 18816,
+          "cacheWrite": 0,
+          "promptTokens": 18979,
+          "standardCostUsd": 0.041610799999999996,
+          "longContext": false,
+          "accountedCostUsd": 0.041610799999999996
+        },
+        {
+          "input": 6022,
+          "output": 4,
+          "cacheRead": 18944,
+          "cacheWrite": 0,
+          "promptTokens": 24966,
+          "standardCostUsd": 0.017751199999999998,
+          "longContext": false,
+          "accountedCostUsd": 0.017751199999999998
+        },
+        {
+          "input": 368,
+          "output": 382,
+          "cacheRead": 24960,
+          "cacheWrite": 0,
+          "promptTokens": 25328,
+          "standardCostUsd": 0.010516000000000001,
+          "longContext": false,
+          "accountedCostUsd": 0.010516000000000001
+        },
+        {
+          "input": 578,
+          "output": 4,
+          "cacheRead": 25216,
+          "cacheWrite": 0,
+          "promptTokens": 25794,
+          "standardCostUsd": 0.0087448,
+          "longContext": false,
+          "accountedCostUsd": 0.0087448
+        }
+      ],
+      "completedAt": "2026-07-23T23:30:26.845Z"
+    },
+    {
+      "registerId": "y2k",
+      "startedAt": "2026-07-23T23:30:26.854Z",
+      "status": "incomplete",
+      "turns": [
+        {
+          "input": 11674,
+          "output": 806,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 11802,
+          "standardCostUsd": 0.028222399999999998,
+          "longContext": false,
+          "accountedCostUsd": 0.028222399999999998
+        },
+        {
+          "input": 850,
+          "output": 5143,
+          "cacheRead": 11776,
+          "cacheWrite": 0,
+          "promptTokens": 12626,
+          "standardCostUsd": 0.0360908,
+          "longContext": false,
+          "accountedCostUsd": 0.0360908
+        },
+        {
+          "input": 5272,
+          "output": 4,
+          "cacheRead": 12544,
+          "cacheWrite": 0,
+          "promptTokens": 17816,
+          "standardCostUsd": 0.014331199999999999,
+          "longContext": false,
+          "accountedCostUsd": 0.014331199999999999
+        },
+        {
+          "input": 382,
+          "output": 59,
+          "cacheRead": 17792,
+          "cacheWrite": 0,
+          "promptTokens": 18174,
+          "standardCostUsd": 0.0064556,
+          "longContext": false,
+          "accountedCostUsd": 0.0064556
+        },
+        {
+          "input": 215,
+          "output": 6111,
+          "cacheRead": 18048,
+          "cacheWrite": 0,
+          "promptTokens": 18263,
+          "standardCostUsd": 0.042510400000000004,
+          "longContext": false,
+          "accountedCostUsd": 0.042510400000000004
+        },
+        {
+          "input": 6245,
+          "output": 4,
+          "cacheRead": 18176,
+          "cacheWrite": 0,
+          "promptTokens": 24421,
+          "standardCostUsd": 0.017966799999999998,
+          "longContext": false,
+          "accountedCostUsd": 0.017966799999999998
+        },
+        {
+          "input": 459,
+          "output": 318,
+          "cacheRead": 24320,
+          "cacheWrite": 0,
+          "promptTokens": 24779,
+          "standardCostUsd": 0.010121999999999999,
+          "longContext": false,
+          "accountedCostUsd": 0.010121999999999999
+        },
+        {
+          "input": 503,
+          "output": 12,
+          "cacheRead": 24704,
+          "cacheWrite": 0,
+          "promptTokens": 25207,
+          "standardCostUsd": 0.008489199999999999,
+          "longContext": false,
+          "accountedCostUsd": 0.008489199999999999
+        }
+      ],
+      "completedAt": "2026-07-23T23:33:44.008Z"
+    },
+    {
+      "registerId": "surreal-assemblage",
+      "startedAt": "2026-07-23T23:33:44.035Z",
+      "status": "accepted-for-intake",
+      "turns": [
+        {
+          "input": 11719,
+          "output": 768,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 11847,
+          "standardCostUsd": 0.028084400000000002,
+          "longContext": false,
+          "accountedCostUsd": 0.028084400000000002
+        },
+        {
+          "input": 862,
+          "output": 2992,
+          "cacheRead": 11776,
+          "cacheWrite": 0,
+          "promptTokens": 12638,
+          "standardCostUsd": 0.023208799999999998,
+          "longContext": false,
+          "accountedCostUsd": 0.023208799999999998
+        },
+        {
+          "input": 3133,
+          "output": 4,
+          "cacheRead": 12544,
+          "cacheWrite": 0,
+          "promptTokens": 15677,
+          "standardCostUsd": 0.0100532,
+          "longContext": false,
+          "accountedCostUsd": 0.0100532
+        },
+        {
+          "input": 413,
+          "output": 315,
+          "cacheRead": 15616,
+          "cacheWrite": 0,
+          "promptTokens": 16029,
+          "standardCostUsd": 0.007400799999999999,
+          "longContext": false,
+          "accountedCostUsd": 0.007400799999999999
+        },
+        {
+          "input": 509,
+          "output": 4009,
+          "cacheRead": 16000,
+          "cacheWrite": 0,
+          "promptTokens": 16509,
+          "standardCostUsd": 0.029872,
+          "longContext": false,
+          "accountedCostUsd": 0.029872
+        },
+        {
+          "input": 20437,
+          "output": 4,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 20565,
+          "standardCostUsd": 0.040936400000000005,
+          "longContext": false,
+          "accountedCostUsd": 0.040936400000000005
+        },
+        {
+          "input": 437,
+          "output": 275,
+          "cacheRead": 20480,
+          "cacheWrite": 0,
+          "promptTokens": 20917,
+          "standardCostUsd": 0.008668,
+          "longContext": false,
+          "accountedCostUsd": 0.008668
+        },
+        {
+          "input": 426,
+          "output": 14,
+          "cacheRead": 20864,
+          "cacheWrite": 0,
+          "promptTokens": 21290,
+          "standardCostUsd": 0.0071952,
+          "longContext": false,
+          "accountedCostUsd": 0.0071952
+        }
+      ],
+      "completedAt": "2026-07-23T23:36:47.365Z"
+    },
+    {
+      "registerId": "baroque-drama",
+      "startedAt": "2026-07-23T23:41:51.448Z",
+      "status": "accepted-for-intake",
+      "turns": [
+        {
+          "input": 7,
+          "output": 35,
+          "cacheRead": 11776,
+          "cacheWrite": 0,
+          "promptTokens": 11783,
+          "standardCostUsd": 0.0037568,
+          "longContext": false,
+          "accountedCostUsd": 0.0037568
+        },
+        {
+          "input": 117,
+          "output": 893,
+          "cacheRead": 11776,
+          "cacheWrite": 0,
+          "promptTokens": 11893,
+          "standardCostUsd": 0.009124799999999999,
+          "longContext": false,
+          "accountedCostUsd": 0.009124799999999999
+        },
+        {
+          "input": 1024,
+          "output": 4503,
+          "cacheRead": 11776,
+          "cacheWrite": 0,
+          "promptTokens": 12800,
+          "standardCostUsd": 0.032598800000000004,
+          "longContext": false,
+          "accountedCostUsd": 0.032598800000000004
+        },
+        {
+          "input": 4547,
+          "output": 4,
+          "cacheRead": 12800,
+          "cacheWrite": 0,
+          "promptTokens": 17347,
+          "standardCostUsd": 0.012957999999999999,
+          "longContext": false,
+          "accountedCostUsd": 0.012957999999999999
+        },
+        {
+          "input": 429,
+          "output": 6433,
+          "cacheRead": 17280,
+          "cacheWrite": 0,
+          "promptTokens": 17709,
+          "standardCostUsd": 0.04464,
+          "longContext": false,
+          "accountedCostUsd": 0.04464
+        },
+        {
+          "input": 6498,
+          "output": 342,
+          "cacheRead": 17664,
+          "cacheWrite": 0,
+          "promptTokens": 24162,
+          "standardCostUsd": 0.0203472,
+          "longContext": false,
+          "accountedCostUsd": 0.0203472
+        },
+        {
+          "input": 656,
+          "output": 5951,
+          "cacheRead": 24064,
+          "cacheWrite": 0,
+          "promptTokens": 24720,
+          "standardCostUsd": 0.044237200000000004,
+          "longContext": false,
+          "accountedCostUsd": 0.044237200000000004
+        },
+        {
+          "input": 6014,
+          "output": 4,
+          "cacheRead": 24704,
+          "cacheWrite": 0,
+          "promptTokens": 30718,
+          "standardCostUsd": 0.0194632,
+          "longContext": false,
+          "accountedCostUsd": 0.0194632
+        },
+        {
+          "input": 488,
+          "output": 270,
+          "cacheRead": 30592,
+          "cacheWrite": 0,
+          "promptTokens": 31080,
+          "standardCostUsd": 0.011773599999999999,
+          "longContext": false,
+          "accountedCostUsd": 0.011773599999999999
+        },
+        {
+          "input": 377,
+          "output": 352,
+          "cacheRead": 30976,
+          "cacheWrite": 0,
+          "promptTokens": 31353,
+          "standardCostUsd": 0.0121588,
+          "longContext": false,
+          "accountedCostUsd": 0.0121588
+        },
+        {
+          "input": 590,
+          "output": 19,
+          "cacheRead": 31232,
+          "cacheWrite": 0,
+          "promptTokens": 31822,
+          "standardCostUsd": 0.010663599999999999,
+          "longContext": false,
+          "accountedCostUsd": 0.010663599999999999
+        },
+        {
+          "input": 468,
+          "output": 337,
+          "cacheRead": 31744,
+          "cacheWrite": 0,
+          "promptTokens": 32212,
+          "standardCostUsd": 0.012481199999999998,
+          "longContext": false,
+          "accountedCostUsd": 0.012481199999999998
+        },
+        {
+          "input": 557,
+          "output": 52,
+          "cacheRead": 32128,
+          "cacheWrite": 0,
+          "promptTokens": 32685,
+          "standardCostUsd": 0.0110644,
+          "longContext": false,
+          "accountedCostUsd": 0.0110644
+        }
+      ],
+      "completedAt": "2026-07-23T23:47:08.998Z"
+    }
+  ],
+  "updatedAt": "2026-07-23T23:47:09.052Z"
+}

@@ -21,6 +21,7 @@ import type {
   Document,
   Ease,
   GradientStop,
+  GovernedRasterAsset,
   Group,
   Jitter,
   MaterialPreset,
@@ -35,6 +36,8 @@ import type {
   WarpSpec,
 } from './types'
 import type { WallpaperGroup } from '../coords/wallpaper'
+import { processField, type ProcessFieldKind, type ProcessFieldTone } from '../components/processFields'
+import { tornPaper } from '../components/tornPaper'
 
 // ─── tag ⇆ kind maps ──────────────────────────────────────────────────────────────
 const SHAPE_TAG: Record<Shape['kind'], string> = {
@@ -47,6 +50,7 @@ const SHAPE_TAG: Record<Shape['kind'], string> = {
   polyline: 'Polyline',
   polygon: 'Polygon',
   path: 'Path',
+  rasterFragment: 'RasterFragment',
   text: 'Text',
   outlineText: 'OutlineText',
   boolean: 'Boolean',
@@ -288,6 +292,26 @@ export function documentToXml(doc: Document): string {
     for (const [name, c] of Object.entries(doc.palette)) w.leaf('Color', { name, ...colorValueAttr(c) })
     w.close('Palette')
   }
+  if (doc.rasterAssets?.length) {
+    w.open('RasterAssets', {})
+    for (const asset of doc.rasterAssets) {
+      w.leaf('RasterAsset', {
+        id: asset.id,
+        mediaType: asset.mediaType,
+        dataBase64: asset.dataBase64,
+        width: String(asset.width),
+        height: String(asset.height),
+        sha256: asset.sha256,
+        description: asset.description,
+        license: asset.provenance.license,
+        sourceRef: asset.provenance.sourceRef,
+        attestedBy: asset.provenance.attestedBy,
+        ...(asset.provenance.creator ? { creator: asset.provenance.creator } : {}),
+        ...(asset.provenance.licenseId ? { licenseId: asset.provenance.licenseId } : {}),
+      })
+    }
+    w.close('RasterAssets')
+  }
   if (doc.defs?.length) {
     w.open('Defs', {})
     for (const d of doc.defs) emitDef(w, d)
@@ -523,6 +547,16 @@ function emitShape(w: Writer, s: Shape): void {
       emitAnimations(w, s.animate)
       w.close(tag)
       return
+    case 'rasterFragment':
+      return emitLeafShape(w, tag, {
+        assetId: s.assetId,
+        center: v2(s.center),
+        width: num(s.width),
+        height: num(s.height),
+        alt: s.alt,
+        ...(s.crop ? { crop: `${num(s.crop.x)} ${num(s.crop.y)} ${num(s.crop.width)} ${num(s.crop.height)}` } : {}),
+        ...base,
+      }, s)
     case 'boolean':
       w.open(tag, {
         op: s.op,
@@ -707,7 +741,14 @@ function parseAnimations(node: PoNode): Anim[] | undefined {
 }
 
 /** Parse an authoring-XML string into a validated Document. Throws on malformed XML or zod failure. */
-export function xmlToDocument(xml: string): Document {
+export interface XmlDocumentOptions {
+  /** Caller-approved assets injected out-of-band; these replace any embedded asset payload. */
+  rasterAssets?: readonly GovernedRasterAsset[]
+  /** Agent tools set this false so the model cannot invent data/license attestations. Default true for codec round-trips. */
+  allowEmbeddedRasterAssets?: boolean
+}
+
+export function xmlToDocument(xml: string, options: XmlDocumentOptions = {}): Document {
   const parser = new XMLParser({
     ignoreAttributes: false,
     attributeNamePrefix: '',
@@ -727,7 +768,11 @@ export function xmlToDocument(xml: string): Document {
   const docNode = tree.find((n) => tagOf(n) === 'Document')
   if (!docNode) throw new XmlError('missing root <Document> element')
 
-  const obj = parseDocument(docNode)
+  const obj = parseDocument(docNode) as Record<string, unknown>
+  if (options.allowEmbeddedRasterAssets === false && Array.isArray(obj.rasterAssets) && obj.rasterAssets.length > 0) {
+    throw new XmlError('embedded <RasterAssets> are not allowed on this authoring surface; reference a caller-approved asset id')
+  }
+  if (options.rasterAssets) obj.rasterAssets = options.rasterAssets.map((asset) => structuredClone(asset))
   const res = validateDocument(obj)
   if (!res.ok || !res.doc) throw new XmlError(`schema validation failed: ${res.error}`)
   return res.doc
@@ -755,6 +800,29 @@ function parseDocument(node: PoNode): unknown {
       if (ca.name) palette[ca.name] = parseColorValue(ca)
     }
     doc.palette = palette
+  }
+
+  const assetsNode = kids.find((n) => tagOf(n) === 'RasterAssets')
+  if (assetsNode) {
+    doc.rasterAssets = elementChildren(childrenOf(assetsNode), 'RasterAsset').map((item) => {
+      const value = attrsOf(item)
+      return {
+        id: value.id ?? '',
+        mediaType: value.mediaType ?? '',
+        dataBase64: value.dataBase64 ?? '',
+        width: Number(value.width),
+        height: Number(value.height),
+        sha256: value.sha256 ?? '',
+        description: value.description ?? '',
+        provenance: {
+          license: value.license ?? '',
+          sourceRef: value.sourceRef ?? '',
+          attestedBy: value.attestedBy ?? '',
+          ...(value.creator ? { creator: value.creator } : {}),
+          ...(value.licenseId ? { licenseId: value.licenseId } : {}),
+        },
+      }
+    })
   }
 
   const defsNode = kids.find((n) => tagOf(n) === 'Defs')
@@ -892,6 +960,60 @@ const splitIds = (s: string | undefined): string[] => (s ?? '').split(',').map((
 
 function parseShape(node: PoNode): Shape {
   const tag = tagOf(node)
+  if (tag === 'TornPaper') {
+    const at = attrsOf(node)
+    const base = applyBase(at)
+    try {
+      const lowered = tornPaper({
+        center: parseVec2(at.center),
+        width: Number(at.width),
+        height: Number(at.height),
+        ...(at.teethPerEdge != null ? { teethPerEdge: Number(at.teethPerEdge) } : {}),
+        ...(at.roughness != null ? { roughness: Number(at.roughness) } : {}),
+        ...(at.seed != null ? { seed: Number(at.seed) } : {}),
+        ...(at.id ? { id: at.id } : {}),
+      })
+      return { ...lowered, ...base, points: lowered.points }
+    } catch (error) {
+      throw new XmlError(`<TornPaper> ${error instanceof Error ? error.message : String(error)}`)
+    }
+  }
+  const processKind: ProcessFieldKind | undefined = tag === 'HalftoneField'
+    ? 'halftone'
+    : tag === 'StippleField'
+      ? 'stipple'
+      : tag === 'PixelGrid'
+        ? 'pixel'
+        : undefined
+  if (processKind) {
+    const at = attrsOf(node)
+    const base = applyBase(at)
+    const values = at.values == null
+      ? undefined
+      : at.values.split(/[\s,]+/).filter(Boolean).map(Number)
+    try {
+      const lowered = processField({
+        kind: processKind,
+        center: parseVec2(at.center),
+        width: Number(at.width),
+        height: Number(at.height),
+        columns: Number(at.columns),
+        rows: Number(at.rows),
+        ...(values ? { values } : {}),
+        ...(at.tone ? { tone: at.tone as ProcessFieldTone } : {}),
+        ...(at.angleDeg != null ? { angleDeg: Number(at.angleDeg) } : {}),
+        ...(at.minTone != null ? { minTone: Number(at.minTone) } : {}),
+        ...(at.maxTone != null ? { maxTone: Number(at.maxTone) } : {}),
+        ...(at.density != null ? { density: Number(at.density) } : {}),
+        ...(at.seed != null ? { seed: Number(at.seed) } : {}),
+        ...(at.maxDotsPerCell != null ? { maxDotsPerCell: Number(at.maxDotsPerCell) } : {}),
+        ...(at.id ? { id: at.id } : {}),
+      })
+      return { ...lowered, ...base, children: lowered.children }
+    } catch (error) {
+      throw new XmlError(`<${tag}> ${error instanceof Error ? error.message : String(error)}`)
+    }
+  }
   const kind = TAG_SHAPE[tag]
   if (!kind) throw new XmlError(`unknown shape <${tag}>`)
   const at = attrsOf(node)
@@ -928,6 +1050,20 @@ function parseShape(node: PoNode): Shape {
       return { kind, ...base, points: parsePoints(at.points) }
     case 'path':
       return { kind, ...base, commands: shapeChildren(node).map(parsePathCmd) }
+    case 'rasterFragment': {
+      const cropValues = at.crop?.trim().split(/[\s,]+/).map(Number)
+      if (cropValues && cropValues.length !== 4) throw new XmlError('<RasterFragment> crop needs exactly four values: x y width height')
+      return {
+        kind,
+        ...base,
+        assetId: at.assetId ?? '',
+        center: parseVec2(at.center),
+        width: Number(at.width),
+        height: Number(at.height),
+        alt: at.alt ?? '',
+        ...(cropValues ? { crop: { x: cropValues[0]!, y: cropValues[1]!, width: cropValues[2]!, height: cropValues[3]! } } : {}),
+      }
+    }
     case 'boolean':
       return {
         kind,

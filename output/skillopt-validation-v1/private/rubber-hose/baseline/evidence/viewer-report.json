@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-070b5d57b009621178e090e8e22b8a59",
+  "primarySubject": "a green-uniformed rubber-hose-style cartoon character (worker/attendant figure) wearing a small round cap",
+  "secondarySubjects": [
+    "a small orange-and-white rounded object or creature tucked under/against the character's hip",
+    "a post-mounted device: a pivoting bar with yellow and red triangular flags, above a small box with three colored dots and a side knob"
+  ],
+  "action": "the character extends one white-gloved hand to touch or operate the pivot point of the flag/lever mechanism on the post-mounted device, while the other arm presses an indistinct orange-and-white bundle against its own hip",
+  "relationships": [
+    {
+      "from": "character",
+      "to": "device",
+      "type": "touching/operating",
+      "confidence": 0.7,
+      "evidence": "the character's extended gloved hand is positioned directly at the pivot point of the flag arm, fingers overlapping the mechanism"
+    },
+    {
+      "from": "character",
+      "to": "orange bundle",
+      "type": "holding/carrying",
+      "confidence": 0.55,
+      "evidence": "the orange-and-white shape overlaps and is pinned against the character's torso/hip by the near arm, but no gripping hand is visible on it"
+    }
+  ],
+  "focalPoint": "the character's outstretched hand at the pivot of the flag/lever mechanism, center-right of the frame",
+  "silhouetteCoherence": 4,
+  "sceneCoherence": 3,
+  "recognizabilityConfidence": 0.5,
+  "visibleDefects": [
+    "the object held against the character's hip is ambiguous in identity (could read as a bundle, bag, or small animal) at both sizes",
+    "no visible hand or grip connects the character to the orange bundle, weakening the 'holding' reading",
+    "at thumbnail size the control box's colored dots and side knob lose legibility, reading as indistinct marks",
+    "the device's overall function (weathervane, signal switch, or gauge) is not clearly conveyed by its form alone"
+  ],
+  "oneSentenceReading": "A cheerful green-uniformed cartoon figure reaches to touch a post-mounted flag/lever device while an ambiguous orange bundle rests against its side."
+}
