@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-9747ece8d53536d57d8031ad3b70d218",
+  "planSha256": "f27f299b6a6a350b3402af2192d52e8455c604b8b72d60446c9a37b080215190",
+  "maxRepairAttempts": 2,
+  "preserveElementIds": [
+    "station",
+    "vane",
+    "courier",
+    "seed-pod",
+    "route",
+    "markers"
+  ],
+  "preserveRelationshipIds": [
+    "courier-holds-pod",
+    "courier-follows-route",
+    "markers-measure-route",
+    "vane-attached-station",
+    "route-to-station",
+    "courier-faces-station"
+  ],
+  "findings": [
+    "Required element \"vane\" is not independently recognizable at the required confidence.",
+    "Required element \"seed-pod\" is not independently recognizable at the required confidence."
+  ]
+}

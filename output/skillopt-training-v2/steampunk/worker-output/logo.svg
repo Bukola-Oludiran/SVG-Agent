@@ -1,0 +1,731 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect x="0" y="0" width="512" height="512" fill="#1a1814"/>
+  <defs>
+    <filter id="__mat_bevel_base-plinth" x="-20%" y="-20%" width="140%" height="140%">
+      <feOffset in="SourceAlpha" dx="0.0067" dy="-0.0096" result="o1"/>
+      <feComposite in="SourceAlpha" in2="o1" operator="out" result="darkEdge"/>
+      <feFlood flood-color="#5f5f5f" flood-opacity="0.38"/>
+      <feComposite in2="darkEdge" operator="in" result="dark"/>
+      <feOffset in="SourceAlpha" dx="-0.0067" dy="0.0096" result="o2"/>
+      <feComposite in="SourceAlpha" in2="o2" operator="out" result="lightEdge"/>
+      <feFlood flood-color="#adadad" flood-opacity="0.38"/>
+      <feComposite in2="lightEdge" operator="in" result="light"/>
+      <feMerge>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="dark"/>
+        <feMergeNode in="light"/>
+      </feMerge>
+    </filter>
+    <filter id="__mat_shadow_c_base-plinth" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0.0069" dy="0.0098" stdDeviation="0.003" flood-color="#000000"/>
+    </filter>
+    <filter id="__mat_shadow_base-plinth" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0.0232" dy="0.0331" stdDeviation="0.0062" flood-color="#000000"/>
+    </filter>
+    <filter id="__mat_bevel_station-body" x="-20%" y="-20%" width="140%" height="140%">
+      <feOffset in="SourceAlpha" dx="0.0067" dy="-0.0096" result="o1"/>
+      <feComposite in="SourceAlpha" in2="o1" operator="out" result="darkEdge"/>
+      <feFlood flood-color="#5f5f5f" flood-opacity="0.38"/>
+      <feComposite in2="darkEdge" operator="in" result="dark"/>
+      <feOffset in="SourceAlpha" dx="-0.0067" dy="0.0096" result="o2"/>
+      <feComposite in="SourceAlpha" in2="o2" operator="out" result="lightEdge"/>
+      <feFlood flood-color="#adadad" flood-opacity="0.38"/>
+      <feComposite in2="lightEdge" operator="in" result="light"/>
+      <feMerge>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="dark"/>
+        <feMergeNode in="light"/>
+      </feMerge>
+    </filter>
+    <filter id="__mat_shadow_c_station-body" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0.0069" dy="0.0098" stdDeviation="0.003" flood-color="#000000"/>
+    </filter>
+    <filter id="__mat_shadow_station-body" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0.0239" dy="0.0341" stdDeviation="0.0066" flood-color="#000000"/>
+    </filter>
+    <filter id="__mat_bevel_steam-pipe" x="-20%" y="-20%" width="140%" height="140%">
+      <feOffset in="SourceAlpha" dx="0.0067" dy="-0.0096" result="o1"/>
+      <feComposite in="SourceAlpha" in2="o1" operator="out" result="darkEdge"/>
+      <feFlood flood-color="#5f5f5f" flood-opacity="0.38"/>
+      <feComposite in2="darkEdge" operator="in" result="dark"/>
+      <feOffset in="SourceAlpha" dx="-0.0067" dy="0.0096" result="o2"/>
+      <feComposite in="SourceAlpha" in2="o2" operator="out" result="lightEdge"/>
+      <feFlood flood-color="#adadad" flood-opacity="0.38"/>
+      <feComposite in2="lightEdge" operator="in" result="light"/>
+      <feMerge>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="dark"/>
+        <feMergeNode in="light"/>
+      </feMerge>
+    </filter>
+    <filter id="__mat_shadow_c_steam-pipe" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0.0069" dy="0.0098" stdDeviation="0.003" flood-color="#000000"/>
+    </filter>
+    <filter id="__mat_shadow_steam-pipe" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0.0241" dy="0.0344" stdDeviation="0.0068" flood-color="#000000"/>
+    </filter>
+    <filter id="__mat_bevel_drive-gear" x="-20%" y="-20%" width="140%" height="140%">
+      <feOffset in="SourceAlpha" dx="0.0067" dy="-0.0096" result="o1"/>
+      <feComposite in="SourceAlpha" in2="o1" operator="out" result="darkEdge"/>
+      <feFlood flood-color="#5f5f5f" flood-opacity="0.38"/>
+      <feComposite in2="darkEdge" operator="in" result="dark"/>
+      <feOffset in="SourceAlpha" dx="-0.0067" dy="0.0096" result="o2"/>
+      <feComposite in="SourceAlpha" in2="o2" operator="out" result="lightEdge"/>
+      <feFlood flood-color="#adadad" flood-opacity="0.38"/>
+      <feComposite in2="lightEdge" operator="in" result="light"/>
+      <feMerge>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="dark"/>
+        <feMergeNode in="light"/>
+      </feMerge>
+    </filter>
+    <filter id="__mat_shadow_c_drive-gear" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0.0069" dy="0.0098" stdDeviation="0.003" flood-color="#000000"/>
+    </filter>
+    <filter id="__mat_shadow_drive-gear" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0.0244" dy="0.0349" stdDeviation="0.007" flood-color="#000000"/>
+    </filter>
+    <linearGradient id="__mat_fill_seed-chamber" gradientUnits="objectBoundingBox" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#c0c0c0" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#767676" stop-opacity="0.2"/>
+    </linearGradient>
+    <filter id="__mat_shadow_c_seed-chamber" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0.0069" dy="0.0098" stdDeviation="0.003" flood-color="#000000"/>
+    </filter>
+    <filter id="__mat_shadow_seed-chamber" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0.0249" dy="0.0356" stdDeviation="0.0074" flood-color="#000000"/>
+    </filter>
+    <filter id="__mat_bevel_readouts" x="-20%" y="-20%" width="140%" height="140%">
+      <feOffset in="SourceAlpha" dx="0.0067" dy="-0.0096" result="o1"/>
+      <feComposite in="SourceAlpha" in2="o1" operator="out" result="darkEdge"/>
+      <feFlood flood-color="#5f5f5f" flood-opacity="0.38"/>
+      <feComposite in2="darkEdge" operator="in" result="dark"/>
+      <feOffset in="SourceAlpha" dx="-0.0067" dy="0.0096" result="o2"/>
+      <feComposite in="SourceAlpha" in2="o2" operator="out" result="lightEdge"/>
+      <feFlood flood-color="#adadad" flood-opacity="0.38"/>
+      <feComposite in2="lightEdge" operator="in" result="light"/>
+      <feMerge>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="dark"/>
+        <feMergeNode in="light"/>
+      </feMerge>
+    </filter>
+    <filter id="__mat_shadow_c_readouts" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0.0069" dy="0.0098" stdDeviation="0.003" flood-color="#000000"/>
+    </filter>
+    <filter id="__mat_shadow_readouts" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0.0247" dy="0.0352" stdDeviation="0.0072" flood-color="#000000"/>
+    </filter>
+    <filter id="__mat_bevel_vane" x="-20%" y="-20%" width="140%" height="140%">
+      <feOffset in="SourceAlpha" dx="0.0067" dy="-0.0096" result="o1"/>
+      <feComposite in="SourceAlpha" in2="o1" operator="out" result="darkEdge"/>
+      <feFlood flood-color="#5f5f5f" flood-opacity="0.38"/>
+      <feComposite in2="darkEdge" operator="in" result="dark"/>
+      <feOffset in="SourceAlpha" dx="-0.0067" dy="0.0096" result="o2"/>
+      <feComposite in="SourceAlpha" in2="o2" operator="out" result="lightEdge"/>
+      <feFlood flood-color="#adadad" flood-opacity="0.38"/>
+      <feComposite in2="lightEdge" operator="in" result="light"/>
+      <feMerge>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="dark"/>
+        <feMergeNode in="light"/>
+      </feMerge>
+    </filter>
+    <filter id="__mat_shadow_c_vane" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0.0069" dy="0.0098" stdDeviation="0.003" flood-color="#000000"/>
+    </filter>
+    <filter id="__mat_shadow_vane" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0.0251" dy="0.0359" stdDeviation="0.0075" flood-color="#000000"/>
+    </filter>
+    <radialGradient id="__mat_fill_leather-strap" gradientUnits="objectBoundingBox" cx="0.5" cy="0.4" r="0.7">
+      <stop offset="0" stop-color="#9a9a9a"/>
+      <stop offset="1" stop-color="#5a5a5a"/>
+    </radialGradient>
+    <filter id="__mat_bevel_leather-strap" x="-20%" y="-20%" width="140%" height="140%">
+      <feOffset in="SourceAlpha" dx="0.0067" dy="-0.0096" result="o1"/>
+      <feComposite in="SourceAlpha" in2="o1" operator="out" result="darkEdge"/>
+      <feFlood flood-color="#5f5f5f" flood-opacity="0.428"/>
+      <feComposite in2="darkEdge" operator="in" result="dark"/>
+      <feOffset in="SourceAlpha" dx="-0.0067" dy="0.0096" result="o2"/>
+      <feComposite in="SourceAlpha" in2="o2" operator="out" result="lightEdge"/>
+      <feFlood flood-color="#adadad" flood-opacity="0.428"/>
+      <feComposite in2="lightEdge" operator="in" result="light"/>
+      <feMerge>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="dark"/>
+        <feMergeNode in="light"/>
+      </feMerge>
+    </filter>
+    <filter id="__mat_shadow_c_leather-strap" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0.0069" dy="0.0098" stdDeviation="0.003" flood-color="#000000"/>
+    </filter>
+    <filter id="__mat_shadow_leather-strap" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0.0248" dy="0.0354" stdDeviation="0.0073" flood-color="#000000"/>
+    </filter>
+    <filter id="__mat_shadow_c_paper-label" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0.0069" dy="0.0098" stdDeviation="0.003" flood-color="#000000"/>
+    </filter>
+    <clipPath id="__conic_clip_base-plinth" clipPathUnits="userSpaceOnUse">
+      <rect x="-0.59" y="-0.82" width="1.18" height="0.16" rx="0.035"/>
+      <rect x="-0.49" y="-0.675" width="0.98" height="0.07" rx="0.02"/>
+      <rect x="-0.53" y="-0.875" width="0.18" height="0.07" rx="0.018"/>
+      <rect x="0.35" y="-0.875" width="0.18" height="0.07" rx="0.018"/>
+      <circle cx="-0.44" cy="-0.8" r="0.03"/>
+      <circle cx="0.44" cy="-0.8" r="0.03"/>
+      <ellipse cx="-0.3" cy="-0.62" rx="0.1" ry="0.04"/>
+      <rect x="-0.45" y="-0.67" width="0.9" height="0.09" rx="0.025"/>
+    </clipPath>
+    <clipPath id="__conic_clip_station-body" clipPathUnits="userSpaceOnUse">
+      <rect x="-0.46" y="-0.59" width="0.96" height="0.98" rx="0.055"/>
+      <rect x="-0.48" y="-0.55" width="0.12" height="0.9" rx="0.03"/>
+      <rect x="0.41" y="-0.55" width="0.1" height="0.9" rx="0.03"/>
+      <rect x="-0.32" y="0.36" width="0.28" height="0.18" rx="0.04"/>
+      <circle cx="-0.18" cy="0.55" r="0.08"/>
+      <rect x="-0.4" y="-0.36" width="0.4" height="0.48" rx="0.035"/>
+      <rect x="-0.38" y="-0.34" width="0.36" height="0.44" rx="0.028"/>
+      <rect x="0" y="-0.49" width="0.48" height="0.62" rx="0.04"/>
+      <circle cx="-0.42" cy="0.28" r="0.025"/>
+      <circle cx="-0.42" cy="0.05" r="0.025"/>
+      <circle cx="-0.42" cy="-0.2" r="0.025"/>
+      <circle cx="-0.42" cy="-0.42" r="0.025"/>
+      <circle cx="0.46" cy="0.28" r="0.025"/>
+      <circle cx="0.46" cy="0.05" r="0.025"/>
+      <circle cx="0.46" cy="-0.2" r="0.025"/>
+      <circle cx="0.46" cy="-0.42" r="0.025"/>
+      <circle cx="-0.5" cy="0.12" r="0.042"/>
+      <circle cx="0.52" cy="0.12" r="0.042"/>
+      <circle cx="-0.5" cy="0.12" r="0.018"/>
+      <circle cx="0.52" cy="0.12" r="0.018"/>
+      <circle cx="-0.02" cy="-0.24" r="0.058"/>
+      <rect x="-0.41" y="-0.37" width="0.42" height="0.5" rx="0.038"/>
+    </clipPath>
+    <clipPath id="__conic_clip_steam-pipe" clipPathUnits="userSpaceOnUse">
+      <ellipse cx="-0.3" cy="-0.55" rx="0.095" ry="0.075"/>
+      <circle cx="-0.3" cy="-0.52" r="0.028"/>
+      <circle cx="-0.3" cy="-0.52" r="0.012"/>
+      <rect x="-0.3325" y="-0.51" width="0.065" height="0.26" rx="0.028"/>
+      <circle cx="-0.3" cy="-0.24" r="0.05"/>
+      <rect x="-0.29" y="-0.2675" width="0.26" height="0.055" rx="0.022"/>
+      <circle cx="-0.02" cy="-0.24" r="0.042"/>
+      <circle cx="-0.02" cy="-0.24" r="0.022"/>
+      <rect x="-0.34" y="-0.45" width="0.08" height="0.02" rx="0.005"/>
+      <rect x="-0.34" y="-0.33" width="0.08" height="0.02" rx="0.005"/>
+      <circle cx="-0.02" cy="-0.24" r="0.052"/>
+    </clipPath>
+    <clipPath id="__conic_clip_drive-gear" clipPathUnits="userSpaceOnUse">
+      <circle cx="-0.2" cy="-0.08" r="0.155"/>
+      <g>
+        <rect x="-0.224" y="0.065" width="0.048" height="0.06" rx="0.006"/>
+        <g transform="matrix(0.866 0.5 -0.5 0.866 -0.0668 0.0893)">
+          <rect x="-0.224" y="0.065" width="0.048" height="0.06" rx="0.006"/>
+        </g>
+        <g transform="matrix(0.5 0.866 -0.866 0.5 -0.1693 0.1332)">
+          <rect x="-0.224" y="0.065" width="0.048" height="0.06" rx="0.006"/>
+        </g>
+        <g transform="matrix(0 1 -1 0 -0.28 0.12)">
+          <rect x="-0.224" y="0.065" width="0.048" height="0.06" rx="0.006"/>
+        </g>
+        <g transform="matrix(-0.5 0.866 -0.866 -0.5 -0.3693 0.0532)">
+          <rect x="-0.224" y="0.065" width="0.048" height="0.06" rx="0.006"/>
+        </g>
+        <g transform="matrix(-0.866 0.5 -0.5 -0.866 -0.4132 -0.0493)">
+          <rect x="-0.224" y="0.065" width="0.048" height="0.06" rx="0.006"/>
+        </g>
+        <g transform="matrix(-1 0 0 -1 -0.4 -0.16)">
+          <rect x="-0.224" y="0.065" width="0.048" height="0.06" rx="0.006"/>
+        </g>
+        <g transform="matrix(-0.866 -0.5 0.5 -0.866 -0.3332 -0.2493)">
+          <rect x="-0.224" y="0.065" width="0.048" height="0.06" rx="0.006"/>
+        </g>
+        <g transform="matrix(-0.5 -0.866 0.866 -0.5 -0.2307 -0.2932)">
+          <rect x="-0.224" y="0.065" width="0.048" height="0.06" rx="0.006"/>
+        </g>
+        <g transform="matrix(0 -1 1 0 -0.12 -0.28)">
+          <rect x="-0.224" y="0.065" width="0.048" height="0.06" rx="0.006"/>
+        </g>
+        <g transform="matrix(0.5 -0.866 0.866 0.5 -0.0307 -0.2132)">
+          <rect x="-0.224" y="0.065" width="0.048" height="0.06" rx="0.006"/>
+        </g>
+        <g transform="matrix(0.866 -0.5 0.5 0.866 0.0132 -0.1107)">
+          <rect x="-0.224" y="0.065" width="0.048" height="0.06" rx="0.006"/>
+        </g>
+      </g>
+      <circle cx="-0.2" cy="-0.08" r="0.07"/>
+      <circle cx="-0.2" cy="-0.08" r="0.035"/>
+      <circle cx="-0.2" cy="-0.08" r="0.014"/>
+      <circle cx="-0.18" cy="0.18" r="0.065"/>
+      <g>
+        <rect x="-0.196" y="0.231" width="0.032" height="0.038" rx="0.004"/>
+        <g transform="matrix(0.7071 0.7071 -0.7071 0.7071 0.0746 0.18)">
+          <rect x="-0.196" y="0.231" width="0.032" height="0.038" rx="0.004"/>
+        </g>
+        <g transform="matrix(0 1 -1 0 0 0.36)">
+          <rect x="-0.196" y="0.231" width="0.032" height="0.038" rx="0.004"/>
+        </g>
+        <g transform="matrix(-0.7071 0.7071 -0.7071 -0.7071 -0.18 0.4346)">
+          <rect x="-0.196" y="0.231" width="0.032" height="0.038" rx="0.004"/>
+        </g>
+        <g transform="matrix(-1 0 0 -1 -0.36 0.36)">
+          <rect x="-0.196" y="0.231" width="0.032" height="0.038" rx="0.004"/>
+        </g>
+        <g transform="matrix(-0.7071 -0.7071 0.7071 -0.7071 -0.4346 0.18)">
+          <rect x="-0.196" y="0.231" width="0.032" height="0.038" rx="0.004"/>
+        </g>
+        <g transform="matrix(0 -1 1 0 -0.36 0)">
+          <rect x="-0.196" y="0.231" width="0.032" height="0.038" rx="0.004"/>
+        </g>
+        <g transform="matrix(0.7071 -0.7071 0.7071 0.7071 -0.18 -0.0746)">
+          <rect x="-0.196" y="0.231" width="0.032" height="0.038" rx="0.004"/>
+        </g>
+      </g>
+      <circle cx="-0.18" cy="0.18" r="0.028"/>
+      <circle cx="-0.18" cy="0.18" r="0.012"/>
+      <rect x="-0.2" y="0.24" width="0.04" height="0.28" rx="0.012"/>
+      <rect x="-0.215" y="0.2625" width="0.07" height="0.035" rx="0.008"/>
+      <rect x="-0.2075" y="0.173" width="0.055" height="0.014" rx="0.004"/>
+      <rect x="-0.2175" y="0.035" width="0.055" height="0.13" rx="0.02"/>
+      <circle cx="-0.19" cy="0.06" r="0.014"/>
+      <circle cx="-0.19" cy="0.14" r="0.012"/>
+    </clipPath>
+    <clipPath id="__conic_clip_readouts" clipPathUnits="userSpaceOnUse">
+      <circle cx="0.08" cy="-0.18" r="0.115"/>
+      <circle cx="0.08" cy="-0.18" r="0.095"/>
+      <circle cx="0.08" cy="-0.18" r="0.085"/>
+      <line x1="0.08" y1="-0.105" x2="0.08" y2="-0.09"/>
+      <line x1="0.145" y1="-0.18" x2="0.16" y2="-0.18"/>
+      <line x1="0.08" y1="-0.255" x2="0.08" y2="-0.27"/>
+      <line x1="0.015" y1="-0.18" x2="0" y2="-0.18"/>
+      <line x1="0.125" y1="-0.13" x2="0.135" y2="-0.12"/>
+      <line x1="0.125" y1="-0.23" x2="0.135" y2="-0.24"/>
+      <line x1="0.08" y1="-0.18" x2="0.08" y2="-0.115"/>
+      <circle cx="0.08" cy="-0.18" r="0.016"/>
+      <circle cx="0.08" cy="-0.18" r="0.007"/>
+      <circle cx="0.34" cy="-0.18" r="0.115"/>
+      <circle cx="0.34" cy="-0.18" r="0.095"/>
+      <circle cx="0.34" cy="-0.18" r="0.085"/>
+      <line x1="0.34" y1="-0.105" x2="0.34" y2="-0.09"/>
+      <line x1="0.405" y1="-0.18" x2="0.42" y2="-0.18"/>
+      <line x1="0.34" y1="-0.255" x2="0.34" y2="-0.27"/>
+      <line x1="0.275" y1="-0.18" x2="0.26" y2="-0.18"/>
+      <line x1="0.385" y1="-0.13" x2="0.395" y2="-0.12"/>
+      <line x1="0.34" y1="-0.18" x2="0.395" y2="-0.135"/>
+      <circle cx="0.34" cy="-0.18" r="0.016"/>
+      <circle cx="0.34" cy="-0.18" r="0.007"/>
+      <circle cx="0.21" cy="-0.42" r="0.1"/>
+      <circle cx="0.21" cy="-0.42" r="0.082"/>
+      <circle cx="0.21" cy="-0.42" r="0.072"/>
+      <line x1="0.21" y1="-0.355" x2="0.21" y2="-0.342"/>
+      <line x1="0.27" y1="-0.42" x2="0.283" y2="-0.42"/>
+      <line x1="0.21" y1="-0.485" x2="0.21" y2="-0.498"/>
+      <line x1="0.15" y1="-0.42" x2="0.137" y2="-0.42"/>
+      <line x1="0.21" y1="-0.42" x2="0.165" y2="-0.375"/>
+      <circle cx="0.21" cy="-0.42" r="0.014"/>
+      <circle cx="0.21" cy="-0.42" r="0.006"/>
+      <circle cx="0.08" cy="-0.11" r="0.014"/>
+      <circle cx="0.34" cy="-0.11" r="0.014"/>
+    </clipPath>
+    <clipPath id="__conic_clip_vane" clipPathUnits="userSpaceOnUse">
+      <rect x="-0.211" y="0.49" width="0.062" height="0.05" rx="0.014"/>
+      <rect x="-0.199" y="0.51" width="0.038" height="0.22" rx="0.01"/>
+      <circle cx="-0.18" cy="0.55" r="0.055"/>
+      <circle cx="-0.18" cy="0.55" r="0.028"/>
+      <circle cx="-0.18" cy="0.74" r="0.05"/>
+      <circle cx="-0.18" cy="0.74" r="0.022"/>
+      <polygon points="-0.18,0.74 0.18,0.7 -0.18,0.66"/>
+      <circle cx="0.18" cy="0.7" r="0.028"/>
+      <polygon points="-0.18,0.74 -0.48,0.84 -0.48,0.64"/>
+      <line x1="-0.48" y1="0.74" x2="-0.18" y2="0.74"/>
+      <line x1="-0.4" y1="0.8" x2="-0.4" y2="0.68"/>
+      <line x1="-0.2" y1="0.735" x2="-0.46" y2="0.8"/>
+      <line x1="-0.1" y1="0.715" x2="0.1" y2="0.705"/>
+    </clipPath>
+  </defs>
+  <g transform="matrix(256 0 0 -256 256 256)">
+    <g filter="url(#__mat_shadow_base-plinth)">
+      <g filter="url(#__mat_shadow_c_base-plinth)">
+        <g filter="url(#__mat_bevel_base-plinth)">
+          <g id="base-plinth">
+            <path d="M -0.037 -0.738 L 0.627 -0.738 L 0.621 -0.651 Z" fill="#aaaaaa" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L 0.621 -0.651 L 0.604 -0.566 Z" fill="#a4a4a4" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L 0.604 -0.566 L 0.577 -0.484 Z" fill="#9f9f9f" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L 0.577 -0.484 L 0.538 -0.406 Z" fill="#999999" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L 0.538 -0.406 L 0.49 -0.334 Z" fill="#949494" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L 0.49 -0.334 L 0.432 -0.268 Z" fill="#8e8e8e" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L 0.432 -0.268 L 0.367 -0.211 Z" fill="#898989" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L 0.367 -0.211 L 0.295 -0.163 Z" fill="#838383" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L 0.295 -0.163 L 0.217 -0.124 Z" fill="#7e7e7e" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L 0.217 -0.124 L 0.135 -0.096 Z" fill="#787878" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L 0.135 -0.096 L 0.049 -0.079 Z" fill="#737373" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L 0.049 -0.079 L -0.037 -0.074 Z" fill="#6e6e6e" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L -0.037 -0.074 L -0.124 -0.079 Z" fill="#6e6e6e" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L -0.124 -0.079 L -0.21 -0.096 Z" fill="#737373" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L -0.21 -0.096 L -0.292 -0.124 Z" fill="#787878" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L -0.292 -0.124 L -0.37 -0.163 Z" fill="#7e7e7e" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L -0.37 -0.163 L -0.442 -0.211 Z" fill="#838383" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L -0.442 -0.211 L -0.507 -0.268 Z" fill="#898989" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L -0.507 -0.268 L -0.565 -0.334 Z" fill="#8e8e8e" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L -0.565 -0.334 L -0.613 -0.406 Z" fill="#949494" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L -0.613 -0.406 L -0.652 -0.484 Z" fill="#999999" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L -0.652 -0.484 L -0.679 -0.566 Z" fill="#9f9f9f" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L -0.679 -0.566 L -0.696 -0.651 Z" fill="#a4a4a4" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L -0.696 -0.651 L -0.702 -0.738 Z" fill="#aaaaaa" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L -0.702 -0.738 L -0.696 -0.825 Z" fill="#aaaaaa" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L -0.696 -0.825 L -0.679 -0.91 Z" fill="#a4a4a4" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L -0.679 -0.91 L -0.652 -0.992 Z" fill="#9f9f9f" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L -0.652 -0.992 L -0.613 -1.07 Z" fill="#999999" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L -0.613 -1.07 L -0.565 -1.143 Z" fill="#949494" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L -0.565 -1.143 L -0.507 -1.208 Z" fill="#8e8e8e" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L -0.507 -1.208 L -0.442 -1.265 Z" fill="#898989" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L -0.442 -1.265 L -0.37 -1.314 Z" fill="#838383" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L -0.37 -1.314 L -0.292 -1.352 Z" fill="#7e7e7e" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L -0.292 -1.352 L -0.21 -1.38 Z" fill="#787878" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L -0.21 -1.38 L -0.124 -1.397 Z" fill="#737373" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L -0.124 -1.397 L -0.038 -1.403 Z" fill="#6e6e6e" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L -0.038 -1.403 L 0.049 -1.397 Z" fill="#6e6e6e" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L 0.049 -1.397 L 0.135 -1.38 Z" fill="#737373" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L 0.135 -1.38 L 0.217 -1.352 Z" fill="#787878" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L 0.217 -1.352 L 0.295 -1.314 Z" fill="#7e7e7e" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L 0.295 -1.314 L 0.367 -1.265 Z" fill="#838383" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L 0.367 -1.265 L 0.432 -1.208 Z" fill="#898989" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L 0.432 -1.208 L 0.49 -1.143 Z" fill="#8e8e8e" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L 0.49 -1.143 L 0.538 -1.07 Z" fill="#949494" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L 0.538 -1.07 L 0.577 -0.992 Z" fill="#999999" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L 0.577 -0.992 L 0.604 -0.91 Z" fill="#9f9f9f" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L 0.604 -0.91 L 0.621 -0.825 Z" fill="#a4a4a4" clip-path="url(#__conic_clip_base-plinth)"/>
+            <path d="M -0.037 -0.738 L 0.621 -0.825 L 0.627 -0.738 Z" fill="#aaaaaa" clip-path="url(#__conic_clip_base-plinth)"/>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g filter="url(#__mat_shadow_station-body)">
+      <g filter="url(#__mat_shadow_c_station-body)">
+        <g filter="url(#__mat_bevel_station-body)">
+          <g id="station-body">
+            <path d="M -0.022 -0.008 L 0.969 -0.008 L 0.96 0.121 Z" fill="#aaaaaa" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L 0.96 0.121 L 0.935 0.248 Z" fill="#a4a4a4" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L 0.935 0.248 L 0.893 0.371 Z" fill="#9f9f9f" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L 0.893 0.371 L 0.836 0.487 Z" fill="#999999" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L 0.836 0.487 L 0.764 0.595 Z" fill="#949494" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L 0.764 0.595 L 0.679 0.692 Z" fill="#8e8e8e" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L 0.679 0.692 L 0.581 0.778 Z" fill="#898989" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L 0.581 0.778 L 0.473 0.85 Z" fill="#838383" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L 0.473 0.85 L 0.357 0.907 Z" fill="#7e7e7e" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L 0.357 0.907 L 0.235 0.948 Z" fill="#787878" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L 0.235 0.948 L 0.107 0.974 Z" fill="#737373" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L 0.107 0.974 L -0.022 0.982 Z" fill="#6e6e6e" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L -0.022 0.982 L -0.151 0.974 Z" fill="#6e6e6e" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L -0.151 0.974 L -0.278 0.948 Z" fill="#737373" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L -0.278 0.948 L -0.401 0.907 Z" fill="#787878" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L -0.401 0.907 L -0.517 0.85 Z" fill="#7e7e7e" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L -0.517 0.85 L -0.625 0.778 Z" fill="#838383" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L -0.625 0.778 L -0.722 0.692 Z" fill="#898989" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L -0.722 0.692 L -0.808 0.595 Z" fill="#8e8e8e" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L -0.808 0.595 L -0.88 0.487 Z" fill="#949494" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L -0.88 0.487 L -0.937 0.371 Z" fill="#999999" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L -0.937 0.371 L -0.978 0.248 Z" fill="#9f9f9f" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L -0.978 0.248 L -1.004 0.121 Z" fill="#a4a4a4" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L -1.004 0.121 L -1.012 -0.008 Z" fill="#aaaaaa" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L -1.012 -0.008 L -1.004 -0.137 Z" fill="#aaaaaa" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L -1.004 -0.137 L -0.978 -0.265 Z" fill="#a4a4a4" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L -0.978 -0.265 L -0.937 -0.387 Z" fill="#9f9f9f" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L -0.937 -0.387 L -0.88 -0.503 Z" fill="#999999" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L -0.88 -0.503 L -0.808 -0.611 Z" fill="#949494" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L -0.808 -0.611 L -0.722 -0.709 Z" fill="#8e8e8e" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L -0.722 -0.709 L -0.625 -0.794 Z" fill="#898989" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L -0.625 -0.794 L -0.517 -0.866 Z" fill="#838383" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L -0.517 -0.866 L -0.401 -0.923 Z" fill="#7e7e7e" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L -0.401 -0.923 L -0.278 -0.965 Z" fill="#787878" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L -0.278 -0.965 L -0.151 -0.99 Z" fill="#737373" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L -0.151 -0.99 L -0.022 -0.999 Z" fill="#6e6e6e" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L -0.022 -0.999 L 0.107 -0.99 Z" fill="#6e6e6e" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L 0.107 -0.99 L 0.235 -0.965 Z" fill="#737373" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L 0.235 -0.965 L 0.357 -0.923 Z" fill="#787878" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L 0.357 -0.923 L 0.473 -0.866 Z" fill="#7e7e7e" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L 0.473 -0.866 L 0.581 -0.794 Z" fill="#838383" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L 0.581 -0.794 L 0.679 -0.709 Z" fill="#898989" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L 0.679 -0.709 L 0.764 -0.611 Z" fill="#8e8e8e" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L 0.764 -0.611 L 0.836 -0.503 Z" fill="#949494" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L 0.836 -0.503 L 0.893 -0.387 Z" fill="#999999" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L 0.893 -0.387 L 0.935 -0.265 Z" fill="#9f9f9f" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L 0.935 -0.265 L 0.96 -0.137 Z" fill="#a4a4a4" clip-path="url(#__conic_clip_station-body)"/>
+            <path d="M -0.022 -0.008 L 0.96 -0.137 L 0.969 -0.008 Z" fill="#aaaaaa" clip-path="url(#__conic_clip_station-body)"/>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g filter="url(#__mat_shadow_steam-pipe)">
+      <g filter="url(#__mat_shadow_c_steam-pipe)">
+        <g filter="url(#__mat_bevel_steam-pipe)">
+          <g id="steam-pipe">
+            <path d="M -0.211 -0.357 L 0.112 -0.357 L 0.109 -0.315 Z" fill="#aaaaaa" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L 0.109 -0.315 L 0.101 -0.274 Z" fill="#a4a4a4" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L 0.101 -0.274 L 0.087 -0.234 Z" fill="#9f9f9f" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L 0.087 -0.234 L 0.069 -0.196 Z" fill="#999999" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L 0.069 -0.196 L 0.045 -0.161 Z" fill="#949494" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L 0.045 -0.161 L 0.017 -0.129 Z" fill="#8e8e8e" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L 0.017 -0.129 L -0.014 -0.101 Z" fill="#898989" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L -0.014 -0.101 L -0.05 -0.078 Z" fill="#838383" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L -0.05 -0.078 L -0.087 -0.059 Z" fill="#7e7e7e" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L -0.087 -0.059 L -0.127 -0.046 Z" fill="#787878" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L -0.127 -0.046 L -0.169 -0.037 Z" fill="#737373" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L -0.169 -0.037 L -0.211 -0.035 Z" fill="#6e6e6e" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L -0.211 -0.035 L -0.253 -0.037 Z" fill="#6e6e6e" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L -0.253 -0.037 L -0.294 -0.046 Z" fill="#737373" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L -0.294 -0.046 L -0.334 -0.059 Z" fill="#787878" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L -0.334 -0.059 L -0.372 -0.078 Z" fill="#7e7e7e" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L -0.372 -0.078 L -0.407 -0.101 Z" fill="#838383" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L -0.407 -0.101 L -0.439 -0.129 Z" fill="#898989" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L -0.439 -0.129 L -0.467 -0.161 Z" fill="#8e8e8e" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L -0.467 -0.161 L -0.49 -0.196 Z" fill="#949494" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L -0.49 -0.196 L -0.509 -0.234 Z" fill="#999999" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L -0.509 -0.234 L -0.523 -0.274 Z" fill="#9f9f9f" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L -0.523 -0.274 L -0.531 -0.315 Z" fill="#a4a4a4" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L -0.531 -0.315 L -0.534 -0.357 Z" fill="#aaaaaa" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L -0.534 -0.357 L -0.531 -0.399 Z" fill="#aaaaaa" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L -0.531 -0.399 L -0.523 -0.441 Z" fill="#a4a4a4" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L -0.523 -0.441 L -0.509 -0.481 Z" fill="#9f9f9f" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L -0.509 -0.481 L -0.49 -0.519 Z" fill="#999999" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L -0.49 -0.519 L -0.467 -0.554 Z" fill="#949494" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L -0.467 -0.554 L -0.439 -0.585 Z" fill="#8e8e8e" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L -0.439 -0.585 L -0.407 -0.613 Z" fill="#898989" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L -0.407 -0.613 L -0.372 -0.637 Z" fill="#838383" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L -0.372 -0.637 L -0.334 -0.655 Z" fill="#7e7e7e" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L -0.334 -0.655 L -0.294 -0.669 Z" fill="#787878" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L -0.294 -0.669 L -0.253 -0.677 Z" fill="#737373" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L -0.253 -0.677 L -0.211 -0.68 Z" fill="#6e6e6e" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L -0.211 -0.68 L -0.169 -0.677 Z" fill="#6e6e6e" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L -0.169 -0.677 L -0.127 -0.669 Z" fill="#737373" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L -0.127 -0.669 L -0.087 -0.655 Z" fill="#787878" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L -0.087 -0.655 L -0.05 -0.637 Z" fill="#7e7e7e" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L -0.05 -0.637 L -0.014 -0.613 Z" fill="#838383" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L -0.014 -0.613 L 0.017 -0.585 Z" fill="#898989" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L 0.017 -0.585 L 0.045 -0.554 Z" fill="#8e8e8e" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L 0.045 -0.554 L 0.069 -0.519 Z" fill="#949494" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L 0.069 -0.519 L 0.087 -0.481 Z" fill="#999999" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L 0.087 -0.481 L 0.101 -0.441 Z" fill="#9f9f9f" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L 0.101 -0.441 L 0.109 -0.399 Z" fill="#a4a4a4" clip-path="url(#__conic_clip_steam-pipe)"/>
+            <path d="M -0.211 -0.357 L 0.109 -0.399 L 0.112 -0.357 Z" fill="#aaaaaa" clip-path="url(#__conic_clip_steam-pipe)"/>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g filter="url(#__mat_shadow_drive-gear)">
+      <g filter="url(#__mat_shadow_c_drive-gear)">
+        <g filter="url(#__mat_bevel_drive-gear)">
+          <g id="drive-gear">
+            <path d="M -0.189 0.114 L 0.24 0.114 L 0.236 0.17 Z" fill="#aaaaaa" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L 0.236 0.17 L 0.225 0.225 Z" fill="#a4a4a4" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L 0.225 0.225 L 0.207 0.278 Z" fill="#9f9f9f" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L 0.207 0.278 L 0.182 0.328 Z" fill="#999999" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L 0.182 0.328 L 0.151 0.374 Z" fill="#949494" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L 0.151 0.374 L 0.114 0.417 Z" fill="#8e8e8e" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L 0.114 0.417 L 0.072 0.453 Z" fill="#898989" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L 0.072 0.453 L 0.025 0.485 Z" fill="#838383" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L 0.025 0.485 L -0.025 0.509 Z" fill="#7e7e7e" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L -0.025 0.509 L -0.078 0.527 Z" fill="#787878" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L -0.078 0.527 L -0.133 0.538 Z" fill="#737373" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L -0.133 0.538 L -0.189 0.542 Z" fill="#6e6e6e" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L -0.189 0.542 L -0.245 0.538 Z" fill="#6e6e6e" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L -0.245 0.538 L -0.3 0.527 Z" fill="#737373" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L -0.3 0.527 L -0.353 0.509 Z" fill="#787878" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L -0.353 0.509 L -0.403 0.485 Z" fill="#7e7e7e" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L -0.403 0.485 L -0.449 0.453 Z" fill="#838383" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L -0.449 0.453 L -0.492 0.417 Z" fill="#898989" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L -0.492 0.417 L -0.528 0.374 Z" fill="#8e8e8e" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L -0.528 0.374 L -0.56 0.328 Z" fill="#949494" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L -0.56 0.328 L -0.584 0.278 Z" fill="#999999" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L -0.584 0.278 L -0.602 0.225 Z" fill="#9f9f9f" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L -0.602 0.225 L -0.613 0.17 Z" fill="#a4a4a4" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L -0.613 0.17 L -0.617 0.114 Z" fill="#aaaaaa" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L -0.617 0.114 L -0.613 0.058 Z" fill="#aaaaaa" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L -0.613 0.058 L -0.602 0.003 Z" fill="#a4a4a4" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L -0.602 0.003 L -0.584 -0.05 Z" fill="#9f9f9f" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L -0.584 -0.05 L -0.56 -0.1 Z" fill="#999999" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L -0.56 -0.1 L -0.528 -0.147 Z" fill="#949494" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L -0.528 -0.147 L -0.492 -0.189 Z" fill="#8e8e8e" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L -0.492 -0.189 L -0.449 -0.226 Z" fill="#898989" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L -0.449 -0.226 L -0.403 -0.257 Z" fill="#838383" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L -0.403 -0.257 L -0.353 -0.282 Z" fill="#7e7e7e" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L -0.353 -0.282 L -0.3 -0.3 Z" fill="#787878" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L -0.3 -0.3 L -0.245 -0.311 Z" fill="#737373" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L -0.245 -0.311 L -0.189 -0.315 Z" fill="#6e6e6e" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L -0.189 -0.315 L -0.133 -0.311 Z" fill="#6e6e6e" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L -0.133 -0.311 L -0.078 -0.3 Z" fill="#737373" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L -0.078 -0.3 L -0.025 -0.282 Z" fill="#787878" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L -0.025 -0.282 L 0.025 -0.257 Z" fill="#7e7e7e" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L 0.025 -0.257 L 0.072 -0.226 Z" fill="#838383" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L 0.072 -0.226 L 0.114 -0.189 Z" fill="#898989" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L 0.114 -0.189 L 0.151 -0.147 Z" fill="#8e8e8e" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L 0.151 -0.147 L 0.182 -0.1 Z" fill="#949494" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L 0.182 -0.1 L 0.207 -0.05 Z" fill="#999999" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L 0.207 -0.05 L 0.225 0.003 Z" fill="#9f9f9f" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L 0.225 0.003 L 0.236 0.058 Z" fill="#a4a4a4" clip-path="url(#__conic_clip_drive-gear)"/>
+            <path d="M -0.189 0.114 L 0.236 0.058 L 0.24 0.114 Z" fill="#aaaaaa" clip-path="url(#__conic_clip_drive-gear)"/>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g filter="url(#__mat_shadow_seed-chamber)">
+      <g filter="url(#__mat_shadow_c_seed-chamber)">
+        <g id="seed-chamber" fill="url(#__mat_fill_seed-chamber)">
+          <rect x="0.14" y="0.0925" width="0.24" height="0.055" rx="0.016" fill="#8f6e2a"/>
+          <circle cx="0.16" cy="0.12" r="0.014" fill="#5a4a30"/>
+          <circle cx="0.36" cy="0.12" r="0.014" fill="#5a4a30"/>
+          <circle cx="0.26" cy="0.3" r="0.2" fill="#c9a24a"/>
+          <circle cx="0.26" cy="0.3" r="0.175" fill="#8f6e2a"/>
+          <circle cx="0.26" cy="0.32" r="0.155" fill="#b0d4d4" opacity="0.65"/>
+          <circle cx="0.26" cy="0.3" r="0.13" fill="#7aabab" opacity="0.35"/>
+          <ellipse cx="0.26" cy="0.22" rx="0.115" ry="0.048" fill="#8f6e2a" opacity="0.55"/>
+          <ellipse cx="0.2" cy="0.3" rx="0.038" ry="0.024" fill="#d4a848"/>
+          <ellipse cx="0.3" cy="0.34" rx="0.032" ry="0.02" fill="#9a7028"/>
+          <ellipse cx="0.28" cy="0.26" rx="0.028" ry="0.018" fill="#d4a848"/>
+          <ellipse cx="0.22" cy="0.24" rx="0.024" ry="0.015" fill="#9a7028"/>
+          <circle cx="0.32" cy="0.29" r="0.02" fill="#d4a848"/>
+          <circle cx="0.18" cy="0.35" r="0.016" fill="#9a7028"/>
+          <ellipse cx="0.18" cy="0.4" rx="0.055" ry="0.028" fill="#ffffff" opacity="0.4"/>
+          <circle cx="0.12" cy="0.18" r="0.018" fill="#e0c060"/>
+          <circle cx="0.4" cy="0.18" r="0.018" fill="#e0c060"/>
+        </g>
+      </g>
+    </g>
+    <g filter="url(#__mat_shadow_readouts)">
+      <g filter="url(#__mat_shadow_c_readouts)">
+        <g filter="url(#__mat_bevel_readouts)">
+          <g id="readouts">
+            <path d="M 0.211 -0.241 L 0.579 -0.241 L 0.576 -0.193 Z" fill="#aaaaaa" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L 0.576 -0.193 L 0.566 -0.145 Z" fill="#a4a4a4" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L 0.566 -0.145 L 0.551 -0.1 Z" fill="#9f9f9f" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L 0.551 -0.1 L 0.53 -0.057 Z" fill="#999999" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L 0.53 -0.057 L 0.503 -0.017 Z" fill="#949494" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L 0.503 -0.017 L 0.471 0.02 Z" fill="#8e8e8e" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L 0.471 0.02 L 0.435 0.051 Z" fill="#898989" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L 0.435 0.051 L 0.395 0.078 Z" fill="#838383" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L 0.395 0.078 L 0.352 0.099 Z" fill="#7e7e7e" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L 0.352 0.099 L 0.306 0.115 Z" fill="#787878" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L 0.306 0.115 L 0.259 0.124 Z" fill="#737373" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L 0.259 0.124 L 0.211 0.127 Z" fill="#6e6e6e" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L 0.211 0.127 L 0.163 0.124 Z" fill="#6e6e6e" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L 0.163 0.124 L 0.115 0.115 Z" fill="#737373" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L 0.115 0.115 L 0.07 0.099 Z" fill="#787878" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L 0.07 0.099 L 0.027 0.078 Z" fill="#7e7e7e" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L 0.027 0.078 L -0.013 0.051 Z" fill="#838383" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L -0.013 0.051 L -0.05 0.02 Z" fill="#898989" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L -0.05 0.02 L -0.081 -0.017 Z" fill="#8e8e8e" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L -0.081 -0.017 L -0.108 -0.057 Z" fill="#949494" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L -0.108 -0.057 L -0.13 -0.1 Z" fill="#999999" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L -0.13 -0.1 L -0.145 -0.145 Z" fill="#9f9f9f" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L -0.145 -0.145 L -0.154 -0.193 Z" fill="#a4a4a4" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L -0.154 -0.193 L -0.158 -0.241 Z" fill="#aaaaaa" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L -0.158 -0.241 L -0.154 -0.289 Z" fill="#aaaaaa" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L -0.154 -0.289 L -0.145 -0.336 Z" fill="#a4a4a4" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L -0.145 -0.336 L -0.13 -0.382 Z" fill="#9f9f9f" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L -0.13 -0.382 L -0.108 -0.425 Z" fill="#999999" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L -0.108 -0.425 L -0.081 -0.465 Z" fill="#949494" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L -0.081 -0.465 L -0.05 -0.501 Z" fill="#8e8e8e" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L -0.05 -0.501 L -0.013 -0.533 Z" fill="#898989" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L -0.013 -0.533 L 0.027 -0.56 Z" fill="#838383" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L 0.027 -0.56 L 0.07 -0.581 Z" fill="#7e7e7e" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L 0.07 -0.581 L 0.115 -0.596 Z" fill="#787878" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L 0.115 -0.596 L 0.163 -0.606 Z" fill="#737373" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L 0.163 -0.606 L 0.211 -0.609 Z" fill="#6e6e6e" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L 0.211 -0.609 L 0.259 -0.606 Z" fill="#6e6e6e" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L 0.259 -0.606 L 0.306 -0.596 Z" fill="#737373" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L 0.306 -0.596 L 0.352 -0.581 Z" fill="#787878" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L 0.352 -0.581 L 0.395 -0.56 Z" fill="#7e7e7e" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L 0.395 -0.56 L 0.435 -0.533 Z" fill="#838383" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L 0.435 -0.533 L 0.471 -0.501 Z" fill="#898989" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L 0.471 -0.501 L 0.503 -0.465 Z" fill="#8e8e8e" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L 0.503 -0.465 L 0.53 -0.425 Z" fill="#949494" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L 0.53 -0.425 L 0.551 -0.382 Z" fill="#999999" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L 0.551 -0.382 L 0.566 -0.336 Z" fill="#9f9f9f" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L 0.566 -0.336 L 0.576 -0.289 Z" fill="#a4a4a4" clip-path="url(#__conic_clip_readouts)"/>
+            <path d="M 0.211 -0.241 L 0.576 -0.289 L 0.579 -0.241 Z" fill="#aaaaaa" clip-path="url(#__conic_clip_readouts)"/>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g filter="url(#__mat_shadow_vane)">
+      <g filter="url(#__mat_shadow_c_vane)">
+        <g filter="url(#__mat_bevel_vane)">
+          <g id="vane">
+            <path d="M -0.185 0.678 L 0.241 0.678 L 0.237 0.733 Z" fill="#aaaaaa" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L 0.237 0.733 L 0.226 0.788 Z" fill="#a4a4a4" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L 0.226 0.788 L 0.208 0.841 Z" fill="#9f9f9f" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L 0.208 0.841 L 0.184 0.891 Z" fill="#999999" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L 0.184 0.891 L 0.153 0.937 Z" fill="#949494" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L 0.153 0.937 L 0.116 0.979 Z" fill="#8e8e8e" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L 0.116 0.979 L 0.074 1.015 Z" fill="#898989" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L 0.074 1.015 L 0.028 1.046 Z" fill="#838383" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L 0.028 1.046 L -0.022 1.071 Z" fill="#7e7e7e" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L -0.022 1.071 L -0.075 1.089 Z" fill="#787878" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L -0.075 1.089 L -0.129 1.1 Z" fill="#737373" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L -0.129 1.1 L -0.185 1.103 Z" fill="#6e6e6e" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L -0.185 1.103 L -0.24 1.1 Z" fill="#6e6e6e" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L -0.24 1.1 L -0.295 1.089 Z" fill="#737373" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L -0.295 1.089 L -0.347 1.071 Z" fill="#787878" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L -0.347 1.071 L -0.397 1.046 Z" fill="#7e7e7e" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L -0.397 1.046 L -0.444 1.015 Z" fill="#838383" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L -0.444 1.015 L -0.485 0.979 Z" fill="#898989" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L -0.485 0.979 L -0.522 0.937 Z" fill="#8e8e8e" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L -0.522 0.937 L -0.553 0.891 Z" fill="#949494" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L -0.553 0.891 L -0.578 0.841 Z" fill="#999999" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L -0.578 0.841 L -0.595 0.788 Z" fill="#9f9f9f" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L -0.595 0.788 L -0.606 0.733 Z" fill="#a4a4a4" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L -0.606 0.733 L -0.61 0.678 Z" fill="#aaaaaa" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L -0.61 0.678 L -0.606 0.622 Z" fill="#aaaaaa" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L -0.606 0.622 L -0.595 0.568 Z" fill="#a4a4a4" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L -0.595 0.568 L -0.578 0.515 Z" fill="#9f9f9f" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L -0.578 0.515 L -0.553 0.465 Z" fill="#999999" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L -0.553 0.465 L -0.522 0.419 Z" fill="#949494" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L -0.522 0.419 L -0.485 0.377 Z" fill="#8e8e8e" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L -0.485 0.377 L -0.444 0.34 Z" fill="#898989" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L -0.444 0.34 L -0.397 0.31 Z" fill="#838383" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L -0.397 0.31 L -0.347 0.285 Z" fill="#7e7e7e" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L -0.347 0.285 L -0.295 0.267 Z" fill="#787878" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L -0.295 0.267 L -0.24 0.256 Z" fill="#737373" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L -0.24 0.256 L -0.185 0.253 Z" fill="#6e6e6e" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L -0.185 0.253 L -0.129 0.256 Z" fill="#6e6e6e" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L -0.129 0.256 L -0.075 0.267 Z" fill="#737373" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L -0.075 0.267 L -0.022 0.285 Z" fill="#787878" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L -0.022 0.285 L 0.028 0.31 Z" fill="#7e7e7e" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L 0.028 0.31 L 0.074 0.34 Z" fill="#838383" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L 0.074 0.34 L 0.116 0.377 Z" fill="#898989" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L 0.116 0.377 L 0.153 0.419 Z" fill="#8e8e8e" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L 0.153 0.419 L 0.184 0.465 Z" fill="#949494" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L 0.184 0.465 L 0.208 0.515 Z" fill="#999999" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L 0.208 0.515 L 0.226 0.568 Z" fill="#9f9f9f" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L 0.226 0.568 L 0.237 0.622 Z" fill="#a4a4a4" clip-path="url(#__conic_clip_vane)"/>
+            <path d="M -0.185 0.678 L 0.237 0.622 L 0.241 0.678 Z" fill="#aaaaaa" clip-path="url(#__conic_clip_vane)"/>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g filter="url(#__mat_shadow_leather-strap)">
+      <g filter="url(#__mat_shadow_c_leather-strap)">
+        <g filter="url(#__mat_bevel_leather-strap)">
+          <g id="leather-strap" fill="url(#__mat_fill_leather-strap)">
+            <path d="M -0.5 0.12 C -0.75 0.28 -0.72 0.58 -0.32 0.68" fill="none" stroke="#6a4228" stroke-width="0.048"/>
+            <path d="M 0.52 0.12 C 0.76 0.28 0.74 0.58 0.34 0.68" fill="none" stroke="#6a4228" stroke-width="0.048"/>
+            <rect x="-0.33" y="0.671" width="0.68" height="0.058" rx="0.028" fill="#6a4228"/>
+            <rect x="-0.055" y="0.6625" width="0.13" height="0.075" rx="0.012" fill="#8f6e2a"/>
+            <rect x="-0.025" y="0.68" width="0.07" height="0.04" rx="0.006" fill="#c9a24a"/>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g filter="url(#__mat_shadow_c_paper-label)">
+      <g id="paper-label">
+        <rect x="0.2425" y="0.065" width="0.035" height="0.09" rx="0.01" fill="#8f6e2a" stroke="#c9a24a" stroke-width="0.006"/>
+        <circle cx="0.26" cy="0.15" r="0.018" fill="none" stroke="#e0c060" stroke-width="0.008"/>
+        <g>
+          <rect x="0.11" y="0.0325" width="0.3" height="0.095" rx="0.014" transform="matrix(0.9999 -0.0171 0.0171 0.9999 -0.0059 0.0081)" fill="#f0e6d0"/>
+          <path d="M 0.417 -0.077 L 0.389 -0.077 L 0.4 -0.06 L 0.417 -0.049 Z" fill="#cccccc" stroke="#4f4f4f" stroke-width="0.0016"/>
+        </g>
+        <line x1="0.13" y1="0.105" x2="0.39" y2="0.105" stroke="#1e1810" stroke-width="0.007" opacity="0.6"/>
+        <line x1="0.13" y1="0.07" x2="0.36" y2="0.07" stroke="#1e1810" stroke-width="0.006" opacity="0.45"/>
+        <line x1="0.13" y1="0.055" x2="0.32" y2="0.055" stroke="#1e1810" stroke-width="0.005" opacity="0.35"/>
+        <rect x="0.1275" y="0.045" width="0.025" height="0.07" rx="0.004" fill="#a01818" opacity="0.75"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,110 @@
+<Document size="512" background="#f4efe4">
+  <Palette>
+    <Color name="ink" hex="#1c1a16" />
+    <Color name="paper" hex="#f4efe4" />
+  </Palette>
+  <Root>
+    <Group id="ground">
+      <Line a="-0.88 -0.62" b="0.88 -0.62" stroke="ink" strokeWidth="0.034" strokeLinecap="round" />
+    </Group>
+    <Group id="field-markers">
+      <Path id="marker-tri" fill="none" stroke="ink" strokeWidth="0.034" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-0.78 -0.62" />
+        <L to="-0.78 -0.22" />
+        <L to="-0.88 -0.22" />
+        <L to="-0.78 -0.02" />
+        <L to="-0.68 -0.22" />
+        <L to="-0.78 -0.22" />
+      </Path>
+      <Path id="marker-circ" fill="none" stroke="ink" strokeWidth="0.034" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-0.58 -0.62" />
+        <L to="-0.58 -0.28" />
+      </Path>
+      <Circle center="-0.58 -0.18" r="0.09" fill="none" stroke="ink" strokeWidth="0.034" />
+      <Path id="marker-sq" fill="none" stroke="ink" strokeWidth="0.034" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-0.38 -0.62" />
+        <L to="-0.38 -0.3" />
+        <L to="-0.48 -0.3" />
+        <L to="-0.48 -0.12" />
+        <L to="-0.28 -0.12" />
+        <L to="-0.28 -0.3" />
+        <L to="-0.38 -0.3" />
+      </Path>
+    </Group>
+    <Group id="courier">
+      <Path id="courier-body" fill="none" stroke="ink" strokeWidth="0.034" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-0.18 -0.42" />
+        <L to="-0.18 -0.22" />
+        <L to="-0.08 -0.22" />
+        <L to="-0.02 -0.08" />
+        <L to="0.22 -0.08" />
+        <L to="0.28 -0.22" />
+        <L to="0.28 -0.42" />
+        <L to="-0.18 -0.42" />
+        <Z />
+      </Path>
+      <Path id="cabin" fill="none" stroke="ink" strokeWidth="0.034" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-0.02 -0.08" />
+        <Q c="0.1 0.14" to="0.22 -0.08" />
+      </Path>
+      <Circle center="-0.06 -0.52" r="0.1" fill="none" stroke="ink" strokeWidth="0.034" />
+      <Circle center="0.16 -0.52" r="0.1" fill="none" stroke="ink" strokeWidth="0.034" />
+      <Circle center="-0.06 -0.52" r="0.035" fill="none" stroke="ink" strokeWidth="0.034" />
+      <Circle center="0.16 -0.52" r="0.035" fill="none" stroke="ink" strokeWidth="0.034" />
+    </Group>
+    <Group id="seed-pod">
+      <Path id="pod" fill="none" stroke="ink" strokeWidth="0.034" strokeLinecap="round" strokeLinejoin="round">
+        <M to="0.28 -0.12" />
+        <C c1="0.3 0.08" c2="0.48 0.16" to="0.58 0.02" />
+        <C c1="0.66 -0.08" c2="0.62 -0.28" to="0.46 -0.32" />
+        <C c1="0.34 -0.34" c2="0.26 -0.24" to="0.28 -0.12" />
+        <Z />
+      </Path>
+      <Path id="pod-seam" fill="none" stroke="ink" strokeWidth="0.034" strokeLinecap="round">
+        <M to="0.34 -0.08" />
+        <Q c="0.44 0.02" to="0.54 -0.06" />
+      </Path>
+      <Path id="pod-arm" fill="none" stroke="ink" strokeWidth="0.034" strokeLinecap="round" strokeLinejoin="round">
+        <M to="0.28 -0.22" />
+        <L to="0.28 -0.12" />
+      </Path>
+    </Group>
+    <Group id="station-body">
+      <Rect center="0.52 -0.22" width="0.58" height="0.64" rx="0.07" id="housing" fill="none" stroke="ink" strokeWidth="0.034" strokeLinejoin="round" />
+      <Rect center="0.46 -0.18" width="0.26" height="0.24" rx="0.04" id="window" fill="none" stroke="ink" strokeWidth="0.034" strokeLinejoin="round" />
+      <Path id="intake" fill="none" stroke="ink" strokeWidth="0.034" strokeLinecap="round" strokeLinejoin="round">
+        <M to="0.3 -0.42" />
+        <L to="0.42 -0.42" />
+        <L to="0.42 -0.34" />
+        <L to="0.3 -0.34" />
+        <Z />
+      </Path>
+      <Circle center="0.68 -0.02" r="0.04" id="sensor" fill="none" stroke="ink" strokeWidth="0.034" />
+    </Group>
+    <Group id="vane">
+      <Line a="0.52 0.1" b="0.52 0.38" id="mast" stroke="ink" strokeWidth="0.034" strokeLinecap="round" />
+      <Circle center="0.52 0.44" r="0.05" id="hub" fill="none" stroke="ink" strokeWidth="0.034" />
+      <Path id="blade-1" fill="none" stroke="ink" strokeWidth="0.034" strokeLinecap="round" strokeLinejoin="round">
+        <M to="0.52 0.49" />
+        <Q c="0.42 0.68" to="0.28 0.58" />
+        <Q c="0.36 0.52" to="0.48 0.48" />
+      </Path>
+      <Path id="blade-2" fill="none" stroke="ink" strokeWidth="0.034" strokeLinecap="round" strokeLinejoin="round">
+        <M to="0.57 0.44" />
+        <Q c="0.76 0.48" to="0.74 0.3" />
+        <Q c="0.64 0.36" to="0.56 0.42" />
+      </Path>
+      <Path id="blade-3" fill="none" stroke="ink" strokeWidth="0.034" strokeLinecap="round" strokeLinejoin="round">
+        <M to="0.48 0.42" />
+        <Q c="0.32 0.34" to="0.36 0.18" />
+        <Q c="0.42 0.28" to="0.5 0.4" />
+      </Path>
+      <Path id="fin" fill="none" stroke="ink" strokeWidth="0.034" strokeLinecap="round" strokeLinejoin="round">
+        <M to="0.52 0.38" />
+        <L to="0.72 0.32" />
+        <L to="0.72 0.44" />
+        <Z />
+      </Path>
+    </Group>
+  </Root>
+</Document>

@@ -1,0 +1,646 @@
+{
+  "schemaVersion": 1,
+  "jobId": "skillopt-steampunk-train-1",
+  "iteration": 1,
+  "candidateSkillSha256": "d4f197e5614b4b7c5946fa24c7787a5cd9d0d9e5dc732fcbac0956f07d314df9",
+  "planSha256": "1a1c817caad0c1e610d08c919515a7f415a56b4f1b37facf3e4b450acadfdc70",
+  "baseDocumentSha256": "5ef99128af39c1a2e36164bdac142d92bb32605ba0a794b5c644b13d5de7c466",
+  "rationale": "Strengthen the instrument's three-quarter silhouette and make its energy path causal at thumbnail scale: the wind-vane shaft now terminates in an explicit coupling above an open clockwork bay, a copper conduit enters the drive, and a visible feed shaft carries that drive toward a vessel-shaped glass seed chamber. Rebuild the chamber from a gauge-like circle into a capped transparent hopper with clearly visible seeds and a mounting collar. Frame the three readouts as one attached control cluster, and reroute the carry strap below and around the vane so portability remains legible without obscuring the primary wind-to-clockwork reading path. These edits preserve every committed semantic ID and the restrained brass, copper, glass, iron, leather, and Victorian craft expression.",
+  "operations": [
+    {
+      "op": "insert",
+      "parentId": "station-body",
+      "index": 1,
+      "shape": {
+        "kind": "group",
+        "children": [
+          {
+            "kind": "polygon",
+            "points": [
+              {
+                "x": -0.46,
+                "y": 0.39
+              },
+              {
+                "x": 0.5,
+                "y": 0.39
+              },
+              {
+                "x": 0.61,
+                "y": 0.48
+              },
+              {
+                "x": -0.35,
+                "y": 0.48
+              }
+            ],
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass-light"
+              },
+              "opacity": 0.72
+            }
+          },
+          {
+            "kind": "polygon",
+            "points": [
+              {
+                "x": 0.5,
+                "y": 0.39
+              },
+              {
+                "x": 0.61,
+                "y": 0.48
+              },
+              {
+                "x": 0.61,
+                "y": -0.5
+              },
+              {
+                "x": 0.5,
+                "y": -0.59
+              }
+            ],
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass-dark"
+              },
+              "opacity": 0.9
+            }
+          }
+        ]
+      }
+    },
+    {
+      "op": "insert",
+      "parentId": "drive-gear",
+      "index": 0,
+      "shape": {
+        "kind": "rect",
+        "center": {
+          "x": -0.19,
+          "y": 0.01
+        },
+        "width": 0.44,
+        "height": 0.58,
+        "rx": 0.045,
+        "paint": {
+          "fill": {
+            "kind": "ref",
+            "ref": "iron-dark"
+          },
+          "stroke": {
+            "kind": "ref",
+            "ref": "brass-dark"
+          },
+          "strokeWidth": 0.018
+        }
+      }
+    },
+    {
+      "op": "insert",
+      "parentId": "drive-gear",
+      "shape": {
+        "kind": "group",
+        "children": [
+          {
+            "kind": "circle",
+            "center": {
+              "x": -0.18,
+              "y": 0.51
+            },
+            "r": 0.052,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "brass-light"
+              },
+              "strokeWidth": 0.012
+            }
+          },
+          {
+            "kind": "circle",
+            "center": {
+              "x": -0.18,
+              "y": 0.51
+            },
+            "r": 0.025,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "iron-dark"
+              }
+            }
+          },
+          {
+            "kind": "line",
+            "a": {
+              "x": -0.215,
+              "y": 0.51
+            },
+            "b": {
+              "x": -0.145,
+              "y": 0.51
+            },
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "brass-light"
+              },
+              "strokeWidth": 0.012
+            }
+          }
+        ]
+      }
+    },
+    {
+      "op": "insert",
+      "parentId": "steam-pipe",
+      "shape": {
+        "kind": "path",
+        "commands": [
+          {
+            "op": "M",
+            "to": {
+              "x": -0.02,
+              "y": -0.24
+            }
+          },
+          {
+            "op": "C",
+            "c1": {
+              "x": -0.02,
+              "y": -0.14
+            },
+            "c2": {
+              "x": -0.08,
+              "y": -0.08
+            },
+            "to": {
+              "x": -0.2,
+              "y": -0.08
+            }
+          }
+        ],
+        "paint": {
+          "fill": {
+            "kind": "none"
+          },
+          "stroke": {
+            "kind": "ref",
+            "ref": "copper"
+          },
+          "strokeWidth": 0.046
+        }
+      }
+    },
+    {
+      "op": "insert",
+      "parentId": "drive-gear",
+      "shape": {
+        "kind": "group",
+        "children": [
+          {
+            "kind": "line",
+            "a": {
+              "x": -0.11,
+              "y": 0.18
+            },
+            "b": {
+              "x": 0.11,
+              "y": 0.18
+            },
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "brass-dark"
+              },
+              "strokeWidth": 0.038
+            }
+          },
+          {
+            "kind": "line",
+            "a": {
+              "x": -0.09,
+              "y": 0.18
+            },
+            "b": {
+              "x": 0.09,
+              "y": 0.18
+            },
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "brass-light"
+              },
+              "strokeWidth": 0.012
+            }
+          },
+          {
+            "kind": "circle",
+            "center": {
+              "x": 0.11,
+              "y": 0.18
+            },
+            "r": 0.035,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "copper"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "brass-dark"
+              },
+              "strokeWidth": 0.01
+            }
+          }
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "id": "seed-chamber",
+      "shape": {
+        "id": "seed-chamber",
+        "material": "glass",
+        "elevation": 0.17,
+        "kind": "group",
+        "children": [
+          {
+            "kind": "rect",
+            "center": {
+              "x": 0.26,
+              "y": 0.14
+            },
+            "width": 0.36,
+            "height": 0.09,
+            "rx": 0.025,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass-dark"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "brass-light"
+              },
+              "strokeWidth": 0.012
+            }
+          },
+          {
+            "kind": "rect",
+            "center": {
+              "x": 0.26,
+              "y": 0.34
+            },
+            "width": 0.3,
+            "height": 0.36,
+            "rx": 0.135,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "glass"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "brass"
+              },
+              "strokeWidth": 0.022,
+              "opacity": 0.72
+            }
+          },
+          {
+            "kind": "rect",
+            "center": {
+              "x": 0.26,
+              "y": 0.33
+            },
+            "width": 0.245,
+            "height": 0.285,
+            "rx": 0.105,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "glass-tint"
+              },
+              "opacity": 0.24
+            }
+          },
+          {
+            "kind": "rect",
+            "center": {
+              "x": 0.26,
+              "y": 0.535
+            },
+            "width": 0.17,
+            "height": 0.065,
+            "rx": 0.02,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "brass-light"
+              },
+              "strokeWidth": 0.01
+            }
+          },
+          {
+            "kind": "ellipse",
+            "center": {
+              "x": 0.19,
+              "y": 0.27
+            },
+            "rx": 0.04,
+            "ry": 0.025,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "seed"
+              }
+            }
+          },
+          {
+            "kind": "ellipse",
+            "center": {
+              "x": 0.3,
+              "y": 0.3
+            },
+            "rx": 0.035,
+            "ry": 0.022,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "seed-dark"
+              }
+            }
+          },
+          {
+            "kind": "ellipse",
+            "center": {
+              "x": 0.25,
+              "y": 0.38
+            },
+            "rx": 0.042,
+            "ry": 0.024,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "seed"
+              }
+            }
+          },
+          {
+            "kind": "ellipse",
+            "center": {
+              "x": 0.33,
+              "y": 0.42
+            },
+            "rx": 0.03,
+            "ry": 0.019,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "seed-dark"
+              }
+            }
+          },
+          {
+            "kind": "ellipse",
+            "center": {
+              "x": 0.18,
+              "y": 0.44
+            },
+            "rx": 0.027,
+            "ry": 0.018,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "seed"
+              }
+            }
+          },
+          {
+            "kind": "rect",
+            "center": {
+              "x": 0.18,
+              "y": 0.37
+            },
+            "width": 0.025,
+            "height": 0.2,
+            "rx": 0.012,
+            "paint": {
+              "fill": {
+                "kind": "hex",
+                "value": "#ffffff"
+              },
+              "opacity": 0.33
+            }
+          },
+          {
+            "kind": "circle",
+            "center": {
+              "x": 0.08,
+              "y": 0.14
+            },
+            "r": 0.022,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass-light"
+              }
+            }
+          },
+          {
+            "kind": "circle",
+            "center": {
+              "x": 0.44,
+              "y": 0.14
+            },
+            "r": 0.022,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass-light"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "op": "insert",
+      "parentId": "readouts",
+      "index": 0,
+      "shape": {
+        "kind": "rect",
+        "center": {
+          "x": 0.21,
+          "y": -0.28
+        },
+        "width": 0.56,
+        "height": 0.49,
+        "rx": 0.055,
+        "paint": {
+          "fill": {
+            "kind": "ref",
+            "ref": "iron-dark"
+          },
+          "stroke": {
+            "kind": "ref",
+            "ref": "brass-dark"
+          },
+          "strokeWidth": 0.018
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "id": "leather-strap",
+      "shape": {
+        "id": "leather-strap",
+        "material": "rubber",
+        "elevation": 0.16,
+        "kind": "group",
+        "children": [
+          {
+            "kind": "path",
+            "commands": [
+              {
+                "op": "M",
+                "to": {
+                  "x": -0.5,
+                  "y": 0.12
+                }
+              },
+              {
+                "op": "C",
+                "c1": {
+                  "x": -0.68,
+                  "y": 0.27
+                },
+                "c2": {
+                  "x": -0.55,
+                  "y": 0.5
+                },
+                "to": {
+                  "x": -0.08,
+                  "y": 0.56
+                }
+              }
+            ],
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "leather"
+              },
+              "strokeWidth": 0.048
+            }
+          },
+          {
+            "kind": "path",
+            "commands": [
+              {
+                "op": "M",
+                "to": {
+                  "x": 0.52,
+                  "y": 0.12
+                }
+              },
+              {
+                "op": "C",
+                "c1": {
+                  "x": 0.69,
+                  "y": 0.27
+                },
+                "c2": {
+                  "x": 0.65,
+                  "y": 0.48
+                },
+                "to": {
+                  "x": 0.5,
+                  "y": 0.56
+                }
+              }
+            ],
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "leather"
+              },
+              "strokeWidth": 0.048
+            }
+          },
+          {
+            "kind": "rect",
+            "center": {
+              "x": 0.21,
+              "y": 0.56
+            },
+            "width": 0.58,
+            "height": 0.06,
+            "rx": 0.028,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "leather"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "brass-dark"
+              },
+              "strokeWidth": 0.008
+            }
+          },
+          {
+            "kind": "rect",
+            "center": {
+              "x": 0.21,
+              "y": 0.56
+            },
+            "width": 0.13,
+            "height": 0.078,
+            "rx": 0.012,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass-dark"
+              }
+            }
+          },
+          {
+            "kind": "rect",
+            "center": {
+              "x": 0.21,
+              "y": 0.56
+            },
+            "width": 0.07,
+            "height": 0.038,
+            "rx": 0.006,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

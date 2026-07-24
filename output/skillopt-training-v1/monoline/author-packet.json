@@ -1,0 +1,1195 @@
+{
+  "schemaVersion": 1,
+  "jobId": "skillopt-monoline-train-1",
+  "iteration": 1,
+  "candidateSkill": "# Bench Semantic Composition Author — Quarantined Candidate\n\nThis skill may guide candidate illustration authors. It cannot alter the compiler, visual judge,\nadjudicator, thresholds, canonical register skills, or promotion rules.\n\n## Build semantic structure before ornament\n\n- Make the focal subject and each required supporting subject recognizable in silhouette before\n  adding register texture, evidence marks, or collage fragments.\n- Express containment through actual document nesting and paint order: container back wall,\n  contained subject, then foreground rim or occluding lip.\n- Use attachment junctions that remain visible at thumbnail size.\n- Give one relationship most of the compositional contrast; subordinate evidence and context.\n- If a blind viewer would name a generic shape instead of the intended object, repair the object's\n  defining contour and parts rather than adding labels or decorative symbols.\n\n## Repair discipline\n\n- Patch the durable document; do not restart from a new concept.\n- Preserve committed semantic IDs and relationships.\n- Treat blind descriptions as evidence. Do not reinterpret an adjacent generic silhouette as a\n  successful match for any promised subject.\n- Stop after the bounded repair budget and leave a rejected candidate unpromoted.\n",
+  "candidateSkillSha256": "d4f197e5614b4b7c5946fa24c7787a5cd9d0d9e5dc732fcbac0956f07d314df9",
+  "plan": {
+    "schemaVersion": 1,
+    "registerId": "monoline",
+    "concept": "A Seed Courier arrives on foot at a compact wind-powered field station, carrying a seed pod along a migratory route marked by three field stakes, while the station vane turns in the wind.",
+    "focalElementId": "courier",
+    "action": "Courier approaches the station holding out the seed pod along the marked route",
+    "viewpoint": "front",
+    "readingPath": [
+      "courier",
+      "seed-pod",
+      "route",
+      "markers",
+      "station",
+      "vane"
+    ],
+    "negativeSpace": "Open ground between route stakes and under the raised vane arm keeps the continuous contour legible at icon scale",
+    "signatureMove": "A nearly continuous equal-weight contour resolves the subject with minimal crossings and carefully shaped negative space",
+    "elements": [
+      {
+        "id": "station",
+        "label": "Field station body",
+        "role": "supporting",
+        "layer": "middle",
+        "purpose": "Compact cataloging unit the courier arrives at"
+      },
+      {
+        "id": "vane",
+        "label": "Wind vane",
+        "role": "evidence",
+        "layer": "foreground",
+        "purpose": "Shows the station is wind-powered"
+      },
+      {
+        "id": "courier",
+        "label": "Seed Courier",
+        "role": "focal",
+        "layer": "foreground",
+        "purpose": "Arriving figure delivering the seed pod"
+      },
+      {
+        "id": "seed-pod",
+        "label": "Seed pod",
+        "role": "evidence",
+        "layer": "foreground",
+        "purpose": "Catalog payload held out toward the station"
+      },
+      {
+        "id": "route",
+        "label": "Migratory route",
+        "role": "supporting",
+        "layer": "background",
+        "purpose": "Path linking markers to station and guiding the arrival"
+      },
+      {
+        "id": "markers",
+        "label": "Three field markers",
+        "role": "evidence",
+        "layer": "middle",
+        "purpose": "Stakes that measure and mark the migratory route"
+      }
+    ],
+    "relationships": [
+      {
+        "id": "courier-holds-pod",
+        "from": "courier",
+        "to": "seed-pod",
+        "type": "holds",
+        "description": "Courier grips the seed pod in an outstretched carrying gesture"
+      },
+      {
+        "id": "courier-follows-route",
+        "from": "courier",
+        "to": "route",
+        "type": "follows",
+        "description": "Courier walks along the migratory route toward the station"
+      },
+      {
+        "id": "markers-measure-route",
+        "from": "markers",
+        "to": "route",
+        "type": "measures",
+        "description": "Three stakes sit on the route line at even intervals"
+      },
+      {
+        "id": "vane-attached-station",
+        "from": "vane",
+        "to": "station",
+        "type": "attached-to",
+        "description": "Vane mounts on top of the station body with a clear junction"
+      },
+      {
+        "id": "route-to-station",
+        "from": "route",
+        "to": "station",
+        "type": "points-to",
+        "description": "Route line terminates at the station base"
+      },
+      {
+        "id": "courier-faces-station",
+        "from": "courier",
+        "to": "station",
+        "type": "faces",
+        "description": "Courier body and pod gesture orient toward the station"
+      }
+    ]
+  },
+  "planSha256": "aad1e4d17c5d4ec4173f8dd3b204018d01a073637126a498686370d2b1b91326",
+  "baseDocument": {
+    "size": 512,
+    "background": {
+      "kind": "hex",
+      "value": "#f7f4ef"
+    },
+    "palette": {
+      "ink": {
+        "kind": "hex",
+        "value": "#1a1a1a"
+      },
+      "paper": {
+        "kind": "hex",
+        "value": "#f7f4ef"
+      }
+    },
+    "rasterAssets": [],
+    "root": {
+      "kind": "group",
+      "children": [
+        {
+          "id": "route",
+          "kind": "group",
+          "children": [
+            {
+              "paint": {
+                "fill": {
+                  "kind": "none"
+                },
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "ink"
+                },
+                "strokeWidth": 0.028,
+                "strokeLinecap": "round",
+                "strokeLinejoin": "round"
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": -0.82,
+                    "y": -0.42
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.5,
+                    "y": -0.36
+                  },
+                  "c2": {
+                    "x": -0.2,
+                    "y": -0.48
+                  },
+                  "to": {
+                    "x": 0.1,
+                    "y": -0.4
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": 0.28,
+                    "y": -0.35
+                  },
+                  "c2": {
+                    "x": 0.4,
+                    "y": -0.38
+                  },
+                  "to": {
+                    "x": 0.28,
+                    "y": -0.38
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "markers",
+          "kind": "group",
+          "children": [
+            {
+              "id": "marker-1",
+              "kind": "group",
+              "children": [
+                {
+                  "paint": {
+                    "stroke": {
+                      "kind": "ref",
+                      "ref": "ink"
+                    },
+                    "strokeWidth": 0.028,
+                    "strokeLinecap": "round"
+                  },
+                  "kind": "line",
+                  "a": {
+                    "x": -0.22,
+                    "y": -0.42
+                  },
+                  "b": {
+                    "x": -0.22,
+                    "y": -0.18
+                  }
+                },
+                {
+                  "paint": {
+                    "fill": {
+                      "kind": "none"
+                    },
+                    "stroke": {
+                      "kind": "ref",
+                      "ref": "ink"
+                    },
+                    "strokeWidth": 0.028,
+                    "strokeLinejoin": "round"
+                  },
+                  "kind": "polygon",
+                  "points": [
+                    {
+                      "x": -0.22,
+                      "y": -0.1
+                    },
+                    {
+                      "x": -0.3,
+                      "y": -0.2
+                    },
+                    {
+                      "x": -0.14,
+                      "y": -0.2
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "marker-2",
+              "kind": "group",
+              "children": [
+                {
+                  "paint": {
+                    "stroke": {
+                      "kind": "ref",
+                      "ref": "ink"
+                    },
+                    "strokeWidth": 0.028,
+                    "strokeLinecap": "round"
+                  },
+                  "kind": "line",
+                  "a": {
+                    "x": 0.02,
+                    "y": -0.4
+                  },
+                  "b": {
+                    "x": 0.02,
+                    "y": -0.16
+                  }
+                },
+                {
+                  "paint": {
+                    "fill": {
+                      "kind": "none"
+                    },
+                    "stroke": {
+                      "kind": "ref",
+                      "ref": "ink"
+                    },
+                    "strokeWidth": 0.028,
+                    "strokeLinejoin": "round"
+                  },
+                  "kind": "polygon",
+                  "points": [
+                    {
+                      "x": 0.02,
+                      "y": -0.08
+                    },
+                    {
+                      "x": -0.06,
+                      "y": -0.18
+                    },
+                    {
+                      "x": 0.1,
+                      "y": -0.18
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "marker-3",
+              "kind": "group",
+              "children": [
+                {
+                  "paint": {
+                    "stroke": {
+                      "kind": "ref",
+                      "ref": "ink"
+                    },
+                    "strokeWidth": 0.028,
+                    "strokeLinecap": "round"
+                  },
+                  "kind": "line",
+                  "a": {
+                    "x": 0.22,
+                    "y": -0.38
+                  },
+                  "b": {
+                    "x": 0.22,
+                    "y": -0.14
+                  }
+                },
+                {
+                  "paint": {
+                    "fill": {
+                      "kind": "none"
+                    },
+                    "stroke": {
+                      "kind": "ref",
+                      "ref": "ink"
+                    },
+                    "strokeWidth": 0.028,
+                    "strokeLinejoin": "round"
+                  },
+                  "kind": "polygon",
+                  "points": [
+                    {
+                      "x": 0.22,
+                      "y": -0.06
+                    },
+                    {
+                      "x": 0.14,
+                      "y": -0.16
+                    },
+                    {
+                      "x": 0.3,
+                      "y": -0.16
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "station",
+          "kind": "group",
+          "children": [
+            {
+              "paint": {
+                "fill": {
+                  "kind": "none"
+                },
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "ink"
+                },
+                "strokeWidth": 0.028,
+                "strokeLinejoin": "round"
+              },
+              "kind": "rect",
+              "center": {
+                "x": 0.52,
+                "y": -0.08
+              },
+              "width": 0.4,
+              "height": 0.5,
+              "rx": 0.04
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "none"
+                },
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "ink"
+                },
+                "strokeWidth": 0.028,
+                "strokeLinejoin": "round"
+              },
+              "kind": "rect",
+              "center": {
+                "x": 0.52,
+                "y": -0.14
+              },
+              "width": 0.16,
+              "height": 0.2,
+              "rx": 0.02
+            },
+            {
+              "paint": {
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "ink"
+                },
+                "strokeWidth": 0.028,
+                "strokeLinecap": "round"
+              },
+              "kind": "line",
+              "a": {
+                "x": 0.32,
+                "y": -0.33
+              },
+              "b": {
+                "x": 0.72,
+                "y": -0.33
+              }
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "none"
+                },
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "ink"
+                },
+                "strokeWidth": 0.028
+              },
+              "kind": "circle",
+              "center": {
+                "x": 0.52,
+                "y": 0.08
+              },
+              "r": 0.04
+            }
+          ]
+        },
+        {
+          "id": "vane",
+          "kind": "group",
+          "children": [
+            {
+              "paint": {
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "ink"
+                },
+                "strokeWidth": 0.028,
+                "strokeLinecap": "round"
+              },
+              "kind": "line",
+              "a": {
+                "x": 0.52,
+                "y": 0.17
+              },
+              "b": {
+                "x": 0.52,
+                "y": 0.44
+              }
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "none"
+                },
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "ink"
+                },
+                "strokeWidth": 0.028,
+                "strokeLinecap": "round",
+                "strokeLinejoin": "round"
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": 0.34,
+                    "y": 0.44
+                  }
+                },
+                {
+                  "op": "L",
+                  "to": {
+                    "x": 0.52,
+                    "y": 0.44
+                  }
+                },
+                {
+                  "op": "L",
+                  "to": {
+                    "x": 0.52,
+                    "y": 0.54
+                  }
+                },
+                {
+                  "op": "L",
+                  "to": {
+                    "x": 0.7,
+                    "y": 0.44
+                  }
+                },
+                {
+                  "op": "L",
+                  "to": {
+                    "x": 0.52,
+                    "y": 0.44
+                  }
+                },
+                {
+                  "op": "L",
+                  "to": {
+                    "x": 0.52,
+                    "y": 0.34
+                  }
+                },
+                {
+                  "op": "L",
+                  "to": {
+                    "x": 0.34,
+                    "y": 0.44
+                  }
+                }
+              ]
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "none"
+                },
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "ink"
+                },
+                "strokeWidth": 0.028
+              },
+              "kind": "circle",
+              "center": {
+                "x": 0.52,
+                "y": 0.44
+              },
+              "r": 0.028
+            }
+          ]
+        },
+        {
+          "id": "courier",
+          "kind": "group",
+          "children": [
+            {
+              "paint": {
+                "fill": {
+                  "kind": "none"
+                },
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "ink"
+                },
+                "strokeWidth": 0.028
+              },
+              "kind": "circle",
+              "center": {
+                "x": -0.55,
+                "y": 0.3
+              },
+              "r": 0.1
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "none"
+                },
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "ink"
+                },
+                "strokeWidth": 0.028,
+                "strokeLinecap": "round",
+                "strokeLinejoin": "round"
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": -0.55,
+                    "y": 0.2
+                  }
+                },
+                {
+                  "op": "L",
+                  "to": {
+                    "x": -0.55,
+                    "y": -0.06
+                  }
+                }
+              ]
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "none"
+                },
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "ink"
+                },
+                "strokeWidth": 0.028,
+                "strokeLinecap": "round",
+                "strokeLinejoin": "round"
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": -0.55,
+                    "y": -0.06
+                  }
+                },
+                {
+                  "op": "L",
+                  "to": {
+                    "x": -0.66,
+                    "y": -0.4
+                  }
+                }
+              ]
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "none"
+                },
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "ink"
+                },
+                "strokeWidth": 0.028,
+                "strokeLinecap": "round",
+                "strokeLinejoin": "round"
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": -0.55,
+                    "y": -0.06
+                  }
+                },
+                {
+                  "op": "L",
+                  "to": {
+                    "x": -0.42,
+                    "y": -0.4
+                  }
+                }
+              ]
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "none"
+                },
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "ink"
+                },
+                "strokeWidth": 0.028,
+                "strokeLinecap": "round",
+                "strokeLinejoin": "round"
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": -0.55,
+                    "y": 0.12
+                  }
+                },
+                {
+                  "op": "L",
+                  "to": {
+                    "x": -0.7,
+                    "y": 0
+                  }
+                }
+              ]
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "none"
+                },
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "ink"
+                },
+                "strokeWidth": 0.028,
+                "strokeLinecap": "round",
+                "strokeLinejoin": "round"
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": -0.55,
+                    "y": 0.12
+                  }
+                },
+                {
+                  "op": "L",
+                  "to": {
+                    "x": -0.3,
+                    "y": 0.08
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "seed-pod",
+          "kind": "group",
+          "children": [
+            {
+              "paint": {
+                "fill": {
+                  "kind": "none"
+                },
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "ink"
+                },
+                "strokeWidth": 0.028,
+                "strokeLinecap": "round",
+                "strokeLinejoin": "round"
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": -0.28,
+                    "y": 0.18
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.18,
+                    "y": 0.22
+                  },
+                  "c2": {
+                    "x": -0.1,
+                    "y": 0.16
+                  },
+                  "to": {
+                    "x": -0.1,
+                    "y": 0.06
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.1,
+                    "y": -0.04
+                  },
+                  "c2": {
+                    "x": -0.16,
+                    "y": -0.08
+                  },
+                  "to": {
+                    "x": -0.24,
+                    "y": -0.04
+                  }
+                },
+                {
+                  "op": "C",
+                  "c1": {
+                    "x": -0.32,
+                    "y": 0
+                  },
+                  "c2": {
+                    "x": -0.34,
+                    "y": 0.1
+                  },
+                  "to": {
+                    "x": -0.28,
+                    "y": 0.18
+                  }
+                },
+                {
+                  "op": "Z"
+                }
+              ]
+            },
+            {
+              "paint": {
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "ink"
+                },
+                "strokeWidth": 0.028,
+                "strokeLinecap": "round"
+              },
+              "kind": "line",
+              "a": {
+                "x": -0.28,
+                "y": 0.18
+              },
+              "b": {
+                "x": -0.3,
+                "y": 0.26
+              }
+            },
+            {
+              "paint": {
+                "fill": {
+                  "kind": "none"
+                },
+                "stroke": {
+                  "kind": "ref",
+                  "ref": "ink"
+                },
+                "strokeWidth": 0.028,
+                "strokeLinecap": "round"
+              },
+              "kind": "path",
+              "commands": [
+                {
+                  "op": "M",
+                  "to": {
+                    "x": -0.22,
+                    "y": 0.12
+                  }
+                },
+                {
+                  "op": "Q",
+                  "c": {
+                    "x": -0.2,
+                    "y": 0.04
+                  },
+                  "to": {
+                    "x": -0.2,
+                    "y": 0
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "imperfection": {
+      "seed": 11
+    }
+  },
+  "baseDocumentSha256": "0bd969d904019f49e2f4971f71d769dcf5d3c771572af7b11239d4db3bd38417",
+  "proposalContract": {
+    "jsonSchema": {
+      "$ref": "#/definitions/SkillOptAuthorPatchProposal",
+      "definitions": {
+        "SkillOptAuthorPatchProposal": {
+          "type": "object",
+          "properties": {
+            "schemaVersion": {
+              "type": "number",
+              "const": 1
+            },
+            "jobId": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            "iteration": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2
+            },
+            "candidateSkillSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "planSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "baseDocumentSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "rationale": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            },
+            "operations": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "op": {
+                        "type": "string",
+                        "const": "setAttr"
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "path": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "minItems": 1,
+                        "maxItems": 8
+                      },
+                      "value": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "boolean"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "op",
+                      "id",
+                      "path",
+                      "value"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "op": {
+                        "type": "string",
+                        "const": "setTransform"
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "transform": {
+                        "type": "object",
+                        "properties": {
+                          "translate": {
+                            "type": "object",
+                            "properties": {
+                              "x": {
+                                "type": "number"
+                              },
+                              "y": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "x",
+                              "y"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "rotate": {
+                            "type": "number"
+                          },
+                          "scale": {
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "x",
+                                  "y"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "op",
+                      "id",
+                      "transform"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "op": {
+                        "type": "string",
+                        "const": "remove"
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "op",
+                      "id"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "op": {
+                        "type": "string",
+                        "const": "replace"
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "shape": {
+                        "type": "object",
+                        "additionalProperties": {}
+                      }
+                    },
+                    "required": [
+                      "op",
+                      "id",
+                      "shape"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "op": {
+                        "type": "string",
+                        "const": "insert"
+                      },
+                      "parentId": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "shape": {
+                        "type": "object",
+                        "additionalProperties": {}
+                      },
+                      "index": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 10000
+                      }
+                    },
+                    "required": [
+                      "op",
+                      "parentId",
+                      "shape"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "op": {
+                        "type": "string",
+                        "const": "addBoolean"
+                      },
+                      "ids": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "minItems": 2,
+                        "maxItems": 16
+                      },
+                      "booleanOp": {
+                        "type": "string",
+                        "enum": [
+                          "union",
+                          "intersect",
+                          "subtract",
+                          "exclude"
+                        ]
+                      },
+                      "flattenTol": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 1
+                      }
+                    },
+                    "required": [
+                      "op",
+                      "ids",
+                      "booleanOp"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "op": {
+                        "type": "string",
+                        "const": "addOffset"
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "by": {
+                        "type": "number",
+                        "minimum": -2,
+                        "maximum": 2
+                      },
+                      "join": {
+                        "type": "string",
+                        "enum": [
+                          "round",
+                          "miter",
+                          "bevel"
+                        ]
+                      },
+                      "flattenTol": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 1
+                      }
+                    },
+                    "required": [
+                      "op",
+                      "id",
+                      "by"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 64
+            }
+          },
+          "required": [
+            "schemaVersion",
+            "jobId",
+            "iteration",
+            "candidateSkillSha256",
+            "planSha256",
+            "baseDocumentSha256",
+            "rationale",
+            "operations"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "jsonSchemaSha256": "7d0a84a8209d2188a5b741090e6b54245db9693ef7a94dd509361634ff8e018e",
+    "outputMode": "json-only"
+  },
+  "constraints": {
+    "durablePatchOnly": true,
+    "maxOperations": 32,
+    "preserveSemanticIds": true,
+    "noNetwork": true,
+    "noPromotionAuthority": true
+  }
+}

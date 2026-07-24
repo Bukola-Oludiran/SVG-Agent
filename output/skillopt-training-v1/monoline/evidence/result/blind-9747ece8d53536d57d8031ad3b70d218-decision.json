@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-9747ece8d53536d57d8031ad3b70d218",
+  "accepted": false,
+  "findings": [
+    "Required element \"vane\" is not independently recognizable at the required confidence.",
+    "Required element \"seed-pod\" is not independently recognizable at the required confidence."
+  ],
+  "requiredElementIds": [
+    "station",
+    "vane",
+    "courier",
+    "seed-pod",
+    "route",
+    "markers"
+  ],
+  "relationshipIds": [
+    "courier-holds-pod",
+    "courier-follows-route",
+    "markers-measure-route",
+    "vane-attached-station",
+    "route-to-station",
+    "courier-faces-station"
+  ]
+}

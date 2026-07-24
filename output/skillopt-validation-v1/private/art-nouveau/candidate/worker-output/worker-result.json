@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "jobId": "validation-art-nouveau-candidate",
+  "iteration": 1,
+  "proposalSha256s": {
+    "candidateSkill": "6a7133ea2af417cd411dce339c30741ad89f5792758d6b000d5c82bb0ca898e9",
+    "plan": "8e8f696ed012429c1b1067ab1a66ec0e46aa493a35aeee960a687e33f591c7ed",
+    "baseDocument": "70a98f5da690e2c1562dc10d493ff8c3d1dc3338f74e296e9feb783e4df962c8"
+  },
+  "documentSha256": "1ae648fd5b8b0b90171096bb1aaad9f1d043780946901470b8032019f52664a9",
+  "svgSha256": "8c55487816b98dcee908715757f79c463b72a923cbf3437b881f8fe089c99229",
+  "composition": {
+    "acceptable": true,
+    "planSha256": "1543cd266c4b9bbe675df760fa0b0559b3d5d3731fa27fecafd71f2768cb97da",
+    "missingElementIds": [],
+    "missingRelationshipIds": [],
+    "structurallyUnboundRelationshipIds": [],
+    "mechanical": {
+      "coverage": 0.40899658203125,
+      "centroid": {
+        "x": -0.010440372705566333,
+        "y": -0.012382713400984928
+      },
+      "balanceOffset": 0.016196696373089983,
+      "leftRight": 0.01954932099686614,
+      "topBottom": 0.016266228921056558,
+      "weightTiers": 15,
+      "elementCount": 61,
+      "balanced": true,
+      "hasWeightHierarchy": true,
+      "notes": []
+    },
+    "findings": []
+  },
+  "warnings": [],
+  "authority": "quarantined-evidence-only"
+}

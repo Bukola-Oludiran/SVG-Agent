@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "canaryId": "bench-art-composition-canary-v1",
+  "externalApiCalls": 0,
+  "cells": [
+    {
+      "schemaVersion": 1,
+      "cellId": "bench-art-composition-canary-v1--rubber-hose",
+      "familyId": "character-cartoon",
+      "registerId": "rubber-hose",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Depict the station keeper as the Seed Courier, carrying the seed pod and reading the vane. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay. Composition test: Does the Courier visibly carry the pod while reading the station vane?",
+      "question": "Does the Courier visibly carry the pod while reading the station vane?",
+      "relationshipTypeExamples": [
+        "holds",
+        "faces"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "cellId": "bench-art-composition-canary-v1--monoline",
+      "familyId": "printmaking-ink",
+      "registerId": "monoline",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Depict the Seed Courier arriving at the station with the seed pod, vane, and three field markers. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay. Composition test: Does the arrival gesture connect Courier, route, station, and evidence markers in one reading path?",
+      "question": "Does the arrival gesture connect Courier, route, station, and evidence markers in one reading path?",
+      "relationshipTypeExamples": [
+        "follows",
+        "points-to"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "cellId": "bench-art-composition-canary-v1--blueprint",
+      "familyId": "technical-information",
+      "registerId": "blueprint",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Explain the station itself, including the seed chamber, directional vane, and three measured field markers. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay. Composition test: Do leaders and measurement logic attach the three markers to named station functions?",
+      "question": "Do leaders and measurement logic attach the three markers to named station functions?",
+      "relationshipTypeExamples": [
+        "measures",
+        "points-to"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "cellId": "bench-art-composition-canary-v1--steampunk",
+      "familyId": "mechanical-retrofuture",
+      "registerId": "steampunk",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Depict the portable station as a plausible working instrument with seed chamber, vane, and three readouts. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay. Composition test: Do the vane, seed chamber, and readouts form one plausible working instrument?",
+      "question": "Do the vane, seed chamber, and readouts form one plausible working instrument?",
+      "relationshipTypeExamples": [
+        "attached-to",
+        "contains"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "cellId": "bench-art-composition-canary-v1--baroque-drama",
+      "familyId": "historical-ornament",
+      "registerId": "baroque-drama",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Turn the station, seed pod, vane, and three markers into one coherent ceremonial field emblem. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay. Composition test: Does ornament frame and subordinate itself to one coherent ceremonial station emblem?",
+      "question": "Does ornament frame and subordinate itself to one coherent ceremonial station emblem?",
+      "relationshipTypeExamples": [
+        "frames",
+        "supports"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "cellId": "bench-art-composition-canary-v1--art-nouveau",
+      "familyId": "organic-decorative",
+      "registerId": "art-nouveau",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Depict the station integrated with a germinating seed, wind-shaped leaves, and three field markers. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay. Composition test: Do the germinating seed and wind-shaped leaves visibly emerge from and explain the station?",
+      "question": "Do the germinating seed and wind-shaped leaves visibly emerge from and explain the station?",
+      "relationshipTypeExamples": [
+        "emerges-from",
+        "attached-to"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "cellId": "bench-art-composition-canary-v1--y2k",
+      "familyId": "digital-nostalgia",
+      "registerId": "y2k",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Depict the Seed Courier station, seed pod, vane, and three markers as one era-specific digital scene. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay. Composition test: Does the era-specific interface preserve one clear station action instead of becoming decorative UI noise?",
+      "question": "Does the era-specific interface preserve one clear station action instead of becoming decorative UI noise?",
+      "relationshipTypeExamples": [
+        "contains",
+        "points-to"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "cellId": "bench-art-composition-canary-v1--surreal-assemblage",
+      "familyId": "collage-counterculture",
+      "registerId": "surreal-assemblage",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Build a field-report composition from the station, seed pod, vane, route fragment, and three evidence marks. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay. Composition test: Can the impossible relationship between two recognizable objects be stated and seen in one sentence?",
+      "question": "Can the impossible relationship between two recognizable objects be stated and seen in one sentence?",
+      "relationshipTypeExamples": [
+        "contains",
+        "holds"
+      ]
+    }
+  ],
+  "acceptance": {
+    "requiredCells": 8,
+    "compositionPlanBeforeAuthoring": true,
+    "minimumAuthorOperations": 2,
+    "minimumRenders": 2,
+    "minimumCompositionInspections": 2,
+    "exactSemanticIdBinding": true,
+    "explicitRelationshipEvidence": true,
+    "independentReviewers": 2
+  }
+}

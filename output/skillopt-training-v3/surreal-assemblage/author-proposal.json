@@ -1,0 +1,588 @@
+{
+ "schemaVersion": 1,
+ "jobId": "skillopt-r3-surreal-assemblage",
+ "iteration": 2,
+ "candidateSkillSha256": "313fac91aa7ef7dbe1e4705958de8b9184c21068c38fd701b60386634bcfd5a5",
+ "planSha256": "dc640e1fafce1377a8d9edfdff1eea2a51e541de4ebe1e0f96c03c266eebe8cd",
+ "baseDocumentSha256": "62488e6d5273169f6ee398248980075024a2f866e0c130619682f0c897ad0963",
+ "rationale": "Verified against frame-primary.png/thumbnail and viewer-report. (1) Ground: ground-plane's local ellipse (center y=-0.62, ry=.24) is pushed to world y=-0.39 by the +0.23 translate, landing inside the pod's own silhouette (y -0.18..-0.76) instead of below it, so nothing showed beneath the totem's lowest point (vane finial tip ~y=-0.92). Changed translate.y to -0.11 (world center -0.73, span -0.49..-0.97): the ellipse mostly hides behind pod/vane but its rim now visibly extends past the totem's lowest silhouette on both sides, giving a standing base + shadow. (2) De-clock: 4 cardinal ticks + one straight hand read as a clock. Painted over the left/bottom ticks and the old hand+pivot with matching bezel/face colors, added two intermediate ticks at 30/60 deg so only a quarter-arc (top-to-right) remains, and added an asymmetric kite needle (long blue tip + short tail counterweight) pointing mid-arc: reads as a partial-scale gauge, not a clock. (3) Husk: added a darker stroked crack path along the existing pod-inner opening curve (already crosses the mast at x=0) to emphasize the split; added two new seeds clustered together near the crack left of the mast (not just the rim-scattered pair); added a thin dark seam line across all six seed ellipses (4 original + 2 new) so each reads as an organic seed, not a pebble. (4) Route-fragment: replaced with the same points scaled 1.4x from the rod-adjacent corner (kept anchored near the mast), thickened/darkened the ink outline and route line, and added a small pod-dark lip shape overlapping its new far corner so it visibly tucks under the husk edge instead of floating. All committed ids/relationships and the rod/collar/finial structure are untouched.",
+ "operations": [
+  {
+   "op": "setTransform",
+   "id": "ground-plane",
+   "transform": {
+    "translate": {
+     "x": 0,
+     "y": -0.11
+    }
+   }
+  },
+  {
+   "op": "insert",
+   "parentId": "station-assembly",
+   "shape": {
+    "paint": {
+     "stroke": {
+      "kind": "hex",
+      "value": "#1a2420"
+     },
+     "strokeWidth": 0.022
+    },
+    "kind": "line",
+    "a": {
+     "x": -0.07,
+     "y": 0.055
+    },
+    "b": {
+     "x": -0.098,
+     "y": 0.055
+    }
+   }
+  },
+  {
+   "op": "insert",
+   "parentId": "station-assembly",
+   "shape": {
+    "paint": {
+     "stroke": {
+      "kind": "hex",
+      "value": "#1a2420"
+     },
+     "strokeWidth": 0.022
+    },
+    "kind": "line",
+    "a": {
+     "x": 0,
+     "y": -0.01
+    },
+    "b": {
+     "x": 0,
+     "y": -0.04
+    }
+   }
+  },
+  {
+   "op": "insert",
+   "parentId": "station-assembly",
+   "shape": {
+    "paint": {
+     "stroke": {
+      "kind": "ref",
+      "ref": "ink"
+     },
+     "strokeWidth": 0.009
+    },
+    "kind": "line",
+    "a": {
+     "x": 0.036,
+     "y": 0.1174
+    },
+    "b": {
+     "x": 0.0465,
+     "y": 0.1355
+    }
+   }
+  },
+  {
+   "op": "insert",
+   "parentId": "station-assembly",
+   "shape": {
+    "paint": {
+     "stroke": {
+      "kind": "ref",
+      "ref": "ink"
+     },
+     "strokeWidth": 0.009
+    },
+    "kind": "line",
+    "a": {
+     "x": 0.0624,
+     "y": 0.091
+    },
+    "b": {
+     "x": 0.0805,
+     "y": 0.1015
+    }
+   }
+  },
+  {
+   "op": "insert",
+   "parentId": "station-assembly",
+   "shape": {
+    "paint": {
+     "fill": {
+      "kind": "ref",
+      "ref": "paper"
+     }
+    },
+    "kind": "circle",
+    "center": {
+     "x": 0,
+     "y": 0.055
+    },
+    "r": 0.065
+   }
+  },
+  {
+   "op": "insert",
+   "parentId": "station-assembly",
+   "shape": {
+    "paint": {
+     "fill": {
+      "kind": "ref",
+      "ref": "mark-weather"
+     }
+    },
+    "kind": "polygon",
+    "points": [
+     {
+      "x": 0.0481,
+      "y": 0.1031
+     },
+     {
+      "x": -0.005,
+      "y": 0.06
+     },
+     {
+      "x": -0.0156,
+      "y": 0.0394
+     },
+     {
+      "x": 0.005,
+      "y": 0.05
+     }
+    ]
+   }
+  },
+  {
+   "op": "insert",
+   "parentId": "station-assembly",
+   "shape": {
+    "paint": {
+     "fill": {
+      "kind": "ref",
+      "ref": "brass-dark"
+     }
+    },
+    "kind": "circle",
+    "center": {
+     "x": 0,
+     "y": 0.055
+    },
+    "r": 0.012
+   }
+  },
+  {
+   "op": "insert",
+   "parentId": "seed-pod",
+   "shape": {
+    "paint": {
+     "fill": {
+      "kind": "ref",
+      "ref": "mark-seed"
+     }
+    },
+    "kind": "ellipse",
+    "center": {
+     "x": -0.1,
+     "y": -0.47
+    },
+    "rx": 0.045,
+    "ry": 0.026
+   }
+  },
+  {
+   "op": "insert",
+   "parentId": "seed-pod",
+   "shape": {
+    "paint": {
+     "fill": {
+      "kind": "ref",
+      "ref": "mark-seed"
+     }
+    },
+    "kind": "ellipse",
+    "center": {
+     "x": -0.07,
+     "y": -0.53
+    },
+    "rx": 0.04,
+    "ry": 0.024
+   }
+  },
+  {
+   "op": "insert",
+   "parentId": "seed-pod",
+   "shape": {
+    "paint": {
+     "stroke": {
+      "kind": "ref",
+      "ref": "pod-dark"
+     },
+     "strokeWidth": 0.005,
+     "opacity": 0.65
+    },
+    "kind": "line",
+    "a": {
+     "x": -0.463,
+     "y": -0.42
+    },
+    "b": {
+     "x": -0.397,
+     "y": -0.42
+    }
+   }
+  },
+  {
+   "op": "insert",
+   "parentId": "seed-pod",
+   "shape": {
+    "paint": {
+     "stroke": {
+      "kind": "ref",
+      "ref": "pod-dark"
+     },
+     "strokeWidth": 0.005,
+     "opacity": 0.6
+    },
+    "kind": "line",
+    "a": {
+     "x": -0.28,
+     "y": -0.46
+    },
+    "b": {
+     "x": -0.22,
+     "y": -0.46
+    }
+   }
+  },
+  {
+   "op": "insert",
+   "parentId": "seed-pod",
+   "shape": {
+    "paint": {
+     "stroke": {
+      "kind": "ref",
+      "ref": "pod-dark"
+     },
+     "strokeWidth": 0.005,
+     "opacity": 0.6
+    },
+    "kind": "line",
+    "a": {
+     "x": 0.24,
+     "y": -0.46
+    },
+    "b": {
+     "x": 0.3,
+     "y": -0.46
+    }
+   }
+  },
+  {
+   "op": "insert",
+   "parentId": "seed-pod",
+   "shape": {
+    "paint": {
+     "stroke": {
+      "kind": "ref",
+      "ref": "pod-dark"
+     },
+     "strokeWidth": 0.005,
+     "opacity": 0.65
+    },
+    "kind": "line",
+    "a": {
+     "x": 0.417,
+     "y": -0.42
+    },
+    "b": {
+     "x": 0.483,
+     "y": -0.42
+    }
+   }
+  },
+  {
+   "op": "insert",
+   "parentId": "seed-pod",
+   "shape": {
+    "paint": {
+     "stroke": {
+      "kind": "ref",
+      "ref": "pod-dark"
+     },
+     "strokeWidth": 0.005,
+     "opacity": 0.6
+    },
+    "kind": "line",
+    "a": {
+     "x": -0.127,
+     "y": -0.47
+    },
+    "b": {
+     "x": -0.073,
+     "y": -0.47
+    }
+   }
+  },
+  {
+   "op": "insert",
+   "parentId": "seed-pod",
+   "shape": {
+    "paint": {
+     "stroke": {
+      "kind": "ref",
+      "ref": "pod-dark"
+     },
+     "strokeWidth": 0.005,
+     "opacity": 0.6
+    },
+    "kind": "line",
+    "a": {
+     "x": -0.094,
+     "y": -0.53
+    },
+    "b": {
+     "x": -0.046,
+     "y": -0.53
+    }
+   }
+  },
+  {
+   "op": "insert",
+   "parentId": "seed-pod",
+   "shape": {
+    "paint": {
+     "fill": {
+      "kind": "none"
+     },
+     "stroke": {
+      "kind": "ref",
+      "ref": "pod-dark"
+     },
+     "strokeWidth": 0.022,
+     "opacity": 0.85
+    },
+    "kind": "path",
+    "commands": [
+     {
+      "op": "M",
+      "to": {
+       "x": -0.68,
+       "y": -0.41
+      }
+     },
+     {
+      "op": "C",
+      "c1": {
+       "x": -0.5,
+       "y": -0.27
+      },
+      "c2": {
+       "x": -0.25,
+       "y": -0.3
+      },
+      "to": {
+       "x": 0,
+       "y": -0.34
+      }
+     },
+     {
+      "op": "C",
+      "c1": {
+       "x": 0.25,
+       "y": -0.3
+      },
+      "c2": {
+       "x": 0.5,
+       "y": -0.27
+      },
+      "to": {
+       "x": 0.68,
+       "y": -0.41
+      }
+     }
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "route-fragment",
+   "shape": {
+    "id": "route-fragment",
+    "material": "matte-paper",
+    "elevation": 0,
+    "kind": "group",
+    "children": [
+     {
+      "paint": {
+       "fill": {
+        "kind": "ref",
+        "ref": "paper"
+       }
+      },
+      "kind": "polygon",
+      "points": [
+       {
+        "x": -0.692,
+        "y": -0.348
+       },
+       {
+        "x": -0.58,
+        "y": -0.488
+       },
+       {
+        "x": -0.3,
+        "y": -0.446
+       },
+       {
+        "x": -0.048,
+        "y": -0.488
+       },
+       {
+        "x": -0.02,
+        "y": -0.32
+       },
+       {
+        "x": -0.272,
+        "y": -0.264
+       },
+       {
+        "x": -0.552,
+        "y": -0.292
+       }
+      ]
+     },
+     {
+      "paint": {
+       "fill": {
+        "kind": "none"
+       },
+       "stroke": {
+        "kind": "ref",
+        "ref": "ink"
+       },
+       "strokeWidth": 0.022,
+       "opacity": 1
+      },
+      "kind": "polygon",
+      "points": [
+       {
+        "x": -0.692,
+        "y": -0.348
+       },
+       {
+        "x": -0.58,
+        "y": -0.488
+       },
+       {
+        "x": -0.3,
+        "y": -0.446
+       },
+       {
+        "x": -0.048,
+        "y": -0.488
+       },
+       {
+        "x": -0.02,
+        "y": -0.32
+       },
+       {
+        "x": -0.272,
+        "y": -0.264
+       },
+       {
+        "x": -0.552,
+        "y": -0.292
+       }
+      ]
+     },
+     {
+      "paint": {
+       "fill": {
+        "kind": "none"
+       },
+       "stroke": {
+        "kind": "ref",
+        "ref": "route"
+       },
+       "strokeWidth": 0.02
+      },
+      "kind": "path",
+      "commands": [
+       {
+        "op": "M",
+        "to": {
+         "x": -0.58,
+         "y": -0.376
+        }
+       },
+       {
+        "op": "C",
+        "c1": {
+         "x": -0.412,
+         "y": -0.46
+        },
+        "c2": {
+         "x": -0.216,
+         "y": -0.46
+        },
+        "to": {
+         "x": -0.076,
+         "y": -0.362
+        }
+       }
+      ]
+     },
+     {
+      "paint": {
+       "fill": {
+        "kind": "ref",
+        "ref": "mark-route"
+       }
+      },
+      "kind": "circle",
+      "center": {
+       "x": -0.076,
+       "y": -0.362
+      },
+      "r": 0.021
+     },
+     {
+      "paint": {
+       "fill": {
+        "kind": "ref",
+        "ref": "route"
+       }
+      },
+      "kind": "circle",
+      "center": {
+       "x": -0.58,
+       "y": -0.376
+      },
+      "r": 0.015
+     }
+    ]
+   }
+  },
+  {
+   "op": "insert",
+   "parentId": "seed-pod",
+   "shape": {
+    "paint": {
+     "fill": {
+      "kind": "ref",
+      "ref": "pod-dark"
+     }
+    },
+    "kind": "ellipse",
+    "center": {
+     "x": -0.6,
+     "y": -0.47
+    },
+    "rx": 0.09,
+    "ry": 0.05
+   }
+  }
+ ]
+}

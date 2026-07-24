@@ -221,6 +221,49 @@ export interface PathShape extends Base {
   commands: PathCmd[]
 }
 
+export type RasterAssetLicense = 'owned' | 'cc0' | 'licensed'
+
+export interface RasterAssetProvenance {
+  license: RasterAssetLicense
+  /** Durable metadata/reference only; the compiler never fetches it. */
+  sourceRef: string
+  attestedBy: string
+  creator?: string
+  /** Required for `licensed`; optional for owned/CC0. */
+  licenseId?: string
+}
+
+/** An accepted, self-contained PNG asset. Dimensions and digest are verified from decoded bytes. */
+export interface GovernedRasterAsset {
+  id: string
+  mediaType: 'image/png'
+  dataBase64: string
+  width: number
+  height: number
+  sha256: string
+  description: string
+  provenance: RasterAssetProvenance
+}
+
+export interface RasterCrop {
+  /** Fractional source-space crop, all in 0..1. */
+  x: number
+  y: number
+  width: number
+  height: number
+}
+
+/** A governed raster slot. `assetId` must resolve to a validated Document.rasterAssets entry. */
+export interface RasterFragmentShape extends Base {
+  kind: 'rasterFragment'
+  assetId: string
+  center: Vec2
+  width: number
+  height: number
+  crop?: RasterCrop
+  alt: string
+}
+
 // ---- Geometric construction (boolean / offset) ---------------------------
 // Recursive feature shapes: declarative construction the resolver LOWERS to a
 // single `kind:'path'` (the `applyConstruction` pass) before any later pass. They
@@ -391,6 +434,7 @@ export type Shape =
   | PolylineShape
   | PolygonShape
   | PathShape
+  | RasterFragmentShape
   | TextShape
   | OutlineTextShape
   | BooleanShape
@@ -534,6 +578,8 @@ export interface Document {
   background?: Color
   palette?: Palette
   defs?: Def[]
+  /** In-memory accepted raster fragments. Never fetched by URL; each entry is digest-verified PNG. */
+  rasterAssets?: GovernedRasterAsset[]
   root: Group
   constraints?: Constraint[]
   /** Auto-fit the resolved content to the viewBox, leaving `margin` (0..1) of slack on each side

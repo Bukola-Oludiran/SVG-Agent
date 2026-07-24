@@ -17,6 +17,7 @@ export function resolveAgentModel(): ResolvedAgentModel {
   const backend = resolveBackend()
 
   if (backend.kind === 'pi') {
+    const isGrok45 = backend.provider === 'xai' && (backend.model === 'grok-4.5' || backend.model === 'grok-4.5-latest')
     // Custom OpenAI-compatible (e.g. NVIDIA integrate). pi-ai won't know these ids,
     // so we hand-build the Model; the openai-completions client resolves the key from
     // AuthStorage by provider.
@@ -26,10 +27,12 @@ export function resolveAgentModel(): ResolvedAgentModel {
       api: backend.api,
       provider: backend.provider,
       baseUrl: backend.baseUrl,
-      reasoning: false,
+      reasoning: isGrok45,
       input: backend.vision ? ['text', 'image'] : ['text'],
-      cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
-      contextWindow: 128_000,
+      cost: isGrok45
+        ? { input: 2, output: 6, cacheRead: 0.3, cacheWrite: 0 }
+        : { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
+      contextWindow: isGrok45 ? 500_000 : 128_000,
       maxTokens: 8192,
     }
     return { model, provider: backend.provider, apiKey: backend.apiKey, label: `pi (${backend.provider}) ${backend.model}` }

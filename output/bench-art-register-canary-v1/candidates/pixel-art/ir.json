@@ -1,0 +1,5265 @@
+{
+  "size": 512,
+  "background": {
+    "kind": "hex",
+    "value": "#1a1c2c"
+  },
+  "palette": {
+    "sky": {
+      "kind": "hex",
+      "value": "#252d48"
+    },
+    "skyHi": {
+      "kind": "hex",
+      "value": "#3a4568"
+    },
+    "ground": {
+      "kind": "hex",
+      "value": "#3a4a28"
+    },
+    "groundHi": {
+      "kind": "hex",
+      "value": "#526836"
+    },
+    "groundLo": {
+      "kind": "hex",
+      "value": "#2a361c"
+    },
+    "body": {
+      "kind": "hex",
+      "value": "#8b93a5"
+    },
+    "bodyHi": {
+      "kind": "hex",
+      "value": "#c4cad8"
+    },
+    "bodyMid": {
+      "kind": "hex",
+      "value": "#6a7288"
+    },
+    "bodyLo": {
+      "kind": "hex",
+      "value": "#4a5164"
+    },
+    "screen": {
+      "kind": "hex",
+      "value": "#0c1f18"
+    },
+    "lcd": {
+      "kind": "hex",
+      "value": "#3dd68a"
+    },
+    "lcdDim": {
+      "kind": "hex",
+      "value": "#1a6b40"
+    },
+    "pod": {
+      "kind": "hex",
+      "value": "#c9a84a"
+    },
+    "podHi": {
+      "kind": "hex",
+      "value": "#e4cc6e"
+    },
+    "podLo": {
+      "kind": "hex",
+      "value": "#8a7028"
+    },
+    "seed": {
+      "kind": "hex",
+      "value": "#4e7e2c"
+    },
+    "vane": {
+      "kind": "hex",
+      "value": "#d8dce6"
+    },
+    "vaneLo": {
+      "kind": "hex",
+      "value": "#8e94a4"
+    },
+    "markA": {
+      "kind": "hex",
+      "value": "#e05840"
+    },
+    "markB": {
+      "kind": "hex",
+      "value": "#3a8ad0"
+    },
+    "markC": {
+      "kind": "hex",
+      "value": "#e0b840"
+    },
+    "ink": {
+      "kind": "hex",
+      "value": "#101218"
+    },
+    "white": {
+      "kind": "hex",
+      "value": "#eef0f4"
+    }
+  },
+  "rasterAssets": [],
+  "root": {
+    "kind": "group",
+    "children": [
+      {
+        "id": "sky-layer",
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "sky"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": 0.3
+            },
+            "width": 2,
+            "height": 1.4
+          },
+          {
+            "id": "cloud-l",
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "skyHi"
+              }
+            },
+            "kind": "group",
+            "children": [
+              {
+                "id": "cloud-l-r0c1",
+                "kind": "rect",
+                "center": {
+                  "x": -0.725,
+                  "y": 0.65125
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "cloud-l-r0c2",
+                "kind": "rect",
+                "center": {
+                  "x": -0.6625,
+                  "y": 0.65125
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "cloud-l-r0c3",
+                "kind": "rect",
+                "center": {
+                  "x": -0.6,
+                  "y": 0.65125
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "cloud-l-r0c4",
+                "kind": "rect",
+                "center": {
+                  "x": -0.5375,
+                  "y": 0.65125
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "cloud-l-r1c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.7875,
+                  "y": 0.58875
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "cloud-l-r1c1",
+                "kind": "rect",
+                "center": {
+                  "x": -0.725,
+                  "y": 0.58875
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "cloud-l-r1c2",
+                "kind": "rect",
+                "center": {
+                  "x": -0.6625,
+                  "y": 0.58875
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "cloud-l-r1c3",
+                "kind": "rect",
+                "center": {
+                  "x": -0.6,
+                  "y": 0.58875
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "cloud-l-r1c4",
+                "kind": "rect",
+                "center": {
+                  "x": -0.5375,
+                  "y": 0.58875
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "cloud-l-r1c5",
+                "kind": "rect",
+                "center": {
+                  "x": -0.475,
+                  "y": 0.58875
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              }
+            ]
+          },
+          {
+            "id": "cloud-r",
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "skyHi"
+              }
+            },
+            "kind": "group",
+            "children": [
+              {
+                "id": "cloud-r-r0c2",
+                "kind": "rect",
+                "center": {
+                  "x": 0.40625,
+                  "y": 0.81125
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "cloud-r-r0c3",
+                "kind": "rect",
+                "center": {
+                  "x": 0.46875,
+                  "y": 0.81125
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "cloud-r-r0c4",
+                "kind": "rect",
+                "center": {
+                  "x": 0.53125,
+                  "y": 0.81125
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "cloud-r-r0c5",
+                "kind": "rect",
+                "center": {
+                  "x": 0.59375,
+                  "y": 0.81125
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "cloud-r-r1c1",
+                "kind": "rect",
+                "center": {
+                  "x": 0.34375,
+                  "y": 0.74875
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "cloud-r-r1c2",
+                "kind": "rect",
+                "center": {
+                  "x": 0.40625,
+                  "y": 0.74875
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "cloud-r-r1c3",
+                "kind": "rect",
+                "center": {
+                  "x": 0.46875,
+                  "y": 0.74875
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "cloud-r-r1c4",
+                "kind": "rect",
+                "center": {
+                  "x": 0.53125,
+                  "y": 0.74875
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "cloud-r-r1c5",
+                "kind": "rect",
+                "center": {
+                  "x": 0.59375,
+                  "y": 0.74875
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "cloud-r-r1c6",
+                "kind": "rect",
+                "center": {
+                  "x": 0.65625,
+                  "y": 0.74875
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ground-layer",
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "ground"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": -0.6
+            },
+            "width": 2,
+            "height": 0.8
+          },
+          {
+            "id": "horizon",
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "groundHi"
+              }
+            },
+            "kind": "group",
+            "children": [
+              {
+                "id": "horizon-r0c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.96875,
+                  "y": -0.22
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "horizon-r0c1",
+                "kind": "rect",
+                "center": {
+                  "x": -0.90625,
+                  "y": -0.22
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "horizon-r0c2",
+                "kind": "rect",
+                "center": {
+                  "x": -0.84375,
+                  "y": -0.22
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "horizon-r0c3",
+                "kind": "rect",
+                "center": {
+                  "x": -0.78125,
+                  "y": -0.22
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "horizon-r0c4",
+                "kind": "rect",
+                "center": {
+                  "x": -0.71875,
+                  "y": -0.22
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "horizon-r0c5",
+                "kind": "rect",
+                "center": {
+                  "x": -0.65625,
+                  "y": -0.22
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "horizon-r0c6",
+                "kind": "rect",
+                "center": {
+                  "x": -0.59375,
+                  "y": -0.22
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "horizon-r0c7",
+                "kind": "rect",
+                "center": {
+                  "x": -0.53125,
+                  "y": -0.22
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "horizon-r0c8",
+                "kind": "rect",
+                "center": {
+                  "x": -0.46875,
+                  "y": -0.22
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "horizon-r0c9",
+                "kind": "rect",
+                "center": {
+                  "x": -0.40625,
+                  "y": -0.22
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "horizon-r0c10",
+                "kind": "rect",
+                "center": {
+                  "x": -0.34375,
+                  "y": -0.22
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "horizon-r0c11",
+                "kind": "rect",
+                "center": {
+                  "x": -0.28125,
+                  "y": -0.22
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "horizon-r0c12",
+                "kind": "rect",
+                "center": {
+                  "x": -0.21875,
+                  "y": -0.22
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "horizon-r0c13",
+                "kind": "rect",
+                "center": {
+                  "x": -0.15625,
+                  "y": -0.22
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "horizon-r0c14",
+                "kind": "rect",
+                "center": {
+                  "x": -0.09375,
+                  "y": -0.22
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "horizon-r0c15",
+                "kind": "rect",
+                "center": {
+                  "x": -0.03125,
+                  "y": -0.22
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "horizon-r0c16",
+                "kind": "rect",
+                "center": {
+                  "x": 0.03125,
+                  "y": -0.22
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "horizon-r0c17",
+                "kind": "rect",
+                "center": {
+                  "x": 0.09375,
+                  "y": -0.22
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "horizon-r0c18",
+                "kind": "rect",
+                "center": {
+                  "x": 0.15625,
+                  "y": -0.22
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "horizon-r0c19",
+                "kind": "rect",
+                "center": {
+                  "x": 0.21875,
+                  "y": -0.22
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "horizon-r0c20",
+                "kind": "rect",
+                "center": {
+                  "x": 0.28125,
+                  "y": -0.22
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "horizon-r0c21",
+                "kind": "rect",
+                "center": {
+                  "x": 0.34375,
+                  "y": -0.22
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "horizon-r0c22",
+                "kind": "rect",
+                "center": {
+                  "x": 0.40625,
+                  "y": -0.22
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "horizon-r0c23",
+                "kind": "rect",
+                "center": {
+                  "x": 0.46875,
+                  "y": -0.22
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "horizon-r0c24",
+                "kind": "rect",
+                "center": {
+                  "x": 0.53125,
+                  "y": -0.22
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "horizon-r0c25",
+                "kind": "rect",
+                "center": {
+                  "x": 0.59375,
+                  "y": -0.22
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "horizon-r0c26",
+                "kind": "rect",
+                "center": {
+                  "x": 0.65625,
+                  "y": -0.22
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "horizon-r0c27",
+                "kind": "rect",
+                "center": {
+                  "x": 0.71875,
+                  "y": -0.22
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "horizon-r0c28",
+                "kind": "rect",
+                "center": {
+                  "x": 0.78125,
+                  "y": -0.22
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "horizon-r0c29",
+                "kind": "rect",
+                "center": {
+                  "x": 0.84375,
+                  "y": -0.22
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "horizon-r0c30",
+                "kind": "rect",
+                "center": {
+                  "x": 0.90625,
+                  "y": -0.22
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "horizon-r0c31",
+                "kind": "rect",
+                "center": {
+                  "x": 0.96875,
+                  "y": -0.22
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              }
+            ]
+          },
+          {
+            "id": "dither",
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "groundLo"
+              }
+            },
+            "kind": "group",
+            "children": [
+              {
+                "id": "dither-r0c1",
+                "kind": "rect",
+                "center": {
+                  "x": -0.8125,
+                  "y": -0.39249999999999996
+                },
+                "width": 0.125,
+                "height": 0.125
+              },
+              {
+                "id": "dither-r0c4",
+                "kind": "rect",
+                "center": {
+                  "x": -0.4375,
+                  "y": -0.39249999999999996
+                },
+                "width": 0.125,
+                "height": 0.125
+              },
+              {
+                "id": "dither-r0c7",
+                "kind": "rect",
+                "center": {
+                  "x": -0.0625,
+                  "y": -0.39249999999999996
+                },
+                "width": 0.125,
+                "height": 0.125
+              },
+              {
+                "id": "dither-r0c10",
+                "kind": "rect",
+                "center": {
+                  "x": 0.3125,
+                  "y": -0.39249999999999996
+                },
+                "width": 0.125,
+                "height": 0.125
+              },
+              {
+                "id": "dither-r0c13",
+                "kind": "rect",
+                "center": {
+                  "x": 0.6875,
+                  "y": -0.39249999999999996
+                },
+                "width": 0.125,
+                "height": 0.125
+              },
+              {
+                "id": "dither-r1c3",
+                "kind": "rect",
+                "center": {
+                  "x": -0.5625,
+                  "y": -0.5175
+                },
+                "width": 0.125,
+                "height": 0.125
+              },
+              {
+                "id": "dither-r1c8",
+                "kind": "rect",
+                "center": {
+                  "x": 0.0625,
+                  "y": -0.5175
+                },
+                "width": 0.125,
+                "height": 0.125
+              },
+              {
+                "id": "dither-r1c12",
+                "kind": "rect",
+                "center": {
+                  "x": 0.5625,
+                  "y": -0.5175
+                },
+                "width": 0.125,
+                "height": 0.125
+              },
+              {
+                "id": "dither-r2c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.9375,
+                  "y": -0.6425
+                },
+                "width": 0.125,
+                "height": 0.125
+              },
+              {
+                "id": "dither-r2c5",
+                "kind": "rect",
+                "center": {
+                  "x": -0.3125,
+                  "y": -0.6425
+                },
+                "width": 0.125,
+                "height": 0.125
+              },
+              {
+                "id": "dither-r2c10",
+                "kind": "rect",
+                "center": {
+                  "x": 0.3125,
+                  "y": -0.6425
+                },
+                "width": 0.125,
+                "height": 0.125
+              },
+              {
+                "id": "dither-r2c15",
+                "kind": "rect",
+                "center": {
+                  "x": 0.9375,
+                  "y": -0.6425
+                },
+                "width": 0.125,
+                "height": 0.125
+              },
+              {
+                "id": "dither-r3c2",
+                "kind": "rect",
+                "center": {
+                  "x": -0.6875,
+                  "y": -0.7675
+                },
+                "width": 0.125,
+                "height": 0.125
+              },
+              {
+                "id": "dither-r3c6",
+                "kind": "rect",
+                "center": {
+                  "x": -0.1875,
+                  "y": -0.7675
+                },
+                "width": 0.125,
+                "height": 0.125
+              },
+              {
+                "id": "dither-r3c9",
+                "kind": "rect",
+                "center": {
+                  "x": 0.1875,
+                  "y": -0.7675
+                },
+                "width": 0.125,
+                "height": 0.125
+              },
+              {
+                "id": "dither-r3c13",
+                "kind": "rect",
+                "center": {
+                  "x": 0.6875,
+                  "y": -0.7675
+                },
+                "width": 0.125,
+                "height": 0.125
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "shadows",
+        "kind": "group",
+        "children": [
+          {
+            "id": "st-shadow",
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "groundLo"
+              }
+            },
+            "kind": "group",
+            "children": [
+              {
+                "id": "st-shadow-r0c1",
+                "kind": "rect",
+                "center": {
+                  "x": -0.34375,
+                  "y": -0.36
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "st-shadow-r0c2",
+                "kind": "rect",
+                "center": {
+                  "x": -0.28125,
+                  "y": -0.36
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "st-shadow-r0c3",
+                "kind": "rect",
+                "center": {
+                  "x": -0.21875,
+                  "y": -0.36
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "st-shadow-r0c4",
+                "kind": "rect",
+                "center": {
+                  "x": -0.15625,
+                  "y": -0.36
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "st-shadow-r0c5",
+                "kind": "rect",
+                "center": {
+                  "x": -0.09375,
+                  "y": -0.36
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "st-shadow-r0c6",
+                "kind": "rect",
+                "center": {
+                  "x": -0.03125,
+                  "y": -0.36
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "st-shadow-r0c7",
+                "kind": "rect",
+                "center": {
+                  "x": 0.03125,
+                  "y": -0.36
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "st-shadow-r0c8",
+                "kind": "rect",
+                "center": {
+                  "x": 0.09375,
+                  "y": -0.36
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "st-shadow-r0c9",
+                "kind": "rect",
+                "center": {
+                  "x": 0.15625,
+                  "y": -0.36
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "st-shadow-r0c10",
+                "kind": "rect",
+                "center": {
+                  "x": 0.21875,
+                  "y": -0.36
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "st-shadow-r0c11",
+                "kind": "rect",
+                "center": {
+                  "x": 0.28125,
+                  "y": -0.36
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "st-shadow-r0c12",
+                "kind": "rect",
+                "center": {
+                  "x": 0.34375,
+                  "y": -0.36
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "station",
+        "kind": "group",
+        "children": [
+          {
+            "id": "chassis",
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "body"
+              }
+            },
+            "kind": "group",
+            "children": [
+              {
+                "id": "chassis-r0c1",
+                "kind": "rect",
+                "center": {
+                  "x": -0.34375,
+                  "y": 0.30125
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r0c2",
+                "kind": "rect",
+                "center": {
+                  "x": -0.28125,
+                  "y": 0.30125
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r0c3",
+                "kind": "rect",
+                "center": {
+                  "x": -0.21875,
+                  "y": 0.30125
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r0c4",
+                "kind": "rect",
+                "center": {
+                  "x": -0.15625,
+                  "y": 0.30125
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r0c5",
+                "kind": "rect",
+                "center": {
+                  "x": -0.09375,
+                  "y": 0.30125
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r0c6",
+                "kind": "rect",
+                "center": {
+                  "x": -0.03125,
+                  "y": 0.30125
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r0c7",
+                "kind": "rect",
+                "center": {
+                  "x": 0.03125,
+                  "y": 0.30125
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r0c8",
+                "kind": "rect",
+                "center": {
+                  "x": 0.09375,
+                  "y": 0.30125
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r0c9",
+                "kind": "rect",
+                "center": {
+                  "x": 0.15625,
+                  "y": 0.30125
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r0c10",
+                "kind": "rect",
+                "center": {
+                  "x": 0.21875,
+                  "y": 0.30125
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r0c11",
+                "kind": "rect",
+                "center": {
+                  "x": 0.28125,
+                  "y": 0.30125
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r0c12",
+                "kind": "rect",
+                "center": {
+                  "x": 0.34375,
+                  "y": 0.30125
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r1c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.40625,
+                  "y": 0.23875000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r1c1",
+                "kind": "rect",
+                "center": {
+                  "x": -0.34375,
+                  "y": 0.23875000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r1c2",
+                "kind": "rect",
+                "center": {
+                  "x": -0.28125,
+                  "y": 0.23875000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r1c3",
+                "kind": "rect",
+                "center": {
+                  "x": -0.21875,
+                  "y": 0.23875000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r1c4",
+                "kind": "rect",
+                "center": {
+                  "x": -0.15625,
+                  "y": 0.23875000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r1c5",
+                "kind": "rect",
+                "center": {
+                  "x": -0.09375,
+                  "y": 0.23875000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r1c6",
+                "kind": "rect",
+                "center": {
+                  "x": -0.03125,
+                  "y": 0.23875000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r1c7",
+                "kind": "rect",
+                "center": {
+                  "x": 0.03125,
+                  "y": 0.23875000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r1c8",
+                "kind": "rect",
+                "center": {
+                  "x": 0.09375,
+                  "y": 0.23875000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r1c9",
+                "kind": "rect",
+                "center": {
+                  "x": 0.15625,
+                  "y": 0.23875000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r1c10",
+                "kind": "rect",
+                "center": {
+                  "x": 0.21875,
+                  "y": 0.23875000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r1c11",
+                "kind": "rect",
+                "center": {
+                  "x": 0.28125,
+                  "y": 0.23875000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r1c12",
+                "kind": "rect",
+                "center": {
+                  "x": 0.34375,
+                  "y": 0.23875000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r1c13",
+                "kind": "rect",
+                "center": {
+                  "x": 0.40625,
+                  "y": 0.23875000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r2c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.40625,
+                  "y": 0.17625000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r2c1",
+                "kind": "rect",
+                "center": {
+                  "x": -0.34375,
+                  "y": 0.17625000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r2c2",
+                "kind": "rect",
+                "center": {
+                  "x": -0.28125,
+                  "y": 0.17625000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r2c3",
+                "kind": "rect",
+                "center": {
+                  "x": -0.21875,
+                  "y": 0.17625000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r2c4",
+                "kind": "rect",
+                "center": {
+                  "x": -0.15625,
+                  "y": 0.17625000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r2c5",
+                "kind": "rect",
+                "center": {
+                  "x": -0.09375,
+                  "y": 0.17625000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r2c6",
+                "kind": "rect",
+                "center": {
+                  "x": -0.03125,
+                  "y": 0.17625000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r2c7",
+                "kind": "rect",
+                "center": {
+                  "x": 0.03125,
+                  "y": 0.17625000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r2c8",
+                "kind": "rect",
+                "center": {
+                  "x": 0.09375,
+                  "y": 0.17625000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r2c9",
+                "kind": "rect",
+                "center": {
+                  "x": 0.15625,
+                  "y": 0.17625000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r2c10",
+                "kind": "rect",
+                "center": {
+                  "x": 0.21875,
+                  "y": 0.17625000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r2c11",
+                "kind": "rect",
+                "center": {
+                  "x": 0.28125,
+                  "y": 0.17625000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r2c12",
+                "kind": "rect",
+                "center": {
+                  "x": 0.34375,
+                  "y": 0.17625000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r2c13",
+                "kind": "rect",
+                "center": {
+                  "x": 0.40625,
+                  "y": 0.17625000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r3c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.40625,
+                  "y": 0.11375000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r3c1",
+                "kind": "rect",
+                "center": {
+                  "x": -0.34375,
+                  "y": 0.11375000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r3c2",
+                "kind": "rect",
+                "center": {
+                  "x": -0.28125,
+                  "y": 0.11375000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r3c3",
+                "kind": "rect",
+                "center": {
+                  "x": -0.21875,
+                  "y": 0.11375000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r3c4",
+                "kind": "rect",
+                "center": {
+                  "x": -0.15625,
+                  "y": 0.11375000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r3c5",
+                "kind": "rect",
+                "center": {
+                  "x": -0.09375,
+                  "y": 0.11375000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r3c6",
+                "kind": "rect",
+                "center": {
+                  "x": -0.03125,
+                  "y": 0.11375000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r3c7",
+                "kind": "rect",
+                "center": {
+                  "x": 0.03125,
+                  "y": 0.11375000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r3c8",
+                "kind": "rect",
+                "center": {
+                  "x": 0.09375,
+                  "y": 0.11375000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r3c9",
+                "kind": "rect",
+                "center": {
+                  "x": 0.15625,
+                  "y": 0.11375000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r3c10",
+                "kind": "rect",
+                "center": {
+                  "x": 0.21875,
+                  "y": 0.11375000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r3c11",
+                "kind": "rect",
+                "center": {
+                  "x": 0.28125,
+                  "y": 0.11375000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r3c12",
+                "kind": "rect",
+                "center": {
+                  "x": 0.34375,
+                  "y": 0.11375000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r3c13",
+                "kind": "rect",
+                "center": {
+                  "x": 0.40625,
+                  "y": 0.11375000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r4c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.40625,
+                  "y": 0.05125000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r4c1",
+                "kind": "rect",
+                "center": {
+                  "x": -0.34375,
+                  "y": 0.05125000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r4c2",
+                "kind": "rect",
+                "center": {
+                  "x": -0.28125,
+                  "y": 0.05125000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r4c3",
+                "kind": "rect",
+                "center": {
+                  "x": -0.21875,
+                  "y": 0.05125000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r4c4",
+                "kind": "rect",
+                "center": {
+                  "x": -0.15625,
+                  "y": 0.05125000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r4c5",
+                "kind": "rect",
+                "center": {
+                  "x": -0.09375,
+                  "y": 0.05125000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r4c6",
+                "kind": "rect",
+                "center": {
+                  "x": -0.03125,
+                  "y": 0.05125000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r4c7",
+                "kind": "rect",
+                "center": {
+                  "x": 0.03125,
+                  "y": 0.05125000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r4c8",
+                "kind": "rect",
+                "center": {
+                  "x": 0.09375,
+                  "y": 0.05125000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r4c9",
+                "kind": "rect",
+                "center": {
+                  "x": 0.15625,
+                  "y": 0.05125000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r4c10",
+                "kind": "rect",
+                "center": {
+                  "x": 0.21875,
+                  "y": 0.05125000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r4c11",
+                "kind": "rect",
+                "center": {
+                  "x": 0.28125,
+                  "y": 0.05125000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r4c12",
+                "kind": "rect",
+                "center": {
+                  "x": 0.34375,
+                  "y": 0.05125000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r4c13",
+                "kind": "rect",
+                "center": {
+                  "x": 0.40625,
+                  "y": 0.05125000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r5c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.40625,
+                  "y": -0.011249999999999982
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r5c1",
+                "kind": "rect",
+                "center": {
+                  "x": -0.34375,
+                  "y": -0.011249999999999982
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r5c2",
+                "kind": "rect",
+                "center": {
+                  "x": -0.28125,
+                  "y": -0.011249999999999982
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r5c3",
+                "kind": "rect",
+                "center": {
+                  "x": -0.21875,
+                  "y": -0.011249999999999982
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r5c4",
+                "kind": "rect",
+                "center": {
+                  "x": -0.15625,
+                  "y": -0.011249999999999982
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r5c5",
+                "kind": "rect",
+                "center": {
+                  "x": -0.09375,
+                  "y": -0.011249999999999982
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r5c6",
+                "kind": "rect",
+                "center": {
+                  "x": -0.03125,
+                  "y": -0.011249999999999982
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r5c7",
+                "kind": "rect",
+                "center": {
+                  "x": 0.03125,
+                  "y": -0.011249999999999982
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r5c8",
+                "kind": "rect",
+                "center": {
+                  "x": 0.09375,
+                  "y": -0.011249999999999982
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r5c9",
+                "kind": "rect",
+                "center": {
+                  "x": 0.15625,
+                  "y": -0.011249999999999982
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r5c10",
+                "kind": "rect",
+                "center": {
+                  "x": 0.21875,
+                  "y": -0.011249999999999982
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r5c11",
+                "kind": "rect",
+                "center": {
+                  "x": 0.28125,
+                  "y": -0.011249999999999982
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r5c12",
+                "kind": "rect",
+                "center": {
+                  "x": 0.34375,
+                  "y": -0.011249999999999982
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r5c13",
+                "kind": "rect",
+                "center": {
+                  "x": 0.40625,
+                  "y": -0.011249999999999982
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r6c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.40625,
+                  "y": -0.07374999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r6c1",
+                "kind": "rect",
+                "center": {
+                  "x": -0.34375,
+                  "y": -0.07374999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r6c2",
+                "kind": "rect",
+                "center": {
+                  "x": -0.28125,
+                  "y": -0.07374999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r6c3",
+                "kind": "rect",
+                "center": {
+                  "x": -0.21875,
+                  "y": -0.07374999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r6c4",
+                "kind": "rect",
+                "center": {
+                  "x": -0.15625,
+                  "y": -0.07374999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r6c5",
+                "kind": "rect",
+                "center": {
+                  "x": -0.09375,
+                  "y": -0.07374999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r6c6",
+                "kind": "rect",
+                "center": {
+                  "x": -0.03125,
+                  "y": -0.07374999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r6c7",
+                "kind": "rect",
+                "center": {
+                  "x": 0.03125,
+                  "y": -0.07374999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r6c8",
+                "kind": "rect",
+                "center": {
+                  "x": 0.09375,
+                  "y": -0.07374999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r6c9",
+                "kind": "rect",
+                "center": {
+                  "x": 0.15625,
+                  "y": -0.07374999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r6c10",
+                "kind": "rect",
+                "center": {
+                  "x": 0.21875,
+                  "y": -0.07374999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r6c11",
+                "kind": "rect",
+                "center": {
+                  "x": 0.28125,
+                  "y": -0.07374999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r6c12",
+                "kind": "rect",
+                "center": {
+                  "x": 0.34375,
+                  "y": -0.07374999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r6c13",
+                "kind": "rect",
+                "center": {
+                  "x": 0.40625,
+                  "y": -0.07374999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r7c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.40625,
+                  "y": -0.13624999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r7c1",
+                "kind": "rect",
+                "center": {
+                  "x": -0.34375,
+                  "y": -0.13624999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r7c2",
+                "kind": "rect",
+                "center": {
+                  "x": -0.28125,
+                  "y": -0.13624999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r7c3",
+                "kind": "rect",
+                "center": {
+                  "x": -0.21875,
+                  "y": -0.13624999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r7c4",
+                "kind": "rect",
+                "center": {
+                  "x": -0.15625,
+                  "y": -0.13624999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r7c5",
+                "kind": "rect",
+                "center": {
+                  "x": -0.09375,
+                  "y": -0.13624999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r7c6",
+                "kind": "rect",
+                "center": {
+                  "x": -0.03125,
+                  "y": -0.13624999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r7c7",
+                "kind": "rect",
+                "center": {
+                  "x": 0.03125,
+                  "y": -0.13624999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r7c8",
+                "kind": "rect",
+                "center": {
+                  "x": 0.09375,
+                  "y": -0.13624999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r7c9",
+                "kind": "rect",
+                "center": {
+                  "x": 0.15625,
+                  "y": -0.13624999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r7c10",
+                "kind": "rect",
+                "center": {
+                  "x": 0.21875,
+                  "y": -0.13624999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r7c11",
+                "kind": "rect",
+                "center": {
+                  "x": 0.28125,
+                  "y": -0.13624999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r7c12",
+                "kind": "rect",
+                "center": {
+                  "x": 0.34375,
+                  "y": -0.13624999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r7c13",
+                "kind": "rect",
+                "center": {
+                  "x": 0.40625,
+                  "y": -0.13624999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r8c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.40625,
+                  "y": -0.19874999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r8c1",
+                "kind": "rect",
+                "center": {
+                  "x": -0.34375,
+                  "y": -0.19874999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r8c2",
+                "kind": "rect",
+                "center": {
+                  "x": -0.28125,
+                  "y": -0.19874999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r8c3",
+                "kind": "rect",
+                "center": {
+                  "x": -0.21875,
+                  "y": -0.19874999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r8c4",
+                "kind": "rect",
+                "center": {
+                  "x": -0.15625,
+                  "y": -0.19874999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r8c5",
+                "kind": "rect",
+                "center": {
+                  "x": -0.09375,
+                  "y": -0.19874999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r8c6",
+                "kind": "rect",
+                "center": {
+                  "x": -0.03125,
+                  "y": -0.19874999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r8c7",
+                "kind": "rect",
+                "center": {
+                  "x": 0.03125,
+                  "y": -0.19874999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r8c8",
+                "kind": "rect",
+                "center": {
+                  "x": 0.09375,
+                  "y": -0.19874999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r8c9",
+                "kind": "rect",
+                "center": {
+                  "x": 0.15625,
+                  "y": -0.19874999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r8c10",
+                "kind": "rect",
+                "center": {
+                  "x": 0.21875,
+                  "y": -0.19874999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r8c11",
+                "kind": "rect",
+                "center": {
+                  "x": 0.28125,
+                  "y": -0.19874999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r8c12",
+                "kind": "rect",
+                "center": {
+                  "x": 0.34375,
+                  "y": -0.19874999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r8c13",
+                "kind": "rect",
+                "center": {
+                  "x": 0.40625,
+                  "y": -0.19874999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r9c1",
+                "kind": "rect",
+                "center": {
+                  "x": -0.34375,
+                  "y": -0.26125
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r9c2",
+                "kind": "rect",
+                "center": {
+                  "x": -0.28125,
+                  "y": -0.26125
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r9c3",
+                "kind": "rect",
+                "center": {
+                  "x": -0.21875,
+                  "y": -0.26125
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r9c4",
+                "kind": "rect",
+                "center": {
+                  "x": -0.15625,
+                  "y": -0.26125
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r9c5",
+                "kind": "rect",
+                "center": {
+                  "x": -0.09375,
+                  "y": -0.26125
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r9c6",
+                "kind": "rect",
+                "center": {
+                  "x": -0.03125,
+                  "y": -0.26125
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r9c7",
+                "kind": "rect",
+                "center": {
+                  "x": 0.03125,
+                  "y": -0.26125
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r9c8",
+                "kind": "rect",
+                "center": {
+                  "x": 0.09375,
+                  "y": -0.26125
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r9c9",
+                "kind": "rect",
+                "center": {
+                  "x": 0.15625,
+                  "y": -0.26125
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r9c10",
+                "kind": "rect",
+                "center": {
+                  "x": 0.21875,
+                  "y": -0.26125
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r9c11",
+                "kind": "rect",
+                "center": {
+                  "x": 0.28125,
+                  "y": -0.26125
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "chassis-r9c12",
+                "kind": "rect",
+                "center": {
+                  "x": 0.34375,
+                  "y": -0.26125
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              }
+            ]
+          },
+          {
+            "id": "top-hi",
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "bodyHi"
+              }
+            },
+            "kind": "group",
+            "children": [
+              {
+                "id": "top-hi-r0c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.34375,
+                  "y": 0.3
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "top-hi-r0c1",
+                "kind": "rect",
+                "center": {
+                  "x": -0.28125,
+                  "y": 0.3
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "top-hi-r0c2",
+                "kind": "rect",
+                "center": {
+                  "x": -0.21875,
+                  "y": 0.3
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "top-hi-r0c3",
+                "kind": "rect",
+                "center": {
+                  "x": -0.15625,
+                  "y": 0.3
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "top-hi-r0c4",
+                "kind": "rect",
+                "center": {
+                  "x": -0.09375,
+                  "y": 0.3
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "top-hi-r0c5",
+                "kind": "rect",
+                "center": {
+                  "x": -0.03125,
+                  "y": 0.3
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "top-hi-r0c6",
+                "kind": "rect",
+                "center": {
+                  "x": 0.03125,
+                  "y": 0.3
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "top-hi-r0c7",
+                "kind": "rect",
+                "center": {
+                  "x": 0.09375,
+                  "y": 0.3
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "top-hi-r0c8",
+                "kind": "rect",
+                "center": {
+                  "x": 0.15625,
+                  "y": 0.3
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "top-hi-r0c9",
+                "kind": "rect",
+                "center": {
+                  "x": 0.21875,
+                  "y": 0.3
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "top-hi-r0c10",
+                "kind": "rect",
+                "center": {
+                  "x": 0.28125,
+                  "y": 0.3
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "top-hi-r0c11",
+                "kind": "rect",
+                "center": {
+                  "x": 0.34375,
+                  "y": 0.3
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              }
+            ]
+          },
+          {
+            "id": "bot-lo",
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "bodyLo"
+              }
+            },
+            "kind": "group",
+            "children": [
+              {
+                "id": "bot-lo-r0c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.34375,
+                  "y": -0.26
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bot-lo-r0c1",
+                "kind": "rect",
+                "center": {
+                  "x": -0.28125,
+                  "y": -0.26
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bot-lo-r0c2",
+                "kind": "rect",
+                "center": {
+                  "x": -0.21875,
+                  "y": -0.26
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bot-lo-r0c3",
+                "kind": "rect",
+                "center": {
+                  "x": -0.15625,
+                  "y": -0.26
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bot-lo-r0c4",
+                "kind": "rect",
+                "center": {
+                  "x": -0.09375,
+                  "y": -0.26
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bot-lo-r0c5",
+                "kind": "rect",
+                "center": {
+                  "x": -0.03125,
+                  "y": -0.26
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bot-lo-r0c6",
+                "kind": "rect",
+                "center": {
+                  "x": 0.03125,
+                  "y": -0.26
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bot-lo-r0c7",
+                "kind": "rect",
+                "center": {
+                  "x": 0.09375,
+                  "y": -0.26
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bot-lo-r0c8",
+                "kind": "rect",
+                "center": {
+                  "x": 0.15625,
+                  "y": -0.26
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bot-lo-r0c9",
+                "kind": "rect",
+                "center": {
+                  "x": 0.21875,
+                  "y": -0.26
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bot-lo-r0c10",
+                "kind": "rect",
+                "center": {
+                  "x": 0.28125,
+                  "y": -0.26
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bot-lo-r0c11",
+                "kind": "rect",
+                "center": {
+                  "x": 0.34375,
+                  "y": -0.26
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              }
+            ]
+          },
+          {
+            "id": "left-lo",
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "bodyLo"
+              }
+            },
+            "kind": "group",
+            "children": [
+              {
+                "id": "left-lo-r0c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.406,
+                  "y": 0.2075
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "left-lo-r1c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.406,
+                  "y": 0.145
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "left-lo-r2c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.406,
+                  "y": 0.08249999999999999
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "left-lo-r3c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.406,
+                  "y": 0.01999999999999999
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "left-lo-r4c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.406,
+                  "y": -0.04250000000000001
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "left-lo-r5c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.406,
+                  "y": -0.10500000000000001
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "left-lo-r6c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.406,
+                  "y": -0.1675
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              }
+            ]
+          },
+          {
+            "id": "right-hi",
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "bodyHi"
+              }
+            },
+            "kind": "group",
+            "children": [
+              {
+                "id": "right-hi-r0c0",
+                "kind": "rect",
+                "center": {
+                  "x": 0.406,
+                  "y": 0.2075
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "right-hi-r1c0",
+                "kind": "rect",
+                "center": {
+                  "x": 0.406,
+                  "y": 0.145
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "right-hi-r2c0",
+                "kind": "rect",
+                "center": {
+                  "x": 0.406,
+                  "y": 0.08249999999999999
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "right-hi-r3c0",
+                "kind": "rect",
+                "center": {
+                  "x": 0.406,
+                  "y": 0.01999999999999999
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "right-hi-r4c0",
+                "kind": "rect",
+                "center": {
+                  "x": 0.406,
+                  "y": -0.04250000000000001
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "right-hi-r5c0",
+                "kind": "rect",
+                "center": {
+                  "x": 0.406,
+                  "y": -0.10500000000000001
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "right-hi-r6c0",
+                "kind": "rect",
+                "center": {
+                  "x": 0.406,
+                  "y": -0.1675
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              }
+            ]
+          },
+          {
+            "id": "bezel",
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "ink"
+              }
+            },
+            "kind": "group",
+            "children": [
+              {
+                "id": "bezel-r0c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.25,
+                  "y": 0.22499999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r0c1",
+                "kind": "rect",
+                "center": {
+                  "x": -0.1875,
+                  "y": 0.22499999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r0c2",
+                "kind": "rect",
+                "center": {
+                  "x": -0.125,
+                  "y": 0.22499999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r0c3",
+                "kind": "rect",
+                "center": {
+                  "x": -0.0625,
+                  "y": 0.22499999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r0c4",
+                "kind": "rect",
+                "center": {
+                  "x": 0,
+                  "y": 0.22499999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r0c5",
+                "kind": "rect",
+                "center": {
+                  "x": 0.0625,
+                  "y": 0.22499999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r0c6",
+                "kind": "rect",
+                "center": {
+                  "x": 0.125,
+                  "y": 0.22499999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r0c7",
+                "kind": "rect",
+                "center": {
+                  "x": 0.1875,
+                  "y": 0.22499999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r0c8",
+                "kind": "rect",
+                "center": {
+                  "x": 0.25,
+                  "y": 0.22499999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r1c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.25,
+                  "y": 0.16249999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r1c1",
+                "kind": "rect",
+                "center": {
+                  "x": -0.1875,
+                  "y": 0.16249999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r1c2",
+                "kind": "rect",
+                "center": {
+                  "x": -0.125,
+                  "y": 0.16249999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r1c3",
+                "kind": "rect",
+                "center": {
+                  "x": -0.0625,
+                  "y": 0.16249999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r1c4",
+                "kind": "rect",
+                "center": {
+                  "x": 0,
+                  "y": 0.16249999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r1c5",
+                "kind": "rect",
+                "center": {
+                  "x": 0.0625,
+                  "y": 0.16249999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r1c6",
+                "kind": "rect",
+                "center": {
+                  "x": 0.125,
+                  "y": 0.16249999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r1c7",
+                "kind": "rect",
+                "center": {
+                  "x": 0.1875,
+                  "y": 0.16249999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r1c8",
+                "kind": "rect",
+                "center": {
+                  "x": 0.25,
+                  "y": 0.16249999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r2c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.25,
+                  "y": 0.09999999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r2c1",
+                "kind": "rect",
+                "center": {
+                  "x": -0.1875,
+                  "y": 0.09999999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r2c2",
+                "kind": "rect",
+                "center": {
+                  "x": -0.125,
+                  "y": 0.09999999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r2c3",
+                "kind": "rect",
+                "center": {
+                  "x": -0.0625,
+                  "y": 0.09999999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r2c4",
+                "kind": "rect",
+                "center": {
+                  "x": 0,
+                  "y": 0.09999999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r2c5",
+                "kind": "rect",
+                "center": {
+                  "x": 0.0625,
+                  "y": 0.09999999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r2c6",
+                "kind": "rect",
+                "center": {
+                  "x": 0.125,
+                  "y": 0.09999999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r2c7",
+                "kind": "rect",
+                "center": {
+                  "x": 0.1875,
+                  "y": 0.09999999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r2c8",
+                "kind": "rect",
+                "center": {
+                  "x": 0.25,
+                  "y": 0.09999999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r3c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.25,
+                  "y": 0.03749999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r3c1",
+                "kind": "rect",
+                "center": {
+                  "x": -0.1875,
+                  "y": 0.03749999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r3c2",
+                "kind": "rect",
+                "center": {
+                  "x": -0.125,
+                  "y": 0.03749999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r3c3",
+                "kind": "rect",
+                "center": {
+                  "x": -0.0625,
+                  "y": 0.03749999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r3c4",
+                "kind": "rect",
+                "center": {
+                  "x": 0,
+                  "y": 0.03749999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r3c5",
+                "kind": "rect",
+                "center": {
+                  "x": 0.0625,
+                  "y": 0.03749999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r3c6",
+                "kind": "rect",
+                "center": {
+                  "x": 0.125,
+                  "y": 0.03749999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r3c7",
+                "kind": "rect",
+                "center": {
+                  "x": 0.1875,
+                  "y": 0.03749999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r3c8",
+                "kind": "rect",
+                "center": {
+                  "x": 0.25,
+                  "y": 0.03749999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r4c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.25,
+                  "y": -0.025000000000000022
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r4c1",
+                "kind": "rect",
+                "center": {
+                  "x": -0.1875,
+                  "y": -0.025000000000000022
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r4c2",
+                "kind": "rect",
+                "center": {
+                  "x": -0.125,
+                  "y": -0.025000000000000022
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r4c3",
+                "kind": "rect",
+                "center": {
+                  "x": -0.0625,
+                  "y": -0.025000000000000022
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r4c4",
+                "kind": "rect",
+                "center": {
+                  "x": 0,
+                  "y": -0.025000000000000022
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r4c5",
+                "kind": "rect",
+                "center": {
+                  "x": 0.0625,
+                  "y": -0.025000000000000022
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r4c6",
+                "kind": "rect",
+                "center": {
+                  "x": 0.125,
+                  "y": -0.025000000000000022
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r4c7",
+                "kind": "rect",
+                "center": {
+                  "x": 0.1875,
+                  "y": -0.025000000000000022
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "bezel-r4c8",
+                "kind": "rect",
+                "center": {
+                  "x": 0.25,
+                  "y": -0.025000000000000022
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              }
+            ]
+          },
+          {
+            "id": "lcd-well",
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "screen"
+              }
+            },
+            "kind": "group",
+            "children": [
+              {
+                "id": "lcd-well-r0c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.1875,
+                  "y": 0.1625
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "lcd-well-r0c1",
+                "kind": "rect",
+                "center": {
+                  "x": -0.125,
+                  "y": 0.1625
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "lcd-well-r0c2",
+                "kind": "rect",
+                "center": {
+                  "x": -0.0625,
+                  "y": 0.1625
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "lcd-well-r0c3",
+                "kind": "rect",
+                "center": {
+                  "x": 0,
+                  "y": 0.1625
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "lcd-well-r0c4",
+                "kind": "rect",
+                "center": {
+                  "x": 0.0625,
+                  "y": 0.1625
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "lcd-well-r0c5",
+                "kind": "rect",
+                "center": {
+                  "x": 0.125,
+                  "y": 0.1625
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "lcd-well-r0c6",
+                "kind": "rect",
+                "center": {
+                  "x": 0.1875,
+                  "y": 0.1625
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "lcd-well-r1c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.1875,
+                  "y": 0.1
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "lcd-well-r1c1",
+                "kind": "rect",
+                "center": {
+                  "x": -0.125,
+                  "y": 0.1
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "lcd-well-r1c2",
+                "kind": "rect",
+                "center": {
+                  "x": -0.0625,
+                  "y": 0.1
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "lcd-well-r1c3",
+                "kind": "rect",
+                "center": {
+                  "x": 0,
+                  "y": 0.1
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "lcd-well-r1c4",
+                "kind": "rect",
+                "center": {
+                  "x": 0.0625,
+                  "y": 0.1
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "lcd-well-r1c5",
+                "kind": "rect",
+                "center": {
+                  "x": 0.125,
+                  "y": 0.1
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "lcd-well-r1c6",
+                "kind": "rect",
+                "center": {
+                  "x": 0.1875,
+                  "y": 0.1
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "lcd-well-r2c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.1875,
+                  "y": 0.037500000000000006
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "lcd-well-r2c1",
+                "kind": "rect",
+                "center": {
+                  "x": -0.125,
+                  "y": 0.037500000000000006
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "lcd-well-r2c2",
+                "kind": "rect",
+                "center": {
+                  "x": -0.0625,
+                  "y": 0.037500000000000006
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "lcd-well-r2c3",
+                "kind": "rect",
+                "center": {
+                  "x": 0,
+                  "y": 0.037500000000000006
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "lcd-well-r2c4",
+                "kind": "rect",
+                "center": {
+                  "x": 0.0625,
+                  "y": 0.037500000000000006
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "lcd-well-r2c5",
+                "kind": "rect",
+                "center": {
+                  "x": 0.125,
+                  "y": 0.037500000000000006
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "lcd-well-r2c6",
+                "kind": "rect",
+                "center": {
+                  "x": 0.1875,
+                  "y": 0.037500000000000006
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              }
+            ]
+          },
+          {
+            "id": "lcd-data",
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "lcd"
+              }
+            },
+            "kind": "group",
+            "children": [
+              {
+                "id": "lcd-data-r0c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.15625,
+                  "y": 0.1625
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "lcd-data-r0c2",
+                "kind": "rect",
+                "center": {
+                  "x": -0.03125,
+                  "y": 0.1625
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "lcd-data-r0c3",
+                "kind": "rect",
+                "center": {
+                  "x": 0.03125,
+                  "y": 0.1625
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "lcd-data-r0c5",
+                "kind": "rect",
+                "center": {
+                  "x": 0.15625,
+                  "y": 0.1625
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "lcd-data-r1c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.15625,
+                  "y": 0.1
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "lcd-data-r1c1",
+                "kind": "rect",
+                "center": {
+                  "x": -0.09375,
+                  "y": 0.1
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "lcd-data-r1c3",
+                "kind": "rect",
+                "center": {
+                  "x": 0.03125,
+                  "y": 0.1
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "lcd-data-r1c4",
+                "kind": "rect",
+                "center": {
+                  "x": 0.09375,
+                  "y": 0.1
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "lcd-data-r2c1",
+                "kind": "rect",
+                "center": {
+                  "x": -0.09375,
+                  "y": 0.037500000000000006
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "lcd-data-r2c2",
+                "kind": "rect",
+                "center": {
+                  "x": -0.03125,
+                  "y": 0.037500000000000006
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "lcd-data-r2c4",
+                "kind": "rect",
+                "center": {
+                  "x": 0.09375,
+                  "y": 0.037500000000000006
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "lcd-data-r2c5",
+                "kind": "rect",
+                "center": {
+                  "x": 0.15625,
+                  "y": 0.037500000000000006
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              }
+            ]
+          },
+          {
+            "id": "led-a",
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "markA"
+              }
+            },
+            "kind": "group",
+            "children": [
+              {
+                "id": "led-a-r0c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.125,
+                  "y": -0.12
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              }
+            ]
+          },
+          {
+            "id": "led-b",
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "lcd"
+              }
+            },
+            "kind": "group",
+            "children": [
+              {
+                "id": "led-b-r0c0",
+                "kind": "rect",
+                "center": {
+                  "x": 0,
+                  "y": -0.12
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              }
+            ]
+          },
+          {
+            "id": "led-c",
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "markB"
+              }
+            },
+            "kind": "group",
+            "children": [
+              {
+                "id": "led-c-r0c0",
+                "kind": "rect",
+                "center": {
+                  "x": 0.125,
+                  "y": -0.12
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              }
+            ]
+          },
+          {
+            "id": "keys",
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "bodyMid"
+              }
+            },
+            "kind": "group",
+            "children": [
+              {
+                "id": "keys-r0c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.125,
+                  "y": -0.2
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "keys-r0c2",
+                "kind": "rect",
+                "center": {
+                  "x": 0,
+                  "y": -0.2
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "keys-r0c4",
+                "kind": "rect",
+                "center": {
+                  "x": 0.125,
+                  "y": -0.2
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              }
+            ]
+          },
+          {
+            "id": "foot-l",
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "ink"
+              }
+            },
+            "kind": "group",
+            "children": [
+              {
+                "id": "foot-l-r0c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.31125,
+                  "y": -0.34
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "foot-l-r0c1",
+                "kind": "rect",
+                "center": {
+                  "x": -0.24875000000000003,
+                  "y": -0.34
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              }
+            ]
+          },
+          {
+            "id": "foot-r",
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "ink"
+              }
+            },
+            "kind": "group",
+            "children": [
+              {
+                "id": "foot-r-r0c0",
+                "kind": "rect",
+                "center": {
+                  "x": 0.24875000000000003,
+                  "y": -0.34
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "foot-r-r0c1",
+                "kind": "rect",
+                "center": {
+                  "x": 0.31125,
+                  "y": -0.34
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              }
+            ]
+          },
+          {
+            "id": "mast-base",
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "bodyLo"
+              }
+            },
+            "kind": "group",
+            "children": [
+              {
+                "id": "mast-base-r0c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.31125,
+                  "y": 0.34
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "mast-base-r0c1",
+                "kind": "rect",
+                "center": {
+                  "x": -0.24875000000000003,
+                  "y": 0.34
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "vane",
+        "kind": "group",
+        "children": [
+          {
+            "id": "mast",
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "vaneLo"
+              }
+            },
+            "kind": "group",
+            "children": [
+              {
+                "id": "mast-r0c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.28,
+                  "y": 0.625
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "mast-r1c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.28,
+                  "y": 0.5625
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "mast-r2c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.28,
+                  "y": 0.5
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "mast-r3c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.28,
+                  "y": 0.4375
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "mast-r4c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.28,
+                  "y": 0.375
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              }
+            ]
+          },
+          {
+            "id": "hub",
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "bodyHi"
+              }
+            },
+            "kind": "group",
+            "children": [
+              {
+                "id": "hub-r0c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.28,
+                  "y": 0.66
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              }
+            ]
+          },
+          {
+            "id": "arrow",
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "vane"
+              }
+            },
+            "kind": "group",
+            "children": [
+              {
+                "id": "arrow-r0c3",
+                "kind": "rect",
+                "center": {
+                  "x": -0.09125,
+                  "y": 0.7225
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "arrow-r0c4",
+                "kind": "rect",
+                "center": {
+                  "x": -0.028749999999999998,
+                  "y": 0.7225
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "arrow-r0c5",
+                "kind": "rect",
+                "center": {
+                  "x": 0.03375,
+                  "y": 0.7225
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "arrow-r1c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.27875,
+                  "y": 0.66
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "arrow-r1c1",
+                "kind": "rect",
+                "center": {
+                  "x": -0.21625,
+                  "y": 0.66
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "arrow-r1c2",
+                "kind": "rect",
+                "center": {
+                  "x": -0.15375,
+                  "y": 0.66
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "arrow-r1c3",
+                "kind": "rect",
+                "center": {
+                  "x": -0.09125,
+                  "y": 0.66
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "arrow-r1c4",
+                "kind": "rect",
+                "center": {
+                  "x": -0.028749999999999998,
+                  "y": 0.66
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "arrow-r1c5",
+                "kind": "rect",
+                "center": {
+                  "x": 0.03375,
+                  "y": 0.66
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "arrow-r1c6",
+                "kind": "rect",
+                "center": {
+                  "x": 0.09625,
+                  "y": 0.66
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "arrow-r1c7",
+                "kind": "rect",
+                "center": {
+                  "x": 0.15875,
+                  "y": 0.66
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "arrow-r2c3",
+                "kind": "rect",
+                "center": {
+                  "x": -0.09125,
+                  "y": 0.5975
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "arrow-r2c4",
+                "kind": "rect",
+                "center": {
+                  "x": -0.028749999999999998,
+                  "y": 0.5975
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "arrow-r2c5",
+                "kind": "rect",
+                "center": {
+                  "x": 0.03375,
+                  "y": 0.5975
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              }
+            ]
+          },
+          {
+            "id": "tail",
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "vane"
+              }
+            },
+            "kind": "group",
+            "children": [
+              {
+                "id": "tail-r0c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.43125,
+                  "y": 0.785
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "tail-r1c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.43125,
+                  "y": 0.7225
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "tail-r1c1",
+                "kind": "rect",
+                "center": {
+                  "x": -0.36875,
+                  "y": 0.7225
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "tail-r2c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.43125,
+                  "y": 0.66
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "tail-r2c1",
+                "kind": "rect",
+                "center": {
+                  "x": -0.36875,
+                  "y": 0.66
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "tail-r3c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.43125,
+                  "y": 0.5975
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "tail-r3c1",
+                "kind": "rect",
+                "center": {
+                  "x": -0.36875,
+                  "y": 0.5975
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "tail-r4c0",
+                "kind": "rect",
+                "center": {
+                  "x": -0.43125,
+                  "y": 0.535
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              }
+            ]
+          },
+          {
+            "id": "nose",
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "white"
+              }
+            },
+            "kind": "group",
+            "children": [
+              {
+                "id": "nose-r0c0",
+                "kind": "rect",
+                "center": {
+                  "x": 0.16,
+                  "y": 0.66
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "seed-pod",
+        "kind": "group",
+        "children": [
+          {
+            "id": "stem",
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "bodyMid"
+              }
+            },
+            "kind": "group",
+            "children": [
+              {
+                "id": "stem-r0c0",
+                "kind": "rect",
+                "center": {
+                  "x": 0.46875,
+                  "y": 0.020000000000000004
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "stem-r0c1",
+                "kind": "rect",
+                "center": {
+                  "x": 0.53125,
+                  "y": 0.020000000000000004
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              }
+            ]
+          },
+          {
+            "id": "pod",
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "pod"
+              }
+            },
+            "kind": "group",
+            "children": [
+              {
+                "id": "pod-r0c2",
+                "kind": "rect",
+                "center": {
+                  "x": 0.68875,
+                  "y": 0.23875000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "pod-r0c3",
+                "kind": "rect",
+                "center": {
+                  "x": 0.75125,
+                  "y": 0.23875000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "pod-r1c1",
+                "kind": "rect",
+                "center": {
+                  "x": 0.62625,
+                  "y": 0.17625000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "pod-r1c2",
+                "kind": "rect",
+                "center": {
+                  "x": 0.68875,
+                  "y": 0.17625000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "pod-r1c3",
+                "kind": "rect",
+                "center": {
+                  "x": 0.75125,
+                  "y": 0.17625000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "pod-r1c4",
+                "kind": "rect",
+                "center": {
+                  "x": 0.81375,
+                  "y": 0.17625000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "pod-r2c0",
+                "kind": "rect",
+                "center": {
+                  "x": 0.56375,
+                  "y": 0.11375000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "pod-r2c1",
+                "kind": "rect",
+                "center": {
+                  "x": 0.62625,
+                  "y": 0.11375000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "pod-r2c2",
+                "kind": "rect",
+                "center": {
+                  "x": 0.68875,
+                  "y": 0.11375000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "pod-r2c3",
+                "kind": "rect",
+                "center": {
+                  "x": 0.75125,
+                  "y": 0.11375000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "pod-r2c4",
+                "kind": "rect",
+                "center": {
+                  "x": 0.81375,
+                  "y": 0.11375000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "pod-r2c5",
+                "kind": "rect",
+                "center": {
+                  "x": 0.87625,
+                  "y": 0.11375000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "pod-r3c0",
+                "kind": "rect",
+                "center": {
+                  "x": 0.56375,
+                  "y": 0.05125000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "pod-r3c1",
+                "kind": "rect",
+                "center": {
+                  "x": 0.62625,
+                  "y": 0.05125000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "pod-r3c2",
+                "kind": "rect",
+                "center": {
+                  "x": 0.68875,
+                  "y": 0.05125000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "pod-r3c3",
+                "kind": "rect",
+                "center": {
+                  "x": 0.75125,
+                  "y": 0.05125000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "pod-r3c4",
+                "kind": "rect",
+                "center": {
+                  "x": 0.81375,
+                  "y": 0.05125000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "pod-r3c5",
+                "kind": "rect",
+                "center": {
+                  "x": 0.87625,
+                  "y": 0.05125000000000002
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "pod-r4c0",
+                "kind": "rect",
+                "center": {
+                  "x": 0.56375,
+                  "y": -0.011249999999999982
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "pod-r4c1",
+                "kind": "rect",
+                "center": {
+                  "x": 0.62625,
+                  "y": -0.011249999999999982
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "pod-r4c2",
+                "kind": "rect",
+                "center": {
+                  "x": 0.68875,
+                  "y": -0.011249999999999982
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "pod-r4c3",
+                "kind": "rect",
+                "center": {
+                  "x": 0.75125,
+                  "y": -0.011249999999999982
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "pod-r4c4",
+                "kind": "rect",
+                "center": {
+                  "x": 0.81375,
+                  "y": -0.011249999999999982
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "pod-r4c5",
+                "kind": "rect",
+                "center": {
+                  "x": 0.87625,
+                  "y": -0.011249999999999982
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "pod-r5c0",
+                "kind": "rect",
+                "center": {
+                  "x": 0.56375,
+                  "y": -0.07374999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "pod-r5c1",
+                "kind": "rect",
+                "center": {
+                  "x": 0.62625,
+                  "y": -0.07374999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "pod-r5c2",
+                "kind": "rect",
+                "center": {
+                  "x": 0.68875,
+                  "y": -0.07374999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "pod-r5c3",
+                "kind": "rect",
+                "center": {
+                  "x": 0.75125,
+                  "y": -0.07374999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "pod-r5c4",
+                "kind": "rect",
+                "center": {
+                  "x": 0.81375,
+                  "y": -0.07374999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "pod-r5c5",
+                "kind": "rect",
+                "center": {
+                  "x": 0.87625,
+                  "y": -0.07374999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "pod-r6c1",
+                "kind": "rect",
+                "center": {
+                  "x": 0.62625,
+                  "y": -0.13624999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "pod-r6c2",
+                "kind": "rect",
+                "center": {
+                  "x": 0.68875,
+                  "y": -0.13624999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "pod-r6c3",
+                "kind": "rect",
+                "center": {
+                  "x": 0.75125,
+                  "y": -0.13624999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "pod-r6c4",
+                "kind": "rect",
+                "center": {
+                  "x": 0.81375,
+                  "y": -0.13624999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "pod-r7c2",
+                "kind": "rect",
+                "center": {
+                  "x": 0.68875,
+                  "y": -0.19874999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "pod-r7c3",
+                "kind": "rect",
+                "center": {
+                  "x": 0.75125,
+                  "y": -0.19874999999999998
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              }
+            ]
+          },
+          {
+            "id": "pod-hi",
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "podHi"
+              }
+            },
+            "kind": "group",
+            "children": [
+              {
+                "id": "pod-hi-r0c1",
+                "kind": "rect",
+                "center": {
+                  "x": 0.81125,
+                  "y": 0.15125
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "pod-hi-r1c0",
+                "kind": "rect",
+                "center": {
+                  "x": 0.74875,
+                  "y": 0.08875
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              }
+            ]
+          },
+          {
+            "id": "pod-lo",
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "podLo"
+              }
+            },
+            "kind": "group",
+            "children": [
+              {
+                "id": "pod-lo-r0c0",
+                "kind": "rect",
+                "center": {
+                  "x": 0.62,
+                  "y": 0.07375
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "pod-lo-r1c0",
+                "kind": "rect",
+                "center": {
+                  "x": 0.62,
+                  "y": 0.011249999999999996
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "pod-lo-r2c0",
+                "kind": "rect",
+                "center": {
+                  "x": 0.62,
+                  "y": -0.051250000000000004
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "pod-lo-r3c0",
+                "kind": "rect",
+                "center": {
+                  "x": 0.62,
+                  "y": -0.11375
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              }
+            ]
+          },
+          {
+            "id": "seeds",
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "seed"
+              }
+            },
+            "kind": "group",
+            "children": [
+              {
+                "id": "seeds-r0c1",
+                "kind": "rect",
+                "center": {
+                  "x": 0.72,
+                  "y": 0.09375
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "seeds-r1c0",
+                "kind": "rect",
+                "center": {
+                  "x": 0.6575,
+                  "y": 0.03125
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "seeds-r1c2",
+                "kind": "rect",
+                "center": {
+                  "x": 0.7825,
+                  "y": 0.03125
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "seeds-r2c1",
+                "kind": "rect",
+                "center": {
+                  "x": 0.72,
+                  "y": -0.03125
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "seeds-r3c0",
+                "kind": "rect",
+                "center": {
+                  "x": 0.6575,
+                  "y": -0.09375
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "seeds-r3c2",
+                "kind": "rect",
+                "center": {
+                  "x": 0.7825,
+                  "y": -0.09375
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              }
+            ]
+          },
+          {
+            "id": "clasp",
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "podLo"
+              }
+            },
+            "kind": "group",
+            "children": [
+              {
+                "id": "clasp-r0c0",
+                "kind": "rect",
+                "center": {
+                  "x": 0.53,
+                  "y": 0.051250000000000004
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              },
+              {
+                "id": "clasp-r1c0",
+                "kind": "rect",
+                "center": {
+                  "x": 0.53,
+                  "y": -0.011249999999999996
+                },
+                "width": 0.0625,
+                "height": 0.0625
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "markers",
+        "kind": "group",
+        "children": [
+          {
+            "id": "marker-route",
+            "kind": "group",
+            "children": [
+              {
+                "id": "ma-pole",
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  }
+                },
+                "kind": "group",
+                "children": [
+                  {
+                    "id": "ma-pole-r0c0",
+                    "kind": "rect",
+                    "center": {
+                      "x": -0.72,
+                      "y": -0.32375
+                    },
+                    "width": 0.0625,
+                    "height": 0.0625
+                  },
+                  {
+                    "id": "ma-pole-r1c0",
+                    "kind": "rect",
+                    "center": {
+                      "x": -0.72,
+                      "y": -0.38625
+                    },
+                    "width": 0.0625,
+                    "height": 0.0625
+                  },
+                  {
+                    "id": "ma-pole-r2c0",
+                    "kind": "rect",
+                    "center": {
+                      "x": -0.72,
+                      "y": -0.44875
+                    },
+                    "width": 0.0625,
+                    "height": 0.0625
+                  },
+                  {
+                    "id": "ma-pole-r3c0",
+                    "kind": "rect",
+                    "center": {
+                      "x": -0.72,
+                      "y": -0.51125
+                    },
+                    "width": 0.0625,
+                    "height": 0.0625
+                  },
+                  {
+                    "id": "ma-pole-r4c0",
+                    "kind": "rect",
+                    "center": {
+                      "x": -0.72,
+                      "y": -0.57375
+                    },
+                    "width": 0.0625,
+                    "height": 0.0625
+                  },
+                  {
+                    "id": "ma-pole-r5c0",
+                    "kind": "rect",
+                    "center": {
+                      "x": -0.72,
+                      "y": -0.63625
+                    },
+                    "width": 0.0625,
+                    "height": 0.0625
+                  }
+                ]
+              },
+              {
+                "id": "ma-head",
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "markA"
+                  }
+                },
+                "kind": "group",
+                "children": [
+                  {
+                    "id": "ma-head-r0c1",
+                    "kind": "rect",
+                    "center": {
+                      "x": -0.72,
+                      "y": -0.1575
+                    },
+                    "width": 0.0625,
+                    "height": 0.0625
+                  },
+                  {
+                    "id": "ma-head-r1c0",
+                    "kind": "rect",
+                    "center": {
+                      "x": -0.7825,
+                      "y": -0.22
+                    },
+                    "width": 0.0625,
+                    "height": 0.0625
+                  },
+                  {
+                    "id": "ma-head-r1c1",
+                    "kind": "rect",
+                    "center": {
+                      "x": -0.72,
+                      "y": -0.22
+                    },
+                    "width": 0.0625,
+                    "height": 0.0625
+                  },
+                  {
+                    "id": "ma-head-r1c2",
+                    "kind": "rect",
+                    "center": {
+                      "x": -0.6575,
+                      "y": -0.22
+                    },
+                    "width": 0.0625,
+                    "height": 0.0625
+                  },
+                  {
+                    "id": "ma-head-r2c1",
+                    "kind": "rect",
+                    "center": {
+                      "x": -0.72,
+                      "y": -0.2825
+                    },
+                    "width": 0.0625,
+                    "height": 0.0625
+                  }
+                ]
+              },
+              {
+                "id": "ma-core",
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "white"
+                  }
+                },
+                "kind": "group",
+                "children": [
+                  {
+                    "id": "ma-core-r0c0",
+                    "kind": "rect",
+                    "center": {
+                      "x": -0.72,
+                      "y": -0.22
+                    },
+                    "width": 0.0625,
+                    "height": 0.0625
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "marker-weather",
+            "kind": "group",
+            "children": [
+              {
+                "id": "mb-pole",
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  }
+                },
+                "kind": "group",
+                "children": [
+                  {
+                    "id": "mb-pole-r0c0",
+                    "kind": "rect",
+                    "center": {
+                      "x": -0.21999999999999997,
+                      "y": -0.45625000000000004
+                    },
+                    "width": 0.0625,
+                    "height": 0.0625
+                  },
+                  {
+                    "id": "mb-pole-r1c0",
+                    "kind": "rect",
+                    "center": {
+                      "x": -0.21999999999999997,
+                      "y": -0.51875
+                    },
+                    "width": 0.0625,
+                    "height": 0.0625
+                  },
+                  {
+                    "id": "mb-pole-r2c0",
+                    "kind": "rect",
+                    "center": {
+                      "x": -0.21999999999999997,
+                      "y": -0.58125
+                    },
+                    "width": 0.0625,
+                    "height": 0.0625
+                  },
+                  {
+                    "id": "mb-pole-r3c0",
+                    "kind": "rect",
+                    "center": {
+                      "x": -0.21999999999999997,
+                      "y": -0.64375
+                    },
+                    "width": 0.0625,
+                    "height": 0.0625
+                  }
+                ]
+              },
+              {
+                "id": "mb-flag",
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "markB"
+                  }
+                },
+                "kind": "group",
+                "children": [
+                  {
+                    "id": "mb-flag-r0c0",
+                    "kind": "rect",
+                    "center": {
+                      "x": -0.22250000000000003,
+                      "y": -0.3575
+                    },
+                    "width": 0.0625,
+                    "height": 0.0625
+                  },
+                  {
+                    "id": "mb-flag-r0c1",
+                    "kind": "rect",
+                    "center": {
+                      "x": -0.16000000000000003,
+                      "y": -0.3575
+                    },
+                    "width": 0.0625,
+                    "height": 0.0625
+                  },
+                  {
+                    "id": "mb-flag-r0c2",
+                    "kind": "rect",
+                    "center": {
+                      "x": -0.09750000000000003,
+                      "y": -0.3575
+                    },
+                    "width": 0.0625,
+                    "height": 0.0625
+                  },
+                  {
+                    "id": "mb-flag-r1c0",
+                    "kind": "rect",
+                    "center": {
+                      "x": -0.22250000000000003,
+                      "y": -0.42
+                    },
+                    "width": 0.0625,
+                    "height": 0.0625
+                  },
+                  {
+                    "id": "mb-flag-r1c1",
+                    "kind": "rect",
+                    "center": {
+                      "x": -0.16000000000000003,
+                      "y": -0.42
+                    },
+                    "width": 0.0625,
+                    "height": 0.0625
+                  },
+                  {
+                    "id": "mb-flag-r1c2",
+                    "kind": "rect",
+                    "center": {
+                      "x": -0.09750000000000003,
+                      "y": -0.42
+                    },
+                    "width": 0.0625,
+                    "height": 0.0625
+                  },
+                  {
+                    "id": "mb-flag-r2c0",
+                    "kind": "rect",
+                    "center": {
+                      "x": -0.22250000000000003,
+                      "y": -0.4825
+                    },
+                    "width": 0.0625,
+                    "height": 0.0625
+                  },
+                  {
+                    "id": "mb-flag-r2c1",
+                    "kind": "rect",
+                    "center": {
+                      "x": -0.16000000000000003,
+                      "y": -0.4825
+                    },
+                    "width": 0.0625,
+                    "height": 0.0625
+                  }
+                ]
+              },
+              {
+                "id": "mb-pip",
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "white"
+                  }
+                },
+                "kind": "group",
+                "children": [
+                  {
+                    "id": "mb-pip-r0c0",
+                    "kind": "rect",
+                    "center": {
+                      "x": -0.16,
+                      "y": -0.42
+                    },
+                    "width": 0.0625,
+                    "height": 0.0625
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "marker-seed",
+            "kind": "group",
+            "children": [
+              {
+                "id": "mc-pole",
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  }
+                },
+                "kind": "group",
+                "children": [
+                  {
+                    "id": "mc-pole-r0c0",
+                    "kind": "rect",
+                    "center": {
+                      "x": 0.38,
+                      "y": -0.45625000000000004
+                    },
+                    "width": 0.0625,
+                    "height": 0.0625
+                  },
+                  {
+                    "id": "mc-pole-r1c0",
+                    "kind": "rect",
+                    "center": {
+                      "x": 0.38,
+                      "y": -0.51875
+                    },
+                    "width": 0.0625,
+                    "height": 0.0625
+                  },
+                  {
+                    "id": "mc-pole-r2c0",
+                    "kind": "rect",
+                    "center": {
+                      "x": 0.38,
+                      "y": -0.58125
+                    },
+                    "width": 0.0625,
+                    "height": 0.0625
+                  },
+                  {
+                    "id": "mc-pole-r3c0",
+                    "kind": "rect",
+                    "center": {
+                      "x": 0.38,
+                      "y": -0.64375
+                    },
+                    "width": 0.0625,
+                    "height": 0.0625
+                  }
+                ]
+              },
+              {
+                "id": "mc-flag",
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "markC"
+                  }
+                },
+                "kind": "group",
+                "children": [
+                  {
+                    "id": "mc-flag-r0c1",
+                    "kind": "rect",
+                    "center": {
+                      "x": 0.38,
+                      "y": -0.3175
+                    },
+                    "width": 0.0625,
+                    "height": 0.0625
+                  },
+                  {
+                    "id": "mc-flag-r1c0",
+                    "kind": "rect",
+                    "center": {
+                      "x": 0.3175,
+                      "y": -0.38
+                    },
+                    "width": 0.0625,
+                    "height": 0.0625
+                  },
+                  {
+                    "id": "mc-flag-r1c1",
+                    "kind": "rect",
+                    "center": {
+                      "x": 0.38,
+                      "y": -0.38
+                    },
+                    "width": 0.0625,
+                    "height": 0.0625
+                  },
+                  {
+                    "id": "mc-flag-r2c0",
+                    "kind": "rect",
+                    "center": {
+                      "x": 0.3175,
+                      "y": -0.4425
+                    },
+                    "width": 0.0625,
+                    "height": 0.0625
+                  },
+                  {
+                    "id": "mc-flag-r2c1",
+                    "kind": "rect",
+                    "center": {
+                      "x": 0.38,
+                      "y": -0.4425
+                    },
+                    "width": 0.0625,
+                    "height": 0.0625
+                  },
+                  {
+                    "id": "mc-flag-r2c2",
+                    "kind": "rect",
+                    "center": {
+                      "x": 0.4425,
+                      "y": -0.4425
+                    },
+                    "width": 0.0625,
+                    "height": 0.0625
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

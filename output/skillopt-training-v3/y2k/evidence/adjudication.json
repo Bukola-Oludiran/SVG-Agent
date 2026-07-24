@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-b80d2c64dc49b34d518796c3f08070d0",
+  "planSha256": "58e257eda0c664af64c0fd2e1b81d37c257e611803777d36cc86445c37fb0ad3",
+  "blindReportSha256": "6414ae52dfbc792bc6591f10d7501820686d5e6ef23ce52a081068505d5a1d64",
+  "canonicalPlanSha256": "77e432082ab28583aa9bf43750762a85c6d3deff46a7b80c9c046c47f8ad32b8",
+  "canonicalBlindReportSha256": "0308bdf03c8b0dc78e7a8f32971a944fd77f3de48641d340f8154eac6349410d",
+  "elementChecks": [
+    {
+      "id": "bg-field",
+      "recognized": true,
+      "confidence": 0.8,
+      "evidence": "Pastel purple scene read directly."
+    },
+    {
+      "id": "interface-collage",
+      "recognized": true,
+      "confidence": 0.75,
+      "evidence": "UI/ID-style cards and a line-chart panel itemized individually."
+    },
+    {
+      "id": "bubbles",
+      "recognized": true,
+      "confidence": 0.8,
+      "evidence": "'Scattered translucent blue bubbles and small diamond sparkles'."
+    },
+    {
+      "id": "stars",
+      "recognized": true,
+      "confidence": 0.85,
+      "evidence": "Pink, yellow, and teal stars itemized."
+    },
+    {
+      "id": "station",
+      "recognized": true,
+      "confidence": 0.6,
+      "evidence": "'A gray metallic robot or flying-saucer mascot with a glowing teal-green screen as its face' — a unified device read, improved from parts-that-do-not-resolve."
+    },
+    {
+      "id": "seed-pod",
+      "recognized": true,
+      "confidence": 0.5,
+      "evidence": "'A green oval POUCH hanging below' — now a carried container rather than a leaf, though not a seed vessel; the added seeds did not read at this size."
+    },
+    {
+      "id": "vane",
+      "recognized": true,
+      "confidence": 0.45,
+      "evidence": "'An antenna/propeller on top' — wind-spun reading available, but defect list keeps plane/dragonfly/antenna open."
+    },
+    {
+      "id": "markers",
+      "recognized": true,
+      "confidence": 0.65,
+      "evidence": "'Three lollipop-shaped colored connector nodes (pink, teal, yellow)' threaded along the cable — countable and individually colored."
+    }
+  ],
+  "relationshipChecks": [
+    {
+      "id": "pod-docked",
+      "visible": true,
+      "confidence": 0.5,
+      "evidence": "The pouch hangs below the body, though 'unclear attachment... appearing to float on thin struts'."
+    },
+    {
+      "id": "vane-mounted",
+      "visible": true,
+      "confidence": 0.55,
+      "evidence": "'An antenna/propeller on top' is read as part of the figure with no disconnection defect this round — the fillet closed the floating-blade gap."
+    },
+    {
+      "id": "markers-measure",
+      "visible": true,
+      "confidence": 0.6,
+      "evidence": "Cable attached-to body at 0.55 and nodes threaded-along at 0.7 — the tether system reads as one connected instrument run."
+    },
+    {
+      "id": "ui-frames",
+      "visible": true,
+      "confidence": 0.5,
+      "evidence": "Cards frame the figure from the corners with shared palette; no direct connector (0.3)."
+    },
+    {
+      "id": "bubbles-overlap",
+      "visible": false,
+      "confidence": 0.35,
+      "evidence": "Bubbles still 'float independently'; the relocated bubble did not register as crossing the silhouette."
+    }
+  ],
+  "focalMatched": true,
+  "focalConfidence": 0.75,
+  "conceptMatched": false,
+  "conceptConfidence": 0.45,
+  "notes": "The strongest iteration-2 recovery. All three verified fixes registered with the fresh blind viewer: the chromatic-aberration fringing defect is gone (filter reference neutralized), the propeller no longer reads as floating (shared-edge fillet), and the pod gained container identity ('pouch'). Recognizability rose 0.35 to 0.5. Remaining losses are the flat-collage scene read (2/5) and the bubble overlap that still does not register."
+}

@@ -18,6 +18,7 @@ import type {
   Document,
   Ease,
   GlobalLight,
+  GovernedRasterAsset,
   GradientStop,
   Group,
   Jitter,
@@ -52,6 +53,7 @@ import { hashId, mulberry32 } from './prng'
 import { lensPreset } from '../ir/lens-presets'
 import { glyphRunToMultiPolygon, glyphRunOptsOf, casedContent } from '../type/glyphs'
 import type { ResolvedDoc, SvgEl } from './svg'
+import { governedRasterDataUri, validateGovernedRasterDocument } from '../raster/governed-fragment'
 
 const identityConv = (p: Vec2): Vec2 => p
 
@@ -236,6 +238,7 @@ function geomCenter(s: Shape): Vec2 {
     case 'circle':
     case 'rect':
     case 'ellipse':
+    case 'rasterFragment':
       return s.center
     case 'text':
     case 'outlineText':
@@ -1357,6 +1360,8 @@ export function bboxRadius(host: Shape): number {
       return Math.max(host.rx, host.ry)
     case 'rect':
       return Math.hypot(host.width / 2, host.height / 2)
+    case 'rasterFragment':
+      return Math.hypot(host.width / 2, host.height / 2)
     case 'polyline':
     case 'polygon': {
       const c = geomCenter(host)
@@ -1520,6 +1525,10 @@ function geometryOnly(s: Shape): Shape {
       return { kind: 'ellipse', center: s.center, rx: s.rx, ry: s.ry }
     case 'rect':
       return { kind: 'rect', center: s.center, width: s.width, height: s.height, ...(s.rx != null ? { rx: s.rx } : {}) }
+    case 'rasterFragment':
+      // Raster pixels are not geometry operands. Its governed crop box is the only safe silhouette
+      // for clips/conic measurement; callers needing subject contours must vectorize first.
+      return { kind: 'rect', center: s.center, width: s.width, height: s.height }
     case 'polyline':
       return { kind: 'polyline', points: s.points }
     case 'polygon':
@@ -1780,7 +1789,14 @@ function stopEls(stops: GradientStop[], palette: Record<string, Color>, warnings
   }))
 }
 
-function defEl(d: MatDef, palette: Record<string, Color>, warnings: string[], size: number, light: Required<GlobalLight>): SvgEl {
+function defEl(
+  d: MatDef,
+  palette: Record<string, Color>,
+  warnings: string[],
+  size: number,
+  light: Required<GlobalLight>,
+  rasterAssets: ReadonlyMap<string, GovernedRasterAsset>,
+): SvgEl {
   switch (d.kind) {
     case 'linearGradient':
       return {
@@ -1982,16 +1998,22 @@ function defEl(d: MatDef, palette: Record<string, Color>, warnings: string[], si
       // The clip region is authored in normalized coords; userSpaceOnUse makes it
       // resolve in the referencing shape's user space (inside the outer npMatrix group),
       // so it lines up with the geometry. Default objectBoundingBox would misplace it.
+      // SVG clipPath's content model accepts geometry but not a generic <g>. Generated conic
+      // clips can contain a geometry-only group, so flatten those children here. Otherwise
+      // SVGO correctly removes the invalid <g> subtree and leaves an empty clipPath, which
+      // in turn can crash resvg.
       return {
         tag: 'clipPath',
         attrs: { id: d.id, clipPathUnits: 'userSpaceOnUse' },
-        children: [emitShape(d.shape, palette, warnings)],
+        children: d.shape.kind === 'group'
+          ? d.shape.children.map((shape) => emitShape(shape, palette, warnings, rasterAssets))
+          : [emitShape(d.shape, palette, warnings, rasterAssets)],
       }
     case 'mask':
       return {
         tag: 'mask',
         attrs: { id: d.id, maskUnits: 'userSpaceOnUse', maskContentUnits: 'userSpaceOnUse' },
-        children: [emitShape(d.shape, palette, warnings)],
+        children: [emitShape(d.shape, palette, warnings, rasterAssets)],
       }
     case 'grid':
       // A `grid` is NOT a renderable <def>: applyConstruction drops every grid Def
@@ -2145,8 +2167,9 @@ function emitShape(
   shape: Shape,
   palette: Record<string, Color>,
   warnings: string[],
+  rasterAssets: ReadonlyMap<string, GovernedRasterAsset>,
 ): SvgEl {
-  const el = buildShapeEl(shape, palette, warnings)
+  const el = buildShapeEl(shape, palette, warnings, rasterAssets)
   // Declarative SMIL animations (kinetic typography / stroke draw-on). Applied to the shape element
   // itself, BEFORE clip/mask/filter wrapping. No-op (byte-identical) when shape.animate is absent.
   applyAnimations(el, shape, warnings)
@@ -2161,6 +2184,16 @@ function emitShape(
     out = { tag: 'g', attrs: { filter: `url(#${fid})` }, children: [out] }
   }
   return out
+}
+
+/** Symmetry clones are visual instances, not additional semantic editing targets. */
+function withoutSvgIds(el: SvgEl): SvgEl {
+  const { id: _id, ...attrs } = el.attrs
+  return {
+    ...el,
+    attrs,
+    ...(el.children ? { children: el.children.map(withoutSvgIds) } : {}),
+  }
 }
 
 // ---- animation (kinetic typography / stroke draw-on) ---------------------
@@ -2273,6 +2306,7 @@ function buildShapeEl(
   shape: Shape,
   palette: Record<string, Color>,
   warnings: string[],
+  rasterAssets: ReadonlyMap<string, GovernedRasterAsset>,
 ): SvgEl {
   const paint = paintAttrs(shape.paint, palette, warnings)
   const id: Record<string, string | number> = shape.id ? { id: shape.id } : {}
@@ -2282,20 +2316,23 @@ function buildShapeEl(
       return {
         tag: 'g',
         attrs: { ...id, ...transformAttr(shape.transform), ...paint },
-        children: shape.children.map((c) => emitShape(c, palette, warnings)),
+        children: shape.children.map((c) => emitShape(c, palette, warnings, rasterAssets)),
       }
 
     case 'symmetry': {
       const mats = symmetryInstances(shape.symmetry, shape.includeOriginal ?? true)
-      const child = emitShape(shape.child, palette, warnings)
+      const child = emitShape(shape.child, palette, warnings, rasterAssets)
       return {
         tag: 'g',
         attrs: { ...id, ...transformAttr(shape.transform), ...paint },
-        children: mats.map((m) =>
-          isIdentity(m)
-            ? child
-            : { tag: 'g', attrs: { transform: toSvgMatrix(m) }, children: [child] },
-        ),
+        children: mats.map((m, index) => {
+          // Keep authored ids on exactly one semantic instance. Repeating the same SvgEl object
+          // serialized duplicate DOM ids, breaking fragment references and mechanical intake.
+          const instance = index === 0 ? child : withoutSvgIds(child)
+          return isIdentity(m)
+            ? instance
+            : { tag: 'g', attrs: { transform: toSvgMatrix(m) }, children: [instance] }
+        }),
       }
     }
 
@@ -2340,6 +2377,55 @@ function buildShapeEl(
           ...paint,
         },
       }
+
+    case 'rasterFragment': {
+      const asset = rasterAssets.get(shape.assetId)
+      if (!asset) throw new Error(`raster fragment "${shape.id ?? '<anon>'}" references unknown governed asset "${shape.assetId}"`)
+      const crop = shape.crop ?? { x: 0, y: 0, width: 1, height: 1 }
+      const cropX = crop.x * asset.width
+      const cropY = crop.y * asset.height
+      const cropWidth = crop.width * asset.width
+      const cropHeight = crop.height * asset.height
+      const flip = compose(
+        translate(shape.center.x, shape.center.y),
+        scale(1, -1),
+        translate(-shape.center.x, -shape.center.y),
+      )
+      const m = mul(transformToMat(shape.transform), flip)
+      return {
+        tag: 'g',
+        attrs: {
+          ...id,
+          role: 'img',
+          'aria-label': shape.alt,
+          transform: toSvgMatrix(m),
+          ...paint,
+        },
+        children: [{
+          tag: 'svg',
+          attrs: {
+            x: fmt(shape.center.x - shape.width / 2, 4),
+            y: fmt(shape.center.y - shape.height / 2, 4),
+            width: fmt(shape.width, 4),
+            height: fmt(shape.height, 4),
+            viewBox: `${fmt(cropX, 4)} ${fmt(cropY, 4)} ${fmt(cropWidth, 4)} ${fmt(cropHeight, 4)}`,
+            preserveAspectRatio: 'none',
+            overflow: 'hidden',
+          },
+          children: [{
+            tag: 'image',
+            attrs: {
+              x: 0,
+              y: 0,
+              width: asset.width,
+              height: asset.height,
+              href: governedRasterDataUri(asset),
+              preserveAspectRatio: 'none',
+            },
+          }],
+        }],
+      }
+    }
 
     case 'line':
       return {
@@ -2466,6 +2552,16 @@ function fitSamplePoints(shape: Shape): Vec2[] {
       const c = shape.center
       return [{ x: c.x - hw, y: c.y - hh }, { x: c.x + hw, y: c.y - hh }, { x: c.x + hw, y: c.y + hh }, { x: c.x - hw, y: c.y + hh }]
     }
+    case 'rasterFragment': {
+      const hw = shape.width / 2
+      const hh = shape.height / 2
+      return [
+        { x: shape.center.x - hw, y: shape.center.y - hh },
+        { x: shape.center.x + hw, y: shape.center.y - hh },
+        { x: shape.center.x + hw, y: shape.center.y + hh },
+        { x: shape.center.x - hw, y: shape.center.y + hh },
+      ]
+    }
     case 'line':
       return [shape.a, shape.b]
     case 'polyline':
@@ -2530,6 +2626,7 @@ function fitMatrix(box: AABB, marginIn: number): Mat {
 export function resolve(doc: Document): ResolvedDoc {
   const warnings: string[] = []
   const palette = doc.palette ?? {}
+  const rasterAssets = validateGovernedRasterDocument(doc)
   // Pinned pass order:
   //   applyConstraints → applyConstruction → applyMaterials → expandConics → applyImperfection → defEl
   const constrained = applyConstraints(doc, warnings)
@@ -2545,7 +2642,7 @@ export function resolve(doc: Document): ResolvedDoc {
     intensity: doc.globalLight?.intensity ?? DEFAULT_LIGHT.intensity,
     elevation: doc.globalLight?.elevation ?? DEFAULT_LIGHT.elevation,
   }
-  const defs = (imperfect.defs ?? []).map((d) => defEl(d, palette, warnings, doc.size, sceneLight))
+  const defs = (imperfect.defs ?? []).map((d) => defEl(d, palette, warnings, doc.size, sceneLight, rasterAssets))
 
   // One outer group carries the single normalized→pixel conversion, the root's own transform (so a
   // transform on the root group is honoured — not silently dropped), and the optional auto-fit.
@@ -2559,7 +2656,7 @@ export function resolve(doc: Document): ResolvedDoc {
   const outer: SvgEl = {
     tag: 'g',
     attrs: { transform: toSvgMatrix(outerMat) },
-    children: imperfect.root.children.map((c) => emitShape(c, palette, warnings)),
+    children: imperfect.root.children.map((c) => emitShape(c, palette, warnings, rasterAssets)),
   }
 
   return {

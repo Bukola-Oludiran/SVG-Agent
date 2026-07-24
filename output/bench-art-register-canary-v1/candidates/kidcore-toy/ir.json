@@ -1,0 +1,2024 @@
+{
+  "size": 512,
+  "background": {
+    "kind": "hex",
+    "value": "#FFE66D"
+  },
+  "palette": {
+    "sky": {
+      "kind": "hex",
+      "value": "#7EC8E3"
+    },
+    "grass": {
+      "kind": "hex",
+      "value": "#7BC67E"
+    },
+    "body": {
+      "kind": "hex",
+      "value": "#FF6B6B"
+    },
+    "skin": {
+      "kind": "hex",
+      "value": "#FFD4A3"
+    },
+    "pants": {
+      "kind": "hex",
+      "value": "#4ECDC4"
+    },
+    "boot": {
+      "kind": "hex",
+      "value": "#F7A072"
+    },
+    "pod": {
+      "kind": "hex",
+      "value": "#95E06C"
+    },
+    "podDark": {
+      "kind": "hex",
+      "value": "#3D8B37"
+    },
+    "metal": {
+      "kind": "hex",
+      "value": "#F0F0F0"
+    },
+    "vane": {
+      "kind": "hex",
+      "value": "#FF8C42"
+    },
+    "sticker": {
+      "kind": "hex",
+      "value": "#FFFFFF"
+    },
+    "ink": {
+      "kind": "hex",
+      "value": "#2D3436"
+    },
+    "sun": {
+      "kind": "hex",
+      "value": "#FF9F1C"
+    },
+    "cloud": {
+      "kind": "hex",
+      "value": "#FFFFFF"
+    },
+    "bird": {
+      "kind": "hex",
+      "value": "#6C5CE7"
+    },
+    "seed": {
+      "kind": "hex",
+      "value": "#D4A574"
+    },
+    "accent": {
+      "kind": "hex",
+      "value": "#FF6B9D"
+    },
+    "station": {
+      "kind": "hex",
+      "value": "#A29BFE"
+    },
+    "wood": {
+      "kind": "hex",
+      "value": "#E17055"
+    },
+    "blush": {
+      "kind": "hex",
+      "value": "#FF8FA3"
+    }
+  },
+  "rasterAssets": [],
+  "root": {
+    "kind": "group",
+    "children": [
+      {
+        "id": "ground",
+        "material": "matte-plastic",
+        "elevation": 0,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "grass"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.03
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0,
+              "y": -0.72
+            },
+            "rx": 0.92,
+            "ry": 0.26
+          }
+        ]
+      },
+      {
+        "id": "stickers",
+        "kind": "group",
+        "children": [
+          {
+            "id": "sticker-sun",
+            "material": "matte-plastic",
+            "elevation": 0.05,
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "sun"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.028
+                },
+                "kind": "circle",
+                "center": {
+                  "x": -0.7,
+                  "y": 0.72
+                },
+                "r": 0.13
+              },
+              {
+                "kind": "symmetry",
+                "symmetry": {
+                  "op": "radial",
+                  "count": 8,
+                  "around": {
+                    "x": -0.7,
+                    "y": 0.72
+                  }
+                },
+                "child": {
+                  "paint": {
+                    "fill": {
+                      "kind": "ref",
+                      "ref": "sun"
+                    },
+                    "stroke": {
+                      "kind": "ref",
+                      "ref": "ink"
+                    },
+                    "strokeWidth": 0.016
+                  },
+                  "kind": "rect",
+                  "center": {
+                    "x": -0.7,
+                    "y": 0.9
+                  },
+                  "width": 0.045,
+                  "height": 0.09,
+                  "rx": 0.02
+                }
+              }
+            ]
+          },
+          {
+            "id": "sticker-cloud",
+            "material": "matte-plastic",
+            "elevation": 0.05,
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "cloud"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.024
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0.52,
+                  "y": 0.78
+                },
+                "r": 0.09
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "cloud"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.024
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0.64,
+                  "y": 0.76
+                },
+                "r": 0.11
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "cloud"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.024
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0.74,
+                  "y": 0.78
+                },
+                "r": 0.08
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "cloud"
+                  }
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0.63,
+                  "y": 0.72
+                },
+                "width": 0.3,
+                "height": 0.1,
+                "rx": 0.05
+              }
+            ]
+          },
+          {
+            "id": "sticker-star",
+            "material": "matte-plastic",
+            "elevation": 0.04,
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "accent"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.018
+                },
+                "kind": "polygon",
+                "points": [
+                  {
+                    "x": 0.28,
+                    "y": 0.9
+                  },
+                  {
+                    "x": 0.3,
+                    "y": 0.84
+                  },
+                  {
+                    "x": 0.36,
+                    "y": 0.84
+                  },
+                  {
+                    "x": 0.31,
+                    "y": 0.8
+                  },
+                  {
+                    "x": 0.33,
+                    "y": 0.74
+                  },
+                  {
+                    "x": 0.28,
+                    "y": 0.78
+                  },
+                  {
+                    "x": 0.23,
+                    "y": 0.74
+                  },
+                  {
+                    "x": 0.25,
+                    "y": 0.8
+                  },
+                  {
+                    "x": 0.2,
+                    "y": 0.84
+                  },
+                  {
+                    "x": 0.26,
+                    "y": 0.84
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sticker-bird",
+            "material": "matte-plastic",
+            "elevation": 0.05,
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "bird"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.024
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": -0.78,
+                  "y": 0.22
+                },
+                "rx": 0.12,
+                "ry": 0.07
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "bird"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.02
+                },
+                "kind": "polygon",
+                "points": [
+                  {
+                    "x": -0.78,
+                    "y": 0.26
+                  },
+                  {
+                    "x": -0.88,
+                    "y": 0.42
+                  },
+                  {
+                    "x": -0.72,
+                    "y": 0.3
+                  }
+                ]
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "bird"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.02
+                },
+                "kind": "polygon",
+                "points": [
+                  {
+                    "x": -0.78,
+                    "y": 0.18
+                  },
+                  {
+                    "x": -0.9,
+                    "y": 0.06
+                  },
+                  {
+                    "x": -0.72,
+                    "y": 0.16
+                  }
+                ]
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "sun"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.014
+                },
+                "kind": "polygon",
+                "points": [
+                  {
+                    "x": -0.9,
+                    "y": 0.22
+                  },
+                  {
+                    "x": -0.98,
+                    "y": 0.2
+                  },
+                  {
+                    "x": -0.9,
+                    "y": 0.18
+                  }
+                ]
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "sticker"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": -0.84,
+                  "y": 0.24
+                },
+                "r": 0.018
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": -0.835,
+                  "y": 0.24
+                },
+                "r": 0.01
+              }
+            ]
+          },
+          {
+            "id": "sticker-seed",
+            "material": "matte-plastic",
+            "elevation": 0.04,
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "seed"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.024
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": -0.72,
+                  "y": -0.42
+                },
+                "rx": 0.09,
+                "ry": 0.13
+              },
+              {
+                "paint": {
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.016
+                },
+                "kind": "line",
+                "a": {
+                  "x": -0.72,
+                  "y": -0.32
+                },
+                "b": {
+                  "x": -0.72,
+                  "y": -0.52
+                }
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "none"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.012
+                },
+                "kind": "path",
+                "commands": [
+                  {
+                    "op": "M",
+                    "to": {
+                      "x": -0.78,
+                      "y": -0.4
+                    }
+                  },
+                  {
+                    "op": "Q",
+                    "c": {
+                      "x": -0.72,
+                      "y": -0.36
+                    },
+                    "to": {
+                      "x": -0.66,
+                      "y": -0.4
+                    }
+                  }
+                ]
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "none"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.012
+                },
+                "kind": "path",
+                "commands": [
+                  {
+                    "op": "M",
+                    "to": {
+                      "x": -0.78,
+                      "y": -0.46
+                    }
+                  },
+                  {
+                    "op": "Q",
+                    "c": {
+                      "x": -0.72,
+                      "y": -0.42
+                    },
+                    "to": {
+                      "x": -0.66,
+                      "y": -0.46
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sticker-weather",
+            "material": "matte-plastic",
+            "elevation": 0.05,
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "sticker"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.028
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0.76,
+                  "y": 0.18
+                },
+                "r": 0.13
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "sky"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.016
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0.76,
+                  "y": 0.18
+                },
+                "r": 0.085
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "vane"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.012
+                },
+                "kind": "polygon",
+                "points": [
+                  {
+                    "x": 0.76,
+                    "y": 0.26
+                  },
+                  {
+                    "x": 0.73,
+                    "y": 0.18
+                  },
+                  {
+                    "x": 0.79,
+                    "y": 0.18
+                  }
+                ]
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "opacity": 0.35
+                },
+                "kind": "polygon",
+                "points": [
+                  {
+                    "x": 0.76,
+                    "y": 0.1
+                  },
+                  {
+                    "x": 0.73,
+                    "y": 0.18
+                  },
+                  {
+                    "x": 0.79,
+                    "y": 0.18
+                  }
+                ]
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0.76,
+                  "y": 0.18
+                },
+                "r": 0.022
+              }
+            ]
+          },
+          {
+            "id": "sticker-leaf",
+            "material": "matte-plastic",
+            "elevation": 0.04,
+            "kind": "group",
+            "children": [
+              {
+                "transform": {
+                  "rotate": -30
+                },
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "podDark"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.024
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": 0.7,
+                  "y": -0.42
+                },
+                "rx": 0.075,
+                "ry": 0.12
+              },
+              {
+                "paint": {
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.016
+                },
+                "kind": "line",
+                "a": {
+                  "x": 0.66,
+                  "y": -0.32
+                },
+                "b": {
+                  "x": 0.74,
+                  "y": -0.52
+                }
+              }
+            ]
+          },
+          {
+            "id": "sticker-dots",
+            "material": "matte-plastic",
+            "elevation": 0.03,
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "sky"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.014
+                },
+                "kind": "circle",
+                "center": {
+                  "x": -0.42,
+                  "y": 0.72
+                },
+                "r": 0.035
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "accent"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.014
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0.42,
+                  "y": -0.58
+                },
+                "r": 0.03
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "station",
+        "material": "matte-plastic",
+        "elevation": 0.07,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "station"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.03
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.38,
+              "y": -0.12
+            },
+            "width": 0.4,
+            "height": 0.44,
+            "rx": 0.08
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "bird"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.02
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.38,
+              "y": 0.08
+            },
+            "width": 0.42,
+            "height": 0.08,
+            "rx": 0.03
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "sky"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.02
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.38,
+              "y": -0.08
+            },
+            "width": 0.28,
+            "height": 0.2,
+            "rx": 0.04
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "pod"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.01
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.3,
+              "y": -0.04
+            },
+            "r": 0.03
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "seed"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.01
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.38,
+              "y": -0.04
+            },
+            "r": 0.03
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "vane"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.01
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.46,
+              "y": -0.04
+            },
+            "r": 0.03
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "opacity": 0.25
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.38,
+              "y": -0.14
+            },
+            "width": 0.2,
+            "height": 0.025,
+            "rx": 0.01
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "opacity": 0.2
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.34,
+              "y": -0.18
+            },
+            "width": 0.12,
+            "height": 0.02,
+            "rx": 0.01
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "wood"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.018
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.24,
+              "y": -0.36
+            },
+            "width": 0.1,
+            "height": 0.1,
+            "rx": 0.03
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "wood"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.018
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.52,
+              "y": -0.36
+            },
+            "width": 0.1,
+            "height": 0.1,
+            "rx": 0.03
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "metal"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.02
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.38,
+              "y": 0.22
+            },
+            "width": 0.055,
+            "height": 0.28,
+            "rx": 0.02
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "vane"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.022
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.38,
+              "y": 0.4
+            },
+            "r": 0.06
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "metal"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.018
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0.38,
+              "y": 0.55
+            },
+            "rx": 0.05,
+            "ry": 0.13
+          },
+          {
+            "transform": {
+              "rotate": -35
+            },
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "metal"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.018
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0.52,
+              "y": 0.33
+            },
+            "rx": 0.13,
+            "ry": 0.05
+          },
+          {
+            "transform": {
+              "rotate": 35
+            },
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "metal"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.018
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0.24,
+              "y": 0.33
+            },
+            "rx": 0.13,
+            "ry": 0.05
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "sun"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.012
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.38,
+              "y": 0.4
+            },
+            "r": 0.025
+          }
+        ]
+      },
+      {
+        "id": "courier",
+        "kind": "group",
+        "children": [
+          {
+            "id": "boots",
+            "material": "matte-plastic",
+            "elevation": 0.09,
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "boot"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.03
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": -0.2,
+                  "y": -0.56
+                },
+                "rx": 0.13,
+                "ry": 0.09
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "boot"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.03
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": 0.06,
+                  "y": -0.56
+                },
+                "rx": 0.13,
+                "ry": 0.09
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "opacity": 0.2
+                },
+                "kind": "rect",
+                "center": {
+                  "x": -0.2,
+                  "y": -0.62
+                },
+                "width": 0.14,
+                "height": 0.035,
+                "rx": 0.015
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "opacity": 0.2
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0.06,
+                  "y": -0.62
+                },
+                "width": 0.14,
+                "height": 0.035,
+                "rx": 0.015
+              }
+            ]
+          },
+          {
+            "id": "legs",
+            "material": "matte-plastic",
+            "elevation": 0.11,
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "pants"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.03
+                },
+                "kind": "rect",
+                "center": {
+                  "x": -0.16,
+                  "y": -0.38
+                },
+                "width": 0.17,
+                "height": 0.28,
+                "rx": 0.08
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "pants"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.03
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0.04,
+                  "y": -0.38
+                },
+                "width": 0.17,
+                "height": 0.28,
+                "rx": 0.08
+              }
+            ]
+          },
+          {
+            "id": "torso",
+            "material": "matte-plastic",
+            "elevation": 0.13,
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "body"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.034
+                },
+                "kind": "rect",
+                "center": {
+                  "x": -0.06,
+                  "y": -0.04
+                },
+                "width": 0.5,
+                "height": 0.44,
+                "rx": 0.15
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "pants"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.02
+                },
+                "kind": "rect",
+                "center": {
+                  "x": -0.06,
+                  "y": -0.1
+                },
+                "width": 0.24,
+                "height": 0.15,
+                "rx": 0.05
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "sun"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.014
+                },
+                "kind": "circle",
+                "center": {
+                  "x": -0.06,
+                  "y": -0.1
+                },
+                "r": 0.035
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "hex",
+                    "value": "#FFFFFF"
+                  },
+                  "opacity": 0.28
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": -0.16,
+                  "y": 0.08
+                },
+                "rx": 0.08,
+                "ry": 0.05
+              }
+            ]
+          },
+          {
+            "id": "arm-pod",
+            "material": "matte-plastic",
+            "elevation": 0.15,
+            "kind": "group",
+            "children": [
+              {
+                "transform": {
+                  "rotate": 30
+                },
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "body"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.028
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": -0.36,
+                  "y": -0.02
+                },
+                "rx": 0.11,
+                "ry": 0.15
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "skin"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.026
+                },
+                "kind": "circle",
+                "center": {
+                  "x": -0.46,
+                  "y": -0.16
+                },
+                "r": 0.095
+              }
+            ]
+          },
+          {
+            "id": "seed-pod",
+            "material": "matte-plastic",
+            "elevation": 0.17,
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "pod"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.03
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": -0.5,
+                  "y": -0.28
+                },
+                "rx": 0.14,
+                "ry": 0.18
+              },
+              {
+                "paint": {
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.018
+                },
+                "kind": "line",
+                "a": {
+                  "x": -0.5,
+                  "y": -0.12
+                },
+                "b": {
+                  "x": -0.5,
+                  "y": -0.44
+                }
+              },
+              {
+                "paint": {
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.014
+                },
+                "kind": "line",
+                "a": {
+                  "x": -0.6,
+                  "y": -0.22
+                },
+                "b": {
+                  "x": -0.4,
+                  "y": -0.34
+                }
+              },
+              {
+                "paint": {
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.014
+                },
+                "kind": "line",
+                "a": {
+                  "x": -0.4,
+                  "y": -0.22
+                },
+                "b": {
+                  "x": -0.6,
+                  "y": -0.34
+                }
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "seed"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.012
+                },
+                "kind": "circle",
+                "center": {
+                  "x": -0.5,
+                  "y": -0.28
+                },
+                "r": 0.04
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "hex",
+                    "value": "#FFFFFF"
+                  },
+                  "opacity": 0.5
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": -0.56,
+                  "y": -0.2
+                },
+                "rx": 0.045,
+                "ry": 0.07
+              }
+            ]
+          },
+          {
+            "id": "arm-vane",
+            "material": "matte-plastic",
+            "elevation": 0.15,
+            "kind": "group",
+            "children": [
+              {
+                "transform": {
+                  "rotate": -25
+                },
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "body"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.028
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": 0.2,
+                  "y": 0
+                },
+                "rx": 0.1,
+                "ry": 0.14
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "skin"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.026
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0.3,
+                  "y": 0.12
+                },
+                "r": 0.09
+              }
+            ]
+          },
+          {
+            "id": "vane-prop",
+            "material": "matte-plastic",
+            "elevation": 0.19,
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "wood"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.018
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0.34,
+                  "y": 0.28
+                },
+                "width": 0.045,
+                "height": 0.28,
+                "rx": 0.02
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "vane"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.022
+                },
+                "kind": "polygon",
+                "points": [
+                  {
+                    "x": 0.34,
+                    "y": 0.48
+                  },
+                  {
+                    "x": 0.22,
+                    "y": 0.38
+                  },
+                  {
+                    "x": 0.34,
+                    "y": 0.42
+                  },
+                  {
+                    "x": 0.46,
+                    "y": 0.38
+                  }
+                ]
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "vane"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.02
+                },
+                "kind": "polygon",
+                "points": [
+                  {
+                    "x": 0.34,
+                    "y": 0.16
+                  },
+                  {
+                    "x": 0.24,
+                    "y": 0.06
+                  },
+                  {
+                    "x": 0.34,
+                    "y": 0.11
+                  },
+                  {
+                    "x": 0.44,
+                    "y": 0.06
+                  }
+                ]
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "metal"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.014
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0.34,
+                  "y": 0.28
+                },
+                "r": 0.035
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "hex",
+                    "value": "#FFFFFF"
+                  },
+                  "opacity": 0.45
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": 0.3,
+                  "y": 0.42
+                },
+                "rx": 0.025,
+                "ry": 0.02
+              }
+            ]
+          },
+          {
+            "id": "head",
+            "material": "matte-plastic",
+            "elevation": 0.21,
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "skin"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.034
+                },
+                "kind": "circle",
+                "center": {
+                  "x": -0.06,
+                  "y": 0.38
+                },
+                "r": 0.29
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "blush"
+                  },
+                  "opacity": 0.55
+                },
+                "kind": "circle",
+                "center": {
+                  "x": -0.2,
+                  "y": 0.32
+                },
+                "r": 0.055
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "blush"
+                  },
+                  "opacity": 0.55
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0.08,
+                  "y": 0.32
+                },
+                "r": 0.055
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "hex",
+                    "value": "#FFFFFF"
+                  },
+                  "opacity": 0.3
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": -0.16,
+                  "y": 0.48
+                },
+                "rx": 0.07,
+                "ry": 0.04
+              }
+            ]
+          },
+          {
+            "id": "cap",
+            "material": "matte-plastic",
+            "elevation": 0.23,
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "pants"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.03
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": -0.06,
+                  "y": 0.56
+                },
+                "rx": 0.27,
+                "ry": 0.15
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "pants"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.022
+                },
+                "kind": "rect",
+                "center": {
+                  "x": -0.06,
+                  "y": 0.48
+                },
+                "width": 0.52,
+                "height": 0.11,
+                "rx": 0.04
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "pants"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.024
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": -0.06,
+                  "y": 0.43
+                },
+                "rx": 0.31,
+                "ry": 0.065
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "sun"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.016
+                },
+                "kind": "circle",
+                "center": {
+                  "x": -0.06,
+                  "y": 0.64
+                },
+                "r": 0.045
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "hex",
+                    "value": "#FFFFFF"
+                  },
+                  "opacity": 0.4
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": -0.14,
+                  "y": 0.58
+                },
+                "rx": 0.07,
+                "ry": 0.035
+              }
+            ]
+          },
+          {
+            "id": "face",
+            "material": "matte-plastic",
+            "elevation": 0.25,
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "sticker"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.024
+                },
+                "kind": "circle",
+                "center": {
+                  "x": -0.16,
+                  "y": 0.42
+                },
+                "r": 0.075
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "sticker"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.024
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0.04,
+                  "y": 0.42
+                },
+                "r": 0.075
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": -0.12,
+                  "y": 0.44
+                },
+                "r": 0.038
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0.08,
+                  "y": 0.44
+                },
+                "r": 0.038
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "sticker"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": -0.1,
+                  "y": 0.46
+                },
+                "r": 0.016
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "sticker"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0.1,
+                  "y": 0.46
+                },
+                "r": 0.016
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "none"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.024
+                },
+                "kind": "path",
+                "commands": [
+                  {
+                    "op": "M",
+                    "to": {
+                      "x": -0.16,
+                      "y": 0.28
+                    }
+                  },
+                  {
+                    "op": "Q",
+                    "c": {
+                      "x": -0.06,
+                      "y": 0.17
+                    },
+                    "to": {
+                      "x": 0.04,
+                      "y": 0.28
+                    }
+                  }
+                ]
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "boot"
+                  }
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": -0.06,
+                  "y": 0.34
+                },
+                "rx": 0.025,
+                "ry": 0.02
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "globalLight": {
+    "angleDeg": 120,
+    "intensity": 1,
+    "elevation": 58
+  },
+  "imperfection": {
+    "seed": 42
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-803805fd046a899f",
+  "planSha256": "9b43b086be1c9ea8d1725e68b2badb882c0c7a90171be780eb98a9fd2ccaed3f",
+  "maxRepairAttempts": 2,
+  "preserveElementIds": [
+    "ground-plane",
+    "route-fragment",
+    "seed-pod",
+    "station-assembly",
+    "vane",
+    "evidence-marks"
+  ],
+  "preserveRelationshipIds": [
+    "pod-contains-station",
+    "station-bears-vane",
+    "assembly-on-ground",
+    "route-measures-mission",
+    "marks-prove-duties"
+  ],
+  "findings": [
+    "Blind recognizability confidence 0.39 is below 0.65.",
+    "Required element \"route-fragment\" is not independently recognizable at the required confidence.",
+    "Required element \"seed-pod\" is not independently recognizable at the required confidence.",
+    "Required element \"station-assembly\" is not independently recognizable at the required confidence.",
+    "Required element \"vane\" is not independently recognizable at the required confidence.",
+    "Required element \"evidence-marks\" is not independently recognizable at the required confidence.",
+    "Committed relationship \"pod-contains-station\" is not independently legible at the required confidence.",
+    "Committed relationship \"assembly-on-ground\" is not independently legible at the required confidence.",
+    "Committed relationship \"route-measures-mission\" is not independently legible at the required confidence.",
+    "Committed relationship \"marks-prove-duties\" is not independently legible at the required confidence.",
+    "The blind one-sentence reading does not match the committed concept."
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "registerId": "surreal-assemblage",
+  "concept": "A brass wind-powered field station impossibly sprouts from inside a split seed pod, cataloging seeds, weather, and migratory routes as one coherent hybrid instrument.",
+  "focalElementId": "station-assembly",
+  "action": "Station body and vane emerge through the cracked seed-pod husk as a mechanical sprout",
+  "viewpoint": "three-quarter",
+  "readingPath": [
+    "seed-pod",
+    "station-assembly",
+    "vane",
+    "route-fragment",
+    "evidence-marks"
+  ],
+  "negativeSpace": "Open sky and ground plane around the hybrid keep the silhouette readable; void left of the pod balances the vane reach right.",
+  "signatureMove": "Two ordinary objects—a seed pod and a brass field station—join by impossible containment and emergence: the working station grows from the split husk under one light and one cast shadow.",
+  "elements": [
+    {
+      "id": "ground-plane",
+      "label": "Ground plane",
+      "role": "context",
+      "layer": "background",
+      "purpose": "Anchors the hybrid with a single shared cast-shadow logic"
+    },
+    {
+      "id": "route-fragment",
+      "label": "Migratory route fragment",
+      "role": "evidence",
+      "layer": "background",
+      "purpose": "Shows cataloged flight path as a torn map scrap behind the assembly"
+    },
+    {
+      "id": "seed-pod",
+      "label": "Split seed pod",
+      "role": "supporting",
+      "layer": "middle",
+      "purpose": "Recognizable organic shell that impossibly contains the station"
+    },
+    {
+      "id": "station-assembly",
+      "label": "Field station body",
+      "role": "focal",
+      "layer": "middle",
+      "purpose": "Compact brass instrument body emerging from the pod interior"
+    },
+    {
+      "id": "vane",
+      "label": "Wind vane",
+      "role": "supporting",
+      "layer": "foreground",
+      "purpose": "Wind-catching fin proving the device is wind-powered"
+    },
+    {
+      "id": "evidence-marks",
+      "label": "Three evidence marks",
+      "role": "evidence",
+      "layer": "foreground",
+      "purpose": "Seed catalog notch, weather tick, and route pin that verify the station's three duties"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "pod-contains-station",
+      "from": "seed-pod",
+      "to": "station-assembly",
+      "type": "contains",
+      "description": "Split husk cradles and partly encloses the brass station body"
+    },
+    {
+      "id": "station-bears-vane",
+      "from": "station-assembly",
+      "to": "vane",
+      "type": "attached-to",
+      "description": "Vane mounts on the station mast rising through the pod seam"
+    },
+    {
+      "id": "assembly-on-ground",
+      "from": "station-assembly",
+      "to": "ground-plane",
+      "type": "supports",
+      "description": "Hybrid rests on ground with one unified cast shadow"
+    },
+    {
+      "id": "route-measures-mission",
+      "from": "route-fragment",
+      "to": "station-assembly",
+      "type": "measures",
+      "description": "Torn route scrap aligns behind the station as cataloged migratory path"
+    },
+    {
+      "id": "marks-prove-duties",
+      "from": "evidence-marks",
+      "to": "station-assembly",
+      "type": "points-to",
+      "description": "Three small marks tag seed, weather, and route functions on or beside the body"
+    }
+  ]
+}

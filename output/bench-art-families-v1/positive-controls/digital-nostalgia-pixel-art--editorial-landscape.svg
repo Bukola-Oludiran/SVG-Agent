@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360"><svg x="0" y="0" width="640" height="360" viewBox="0 0 512 512" preserveAspectRatio="xMidYMid slice" overflow="hidden">
+  <rect x="0" y="0" width="512" height="512" fill="#11102b"/>
+  <g transform="matrix(256 0 0 -256 256 256)">
+    <rect x="-1" y="-1" width="2" height="0.7" fill="#2d185c"/>
+    <g id="stars" fill="#f9d65c" stroke="none">
+      <rect x="-0.7425" y="0.5975" width="0.045" height="0.045"/>
+      <rect x="0.64" y="0.46" width="0.06" height="0.06"/>
+      <rect x="-0.62" y="-0.07" width="0.04" height="0.04"/>
+      <rect x="0.71" y="-0.2" width="0.04" height="0.04"/>
+    </g>
+    <g id="rocket" fill="#e8edf2" stroke="none">
+      <rect id="rocket-r3c7" x="-0.075" y="0.3" width="0.075" height="0.075"/>
+      <rect id="rocket-r3c8" x="0" y="0.3" width="0.075" height="0.075"/>
+      <rect id="rocket-r4c6" x="-0.15" y="0.225" width="0.075" height="0.075"/>
+      <rect id="rocket-r4c7" x="-0.075" y="0.225" width="0.075" height="0.075"/>
+      <rect id="rocket-r4c8" x="0" y="0.225" width="0.075" height="0.075"/>
+      <rect id="rocket-r4c9" x="0.075" y="0.225" width="0.075" height="0.075"/>
+      <rect id="rocket-r5c5" x="-0.225" y="0.15" width="0.075" height="0.075"/>
+      <rect id="rocket-r5c6" x="-0.15" y="0.15" width="0.075" height="0.075"/>
+      <rect id="rocket-r5c7" x="-0.075" y="0.15" width="0.075" height="0.075"/>
+      <rect id="rocket-r5c8" x="0" y="0.15" width="0.075" height="0.075"/>
+      <rect id="rocket-r5c9" x="0.075" y="0.15" width="0.075" height="0.075"/>
+      <rect id="rocket-r5c10" x="0.15" y="0.15" width="0.075" height="0.075"/>
+      <rect id="rocket-r6c5" x="-0.225" y="0.075" width="0.075" height="0.075"/>
+      <rect id="rocket-r6c6" x="-0.15" y="0.075" width="0.075" height="0.075"/>
+      <rect id="rocket-r6c7" x="-0.075" y="0.075" width="0.075" height="0.075"/>
+      <rect id="rocket-r6c8" x="0" y="0.075" width="0.075" height="0.075"/>
+      <rect id="rocket-r6c9" x="0.075" y="0.075" width="0.075" height="0.075"/>
+      <rect id="rocket-r6c10" x="0.15" y="0.075" width="0.075" height="0.075"/>
+      <rect id="rocket-r7c5" x="-0.225" y="0" width="0.075" height="0.075"/>
+      <rect id="rocket-r7c6" x="-0.15" y="0" width="0.075" height="0.075"/>
+      <rect id="rocket-r7c7" x="-0.075" y="0" width="0.075" height="0.075"/>
+      <rect id="rocket-r7c8" x="0" y="0" width="0.075" height="0.075"/>
+      <rect id="rocket-r7c9" x="0.075" y="0" width="0.075" height="0.075"/>
+      <rect id="rocket-r7c10" x="0.15" y="0" width="0.075" height="0.075"/>
+      <rect id="rocket-r8c5" x="-0.225" y="-0.075" width="0.075" height="0.075"/>
+      <rect id="rocket-r8c6" x="-0.15" y="-0.075" width="0.075" height="0.075"/>
+      <rect id="rocket-r8c7" x="-0.075" y="-0.075" width="0.075" height="0.075"/>
+      <rect id="rocket-r8c8" x="0" y="-0.075" width="0.075" height="0.075"/>
+      <rect id="rocket-r8c9" x="0.075" y="-0.075" width="0.075" height="0.075"/>
+      <rect id="rocket-r8c10" x="0.15" y="-0.075" width="0.075" height="0.075"/>
+      <rect id="rocket-r9c5" x="-0.225" y="-0.15" width="0.075" height="0.075"/>
+      <rect id="rocket-r9c6" x="-0.15" y="-0.15" width="0.075" height="0.075"/>
+      <rect id="rocket-r9c7" x="-0.075" y="-0.15" width="0.075" height="0.075"/>
+      <rect id="rocket-r9c8" x="0" y="-0.15" width="0.075" height="0.075"/>
+      <rect id="rocket-r9c9" x="0.075" y="-0.15" width="0.075" height="0.075"/>
+      <rect id="rocket-r9c10" x="0.15" y="-0.15" width="0.075" height="0.075"/>
+      <rect id="rocket-r10c6" x="-0.15" y="-0.225" width="0.075" height="0.075"/>
+      <rect id="rocket-r10c7" x="-0.075" y="-0.225" width="0.075" height="0.075"/>
+      <rect id="rocket-r10c8" x="0" y="-0.225" width="0.075" height="0.075"/>
+      <rect id="rocket-r10c9" x="0.075" y="-0.225" width="0.075" height="0.075"/>
+      <rect id="rocket-r11c7" x="-0.075" y="-0.3" width="0.075" height="0.075"/>
+      <rect id="rocket-r11c8" x="0" y="-0.3" width="0.075" height="0.075"/>
+    </g>
+    <g id="window" fill="#30d7e8" stroke="none">
+      <rect id="window-r5c6" x="-0.15" y="0.15" width="0.075" height="0.075"/>
+      <rect id="window-r5c7" x="-0.075" y="0.15" width="0.075" height="0.075"/>
+      <rect id="window-r5c8" x="0" y="0.15" width="0.075" height="0.075"/>
+      <rect id="window-r5c9" x="0.075" y="0.15" width="0.075" height="0.075"/>
+      <rect id="window-r6c6" x="-0.15" y="0.075" width="0.075" height="0.075"/>
+      <rect id="window-r6c7" x="-0.075" y="0.075" width="0.075" height="0.075"/>
+      <rect id="window-r6c8" x="0" y="0.075" width="0.075" height="0.075"/>
+      <rect id="window-r6c9" x="0.075" y="0.075" width="0.075" height="0.075"/>
+      <rect id="window-r7c6" x="-0.15" y="0" width="0.075" height="0.075"/>
+      <rect id="window-r7c7" x="-0.075" y="0" width="0.075" height="0.075"/>
+      <rect id="window-r7c8" x="0" y="0" width="0.075" height="0.075"/>
+      <rect id="window-r7c9" x="0.075" y="0" width="0.075" height="0.075"/>
+    </g>
+    <g id="flame" fill="#ff5e3a" stroke="none">
+      <rect id="flame-r12c7" x="-0.075" y="-0.375" width="0.075" height="0.075"/>
+      <rect id="flame-r12c8" x="0" y="-0.375" width="0.075" height="0.075"/>
+      <rect id="flame-r13c6" x="-0.15" y="-0.45" width="0.075" height="0.075"/>
+      <rect id="flame-r13c7" x="-0.075" y="-0.45" width="0.075" height="0.075"/>
+      <rect id="flame-r13c8" x="0" y="-0.45" width="0.075" height="0.075"/>
+      <rect id="flame-r13c9" x="0.075" y="-0.45" width="0.075" height="0.075"/>
+      <rect id="flame-r14c7" x="-0.075" y="-0.525" width="0.075" height="0.075"/>
+      <rect id="flame-r14c8" x="0" y="-0.525" width="0.075" height="0.075"/>
+    </g>
+    <path d="M -0.357 -0.84 L -0.315 -0.84 L -0.315 -0.832 L -0.348 -0.832 L -0.348 -0.767 L -0.357 -0.767 L -0.357 -0.84 Z M -0.28 -0.84 L -0.271 -0.84 L -0.266 -0.821 L -0.244 -0.821 L -0.239 -0.84 L -0.23 -0.84 L -0.249 -0.767 L -0.261 -0.767 L -0.28 -0.84 Z M -0.264 -0.813 L -0.259 -0.79 L -0.256 -0.78 L -0.255 -0.774 L -0.254 -0.78 L -0.251 -0.79 L -0.246 -0.813 L -0.264 -0.813 Z M -0.191 -0.82 L -0.19 -0.829 L -0.186 -0.835 L -0.179 -0.84 L -0.17 -0.841 L -0.161 -0.84 L -0.154 -0.835 L -0.15 -0.829 L -0.149 -0.82 L -0.149 -0.767 L -0.158 -0.767 L -0.158 -0.82 L -0.159 -0.825 L -0.161 -0.829 L -0.165 -0.832 L -0.17 -0.833 L -0.175 -0.832 L -0.179 -0.829 L -0.181 -0.825 L -0.182 -0.82 L -0.182 -0.767 L -0.191 -0.767 L -0.191 -0.82 Z M -0.106 -0.84 L -0.097 -0.84 L -0.097 -0.799 L -0.097 -0.791 L -0.098 -0.784 L -0.098 -0.777 L -0.076 -0.84 L -0.064 -0.84 L -0.064 -0.767 L -0.073 -0.767 L -0.073 -0.808 L -0.073 -0.816 L -0.072 -0.823 L -0.072 -0.829 L -0.094 -0.767 L -0.106 -0.767 L -0.106 -0.84 Z M -0.021 -0.82 L -0.019 -0.829 L -0.015 -0.835 L -0.008 -0.84 L 0.001 -0.841 L 0.01 -0.84 L 0.016 -0.835 L 0.021 -0.829 L 0.022 -0.82 L 0.013 -0.82 L 0.012 -0.825 L 0.01 -0.83 L 0.006 -0.832 L 0.001 -0.833 L -0.004 -0.832 L -0.008 -0.83 L -0.011 -0.825 L -0.012 -0.82 L -0.012 -0.787 L -0.011 -0.782 L -0.008 -0.777 L -0.004 -0.775 L 0.001 -0.774 L 0.006 -0.775 L 0.01 -0.777 L 0.012 -0.782 L 0.013 -0.787 L 0.022 -0.787 L 0.021 -0.778 L 0.016 -0.772 L 0.01 -0.767 L 0.001 -0.766 L -0.008 -0.767 L -0.015 -0.772 L -0.019 -0.778 L -0.021 -0.787 L -0.021 -0.82 Z M 0.064 -0.84 L 0.073 -0.84 L 0.073 -0.806 L 0.097 -0.806 L 0.097 -0.84 L 0.106 -0.84 L 0.106 -0.767 L 0.097 -0.767 L 0.097 -0.798 L 0.073 -0.798 L 0.073 -0.767 L 0.064 -0.767 L 0.064 -0.84 Z M 0.146 -0.85 L 0.194 -0.85 L 0.194 -0.842 L 0.146 -0.842 L 0.146 -0.85 Z M 0.232 -0.82 L 0.232 -0.826 L 0.235 -0.831 L 0.238 -0.835 L 0.243 -0.838 L 0.255 -0.841 L 0.262 -0.84 L 0.267 -0.838 L 0.272 -0.835 L 0.275 -0.831 L 0.278 -0.826 L 0.278 -0.82 L 0.277 -0.813 L 0.274 -0.808 L 0.27 -0.804 L 0.264 -0.802 L 0.264 -0.801 L 0.269 -0.799 L 0.273 -0.796 L 0.276 -0.791 L 0.276 -0.785 L 0.274 -0.775 L 0.266 -0.768 L 0.255 -0.766 L 0.244 -0.768 L 0.236 -0.775 L 0.234 -0.785 L 0.234 -0.791 L 0.237 -0.796 L 0.241 -0.799 L 0.246 -0.801 L 0.246 -0.802 L 0.24 -0.804 L 0.236 -0.808 L 0.233 -0.813 L 0.232 -0.82 Z M 0.241 -0.819 L 0.242 -0.814 L 0.245 -0.81 L 0.249 -0.807 L 0.255 -0.806 L 0.261 -0.807 L 0.265 -0.81 L 0.268 -0.814 L 0.269 -0.819 L 0.268 -0.825 L 0.265 -0.829 L 0.261 -0.832 L 0.255 -0.833 L 0.249 -0.832 L 0.245 -0.829 L 0.242 -0.825 L 0.241 -0.819 Z M 0.243 -0.786 L 0.243 -0.781 L 0.246 -0.777 L 0.25 -0.775 L 0.255 -0.774 L 0.26 -0.775 L 0.264 -0.777 L 0.267 -0.781 L 0.267 -0.786 L 0.267 -0.791 L 0.264 -0.794 L 0.26 -0.797 L 0.255 -0.798 L 0.25 -0.797 L 0.246 -0.794 L 0.243 -0.791 L 0.243 -0.786 Z M 0.317 -0.824 L 0.35 -0.824 L 0.35 -0.84 L 0.359 -0.84 L 0.359 -0.798 L 0.35 -0.798 L 0.35 -0.816 L 0.326 -0.816 L 0.326 -0.812 L 0.354 -0.767 L 0.344 -0.767 L 0.317 -0.81 L 0.317 -0.824 Z" fill="#30d7e8" stroke="none" fill-rule="evenodd"/>
+  </g>
+</svg></svg>

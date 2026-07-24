@@ -1,0 +1,283 @@
+<Document size="512" background="#0a0806" lightAngle="125" lightIntensity="1" lightElevation="52" seed="42">
+  <Palette>
+    <Color name="void" hex="#0a0806" />
+    <Color name="shadow" hex="#161210" />
+    <Color name="recess" hex="#1c1612" />
+    <Color name="bronze" hex="#6b4423" />
+    <Color name="bronzeDark" hex="#3d2814" />
+    <Color name="gilt" hex="#d4af37" />
+    <Color name="giltDeep" hex="#9a7420" />
+    <Color name="giltMid" hex="#b8952e" />
+    <Color name="giltLite" hex="#f0d878" />
+    <Color name="ivory" hex="#f2e6c8" />
+    <Color name="seed" hex="#5a8a32" />
+    <Color name="seedDark" hex="#2f4a18" />
+    <Color name="seedLite" hex="#8ab850" />
+    <Color name="sky" hex="#1e3a5f" />
+    <Color name="skyLite" hex="#3a6a9a" />
+    <Color name="rust" hex="#a04820" />
+    <Color name="cream" hex="#efe4c8" />
+  </Palette>
+  <Root>
+    <Group id="ground" material="matte-plastic" elevation="0">
+      <Rect center="0 0" width="2.2" height="2.2" fill="void" />
+      <Circle center="0 0" r="0.95" fill="none" stroke="shadow" strokeWidth="0.35" opacity="0.7" />
+    </Group>
+    <Group id="outer-frame" material="brushed-metal" elevation="0.05">
+      <Boolean op="subtract" id="frame-plate" fill="giltDeep">
+        <Rect center="0 0" width="1.78" height="1.78" rx="0.08" />
+        <Rect center="0 0" width="1.52" height="1.52" rx="0.05" />
+      </Boolean>
+      <Boolean op="subtract" id="frame-bead" fill="gilt">
+        <Rect center="0 0" width="1.54" height="1.54" rx="0.05" />
+        <Rect center="0 0" width="1.46" height="1.46" rx="0.04" />
+      </Boolean>
+      <Symmetry mirror="both">
+        <Group id="corner-boss">
+          <Circle center="0.78 0.78" r="0.12" fill="gilt" />
+          <Circle center="0.78 0.78" r="0.07" fill="giltDeep" />
+          <Circle center="0.78 0.78" r="0.03" fill="giltLite" />
+        </Group>
+      </Symmetry>
+      <Symmetry mirror="vertical">
+        <Group>
+          <Ellipse center="0 0.82" rx="0.14" ry="0.07" fill="gilt" />
+          <Ellipse center="0 0.82" rx="0.08" ry="0.035" fill="giltLite" />
+        </Group>
+      </Symmetry>
+      <Symmetry mirror="horizontal">
+        <Group>
+          <Ellipse center="0.82 0" rx="0.07" ry="0.14" fill="gilt" />
+          <Ellipse center="0.82 0" rx="0.035" ry="0.08" fill="giltLite" />
+        </Group>
+      </Symmetry>
+    </Group>
+    <Group id="scroll-masses" material="brushed-metal" elevation="0.09">
+      <Group id="scroll-ul">
+        <Ellipse center="-0.58 0.58" rx="0.28" ry="0.26" fill="giltMid" />
+        <Ellipse center="-0.52 0.54" rx="0.16" ry="0.15" fill="recess" />
+        <Circle center="-0.48 0.5" r="0.09" fill="gilt" />
+        <Circle center="-0.48 0.5" r="0.045" fill="giltDeep" />
+        <Circle center="-0.48 0.5" r="0.02" fill="giltLite" />
+        <Ellipse center="-0.38 0.38" rx="0.14" ry="0.1" rotate="-40" fill="gilt" />
+        <Ellipse center="-0.28 0.28" rx="0.1" ry="0.07" rotate="-40" fill="giltMid" />
+      </Group>
+      <Group id="scroll-lr">
+        <Ellipse center="0.58 -0.58" rx="0.28" ry="0.26" fill="giltMid" />
+        <Ellipse center="0.52 -0.54" rx="0.16" ry="0.15" fill="recess" />
+        <Circle center="0.48 -0.5" r="0.09" fill="gilt" />
+        <Circle center="0.48 -0.5" r="0.045" fill="giltDeep" />
+        <Circle center="0.48 -0.5" r="0.02" fill="giltLite" />
+        <Ellipse center="0.38 -0.38" rx="0.14" ry="0.1" rotate="-40" fill="gilt" />
+        <Ellipse center="0.28 -0.28" rx="0.1" ry="0.07" rotate="-40" fill="giltMid" />
+      </Group>
+      <Group id="scroll-ur-quiet">
+        <Ellipse center="0.62 0.62" rx="0.14" ry="0.13" fill="giltDeep" />
+        <Circle center="0.58 0.58" r="0.055" fill="giltMid" />
+        <Circle center="0.58 0.58" r="0.022" fill="giltLite" />
+      </Group>
+      <Group id="scroll-ll-quiet">
+        <Ellipse center="-0.62 -0.62" rx="0.14" ry="0.13" fill="giltDeep" />
+        <Circle center="-0.58 -0.58" r="0.055" fill="giltMid" />
+        <Circle center="-0.58 -0.58" r="0.022" fill="giltLite" />
+      </Group>
+    </Group>
+    <Group id="diagonal-foliage" material="matte-plastic" elevation="0.11">
+      <Ellipse center="-0.42 0.22" rx="0.055" ry="0.12" rotate="-50" fill="seedDark" />
+      <Ellipse center="-0.34 0.16" rx="0.045" ry="0.1" rotate="-45" fill="seed" />
+      <Ellipse center="-0.26 0.1" rx="0.04" ry="0.085" rotate="-40" fill="seedLite" />
+      <Ellipse center="0.26 -0.1" rx="0.04" ry="0.085" rotate="-40" fill="seedLite" />
+      <Ellipse center="0.34 -0.16" rx="0.045" ry="0.1" rotate="-45" fill="seed" />
+      <Ellipse center="0.42 -0.22" rx="0.055" ry="0.12" rotate="-50" fill="seedDark" />
+      <Circle center="-0.3 0.24" r="0.025" fill="rust" />
+      <Circle center="0.3 -0.24" r="0.025" fill="rust" />
+    </Group>
+    <Group id="cartouche" material="brushed-metal" elevation="0.13">
+      <Ellipse center="0 0" rx="0.48" ry="0.56" fill="gilt" />
+      <Ellipse center="-0.46 0" rx="0.1" ry="0.16" fill="gilt" />
+      <Ellipse center="0.46 0" rx="0.1" ry="0.16" fill="gilt" />
+      <Ellipse center="0 0" rx="0.4" ry="0.48" material="matte-plastic" elevation="0" fill="recess" />
+      <Boolean op="subtract" id="cartouche-molding" fill="giltDeep">
+        <Ellipse center="0 0" rx="0.4" ry="0.48" />
+        <Ellipse center="0 0" rx="0.36" ry="0.44" />
+      </Boolean>
+      <Ellipse center="0 0" rx="0.35" ry="0.43" material="matte-plastic" elevation="0" fill="shadow" />
+    </Group>
+    <Group id="cartouche-crown" material="brushed-metal" elevation="0.17">
+      <Ellipse center="0 0.52" rx="0.2" ry="0.1" fill="gilt" />
+      <Ellipse center="-0.14 0.48" rx="0.1" ry="0.08" fill="giltMid" />
+      <Ellipse center="0.14 0.48" rx="0.1" ry="0.08" fill="giltMid" />
+      <Circle center="0 0.58" r="0.055" fill="giltLite" />
+      <Circle center="0 0.58" r="0.025" fill="giltDeep" />
+      <Ellipse center="-0.08 0.62" rx="0.03" ry="0.06" rotate="30" fill="seed" />
+      <Ellipse center="0.08 0.62" rx="0.03" ry="0.06" rotate="-30" fill="seed" />
+    </Group>
+    <Group id="cartouche-pendant" material="brushed-metal" elevation="0.15">
+      <Ellipse center="0 -0.52" rx="0.14" ry="0.09" fill="gilt" />
+      <Ellipse center="0 -0.6" rx="0.06" ry="0.08" fill="giltMid" />
+      <Circle center="0 -0.68" r="0.035" fill="giltLite" />
+      <Circle center="0 -0.68" r="0.015" fill="giltDeep" />
+    </Group>
+    <Group id="station-body" material="matte-plastic" elevation="0.19">
+      <Rect center="0 -0.06" width="0.42" height="0.32" rx="0.05" fill="bronze" />
+      <Rect center="0 -0.24" width="0.48" height="0.08" rx="0.03" fill="bronzeDark" />
+      <Ellipse center="0 0.08" rx="0.24" ry="0.09" material="brushed-metal" elevation="0.02" fill="giltDeep" />
+      <Rect center="0 -0.04" width="0.26" height="0.14" rx="0.025" material="glossy-screen" elevation="0.03" fill="sky" />
+      <Circle center="-0.06 -0.04" r="0.02" fill="seedLite" />
+      <Circle center="0 -0.04" r="0.02" fill="giltLite" />
+      <Circle center="0.06 -0.04" r="0.02" fill="ivory" />
+      <Circle center="-0.16 0.06" r="0.015" fill="gilt" />
+      <Circle center="0.16 0.06" r="0.015" fill="gilt" />
+    </Group>
+    <Group id="vane" material="brushed-metal" elevation="0.24">
+      <Rect center="0 0.22" width="0.03" height="0.26" rx="0.01" fill="giltMid" />
+      <Polygon points="0.02 0.38, 0.2 0.36, 0.08 0.32, 0.08 0.28, -0.14 0.3, -0.04 0.36" fill="giltLite" />
+      <Polygon points="-0.1 0.28, -0.18 0.34, -0.14 0.3, -0.18 0.26" fill="gilt" />
+      <Circle center="0 0.34" r="0.03" fill="ivory" />
+      <Circle center="0 0.34" r="0.012" fill="giltDeep" />
+      <Circle center="-0.14 0.3" r="0.028" fill="giltDeep" />
+    </Group>
+    <Group id="seed-pod" material="matte-plastic" elevation="0.22">
+      <Ellipse center="-0.16 0.1" rx="0.1" ry="0.15" fill="seed" />
+      <Ellipse center="-0.2 0.1" rx="0.05" ry="0.13" fill="seedDark" opacity="0.65" />
+      <Line a="-0.16 0.24" b="-0.16 -0.04" stroke="seedDark" strokeWidth="0.014" />
+      <Circle center="-0.16 0.15" r="0.022" fill="giltLite" />
+      <Circle center="-0.16 0.08" r="0.018" fill="gilt" />
+      <Circle center="-0.16 0.02" r="0.014" fill="giltDeep" />
+      <Ellipse center="-0.16 -0.06" rx="0.035" ry="0.02" fill="seedDark" />
+    </Group>
+    <Group id="markers" material="brushed-metal" elevation="0.21">
+      <Group id="marker-weather">
+        <Polygon points="0.2 0.2, 0.3 0.08, 0.2 -0.04, 0.1 0.08" fill="skyLite" />
+        <Polygon points="0.2 0.14, 0.26 0.08, 0.2 0.02, 0.14 0.08" fill="ivory" />
+        <Circle center="0.2 0.08" r="0.018" fill="gilt" />
+      </Group>
+      <Group id="marker-route">
+        <Rect center="0.22 -0.18" width="0.022" height="0.2" rx="0.008" fill="giltMid" />
+        <Polygon points="0.23 -0.08, 0.36 -0.14, 0.23 -0.2" fill="rust" />
+        <Circle center="0.22 -0.28" r="0.02" fill="gilt" />
+      </Group>
+      <Group id="marker-catalog">
+        <Circle center="0.12 -0.3" r="0.065" fill="gilt" />
+        <Circle center="0.12 -0.3" r="0.042" fill="seedDark" />
+        <Circle center="0.12 -0.3" r="0.02" fill="seedLite" />
+        <Rect center="0.12 -0.3" width="0.008" height="0.05" fill="giltLite" />
+      </Group>
+    </Group>
+    <Group id="small-flourishes" material="brushed-metal" elevation="0.14">
+      <Circle center="-0.3 -0.28" r="0.03" fill="giltMid" />
+      <Circle center="0.32 0.26" r="0.03" fill="giltMid" />
+      <Ellipse center="-0.28 0.3" rx="0.025" ry="0.05" rotate="20" fill="seedDark" />
+      <Ellipse center="0.28 -0.32" rx="0.025" ry="0.05" rotate="20" fill="seedDark" />
+    </Group>
+    <Group id="cartouche-grain" opacity="0.22">
+      <Group fill="giltDeep">
+        <Circle center="-0.314396 0.380048" r="0.005106" />
+        <Circle center="-0.242083 0.374481" r="0.004238" />
+        <Circle center="-0.125323 0.392123" r="0.005038" />
+        <Circle center="-0.046457 0.365189" r="0.004425" />
+        <Circle center="0.031026 0.362573" r="0.00619" />
+        <Circle center="0.192742 0.390921" r="0.003699" />
+        <Circle center="-0.26246 0.303007" r="0.006222" />
+        <Circle center="-0.137263 0.314744" r="0.003735" />
+        <Circle center="0.018148 0.322129" r="0.005348" />
+        <Circle center="0.09956 0.341169" r="0.005191" />
+        <Circle center="0.150068 0.302376" r="0.005301" />
+        <Circle center="0.217119 0.337953" r="0.005287" />
+        <Circle center="-0.196918 0.243998" r="0.003903" />
+        <Circle center="-0.148172 0.25384" r="0.005743" />
+        <Circle center="-0.091381 0.266916" r="0.005062" />
+        <Circle center="-0.018787 0.255169" r="0.003989" />
+        <Circle center="0.067617 0.261899" r="0.005062" />
+        <Circle center="0.143306 0.245159" r="0.0057" />
+        <Circle center="0.321769 0.249365" r="0.004863" />
+        <Circle center="-0.31781 0.223756" r="0.005151" />
+        <Circle center="-0.198522 0.197703" r="0.004363" />
+        <Circle center="-0.14928 0.219434" r="0.003794" />
+        <Circle center="-0.037896 0.221107" r="0.006167" />
+        <Circle center="0.039198 0.211493" r="0.003821" />
+        <Circle center="0.155581 0.189272" r="0.005228" />
+        <Circle center="0.189638 0.198598" r="0.006204" />
+        <Circle center="0.271246 0.196801" r="0.005996" />
+        <Circle center="-0.250444 0.147584" r="0.005043" />
+        <Circle center="-0.144139 0.163606" r="0.004254" />
+        <Circle center="-0.086839 0.133365" r="0.004926" />
+        <Circle center="-0.023683 0.145" r="0.00422" />
+        <Circle center="0.082543 0.144666" r="0.003797" />
+        <Circle center="0.124029 0.15711" r="0.004593" />
+        <Circle center="0.197894 0.150135" r="0.004349" />
+        <Circle center="-0.296323 0.079145" r="0.004619" />
+        <Circle center="-0.27102 0.091204" r="0.004144" />
+        <Circle center="-0.191761 0.084635" r="0.004945" />
+        <Circle center="-0.130726 0.082264" r="0.006053" />
+        <Circle center="-0.104075 0.086766" r="0.00617" />
+        <Circle center="-0.017666 0.08097" r="0.005311" />
+        <Circle center="0.028038 0.085541" r="0.00575" />
+        <Circle center="0.075126 0.098471" r="0.005632" />
+        <Circle center="0.128636 0.106454" r="0.006156" />
+        <Circle center="0.216951 0.08727" r="0.005439" />
+        <Circle center="-0.241679 0.017962" r="0.00436" />
+        <Circle center="-0.212855 0.033478" r="0.005144" />
+        <Circle center="-0.139827 0.034207" r="0.005177" />
+        <Circle center="-0.034681 0.024022" r="0.004197" />
+        <Circle center="0.031689 0.03103" r="0.004739" />
+        <Circle center="0.151076 0.023704" r="0.004949" />
+        <Circle center="0.21227 0.04748" r="0.003811" />
+        <Circle center="-0.303484 -0.017211" r="0.003728" />
+        <Circle center="-0.212541 -0.034199" r="0.004978" />
+        <Circle center="-0.145269 -0.02561" r="0.005059" />
+        <Circle center="-0.090543 -0.042388" r="0.006132" />
+        <Circle center="-0.032243 -0.034638" r="0.004877" />
+        <Circle center="0.018228 -0.009912" r="0.005961" />
+        <Circle center="0.077375 -0.03058" r="0.005209" />
+        <Circle center="0.132553 -0.0312" r="0.003964" />
+        <Circle center="0.216068 -0.032042" r="0.005548" />
+        <Circle center="0.237398 -0.037822" r="0.006194" />
+        <Circle center="-0.265715 -0.095769" r="0.004587" />
+        <Circle center="-0.150197 -0.069279" r="0.005513" />
+        <Circle center="-0.078182 -0.085932" r="0.003936" />
+        <Circle center="-0.032223 -0.086268" r="0.003942" />
+        <Circle center="0.032056 -0.104166" r="0.005303" />
+        <Circle center="0.102328 -0.105723" r="0.005074" />
+        <Circle center="0.240213 -0.1005" r="0.004273" />
+        <Circle center="-0.329324 -0.16244" r="0.005308" />
+        <Circle center="-0.261333 -0.128088" r="0.004672" />
+        <Circle center="-0.186467 -0.13277" r="0.005962" />
+        <Circle center="-0.10151 -0.156481" r="0.005946" />
+        <Circle center="-0.047509 -0.131498" r="0.005679" />
+        <Circle center="0.010425 -0.13374" r="0.005166" />
+        <Circle center="0.140882 -0.151273" r="0.003931" />
+        <Circle center="0.239357 -0.137284" r="0.006065" />
+        <Circle center="-0.312034 -0.195582" r="0.005334" />
+        <Circle center="-0.142948 -0.193207" r="0.005994" />
+        <Circle center="-0.07817 -0.20565" r="0.005058" />
+        <Circle center="0.044506 -0.185971" r="0.003882" />
+        <Circle center="0.068955 -0.220626" r="0.006141" />
+        <Circle center="0.190752 -0.198764" r="0.004889" />
+        <Circle center="0.250753 -0.213115" r="0.004413" />
+        <Circle center="0.322933 -0.191715" r="0.005858" />
+        <Circle center="-0.322741 -0.279501" r="0.005651" />
+        <Circle center="-0.273924 -0.26381" r="0.004948" />
+        <Circle center="-0.180297 -0.269089" r="0.005731" />
+        <Circle center="-0.080006 -0.272883" r="0.004831" />
+        <Circle center="-0.027928 -0.255276" r="0.005262" />
+        <Circle center="0.04015 -0.249659" r="0.005003" />
+        <Circle center="0.206794 -0.279766" r="0.003817" />
+        <Circle center="-0.326068 -0.33655" r="0.00611" />
+        <Circle center="-0.183112 -0.314274" r="0.005289" />
+        <Circle center="-0.097202 -0.307601" r="0.004537" />
+        <Circle center="-0.047524 -0.312633" r="0.004655" />
+        <Circle center="0.028651 -0.323178" r="0.004273" />
+        <Circle center="0.074246 -0.310386" r="0.004821" />
+        <Circle center="0.262543 -0.321479" r="0.005718" />
+        <Circle center="0.300188 -0.324602" r="0.004786" />
+        <Circle center="-0.179681 -0.366121" r="0.004465" />
+        <Circle center="-0.089286 -0.369606" r="0.003878" />
+        <Circle center="0.032708 -0.39099" r="0.005428" />
+        <Circle center="0.153319 -0.381355" r="0.004287" />
+        <Circle center="0.19564 -0.368361" r="0.005893" />
+        <Circle center="0.297962 -0.369876" r="0.004934" />
+      </Group>
+    </Group>
+  </Root>
+</Document>

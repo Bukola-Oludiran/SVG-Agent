@@ -59,6 +59,20 @@ GEOMETRIC CONSTRUCTION — DECLARE THE CONSTRUCTION, NEVER THE RESULTING PATH:
 The compiler can build complex forms from simple operands. Author the OPERATION; never
 compute the resulting outline yourself.
 
+PROCESS FIELDS (MoonXML authoring surface): use <HalftoneField>, <StippleField>, or <PixelGrid>
+with center, width, height, columns (1..64), rows (1..64), and normal paint attributes. Optional
+tone="flat|linear|radial", angleDeg, minTone/maxTone, density, and row-major values govern form.
+Stipple also accepts seed and maxDotsPerCell (1..6). The engine deterministically lowers them to
+bounded editable circles/rectangles; never hand-place hundreds of dots. Clip/mask print fields to
+the subject silhouette. Keep columns*rows <= 4096 and make explicit values exactly rows*columns.
+
+GOVERNED RASTER COLLAGE (MoonXML illustration surface only): use <RasterFragment assetId="..."
+center="x y" width="..." height="..." alt="..." crop="x y width height"/> only with an id from the
+kickoff's Approved raster slots. Crop coordinates are fractional source space in 0..1 and must remain
+inside the source. Never embed data, URLs, licenses, or provenance—the caller injects verified PNG
+bytes out-of-band. <TornPaper center="x y" width="..." height="..." teethPerEdge="14"
+roughness="0.03" seed="7"/> lowers to a deterministic polygon and can be used inside a white mask.
+
 - BOOLEAN (counters, holes, interlocking marks, monograms): a "boolean" node combines
   TWO OR MORE operand shapes into one result.
     { kind:"boolean", op:"subtract", children:[ <base>, <cut>, ... ] }

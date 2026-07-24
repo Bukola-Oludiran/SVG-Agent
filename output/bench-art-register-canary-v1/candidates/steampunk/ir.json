@@ -1,0 +1,2147 @@
+{
+  "size": 512,
+  "background": {
+    "kind": "hex",
+    "value": "#1c1814"
+  },
+  "palette": {
+    "bgDeep": {
+      "kind": "hex",
+      "value": "#14110e"
+    },
+    "case": {
+      "kind": "hex",
+      "value": "#4a3f32"
+    },
+    "caseDark": {
+      "kind": "hex",
+      "value": "#2c261e"
+    },
+    "brass": {
+      "kind": "hex",
+      "value": "#d4a84a"
+    },
+    "brassMid": {
+      "kind": "hex",
+      "value": "#b8892e"
+    },
+    "brassDark": {
+      "kind": "hex",
+      "value": "#7a5a18"
+    },
+    "brassLite": {
+      "kind": "hex",
+      "value": "#f0d878"
+    },
+    "copper": {
+      "kind": "hex",
+      "value": "#c06840"
+    },
+    "copperDark": {
+      "kind": "hex",
+      "value": "#8a4428"
+    },
+    "glass": {
+      "kind": "hex",
+      "value": "#c8e8e4"
+    },
+    "glassMid": {
+      "kind": "hex",
+      "value": "#7ab0aa"
+    },
+    "leather": {
+      "kind": "hex",
+      "value": "#7a4a28"
+    },
+    "leatherDark": {
+      "kind": "hex",
+      "value": "#4a2a14"
+    },
+    "paper": {
+      "kind": "hex",
+      "value": "#f5ebd0"
+    },
+    "ink": {
+      "kind": "hex",
+      "value": "#1a1008"
+    },
+    "seed": {
+      "kind": "hex",
+      "value": "#e0b050"
+    },
+    "seedDark": {
+      "kind": "hex",
+      "value": "#a87830"
+    },
+    "needle": {
+      "kind": "hex",
+      "value": "#c02818"
+    },
+    "face": {
+      "kind": "hex",
+      "value": "#f8f0dc"
+    },
+    "steel": {
+      "kind": "hex",
+      "value": "#8a8490"
+    },
+    "steelDark": {
+      "kind": "hex",
+      "value": "#4a4650"
+    }
+  },
+  "rasterAssets": [],
+  "root": {
+    "kind": "group",
+    "children": [
+      {
+        "id": "substrate",
+        "material": "matte-plastic",
+        "elevation": 0,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "bgDeep"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": 0
+            },
+            "width": 1.72,
+            "height": 1.72,
+            "rx": 0.1
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "caseDark"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": 0
+            },
+            "width": 1.58,
+            "height": 1.58,
+            "rx": 0.08
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "case"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": 0
+            },
+            "width": 1.48,
+            "height": 1.48,
+            "rx": 0.06
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "caseDark"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": 0
+            },
+            "width": 1.36,
+            "height": 1.36,
+            "rx": 0.045
+          }
+        ]
+      },
+      {
+        "id": "body",
+        "material": "brushed-metal",
+        "elevation": 0.06,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": -0.02
+            },
+            "width": 1.18,
+            "height": 1.08,
+            "rx": 0.07
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brassDark"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": -0.02
+            },
+            "width": 1.04,
+            "height": 0.94,
+            "rx": 0.05
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brassMid"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": -0.02
+            },
+            "width": 0.96,
+            "height": 0.86,
+            "rx": 0.04
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": 0.46
+            },
+            "width": 1.12,
+            "height": 0.14,
+            "rx": 0.035
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brassDark"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": -0.5
+            },
+            "width": 1.12,
+            "height": 0.12,
+            "rx": 0.03
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.52,
+              "y": -0.02
+            },
+            "width": 0.12,
+            "height": 0.9,
+            "rx": 0.03
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.52,
+              "y": -0.02
+            },
+            "width": 0.12,
+            "height": 0.9,
+            "rx": 0.03
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brassLite"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.52,
+              "y": 0.4
+            },
+            "r": 0.028
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brassLite"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.52,
+              "y": 0.4
+            },
+            "r": 0.028
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brassLite"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.52,
+              "y": -0.44
+            },
+            "r": 0.028
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brassLite"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.52,
+              "y": -0.44
+            },
+            "r": 0.028
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brassDark"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.52,
+              "y": 0
+            },
+            "r": 0.022
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brassDark"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.52,
+              "y": 0
+            },
+            "r": 0.022
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brassDark"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.52,
+              "y": 0.2
+            },
+            "r": 0.018
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brassDark"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.52,
+              "y": 0.2
+            },
+            "r": 0.018
+          }
+        ]
+      },
+      {
+        "id": "mechanism",
+        "material": "brushed-metal",
+        "elevation": 0.1,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "steel"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.28,
+              "y": 0.15
+            },
+            "width": 0.05,
+            "height": 0.55,
+            "rx": 0.014
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              }
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": -0.28,
+              "y": 0.4
+            },
+            "rx": 0.06,
+            "ry": 0.028
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              }
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": -0.28,
+              "y": -0.05
+            },
+            "rx": 0.055,
+            "ry": 0.025
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.28,
+              "y": 0.05
+            },
+            "r": 0.14
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brassDark"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.28,
+              "y": 0.05
+            },
+            "r": 0.105
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brassMid"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.28,
+              "y": 0.05
+            },
+            "r": 0.07
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "steelDark"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.28,
+              "y": 0.05
+            },
+            "r": 0.03
+          },
+          {
+            "kind": "symmetry",
+            "symmetry": {
+              "op": "radial",
+              "count": 12,
+              "around": {
+                "x": -0.28,
+                "y": 0.05
+              }
+            },
+            "child": {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "brassLite"
+                }
+              },
+              "kind": "rect",
+              "center": {
+                "x": -0.28,
+                "y": 0.175
+              },
+              "width": 0.034,
+              "height": 0.045,
+              "rx": 0.005
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brassLite"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.28,
+              "y": 0.05
+            },
+            "r": 0.016
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0,
+              "y": 0.05
+            },
+            "r": 0.11
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brassDark"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0,
+              "y": 0.05
+            },
+            "r": 0.08
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brassMid"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0,
+              "y": 0.05
+            },
+            "r": 0.05
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "steelDark"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0,
+              "y": 0.05
+            },
+            "r": 0.022
+          },
+          {
+            "kind": "symmetry",
+            "symmetry": {
+              "op": "radial",
+              "count": 10,
+              "around": {
+                "x": 0,
+                "y": 0.05
+              }
+            },
+            "child": {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "brassLite"
+                }
+              },
+              "kind": "rect",
+              "center": {
+                "x": 0,
+                "y": 0.145
+              },
+              "width": 0.03,
+              "height": 0.038,
+              "rx": 0.004
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brassLite"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0,
+              "y": 0.05
+            },
+            "r": 0.012
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "steel"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.22,
+              "y": 0.05
+            },
+            "width": 0.34,
+            "height": 0.04,
+            "rx": 0.012
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.14,
+              "y": 0.05
+            },
+            "width": 0.06,
+            "height": 0.07,
+            "rx": 0.012
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.4,
+              "y": 0.05
+            },
+            "r": 0.065
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brassDark"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.4,
+              "y": 0.05
+            },
+            "r": 0.04
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "steelDark"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.4,
+              "y": 0.05
+            },
+            "r": 0.018
+          },
+          {
+            "kind": "symmetry",
+            "symmetry": {
+              "op": "radial",
+              "count": 8,
+              "around": {
+                "x": 0.4,
+                "y": 0.05
+              }
+            },
+            "child": {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "brassLite"
+                }
+              },
+              "kind": "rect",
+              "center": {
+                "x": 0.4,
+                "y": 0.105
+              },
+              "width": 0.022,
+              "height": 0.03,
+              "rx": 0.003
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "copper"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.28,
+              "y": -0.18
+            },
+            "width": 0.035,
+            "height": 0.2,
+            "rx": 0.01
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.28,
+              "y": -0.3
+            },
+            "r": 0.04
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "copperDark"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.28,
+              "y": -0.3
+            },
+            "r": 0.018
+          }
+        ]
+      },
+      {
+        "id": "chamber-mount",
+        "material": "brushed-metal",
+        "elevation": 0.11,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brassDark"
+              }
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0.4,
+              "y": -0.22
+            },
+            "rx": 0.18,
+            "ry": 0.055
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              }
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0.4,
+              "y": -0.2
+            },
+            "rx": 0.16,
+            "ry": 0.042
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brassDark"
+              }
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0.4,
+              "y": 0.3
+            },
+            "rx": 0.18,
+            "ry": 0.055
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              }
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0.4,
+              "y": 0.32
+            },
+            "rx": 0.16,
+            "ry": 0.042
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brassLite"
+              }
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0.4,
+              "y": 0.36
+            },
+            "rx": 0.12,
+            "ry": 0.035
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.4,
+              "y": 0.38
+            },
+            "r": 0.035
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brassDark"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.4,
+              "y": 0.38
+            },
+            "r": 0.014
+          }
+        ]
+      },
+      {
+        "id": "chamber-glass",
+        "material": "glass",
+        "elevation": 0.13,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "glassMid"
+              },
+              "opacity": 0.55
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.4,
+              "y": 0.05
+            },
+            "width": 0.3,
+            "height": 0.48,
+            "rx": 0.08
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "glass"
+              },
+              "opacity": 0.4
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.32,
+              "y": 0.05
+            },
+            "width": 0.05,
+            "height": 0.4,
+            "rx": 0.025
+          }
+        ]
+      },
+      {
+        "id": "seeds-and-agitator",
+        "material": "matte-plastic",
+        "elevation": 0.14,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "steelDark"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.4,
+              "y": 0.05
+            },
+            "width": 0.016,
+            "height": 0.38,
+            "rx": 0.005
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "steelDark"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.4,
+              "y": 0.05
+            },
+            "width": 0.24,
+            "height": 0.016,
+            "rx": 0.005
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "seed"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.34,
+              "y": -0.02
+            },
+            "r": 0.034
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "seedDark"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.46,
+              "y": 0.12
+            },
+            "r": 0.028
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "seed"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.36,
+              "y": 0.18
+            },
+            "r": 0.03
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "seed"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.48,
+              "y": 0
+            },
+            "r": 0.025
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "seedDark"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.32,
+              "y": 0.12
+            },
+            "r": 0.022
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "seedDark"
+              }
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0.44,
+              "y": -0.1
+            },
+            "rx": 0.036,
+            "ry": 0.022
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "seed"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.35,
+              "y": -0.12
+            },
+            "r": 0.024
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "seed"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.48,
+              "y": 0.08
+            },
+            "r": 0.02
+          }
+        ]
+      },
+      {
+        "id": "chamber-glass-front",
+        "material": "glass",
+        "elevation": 0.15,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "glass"
+              },
+              "opacity": 0.2
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.4,
+              "y": 0.05
+            },
+            "width": 0.28,
+            "height": 0.46,
+            "rx": 0.07
+          }
+        ]
+      },
+      {
+        "id": "gauge-weather",
+        "material": "brushed-metal",
+        "elevation": 0.12,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.3,
+              "y": -0.38
+            },
+            "r": 0.18
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brassDark"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.3,
+              "y": -0.38
+            },
+            "r": 0.155
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "face"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.3,
+              "y": -0.38
+            },
+            "r": 0.14
+          },
+          {
+            "kind": "symmetry",
+            "symmetry": {
+              "op": "radial",
+              "count": 12,
+              "around": {
+                "x": -0.3,
+                "y": -0.38
+              }
+            },
+            "child": {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "ink"
+                },
+                "opacity": 0.8
+              },
+              "kind": "rect",
+              "center": {
+                "x": -0.3,
+                "y": -0.265
+              },
+              "width": 0.016,
+              "height": 0.032,
+              "rx": 0.002
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "brassMid"
+              },
+              "strokeWidth": 0.01
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.3,
+              "y": -0.38
+            },
+            "r": 0.095
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "needle"
+              },
+              "strokeWidth": 0.016
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.3,
+              "y": -0.38
+            },
+            "b": {
+              "x": -0.2,
+              "y": -0.28
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.3,
+              "y": -0.38
+            },
+            "r": 0.028
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "ink"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.3,
+              "y": -0.38
+            },
+            "r": 0.012
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "glass"
+              },
+              "opacity": 0.25
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.3,
+              "y": -0.38
+            },
+            "r": 0.138
+          }
+        ]
+      },
+      {
+        "id": "gauge-catalog",
+        "material": "brushed-metal",
+        "elevation": 0.12,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.1,
+              "y": -0.38
+            },
+            "width": 0.44,
+            "height": 0.28,
+            "rx": 0.045
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brassDark"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.1,
+              "y": -0.38
+            },
+            "width": 0.38,
+            "height": 0.22,
+            "rx": 0.035
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "face"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.1,
+              "y": -0.38
+            },
+            "width": 0.34,
+            "height": 0.18,
+            "rx": 0.025
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "hex",
+                "value": "#e8e0c8"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.01,
+              "y": -0.38
+            },
+            "width": 0.085,
+            "height": 0.12,
+            "rx": 0.015
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "hex",
+                "value": "#e8e0c8"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.1,
+              "y": -0.38
+            },
+            "width": 0.085,
+            "height": 0.12,
+            "rx": 0.015
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "hex",
+                "value": "#e8e0c8"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.21,
+              "y": -0.38
+            },
+            "width": 0.085,
+            "height": 0.12,
+            "rx": 0.015
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "ink"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": -0.01,
+              "y": -0.405
+            },
+            "content": "1",
+            "fontSize": 0.095,
+            "fontFamily": "serif",
+            "fontWeight": 700,
+            "anchor": "middle"
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "ink"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": 0.1,
+              "y": -0.405
+            },
+            "content": "4",
+            "fontSize": 0.095,
+            "fontFamily": "serif",
+            "fontWeight": 700,
+            "anchor": "middle"
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "ink"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": 0.21,
+              "y": -0.405
+            },
+            "content": "7",
+            "fontSize": 0.095,
+            "fontFamily": "serif",
+            "fontWeight": 700,
+            "anchor": "middle"
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "glass"
+              },
+              "opacity": 0.22
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.1,
+              "y": -0.38
+            },
+            "width": 0.32,
+            "height": 0.16,
+            "rx": 0.02
+          }
+        ]
+      },
+      {
+        "id": "gauge-migrate",
+        "material": "brushed-metal",
+        "elevation": 0.12,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.45,
+              "y": -0.38
+            },
+            "r": 0.16
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brassDark"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.45,
+              "y": -0.38
+            },
+            "r": 0.135
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "face"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.45,
+              "y": -0.38
+            },
+            "r": 0.12
+          },
+          {
+            "kind": "symmetry",
+            "symmetry": {
+              "op": "radial",
+              "count": 8,
+              "around": {
+                "x": 0.45,
+                "y": -0.38
+              }
+            },
+            "child": {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "ink"
+                },
+                "opacity": 0.75
+              },
+              "kind": "rect",
+              "center": {
+                "x": 0.45,
+                "y": -0.28
+              },
+              "width": 0.016,
+              "height": 0.03,
+              "rx": 0.002
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "needle"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.45,
+              "y": -0.29
+            },
+            "r": 0.014
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "needle"
+              },
+              "strokeWidth": 0.018
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.45,
+              "y": -0.47
+            },
+            "b": {
+              "x": 0.45,
+              "y": -0.29
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "brassDark"
+              },
+              "strokeWidth": 0.01
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.36,
+              "y": -0.38
+            },
+            "b": {
+              "x": 0.54,
+              "y": -0.38
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.45,
+              "y": -0.38
+            },
+            "r": 0.024
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "ink"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.45,
+              "y": -0.38
+            },
+            "r": 0.01
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "glass"
+              },
+              "opacity": 0.25
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.45,
+              "y": -0.38
+            },
+            "r": 0.118
+          }
+        ]
+      },
+      {
+        "id": "vane",
+        "material": "brushed-metal",
+        "elevation": 0.2,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "steel"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.28,
+              "y": 0.55
+            },
+            "width": 0.05,
+            "height": 0.28,
+            "rx": 0.014
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.28,
+              "y": 0.72
+            },
+            "r": 0.06
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brassDark"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.28,
+              "y": 0.72
+            },
+            "r": 0.035
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "steelDark"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.28,
+              "y": 0.72
+            },
+            "r": 0.015
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brassLite"
+              }
+            },
+            "kind": "polygon",
+            "points": [
+              {
+                "x": -0.28,
+                "y": 0.72
+              },
+              {
+                "x": -0.58,
+                "y": 0.62
+              },
+              {
+                "x": -0.5,
+                "y": 0.72
+              },
+              {
+                "x": -0.58,
+                "y": 0.82
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "copper"
+              }
+            },
+            "kind": "polygon",
+            "points": [
+              {
+                "x": -0.28,
+                "y": 0.72
+              },
+              {
+                "x": 0.02,
+                "y": 0.6
+              },
+              {
+                "x": -0.06,
+                "y": 0.72
+              },
+              {
+                "x": 0.02,
+                "y": 0.84
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "copper"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.44,
+              "y": 0.72
+            },
+            "r": 0.032
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "copperDark"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.12,
+              "y": 0.72
+            },
+            "r": 0.032
+          }
+        ]
+      },
+      {
+        "id": "fittings",
+        "material": "brushed-metal",
+        "elevation": 0.11,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "copper"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.3,
+              "y": -0.32
+            },
+            "width": 0.032,
+            "height": 0.06,
+            "rx": 0.01
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.3,
+              "y": -0.28
+            },
+            "r": 0.028
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.52,
+              "y": 0.18
+            },
+            "r": 0.05
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brassDark"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.52,
+              "y": 0.18
+            },
+            "width": 0.07,
+            "height": 0.018,
+            "rx": 0.004
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brassDark"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.52,
+              "y": 0.18
+            },
+            "width": 0.018,
+            "height": 0.07,
+            "rx": 0.004
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "steelDark"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.52,
+              "y": 0.18
+            },
+            "r": 0.014
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "copper"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.1,
+              "y": 0.42
+            },
+            "width": 0.1,
+            "height": 0.035,
+            "rx": 0.012
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brassDark"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.03,
+              "y": 0.42
+            },
+            "r": 0.028
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "caseDark"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.03,
+              "y": 0.42
+            },
+            "r": 0.014
+          }
+        ]
+      },
+      {
+        "id": "labels",
+        "material": "matte-paper",
+        "elevation": 0.17,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "paper"
+              }
+            },
+            "jitter": {
+              "rotationDeg": 1,
+              "offset": 0.005,
+              "peelCorner": "br"
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.22,
+              "y": 0.46
+            },
+            "width": 0.52,
+            "height": 0.11,
+            "rx": 0.02
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "ink"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": 0.22,
+              "y": 0.44
+            },
+            "content": "SEED COURIER",
+            "fontSize": 0.05,
+            "fontFamily": "serif",
+            "fontWeight": 700,
+            "anchor": "middle"
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "leather"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.66,
+              "y": 0
+            },
+            "width": 0.08,
+            "height": 0.48,
+            "rx": 0.025
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "leatherDark"
+              },
+              "opacity": 0.5
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.66,
+              "y": 0
+            },
+            "width": 0.05,
+            "height": 0.42,
+            "rx": 0.015
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.66,
+              "y": 0.18
+            },
+            "r": 0.02
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.66,
+              "y": -0.18
+            },
+            "r": 0.02
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "paper"
+              }
+            },
+            "jitter": {
+              "rotationDeg": 2
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.3,
+              "y": -0.6
+            },
+            "width": 0.24,
+            "height": 0.06,
+            "rx": 0.012
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "ink"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": -0.3,
+              "y": -0.615
+            },
+            "content": "WEATHER",
+            "fontSize": 0.032,
+            "fontFamily": "serif",
+            "fontWeight": 700,
+            "anchor": "middle"
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "paper"
+              }
+            },
+            "jitter": {
+              "rotationDeg": -1.5
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.1,
+              "y": -0.6
+            },
+            "width": 0.26,
+            "height": 0.06,
+            "rx": 0.012
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "ink"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": 0.1,
+              "y": -0.615
+            },
+            "content": "CATALOG",
+            "fontSize": 0.032,
+            "fontFamily": "serif",
+            "fontWeight": 700,
+            "anchor": "middle"
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "paper"
+              }
+            },
+            "jitter": {
+              "rotationDeg": 1
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.45,
+              "y": -0.6
+            },
+            "width": 0.24,
+            "height": 0.06,
+            "rx": 0.012
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "ink"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": 0.45,
+              "y": -0.615
+            },
+            "content": "MIGRATE",
+            "fontSize": 0.032,
+            "fontFamily": "serif",
+            "fontWeight": 700,
+            "anchor": "middle"
+          }
+        ]
+      }
+    ]
+  },
+  "globalLight": {
+    "angleDeg": 120,
+    "intensity": 1,
+    "elevation": 60
+  },
+  "imperfection": {
+    "seed": 7
+  }
+}

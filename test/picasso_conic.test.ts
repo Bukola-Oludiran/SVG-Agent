@@ -15,6 +15,7 @@ import { describe, expect, it } from 'vitest'
 import { Resvg } from '@resvg/resvg-js'
 import type { Document, Shape } from '../src/ir/types'
 import { applyMaterials, bboxRadius, compileToSvg, resolve } from '../src/compile/resolve'
+import { optimize } from '../src/finalize/optimize'
 
 interface PixelStats {
   colored: number
@@ -174,6 +175,40 @@ describe('conicGradient wedge-fan (Slice 5)', () => {
     expect(countWedgePaths(svg)).toBe(N)
     expect(svg).toContain('clip-path="url(#__conic_clip_disc)"')
     expect(svg).toContain('clipPathUnits="userSpaceOnUse"')
+  })
+
+  it('keeps normalized group geometry inside generated conic clips after SVGO', () => {
+    const doc: Document = {
+      size: 128,
+      defs: [{
+        kind: 'conicGradient',
+        id: 'group-fan',
+        center: { x: 0.5, y: 0.5 },
+        segments: 12,
+        stops: [
+          { offset: 0, color: { kind: 'hex', value: '#223344' } },
+          { offset: 1, color: { kind: 'hex', value: '#ddeeff' } },
+        ],
+      }],
+      root: {
+        kind: 'group',
+        children: [{
+          kind: 'group',
+          id: 'normalized-negative-group',
+          paint: { fill: { kind: 'url', id: 'group-fan' } },
+          children: [
+            { kind: 'ellipse', center: { x: -0.25, y: -0.1 }, rx: 0.4, ry: 0.25 },
+            { kind: 'rect', center: { x: 0.2, y: 0.15 }, width: 0.35, height: 0.3 },
+          ],
+        }],
+      },
+    }
+
+    const optimized = optimize(compileToSvg(doc).svg)
+    const clip = optimized.match(/<clipPath[\s\S]*?<\/clipPath>/)?.[0] ?? ''
+    expect(clip).toContain('<ellipse')
+    expect(clip).toContain('<path')
+    expect(() => new Resvg(optimized).render()).not.toThrow()
   })
 
   it('C-BBOXRADIUS: bboxRadius per kind matches hand-computed values', () => {

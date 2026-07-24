@@ -8,6 +8,7 @@ import type { Document } from './types'
 import { WALLPAPER_GROUPS } from '../coords/wallpaper'
 import { LENS_PRESET_NAMES } from './lens-presets'
 import { FONT_NAMES, FONT_WEIGHTS } from '../type/fonts/manifest'
+import { validateGovernedRasterDocument } from '../raster/governed-fragment'
 
 const Vec2 = z.object({ x: z.number(), y: z.number() })
 
@@ -161,6 +162,39 @@ const OnPath = z.object({ commands: z.array(PathCmd).min(2), startOffset: z.numb
 const Warp = z.object({ style: z.enum(['arc', 'bulge', 'flag', 'rise']), bend: z.number().min(-1).max(1) })
 const OutlineText = OutlineTextLeaf.extend({ onPath: OnPath.optional(), warp: Warp.optional() })
 
+const RasterFragment = z.object({
+  ...baseFields,
+  kind: z.literal('rasterFragment'),
+  assetId: z.string(),
+  center: Vec2,
+  width: z.number().positive(),
+  height: z.number().positive(),
+  crop: z.object({
+    x: z.number().min(0).max(1),
+    y: z.number().min(0).max(1),
+    width: z.number().positive().max(1),
+    height: z.number().positive().max(1),
+  }).refine((crop) => crop.x + crop.width <= 1 && crop.y + crop.height <= 1, 'crop must remain inside source bounds').optional(),
+  alt: z.string().min(1).max(240),
+})
+
+const GovernedRasterAsset = z.object({
+  id: z.string(),
+  mediaType: z.literal('image/png'),
+  dataBase64: z.string(),
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+  sha256: z.string().regex(/^[a-f0-9]{64}$/),
+  description: z.string().min(1),
+  provenance: z.object({
+    license: z.enum(['owned', 'cc0', 'licensed']),
+    sourceRef: z.string().min(1),
+    attestedBy: z.string().min(1),
+    creator: z.string().optional(),
+    licenseId: z.string().optional(),
+  }),
+})
+
 // Recursive Shape union (group/symmetry contain shapes).
 export const Shape: z.ZodType<unknown> = z.lazy(() =>
   z.discriminatedUnion('kind', [
@@ -179,6 +213,7 @@ export const Shape: z.ZodType<unknown> = z.lazy(() =>
     z.object({ ...baseFields, kind: z.literal('polyline'), points: z.array(Vec2) }),
     z.object({ ...baseFields, kind: z.literal('polygon'), points: z.array(Vec2) }),
     z.object({ ...baseFields, kind: z.literal('path'), commands: z.array(PathCmd) }),
+    RasterFragment,
     z.object({
       ...baseFields,
       kind: z.literal('text'),
@@ -322,6 +357,7 @@ export const DocumentSchema = z.object({
   background: Color.optional(),
   palette: z.record(z.string(), Color).optional(),
   defs: z.array(Def).optional(),
+  rasterAssets: z.array(GovernedRasterAsset).optional(),
   root: GroupSchema,
   constraints: z.array(Constraint).optional(),
   fit: z.object({ margin: z.number() }).optional(),
@@ -389,7 +425,13 @@ export function validateDocument(data: unknown): ValidationResult {
   const parsed = DocumentSchema.safeParse(data)
   if (parsed.success) {
     // The schema mirrors types.ts; cast through unknown to the canonical type.
-    return { ok: true, doc: parsed.data as unknown as Document }
+    const doc = parsed.data as unknown as Document
+    try {
+      validateGovernedRasterDocument(doc)
+    } catch (error) {
+      return { ok: false, error: `rasterAssets: ${error instanceof Error ? error.message : String(error)}` }
+    }
+    return { ok: true, doc }
   }
   return { ok: false, error: formatZodError(parsed.error) }
 }

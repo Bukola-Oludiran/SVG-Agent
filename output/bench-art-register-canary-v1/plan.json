@@ -1,0 +1,1842 @@
+{
+  "schemaVersion": 1,
+  "canaryId": "bench-art-register-canary-v1",
+  "subjectId": "seed-courier-field-station-v1",
+  "externalApiCalls": 0,
+  "cells": [
+    {
+      "schemaVersion": 1,
+      "cellId": "seed-courier-field-station-v1--rubber-hose",
+      "subjectId": "seed-courier-field-station-v1",
+      "familyId": "character-cartoon",
+      "registerId": "rubber-hose",
+      "registerVersion": "1.0.0",
+      "role": "character",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Depict the station keeper as the Seed Courier, carrying the seed pod and reading the vane. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay.",
+      "briefSha256": "93aaaa4b22a3510b6ac0bc011bc60a87bbb4022c8babda165dddc9ff0cf75784",
+      "commitment": {
+        "schemaVersion": 1,
+        "familyId": "character-cartoon",
+        "registerId": "rubber-hose",
+        "registerVersion": "1.0.0",
+        "selectionSource": "register",
+        "axes": {
+          "representation": "stylized",
+          "depth": "layered",
+          "materiality": "tactile",
+          "detail": "editorial",
+          "lighting": "flat",
+          "texture": "grain"
+        },
+        "shortlist": [
+          {
+            "familyId": "character-cartoon",
+            "registerId": "rubber-hose",
+            "score": 17.5,
+            "evidence": [
+              "family-intent",
+              "register-intent",
+              "role:character"
+            ]
+          },
+          {
+            "familyId": "character-cartoon",
+            "registerId": "kawaii-mascot",
+            "score": 5.5,
+            "evidence": [
+              "family-intent",
+              "role:character"
+            ]
+          }
+        ]
+      },
+      "signature": "One elastic action line connects gloved hands, hose-like limbs, pie-cut eyes, and a staged vaudeville pose.",
+      "construction": [
+        "Draw one continuous action line through the torso and limbs.",
+        "Build head, gloves, shoes, and facial landmarks as oversized readable masses.",
+        "Add restrained film-era grain and two-plane cel shading only after the pose reads."
+      ],
+      "critic": [
+        "Does the pose read in solid black?",
+        "Do limbs feel elastic rather than boneless?"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "cellId": "seed-courier-field-station-v1--kawaii-mascot",
+      "subjectId": "seed-courier-field-station-v1",
+      "familyId": "character-cartoon",
+      "registerId": "kawaii-mascot",
+      "registerVersion": "1.0.0",
+      "role": "character",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Depict the station keeper as the Seed Courier, carrying the seed pod and reading the vane. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay.",
+      "briefSha256": "93aaaa4b22a3510b6ac0bc011bc60a87bbb4022c8babda165dddc9ff0cf75784",
+      "commitment": {
+        "schemaVersion": 1,
+        "familyId": "character-cartoon",
+        "registerId": "kawaii-mascot",
+        "registerVersion": "1.0.0",
+        "selectionSource": "register",
+        "axes": {
+          "representation": "symbolic",
+          "depth": "layered",
+          "materiality": "clean",
+          "detail": "icon",
+          "lighting": "studio",
+          "texture": "clean"
+        },
+        "shortlist": [
+          {
+            "familyId": "character-cartoon",
+            "registerId": "kawaii-mascot",
+            "score": 17.5,
+            "evidence": [
+              "family-intent",
+              "register-intent",
+              "role:character"
+            ]
+          },
+          {
+            "familyId": "character-cartoon",
+            "registerId": "kidcore-toy",
+            "score": 5.5,
+            "evidence": [
+              "family-intent",
+              "role:character"
+            ]
+          }
+        ]
+      },
+      "signature": "A compact bean-like silhouette, low facial feature count, and one identifying prop remain legible at icon size.",
+      "construction": [
+        "Start from one rounded primary body mass.",
+        "Place eyes and mouth on a strict facial grid with generous negative space.",
+        "Use one prop or costume cue to encode identity without accessory clutter."
+      ],
+      "critic": [
+        "Is the identity clear without its color?",
+        "Does the expression survive at 32px?"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "cellId": "seed-courier-field-station-v1--kidcore-toy",
+      "subjectId": "seed-courier-field-station-v1",
+      "familyId": "character-cartoon",
+      "registerId": "kidcore-toy",
+      "registerVersion": "1.0.0",
+      "role": "character",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Depict the station keeper as the Seed Courier, carrying the seed pod and reading the vane. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay.",
+      "briefSha256": "93aaaa4b22a3510b6ac0bc011bc60a87bbb4022c8babda165dddc9ff0cf75784",
+      "commitment": {
+        "schemaVersion": 1,
+        "familyId": "character-cartoon",
+        "registerId": "kidcore-toy",
+        "registerVersion": "1.0.0",
+        "selectionSource": "register",
+        "axes": {
+          "representation": "stylized",
+          "depth": "layered",
+          "materiality": "tactile",
+          "detail": "editorial",
+          "lighting": "studio",
+          "texture": "clean"
+        },
+        "shortlist": [
+          {
+            "familyId": "character-cartoon",
+            "registerId": "kidcore-toy",
+            "score": 17.5,
+            "evidence": [
+              "family-intent",
+              "register-intent",
+              "role:character"
+            ]
+          },
+          {
+            "familyId": "character-cartoon",
+            "registerId": "kawaii-mascot",
+            "score": 5.5,
+            "evidence": [
+              "family-intent",
+              "role:character"
+            ]
+          }
+        ]
+      },
+      "signature": "A chunky toy character is assembled from snap-fit primary forms and surrounded by a bounded sticker constellation.",
+      "construction": [
+        "Assemble the character from three to five chunky toy-like volumes.",
+        "Use hard-edged sticker satellites to frame rather than cover the focal form.",
+        "Reserve the loudest contrast for the face or action."
+      ],
+      "critic": [
+        "Does it feel manufactured as a toy?",
+        "Is there one focal character amid the noise?"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "cellId": "seed-courier-field-station-v1--lowbrow-grotesque",
+      "subjectId": "seed-courier-field-station-v1",
+      "familyId": "character-cartoon",
+      "registerId": "lowbrow-grotesque",
+      "registerVersion": "1.0.0",
+      "role": "character",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Depict the station keeper as the Seed Courier, carrying the seed pod and reading the vane. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay.",
+      "briefSha256": "93aaaa4b22a3510b6ac0bc011bc60a87bbb4022c8babda165dddc9ff0cf75784",
+      "commitment": {
+        "schemaVersion": 1,
+        "familyId": "character-cartoon",
+        "registerId": "lowbrow-grotesque",
+        "registerVersion": "1.0.0",
+        "selectionSource": "register",
+        "axes": {
+          "representation": "stylized",
+          "depth": "layered",
+          "materiality": "tactile",
+          "detail": "hero",
+          "lighting": "dramatic",
+          "texture": "grain"
+        },
+        "shortlist": [
+          {
+            "familyId": "character-cartoon",
+            "registerId": "lowbrow-grotesque",
+            "score": 17.5,
+            "evidence": [
+              "family-intent",
+              "register-intent",
+              "role:character"
+            ]
+          },
+          {
+            "familyId": "character-cartoon",
+            "registerId": "kawaii-mascot",
+            "score": 5.5,
+            "evidence": [
+              "family-intent",
+              "role:character"
+            ]
+          }
+        ]
+      },
+      "signature": "One exaggerated anatomical feature drives an uneasy narrative while heavy outer contour contains finer internal ink.",
+      "construction": [
+        "Choose one semantic feature to exaggerate and keep the remaining anatomy subordinate.",
+        "Build a heavy outside contour before internal hatching and props.",
+        "Stage one surreal interaction that explains the distortion."
+      ],
+      "critic": [
+        "Is the distortion specific to the subject?",
+        "Does the silhouette remain immediately readable?"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "cellId": "seed-courier-field-station-v1--risograph",
+      "subjectId": "seed-courier-field-station-v1",
+      "familyId": "printmaking-ink",
+      "registerId": "risograph",
+      "registerVersion": "1.0.0",
+      "role": "editorial-illustration",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Depict the Seed Courier arriving at the station with the seed pod, vane, and three field markers. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay.",
+      "briefSha256": "d1a067722cbaf1b52ab15fd6a404c7c1d05d5594e639031a5fe6fd53f37503e0",
+      "commitment": {
+        "schemaVersion": 1,
+        "familyId": "printmaking-ink",
+        "registerId": "risograph",
+        "registerVersion": "1.0.0",
+        "selectionSource": "register",
+        "axes": {
+          "representation": "stylized",
+          "depth": "layered",
+          "materiality": "tactile",
+          "detail": "editorial",
+          "lighting": "flat",
+          "texture": "grain"
+        },
+        "shortlist": [
+          {
+            "familyId": "printmaking-ink",
+            "registerId": "risograph",
+            "score": 17.5,
+            "evidence": [
+              "family-intent",
+              "register-intent",
+              "role:editorial-illustration"
+            ]
+          },
+          {
+            "familyId": "printmaking-ink",
+            "registerId": "monoline",
+            "score": 5.5,
+            "evidence": [
+              "family-intent",
+              "role:editorial-illustration"
+            ]
+          }
+        ]
+      },
+      "signature": "Two or three named ink plates overlap into a third color while one deliberate registration shift exposes the printing process.",
+      "construction": [
+        "Reduce the subject into independent spot-color plates.",
+        "Design overprint regions rather than adding blended gradients.",
+        "Offset one secondary plate slightly and keep key landmarks registered."
+      ],
+      "critic": [
+        "Could each ink plate be printed separately?",
+        "Does misregistration feel intentional?"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "cellId": "seed-courier-field-station-v1--pop-halftone",
+      "subjectId": "seed-courier-field-station-v1",
+      "familyId": "printmaking-ink",
+      "registerId": "pop-halftone",
+      "registerVersion": "1.0.0",
+      "role": "editorial-illustration",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Depict the Seed Courier arriving at the station with the seed pod, vane, and three field markers. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay.",
+      "briefSha256": "d1a067722cbaf1b52ab15fd6a404c7c1d05d5594e639031a5fe6fd53f37503e0",
+      "commitment": {
+        "schemaVersion": 1,
+        "familyId": "printmaking-ink",
+        "registerId": "pop-halftone",
+        "registerVersion": "1.0.0",
+        "selectionSource": "register",
+        "axes": {
+          "representation": "stylized",
+          "depth": "layered",
+          "materiality": "clean",
+          "detail": "editorial",
+          "lighting": "dramatic",
+          "texture": "halftone"
+        },
+        "shortlist": [
+          {
+            "familyId": "printmaking-ink",
+            "registerId": "pop-halftone",
+            "score": 17.5,
+            "evidence": [
+              "family-intent",
+              "register-intent",
+              "role:editorial-illustration"
+            ]
+          },
+          {
+            "familyId": "printmaking-ink",
+            "registerId": "monoline",
+            "score": 5.5,
+            "evidence": [
+              "family-intent",
+              "role:editorial-illustration"
+            ]
+          }
+        ]
+      },
+      "signature": "A dominant cropped silhouette is separated into contour, flat ink, halftone shadow, and one impact field.",
+      "construction": [
+        "Lock the dominant silhouette and crop before surface treatment.",
+        "Separate flat local color from a single halftone shadow plane.",
+        "Add one burst, panel, or caption device to reinforce the action."
+      ],
+      "critic": [
+        "Do halftones describe volume or emphasis?",
+        "Does the composition read at thumbnail size?"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "cellId": "seed-courier-field-station-v1--monoline",
+      "subjectId": "seed-courier-field-station-v1",
+      "familyId": "printmaking-ink",
+      "registerId": "monoline",
+      "registerVersion": "1.0.0",
+      "role": "editorial-illustration",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Depict the Seed Courier arriving at the station with the seed pod, vane, and three field markers. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay.",
+      "briefSha256": "d1a067722cbaf1b52ab15fd6a404c7c1d05d5594e639031a5fe6fd53f37503e0",
+      "commitment": {
+        "schemaVersion": 1,
+        "familyId": "printmaking-ink",
+        "registerId": "monoline",
+        "registerVersion": "1.0.0",
+        "selectionSource": "register",
+        "axes": {
+          "representation": "symbolic",
+          "depth": "flat",
+          "materiality": "clean",
+          "detail": "icon",
+          "lighting": "flat",
+          "texture": "clean"
+        },
+        "shortlist": [
+          {
+            "familyId": "printmaking-ink",
+            "registerId": "monoline",
+            "score": 17.5,
+            "evidence": [
+              "family-intent",
+              "register-intent",
+              "role:editorial-illustration"
+            ]
+          },
+          {
+            "familyId": "printmaking-ink",
+            "registerId": "pointillist-stipple",
+            "score": 5.5,
+            "evidence": [
+              "family-intent",
+              "role:editorial-illustration"
+            ]
+          }
+        ]
+      },
+      "signature": "A nearly continuous equal-weight contour resolves the subject with minimal crossings and carefully shaped negative space.",
+      "construction": [
+        "Identify the minimum landmarks required for recognition.",
+        "Connect landmarks with one consistent optical stroke weight.",
+        "Resolve crossings and endpoints so negative shapes remain clean."
+      ],
+      "critic": [
+        "Is every segment necessary?",
+        "Does the drawing remain legible at icon scale?"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "cellId": "seed-courier-field-station-v1--pointillist-stipple",
+      "subjectId": "seed-courier-field-station-v1",
+      "familyId": "printmaking-ink",
+      "registerId": "pointillist-stipple",
+      "registerVersion": "1.0.0",
+      "role": "editorial-illustration",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Depict the Seed Courier arriving at the station with the seed pod, vane, and three field markers. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay.",
+      "briefSha256": "d1a067722cbaf1b52ab15fd6a404c7c1d05d5594e639031a5fe6fd53f37503e0",
+      "commitment": {
+        "schemaVersion": 1,
+        "familyId": "printmaking-ink",
+        "registerId": "pointillist-stipple",
+        "registerVersion": "1.0.0",
+        "selectionSource": "register",
+        "axes": {
+          "representation": "representational",
+          "depth": "layered",
+          "materiality": "tactile",
+          "detail": "hero",
+          "lighting": "dramatic",
+          "texture": "stipple"
+        },
+        "shortlist": [
+          {
+            "familyId": "printmaking-ink",
+            "registerId": "pointillist-stipple",
+            "score": 17.5,
+            "evidence": [
+              "family-intent",
+              "register-intent",
+              "role:editorial-illustration"
+            ]
+          },
+          {
+            "familyId": "printmaking-ink",
+            "registerId": "monoline",
+            "score": 5.5,
+            "evidence": [
+              "family-intent",
+              "role:editorial-illustration"
+            ]
+          }
+        ]
+      },
+      "signature": "A restrained contour contains density-mapped stipple that opens toward light and condenses around focal form.",
+      "construction": [
+        "Define a single light direction and tonal value map.",
+        "Translate value into bounded dot density and limited dot sizes.",
+        "Preserve clean paper around highlights and focal edges."
+      ],
+      "critic": [
+        "Does density describe three-dimensional form?",
+        "Are highlights genuinely paper rather than white paint?"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "cellId": "seed-courier-field-station-v1--blueprint",
+      "subjectId": "seed-courier-field-station-v1",
+      "familyId": "technical-information",
+      "registerId": "blueprint",
+      "registerVersion": "1.0.0",
+      "role": "diagram",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Explain the station itself, including the seed chamber, directional vane, and three measured field markers. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay.",
+      "briefSha256": "e4b7c46a6c84f5a4111c86efef9ac428e3fe89b5cb3b8e17c3bb16480ff03861",
+      "commitment": {
+        "schemaVersion": 1,
+        "familyId": "technical-information",
+        "registerId": "blueprint",
+        "registerVersion": "1.0.0",
+        "selectionSource": "register",
+        "axes": {
+          "representation": "representational",
+          "depth": "flat",
+          "materiality": "clean",
+          "detail": "hero",
+          "lighting": "flat",
+          "texture": "clean"
+        },
+        "shortlist": [
+          {
+            "familyId": "technical-information",
+            "registerId": "blueprint",
+            "score": 17.5,
+            "evidence": [
+              "family-intent",
+              "register-intent",
+              "role:diagram"
+            ]
+          },
+          {
+            "familyId": "technical-information",
+            "registerId": "isometric",
+            "score": 5.5,
+            "evidence": [
+              "family-intent",
+              "role:diagram"
+            ]
+          }
+        ]
+      },
+      "signature": "One measured orthographic subject is crossed by section logic and surrounded by aligned dimensions and numbered leaders.",
+      "construction": [
+        "Choose plan, elevation, section, or exploded projection explicitly.",
+        "Draw primary outlines, hidden lines, and construction lines with separate weights.",
+        "Attach dimensions and callouts to stable named anchors."
+      ],
+      "critic": [
+        "Could a reader reconstruct the object?",
+        "Are line weights semantically consistent?"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "cellId": "seed-courier-field-station-v1--isometric",
+      "subjectId": "seed-courier-field-station-v1",
+      "familyId": "technical-information",
+      "registerId": "isometric",
+      "registerVersion": "1.0.0",
+      "role": "diagram",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Explain the station itself, including the seed chamber, directional vane, and three measured field markers. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay.",
+      "briefSha256": "e4b7c46a6c84f5a4111c86efef9ac428e3fe89b5cb3b8e17c3bb16480ff03861",
+      "commitment": {
+        "schemaVersion": 1,
+        "familyId": "technical-information",
+        "registerId": "isometric",
+        "registerVersion": "1.0.0",
+        "selectionSource": "register",
+        "axes": {
+          "representation": "stylized",
+          "depth": "volumetric",
+          "materiality": "clean",
+          "detail": "editorial",
+          "lighting": "studio",
+          "texture": "clean"
+        },
+        "shortlist": [
+          {
+            "familyId": "technical-information",
+            "registerId": "isometric",
+            "score": 17.5,
+            "evidence": [
+              "family-intent",
+              "register-intent",
+              "role:diagram"
+            ]
+          },
+          {
+            "familyId": "technical-information",
+            "registerId": "blueprint",
+            "score": 5.5,
+            "evidence": [
+              "family-intent",
+              "role:diagram"
+            ]
+          }
+        ]
+      },
+      "signature": "All major edges follow one axonometric basis while exploded spacing reveals the system without perspective convergence.",
+      "construction": [
+        "Declare the two screen-space basis directions once.",
+        "Build primary volumes before routing connectors and labels.",
+        "Explode or cut away only the layers needed to explain operation."
+      ],
+      "critic": [
+        "Do all volumes share one projection?",
+        "Does depth explain rather than decorate?"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "cellId": "seed-courier-field-station-v1--pictogram",
+      "subjectId": "seed-courier-field-station-v1",
+      "familyId": "technical-information",
+      "registerId": "pictogram",
+      "registerVersion": "1.0.0",
+      "role": "diagram",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Explain the station itself, including the seed chamber, directional vane, and three measured field markers. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay.",
+      "briefSha256": "e4b7c46a6c84f5a4111c86efef9ac428e3fe89b5cb3b8e17c3bb16480ff03861",
+      "commitment": {
+        "schemaVersion": 1,
+        "familyId": "technical-information",
+        "registerId": "pictogram",
+        "registerVersion": "1.0.0",
+        "selectionSource": "register",
+        "axes": {
+          "representation": "symbolic",
+          "depth": "flat",
+          "materiality": "clean",
+          "detail": "icon",
+          "lighting": "flat",
+          "texture": "clean"
+        },
+        "shortlist": [
+          {
+            "familyId": "technical-information",
+            "registerId": "pictogram",
+            "score": 17.5,
+            "evidence": [
+              "family-intent",
+              "register-intent",
+              "role:diagram"
+            ]
+          },
+          {
+            "familyId": "technical-information",
+            "registerId": "blueprint",
+            "score": 5.5,
+            "evidence": [
+              "family-intent",
+              "role:diagram"
+            ]
+          }
+        ]
+      },
+      "signature": "A subject is reduced to a standardized silhouette that shares grid, stroke, corner, and optical-weight rules with its family.",
+      "construction": [
+        "Identify the action or noun that must be understood instantly.",
+        "Fit its silhouette to a shared keyline grid and optical mass.",
+        "Test filled and reversed variants at small size."
+      ],
+      "critic": [
+        "Is the meaning recognizable without a label?",
+        "Does it belong to the same icon family?"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "cellId": "seed-courier-field-station-v1--surveillance-imaging",
+      "subjectId": "seed-courier-field-station-v1",
+      "familyId": "technical-information",
+      "registerId": "surveillance-imaging",
+      "registerVersion": "1.0.0",
+      "role": "diagram",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Explain the station itself, including the seed chamber, directional vane, and three measured field markers. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay.",
+      "briefSha256": "e4b7c46a6c84f5a4111c86efef9ac428e3fe89b5cb3b8e17c3bb16480ff03861",
+      "commitment": {
+        "schemaVersion": 1,
+        "familyId": "technical-information",
+        "registerId": "surveillance-imaging",
+        "registerVersion": "1.0.0",
+        "selectionSource": "register",
+        "axes": {
+          "representation": "representational",
+          "depth": "layered",
+          "materiality": "clean",
+          "detail": "editorial",
+          "lighting": "dramatic",
+          "texture": "pixel"
+        },
+        "shortlist": [
+          {
+            "familyId": "technical-information",
+            "registerId": "surveillance-imaging",
+            "score": 17.5,
+            "evidence": [
+              "family-intent",
+              "register-intent",
+              "role:diagram"
+            ]
+          },
+          {
+            "familyId": "technical-information",
+            "registerId": "blueprint",
+            "score": 5.5,
+            "evidence": [
+              "family-intent",
+              "role:diagram"
+            ]
+          }
+        ]
+      },
+      "signature": "One imperfect captured scene is overlaid by a sparse evidence layer whose boxes, timestamp, and telemetry correspond to visible targets.",
+      "construction": [
+        "Build the underlying camera view before any overlay.",
+        "Degrade resolution or tonal range consistently with the declared sensor.",
+        "Attach a small set of targeting and telemetry marks to real scene features."
+      ],
+      "critic": [
+        "Does every overlay correspond to evidence?",
+        "Is the sensor language internally consistent?"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "cellId": "seed-courier-field-station-v1--steampunk",
+      "subjectId": "seed-courier-field-station-v1",
+      "familyId": "mechanical-retrofuture",
+      "registerId": "steampunk",
+      "registerVersion": "1.0.0",
+      "role": "hero-object",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Depict the portable station as a plausible working instrument with seed chamber, vane, and three readouts. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay.",
+      "briefSha256": "f43a5531668ca068161cdf8513966d94ea1650cb643e9f75e00ef457b9f6160d",
+      "commitment": {
+        "schemaVersion": 1,
+        "familyId": "mechanical-retrofuture",
+        "registerId": "steampunk",
+        "registerVersion": "1.0.0",
+        "selectionSource": "register",
+        "axes": {
+          "representation": "representational",
+          "depth": "volumetric",
+          "materiality": "skeuomorphic",
+          "detail": "hero",
+          "lighting": "studio",
+          "texture": "grain"
+        },
+        "shortlist": [
+          {
+            "familyId": "mechanical-retrofuture",
+            "registerId": "steampunk",
+            "score": 17.5,
+            "evidence": [
+              "family-intent",
+              "register-intent",
+              "role:hero-object"
+            ]
+          },
+          {
+            "familyId": "mechanical-retrofuture",
+            "registerId": "cybernetic-apparatus",
+            "score": 5.5,
+            "evidence": [
+              "family-intent",
+              "role:hero-object"
+            ]
+          }
+        ]
+      },
+      "signature": "A brass-and-glass instrument exposes one plausible steam or clockwork path and frames it with restrained Victorian craft.",
+      "construction": [
+        "Define the device function and energy path.",
+        "Build its case, mechanism, controls, glass, and labels as separate depth layers.",
+        "Use brass, iron, leather, and paper according to wear and function."
+      ],
+      "critic": [
+        "Could the device plausibly operate?",
+        "Is the material response consistent with one light?"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "cellId": "seed-courier-field-station-v1--dieselpunk",
+      "subjectId": "seed-courier-field-station-v1",
+      "familyId": "mechanical-retrofuture",
+      "registerId": "dieselpunk",
+      "registerVersion": "1.0.0",
+      "role": "hero-object",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Depict the portable station as a plausible working instrument with seed chamber, vane, and three readouts. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay.",
+      "briefSha256": "f43a5531668ca068161cdf8513966d94ea1650cb643e9f75e00ef457b9f6160d",
+      "commitment": {
+        "schemaVersion": 1,
+        "familyId": "mechanical-retrofuture",
+        "registerId": "dieselpunk",
+        "registerVersion": "1.0.0",
+        "selectionSource": "register",
+        "axes": {
+          "representation": "representational",
+          "depth": "volumetric",
+          "materiality": "skeuomorphic",
+          "detail": "hero",
+          "lighting": "dramatic",
+          "texture": "grain"
+        },
+        "shortlist": [
+          {
+            "familyId": "mechanical-retrofuture",
+            "registerId": "dieselpunk",
+            "score": 17.5,
+            "evidence": [
+              "family-intent",
+              "register-intent",
+              "role:hero-object"
+            ]
+          },
+          {
+            "familyId": "mechanical-retrofuture",
+            "registerId": "cybernetic-apparatus",
+            "score": 5.5,
+            "evidence": [
+              "family-intent",
+              "role:hero-object"
+            ]
+          }
+        ]
+      },
+      "signature": "A heavy riveted body, service panels, exhaust or fuel routing, and one severe instrument cluster communicate industrial force.",
+      "construction": [
+        "Block the machine as two or three heavy structural masses.",
+        "Expose service seams, fasteners, vents, and one power route.",
+        "Apply grime only around mechanically plausible wear zones."
+      ],
+      "critic": [
+        "Does the machine feel heavy and serviceable?",
+        "Is wear located where operation would cause it?"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "cellId": "seed-courier-field-station-v1--rocketpunk-atomic",
+      "subjectId": "seed-courier-field-station-v1",
+      "familyId": "mechanical-retrofuture",
+      "registerId": "rocketpunk-atomic",
+      "registerVersion": "1.0.0",
+      "role": "hero-object",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Depict the portable station as a plausible working instrument with seed chamber, vane, and three readouts. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay.",
+      "briefSha256": "f43a5531668ca068161cdf8513966d94ea1650cb643e9f75e00ef457b9f6160d",
+      "commitment": {
+        "schemaVersion": 1,
+        "familyId": "mechanical-retrofuture",
+        "registerId": "rocketpunk-atomic",
+        "registerVersion": "1.0.0",
+        "selectionSource": "register",
+        "axes": {
+          "representation": "stylized",
+          "depth": "volumetric",
+          "materiality": "skeuomorphic",
+          "detail": "editorial",
+          "lighting": "studio",
+          "texture": "clean"
+        },
+        "shortlist": [
+          {
+            "familyId": "mechanical-retrofuture",
+            "registerId": "rocketpunk-atomic",
+            "score": 17.5,
+            "evidence": [
+              "family-intent",
+              "register-intent",
+              "role:hero-object"
+            ]
+          },
+          {
+            "familyId": "mechanical-retrofuture",
+            "registerId": "cybernetic-apparatus",
+            "score": 5.5,
+            "evidence": [
+              "family-intent",
+              "role:hero-object"
+            ]
+          }
+        ]
+      },
+      "signature": "A smooth enamel shell, chrome control ring, optimistic indicator language, and one atomic or orbital mechanism form a friendly future object.",
+      "construction": [
+        "Start from an aerodynamic consumer-product silhouette.",
+        "Inset chrome controls and one orbital or atomic functional motif.",
+        "Use clean enamel, bakelite, and glass with restrained wear."
+      ],
+      "critic": [
+        "Does it resemble a plausible 1950s imagined product?",
+        "Is the atomic motif functional?"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "cellId": "seed-courier-field-station-v1--cybernetic-apparatus",
+      "subjectId": "seed-courier-field-station-v1",
+      "familyId": "mechanical-retrofuture",
+      "registerId": "cybernetic-apparatus",
+      "registerVersion": "1.0.0",
+      "role": "hero-object",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Depict the portable station as a plausible working instrument with seed chamber, vane, and three readouts. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay.",
+      "briefSha256": "f43a5531668ca068161cdf8513966d94ea1650cb643e9f75e00ef457b9f6160d",
+      "commitment": {
+        "schemaVersion": 1,
+        "familyId": "mechanical-retrofuture",
+        "registerId": "cybernetic-apparatus",
+        "registerVersion": "1.0.0",
+        "selectionSource": "register",
+        "axes": {
+          "representation": "representational",
+          "depth": "volumetric",
+          "materiality": "skeuomorphic",
+          "detail": "hero",
+          "lighting": "dramatic",
+          "texture": "clean"
+        },
+        "shortlist": [
+          {
+            "familyId": "mechanical-retrofuture",
+            "registerId": "cybernetic-apparatus",
+            "score": 17.5,
+            "evidence": [
+              "family-intent",
+              "register-intent",
+              "role:hero-object"
+            ]
+          },
+          {
+            "familyId": "mechanical-retrofuture",
+            "registerId": "dieselpunk",
+            "score": 5.5,
+            "evidence": [
+              "family-intent",
+              "role:hero-object"
+            ]
+          }
+        ]
+      },
+      "signature": "A dark tactile chassis surrounds one luminous signal path with legible ports, sensors, controls, and maintenance seams.",
+      "construction": [
+        "Define signal input, transformation, and output.",
+        "Build the chassis and physical controls before emissive display layers.",
+        "Route light and cable cues along the actual signal path."
+      ],
+      "critic": [
+        "Can the signal path be followed?",
+        "Does the glow illuminate nearby material consistently?"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "cellId": "seed-courier-field-station-v1--neoclassical-restraint",
+      "subjectId": "seed-courier-field-station-v1",
+      "familyId": "historical-ornament",
+      "registerId": "neoclassical-restraint",
+      "registerVersion": "1.0.0",
+      "role": "hero-object",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Turn the station, seed pod, vane, and three markers into one coherent ceremonial field emblem. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay.",
+      "briefSha256": "d3c80f97edf5fc7a045348f67c654649bd72af3bfae0cec49815befe51b41c2f",
+      "commitment": {
+        "schemaVersion": 1,
+        "familyId": "historical-ornament",
+        "registerId": "neoclassical-restraint",
+        "registerVersion": "1.0.0",
+        "selectionSource": "register",
+        "axes": {
+          "representation": "stylized",
+          "depth": "layered",
+          "materiality": "tactile",
+          "detail": "editorial",
+          "lighting": "studio",
+          "texture": "clean"
+        },
+        "shortlist": [
+          {
+            "familyId": "historical-ornament",
+            "registerId": "neoclassical-restraint",
+            "score": 17.5,
+            "evidence": [
+              "family-intent",
+              "register-intent",
+              "role:hero-object"
+            ]
+          },
+          {
+            "familyId": "historical-ornament",
+            "registerId": "baroque-drama",
+            "score": 5.5,
+            "evidence": [
+              "family-intent",
+              "role:hero-object"
+            ]
+          }
+        ]
+      },
+      "signature": "A calm axial frame uses one classical order, a shallow relief focal form, and generous unornamented field.",
+      "construction": [
+        "Choose one classical order or motif family.",
+        "Build an axial frame with measured ratios and shallow relief.",
+        "Reserve blank field around the focal subject."
+      ],
+      "critic": [
+        "Does proportion carry more weight than decoration?",
+        "Is the classical vocabulary internally coherent?"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "cellId": "seed-courier-field-station-v1--baroque-drama",
+      "subjectId": "seed-courier-field-station-v1",
+      "familyId": "historical-ornament",
+      "registerId": "baroque-drama",
+      "registerVersion": "1.0.0",
+      "role": "hero-object",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Turn the station, seed pod, vane, and three markers into one coherent ceremonial field emblem. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay.",
+      "briefSha256": "d3c80f97edf5fc7a045348f67c654649bd72af3bfae0cec49815befe51b41c2f",
+      "commitment": {
+        "schemaVersion": 1,
+        "familyId": "historical-ornament",
+        "registerId": "baroque-drama",
+        "registerVersion": "1.0.0",
+        "selectionSource": "register",
+        "axes": {
+          "representation": "representational",
+          "depth": "volumetric",
+          "materiality": "skeuomorphic",
+          "detail": "hero",
+          "lighting": "dramatic",
+          "texture": "grain"
+        },
+        "shortlist": [
+          {
+            "familyId": "historical-ornament",
+            "registerId": "baroque-drama",
+            "score": 17.5,
+            "evidence": [
+              "family-intent",
+              "register-intent",
+              "role:hero-object"
+            ]
+          },
+          {
+            "familyId": "historical-ornament",
+            "registerId": "neoclassical-restraint",
+            "score": 5.5,
+            "evidence": [
+              "family-intent",
+              "role:hero-object"
+            ]
+          }
+        ]
+      },
+      "signature": "A deep central cartouche erupts along one diagonal through scroll, foliage, and dramatic light while the outer frame retains symmetry.",
+      "construction": [
+        "Set one theatrical diagonal and central cartouche.",
+        "Layer large scroll masses before foliage and small flourishes.",
+        "Model deep relief with one hard directional light."
+      ],
+      "critic": [
+        "Is there a dominant theatrical movement?",
+        "Does lighting reveal the relief hierarchy?"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "cellId": "seed-courier-field-station-v1--regency-refinement",
+      "subjectId": "seed-courier-field-station-v1",
+      "familyId": "historical-ornament",
+      "registerId": "regency-refinement",
+      "registerVersion": "1.0.0",
+      "role": "hero-object",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Turn the station, seed pod, vane, and three markers into one coherent ceremonial field emblem. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay.",
+      "briefSha256": "d3c80f97edf5fc7a045348f67c654649bd72af3bfae0cec49815befe51b41c2f",
+      "commitment": {
+        "schemaVersion": 1,
+        "familyId": "historical-ornament",
+        "registerId": "regency-refinement",
+        "registerVersion": "1.0.0",
+        "selectionSource": "register",
+        "axes": {
+          "representation": "stylized",
+          "depth": "layered",
+          "materiality": "tactile",
+          "detail": "editorial",
+          "lighting": "studio",
+          "texture": "clean"
+        },
+        "shortlist": [
+          {
+            "familyId": "historical-ornament",
+            "registerId": "regency-refinement",
+            "score": 17.5,
+            "evidence": [
+              "family-intent",
+              "register-intent",
+              "role:hero-object"
+            ]
+          },
+          {
+            "familyId": "historical-ornament",
+            "registerId": "baroque-drama",
+            "score": 5.5,
+            "evidence": [
+              "family-intent",
+              "role:hero-object"
+            ]
+          }
+        ]
+      },
+      "signature": "A fine symmetrical rule system holds one cameo or emblem, sparse floral corners, and substantial paper field.",
+      "construction": [
+        "Establish a fine-line rectangular or oval frame.",
+        "Place one cameo-scale focal emblem.",
+        "Add sparse mirrored florals only at structural junctions."
+      ],
+      "critic": [
+        "Does the empty field feel intentional?",
+        "Are flourishes attached to the frame structure?"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "cellId": "seed-courier-field-station-v1--victorian-density",
+      "subjectId": "seed-courier-field-station-v1",
+      "familyId": "historical-ornament",
+      "registerId": "victorian-density",
+      "registerVersion": "1.0.0",
+      "role": "hero-object",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Turn the station, seed pod, vane, and three markers into one coherent ceremonial field emblem. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay.",
+      "briefSha256": "d3c80f97edf5fc7a045348f67c654649bd72af3bfae0cec49815befe51b41c2f",
+      "commitment": {
+        "schemaVersion": 1,
+        "familyId": "historical-ornament",
+        "registerId": "victorian-density",
+        "registerVersion": "1.0.0",
+        "selectionSource": "register",
+        "axes": {
+          "representation": "representational",
+          "depth": "layered",
+          "materiality": "tactile",
+          "detail": "hero",
+          "lighting": "dramatic",
+          "texture": "stipple"
+        },
+        "shortlist": [
+          {
+            "familyId": "historical-ornament",
+            "registerId": "victorian-density",
+            "score": 17.5,
+            "evidence": [
+              "family-intent",
+              "register-intent",
+              "role:hero-object"
+            ]
+          },
+          {
+            "familyId": "historical-ornament",
+            "registerId": "baroque-drama",
+            "score": 5.5,
+            "evidence": [
+              "family-intent",
+              "role:hero-object"
+            ]
+          }
+        ]
+      },
+      "signature": "Nested borders, an engraved central subject, and ribboned labels build density through concentric hierarchy rather than random fill.",
+      "construction": [
+        "Build three nested border levels with decreasing weight.",
+        "Place the engraved subject and label cartouche on the same axis.",
+        "Fill remaining structural zones with flora, hatching, or stipple."
+      ],
+      "critic": [
+        "Can the nesting hierarchy be counted?",
+        "Does detail remain legible at final size?"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "cellId": "seed-courier-field-station-v1--art-nouveau",
+      "subjectId": "seed-courier-field-station-v1",
+      "familyId": "organic-decorative",
+      "registerId": "art-nouveau",
+      "registerVersion": "1.0.0",
+      "role": "editorial-illustration",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Depict the station integrated with a germinating seed, wind-shaped leaves, and three field markers. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay.",
+      "briefSha256": "603434916b1345e137579a896bc86c25662dc362e7034a7c1a27088c6b16e58f",
+      "commitment": {
+        "schemaVersion": 1,
+        "familyId": "organic-decorative",
+        "registerId": "art-nouveau",
+        "registerVersion": "1.0.0",
+        "selectionSource": "register",
+        "axes": {
+          "representation": "representational",
+          "depth": "layered",
+          "materiality": "tactile",
+          "detail": "hero",
+          "lighting": "flat",
+          "texture": "grain"
+        },
+        "shortlist": [
+          {
+            "familyId": "organic-decorative",
+            "registerId": "art-nouveau",
+            "score": 17.5,
+            "evidence": [
+              "family-intent",
+              "register-intent",
+              "role:editorial-illustration"
+            ]
+          },
+          {
+            "familyId": "organic-decorative",
+            "registerId": "biomorphic",
+            "score": 5.5,
+            "evidence": [
+              "family-intent",
+              "role:editorial-illustration"
+            ]
+          }
+        ]
+      },
+      "signature": "One whiplash curve binds an elongated focal subject to a botanical frame and nested halo.",
+      "construction": [
+        "Establish the long S-curve linking figure and frame.",
+        "Build a halo or cartouche behind the focal subject.",
+        "Grow botanical border elements from the structural curve."
+      ],
+      "critic": [
+        "Can one curve be traced through the composition?",
+        "Do botanicals grow from structure?"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "cellId": "seed-courier-field-station-v1--biomorphic",
+      "subjectId": "seed-courier-field-station-v1",
+      "familyId": "organic-decorative",
+      "registerId": "biomorphic",
+      "registerVersion": "1.0.0",
+      "role": "editorial-illustration",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Depict the station integrated with a germinating seed, wind-shaped leaves, and three field markers. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay.",
+      "briefSha256": "603434916b1345e137579a896bc86c25662dc362e7034a7c1a27088c6b16e58f",
+      "commitment": {
+        "schemaVersion": 1,
+        "familyId": "organic-decorative",
+        "registerId": "biomorphic",
+        "registerVersion": "1.0.0",
+        "selectionSource": "register",
+        "axes": {
+          "representation": "stylized",
+          "depth": "layered",
+          "materiality": "clean",
+          "detail": "editorial",
+          "lighting": "studio",
+          "texture": "clean"
+        },
+        "shortlist": [
+          {
+            "familyId": "organic-decorative",
+            "registerId": "biomorphic",
+            "score": 17.5,
+            "evidence": [
+              "family-intent",
+              "register-intent",
+              "role:editorial-illustration"
+            ]
+          },
+          {
+            "familyId": "organic-decorative",
+            "registerId": "art-nouveau",
+            "score": 5.5,
+            "evidence": [
+              "family-intent",
+              "role:editorial-illustration"
+            ]
+          }
+        ]
+      },
+      "signature": "A small number of interlocking living masses form membranes, cavities, and connective channels around one focal cell.",
+      "construction": [
+        "Choose a biological or geological source logic.",
+        "Build primary masses and negative cavities as paired shapes.",
+        "Connect them through a limited membrane or channel system."
+      ],
+      "critic": [
+        "Does the field imply a living system?",
+        "Are negative spaces as intentional as positive masses?"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "cellId": "seed-courier-field-station-v1--cottage-botanical",
+      "subjectId": "seed-courier-field-station-v1",
+      "familyId": "organic-decorative",
+      "registerId": "cottage-botanical",
+      "registerVersion": "1.0.0",
+      "role": "editorial-illustration",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Depict the station integrated with a germinating seed, wind-shaped leaves, and three field markers. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay.",
+      "briefSha256": "603434916b1345e137579a896bc86c25662dc362e7034a7c1a27088c6b16e58f",
+      "commitment": {
+        "schemaVersion": 1,
+        "familyId": "organic-decorative",
+        "registerId": "cottage-botanical",
+        "registerVersion": "1.0.0",
+        "selectionSource": "register",
+        "axes": {
+          "representation": "representational",
+          "depth": "layered",
+          "materiality": "tactile",
+          "detail": "editorial",
+          "lighting": "studio",
+          "texture": "grain"
+        },
+        "shortlist": [
+          {
+            "familyId": "organic-decorative",
+            "registerId": "cottage-botanical",
+            "score": 17.5,
+            "evidence": [
+              "family-intent",
+              "register-intent",
+              "role:editorial-illustration"
+            ]
+          },
+          {
+            "familyId": "organic-decorative",
+            "registerId": "art-nouveau",
+            "score": 5.5,
+            "evidence": [
+              "family-intent",
+              "role:editorial-illustration"
+            ]
+          }
+        ]
+      },
+      "signature": "A named plant or domestic subject anchors a loose herbarium arrangement with small provenance labels and visible paper.",
+      "construction": [
+        "Select specific species and one domestic context.",
+        "Draw the main specimen before small tools, insects, or labels.",
+        "Arrange secondary evidence loosely but preserve a clear specimen hierarchy."
+      ],
+      "critic": [
+        "Are the plants specific enough to recognize?",
+        "Does the arrangement feel collected rather than scattered?"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "cellId": "seed-courier-field-station-v1--japandi-natural",
+      "subjectId": "seed-courier-field-station-v1",
+      "familyId": "organic-decorative",
+      "registerId": "japandi-natural",
+      "registerVersion": "1.0.0",
+      "role": "editorial-illustration",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Depict the station integrated with a germinating seed, wind-shaped leaves, and three field markers. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay.",
+      "briefSha256": "603434916b1345e137579a896bc86c25662dc362e7034a7c1a27088c6b16e58f",
+      "commitment": {
+        "schemaVersion": 1,
+        "familyId": "organic-decorative",
+        "registerId": "japandi-natural",
+        "registerVersion": "1.0.0",
+        "selectionSource": "register",
+        "axes": {
+          "representation": "stylized",
+          "depth": "layered",
+          "materiality": "tactile",
+          "detail": "editorial",
+          "lighting": "studio",
+          "texture": "clean"
+        },
+        "shortlist": [
+          {
+            "familyId": "organic-decorative",
+            "registerId": "japandi-natural",
+            "score": 17.5,
+            "evidence": [
+              "family-intent",
+              "register-intent",
+              "role:editorial-illustration"
+            ]
+          },
+          {
+            "familyId": "organic-decorative",
+            "registerId": "art-nouveau",
+            "score": 5.5,
+            "evidence": [
+              "family-intent",
+              "role:editorial-illustration"
+            ]
+          }
+        ]
+      },
+      "signature": "One quiet crafted object sits off-center in a broad paper field, balanced by a restrained natural counterform.",
+      "construction": [
+        "Choose one functional crafted object as the focal mass.",
+        "Place it asymmetrically with generous negative field.",
+        "Add one natural counterform and subtle wood, fiber, or ceramic material cue."
+      ],
+      "critic": [
+        "Does restraint feel composed rather than empty?",
+        "Are material cues subtle and specific?"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "cellId": "seed-courier-field-station-v1--pixel-art",
+      "subjectId": "seed-courier-field-station-v1",
+      "familyId": "digital-nostalgia",
+      "registerId": "pixel-art",
+      "registerVersion": "1.0.0",
+      "role": "editorial-illustration",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Depict the Seed Courier station, seed pod, vane, and three markers as one era-specific digital scene. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay.",
+      "briefSha256": "95ae77297e7e8c75d47c598c234de391fd7bac5780c68ca0c9eb8169dc0b4f72",
+      "commitment": {
+        "schemaVersion": 1,
+        "familyId": "digital-nostalgia",
+        "registerId": "pixel-art",
+        "registerVersion": "1.0.0",
+        "selectionSource": "register",
+        "axes": {
+          "representation": "stylized",
+          "depth": "flat",
+          "materiality": "clean",
+          "detail": "icon",
+          "lighting": "flat",
+          "texture": "pixel"
+        },
+        "shortlist": [
+          {
+            "familyId": "digital-nostalgia",
+            "registerId": "pixel-art",
+            "score": 17.5,
+            "evidence": [
+              "family-intent",
+              "register-intent",
+              "role:editorial-illustration"
+            ]
+          },
+          {
+            "familyId": "digital-nostalgia",
+            "registerId": "synthwave",
+            "score": 5.5,
+            "evidence": [
+              "family-intent",
+              "role:editorial-illustration"
+            ]
+          }
+        ]
+      },
+      "signature": "A fixed low-resolution grid produces clustered pixels, stepped diagonals, and a limited palette that survives nearest-neighbor enlargement.",
+      "construction": [
+        "Declare the working pixel grid before drawing.",
+        "Block silhouette and clusters without subpixel curves.",
+        "Use a compact indexed palette and intentional dithering only where needed."
+      ],
+      "critic": [
+        "Do clusters read at native resolution?",
+        "Are diagonals intentionally stepped?"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "cellId": "seed-courier-field-station-v1--y2k",
+      "subjectId": "seed-courier-field-station-v1",
+      "familyId": "digital-nostalgia",
+      "registerId": "y2k",
+      "registerVersion": "1.0.0",
+      "role": "editorial-illustration",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Depict the Seed Courier station, seed pod, vane, and three markers as one era-specific digital scene. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay.",
+      "briefSha256": "95ae77297e7e8c75d47c598c234de391fd7bac5780c68ca0c9eb8169dc0b4f72",
+      "commitment": {
+        "schemaVersion": 1,
+        "familyId": "digital-nostalgia",
+        "registerId": "y2k",
+        "registerVersion": "1.0.0",
+        "selectionSource": "register",
+        "axes": {
+          "representation": "stylized",
+          "depth": "volumetric",
+          "materiality": "clean",
+          "detail": "editorial",
+          "lighting": "dramatic",
+          "texture": "collage"
+        },
+        "shortlist": [
+          {
+            "familyId": "digital-nostalgia",
+            "registerId": "y2k",
+            "score": 17.5,
+            "evidence": [
+              "family-intent",
+              "register-intent",
+              "role:editorial-illustration"
+            ]
+          },
+          {
+            "familyId": "digital-nostalgia",
+            "registerId": "pixel-art",
+            "score": 5.5,
+            "evidence": [
+              "family-intent",
+              "role:editorial-illustration"
+            ]
+          }
+        ]
+      },
+      "signature": "One chrome or translucent focal form floats inside a compact interface collage of bubbles, stars, and optimistic micro-tech.",
+      "construction": [
+        "Build the chrome or clear-plastic focal form first.",
+        "Frame it with two or three period interface or sticker devices.",
+        "Use highlights and lens effects to imply synthetic optimism."
+      ],
+      "critic": [
+        "Does it feel technologically optimistic?",
+        "Is the period closer to 1999 than generic cyberpunk?"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "cellId": "seed-courier-field-station-v1--synthwave",
+      "subjectId": "seed-courier-field-station-v1",
+      "familyId": "digital-nostalgia",
+      "registerId": "synthwave",
+      "registerVersion": "1.0.0",
+      "role": "editorial-illustration",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Depict the Seed Courier station, seed pod, vane, and three markers as one era-specific digital scene. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay.",
+      "briefSha256": "95ae77297e7e8c75d47c598c234de391fd7bac5780c68ca0c9eb8169dc0b4f72",
+      "commitment": {
+        "schemaVersion": 1,
+        "familyId": "digital-nostalgia",
+        "registerId": "synthwave",
+        "registerVersion": "1.0.0",
+        "selectionSource": "register",
+        "axes": {
+          "representation": "stylized",
+          "depth": "volumetric",
+          "materiality": "clean",
+          "detail": "editorial",
+          "lighting": "dramatic",
+          "texture": "clean"
+        },
+        "shortlist": [
+          {
+            "familyId": "digital-nostalgia",
+            "registerId": "synthwave",
+            "score": 17.5,
+            "evidence": [
+              "family-intent",
+              "register-intent",
+              "role:editorial-illustration"
+            ]
+          },
+          {
+            "familyId": "digital-nostalgia",
+            "registerId": "pixel-art",
+            "score": 5.5,
+            "evidence": [
+              "family-intent",
+              "role:editorial-illustration"
+            ]
+          }
+        ]
+      },
+      "signature": "A horizon grid converges behind one dark chrome silhouette and a banded synthetic sun, producing explicit near/mid/far depth.",
+      "construction": [
+        "Set the horizon and converging ground grid.",
+        "Place one strong silhouette across the horizon.",
+        "Build the sun and restrained neon rim light behind it."
+      ],
+      "critic": [
+        "Are foreground, horizon, and sky distinct?",
+        "Does the silhouette remain dominant?"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "cellId": "seed-courier-field-station-v1--vaporwave",
+      "subjectId": "seed-courier-field-station-v1",
+      "familyId": "digital-nostalgia",
+      "registerId": "vaporwave",
+      "registerVersion": "1.0.0",
+      "role": "editorial-illustration",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Depict the Seed Courier station, seed pod, vane, and three markers as one era-specific digital scene. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay.",
+      "briefSha256": "95ae77297e7e8c75d47c598c234de391fd7bac5780c68ca0c9eb8169dc0b4f72",
+      "commitment": {
+        "schemaVersion": 1,
+        "familyId": "digital-nostalgia",
+        "registerId": "vaporwave",
+        "registerVersion": "1.0.0",
+        "selectionSource": "register",
+        "axes": {
+          "representation": "stylized",
+          "depth": "layered",
+          "materiality": "clean",
+          "detail": "hero",
+          "lighting": "dramatic",
+          "texture": "collage"
+        },
+        "shortlist": [
+          {
+            "familyId": "digital-nostalgia",
+            "registerId": "vaporwave",
+            "score": 17.5,
+            "evidence": [
+              "family-intent",
+              "register-intent",
+              "role:editorial-illustration"
+            ]
+          },
+          {
+            "familyId": "digital-nostalgia",
+            "registerId": "pixel-art",
+            "score": 5.5,
+            "evidence": [
+              "family-intent",
+              "role:editorial-illustration"
+            ]
+          }
+        ]
+      },
+      "signature": "A displaced classical or consumer object intersects an obsolete interface plane and broken synthetic landscape with intentional irony.",
+      "construction": [
+        "Choose one consumer-era artifact or classical fragment.",
+        "Place it against an obsolete desktop, grid, or synthetic landscape plane.",
+        "Use compression, scan, or duplication artifacts to fracture—not conceal—the subject."
+      ],
+      "critic": [
+        "What consumer or technological idea is being made strange?",
+        "Does the collage have more than nostalgic color?"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "cellId": "seed-courier-field-station-v1--scrapbook",
+      "subjectId": "seed-courier-field-station-v1",
+      "familyId": "collage-counterculture",
+      "registerId": "scrapbook",
+      "registerVersion": "1.0.0",
+      "role": "editorial-illustration",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Build a field-report composition from the station, seed pod, vane, route fragment, and three evidence marks. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay.",
+      "briefSha256": "39a862ab06a854518d77f5d28a3135fe374ca72a8c9f921c8fea0c987f17f7ac",
+      "commitment": {
+        "schemaVersion": 1,
+        "familyId": "collage-counterculture",
+        "registerId": "scrapbook",
+        "registerVersion": "1.0.0",
+        "selectionSource": "register",
+        "axes": {
+          "representation": "representational",
+          "depth": "layered",
+          "materiality": "tactile",
+          "detail": "editorial",
+          "lighting": "flat",
+          "texture": "collage"
+        },
+        "shortlist": [
+          {
+            "familyId": "collage-counterculture",
+            "registerId": "scrapbook",
+            "score": 17.5,
+            "evidence": [
+              "family-intent",
+              "register-intent",
+              "role:editorial-illustration"
+            ]
+          },
+          {
+            "familyId": "collage-counterculture",
+            "registerId": "anti-design",
+            "score": 5.5,
+            "evidence": [
+              "family-intent",
+              "role:editorial-illustration"
+            ]
+          }
+        ]
+      },
+      "signature": "One primary keepsake anchors overlapping paper, tape, annotations, and two or three secondary memories along a readable chronology.",
+      "construction": [
+        "Choose the primary keepsake and chronological idea.",
+        "Layer paper, photograph placeholder, tape, and annotation as separate materials.",
+        "Use rotation and overlap to imply handling while preserving the primary item."
+      ],
+      "critic": [
+        "Is there a believable memory or chronology?",
+        "Does each material layer feel physically placed?"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "cellId": "seed-courier-field-station-v1--mixed-media",
+      "subjectId": "seed-courier-field-station-v1",
+      "familyId": "collage-counterculture",
+      "registerId": "mixed-media",
+      "registerVersion": "1.0.0",
+      "role": "editorial-illustration",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Build a field-report composition from the station, seed pod, vane, route fragment, and three evidence marks. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay.",
+      "briefSha256": "39a862ab06a854518d77f5d28a3135fe374ca72a8c9f921c8fea0c987f17f7ac",
+      "commitment": {
+        "schemaVersion": 1,
+        "familyId": "collage-counterculture",
+        "registerId": "mixed-media",
+        "registerVersion": "1.0.0",
+        "selectionSource": "register",
+        "axes": {
+          "representation": "representational",
+          "depth": "layered",
+          "materiality": "tactile",
+          "detail": "hero",
+          "lighting": "dramatic",
+          "texture": "collage"
+        },
+        "shortlist": [
+          {
+            "familyId": "collage-counterculture",
+            "registerId": "mixed-media",
+            "score": 17.5,
+            "evidence": [
+              "family-intent",
+              "register-intent",
+              "role:editorial-illustration"
+            ]
+          },
+          {
+            "familyId": "collage-counterculture",
+            "registerId": "anti-design",
+            "score": 5.5,
+            "evidence": [
+              "family-intent",
+              "role:editorial-illustration"
+            ]
+          }
+        ]
+      },
+      "signature": "Two materially different media describe different semantic layers and meet at one purposeful rupture.",
+      "construction": [
+        "Assign each idea to a medium before composing.",
+        "Build a strong vector or painted base silhouette.",
+        "Introduce one licensed raster or paper fragment where material contrast carries meaning."
+      ],
+      "critic": [
+        "Why is each medium present?",
+        "Does the rupture clarify the concept?"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "cellId": "seed-courier-field-station-v1--anti-design",
+      "subjectId": "seed-courier-field-station-v1",
+      "familyId": "collage-counterculture",
+      "registerId": "anti-design",
+      "registerVersion": "1.0.0",
+      "role": "editorial-illustration",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Build a field-report composition from the station, seed pod, vane, route fragment, and three evidence marks. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay.",
+      "briefSha256": "39a862ab06a854518d77f5d28a3135fe374ca72a8c9f921c8fea0c987f17f7ac",
+      "commitment": {
+        "schemaVersion": 1,
+        "familyId": "collage-counterculture",
+        "registerId": "anti-design",
+        "registerVersion": "1.0.0",
+        "selectionSource": "register",
+        "axes": {
+          "representation": "symbolic",
+          "depth": "flat",
+          "materiality": "clean",
+          "detail": "hero",
+          "lighting": "flat",
+          "texture": "collage"
+        },
+        "shortlist": [
+          {
+            "familyId": "collage-counterculture",
+            "registerId": "anti-design",
+            "score": 17.5,
+            "evidence": [
+              "family-intent",
+              "register-intent",
+              "role:editorial-illustration"
+            ]
+          },
+          {
+            "familyId": "collage-counterculture",
+            "registerId": "mixed-media",
+            "score": 5.5,
+            "evidence": [
+              "family-intent",
+              "role:editorial-illustration"
+            ]
+          }
+        ]
+      },
+      "signature": "One conventional grid is visibly broken by a controlled collision while a surviving reading path proves the violation is intentional.",
+      "construction": [
+        "Establish the conventional alignment or hierarchy being opposed.",
+        "Break it once through scale, overlap, crop, or clashing system.",
+        "Retain one unmistakable reading path or focal message."
+      ],
+      "critic": [
+        "Can the broken rule be named?",
+        "Does communication survive the violation?"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "cellId": "seed-courier-field-station-v1--surreal-assemblage",
+      "subjectId": "seed-courier-field-station-v1",
+      "familyId": "collage-counterculture",
+      "registerId": "surreal-assemblage",
+      "registerVersion": "1.0.0",
+      "role": "editorial-illustration",
+      "brief": "Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Build a field-report composition from the station, seed pod, vane, route fragment, and three evidence marks. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay.",
+      "briefSha256": "39a862ab06a854518d77f5d28a3135fe374ca72a8c9f921c8fea0c987f17f7ac",
+      "commitment": {
+        "schemaVersion": 1,
+        "familyId": "collage-counterculture",
+        "registerId": "surreal-assemblage",
+        "registerVersion": "1.0.0",
+        "selectionSource": "register",
+        "axes": {
+          "representation": "representational",
+          "depth": "layered",
+          "materiality": "tactile",
+          "detail": "hero",
+          "lighting": "dramatic",
+          "texture": "collage"
+        },
+        "shortlist": [
+          {
+            "familyId": "collage-counterculture",
+            "registerId": "surreal-assemblage",
+            "score": 17.5,
+            "evidence": [
+              "family-intent",
+              "register-intent",
+              "role:editorial-illustration"
+            ]
+          },
+          {
+            "familyId": "collage-counterculture",
+            "registerId": "anti-design",
+            "score": 5.5,
+            "evidence": [
+              "family-intent",
+              "role:editorial-illustration"
+            ]
+          }
+        ]
+      },
+      "signature": "Two ordinary recognizable objects combine through one impossible physical relationship rendered with internally coherent light and scale.",
+      "construction": [
+        "State the conceptual relationship between two ordinary objects.",
+        "Choose the exact seam, containment, substitution, or scale transformation.",
+        "Unify the impossible assembly with one light, ground plane, and cast-shadow logic."
+      ],
+      "critic": [
+        "Can the impossible relationship be stated in one sentence?",
+        "Does physical coherence make the impossibility convincing?"
+      ]
+    }
+  ],
+  "acceptance": {
+    "requiredCells": 32,
+    "requiredRegistersPerFamily": 4,
+    "mechanicalAcceptanceRate": 1,
+    "uniqueConstructionFingerprintsPerFamily": 4,
+    "humanReviewers": 2,
+    "minimumSignatureLegibility": 4,
+    "maximumGenericity": 2,
+    "minimumReleaseWorthyRate": 0.75
+  }
+}

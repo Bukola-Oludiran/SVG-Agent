@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "canaryId": "bench-art-composition-canary-v1",
+  "status": "awaiting-explicit-authoring-budget",
+  "externalApiCalls": 0,
+  "planned": 8,
+  "authority": "The protocol is ready; no composition-aware candidates have been authored or credited.",
+  "nextAuthority": "Fund and author the eight immutable cells, then require mechanical, semantic, and two-reviewer acceptance."
+}

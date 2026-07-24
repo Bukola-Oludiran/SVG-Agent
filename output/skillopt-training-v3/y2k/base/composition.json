@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "registerId": "y2k",
+  "concept": "A chrome Seed Courier field station floats as the hero inside a compact late-90s interface collage of bubbles, stars, and optimistic micro-tech panels that catalog seeds, weather, and migratory routes.",
+  "focalElementId": "station",
+  "action": "Station catalogs a seed pod while its wind vane and three route markers report field data into the surrounding interface.",
+  "viewpoint": "front",
+  "readingPath": [
+    "station",
+    "seed-pod",
+    "vane",
+    "markers",
+    "interface-collage"
+  ],
+  "negativeSpace": "Open lavender field around the floating chrome station; collage devices stay at the corners and edges so the hero remains uncluttered.",
+  "signatureMove": "One chrome translucent station body floats inside a compact bubble-star-microtech interface collage with synthetic highlights.",
+  "elements": [
+    {
+      "id": "bg-field",
+      "label": "Soft gradient field",
+      "role": "context",
+      "layer": "background",
+      "purpose": "Era desktop wash that isolates the floating collage"
+    },
+    {
+      "id": "interface-collage",
+      "label": "Micro-tech UI collage",
+      "role": "supporting",
+      "layer": "background",
+      "purpose": "Two or three period panels and stickers framing the station action"
+    },
+    {
+      "id": "bubbles",
+      "label": "Bubble geometry",
+      "role": "ornament",
+      "layer": "middle",
+      "purpose": "Y2K clear plastic bubbles reinforcing synthetic optimism"
+    },
+    {
+      "id": "stars",
+      "label": "Star stickers",
+      "role": "ornament",
+      "layer": "middle",
+      "purpose": "Optimistic micro stickers anchoring 1999 interface energy"
+    },
+    {
+      "id": "station",
+      "label": "Seed Courier station body",
+      "role": "focal",
+      "layer": "middle",
+      "purpose": "Chrome translucent focal form that reads as the wind-powered catalog device"
+    },
+    {
+      "id": "seed-pod",
+      "label": "Seed pod",
+      "role": "evidence",
+      "layer": "foreground",
+      "purpose": "The specimen being cataloged, docked to the station"
+    },
+    {
+      "id": "vane",
+      "label": "Wind vane",
+      "role": "supporting",
+      "layer": "foreground",
+      "purpose": "Proves wind power and weather sensing on the station crown"
+    },
+    {
+      "id": "markers",
+      "label": "Three route markers",
+      "role": "evidence",
+      "layer": "foreground",
+      "purpose": "Three pin markers measuring migratory routes linked to the station"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "pod-docked",
+      "from": "station",
+      "to": "seed-pod",
+      "type": "holds",
+      "description": "Station cradle visibly grips the seed pod at center-front"
+    },
+    {
+      "id": "vane-mounted",
+      "from": "vane",
+      "to": "station",
+      "type": "attached-to",
+      "description": "Vane sits on the station crown with a clear junction stem"
+    },
+    {
+      "id": "markers-measure",
+      "from": "markers",
+      "to": "station",
+      "type": "measures",
+      "description": "Three markers align on a curved route arc tied back to the station base"
+    },
+    {
+      "id": "ui-frames",
+      "from": "interface-collage",
+      "to": "station",
+      "type": "frames",
+      "description": "Compact panels and stickers orbit the station without covering its silhouette"
+    },
+    {
+      "id": "bubbles-overlap",
+      "from": "bubbles",
+      "to": "station",
+      "type": "overlaps",
+      "description": "Clear bubbles partially overlap the collage edge and glance the chrome form"
+    }
+  ]
+}

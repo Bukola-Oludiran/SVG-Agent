@@ -5,11 +5,13 @@
 //   svg-agent render <ir.json> [--out file.svg]   (deterministic; no API key)
 
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { resolve } from 'node:path'
 import { SvgAgent } from './src/engine'
 import { hasApiKey } from './src/llm/client'
 import { validateDocument } from './src/ir/schema'
 import { fitToFrame } from './src/design/critique'
+import type { BenchArtFamilyId, BenchAssetRole } from './src/skills'
 
 function parseFlags(args: string[]): { positional: string[]; flags: Record<string, string> } {
   const positional: string[] = []
@@ -96,7 +98,7 @@ async function main() {
   if (cmd === 'agent') {
     const brief = positional.join(' ').trim()
     if (!brief) {
-      console.error('usage: svg-agent agent "<brief>" [--mode logo|illustration|design] [--out dir]')
+      console.error('usage: svg-agent agent "<brief>" [--mode logo|illustration|design] [--art-family id] [--art-register id] [--asset-role role] [--out dir]')
       process.exit(1)
     }
     if (!hasApiKey()) {
@@ -116,6 +118,13 @@ async function main() {
     const INTERESTING = new Set(['agent_start', 'turn_start', 'tool_execution_start', 'tool_execution_end', 'auto_retry_start', 'agent_end'])
     const result = await runAgent(brief, {
       mode,
+      artStyle: mode === 'illustration' && (flags['art-family'] || flags['art-register']) ? {
+        familyId: flags['art-family'] as BenchArtFamilyId | undefined,
+        registerId: flags['art-register'],
+      } : undefined,
+      assetRole: mode === 'illustration' && flags['asset-role']
+        ? flags['asset-role'] as BenchAssetRole
+        : undefined,
       onEvent: (ev) => {
         if (!INTERESTING.has(ev.type)) return // skip streaming-token spam
         const e = ev as Record<string, unknown>
@@ -129,10 +138,29 @@ async function main() {
       writeFileSync(resolve(outDir, 'design.xml'), documentToXml(result.ir))
     }
     if (result.svg) writeFileSync(resolve(outDir, 'logo.svg'), result.svg)
+    if (result.artStyle) writeFileSync(resolve(outDir, 'art-style.json'), JSON.stringify(result.artStyle, null, 2))
+    if (result.compositionPlan) {
+      writeFileSync(resolve(outDir, 'composition.json'), JSON.stringify(result.compositionPlan, null, 2))
+    }
+    writeFileSync(
+      resolve(outDir, 'run.json'),
+      JSON.stringify({
+        schemaVersion: 1,
+        briefSha256: createHash('sha256').update(brief).digest('hex'),
+        model: result.model,
+        authored: result.authored,
+        rendered: result.rendered,
+        finalized: result.finalized,
+        compositionInspections: result.compositionInspections,
+        compositionApproved: result.compositionApproved,
+        usage: result.usage,
+        budgetAborted: result.budgetAborted,
+      }, null, 2),
+    )
     for (const v of result.variations ?? []) writeFileSync(resolve(outDir, `logo.${v.name}.svg`), v.svg)
 
     console.error(`\n✓ agent (${result.model}) — authored×${result.authored}, rendered×${result.rendered}, finalized=${result.finalized}`)
-    console.error(`  wrote ${outDir}/ (logo.svg, design.xml, ir.json${result.variations?.length ? `, +${result.variations.length} variations` : ''})`)
+    console.error(`  wrote ${outDir}/ (logo.svg, design.xml, ir.json, art-style.json, run.json${result.variations?.length ? `, +${result.variations.length} variations` : ''})`)
     return
   }
 

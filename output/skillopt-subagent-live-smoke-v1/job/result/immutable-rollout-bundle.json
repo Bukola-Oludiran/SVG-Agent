@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "jobId": "job-44f15f5ebbbc5b15",
+  "evidence": {
+    "schemaVersion": 1,
+    "jobId": "job-44f15f5ebbbc5b15",
+    "evidenceId": "blind-00b40da7e82ec2844433dd256911b317",
+    "sourceSvgSha256": "30c77737a85c0a18c568764886e8ed18dee162e57bc4958e02095a52be8ea312",
+    "initialSvgSha256": "b0661086bde02bc09278ea0468295fd8ee87a974ba5d75a4993b8120b4a77edc",
+    "finalIrSha256": "a8a265b4cee069f1ac18746069f3e2224cae1970891dff1a77275270a445fdba",
+    "authorResultSha256": "bb6fa7972dce26c06206bd202283b97fae761720121aeda8e9890b3751ad6562",
+    "candidateSkillSha256": "8f90b40f5c22b2f95a62300a40f1069b00d1fa3bc58be5df8e2a683a814afd21",
+    "planSha256": "9b43b086be1c9ea8d1725e68b2badb882c0c7a90171be780eb98a9fd2ccaed3f",
+    "manifestSha256": "2234d40bcd6ab87c8c7e01b98d90a09337aa640b440ba93bfa518f5e99efa707",
+    "viewerPromptSha256": "c4dd356df6e527a2eada0fb0810951b7222718c2858413ce667b77f1f34d6317",
+    "thresholdSetSha256": "6c083d513d710423dfe3562d63907e3422059bbaef3b62c829ce1be36aac7862",
+    "renderer": "@resvg/resvg-js@2.6.2",
+    "renderOptions": {
+      "background": "#ffffff",
+      "widths": [
+        768,
+        256
+      ]
+    },
+    "images": [
+      {
+        "filename": "frame-primary.png",
+        "sha256": "dfedb24fab77b927e5d42846a02fbb5ec918b833402fbbec29f57a76a63b870d"
+      },
+      {
+        "filename": "frame-thumbnail.png",
+        "sha256": "a15c885c46ead81006c6c3bfb3ece2ad7fcba634fd889c163fbbdee6f61d9538"
+      }
+    ]
+  },
+  "viewer": {
+    "evidenceId": "blind-00b40da7e82ec2844433dd256911b317",
+    "reportSha256": "3b5a4faa3fe7fc4ece49162bfb994797ad5685b3208494a862221b8f70a10a91",
+    "adjudicatorPromptSha256": "958687f7e191b1cb99cd78a8e0c8f0cfa7eb55883bf8ea3d898ac13f15173df2"
+  },
+  "adjudicationSha256": "951c06ef77b5590d33917b8f00b34eb94186fabc01fa9e5722edbcc10c4d2366",
+  "decisionSha256": "36807e6956e798af8788d4ba3931137aa3cb1769078bac5506e664a4d14030aa",
+  "rolloutSha256": "c2031a84dc260616b4370293160dccb4d2eb0735223200de98a4175ecfbc0504",
+  "authority": "quarantined-evidence-only"
+}

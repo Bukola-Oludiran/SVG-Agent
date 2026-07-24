@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-070b5d57b009621178e090e8e22b8a59",
+  "accepted": false,
+  "findings": [
+    "Blind recognizability confidence 0.50 is below 0.65.",
+    "Required element \"field-station\" is not independently recognizable at the required confidence.",
+    "Required element \"weather-vane\" is not independently recognizable at the required confidence.",
+    "Required element \"seed-pod\" is not independently recognizable at the required confidence.",
+    "Required element \"courier-face\" is not independently recognizable at the required confidence.",
+    "Committed relationship \"carries-pod\" is not independently legible at the required confidence.",
+    "The blind focal point does not match the committed focal subject.",
+    "The blind one-sentence reading does not match the committed concept."
+  ],
+  "requiredElementIds": [
+    "field-station",
+    "weather-vane",
+    "seed-courier",
+    "seed-pod",
+    "courier-face"
+  ],
+  "relationshipIds": [
+    "carries-pod",
+    "reads-vane",
+    "vane-on-station",
+    "courier-at-station",
+    "face-on-courier"
+  ]
+}

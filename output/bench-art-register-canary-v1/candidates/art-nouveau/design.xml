@@ -1,0 +1,245 @@
+<Document size="512" background="#f0e8da" seed="23">
+  <Palette>
+    <Color name="cream" hex="#f0e8da" />
+    <Color name="ink" hex="#1e2a22" />
+    <Color name="leaf" hex="#356345" />
+    <Color name="leafDeep" hex="#243f30" />
+    <Color name="sage" hex="#6a8f6c" />
+    <Color name="moss" hex="#4a7354" />
+    <Color name="gold" hex="#c4a35a" />
+    <Color name="brass" hex="#8a7340" />
+    <Color name="seed" hex="#94582c" />
+    <Color name="seedPale" hex="#d09a66" />
+    <Color name="halo" hex="#e4d9c4" />
+    <Color name="haloRim" hex="#c4b28e" />
+    <Color name="sky" hex="#cfdacd" />
+    <Color name="marker" hex="#534028" />
+    <Color name="panel" hex="#16201a" />
+    <Color name="vine" hex="#2f523c" />
+  </Palette>
+  <Root>
+    <Group id="halo">
+      <Ellipse center="0 0.02" rx="0.8" ry="0.86" fill="halo" opacity="0.92" />
+      <Ellipse center="0 0.02" rx="0.72" ry="0.78" fill="none" stroke="haloRim" strokeWidth="0.016" />
+      <Ellipse center="0 0.02" rx="0.64" ry="0.7" fill="none" stroke="gold" strokeWidth="0.008" opacity="0.8" />
+      <Ellipse center="0 0.02" rx="0.56" ry="0.62" fill="none" stroke="sage" strokeWidth="0.004" opacity="0.45" strokeDasharray="0.02 0.016" />
+    </Group>
+    <Group id="whiplash-spine">
+      <Path id="main-s" fill="none" stroke="vine" strokeWidth="0.038" strokeLinecap="round">
+        <M to="-0.7 -0.78" />
+        <C c1="-0.92 -0.35" c2="-0.55 0.08" to="-0.12 0.08" />
+        <C c1="0.28 0.08" c2="0.48 0.42" to="0.7 0.82" />
+      </Path>
+      <Path id="s-companion" fill="none" stroke="moss" strokeWidth="0.016" opacity="0.9" strokeLinecap="round">
+        <M to="-0.62 -0.76" />
+        <C c1="-0.82 -0.34" c2="-0.48 0.04" to="-0.08 0.04" />
+        <C c1="0.3 0.04" c2="0.52 0.38" to="0.74 0.78" />
+      </Path>
+      <Path id="s-gold" fill="none" stroke="gold" strokeWidth="0.008" opacity="0.75" strokeLinecap="round">
+        <M to="-0.78 -0.74" />
+        <C c1="-1 -0.28" c2="-0.62 0.12" to="-0.16 0.14" />
+        <C c1="0.26 0.16" c2="0.44 0.5" to="0.64 0.88" />
+      </Path>
+    </Group>
+    <Group id="botanical-frame">
+      <Path id="leaf-sw" fill="leaf" stroke="leafDeep" strokeWidth="0.005">
+        <M to="-0.7 -0.78" />
+        <C c1="-0.95 -0.95" c2="-1.05 -0.55" to="-0.95 -0.28" />
+        <C c1="-0.9 -0.12" c2="-0.72 -0.3" to="-0.68 -0.52" />
+        <C c1="-0.66 -0.64" c2="-0.64 -0.72" to="-0.7 -0.78" />
+      </Path>
+      <Path fill="none" stroke="leafDeep" strokeWidth="0.004" opacity="0.5">
+        <M to="-0.7 -0.74" />
+        <C c1="-0.82 -0.62" c2="-0.9 -0.42" to="-0.93 -0.28" />
+      </Path>
+      <Path id="leaf-rise" fill="moss" stroke="leafDeep" strokeWidth="0.005">
+        <M to="-0.55 -0.35" />
+        <C c1="-0.85 -0.55" c2="-1.02 -0.15" to="-0.92 0.18" />
+        <C c1="-0.86 0.38" c2="-0.6 0.22" to="-0.48 -0.02" />
+        <C c1="-0.42 -0.15" c2="-0.42 -0.25" to="-0.55 -0.35" />
+      </Path>
+      <Path fill="none" stroke="leafDeep" strokeWidth="0.0035" opacity="0.5">
+        <M to="-0.55 -0.3" />
+        <C c1="-0.7 -0.28" c2="-0.82 -0.05" to="-0.88 0.16" />
+      </Path>
+      <Path id="leaf-hook-l" fill="sage" stroke="moss" strokeWidth="0.004">
+        <M to="-0.28 -0.02" />
+        <C c1="-0.55 0.18" c2="-0.72 0.42" to="-0.6 0.62" />
+        <C c1="-0.52 0.74" c2="-0.35 0.55" to="-0.22 0.32" />
+        <C c1="-0.14 0.16" c2="-0.14 0.04" to="-0.28 -0.02" />
+      </Path>
+      <Path id="leaf-wind-r" fill="leaf" stroke="leafDeep" strokeWidth="0.005">
+        <M to="0.18 0.05" />
+        <C c1="0.48 0.28" c2="0.78 0.18" to="0.88 -0.12" />
+        <C c1="0.94 -0.28" c2="0.68 -0.32" to="0.42 -0.15" />
+        <C c1="0.25 -0.05" c2="0.12 -0.02" to="0.18 0.05" />
+      </Path>
+      <Path fill="none" stroke="leafDeep" strokeWidth="0.0035" opacity="0.5">
+        <M to="0.22 0.02" />
+        <C c1="0.42 0.1" c2="0.65 0.02" to="0.82 -0.12" />
+      </Path>
+      <Path id="tip-a" fill="leafDeep" stroke="ink" strokeWidth="0.004">
+        <M to="0.7 0.82" />
+        <C c1="0.88 1.02" c2="1.05 0.82" to="1 0.55" />
+        <C c1="0.97 0.38" c2="0.78 0.48" to="0.68 0.65" />
+        <C c1="0.62 0.74" c2="0.62 0.78" to="0.7 0.82" />
+      </Path>
+      <Path id="tip-b" fill="leaf" stroke="leafDeep" strokeWidth="0.004">
+        <M to="0.62 0.72" />
+        <C c1="0.78 0.92" c2="1 0.78" to="1.02 0.5" />
+        <C c1="1.03 0.34" c2="0.82 0.35" to="0.68 0.52" />
+        <C c1="0.58 0.62" c2="0.55 0.66" to="0.62 0.72" />
+      </Path>
+      <Path id="tip-c" fill="sage" stroke="moss" strokeWidth="0.004">
+        <M to="0.52 0.78" />
+        <C c1="0.55 1" c2="0.78 1.05" to="0.92 0.9" />
+        <C c1="1 0.8" c2="0.85 0.72" to="0.68 0.74" />
+        <C c1="0.58 0.75" c2="0.52 0.74" to="0.52 0.78" />
+      </Path>
+      <Path id="leaf-ul" fill="moss" stroke="leafDeep" strokeWidth="0.004">
+        <M to="-0.05 0.22" />
+        <C c1="-0.3 0.48" c2="-0.55 0.58" to="-0.7 0.42" />
+        <C c1="-0.8 0.3" c2="-0.62 0.12" to="-0.38 0.1" />
+        <C c1="-0.2 0.08" c2="-0.05 0.12" to="-0.05 0.22" />
+      </Path>
+      <Ellipse center="-0.58 -0.48" rx="0.04" ry="0.058" rotate="-35" fill="seed" stroke="brass" strokeWidth="0.004" />
+      <Ellipse center="-0.3 -0.08" rx="0.032" ry="0.048" rotate="12" fill="seedPale" stroke="brass" strokeWidth="0.003" />
+      <Ellipse center="0.38 0.42" rx="0.035" ry="0.05" rotate="42" fill="seed" stroke="brass" strokeWidth="0.003" />
+    </Group>
+    <Group id="field-markers">
+      <Group id="m1">
+        <Line a="-0.82 -0.92" b="-0.82 -0.55" stroke="marker" strokeWidth="0.02" strokeLinecap="round" />
+        <Polygon points="-0.82 -0.48, -0.93 -0.66, -0.71 -0.66" fill="gold" stroke="brass" strokeWidth="0.005" />
+        <Circle center="-0.82 -0.48" r="0.02" fill="seed" />
+      </Group>
+      <Group id="m2">
+        <Line a="-0.52 -0.95" b="-0.52 -0.62" stroke="marker" strokeWidth="0.02" strokeLinecap="round" />
+        <Polygon points="-0.52 -0.55, -0.63 -0.73, -0.41 -0.73" fill="gold" stroke="brass" strokeWidth="0.005" />
+        <Circle center="-0.52 -0.55" r="0.02" fill="seedPale" />
+      </Group>
+      <Group id="m3">
+        <Line a="-0.95 -0.75" b="-0.95 -0.45" stroke="marker" strokeWidth="0.018" strokeLinecap="round" />
+        <Polygon points="-0.95 -0.38, -1.04 -0.54, -0.86 -0.54" fill="brass" stroke="marker" strokeWidth="0.004" />
+        <Circle center="-0.95 -0.38" r="0.016" fill="gold" />
+      </Group>
+      <Path fill="none" stroke="vine" strokeWidth="0.014" strokeLinecap="round">
+        <M to="-0.82 -0.55" />
+        <C c1="-0.78 -0.65" c2="-0.74 -0.74" to="-0.7 -0.78" />
+      </Path>
+      <Path fill="none" stroke="moss" strokeWidth="0.012" strokeLinecap="round">
+        <M to="-0.52 -0.62" />
+        <C c1="-0.58 -0.72" c2="-0.64 -0.78" to="-0.7 -0.78" />
+      </Path>
+      <Path fill="none" stroke="sage" strokeWidth="0.01" strokeLinecap="round">
+        <M to="-0.95 -0.45" />
+        <C c1="-0.9 -0.55" c2="-0.82 -0.65" to="-0.74 -0.62" />
+      </Path>
+    </Group>
+    <Group id="germinating-seed">
+      <Ellipse center="-0.1 -0.72" rx="0.16" ry="0.115" rotate="-8" fill="seed" stroke="brass" strokeWidth="0.008" />
+      <Ellipse center="-0.06 -0.7" rx="0.095" ry="0.07" rotate="-8" fill="seedPale" opacity="0.78" />
+      <Path fill="none" stroke="brass" strokeWidth="0.006" strokeLinecap="round">
+        <M to="-0.22 -0.68" />
+        <C c1="-0.12 -0.8" c2="0 -0.8" to="0.06 -0.66" />
+      </Path>
+      <Path id="sprout" fill="none" stroke="leaf" strokeWidth="0.022" strokeLinecap="round">
+        <M to="-0.06 -0.6" />
+        <C c1="-0.02 -0.42" c2="0 -0.28" to="0 -0.18" />
+      </Path>
+      <Path id="coty-l" fill="sage" stroke="leaf" strokeWidth="0.004">
+        <M to="-0.02 -0.45" />
+        <C c1="-0.22 -0.58" c2="-0.38 -0.4" to="-0.34 -0.22" />
+        <C c1="-0.3 -0.1" c2="-0.12 -0.16" to="-0.02 -0.32" />
+        <C c1="0.02 -0.38" c2="0.02 -0.42" to="-0.02 -0.45" />
+      </Path>
+      <Path id="coty-r" fill="leaf" stroke="leafDeep" strokeWidth="0.004">
+        <M to="0.02 -0.4" />
+        <C c1="0.22 -0.55" c2="0.4 -0.35" to="0.36 -0.15" />
+        <C c1="0.32 -0.02" c2="0.12 -0.08" to="0.02 -0.26" />
+        <C c1="-0.02 -0.32" c2="-0.02 -0.37" to="0.02 -0.4" />
+      </Path>
+    </Group>
+    <Group id="field-station">
+      <Rect center="0 0.02" width="0.245" height="0.6" rx="0.075" id="body" fill="ink" stroke="leafDeep" strokeWidth="0.01" />
+      <Rect center="0 0.02" width="0.18" height="0.52" rx="0.055" id="face" fill="panel" />
+      <Rect center="0 0.14" width="0.135" height="0.16" rx="0.028" id="display" fill="sky" stroke="gold" strokeWidth="0.008" />
+      <Line a="-0.04 0.2" b="0.05 0.2" stroke="leaf" strokeWidth="0.007" strokeLinecap="round" />
+      <Line a="-0.04 0.155" b="0.04 0.155" stroke="moss" strokeWidth="0.006" strokeLinecap="round" />
+      <Line a="-0.04 0.11" b="0.045 0.11" stroke="leaf" strokeWidth="0.006" strokeLinecap="round" />
+      <Line a="-0.04 0.07" b="0.03 0.07" stroke="sage" strokeWidth="0.005" strokeLinecap="round" />
+      <Circle center="-0.035 0.2" r="0.011" fill="seed" opacity="0.75" />
+      <Circle center="-0.035 0.11" r="0.009" fill="seedPale" opacity="0.75" />
+      <Circle center="0 -0.07" r="0.052" id="gauge" fill="halo" stroke="gold" strokeWidth="0.008" />
+      <Circle center="0 -0.07" r="0.009" fill="ink" />
+      <Line a="0 -0.07" b="0 -0.032" stroke="ink" strokeWidth="0.01" strokeLinecap="round" />
+      <Line a="0 -0.07" b="0.035 -0.095" stroke="brass" strokeWidth="0.006" strokeLinecap="round" />
+      <Path id="route" fill="none" stroke="gold" strokeWidth="0.007" strokeLinecap="round">
+        <M to="-0.055 -0.22" />
+        <C c1="-0.02 -0.155" c2="0.04 -0.155" to="0.075 -0.22" />
+      </Path>
+      <Circle center="-0.055 -0.22" r="0.014" fill="seed" />
+      <Circle center="0.01 -0.165" r="0.011" fill="gold" />
+      <Circle center="0.075 -0.22" r="0.014" fill="seedPale" />
+      <Rect center="0 0.38" width="0.095" height="0.125" rx="0.038" id="neck" fill="brass" stroke="marker" strokeWidth="0.005" />
+      <Circle center="0 0.55" r="0.088" id="hub" fill="gold" stroke="brass" strokeWidth="0.01" />
+      <Circle center="0 0.55" r="0.04" id="hub-core" fill="ink" />
+      <Path id="vane-1" fill="sage" stroke="leafDeep" strokeWidth="0.004">
+        <M to="0 0.55" />
+        <C c1="-0.08 0.72" c2="-0.22 0.88" to="-0.38 0.8" />
+        <C c1="-0.48 0.74" c2="-0.35 0.58" to="0 0.55" />
+      </Path>
+      <Path id="vane-2" fill="leaf" stroke="leafDeep" strokeWidth="0.004">
+        <M to="0 0.55" />
+        <C c1="0.22 0.68" c2="0.42 0.6" to="0.48 0.4" />
+        <C c1="0.52 0.28" c2="0.28 0.38" to="0 0.55" />
+      </Path>
+      <Path id="vane-3" fill="leafDeep" stroke="ink" strokeWidth="0.004">
+        <M to="0 0.55" />
+        <C c1="-0.1 0.38" c2="-0.02 0.18" to="0.18 0.14" />
+        <C c1="0.3 0.12" c2="0.24 0.38" to="0 0.55" />
+      </Path>
+      <Circle center="-0.075 0.22" r="0.013" fill="gold" />
+      <Circle center="0.075 0.22" r="0.013" fill="gold" />
+      <Circle center="-0.075 -0.28" r="0.013" fill="gold" />
+      <Circle center="0.075 -0.28" r="0.013" fill="gold" />
+    </Group>
+    <Group id="wind-leaves-front">
+      <Path id="front-ne" fill="moss" stroke="leafDeep" strokeWidth="0.005" opacity="0.93">
+        <M to="0.2 0.32" />
+        <C c1="0.48 0.55" c2="0.75 0.58" to="0.9 0.38" />
+        <C c1="0.98 0.26" c2="0.82 0.12" to="0.55 0.12" />
+        <C c1="0.35 0.12" c2="0.16 0.18" to="0.2 0.32" />
+      </Path>
+      <Path fill="none" stroke="leafDeep" strokeWidth="0.004" opacity="0.4">
+        <M to="0.24 0.3" />
+        <C c1="0.45 0.4" c2="0.68 0.42" to="0.85 0.36" />
+      </Path>
+      <Path id="front-nw" fill="leaf" stroke="leafDeep" strokeWidth="0.005" opacity="0.9">
+        <M to="-0.18 0.18" />
+        <C c1="-0.45 0.4" c2="-0.72 0.32" to="-0.8 0.05" />
+        <C c1="-0.85 -0.12" c2="-0.58 -0.12" to="-0.35 0" />
+        <C c1="-0.2 0.06" c2="-0.12 0.1" to="-0.18 0.18" />
+      </Path>
+      <Path fill="none" stroke="leafDeep" strokeWidth="0.0035" opacity="0.4">
+        <M to="-0.2 0.16" />
+        <C c1="-0.4 0.22" c2="-0.62 0.14" to="-0.76 0.04" />
+      </Path>
+      <Path id="jewel" fill="gold" stroke="brass" strokeWidth="0.0035" opacity="0.85">
+        <M to="0.12 0.66" />
+        <C c1="0.26 0.82" c2="0.48 0.78" to="0.54 0.6" />
+        <C c1="0.56 0.5" c2="0.38 0.48" to="0.24 0.56" />
+        <C c1="0.15 0.6" c2="0.12 0.63" to="0.12 0.66" />
+      </Path>
+    </Group>
+    <Group id="grain" opacity="0.28">
+      <Circle center="-0.55 0.6" r="0.007" fill="brass" />
+      <Circle center="-0.48 0.68" r="0.005" fill="brass" />
+      <Circle center="0.58 -0.5" r="0.006" fill="brass" />
+      <Circle center="0.66 -0.42" r="0.005" fill="gold" />
+      <Circle center="0.5 -0.58" r="0.005" fill="brass" />
+      <Circle center="-0.7 0.2" r="0.005" fill="gold" />
+      <Circle center="0.74 0.1" r="0.005" fill="brass" />
+      <Circle center="-0.62 -0.15" r="0.004" fill="brass" />
+    </Group>
+  </Root>
+</Document>

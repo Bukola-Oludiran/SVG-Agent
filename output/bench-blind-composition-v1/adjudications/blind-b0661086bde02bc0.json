@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-b0661086bde02bc0",
+  "planSha256": "9b43b086be1c9ea8d1725e68b2badb882c0c7a90171be780eb98a9fd2ccaed3f",
+  "blindReportSha256": "5852bbe4ea04c8e9021d77116f3bcb936a42fe5b9681a341d69927f354c2d751",
+  "elementChecks": [
+    { "id": "ground-plane", "recognized": false, "confidence": 0.96, "evidence": "No ground plane or shared cast shadow is reported." },
+    { "id": "route-fragment", "recognized": false, "confidence": 0.98, "evidence": "No migratory-route scrap is identified; the unexplained left brown element is not recognized as a route fragment." },
+    { "id": "seed-pod", "recognized": false, "confidence": 0.98, "evidence": "The base is described as a wooden boat, bowl, or decorative platform; it is not independently recognized as a split seed pod." },
+    { "id": "station-assembly", "recognized": true, "confidence": 0.96, "evidence": "The primary subject is a stylized weather-vane-like instrument with a central gold-brown housing and circular gauge." },
+    { "id": "vane", "recognized": true, "confidence": 0.98, "evidence": "A right-pointing arrow is reported visibly mounted atop the central vertical shaft." },
+    { "id": "evidence-marks", "recognized": true, "confidence": 0.82, "evidence": "Small colored indicator dots are identified, though their specific seed, weather, and route meanings are not recognized." }
+  ],
+  "relationshipChecks": [
+    { "id": "pod-contains-station", "visible": false, "confidence": 0.98, "evidence": "The report describes the instrument as standing on or supported by a boat/bowl-shaped base, not as cradled or partly enclosed by a split pod." },
+    { "id": "station-bears-vane", "visible": true, "confidence": 0.98, "evidence": "The right-pointing arrow is visibly attached to the top of the central vertical shaft." },
+    { "id": "assembly-on-ground", "visible": false, "confidence": 0.96, "evidence": "No ground plane or unified cast-shadow relationship is reported." },
+    { "id": "route-measures-mission", "visible": false, "confidence": 0.98, "evidence": "No route fragment or migratory-path alignment is identified." },
+    { "id": "marks-prove-duties", "visible": false, "confidence": 0.94, "evidence": "Colored dots are noted, but no marks are reported as pointing to or verifying seed, weather, and route functions." }
+  ],
+  "focalMatched": true,
+  "focalConfidence": 0.95,
+  "conceptMatched": false,
+  "conceptConfidence": 0.98,
+  "notes": "The focal instrument is recognizable, but the blind report does not support the defining impossible containment/emergence of a field station from a split seed pod, nor its seed-and-migratory-route cataloging concept."
+}

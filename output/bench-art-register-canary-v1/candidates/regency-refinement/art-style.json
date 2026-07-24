@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "familyId": "historical-ornament",
+  "registerId": "regency-refinement",
+  "registerVersion": "1.0.0",
+  "selectionSource": "register",
+  "axes": {
+    "representation": "stylized",
+    "depth": "layered",
+    "materiality": "tactile",
+    "detail": "editorial",
+    "lighting": "studio",
+    "texture": "clean"
+  },
+  "shortlist": [
+    {
+      "familyId": "historical-ornament",
+      "registerId": "regency-refinement",
+      "score": 17.5,
+      "evidence": [
+        "family-intent",
+        "register-intent",
+        "role:hero-object"
+      ]
+    },
+    {
+      "familyId": "historical-ornament",
+      "registerId": "baroque-drama",
+      "score": 5.5,
+      "evidence": [
+        "family-intent",
+        "role:hero-object"
+      ]
+    }
+  ]
+}

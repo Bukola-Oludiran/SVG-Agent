@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-294eae1641600588142eb291ad71bd9f",
+  "planSha256": "58e257eda0c664af64c0fd2e1b81d37c257e611803777d36cc86445c37fb0ad3",
+  "blindReportSha256": "1516c5797dc2e55302d10c64eaf42a57b8d072125f36f7005e4359a828633357",
+  "canonicalPlanSha256": "77e432082ab28583aa9bf43750762a85c6d3deff46a7b80c9c046c47f8ad32b8",
+  "canonicalBlindReportSha256": "4a6ab1938c9a6647e1ebbac1c9cdde324da0504bd33276e016cb1a450afb47a4",
+  "elementChecks": [
+    {
+      "id": "bg-field",
+      "recognized": true,
+      "confidence": 0.8,
+      "evidence": "'Pastel purple gradient background' read directly."
+    },
+    {
+      "id": "interface-collage",
+      "recognized": true,
+      "confidence": 0.75,
+      "evidence": "Three card icons with text bars and a line chart are itemized individually."
+    },
+    {
+      "id": "bubbles",
+      "recognized": true,
+      "confidence": 0.8,
+      "evidence": "'Several translucent blue-white glass bubbles of varying size scattered around the frame'."
+    },
+    {
+      "id": "stars",
+      "recognized": true,
+      "confidence": 0.85,
+      "evidence": "Pink, yellow, and cyan stars plus diamond sparkles are itemized."
+    },
+    {
+      "id": "station",
+      "recognized": true,
+      "confidence": 0.5,
+      "evidence": "Read as 'a glossy metallic-gray domed robot/creature with a mint-green bar-chart screen' — a device-with-display, but the defect list says its parts 'do not resolve into one legible object category'."
+    },
+    {
+      "id": "seed-pod",
+      "recognized": false,
+      "confidence": 0.4,
+      "evidence": "Reads only as 'a dangling green teardrop/leaf below' — organic, but no pod/capsule identity."
+    },
+    {
+      "id": "vane",
+      "recognized": true,
+      "confidence": 0.45,
+      "evidence": "'A propeller-like antenna on top' — a wind-spun reading, but 'floats slightly disconnected from its ball-joint mount'."
+    },
+    {
+      "id": "markers",
+      "recognized": true,
+      "confidence": 0.6,
+      "evidence": "'Pink, mint, and yellow pin markers' along the beaded wire — individually colored and countable."
+    }
+  ],
+  "relationshipChecks": [
+    {
+      "id": "pod-docked",
+      "visible": true,
+      "confidence": 0.55,
+      "evidence": "The teardrop/leaf is read as 'dangling... below' the creature — attached beneath, though a docked-cradle reading is absent."
+    },
+    {
+      "id": "vane-mounted",
+      "visible": false,
+      "confidence": 0.45,
+      "evidence": "The mount is visible as a ball joint but the blade 'appears to float slightly disconnected', breaking the attachment read."
+    },
+    {
+      "id": "markers-measure",
+      "visible": true,
+      "confidence": 0.5,
+      "evidence": "'The wire visibly originates from a small ring joint just under the creature's left arm and trails... through three colored pin markers' at 0.5 — the tether now reads as physically attached."
+    },
+    {
+      "id": "ui-frames",
+      "visible": true,
+      "confidence": 0.5,
+      "evidence": "Cards 'placed at roughly symmetric corners' share the palette — a framing-by-position read at 0.3, with no direct connector."
+    },
+    {
+      "id": "bubbles-overlap",
+      "visible": false,
+      "confidence": 0.3,
+      "evidence": "Viewer: bubbles are 'distributed around the creature with no overlap or contact' — the committed overlap does not read."
+    }
+  ],
+  "focalMatched": true,
+  "focalConfidence": 0.7,
+  "conceptMatched": false,
+  "conceptConfidence": 0.35,
+  "notes": "The blind focal (the bar-chart screen embedded in the dome) is the committed station's display — a solid match. The tether-to-markers relationship materially improved (attached ring-joint origin read). But the pod reads as a leaf, the new vane blade floats detached (red/blue rim fringing also traces to the vane replacement), and the scene reads as 'a decorative icon collage', costing scene coherence (2/5)."
+}

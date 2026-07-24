@@ -1,0 +1,306 @@
+{
+ "schemaVersion": 1,
+ "jobId": "skillopt-r3-steampunk",
+ "iteration": 2,
+ "candidateSkillSha256": "313fac91aa7ef7dbe1e4705958de8b9184c21068c38fd701b60386634bcfd5a5",
+ "planSha256": "1a1c817caad0c1e610d08c919515a7f415a56b4f1b37facf3e4b450acadfdc70",
+ "baseDocumentSha256": "7c6f1e53ff647a1905b40b4ce137cc241e49612d8d4c0d861a84b47c713aa593",
+ "rationale": "Priority 1 (artifacts): the 'offset duplicate silhouette / shadow echo' traces to station-body's translucent brass-light highlight rect (children[8], center 0.24,-0.18 vs the body's own center 0.02,-0.1) \u2014 recentered and dimmed it so it stops reading as a ghost duplicate. The 'stair-step notch' traces to drive-gear's shaft bracket (children[12], width 0.055) sitting narrower than the collar above it (children[10], width 0.07) exactly where the recess-panel boundary changes color \u2014 widened the bracket to match the collar, removing the step. Priority 2 (vane): the hub ball (children[4]) touched both blades at only a single vertex/thin sliver, and the base plate (children[0]) sat ~0.1 above station-body's roofline with nothing bridging the gap \u2014 enlarged the hub into a true overlapping collar for both blades and extended the base plate down/wider to seat solidly onto the body roof, closing the gap that read as a disconnected pale flag and a stray stem-and-ball. Priority 3 (identity): both gear disks' radial teeth were shallow and over-rounded, reading as domed knobs \u2014 deepened them and reduced corner rounding into visible cog notches; the steam-pipe's body flange ring was enlarged/thickened so it reads as a distinct rigid fitting instead of blending into the knob cluster. Priority 4 (seeds): the oversized translucent highlight ellipse reading as a 'tan bubble' was shrunk and dimmed; added a seam line plus an offset stem nub to the two largest seed ellipses so they read as organic seeds. All edits are attribute tweaks or inserted non-semantic detail on existing committed groups \u2014 no committed id removed, renamed, or restructured.",
+ "operations": [
+  {
+   "op": "setAttr",
+   "id": "vane",
+   "path": [
+    "children",
+    "4",
+    "r"
+   ],
+   "value": 0.075
+  },
+  {
+   "op": "setAttr",
+   "id": "vane",
+   "path": [
+    "children",
+    "5",
+    "r"
+   ],
+   "value": 0.032
+  },
+  {
+   "op": "setAttr",
+   "id": "vane",
+   "path": [
+    "children",
+    "0",
+    "center",
+    "y"
+   ],
+   "value": 0.44
+  },
+  {
+   "op": "setAttr",
+   "id": "vane",
+   "path": [
+    "children",
+    "0",
+    "height"
+   ],
+   "value": 0.22
+  },
+  {
+   "op": "setAttr",
+   "id": "vane",
+   "path": [
+    "children",
+    "0",
+    "width"
+   ],
+   "value": 0.1
+  },
+  {
+   "op": "setAttr",
+   "id": "station-body",
+   "path": [
+    "children",
+    "8",
+    "center",
+    "x"
+   ],
+   "value": 0.02
+  },
+  {
+   "op": "setAttr",
+   "id": "station-body",
+   "path": [
+    "children",
+    "8",
+    "center",
+    "y"
+   ],
+   "value": -0.1
+  },
+  {
+   "op": "setAttr",
+   "id": "station-body",
+   "path": [
+    "children",
+    "8",
+    "paint",
+    "opacity"
+   ],
+   "value": 0.15
+  },
+  {
+   "op": "setAttr",
+   "id": "drive-gear",
+   "path": [
+    "children",
+    "1",
+    "child",
+    "height"
+   ],
+   "value": 0.09
+  },
+  {
+   "op": "setAttr",
+   "id": "drive-gear",
+   "path": [
+    "children",
+    "1",
+    "child",
+    "width"
+   ],
+   "value": 0.058
+  },
+  {
+   "op": "setAttr",
+   "id": "drive-gear",
+   "path": [
+    "children",
+    "1",
+    "child",
+    "rx"
+   ],
+   "value": 0.004
+  },
+  {
+   "op": "setAttr",
+   "id": "drive-gear",
+   "path": [
+    "children",
+    "6",
+    "child",
+    "height"
+   ],
+   "value": 0.06
+  },
+  {
+   "op": "setAttr",
+   "id": "drive-gear",
+   "path": [
+    "children",
+    "6",
+    "child",
+    "width"
+   ],
+   "value": 0.045
+  },
+  {
+   "op": "setAttr",
+   "id": "drive-gear",
+   "path": [
+    "children",
+    "6",
+    "child",
+    "rx"
+   ],
+   "value": 0.003
+  },
+  {
+   "op": "setAttr",
+   "id": "drive-gear",
+   "path": [
+    "children",
+    "12",
+    "width"
+   ],
+   "value": 0.07
+  },
+  {
+   "op": "setAttr",
+   "id": "steam-pipe",
+   "path": [
+    "children",
+    "10",
+    "strokeWidth"
+   ],
+   "value": 0.022
+  },
+  {
+   "op": "setAttr",
+   "id": "steam-pipe",
+   "path": [
+    "children",
+    "10",
+    "r"
+   ],
+   "value": 0.06
+  },
+  {
+   "op": "setAttr",
+   "id": "seed-chamber",
+   "path": [
+    "children",
+    "14",
+    "rx"
+   ],
+   "value": 0.022
+  },
+  {
+   "op": "setAttr",
+   "id": "seed-chamber",
+   "path": [
+    "children",
+    "14",
+    "ry"
+   ],
+   "value": 0.011
+  },
+  {
+   "op": "setAttr",
+   "id": "seed-chamber",
+   "path": [
+    "children",
+    "14",
+    "paint",
+    "opacity"
+   ],
+   "value": 0.18
+  },
+  {
+   "op": "insert",
+   "parentId": "seed-chamber",
+   "index": 17,
+   "shape": {
+    "paint": {
+     "stroke": {
+      "kind": "ref",
+      "ref": "seed-dark"
+     },
+     "strokeWidth": 0.006
+    },
+    "kind": "line",
+    "a": {
+     "x": 0.164,
+     "y": 0.3
+    },
+    "b": {
+     "x": 0.236,
+     "y": 0.3
+    }
+   }
+  },
+  {
+   "op": "insert",
+   "parentId": "seed-chamber",
+   "index": 18,
+   "shape": {
+    "paint": {
+     "fill": {
+      "kind": "ref",
+      "ref": "seed-dark"
+     }
+    },
+    "kind": "circle",
+    "center": {
+     "x": 0.236,
+     "y": 0.3
+    },
+    "r": 0.008
+   }
+  },
+  {
+   "op": "insert",
+   "parentId": "seed-chamber",
+   "index": 19,
+   "shape": {
+    "paint": {
+     "stroke": {
+      "kind": "ref",
+      "ref": "seed"
+     },
+     "strokeWidth": 0.005
+    },
+    "kind": "line",
+    "a": {
+     "x": 0.272,
+     "y": 0.34
+    },
+    "b": {
+     "x": 0.328,
+     "y": 0.34
+    }
+   }
+  },
+  {
+   "op": "insert",
+   "parentId": "seed-chamber",
+   "index": 20,
+   "shape": {
+    "paint": {
+     "fill": {
+      "kind": "ref",
+      "ref": "seed"
+     }
+    },
+    "kind": "circle",
+    "center": {
+     "x": 0.33,
+     "y": 0.34
+    },
+    "r": 0.007
+   }
+  }
+ ]
+}

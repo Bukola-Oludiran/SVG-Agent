@@ -1,0 +1,24 @@
+{
+  "id": "surreal-live-skillopt-smoke",
+  "hard": 0,
+  "soft": 0.591,
+  "task_type": "semantic-composition",
+  "task_description": "Repair the existing illustration so a blind viewer recognizes a split seed pod containing and partly occluding the field station; preserve the readable station and vane.",
+  "evidenceId": "blind-00b40da7e82ec2844433dd256911b317",
+  "decisionFindings": [
+    "Required element \"route-fragment\" is not independently recognizable at the required confidence.",
+    "Required element \"seed-pod\" is not independently recognizable at the required confidence.",
+    "Required element \"station-assembly\" is not independently recognizable at the required confidence.",
+    "Required element \"evidence-marks\" is not independently recognizable at the required confidence.",
+    "Committed relationship \"pod-contains-station\" is not independently legible at the required confidence.",
+    "Committed relationship \"station-bears-vane\" is not independently legible at the required confidence.",
+    "Committed relationship \"assembly-on-ground\" is not independently legible at the required confidence.",
+    "Committed relationship \"route-measures-mission\" is not independently legible at the required confidence.",
+    "Committed relationship \"marks-prove-duties\" is not independently legible at the required confidence.",
+    "The blind focal point does not match the committed focal subject.",
+    "The blind one-sentence reading does not match the committed concept."
+  ],
+  "blindReportSha256": "3b5a4faa3fe7fc4ece49162bfb994797ad5685b3208494a862221b8f70a10a91",
+  "authority": "quarantined-evidence-only",
+  "liveRollout": true
+}

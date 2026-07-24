@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-59613412f97633d697a021ed9de59c82",
+  "planSha256": "1543cd266c4b9bbe675df760fa0b0559b3d5d3731fa27fecafd71f2768cb97da",
+  "blindReportSha256": "dee055ea5b57a8810bbd6e1ea8841d235d7306fa4049dea4c9b342c095a89df1",
+  "canonicalPlanSha256": "8e8f696ed012429c1b1067ab1a66ec0e46aa493a35aeee960a687e33f591c7ed",
+  "canonicalBlindReportSha256": "599626c9108690daeebc6b650c5b942d53aefc98d4c7cda5ec7fa14e2d3a7ee6",
+  "elementChecks": [
+    {
+      "id": "halo",
+      "recognized": false,
+      "confidence": 0.45,
+      "evidence": "No concentric halo is reported; only the arched foliate border frames the figure."
+    },
+    {
+      "id": "botanical-frame",
+      "recognized": true,
+      "confidence": 0.75,
+      "evidence": "'Symmetrical arched leaf/vine border frame' surrounding the central figure on all sides."
+    },
+    {
+      "id": "whiplash-curve",
+      "recognized": false,
+      "confidence": 0.35,
+      "evidence": "No continuous S-curve is reported; framing reads as a symmetric border and straight gold threads."
+    },
+    {
+      "id": "germinating-seed",
+      "recognized": true,
+      "confidence": 0.7,
+      "evidence": "'Bulbous pink/tan root or bulb base with a small green sprout' - germination is explicitly read at the base."
+    },
+    {
+      "id": "station",
+      "recognized": true,
+      "confidence": 0.6,
+      "evidence": "Read as 'a tall, vertical capsule-shaped pod or device with a small digital screen on its front' - a machine reading with a screen, though named a 'plant-machine hybrid figure' rather than a station."
+    },
+    {
+      "id": "wind-vane",
+      "recognized": true,
+      "confidence": 0.6,
+      "evidence": "'Dark, wing- or propeller-like blades atop the pod' that 'suggest spinning' - a wind-driven rotor reading, though not named a vane."
+    },
+    {
+      "id": "wind-leaves",
+      "recognized": false,
+      "confidence": 0.45,
+      "evidence": "Border foliage is read as ornament; no distinct wind-blown leaf evidence separates from the frame."
+    },
+    {
+      "id": "field-markers",
+      "recognized": true,
+      "confidence": 0.55,
+      "evidence": "'Thin gold thread-like lines... connecting small ringed circular medallions' at three points - a linked-marker reading, though threads nearly vanish at thumbnail."
+    }
+  ],
+  "relationshipChecks": [
+    {
+      "id": "seed-emerges",
+      "visible": true,
+      "confidence": 0.75,
+      "evidence": "Viewer: 'the capsule's tapered lower end merges directly into the rounded pink-tan bulb shape below it' at 0.8 - the station-rises-from-seed junction is structurally read, with a sprout on the bulb."
+    },
+    {
+      "id": "leaves-from-curve",
+      "visible": false,
+      "confidence": 0.4,
+      "evidence": "No leaves emerge from any curve; foliage stays in the border."
+    },
+    {
+      "id": "curve-binds-station",
+      "visible": false,
+      "confidence": 0.45,
+      "evidence": "The border 'encircles/frames' the figure at 0.7, but as a symmetric frame, not the committed single binding whiplash curve."
+    },
+    {
+      "id": "halo-frames",
+      "visible": false,
+      "confidence": 0.45,
+      "evidence": "No halo is reported to frame the station."
+    },
+    {
+      "id": "vane-attached",
+      "visible": true,
+      "confidence": 0.75,
+      "evidence": "Viewer: 'the blade shapes converge at a small hub sitting directly on the capsule's upper edge' at 0.75."
+    },
+    {
+      "id": "markers-measure",
+      "visible": true,
+      "confidence": 0.5,
+      "evidence": "Gold threads connect medallions across the scene at 0.5, but no measuring relationship to the station is articulated."
+    },
+    {
+      "id": "frame-from-curve",
+      "visible": true,
+      "confidence": 0.5,
+      "evidence": "The arched border follows curved paths loosely consistent with the committed derivation."
+    }
+  ],
+  "focalMatched": true,
+  "focalConfidence": 0.7,
+  "conceptMatched": true,
+  "conceptConfidence": 0.6,
+  "notes": "The blind focal ('the small rectangular screen... on the upper front of the central pod') is the station's screen - the committed focal element, found without naming it. The concept's structural spine IS recovered: a device-like capsule with a screen, rotor blades on top, rising from a sprouting bulb - matched, but weakly (0.6) because the viewer names it a plant-machine hybrid and the whiplash binding is absent. Element identity improved over the sibling arm (machine + germination both read); silhouette dropped to 3 as the blades blend into the background."
+}

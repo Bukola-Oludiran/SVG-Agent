@@ -1,0 +1,2512 @@
+{
+  "schemaVersion": 1,
+  "canaryId": "bench-art-register-canary-v1",
+  "provider": "xai",
+  "model": "grok-4.5",
+  "authorizedBudgetUsd": 7,
+  "authorizationTranches": [
+    {
+      "amountUsd": 3,
+      "source": "user-approved Grok tranche 1"
+    },
+    {
+      "amountUsd": 4,
+      "source": "user-approved Grok tranche 2"
+    }
+  ],
+  "accounting": "token-exact-standard-rate-with-automatic-2x-long-context-adjustment",
+  "standardRatesPerMillion": {
+    "input": 2,
+    "cachedInput": 0.3,
+    "output": 6
+  },
+  "longContextThresholdTokens": 200000,
+  "hardStopReserveUsd": 0.35,
+  "standardCostUsd": 4.760666000000002,
+  "accountedCostUsd": 4.760666000000002,
+  "tokens": {
+    "input": 824092,
+    "output": 389403,
+    "cacheRead": 2586880,
+    "cacheWrite": 0
+  },
+  "attempts": [
+    {
+      "registerId": "rubber-hose",
+      "cellId": "seed-courier-field-station-v1--rubber-hose",
+      "startedAt": "2026-07-23T16:19:56.918Z",
+      "status": "incomplete",
+      "turns": [
+        {
+          "input": 9362,
+          "output": 36,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 9490,
+          "standardCostUsd": 0.0189784,
+          "longContext": false,
+          "accountedCostUsd": 0.0189784
+        }
+      ],
+      "completedAt": "2026-07-23T16:20:06.611Z",
+      "model": "pi (xai) grok-4.5",
+      "authored": 0,
+      "rendered": 0,
+      "finalized": false,
+      "budgetAborted": false
+    },
+    {
+      "registerId": "rubber-hose",
+      "cellId": "seed-courier-field-station-v1--rubber-hose",
+      "startedAt": "2026-07-23T16:21:08.152Z",
+      "status": "accepted-for-intake",
+      "turns": [
+        {
+          "input": 18,
+          "output": 4631,
+          "cacheRead": 9472,
+          "cacheWrite": 0,
+          "promptTokens": 9490,
+          "standardCostUsd": 0.030663600000000003,
+          "longContext": false,
+          "accountedCostUsd": 0.030663600000000003
+        },
+        {
+          "input": 4662,
+          "output": 4205,
+          "cacheRead": 9472,
+          "cacheWrite": 0,
+          "promptTokens": 14134,
+          "standardCostUsd": 0.0373956,
+          "longContext": false,
+          "accountedCostUsd": 0.0373956
+        },
+        {
+          "input": 4306,
+          "output": 4,
+          "cacheRead": 14080,
+          "cacheWrite": 0,
+          "promptTokens": 18386,
+          "standardCostUsd": 0.01286,
+          "longContext": false,
+          "accountedCostUsd": 0.01286
+        },
+        {
+          "input": 390,
+          "output": 4971,
+          "cacheRead": 18304,
+          "cacheWrite": 0,
+          "promptTokens": 18694,
+          "standardCostUsd": 0.0360972,
+          "longContext": false,
+          "accountedCostUsd": 0.0360972
+        },
+        {
+          "input": 5024,
+          "output": 4,
+          "cacheRead": 18688,
+          "cacheWrite": 0,
+          "promptTokens": 23712,
+          "standardCostUsd": 0.0156784,
+          "longContext": false,
+          "accountedCostUsd": 0.0156784
+        },
+        {
+          "input": 340,
+          "output": 4561,
+          "cacheRead": 23680,
+          "cacheWrite": 0,
+          "promptTokens": 24020,
+          "standardCostUsd": 0.03515,
+          "longContext": false,
+          "accountedCostUsd": 0.03515
+        },
+        {
+          "input": 4692,
+          "output": 4,
+          "cacheRead": 23936,
+          "cacheWrite": 0,
+          "promptTokens": 28628,
+          "standardCostUsd": 0.0165888,
+          "longContext": false,
+          "accountedCostUsd": 0.0165888
+        },
+        {
+          "input": 392,
+          "output": 4340,
+          "cacheRead": 28544,
+          "cacheWrite": 0,
+          "promptTokens": 28936,
+          "standardCostUsd": 0.0353872,
+          "longContext": false,
+          "accountedCostUsd": 0.0353872
+        },
+        {
+          "input": 4395,
+          "output": 4,
+          "cacheRead": 28928,
+          "cacheWrite": 0,
+          "promptTokens": 33323,
+          "standardCostUsd": 0.017492399999999998,
+          "longContext": false,
+          "accountedCostUsd": 0.017492399999999998
+        },
+        {
+          "input": 351,
+          "output": 4357,
+          "cacheRead": 33280,
+          "cacheWrite": 0,
+          "promptTokens": 33631,
+          "standardCostUsd": 0.036828,
+          "longContext": false,
+          "accountedCostUsd": 0.036828
+        },
+        {
+          "input": 4499,
+          "output": 4,
+          "cacheRead": 33536,
+          "cacheWrite": 0,
+          "promptTokens": 38035,
+          "standardCostUsd": 0.019082799999999997,
+          "longContext": false,
+          "accountedCostUsd": 0.019082799999999997
+        },
+        {
+          "input": 327,
+          "output": 4514,
+          "cacheRead": 38016,
+          "cacheWrite": 0,
+          "promptTokens": 38343,
+          "standardCostUsd": 0.0391428,
+          "longContext": false,
+          "accountedCostUsd": 0.0391428
+        },
+        {
+          "input": 4632,
+          "output": 4,
+          "cacheRead": 38272,
+          "cacheWrite": 0,
+          "promptTokens": 42904,
+          "standardCostUsd": 0.0207696,
+          "longContext": false,
+          "accountedCostUsd": 0.0207696
+        },
+        {
+          "input": 332,
+          "output": 37,
+          "cacheRead": 42880,
+          "cacheWrite": 0,
+          "promptTokens": 43212,
+          "standardCostUsd": 0.013749999999999998,
+          "longContext": false,
+          "accountedCostUsd": 0.013749999999999998
+        }
+      ],
+      "completedAt": "2026-07-23T16:28:17.041Z",
+      "model": "pi (xai) grok-4.5",
+      "authored": 6,
+      "rendered": 6,
+      "finalized": true,
+      "budgetAborted": false
+    },
+    {
+      "registerId": "risograph",
+      "cellId": "seed-courier-field-station-v1--risograph",
+      "startedAt": "2026-07-23T16:29:32.406Z",
+      "status": "accepted-for-intake",
+      "turns": [
+        {
+          "input": 9333,
+          "output": 3169,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 9461,
+          "standardCostUsd": 0.0377184,
+          "longContext": false,
+          "accountedCostUsd": 0.0377184
+        },
+        {
+          "input": 3333,
+          "output": 4,
+          "cacheRead": 9344,
+          "cacheWrite": 0,
+          "promptTokens": 12677,
+          "standardCostUsd": 0.0094932,
+          "longContext": false,
+          "accountedCostUsd": 0.0094932
+        },
+        {
+          "input": 313,
+          "output": 3514,
+          "cacheRead": 12672,
+          "cacheWrite": 0,
+          "promptTokens": 12985,
+          "standardCostUsd": 0.025511600000000002,
+          "longContext": false,
+          "accountedCostUsd": 0.025511600000000002
+        },
+        {
+          "input": 3618,
+          "output": 4,
+          "cacheRead": 12928,
+          "cacheWrite": 0,
+          "promptTokens": 16546,
+          "standardCostUsd": 0.0111384,
+          "longContext": false,
+          "accountedCostUsd": 0.0111384
+        },
+        {
+          "input": 342,
+          "output": 3211,
+          "cacheRead": 16512,
+          "cacheWrite": 0,
+          "promptTokens": 16854,
+          "standardCostUsd": 0.0249036,
+          "longContext": false,
+          "accountedCostUsd": 0.0249036
+        },
+        {
+          "input": 3344,
+          "output": 15,
+          "cacheRead": 16768,
+          "cacheWrite": 0,
+          "promptTokens": 20112,
+          "standardCostUsd": 0.0118084,
+          "longContext": false,
+          "accountedCostUsd": 0.0118084
+        },
+        {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "promptTokens": 0,
+          "standardCostUsd": 0,
+          "longContext": false,
+          "accountedCostUsd": 0
+        },
+        {
+          "input": 348,
+          "output": 43,
+          "cacheRead": 20096,
+          "cacheWrite": 0,
+          "promptTokens": 20444,
+          "standardCostUsd": 0.0069828,
+          "longContext": false,
+          "accountedCostUsd": 0.0069828
+        }
+      ],
+      "completedAt": "2026-07-23T16:32:26.581Z",
+      "model": "pi (xai) grok-4.5",
+      "authored": 3,
+      "rendered": 3,
+      "finalized": true,
+      "budgetAborted": false
+    },
+    {
+      "registerId": "blueprint",
+      "cellId": "seed-courier-field-station-v1--blueprint",
+      "startedAt": "2026-07-23T16:32:48.145Z",
+      "status": "accepted-for-intake",
+      "turns": [
+        {
+          "input": 9324,
+          "output": 7006,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 9452,
+          "standardCostUsd": 0.0607224,
+          "longContext": false,
+          "accountedCostUsd": 0.0607224
+        },
+        {
+          "input": 7161,
+          "output": 4,
+          "cacheRead": 9344,
+          "cacheWrite": 0,
+          "promptTokens": 16505,
+          "standardCostUsd": 0.0171492,
+          "longContext": false,
+          "accountedCostUsd": 0.0171492
+        },
+        {
+          "input": 429,
+          "output": 8389,
+          "cacheRead": 16384,
+          "cacheWrite": 0,
+          "promptTokens": 16813,
+          "standardCostUsd": 0.0561072,
+          "longContext": false,
+          "accountedCostUsd": 0.0561072
+        },
+        {
+          "input": 8447,
+          "output": 7860,
+          "cacheRead": 16768,
+          "cacheWrite": 0,
+          "promptTokens": 25215,
+          "standardCostUsd": 0.0690844,
+          "longContext": false,
+          "accountedCostUsd": 0.0690844
+        },
+        {
+          "input": 8034,
+          "output": 4,
+          "cacheRead": 25088,
+          "cacheWrite": 0,
+          "promptTokens": 33122,
+          "standardCostUsd": 0.023618399999999998,
+          "longContext": false,
+          "accountedCostUsd": 0.023618399999999998
+        },
+        {
+          "input": 406,
+          "output": 7857,
+          "cacheRead": 33024,
+          "cacheWrite": 0,
+          "promptTokens": 33430,
+          "standardCostUsd": 0.0578612,
+          "longContext": false,
+          "accountedCostUsd": 0.0578612
+        },
+        {
+          "input": 7926,
+          "output": 18,
+          "cacheRead": 33408,
+          "cacheWrite": 0,
+          "promptTokens": 41334,
+          "standardCostUsd": 0.025982399999999996,
+          "longContext": false,
+          "accountedCostUsd": 0.025982399999999996
+        },
+        {
+          "input": 453,
+          "output": 38,
+          "cacheRead": 41216,
+          "cacheWrite": 0,
+          "promptTokens": 41669,
+          "standardCostUsd": 0.013498799999999998,
+          "longContext": false,
+          "accountedCostUsd": 0.013498799999999998
+        }
+      ],
+      "completedAt": "2026-07-23T16:38:39.967Z",
+      "model": "pi (xai) grok-4.5",
+      "authored": 3,
+      "rendered": 3,
+      "finalized": true,
+      "budgetAborted": false
+    },
+    {
+      "registerId": "steampunk",
+      "cellId": "seed-courier-field-station-v1--steampunk",
+      "startedAt": "2026-07-23T16:38:39.969Z",
+      "status": "accepted-for-intake",
+      "turns": [
+        {
+          "input": 9375,
+          "output": 4132,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 9503,
+          "standardCostUsd": 0.0435804,
+          "longContext": false,
+          "accountedCostUsd": 0.0435804
+        },
+        {
+          "input": 4210,
+          "output": 4,
+          "cacheRead": 9472,
+          "cacheWrite": 0,
+          "promptTokens": 13682,
+          "standardCostUsd": 0.0112856,
+          "longContext": false,
+          "accountedCostUsd": 0.0112856
+        },
+        {
+          "input": 422,
+          "output": 5150,
+          "cacheRead": 13568,
+          "cacheWrite": 0,
+          "promptTokens": 13990,
+          "standardCostUsd": 0.0358144,
+          "longContext": false,
+          "accountedCostUsd": 0.0358144
+        },
+        {
+          "input": 5235,
+          "output": 4,
+          "cacheRead": 13952,
+          "cacheWrite": 0,
+          "promptTokens": 19187,
+          "standardCostUsd": 0.0146796,
+          "longContext": false,
+          "accountedCostUsd": 0.0146796
+        },
+        {
+          "input": 423,
+          "output": 5320,
+          "cacheRead": 19072,
+          "cacheWrite": 0,
+          "promptTokens": 19495,
+          "standardCostUsd": 0.038487600000000004,
+          "longContext": false,
+          "accountedCostUsd": 0.038487600000000004
+        },
+        {
+          "input": 5406,
+          "output": 17,
+          "cacheRead": 19456,
+          "cacheWrite": 0,
+          "promptTokens": 24862,
+          "standardCostUsd": 0.016750799999999996,
+          "longContext": false,
+          "accountedCostUsd": 0.016750799999999996
+        },
+        {
+          "input": 364,
+          "output": 22,
+          "cacheRead": 24832,
+          "cacheWrite": 0,
+          "promptTokens": 25196,
+          "standardCostUsd": 0.0083096,
+          "longContext": false,
+          "accountedCostUsd": 0.0083096
+        }
+      ],
+      "completedAt": "2026-07-23T16:42:01.159Z",
+      "model": "pi (xai) grok-4.5",
+      "authored": 3,
+      "rendered": 3,
+      "finalized": true,
+      "budgetAborted": false
+    },
+    {
+      "registerId": "neoclassical-restraint",
+      "cellId": "seed-courier-field-station-v1--neoclassical-restraint",
+      "startedAt": "2026-07-23T16:42:01.160Z",
+      "status": "accepted-for-intake",
+      "turns": [
+        {
+          "input": 9342,
+          "output": 2507,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 9470,
+          "standardCostUsd": 0.0337644,
+          "longContext": false,
+          "accountedCostUsd": 0.0337644
+        },
+        {
+          "input": 2680,
+          "output": 4,
+          "cacheRead": 9344,
+          "cacheWrite": 0,
+          "promptTokens": 12024,
+          "standardCostUsd": 0.0081872,
+          "longContext": false,
+          "accountedCostUsd": 0.0081872
+        },
+        {
+          "input": 428,
+          "output": 2385,
+          "cacheRead": 11904,
+          "cacheWrite": 0,
+          "promptTokens": 12332,
+          "standardCostUsd": 0.0187372,
+          "longContext": false,
+          "accountedCostUsd": 0.0187372
+        },
+        {
+          "input": 2476,
+          "output": 4,
+          "cacheRead": 12288,
+          "cacheWrite": 0,
+          "promptTokens": 14764,
+          "standardCostUsd": 0.008662399999999999,
+          "longContext": false,
+          "accountedCostUsd": 0.008662399999999999
+        },
+        {
+          "input": 352,
+          "output": 2336,
+          "cacheRead": 14720,
+          "cacheWrite": 0,
+          "promptTokens": 15072,
+          "standardCostUsd": 0.019136,
+          "longContext": false,
+          "accountedCostUsd": 0.019136
+        },
+        {
+          "input": 2479,
+          "output": 15,
+          "cacheRead": 14976,
+          "cacheWrite": 0,
+          "promptTokens": 17455,
+          "standardCostUsd": 0.009540799999999999,
+          "longContext": false,
+          "accountedCostUsd": 0.009540799999999999
+        },
+        {
+          "input": 379,
+          "output": 51,
+          "cacheRead": 17408,
+          "cacheWrite": 0,
+          "promptTokens": 17787,
+          "standardCostUsd": 0.006286399999999999,
+          "longContext": false,
+          "accountedCostUsd": 0.006286399999999999
+        }
+      ],
+      "completedAt": "2026-07-23T16:44:05.230Z",
+      "model": "pi (xai) grok-4.5",
+      "authored": 3,
+      "rendered": 3,
+      "finalized": true,
+      "budgetAborted": false
+    },
+    {
+      "registerId": "art-nouveau",
+      "cellId": "seed-courier-field-station-v1--art-nouveau",
+      "startedAt": "2026-07-23T16:44:05.231Z",
+      "status": "accepted-for-intake",
+      "turns": [
+        {
+          "input": 9336,
+          "output": 6161,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 9464,
+          "standardCostUsd": 0.055676399999999994,
+          "longContext": false,
+          "accountedCostUsd": 0.055676399999999994
+        },
+        {
+          "input": 6328,
+          "output": 4,
+          "cacheRead": 9344,
+          "cacheWrite": 0,
+          "promptTokens": 15672,
+          "standardCostUsd": 0.015483199999999999,
+          "longContext": false,
+          "accountedCostUsd": 0.015483199999999999
+        },
+        {
+          "input": 364,
+          "output": 6387,
+          "cacheRead": 15616,
+          "cacheWrite": 0,
+          "promptTokens": 15980,
+          "standardCostUsd": 0.043734800000000004,
+          "longContext": false,
+          "accountedCostUsd": 0.043734800000000004
+        },
+        {
+          "input": 6542,
+          "output": 4,
+          "cacheRead": 15872,
+          "cacheWrite": 0,
+          "promptTokens": 22414,
+          "standardCostUsd": 0.0178696,
+          "longContext": false,
+          "accountedCostUsd": 0.0178696
+        },
+        {
+          "input": 322,
+          "output": 6416,
+          "cacheRead": 22400,
+          "cacheWrite": 0,
+          "promptTokens": 22722,
+          "standardCostUsd": 0.04586,
+          "longContext": false,
+          "accountedCostUsd": 0.04586
+        },
+        {
+          "input": 6529,
+          "output": 19,
+          "cacheRead": 22656,
+          "cacheWrite": 0,
+          "promptTokens": 29185,
+          "standardCostUsd": 0.0199688,
+          "longContext": false,
+          "accountedCostUsd": 0.0199688
+        },
+        {
+          "input": 337,
+          "output": 35,
+          "cacheRead": 29184,
+          "cacheWrite": 0,
+          "promptTokens": 29521,
+          "standardCostUsd": 0.009639199999999999,
+          "longContext": false,
+          "accountedCostUsd": 0.009639199999999999
+        }
+      ],
+      "completedAt": "2026-07-23T16:48:30.100Z",
+      "model": "pi (xai) grok-4.5",
+      "authored": 3,
+      "rendered": 3,
+      "finalized": true,
+      "budgetAborted": false
+    },
+    {
+      "registerId": "pixel-art",
+      "cellId": "seed-courier-field-station-v1--pixel-art",
+      "startedAt": "2026-07-23T16:48:30.102Z",
+      "status": "accepted-for-intake",
+      "turns": [
+        {
+          "input": 9334,
+          "output": 3093,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 9462,
+          "standardCostUsd": 0.0372644,
+          "longContext": false,
+          "accountedCostUsd": 0.0372644
+        },
+        {
+          "input": 3259,
+          "output": 4,
+          "cacheRead": 9344,
+          "cacheWrite": 0,
+          "promptTokens": 12603,
+          "standardCostUsd": 0.0093452,
+          "longContext": false,
+          "accountedCostUsd": 0.0093452
+        },
+        {
+          "input": 367,
+          "output": 4462,
+          "cacheRead": 12544,
+          "cacheWrite": 0,
+          "promptTokens": 12911,
+          "standardCostUsd": 0.0312692,
+          "longContext": false,
+          "accountedCostUsd": 0.0312692
+        },
+        {
+          "input": 4620,
+          "output": 4,
+          "cacheRead": 12800,
+          "cacheWrite": 0,
+          "promptTokens": 17420,
+          "standardCostUsd": 0.013104,
+          "longContext": false,
+          "accountedCostUsd": 0.013104
+        },
+        {
+          "input": 320,
+          "output": 4071,
+          "cacheRead": 17408,
+          "cacheWrite": 0,
+          "promptTokens": 17728,
+          "standardCostUsd": 0.030288399999999997,
+          "longContext": false,
+          "accountedCostUsd": 0.030288399999999997
+        },
+        {
+          "input": 4182,
+          "output": 16,
+          "cacheRead": 17664,
+          "cacheWrite": 0,
+          "promptTokens": 21846,
+          "standardCostUsd": 0.0137592,
+          "longContext": false,
+          "accountedCostUsd": 0.0137592
+        },
+        {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "promptTokens": 0,
+          "standardCostUsd": 0,
+          "longContext": false,
+          "accountedCostUsd": 0
+        },
+        {
+          "input": 419,
+          "output": 28,
+          "cacheRead": 21760,
+          "cacheWrite": 0,
+          "promptTokens": 22179,
+          "standardCostUsd": 0.007534,
+          "longContext": false,
+          "accountedCostUsd": 0.007534
+        }
+      ],
+      "completedAt": "2026-07-23T16:51:15.687Z",
+      "model": "pi (xai) grok-4.5",
+      "authored": 3,
+      "rendered": 3,
+      "finalized": true,
+      "budgetAborted": false
+    },
+    {
+      "registerId": "scrapbook",
+      "cellId": "seed-courier-field-station-v1--scrapbook",
+      "startedAt": "2026-07-23T16:51:15.690Z",
+      "status": "accepted-for-intake",
+      "turns": [
+        {
+          "input": 9407,
+          "output": 4421,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 9535,
+          "standardCostUsd": 0.045378400000000006,
+          "longContext": false,
+          "accountedCostUsd": 0.045378400000000006
+        },
+        {
+          "input": 4531,
+          "output": 4,
+          "cacheRead": 9472,
+          "cacheWrite": 0,
+          "promptTokens": 14003,
+          "standardCostUsd": 0.011927599999999998,
+          "longContext": false,
+          "accountedCostUsd": 0.011927599999999998
+        },
+        {
+          "input": 359,
+          "output": 5335,
+          "cacheRead": 13952,
+          "cacheWrite": 0,
+          "promptTokens": 14311,
+          "standardCostUsd": 0.036913600000000005,
+          "longContext": false,
+          "accountedCostUsd": 0.036913600000000005
+        },
+        {
+          "input": 5465,
+          "output": 4976,
+          "cacheRead": 14208,
+          "cacheWrite": 0,
+          "promptTokens": 19673,
+          "standardCostUsd": 0.0450484,
+          "longContext": false,
+          "accountedCostUsd": 0.0450484
+        },
+        {
+          "input": 24568,
+          "output": 4,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 24696,
+          "standardCostUsd": 0.0491984,
+          "longContext": false,
+          "accountedCostUsd": 0.0491984
+        },
+        {
+          "input": 428,
+          "output": 5146,
+          "cacheRead": 24576,
+          "cacheWrite": 0,
+          "promptTokens": 25004,
+          "standardCostUsd": 0.0391048,
+          "longContext": false,
+          "accountedCostUsd": 0.0391048
+        },
+        {
+          "input": 5213,
+          "output": 4961,
+          "cacheRead": 24960,
+          "cacheWrite": 0,
+          "promptTokens": 30173,
+          "standardCostUsd": 0.04768,
+          "longContext": false,
+          "accountedCostUsd": 0.04768
+        },
+        {
+          "input": 5101,
+          "output": 15,
+          "cacheRead": 30080,
+          "cacheWrite": 0,
+          "promptTokens": 35181,
+          "standardCostUsd": 0.019316,
+          "longContext": false,
+          "accountedCostUsd": 0.019316
+        },
+        {
+          "input": 441,
+          "output": 36,
+          "cacheRead": 35072,
+          "cacheWrite": 0,
+          "promptTokens": 35513,
+          "standardCostUsd": 0.011619599999999999,
+          "longContext": false,
+          "accountedCostUsd": 0.011619599999999999
+        }
+      ],
+      "completedAt": "2026-07-23T16:55:45.324Z",
+      "model": "pi (xai) grok-4.5",
+      "authored": 3,
+      "rendered": 3,
+      "finalized": true,
+      "budgetAborted": false
+    },
+    {
+      "registerId": "kawaii-mascot",
+      "cellId": "seed-courier-field-station-v1--kawaii-mascot",
+      "startedAt": "2026-07-23T16:56:45.448Z",
+      "status": "accepted-for-intake",
+      "turns": [
+        {
+          "input": 9345,
+          "output": 1786,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 9473,
+          "standardCostUsd": 0.0294444,
+          "longContext": false,
+          "accountedCostUsd": 0.0294444
+        },
+        {
+          "input": 1834,
+          "output": 4,
+          "cacheRead": 9472,
+          "cacheWrite": 0,
+          "promptTokens": 11306,
+          "standardCostUsd": 0.0065336,
+          "longContext": false,
+          "accountedCostUsd": 0.0065336
+        },
+        {
+          "input": 350,
+          "output": 1903,
+          "cacheRead": 11264,
+          "cacheWrite": 0,
+          "promptTokens": 11614,
+          "standardCostUsd": 0.0154972,
+          "longContext": false,
+          "accountedCostUsd": 0.0154972
+        },
+        {
+          "input": 2044,
+          "output": 21,
+          "cacheRead": 11520,
+          "cacheWrite": 0,
+          "promptTokens": 13564,
+          "standardCostUsd": 0.00767,
+          "longContext": false,
+          "accountedCostUsd": 0.00767
+        },
+        {
+          "input": 462,
+          "output": 35,
+          "cacheRead": 13440,
+          "cacheWrite": 0,
+          "promptTokens": 13902,
+          "standardCostUsd": 0.0051660000000000005,
+          "longContext": false,
+          "accountedCostUsd": 0.0051660000000000005
+        }
+      ],
+      "completedAt": "2026-07-23T16:57:56.915Z",
+      "model": "pi (xai) grok-4.5",
+      "authored": 2,
+      "rendered": 2,
+      "finalized": true,
+      "budgetAborted": false
+    },
+    {
+      "registerId": "pop-halftone",
+      "cellId": "seed-courier-field-station-v1--pop-halftone",
+      "startedAt": "2026-07-23T16:57:56.918Z",
+      "status": "accepted-for-intake",
+      "turns": [
+        {
+          "input": 9342,
+          "output": 2887,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 9470,
+          "standardCostUsd": 0.0360444,
+          "longContext": false,
+          "accountedCostUsd": 0.0360444
+        },
+        {
+          "input": 3060,
+          "output": 4,
+          "cacheRead": 9344,
+          "cacheWrite": 0,
+          "promptTokens": 12404,
+          "standardCostUsd": 0.008947199999999999,
+          "longContext": false,
+          "accountedCostUsd": 0.008947199999999999
+        },
+        {
+          "input": 424,
+          "output": 2744,
+          "cacheRead": 12288,
+          "cacheWrite": 0,
+          "promptTokens": 12712,
+          "standardCostUsd": 0.0209984,
+          "longContext": false,
+          "accountedCostUsd": 0.0209984
+        },
+        {
+          "input": 2831,
+          "output": 25,
+          "cacheRead": 12672,
+          "cacheWrite": 0,
+          "promptTokens": 15503,
+          "standardCostUsd": 0.0096136,
+          "longContext": false,
+          "accountedCostUsd": 0.0096136
+        },
+        {
+          "input": 357,
+          "output": 34,
+          "cacheRead": 15488,
+          "cacheWrite": 0,
+          "promptTokens": 15845,
+          "standardCostUsd": 0.005564400000000001,
+          "longContext": false,
+          "accountedCostUsd": 0.005564400000000001
+        }
+      ],
+      "completedAt": "2026-07-23T16:59:25.379Z",
+      "model": "pi (xai) grok-4.5",
+      "authored": 2,
+      "rendered": 2,
+      "finalized": true,
+      "budgetAborted": false
+    },
+    {
+      "registerId": "isometric",
+      "cellId": "seed-courier-field-station-v1--isometric",
+      "startedAt": "2026-07-23T16:59:25.381Z",
+      "status": "accepted-for-intake",
+      "turns": [
+        {
+          "input": 9327,
+          "output": 4878,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 9455,
+          "standardCostUsd": 0.04796040000000001,
+          "longContext": false,
+          "accountedCostUsd": 0.04796040000000001
+        },
+        {
+          "input": 5091,
+          "output": 4,
+          "cacheRead": 9344,
+          "cacheWrite": 0,
+          "promptTokens": 14435,
+          "standardCostUsd": 0.0130092,
+          "longContext": false,
+          "accountedCostUsd": 0.0130092
+        },
+        {
+          "input": 463,
+          "output": 5815,
+          "cacheRead": 14336,
+          "cacheWrite": 0,
+          "promptTokens": 14799,
+          "standardCostUsd": 0.04011680000000001,
+          "longContext": false,
+          "accountedCostUsd": 0.04011680000000001
+        },
+        {
+          "input": 5941,
+          "output": 17,
+          "cacheRead": 14720,
+          "cacheWrite": 0,
+          "promptTokens": 20661,
+          "standardCostUsd": 0.016399999999999998,
+          "longContext": false,
+          "accountedCostUsd": 0.016399999999999998
+        },
+        {
+          "input": 387,
+          "output": 42,
+          "cacheRead": 20608,
+          "cacheWrite": 0,
+          "promptTokens": 20995,
+          "standardCostUsd": 0.007208399999999999,
+          "longContext": false,
+          "accountedCostUsd": 0.007208399999999999
+        }
+      ],
+      "completedAt": "2026-07-23T17:01:57.702Z",
+      "model": "pi (xai) grok-4.5",
+      "authored": 2,
+      "rendered": 2,
+      "finalized": true,
+      "budgetAborted": false
+    },
+    {
+      "registerId": "dieselpunk",
+      "cellId": "seed-courier-field-station-v1--dieselpunk",
+      "startedAt": "2026-07-23T17:01:57.703Z",
+      "status": "accepted-for-intake",
+      "turns": [
+        {
+          "input": 9366,
+          "output": 4568,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 9494,
+          "standardCostUsd": 0.0461784,
+          "longContext": false,
+          "accountedCostUsd": 0.0461784
+        },
+        {
+          "input": 13981,
+          "output": 4,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 14109,
+          "standardCostUsd": 0.028024399999999998,
+          "longContext": false,
+          "accountedCostUsd": 0.028024399999999998
+        },
+        {
+          "input": 337,
+          "output": 5584,
+          "cacheRead": 14080,
+          "cacheWrite": 0,
+          "promptTokens": 14417,
+          "standardCostUsd": 0.038402,
+          "longContext": false,
+          "accountedCostUsd": 0.038402
+        },
+        {
+          "input": 5721,
+          "output": 4,
+          "cacheRead": 14336,
+          "cacheWrite": 0,
+          "promptTokens": 20057,
+          "standardCostUsd": 0.015766799999999997,
+          "longContext": false,
+          "accountedCostUsd": 0.015766799999999997
+        },
+        {
+          "input": 407,
+          "output": 18,
+          "cacheRead": 19968,
+          "cacheWrite": 0,
+          "promptTokens": 20375,
+          "standardCostUsd": 0.0069124,
+          "longContext": false,
+          "accountedCostUsd": 0.0069124
+        }
+      ],
+      "completedAt": "2026-07-23T17:04:27.248Z",
+      "model": "pi (xai) grok-4.5",
+      "authored": 2,
+      "rendered": 2,
+      "finalized": true,
+      "budgetAborted": false
+    },
+    {
+      "registerId": "baroque-drama",
+      "cellId": "seed-courier-field-station-v1--baroque-drama",
+      "startedAt": "2026-07-23T17:04:27.249Z",
+      "status": "accepted-for-intake",
+      "turns": [
+        {
+          "input": 9349,
+          "output": 4129,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 9477,
+          "standardCostUsd": 0.0435104,
+          "longContext": false,
+          "accountedCostUsd": 0.0435104
+        },
+        {
+          "input": 4181,
+          "output": 4,
+          "cacheRead": 9472,
+          "cacheWrite": 0,
+          "promptTokens": 13653,
+          "standardCostUsd": 0.011227599999999999,
+          "longContext": false,
+          "accountedCostUsd": 0.011227599999999999
+        },
+        {
+          "input": 393,
+          "output": 4546,
+          "cacheRead": 13568,
+          "cacheWrite": 0,
+          "promptTokens": 13961,
+          "standardCostUsd": 0.0321324,
+          "longContext": false,
+          "accountedCostUsd": 0.0321324
+        },
+        {
+          "input": 4602,
+          "output": 16,
+          "cacheRead": 13952,
+          "cacheWrite": 0,
+          "promptTokens": 18554,
+          "standardCostUsd": 0.0134856,
+          "longContext": false,
+          "accountedCostUsd": 0.0134856
+        },
+        {
+          "input": 455,
+          "output": 35,
+          "cacheRead": 18432,
+          "cacheWrite": 0,
+          "promptTokens": 18887,
+          "standardCostUsd": 0.0066496,
+          "longContext": false,
+          "accountedCostUsd": 0.0066496
+        }
+      ],
+      "completedAt": "2026-07-23T17:06:39.458Z",
+      "model": "pi (xai) grok-4.5",
+      "authored": 2,
+      "rendered": 2,
+      "finalized": true,
+      "budgetAborted": false
+    },
+    {
+      "registerId": "biomorphic",
+      "cellId": "seed-courier-field-station-v1--biomorphic",
+      "startedAt": "2026-07-23T17:06:39.460Z",
+      "status": "accepted-for-intake",
+      "turns": [
+        {
+          "input": 9313,
+          "output": 4898,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 9441,
+          "standardCostUsd": 0.0480524,
+          "longContext": false,
+          "accountedCostUsd": 0.0480524
+        },
+        {
+          "input": 5042,
+          "output": 4,
+          "cacheRead": 9344,
+          "cacheWrite": 0,
+          "promptTokens": 14386,
+          "standardCostUsd": 0.0129112,
+          "longContext": false,
+          "accountedCostUsd": 0.0129112
+        },
+        {
+          "input": 358,
+          "output": 5659,
+          "cacheRead": 14336,
+          "cacheWrite": 0,
+          "promptTokens": 14694,
+          "standardCostUsd": 0.0389708,
+          "longContext": false,
+          "accountedCostUsd": 0.0389708
+        },
+        {
+          "input": 5808,
+          "output": 21,
+          "cacheRead": 14592,
+          "cacheWrite": 0,
+          "promptTokens": 20400,
+          "standardCostUsd": 0.016119599999999998,
+          "longContext": false,
+          "accountedCostUsd": 0.016119599999999998
+        },
+        {
+          "input": 386,
+          "output": 37,
+          "cacheRead": 20352,
+          "cacheWrite": 0,
+          "promptTokens": 20738,
+          "standardCostUsd": 0.0070996,
+          "longContext": false,
+          "accountedCostUsd": 0.0070996
+        }
+      ],
+      "completedAt": "2026-07-23T17:09:00.062Z",
+      "model": "pi (xai) grok-4.5",
+      "authored": 2,
+      "rendered": 2,
+      "finalized": true,
+      "budgetAborted": false
+    },
+    {
+      "registerId": "y2k",
+      "cellId": "seed-courier-field-station-v1--y2k",
+      "startedAt": "2026-07-23T17:09:00.064Z",
+      "status": "accepted-for-intake",
+      "turns": [
+        {
+          "input": 9363,
+          "output": 5658,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 9491,
+          "standardCostUsd": 0.0527124,
+          "longContext": false,
+          "accountedCostUsd": 0.0527124
+        },
+        {
+          "input": 11767,
+          "output": 5443,
+          "cacheRead": 3712,
+          "cacheWrite": 0,
+          "promptTokens": 15479,
+          "standardCostUsd": 0.0573056,
+          "longContext": false,
+          "accountedCostUsd": 0.0573056
+        },
+        {
+          "input": 5609,
+          "output": 4,
+          "cacheRead": 15360,
+          "cacheWrite": 0,
+          "promptTokens": 20969,
+          "standardCostUsd": 0.01585,
+          "longContext": false,
+          "accountedCostUsd": 0.01585
+        },
+        {
+          "input": 413,
+          "output": 6522,
+          "cacheRead": 20864,
+          "cacheWrite": 0,
+          "promptTokens": 21277,
+          "standardCostUsd": 0.0462172,
+          "longContext": false,
+          "accountedCostUsd": 0.0462172
+        },
+        {
+          "input": 6598,
+          "output": 15,
+          "cacheRead": 21248,
+          "cacheWrite": 0,
+          "promptTokens": 27846,
+          "standardCostUsd": 0.019660399999999998,
+          "longContext": false,
+          "accountedCostUsd": 0.019660399999999998
+        },
+        {
+          "input": 402,
+          "output": 47,
+          "cacheRead": 27776,
+          "cacheWrite": 0,
+          "promptTokens": 28178,
+          "standardCostUsd": 0.0094188,
+          "longContext": false,
+          "accountedCostUsd": 0.0094188
+        }
+      ],
+      "completedAt": "2026-07-23T17:12:47.462Z",
+      "model": "pi (xai) grok-4.5",
+      "authored": 2,
+      "rendered": 2,
+      "finalized": true,
+      "budgetAborted": false
+    },
+    {
+      "registerId": "mixed-media",
+      "cellId": "seed-courier-field-station-v1--mixed-media",
+      "startedAt": "2026-07-23T17:12:47.463Z",
+      "status": "incomplete",
+      "turns": [
+        {
+          "input": 9394,
+          "output": 3527,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 9522,
+          "standardCostUsd": 0.0399884,
+          "longContext": false,
+          "accountedCostUsd": 0.0399884
+        },
+        {
+          "input": 3589,
+          "output": 3226,
+          "cacheRead": 9472,
+          "cacheWrite": 0,
+          "promptTokens": 13061,
+          "standardCostUsd": 0.0293756,
+          "longContext": false,
+          "accountedCostUsd": 0.0293756
+        },
+        {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "promptTokens": 0,
+          "standardCostUsd": 0,
+          "longContext": false,
+          "accountedCostUsd": 0
+        }
+      ],
+      "completedAt": "2026-07-23T17:14:09.299Z",
+      "model": "pi (xai) grok-4.5",
+      "authored": 0,
+      "rendered": 0,
+      "finalized": false,
+      "budgetAborted": true
+    },
+    {
+      "registerId": "mixed-media",
+      "cellId": "seed-courier-field-station-v1--mixed-media",
+      "startedAt": "2026-07-23T21:23:08.960Z",
+      "status": "accepted-for-intake",
+      "turns": [
+        {
+          "input": 9394,
+          "output": 3253,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 9522,
+          "standardCostUsd": 0.0383444,
+          "longContext": false,
+          "accountedCostUsd": 0.0383444
+        },
+        {
+          "input": 12659,
+          "output": 3000,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 12787,
+          "standardCostUsd": 0.0433564,
+          "longContext": false,
+          "accountedCostUsd": 0.0433564
+        },
+        {
+          "input": 3162,
+          "output": 4,
+          "cacheRead": 12672,
+          "cacheWrite": 0,
+          "promptTokens": 15834,
+          "standardCostUsd": 0.0101496,
+          "longContext": false,
+          "accountedCostUsd": 0.0101496
+        },
+        {
+          "input": 398,
+          "output": 4163,
+          "cacheRead": 15744,
+          "cacheWrite": 0,
+          "promptTokens": 16142,
+          "standardCostUsd": 0.030497200000000002,
+          "longContext": false,
+          "accountedCostUsd": 0.030497200000000002
+        },
+        {
+          "input": 4224,
+          "output": 16,
+          "cacheRead": 16128,
+          "cacheWrite": 0,
+          "promptTokens": 20352,
+          "standardCostUsd": 0.0133824,
+          "longContext": false,
+          "accountedCostUsd": 0.0133824
+        },
+        {
+          "input": 333,
+          "output": 31,
+          "cacheRead": 20352,
+          "cacheWrite": 0,
+          "promptTokens": 20685,
+          "standardCostUsd": 0.0069575999999999995,
+          "longContext": false,
+          "accountedCostUsd": 0.0069575999999999995
+        }
+      ],
+      "completedAt": "2026-07-23T21:26:04.036Z",
+      "model": "pi (xai) grok-4.5",
+      "authored": 2,
+      "rendered": 2,
+      "finalized": true,
+      "budgetAborted": false
+    },
+    {
+      "registerId": "kidcore-toy",
+      "cellId": "seed-courier-field-station-v1--kidcore-toy",
+      "startedAt": "2026-07-23T21:26:04.038Z",
+      "status": "accepted-for-intake",
+      "turns": [
+        {
+          "input": 9367,
+          "output": 4511,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 9495,
+          "standardCostUsd": 0.0458384,
+          "longContext": false,
+          "accountedCostUsd": 0.0458384
+        },
+        {
+          "input": 4581,
+          "output": 4,
+          "cacheRead": 9472,
+          "cacheWrite": 0,
+          "promptTokens": 14053,
+          "standardCostUsd": 0.0120276,
+          "longContext": false,
+          "accountedCostUsd": 0.0120276
+        },
+        {
+          "input": 409,
+          "output": 4867,
+          "cacheRead": 13952,
+          "cacheWrite": 0,
+          "promptTokens": 14361,
+          "standardCostUsd": 0.0342056,
+          "longContext": false,
+          "accountedCostUsd": 0.0342056
+        },
+        {
+          "input": 4939,
+          "output": 20,
+          "cacheRead": 14336,
+          "cacheWrite": 0,
+          "promptTokens": 19275,
+          "standardCostUsd": 0.0142988,
+          "longContext": false,
+          "accountedCostUsd": 0.0142988
+        },
+        {
+          "input": 412,
+          "output": 39,
+          "cacheRead": 19200,
+          "cacheWrite": 0,
+          "promptTokens": 19612,
+          "standardCostUsd": 0.006817999999999999,
+          "longContext": false,
+          "accountedCostUsd": 0.006817999999999999
+        }
+      ],
+      "completedAt": "2026-07-23T21:28:35.959Z",
+      "model": "pi (xai) grok-4.5",
+      "authored": 2,
+      "rendered": 2,
+      "finalized": true,
+      "budgetAborted": false
+    },
+    {
+      "registerId": "monoline",
+      "cellId": "seed-courier-field-station-v1--monoline",
+      "startedAt": "2026-07-23T21:28:35.960Z",
+      "status": "accepted-for-intake",
+      "turns": [
+        {
+          "input": 9312,
+          "output": 2227,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 9440,
+          "standardCostUsd": 0.0320244,
+          "longContext": false,
+          "accountedCostUsd": 0.0320244
+        },
+        {
+          "input": 2336,
+          "output": 1931,
+          "cacheRead": 9344,
+          "cacheWrite": 0,
+          "promptTokens": 11680,
+          "standardCostUsd": 0.0190612,
+          "longContext": false,
+          "accountedCostUsd": 0.0190612
+        },
+        {
+          "input": 2010,
+          "output": 4,
+          "cacheRead": 11648,
+          "cacheWrite": 0,
+          "promptTokens": 13658,
+          "standardCostUsd": 0.0075384,
+          "longContext": false,
+          "accountedCostUsd": 0.0075384
+        },
+        {
+          "input": 398,
+          "output": 2309,
+          "cacheRead": 13568,
+          "cacheWrite": 0,
+          "promptTokens": 13966,
+          "standardCostUsd": 0.018720399999999998,
+          "longContext": false,
+          "accountedCostUsd": 0.018720399999999998
+        },
+        {
+          "input": 2370,
+          "output": 20,
+          "cacheRead": 13952,
+          "cacheWrite": 0,
+          "promptTokens": 16322,
+          "standardCostUsd": 0.009045599999999999,
+          "longContext": false,
+          "accountedCostUsd": 0.009045599999999999
+        },
+        {
+          "input": 403,
+          "output": 37,
+          "cacheRead": 16256,
+          "cacheWrite": 0,
+          "promptTokens": 16659,
+          "standardCostUsd": 0.0059048,
+          "longContext": false,
+          "accountedCostUsd": 0.0059048
+        }
+      ],
+      "completedAt": "2026-07-23T21:30:34.730Z",
+      "model": "pi (xai) grok-4.5",
+      "authored": 2,
+      "rendered": 2,
+      "finalized": true,
+      "budgetAborted": false
+    },
+    {
+      "registerId": "pictogram",
+      "cellId": "seed-courier-field-station-v1--pictogram",
+      "startedAt": "2026-07-23T21:30:34.732Z",
+      "status": "accepted-for-intake",
+      "turns": [
+        {
+          "input": 9325,
+          "output": 2668,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 9453,
+          "standardCostUsd": 0.0346964,
+          "longContext": false,
+          "accountedCostUsd": 0.0346964
+        },
+        {
+          "input": 2824,
+          "output": 4,
+          "cacheRead": 9344,
+          "cacheWrite": 0,
+          "promptTokens": 12168,
+          "standardCostUsd": 0.008475199999999999,
+          "longContext": false,
+          "accountedCostUsd": 0.008475199999999999
+        },
+        {
+          "input": 316,
+          "output": 2410,
+          "cacheRead": 12160,
+          "cacheWrite": 0,
+          "promptTokens": 12476,
+          "standardCostUsd": 0.01874,
+          "longContext": false,
+          "accountedCostUsd": 0.01874
+        },
+        {
+          "input": 2517,
+          "output": 4,
+          "cacheRead": 12416,
+          "cacheWrite": 0,
+          "promptTokens": 14933,
+          "standardCostUsd": 0.008782799999999999,
+          "longContext": false,
+          "accountedCostUsd": 0.008782799999999999
+        },
+        {
+          "input": 403,
+          "output": 34,
+          "cacheRead": 14848,
+          "cacheWrite": 0,
+          "promptTokens": 15251,
+          "standardCostUsd": 0.0054643999999999995,
+          "longContext": false,
+          "accountedCostUsd": 0.0054643999999999995
+        }
+      ],
+      "completedAt": "2026-07-23T21:32:02.880Z",
+      "model": "pi (xai) grok-4.5",
+      "authored": 2,
+      "rendered": 2,
+      "finalized": true,
+      "budgetAborted": false
+    },
+    {
+      "registerId": "rocketpunk-atomic",
+      "cellId": "seed-courier-field-station-v1--rocketpunk-atomic",
+      "startedAt": "2026-07-23T21:32:02.881Z",
+      "status": "accepted-for-intake",
+      "turns": [
+        {
+          "input": 9371,
+          "output": 41,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 9499,
+          "standardCostUsd": 0.0190264,
+          "longContext": false,
+          "accountedCostUsd": 0.0190264
+        },
+        {
+          "input": 5893,
+          "output": 2465,
+          "cacheRead": 3712,
+          "cacheWrite": 0,
+          "promptTokens": 9605,
+          "standardCostUsd": 0.0276896,
+          "longContext": false,
+          "accountedCostUsd": 0.0276896
+        },
+        {
+          "input": 2517,
+          "output": 4,
+          "cacheRead": 9600,
+          "cacheWrite": 0,
+          "promptTokens": 12117,
+          "standardCostUsd": 0.007937999999999999,
+          "longContext": false,
+          "accountedCostUsd": 0.007937999999999999
+        },
+        {
+          "input": 393,
+          "output": 2979,
+          "cacheRead": 12032,
+          "cacheWrite": 0,
+          "promptTokens": 12425,
+          "standardCostUsd": 0.0222696,
+          "longContext": false,
+          "accountedCostUsd": 0.0222696
+        },
+        {
+          "input": 3035,
+          "output": 4,
+          "cacheRead": 12416,
+          "cacheWrite": 0,
+          "promptTokens": 15451,
+          "standardCostUsd": 0.009818799999999999,
+          "longContext": false,
+          "accountedCostUsd": 0.009818799999999999
+        },
+        {
+          "input": 409,
+          "output": 32,
+          "cacheRead": 15360,
+          "cacheWrite": 0,
+          "promptTokens": 15769,
+          "standardCostUsd": 0.005618,
+          "longContext": false,
+          "accountedCostUsd": 0.005618
+        }
+      ],
+      "completedAt": "2026-07-23T21:33:50.080Z",
+      "model": "pi (xai) grok-4.5",
+      "authored": 2,
+      "rendered": 2,
+      "finalized": true,
+      "budgetAborted": false
+    },
+    {
+      "registerId": "regency-refinement",
+      "cellId": "seed-courier-field-station-v1--regency-refinement",
+      "startedAt": "2026-07-23T21:33:50.081Z",
+      "status": "accepted-for-intake",
+      "turns": [
+        {
+          "input": 9335,
+          "output": 3176,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 9463,
+          "standardCostUsd": 0.0377644,
+          "longContext": false,
+          "accountedCostUsd": 0.0377644
+        },
+        {
+          "input": 3342,
+          "output": 4,
+          "cacheRead": 9344,
+          "cacheWrite": 0,
+          "promptTokens": 12686,
+          "standardCostUsd": 0.0095112,
+          "longContext": false,
+          "accountedCostUsd": 0.0095112
+        },
+        {
+          "input": 322,
+          "output": 3770,
+          "cacheRead": 12672,
+          "cacheWrite": 0,
+          "promptTokens": 12994,
+          "standardCostUsd": 0.0270656,
+          "longContext": false,
+          "accountedCostUsd": 0.0270656
+        },
+        {
+          "input": 3883,
+          "output": 18,
+          "cacheRead": 12928,
+          "cacheWrite": 0,
+          "promptTokens": 16811,
+          "standardCostUsd": 0.0117524,
+          "longContext": false,
+          "accountedCostUsd": 0.0117524
+        },
+        {
+          "input": 378,
+          "output": 44,
+          "cacheRead": 16768,
+          "cacheWrite": 0,
+          "promptTokens": 17146,
+          "standardCostUsd": 0.0060504,
+          "longContext": false,
+          "accountedCostUsd": 0.0060504
+        }
+      ],
+      "completedAt": "2026-07-23T21:36:09.460Z",
+      "model": "pi (xai) grok-4.5",
+      "authored": 2,
+      "rendered": 2,
+      "finalized": true,
+      "budgetAborted": false
+    },
+    {
+      "registerId": "cottage-botanical",
+      "cellId": "seed-courier-field-station-v1--cottage-botanical",
+      "startedAt": "2026-07-23T21:36:09.462Z",
+      "status": "accepted-for-intake",
+      "turns": [
+        {
+          "input": 9330,
+          "output": 5677,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 9458,
+          "standardCostUsd": 0.052760400000000006,
+          "longContext": false,
+          "accountedCostUsd": 0.052760400000000006
+        },
+        {
+          "input": 5838,
+          "output": 4,
+          "cacheRead": 9344,
+          "cacheWrite": 0,
+          "promptTokens": 15182,
+          "standardCostUsd": 0.014503199999999999,
+          "longContext": false,
+          "accountedCostUsd": 0.014503199999999999
+        },
+        {
+          "input": 386,
+          "output": 8620,
+          "cacheRead": 15104,
+          "cacheWrite": 0,
+          "promptTokens": 15490,
+          "standardCostUsd": 0.0570232,
+          "longContext": false,
+          "accountedCostUsd": 0.0570232
+        },
+        {
+          "input": 8669,
+          "output": 16,
+          "cacheRead": 15488,
+          "cacheWrite": 0,
+          "promptTokens": 24157,
+          "standardCostUsd": 0.0220804,
+          "longContext": false,
+          "accountedCostUsd": 0.0220804
+        },
+        {
+          "input": 426,
+          "output": 47,
+          "cacheRead": 24064,
+          "cacheWrite": 0,
+          "promptTokens": 24490,
+          "standardCostUsd": 0.0083532,
+          "longContext": false,
+          "accountedCostUsd": 0.0083532
+        }
+      ],
+      "completedAt": "2026-07-23T21:39:38.347Z",
+      "model": "pi (xai) grok-4.5",
+      "authored": 2,
+      "rendered": 2,
+      "finalized": true,
+      "budgetAborted": false
+    },
+    {
+      "registerId": "synthwave",
+      "cellId": "seed-courier-field-station-v1--synthwave",
+      "startedAt": "2026-07-23T21:39:38.349Z",
+      "status": "accepted-for-intake",
+      "turns": [
+        {
+          "input": 9335,
+          "output": 4836,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 9463,
+          "standardCostUsd": 0.0477244,
+          "longContext": false,
+          "accountedCostUsd": 0.0477244
+        },
+        {
+          "input": 5002,
+          "output": 4,
+          "cacheRead": 9344,
+          "cacheWrite": 0,
+          "promptTokens": 14346,
+          "standardCostUsd": 0.0128312,
+          "longContext": false,
+          "accountedCostUsd": 0.0128312
+        },
+        {
+          "input": 318,
+          "output": 4771,
+          "cacheRead": 14336,
+          "cacheWrite": 0,
+          "promptTokens": 14654,
+          "standardCostUsd": 0.033562800000000004,
+          "longContext": false,
+          "accountedCostUsd": 0.033562800000000004
+        },
+        {
+          "input": 4880,
+          "output": 4,
+          "cacheRead": 14592,
+          "cacheWrite": 0,
+          "promptTokens": 19472,
+          "standardCostUsd": 0.0141616,
+          "longContext": false,
+          "accountedCostUsd": 0.0141616
+        },
+        {
+          "input": 334,
+          "output": 28,
+          "cacheRead": 19456,
+          "cacheWrite": 0,
+          "promptTokens": 19790,
+          "standardCostUsd": 0.0066727999999999996,
+          "longContext": false,
+          "accountedCostUsd": 0.0066727999999999996
+        }
+      ],
+      "completedAt": "2026-07-23T21:42:14.275Z",
+      "model": "pi (xai) grok-4.5",
+      "authored": 2,
+      "rendered": 2,
+      "finalized": true,
+      "budgetAborted": false
+    },
+    {
+      "registerId": "anti-design",
+      "cellId": "seed-courier-field-station-v1--anti-design",
+      "startedAt": "2026-07-23T21:42:14.278Z",
+      "status": "accepted-for-intake",
+      "turns": [
+        {
+          "input": 9390,
+          "output": 3466,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 9518,
+          "standardCostUsd": 0.0396144,
+          "longContext": false,
+          "accountedCostUsd": 0.0396144
+        },
+        {
+          "input": 3535,
+          "output": 3435,
+          "cacheRead": 9472,
+          "cacheWrite": 0,
+          "promptTokens": 13007,
+          "standardCostUsd": 0.0305216,
+          "longContext": false,
+          "accountedCostUsd": 0.0305216
+        },
+        {
+          "input": 16361,
+          "output": 4,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 16489,
+          "standardCostUsd": 0.032784400000000005,
+          "longContext": false,
+          "accountedCostUsd": 0.032784400000000005
+        },
+        {
+          "input": 413,
+          "output": 3969,
+          "cacheRead": 16384,
+          "cacheWrite": 0,
+          "promptTokens": 16797,
+          "standardCostUsd": 0.029555200000000004,
+          "longContext": false,
+          "accountedCostUsd": 0.029555200000000004
+        },
+        {
+          "input": 4045,
+          "output": 16,
+          "cacheRead": 16768,
+          "cacheWrite": 0,
+          "promptTokens": 20813,
+          "standardCostUsd": 0.0132164,
+          "longContext": false,
+          "accountedCostUsd": 0.0132164
+        },
+        {
+          "input": 410,
+          "output": 35,
+          "cacheRead": 20736,
+          "cacheWrite": 0,
+          "promptTokens": 21146,
+          "standardCostUsd": 0.0072508,
+          "longContext": false,
+          "accountedCostUsd": 0.0072508
+        }
+      ],
+      "completedAt": "2026-07-23T21:44:56.407Z",
+      "model": "pi (xai) grok-4.5",
+      "authored": 2,
+      "rendered": 2,
+      "finalized": true,
+      "budgetAborted": false
+    },
+    {
+      "registerId": "lowbrow-grotesque",
+      "cellId": "seed-courier-field-station-v1--lowbrow-grotesque",
+      "startedAt": "2026-07-23T21:44:56.410Z",
+      "status": "accepted-for-intake",
+      "turns": [
+        {
+          "input": 9348,
+          "output": 4005,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 9476,
+          "standardCostUsd": 0.0427644,
+          "longContext": false,
+          "accountedCostUsd": 0.0427644
+        },
+        {
+          "input": 13400,
+          "output": 4,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 13528,
+          "standardCostUsd": 0.026862399999999998,
+          "longContext": false,
+          "accountedCostUsd": 0.026862399999999998
+        },
+        {
+          "input": 396,
+          "output": 5834,
+          "cacheRead": 13440,
+          "cacheWrite": 0,
+          "promptTokens": 13836,
+          "standardCostUsd": 0.039828,
+          "longContext": false,
+          "accountedCostUsd": 0.039828
+        },
+        {
+          "input": 5893,
+          "output": 17,
+          "cacheRead": 13824,
+          "cacheWrite": 0,
+          "promptTokens": 19717,
+          "standardCostUsd": 0.0160352,
+          "longContext": false,
+          "accountedCostUsd": 0.0160352
+        },
+        {
+          "input": 339,
+          "output": 30,
+          "cacheRead": 19712,
+          "cacheWrite": 0,
+          "promptTokens": 20051,
+          "standardCostUsd": 0.0067716,
+          "longContext": false,
+          "accountedCostUsd": 0.0067716
+        }
+      ],
+      "completedAt": "2026-07-23T21:47:52.033Z",
+      "model": "pi (xai) grok-4.5",
+      "authored": 2,
+      "rendered": 2,
+      "finalized": true,
+      "budgetAborted": false
+    },
+    {
+      "registerId": "pointillist-stipple",
+      "cellId": "seed-courier-field-station-v1--pointillist-stipple",
+      "startedAt": "2026-07-23T21:47:52.036Z",
+      "status": "accepted-for-intake",
+      "turns": [
+        {
+          "input": 9333,
+          "output": 4474,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 9461,
+          "standardCostUsd": 0.045548399999999996,
+          "longContext": false,
+          "accountedCostUsd": 0.045548399999999996
+        },
+        {
+          "input": 4639,
+          "output": 4,
+          "cacheRead": 9344,
+          "cacheWrite": 0,
+          "promptTokens": 13983,
+          "standardCostUsd": 0.0121052,
+          "longContext": false,
+          "accountedCostUsd": 0.0121052
+        },
+        {
+          "input": 339,
+          "output": 5005,
+          "cacheRead": 13952,
+          "cacheWrite": 0,
+          "promptTokens": 14291,
+          "standardCostUsd": 0.034893600000000004,
+          "longContext": false,
+          "accountedCostUsd": 0.034893600000000004
+        },
+        {
+          "input": 5136,
+          "output": 22,
+          "cacheRead": 14208,
+          "cacheWrite": 0,
+          "promptTokens": 19344,
+          "standardCostUsd": 0.0146664,
+          "longContext": false,
+          "accountedCostUsd": 0.0146664
+        },
+        {
+          "input": 355,
+          "output": 42,
+          "cacheRead": 19328,
+          "cacheWrite": 0,
+          "promptTokens": 19683,
+          "standardCostUsd": 0.0067604,
+          "longContext": false,
+          "accountedCostUsd": 0.0067604
+        }
+      ],
+      "completedAt": "2026-07-23T21:50:17.044Z",
+      "model": "pi (xai) grok-4.5",
+      "authored": 2,
+      "rendered": 2,
+      "finalized": true,
+      "budgetAborted": false
+    },
+    {
+      "registerId": "surveillance-imaging",
+      "cellId": "seed-courier-field-station-v1--surveillance-imaging",
+      "startedAt": "2026-07-23T21:50:17.055Z",
+      "status": "accepted-for-intake",
+      "turns": [
+        {
+          "input": 9343,
+          "output": 4814,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 9471,
+          "standardCostUsd": 0.0476084,
+          "longContext": false,
+          "accountedCostUsd": 0.0476084
+        },
+        {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "promptTokens": 0,
+          "standardCostUsd": 0,
+          "longContext": false,
+          "accountedCostUsd": 0
+        },
+        {
+          "input": 4988,
+          "output": 4,
+          "cacheRead": 9344,
+          "cacheWrite": 0,
+          "promptTokens": 14332,
+          "standardCostUsd": 0.012803199999999999,
+          "longContext": false,
+          "accountedCostUsd": 0.012803199999999999
+        },
+        {
+          "input": 432,
+          "output": 5334,
+          "cacheRead": 14208,
+          "cacheWrite": 0,
+          "promptTokens": 14640,
+          "standardCostUsd": 0.037130399999999994,
+          "longContext": false,
+          "accountedCostUsd": 0.037130399999999994
+        },
+        {
+          "input": 5429,
+          "output": 19,
+          "cacheRead": 14592,
+          "cacheWrite": 0,
+          "promptTokens": 20021,
+          "standardCostUsd": 0.015349599999999998,
+          "longContext": false,
+          "accountedCostUsd": 0.015349599999999998
+        },
+        {
+          "input": 389,
+          "output": 30,
+          "cacheRead": 19968,
+          "cacheWrite": 0,
+          "promptTokens": 20357,
+          "standardCostUsd": 0.0069483999999999995,
+          "longContext": false,
+          "accountedCostUsd": 0.0069483999999999995
+        }
+      ],
+      "completedAt": "2026-07-23T21:52:58.123Z",
+      "model": "pi (xai) grok-4.5",
+      "authored": 2,
+      "rendered": 2,
+      "finalized": true,
+      "budgetAborted": false
+    },
+    {
+      "registerId": "cybernetic-apparatus",
+      "cellId": "seed-courier-field-station-v1--cybernetic-apparatus",
+      "startedAt": "2026-07-23T21:52:58.125Z",
+      "status": "accepted-for-intake",
+      "turns": [
+        {
+          "input": 9359,
+          "output": 4381,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 9487,
+          "standardCostUsd": 0.0450424,
+          "longContext": false,
+          "accountedCostUsd": 0.0450424
+        },
+        {
+          "input": 4443,
+          "output": 4,
+          "cacheRead": 9472,
+          "cacheWrite": 0,
+          "promptTokens": 13915,
+          "standardCostUsd": 0.0117516,
+          "longContext": false,
+          "accountedCostUsd": 0.0117516
+        },
+        {
+          "input": 399,
+          "output": 5310,
+          "cacheRead": 13824,
+          "cacheWrite": 0,
+          "promptTokens": 14223,
+          "standardCostUsd": 0.036805199999999996,
+          "longContext": false,
+          "accountedCostUsd": 0.036805199999999996
+        },
+        {
+          "input": 5372,
+          "output": 20,
+          "cacheRead": 14208,
+          "cacheWrite": 0,
+          "promptTokens": 19580,
+          "standardCostUsd": 0.0151264,
+          "longContext": false,
+          "accountedCostUsd": 0.0151264
+        },
+        {
+          "input": 461,
+          "output": 35,
+          "cacheRead": 19456,
+          "cacheWrite": 0,
+          "promptTokens": 19917,
+          "standardCostUsd": 0.0069688,
+          "longContext": false,
+          "accountedCostUsd": 0.0069688
+        }
+      ],
+      "completedAt": "2026-07-23T21:55:27.794Z",
+      "model": "pi (xai) grok-4.5",
+      "authored": 2,
+      "rendered": 2,
+      "finalized": true,
+      "budgetAborted": false
+    },
+    {
+      "registerId": "victorian-density",
+      "cellId": "seed-courier-field-station-v1--victorian-density",
+      "startedAt": "2026-07-23T21:55:27.796Z",
+      "status": "accepted-for-intake",
+      "turns": [
+        {
+          "input": 9357,
+          "output": 4913,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 9485,
+          "standardCostUsd": 0.0482304,
+          "longContext": false,
+          "accountedCostUsd": 0.0482304
+        },
+        {
+          "input": 4973,
+          "output": 4,
+          "cacheRead": 9472,
+          "cacheWrite": 0,
+          "promptTokens": 14445,
+          "standardCostUsd": 0.0128116,
+          "longContext": false,
+          "accountedCostUsd": 0.0128116
+        },
+        {
+          "input": 417,
+          "output": 6361,
+          "cacheRead": 14336,
+          "cacheWrite": 0,
+          "promptTokens": 14753,
+          "standardCostUsd": 0.0433008,
+          "longContext": false,
+          "accountedCostUsd": 0.0433008
+        },
+        {
+          "input": 6441,
+          "output": 22,
+          "cacheRead": 14720,
+          "cacheWrite": 0,
+          "promptTokens": 21161,
+          "standardCostUsd": 0.01743,
+          "longContext": false,
+          "accountedCostUsd": 0.01743
+        },
+        {
+          "input": 380,
+          "output": 48,
+          "cacheRead": 21120,
+          "cacheWrite": 0,
+          "promptTokens": 21500,
+          "standardCostUsd": 0.007384,
+          "longContext": false,
+          "accountedCostUsd": 0.007384
+        }
+      ],
+      "completedAt": "2026-07-23T21:58:33.775Z",
+      "model": "pi (xai) grok-4.5",
+      "authored": 2,
+      "rendered": 2,
+      "finalized": true,
+      "budgetAborted": false
+    },
+    {
+      "registerId": "japandi-natural",
+      "cellId": "seed-courier-field-station-v1--japandi-natural",
+      "startedAt": "2026-07-23T21:58:33.779Z",
+      "status": "accepted-for-intake",
+      "turns": [
+        {
+          "input": 9330,
+          "output": 2812,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 9458,
+          "standardCostUsd": 0.0355704,
+          "longContext": false,
+          "accountedCostUsd": 0.0355704
+        },
+        {
+          "input": 8605,
+          "output": 4,
+          "cacheRead": 3712,
+          "cacheWrite": 0,
+          "promptTokens": 12317,
+          "standardCostUsd": 0.0183476,
+          "longContext": false,
+          "accountedCostUsd": 0.0183476
+        },
+        {
+          "input": 337,
+          "output": 3063,
+          "cacheRead": 12288,
+          "cacheWrite": 0,
+          "promptTokens": 12625,
+          "standardCostUsd": 0.022738400000000002,
+          "longContext": false,
+          "accountedCostUsd": 0.022738400000000002
+        },
+        {
+          "input": 3191,
+          "output": 21,
+          "cacheRead": 12544,
+          "cacheWrite": 0,
+          "promptTokens": 15735,
+          "standardCostUsd": 0.0102712,
+          "longContext": false,
+          "accountedCostUsd": 0.0102712
+        },
+        {
+          "input": 457,
+          "output": 40,
+          "cacheRead": 15616,
+          "cacheWrite": 0,
+          "promptTokens": 16073,
+          "standardCostUsd": 0.0058388,
+          "longContext": false,
+          "accountedCostUsd": 0.0058388
+        }
+      ],
+      "completedAt": "2026-07-23T22:00:29.523Z",
+      "model": "pi (xai) grok-4.5",
+      "authored": 2,
+      "rendered": 2,
+      "finalized": true,
+      "budgetAborted": false
+    },
+    {
+      "registerId": "vaporwave",
+      "cellId": "seed-courier-field-station-v1--vaporwave",
+      "startedAt": "2026-07-23T22:00:29.524Z",
+      "status": "accepted-for-intake",
+      "turns": [
+        {
+          "input": 9348,
+          "output": 7063,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 9476,
+          "standardCostUsd": 0.061112400000000004,
+          "longContext": false,
+          "accountedCostUsd": 0.061112400000000004
+        },
+        {
+          "input": 16458,
+          "output": 4,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 16586,
+          "standardCostUsd": 0.032978400000000005,
+          "longContext": false,
+          "accountedCostUsd": 0.032978400000000005
+        },
+        {
+          "input": 382,
+          "output": 8094,
+          "cacheRead": 16512,
+          "cacheWrite": 0,
+          "promptTokens": 16894,
+          "standardCostUsd": 0.054281600000000006,
+          "longContext": false,
+          "accountedCostUsd": 0.054281600000000006
+        },
+        {
+          "input": 8267,
+          "output": 14,
+          "cacheRead": 16768,
+          "cacheWrite": 0,
+          "promptTokens": 25035,
+          "standardCostUsd": 0.0216484,
+          "longContext": false,
+          "accountedCostUsd": 0.0216484
+        },
+        {
+          "input": 406,
+          "output": 4,
+          "cacheRead": 24960,
+          "cacheWrite": 0,
+          "promptTokens": 25366,
+          "standardCostUsd": 0.008324,
+          "longContext": false,
+          "accountedCostUsd": 0.008324
+        }
+      ],
+      "completedAt": "2026-07-23T22:04:36.226Z",
+      "model": "pi (xai) grok-4.5",
+      "authored": 2,
+      "rendered": 2,
+      "finalized": true,
+      "budgetAborted": false
+    },
+    {
+      "registerId": "surreal-assemblage",
+      "cellId": "seed-courier-field-station-v1--surreal-assemblage",
+      "startedAt": "2026-07-23T22:04:36.229Z",
+      "status": "accepted-for-intake",
+      "turns": [
+        {
+          "input": 9410,
+          "output": 3367,
+          "cacheRead": 128,
+          "cacheWrite": 0,
+          "promptTokens": 9538,
+          "standardCostUsd": 0.0390604,
+          "longContext": false,
+          "accountedCostUsd": 0.0390604
+        },
+        {
+          "input": 9476,
+          "output": 3328,
+          "cacheRead": 3456,
+          "cacheWrite": 0,
+          "promptTokens": 12932,
+          "standardCostUsd": 0.039956799999999994,
+          "longContext": false,
+          "accountedCostUsd": 0.039956799999999994
+        },
+        {
+          "input": 3352,
+          "output": 3130,
+          "cacheRead": 12928,
+          "cacheWrite": 0,
+          "promptTokens": 16280,
+          "standardCostUsd": 0.0293624,
+          "longContext": false,
+          "accountedCostUsd": 0.0293624
+        },
+        {
+          "input": 3201,
+          "output": 4,
+          "cacheRead": 16256,
+          "cacheWrite": 0,
+          "promptTokens": 19457,
+          "standardCostUsd": 0.011302799999999998,
+          "longContext": false,
+          "accountedCostUsd": 0.011302799999999998
+        },
+        {
+          "input": 309,
+          "output": 4142,
+          "cacheRead": 19456,
+          "cacheWrite": 0,
+          "promptTokens": 19765,
+          "standardCostUsd": 0.031306799999999996,
+          "longContext": false,
+          "accountedCostUsd": 0.031306799999999996
+        },
+        {
+          "input": 4242,
+          "output": 15,
+          "cacheRead": 19712,
+          "cacheWrite": 0,
+          "promptTokens": 23954,
+          "standardCostUsd": 0.0144876,
+          "longContext": false,
+          "accountedCostUsd": 0.0144876
+        },
+        {
+          "input": 350,
+          "output": 4,
+          "cacheRead": 23936,
+          "cacheWrite": 0,
+          "promptTokens": 24286,
+          "standardCostUsd": 0.0079048,
+          "longContext": false,
+          "accountedCostUsd": 0.0079048
+        }
+      ],
+      "completedAt": "2026-07-23T22:08:12.279Z",
+      "model": "pi (xai) grok-4.5",
+      "authored": 2,
+      "rendered": 2,
+      "finalized": true,
+      "budgetAborted": false
+    }
+  ],
+  "updatedAt": "2026-07-23T22:08:12.280Z"
+}

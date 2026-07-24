@@ -1,0 +1,78 @@
+<Document size="512" background="#f3f0e8">
+  <Palette>
+    <Color name="body" hex="#6fbf78" />
+    <Color name="bodyDeep" hex="#4f9a58" />
+    <Color name="belly" hex="#e6f5d4" />
+    <Color name="limb" hex="#62b06a" />
+    <Color name="face" hex="#2a3a2e" />
+    <Color name="blush" hex="#f0a098" />
+    <Color name="pod" hex="#c4783a" />
+    <Color name="podDeep" hex="#8f5524" />
+    <Color name="seed" hex="#f2d68c" />
+    <Color name="seedDeep" hex="#e0b85a" />
+    <Color name="vane" hex="#5c6d7a" />
+    <Color name="vaneAccent" hex="#e8b84a" />
+    <Color name="hat" hex="#3f5f48" />
+    <Color name="hatBand" hex="#e8b84a" />
+    <Color name="shadow" hex="#d8d2c6" />
+    <Color name="hi" hex="#ffffff" />
+  </Palette>
+  <Root>
+    <Group id="ground">
+      <Ellipse center="0.02 -0.74" rx="0.52" ry="0.075" fill="shadow" opacity="0.5" />
+    </Group>
+    <Group id="character">
+      <Group id="legs">
+        <Ellipse center="-0.1 -0.58" rx="0.1" ry="0.13" fill="limb" />
+        <Ellipse center="0.16 -0.58" rx="0.1" ry="0.13" fill="limb" />
+        <Ellipse center="-0.1 -0.68" rx="0.085" ry="0.045" fill="bodyDeep" />
+        <Ellipse center="0.16 -0.68" rx="0.085" ry="0.045" fill="bodyDeep" />
+      </Group>
+      <Group id="body">
+        <Ellipse center="0.02 -0.2" rx="0.4" ry="0.46" fill="body" />
+        <Ellipse center="0.04 -0.24" rx="0.24" ry="0.26" fill="belly" />
+        <Ellipse center="-0.12 0" rx="0.1" ry="0.14" fill="hi" opacity="0.32" />
+      </Group>
+      <Group id="hat">
+        <Ellipse center="0.02 0.24" rx="0.36" ry="0.11" fill="hat" />
+        <Ellipse center="0.02 0.34" rx="0.24" ry="0.15" fill="hat" />
+        <Ellipse center="0.02 0.24" rx="0.22" ry="0.035" fill="hatBand" />
+        <Ellipse center="-0.06 0.38" rx="0.07" ry="0.045" fill="hi" opacity="0.22" />
+      </Group>
+      <Group id="arm-left">
+        <Ellipse center="-0.34 -0.28" rx="0.09" ry="0.14" rotate="-35" fill="limb" />
+      </Group>
+      <Group id="seed-pod">
+        <Ellipse center="-0.5 -0.4" rx="0.17" ry="0.26" rotate="-28" fill="pod" />
+        <Ellipse center="-0.48 -0.4" rx="0.1" ry="0.18" rotate="-28" fill="podDeep" opacity="0.55" />
+        <Ellipse center="-0.44 -0.38" rx="0.035" ry="0.16" rotate="-28" fill="podDeep" />
+        <Circle center="-0.54 -0.28" r="0.05" fill="seed" />
+        <Circle center="-0.46 -0.44" r="0.048" fill="seed" />
+        <Circle center="-0.58 -0.48" r="0.042" fill="seedDeep" />
+        <Circle center="-0.4 -0.36" r="0.075" fill="limb" />
+        <Ellipse center="-0.58 -0.3" rx="0.045" ry="0.09" rotate="-28" fill="hi" opacity="0.28" />
+      </Group>
+      <Group id="arm-right">
+        <Ellipse center="0.34 -0.08" rx="0.085" ry="0.14" rotate="40" fill="limb" />
+        <Circle center="0.46 0.04" r="0.078" fill="limb" />
+      </Group>
+      <Group id="face">
+        <Ellipse center="-0.08 0.06" rx="0.052" ry="0.068" fill="face" />
+        <Ellipse center="0.14 0.07" rx="0.055" ry="0.07" fill="face" />
+        <Circle center="-0.06 0.09" r="0.018" fill="hi" />
+        <Circle center="0.16 0.1" r="0.02" fill="hi" />
+        <Ellipse center="0.04 -0.04" rx="0.032" ry="0.026" fill="face" />
+        <Ellipse center="-0.18 -0.04" rx="0.05" ry="0.028" fill="blush" opacity="0.5" />
+        <Ellipse center="0.24 -0.03" rx="0.05" ry="0.028" fill="blush" opacity="0.5" />
+      </Group>
+    </Group>
+    <Group id="vane">
+      <Rect center="0.62 -0.3" width="0.038" height="0.7" rx="0.019" fill="vane" />
+      <Circle center="0.62 0.1" r="0.05" fill="vaneAccent" />
+      <Polygon points="0.28 0.1, 0.54 0.18, 0.54 0.02" fill="vane" />
+      <Polygon points="0.7 0.1, 0.86 0.2, 0.82 0.1, 0.86 0" fill="vaneAccent" />
+      <Rect center="0.608 -0.18" width="0.012" height="0.32" rx="0.006" fill="hi" opacity="0.3" />
+      <Circle center="0.62 0.1" r="0.018" fill="hi" opacity="0.55" />
+    </Group>
+  </Root>
+</Document>

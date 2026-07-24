@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "familyId": "digital-nostalgia",
+  "registerId": "synthwave",
+  "registerVersion": "1.0.0",
+  "selectionSource": "register",
+  "axes": {
+    "representation": "stylized",
+    "depth": "volumetric",
+    "materiality": "clean",
+    "detail": "editorial",
+    "lighting": "dramatic",
+    "texture": "clean"
+  },
+  "shortlist": [
+    {
+      "familyId": "digital-nostalgia",
+      "registerId": "synthwave",
+      "score": 17.5,
+      "evidence": [
+        "family-intent",
+        "register-intent",
+        "role:editorial-illustration"
+      ]
+    },
+    {
+      "familyId": "digital-nostalgia",
+      "registerId": "pixel-art",
+      "score": 5.5,
+      "evidence": [
+        "family-intent",
+        "role:editorial-illustration"
+      ]
+    }
+  ]
+}

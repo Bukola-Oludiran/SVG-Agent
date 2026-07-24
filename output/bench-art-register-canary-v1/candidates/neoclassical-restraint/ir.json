@@ -1,0 +1,955 @@
+{
+  "size": 512,
+  "background": {
+    "kind": "hex",
+    "value": "#e8e2d6"
+  },
+  "palette": {
+    "stone": {
+      "kind": "hex",
+      "value": "#cfc6b4"
+    },
+    "stoneDeep": {
+      "kind": "hex",
+      "value": "#9a917e"
+    },
+    "stoneLite": {
+      "kind": "hex",
+      "value": "#e4ddd0"
+    },
+    "ink": {
+      "kind": "hex",
+      "value": "#2c2820"
+    },
+    "bronze": {
+      "kind": "hex",
+      "value": "#8a7355"
+    },
+    "bronzeLite": {
+      "kind": "hex",
+      "value": "#b89a72"
+    },
+    "field": {
+      "kind": "hex",
+      "value": "#f0ebe0"
+    },
+    "accent": {
+      "kind": "hex",
+      "value": "#5c5346"
+    }
+  },
+  "rasterAssets": [],
+  "root": {
+    "kind": "group",
+    "children": [
+      {
+        "id": "tablet",
+        "material": "matte-plastic",
+        "elevation": 0,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "stone"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": 0
+            },
+            "width": 1.7,
+            "height": 1.7,
+            "rx": 0.02
+          }
+        ]
+      },
+      {
+        "id": "outer-moulding",
+        "material": "matte-plastic",
+        "elevation": 0.015,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "stoneLite"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": 0
+            },
+            "width": 1.56,
+            "height": 1.56,
+            "rx": 0.012
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "stoneDeep"
+              },
+              "strokeWidth": 0.009
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": 0
+            },
+            "width": 1.46,
+            "height": 1.46,
+            "rx": 0.006
+          }
+        ]
+      },
+      {
+        "id": "recessed-field",
+        "material": "matte-paper",
+        "elevation": 0.01,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "field"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": -0.05
+            },
+            "width": 1.14,
+            "height": 1.08,
+            "rx": 0.006
+          }
+        ]
+      },
+      {
+        "id": "classical-frame",
+        "material": "matte-plastic",
+        "elevation": 0.05,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "stone"
+              }
+            },
+            "kind": "polygon",
+            "points": [
+              {
+                "x": -0.6,
+                "y": 0.46
+              },
+              {
+                "x": 0,
+                "y": 0.76
+              },
+              {
+                "x": 0.6,
+                "y": 0.46
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "stoneLite"
+              }
+            },
+            "kind": "polygon",
+            "points": [
+              {
+                "x": -0.48,
+                "y": 0.48
+              },
+              {
+                "x": 0,
+                "y": 0.7
+              },
+              {
+                "x": 0.48,
+                "y": 0.48
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "stoneDeep"
+              },
+              "strokeWidth": 0.013
+            },
+            "kind": "polyline",
+            "points": [
+              {
+                "x": -0.6,
+                "y": 0.46
+              },
+              {
+                "x": 0,
+                "y": 0.76
+              },
+              {
+                "x": 0.6,
+                "y": 0.46
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "bronze"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0,
+              "y": 0.58
+            },
+            "r": 0.034
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "bronzeLite"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0,
+              "y": 0.58
+            },
+            "r": 0.014
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "stoneDeep"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": 0.42
+            },
+            "width": 1.16,
+            "height": 0.055
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "bronze"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": 0.42
+            },
+            "width": 0.06,
+            "height": 0.06
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "stone"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.54,
+              "y": -0.04
+            },
+            "width": 0.07,
+            "height": 0.88
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "stoneDeep"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.54,
+              "y": 0.38
+            },
+            "width": 0.1,
+            "height": 0.032
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "stoneDeep"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.54,
+              "y": -0.5
+            },
+            "width": 0.1,
+            "height": 0.032
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "stone"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.54,
+              "y": -0.04
+            },
+            "width": 0.07,
+            "height": 0.88
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "stoneDeep"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.54,
+              "y": 0.38
+            },
+            "width": 0.1,
+            "height": 0.032
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "stoneDeep"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.54,
+              "y": -0.5
+            },
+            "width": 0.1,
+            "height": 0.032
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "stoneDeep"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": -0.54
+            },
+            "width": 1.16,
+            "height": 0.05
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "stone"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": -0.6
+            },
+            "width": 1.24,
+            "height": 0.032
+          }
+        ]
+      },
+      {
+        "id": "acroteria",
+        "material": "matte-plastic",
+        "elevation": 0.06,
+        "kind": "group",
+        "children": [
+          {
+            "kind": "symmetry",
+            "symmetry": {
+              "op": "mirror",
+              "axis": "vertical"
+            },
+            "child": {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "bronze"
+                }
+              },
+              "kind": "circle",
+              "center": {
+                "x": -0.56,
+                "y": 0.46
+              },
+              "r": 0.024
+            }
+          }
+        ]
+      },
+      {
+        "id": "station-assembly",
+        "material": "matte-plastic",
+        "elevation": 0.09,
+        "kind": "group",
+        "children": [
+          {
+            "id": "vane",
+            "material": "brushed-metal",
+            "elevation": 0.14,
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "bronze"
+                  }
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0.01,
+                  "y": 0.3
+                },
+                "width": 0.3,
+                "height": 0.02,
+                "rx": 0.005
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "bronzeLite"
+                  }
+                },
+                "kind": "polygon",
+                "points": [
+                  {
+                    "x": 0.16,
+                    "y": 0.3
+                  },
+                  {
+                    "x": 0.3,
+                    "y": 0.37
+                  },
+                  {
+                    "x": 0.3,
+                    "y": 0.23
+                  }
+                ]
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "bronze"
+                  }
+                },
+                "kind": "polygon",
+                "points": [
+                  {
+                    "x": -0.14,
+                    "y": 0.3
+                  },
+                  {
+                    "x": -0.26,
+                    "y": 0.38
+                  },
+                  {
+                    "x": -0.2,
+                    "y": 0.3
+                  },
+                  {
+                    "x": -0.26,
+                    "y": 0.22
+                  }
+                ]
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0,
+                  "y": 0.3
+                },
+                "r": 0.03
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "bronzeLite"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0,
+                  "y": 0.3
+                },
+                "r": 0.012
+              }
+            ]
+          },
+          {
+            "id": "mast",
+            "material": "brushed-metal",
+            "elevation": 0.11,
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "bronzeLite"
+                  }
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0,
+                  "y": 0.2
+                },
+                "width": 0.024,
+                "height": 0.12
+              }
+            ]
+          },
+          {
+            "id": "station-body",
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "accent"
+                  }
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0,
+                  "y": -0.06
+                },
+                "width": 0.3,
+                "height": 0.42,
+                "rx": 0.04
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  }
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0,
+                  "y": 0.16
+                },
+                "width": 0.36,
+                "height": 0.06,
+                "rx": 0.015
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  }
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0,
+                  "y": -0.3
+                },
+                "width": 0.4,
+                "height": 0.08,
+                "rx": 0.018
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "stoneLite"
+                  }
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0,
+                  "y": -0.04
+                },
+                "width": 0.17,
+                "height": 0.15,
+                "rx": 0.016
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "field"
+                  }
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0,
+                  "y": -0.04
+                },
+                "width": 0.115,
+                "height": 0.095,
+                "rx": 0.01
+              }
+            ]
+          },
+          {
+            "id": "seed-pod",
+            "material": "matte-plastic",
+            "elevation": 0.12,
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "bronzeLite"
+                  }
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": 0,
+                  "y": -0.04
+                },
+                "rx": 0.07,
+                "ry": 0.105
+              },
+              {
+                "paint": {
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "bronze"
+                  },
+                  "strokeWidth": 0.008
+                },
+                "kind": "line",
+                "a": {
+                  "x": 0,
+                  "y": -0.13
+                },
+                "b": {
+                  "x": 0,
+                  "y": 0.05
+                }
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0,
+                  "y": 0.01
+                },
+                "r": 0.016
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": -0.026,
+                  "y": -0.07
+                },
+                "r": 0.013
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0.026,
+                  "y": -0.07
+                },
+                "r": 0.013
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "markers",
+        "material": "matte-plastic",
+        "elevation": 0.08,
+        "kind": "group",
+        "children": [
+          {
+            "id": "marker-seed",
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "stoneLite"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "stoneDeep"
+                  },
+                  "strokeWidth": 0.008
+                },
+                "kind": "circle",
+                "center": {
+                  "x": -0.28,
+                  "y": -0.42
+                },
+                "r": 0.062
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "bronze"
+                  }
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": -0.28,
+                  "y": -0.42
+                },
+                "rx": 0.022,
+                "ry": 0.034
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "bronzeLite"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": -0.28,
+                  "y": -0.405
+                },
+                "r": 0.006
+              }
+            ]
+          },
+          {
+            "id": "marker-weather",
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "stoneLite"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "stoneDeep"
+                  },
+                  "strokeWidth": 0.008
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0,
+                  "y": -0.42
+                },
+                "r": 0.062
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "bronzeLite"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0,
+                  "y": -0.42
+                },
+                "r": 0.024
+              },
+              {
+                "kind": "symmetry",
+                "symmetry": {
+                  "op": "radial",
+                  "count": 4,
+                  "around": {
+                    "x": 0,
+                    "y": -0.42
+                  }
+                },
+                "child": {
+                  "paint": {
+                    "fill": {
+                      "kind": "ref",
+                      "ref": "bronze"
+                    }
+                  },
+                  "kind": "rect",
+                  "center": {
+                    "x": 0,
+                    "y": -0.35
+                  },
+                  "width": 0.009,
+                  "height": 0.022
+                }
+              }
+            ]
+          },
+          {
+            "id": "marker-route",
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "stoneLite"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "stoneDeep"
+                  },
+                  "strokeWidth": 0.008
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0.28,
+                  "y": -0.42
+                },
+                "r": 0.062
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "none"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "bronze"
+                  },
+                  "strokeWidth": 0.012
+                },
+                "kind": "path",
+                "commands": [
+                  {
+                    "op": "M",
+                    "to": {
+                      "x": 0.225,
+                      "y": -0.44
+                    }
+                  },
+                  {
+                    "op": "Q",
+                    "c": {
+                      "x": 0.28,
+                      "y": -0.33
+                    },
+                    "to": {
+                      "x": 0.335,
+                      "y": -0.44
+                    }
+                  }
+                ]
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "none"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "bronzeLite"
+                  },
+                  "strokeWidth": 0.009
+                },
+                "kind": "path",
+                "commands": [
+                  {
+                    "op": "M",
+                    "to": {
+                      "x": 0.24,
+                      "y": -0.455
+                    }
+                  },
+                  {
+                    "op": "Q",
+                    "c": {
+                      "x": 0.28,
+                      "y": -0.36
+                    },
+                    "to": {
+                      "x": 0.32,
+                      "y": -0.455
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "globalLight": {
+    "angleDeg": 105,
+    "intensity": 0.85,
+    "elevation": 58
+  },
+  "imperfection": {
+    "seed": 11
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-9747ece8d53536d57d8031ad3b70d218",
+  "planSha256": "f27f299b6a6a350b3402af2192d52e8455c604b8b72d60446c9a37b080215190",
+  "blindReportSha256": "aaf718a614245cc54fd8eaec3c7c5a56ce962e7e8557d454cc648ac55a47b4bb",
+  "canonicalPlanSha256": "aad1e4d17c5d4ec4173f8dd3b204018d01a073637126a498686370d2b1b91326",
+  "canonicalBlindReportSha256": "5edc876f93097fc9ebe5272badd81f59f9614b7b8c3fd47af01e9958e7e6ae81",
+  "elementChecks": [
+    {
+      "id": "station",
+      "recognized": true,
+      "confidence": 0.95,
+      "evidence": "The report independently identifies a rectangular monitoring machine with indicators, a gauge-like panel, legs, and a mast."
+    },
+    {
+      "id": "vane",
+      "recognized": false,
+      "confidence": 0.45,
+      "evidence": "A clear double-ended arrow is seen on the mast, but the report explicitly says its function is not evident and does not identify it as a wind vane."
+    },
+    {
+      "id": "courier",
+      "recognized": true,
+      "confidence": 0.97,
+      "evidence": "The primary subject is identified as a walking human figure moving toward the machine."
+    },
+    {
+      "id": "seed-pod",
+      "recognized": false,
+      "confidence": 0.38,
+      "evidence": "The carried oval is primarily described as fish-like or capsule-like; seed pod is listed only as one of several ambiguous possibilities."
+    },
+    {
+      "id": "route",
+      "recognized": true,
+      "confidence": 0.82,
+      "evidence": "The report describes a sweeping ground line and intervening flags as a route leading toward the stationary machine."
+    },
+    {
+      "id": "markers",
+      "recognized": true,
+      "confidence": 0.98,
+      "evidence": "Three small triangular flags planted along the same ground line are explicitly identified."
+    }
+  ],
+  "relationshipChecks": [
+    {
+      "id": "courier-holds-pod",
+      "visible": true,
+      "confidence": 0.86,
+      "evidence": "A continuous line runs from the figure's hand area to a ring on the carried oval, read as holding or pulling."
+    },
+    {
+      "id": "courier-follows-route",
+      "visible": true,
+      "confidence": 0.76,
+      "evidence": "The walking figure is oriented along the sweeping ground line and the sequence of flags toward the machine."
+    },
+    {
+      "id": "markers-measure-route",
+      "visible": true,
+      "confidence": 0.78,
+      "evidence": "All three flag poles terminate on the same route-like baseline at successive positions, clearly associating them with that path."
+    },
+    {
+      "id": "vane-attached-station",
+      "visible": true,
+      "confidence": 0.97,
+      "evidence": "The report sees a straight vertical mast continuously connecting the double-ended arrow hub to the machine roof."
+    },
+    {
+      "id": "route-to-station",
+      "visible": true,
+      "confidence": 0.78,
+      "evidence": "The report states that the sweeping line and flags lead toward the machine, although lower-right line collisions weaken the exact termination."
+    },
+    {
+      "id": "courier-faces-station",
+      "visible": true,
+      "confidence": 0.9,
+      "evidence": "The figure faces and walks right toward the machine, with the carried object projected in the same direction."
+    }
+  ],
+  "focalMatched": true,
+  "focalConfidence": 0.84,
+  "conceptMatched": true,
+  "conceptConfidence": 0.71,
+  "notes": "The blind report recovers the figure-led delivery scene, marked route, destination instrument, and mounted top device. The main semantic losses are object identity: the payload reads more strongly as a fish or capsule than a seed pod, and the mounted arrow does not independently communicate wind sensing. Dense tangencies at the hand and lower-right baseline reduce local clarity without erasing the overall arrival narrative."
+}

@@ -1,0 +1,1102 @@
+{
+  "schemaVersion": 1,
+  "canaryId": "bench-art-composition-canary-v1",
+  "status": "composition-canary-incomplete",
+  "externalApiCalls": 0,
+  "planned": 8,
+  "received": 8,
+  "accepted": 7,
+  "missing": [],
+  "candidates": [
+    {
+      "cellId": "bench-art-composition-canary-v1--rubber-hose",
+      "familyId": "character-cartoon",
+      "registerId": "rubber-hose",
+      "accepted": true,
+      "findings": [],
+      "semantic": {
+        "acceptable": true,
+        "planSha256": "2699fee3ad2900c0c076221f5f757f0d73f92b7381616903b23e401d0a517baa",
+        "missingElementIds": [],
+        "missingRelationshipIds": [],
+        "mechanical": {
+          "coverage": 0.9947509765625,
+          "centroid": {
+            "x": 0.000006710946128359308,
+            "y": 0.0013143867345686588
+          },
+          "balanceOffset": 0.0013144038667045983,
+          "leftRight": 0.00012271444348999877,
+          "topBottom": 0.003804147748189962,
+          "weightTiers": 10,
+          "elementCount": 64,
+          "balanced": true,
+          "hasWeightHierarchy": true,
+          "notes": [
+            "the mark is very heavy (fills >60% of the frame) — give it breathing room"
+          ]
+        },
+        "findings": []
+      },
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "bench-art-composition-canary-v1--rubber-hose",
+        "familyId": "character-cartoon",
+        "registerId": "rubber-hose",
+        "accepted": true,
+        "svg": {
+          "sha256": "402812d5e52979eee9955b8a32d08b3bbd4dcfb435d3a5a157e139716b6ca387",
+          "bytes": 5991,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 68,
+          "paths": 11,
+          "groups": 7,
+          "filters": 0,
+          "gradients": 0,
+          "liveText": 0
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 8820,
+            "sha256": "5743336ce565418b41ce99d19b948efeab0085d95534a1f9c50c12487b2eb7c8",
+            "repeatSha256": "5743336ce565418b41ce99d19b948efeab0085d95534a1f9c50c12487b2eb7c8",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 16876,
+            "sha256": "6d37dec32ef0d418022c1d128474b8ec6790088c3bd6582432993deddba251b9",
+            "repeatSha256": "6d37dec32ef0d418022c1d128474b8ec6790088c3bd6582432993deddba251b9",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 34024,
+            "sha256": "b5206eec5a7195ab4d3f838afa8afd1a10413c24462a1154ad88bf34ff8a5a84",
+            "repeatSha256": "b5206eec5a7195ab4d3f838afa8afd1a10413c24462a1154ad88bf34ff8a5a84",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 8820,
+            "sha256": "5743336ce565418b41ce99d19b948efeab0085d95534a1f9c50c12487b2eb7c8",
+            "repeatSha256": "5743336ce565418b41ce99d19b948efeab0085d95534a1f9c50c12487b2eb7c8",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 38344,
+            "sha256": "5d31dd0181554f6abb5a61bab2143dd2ac66b9f93eeb5beabc8219858eb2ca4d",
+            "repeatSha256": "5d31dd0181554f6abb5a61bab2143dd2ac66b9f93eeb5beabc8219858eb2ca4d",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 59213,
+            "sha256": "499477fb481f9d2820ce5c5668d8e92bfbe1d33c031d43383307b2db32b405fa",
+            "repeatSha256": "499477fb481f9d2820ce5c5668d8e92bfbe1d33c031d43383307b2db32b405fa",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 36518,
+            "sha256": "d74bce24db9596d3ff4ddc3e188074f4d404a74a4d376e3119411f9b26c81f79",
+            "repeatSha256": "d74bce24db9596d3ff4ddc3e188074f4d404a74a4d376e3119411f9b26c81f79",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": []
+      },
+      "run": {
+        "authored": 2,
+        "rendered": 2,
+        "compositionInspections": 2,
+        "compositionApproved": true,
+        "finalized": true
+      }
+    },
+    {
+      "cellId": "bench-art-composition-canary-v1--monoline",
+      "familyId": "printmaking-ink",
+      "registerId": "monoline",
+      "accepted": true,
+      "findings": [],
+      "semantic": {
+        "acceptable": true,
+        "planSha256": "f27f299b6a6a350b3402af2192d52e8455c604b8b72d60446c9a37b080215190",
+        "missingElementIds": [],
+        "missingRelationshipIds": [],
+        "mechanical": {
+          "coverage": 0.09625244140625,
+          "centroid": {
+            "x": 0.03501010621433101,
+            "y": -0.042371789790741916
+          },
+          "balanceOffset": 0.05496431667190597,
+          "leftRight": 0.06404565630944832,
+          "topBottom": 0.17564996829422955,
+          "weightTiers": 1,
+          "elementCount": 23,
+          "balanced": true,
+          "hasWeightHierarchy": false,
+          "notes": [
+            "one stroke weight across 23 elements — add a weight hierarchy (heavier frame, lighter detail)"
+          ]
+        },
+        "findings": []
+      },
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "bench-art-composition-canary-v1--monoline",
+        "familyId": "printmaking-ink",
+        "registerId": "monoline",
+        "accepted": true,
+        "svg": {
+          "sha256": "0aec5e1b6722b3293e8c7a653662a045b2856c8c3640253f9a6a237cd68ab6f5",
+          "bytes": 1692,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 30,
+          "paths": 15,
+          "groups": 9,
+          "filters": 0,
+          "gradients": 0,
+          "liveText": 0
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 3230,
+            "sha256": "e24aadb4931ce116d2af60f2da1cc17dca62a549f865c71628ed7f0c1c9f1323",
+            "repeatSha256": "e24aadb4931ce116d2af60f2da1cc17dca62a549f865c71628ed7f0c1c9f1323",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 6736,
+            "sha256": "ad3ae96abf0fc274db6fbfcf55f16fc92757c37d4b3ad30dd9c1816825c2570d",
+            "repeatSha256": "ad3ae96abf0fc274db6fbfcf55f16fc92757c37d4b3ad30dd9c1816825c2570d",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 14488,
+            "sha256": "f1b1ae9ef3355efcaf890cd7f7d733bdf825eafc1bfe711193ee8f661ea4fdae",
+            "repeatSha256": "f1b1ae9ef3355efcaf890cd7f7d733bdf825eafc1bfe711193ee8f661ea4fdae",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 3230,
+            "sha256": "e24aadb4931ce116d2af60f2da1cc17dca62a549f865c71628ed7f0c1c9f1323",
+            "repeatSha256": "e24aadb4931ce116d2af60f2da1cc17dca62a549f865c71628ed7f0c1c9f1323",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 16959,
+            "sha256": "103b40f243a1147a6491a2be376c4e1863f6f8cceacc53969f696e17c0b6e8f4",
+            "repeatSha256": "103b40f243a1147a6491a2be376c4e1863f6f8cceacc53969f696e17c0b6e8f4",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 27139,
+            "sha256": "ee2518e7a0d966260f3bde074e1f9f96ea7a6e650a977319681aad689d9e3313",
+            "repeatSha256": "ee2518e7a0d966260f3bde074e1f9f96ea7a6e650a977319681aad689d9e3313",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 13026,
+            "sha256": "1af02465a340c55f5ecc8d6808bfd36774c438a5685bf53e5620c355ac10349f",
+            "repeatSha256": "1af02465a340c55f5ecc8d6808bfd36774c438a5685bf53e5620c355ac10349f",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": []
+      },
+      "run": {
+        "authored": 3,
+        "rendered": 2,
+        "compositionInspections": 2,
+        "compositionApproved": true,
+        "finalized": true
+      }
+    },
+    {
+      "cellId": "bench-art-composition-canary-v1--blueprint",
+      "familyId": "technical-information",
+      "registerId": "blueprint",
+      "accepted": true,
+      "findings": [],
+      "semantic": {
+        "acceptable": true,
+        "planSha256": "a7e24f470d4daebfb1210c2758f262753ec16032cb22a779570471a7a2309a97",
+        "missingElementIds": [],
+        "missingRelationshipIds": [],
+        "mechanical": {
+          "coverage": 0.25238037109375,
+          "centroid": {
+            "x": 0.029691278718258766,
+            "y": -0.06072589177750907
+          },
+          "balanceOffset": 0.06759590197711005,
+          "leftRight": 0.07037484885126966,
+          "topBottom": 0.1158403869407497,
+          "weightTiers": 10,
+          "elementCount": 145,
+          "balanced": true,
+          "hasWeightHierarchy": true,
+          "notes": []
+        },
+        "findings": []
+      },
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "bench-art-composition-canary-v1--blueprint",
+        "familyId": "technical-information",
+        "registerId": "blueprint",
+        "accepted": true,
+        "svg": {
+          "sha256": "ee787c95836c6e9a04a2a8b6d7f51943fa0f292859535c382e3be81721fb1116",
+          "bytes": 10906,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 105,
+          "paths": 47,
+          "groups": 9,
+          "filters": 0,
+          "gradients": 0,
+          "liveText": 28
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 8623,
+            "sha256": "3e7d1524b85e252ff591cd4ea969db6dd6ff02584a36ad44d62a736d62ae8f6f",
+            "repeatSha256": "3e7d1524b85e252ff591cd4ea969db6dd6ff02584a36ad44d62a736d62ae8f6f",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 17068,
+            "sha256": "f0d83d987922a92e13edc589578e5c9a502a0a4309008baae20d56ab6524b0e7",
+            "repeatSha256": "f0d83d987922a92e13edc589578e5c9a502a0a4309008baae20d56ab6524b0e7",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 35676,
+            "sha256": "c8d480160700de73780bf960a7300d2927fe6a08786f078ee724355af91b090d",
+            "repeatSha256": "c8d480160700de73780bf960a7300d2927fe6a08786f078ee724355af91b090d",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 8623,
+            "sha256": "3e7d1524b85e252ff591cd4ea969db6dd6ff02584a36ad44d62a736d62ae8f6f",
+            "repeatSha256": "3e7d1524b85e252ff591cd4ea969db6dd6ff02584a36ad44d62a736d62ae8f6f",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 26266,
+            "sha256": "9ef564e74318f29fd11af0c5dc508a18fdf0ed5c5c6142974882ad57a6303b10",
+            "repeatSha256": "9ef564e74318f29fd11af0c5dc508a18fdf0ed5c5c6142974882ad57a6303b10",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 41594,
+            "sha256": "fff97d21ff2ba0e42f64b9838a4058886a14e38de2e4ba67e1cc69e7251f0007",
+            "repeatSha256": "fff97d21ff2ba0e42f64b9838a4058886a14e38de2e4ba67e1cc69e7251f0007",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 29800,
+            "sha256": "d6d04c33fb98c67ab742c34511e3d5937c6e5e2df61a8ca9ebec1ed85413e4ea",
+            "repeatSha256": "d6d04c33fb98c67ab742c34511e3d5937c6e5e2df61a8ca9ebec1ed85413e4ea",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": [
+          {
+            "severity": "warning",
+            "code": "live-text",
+            "message": "28 live text nodes require the vendored-font raster policy."
+          }
+        ]
+      },
+      "run": {
+        "authored": 3,
+        "rendered": 3,
+        "compositionInspections": 3,
+        "compositionApproved": true,
+        "finalized": true
+      }
+    },
+    {
+      "cellId": "bench-art-composition-canary-v1--steampunk",
+      "familyId": "mechanical-retrofuture",
+      "registerId": "steampunk",
+      "accepted": true,
+      "findings": [],
+      "semantic": {
+        "acceptable": true,
+        "planSha256": "c87804882e80ff2fa1487d630a8754fe8520a9c40923e38e316d3d2b9d162857",
+        "missingElementIds": [],
+        "missingRelationshipIds": [],
+        "mechanical": {
+          "coverage": 0.40478515625,
+          "centroid": {
+            "x": 0.006853607509047044,
+            "y": -0.1003750753920386
+          },
+          "balanceOffset": 0.10060878538102673,
+          "leftRight": 0.010554885404101327,
+          "topBottom": 0.11972255729794934,
+          "weightTiers": 10,
+          "elementCount": 116,
+          "balanced": true,
+          "hasWeightHierarchy": true,
+          "notes": []
+        },
+        "findings": []
+      },
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "bench-art-composition-canary-v1--steampunk",
+        "familyId": "mechanical-retrofuture",
+        "registerId": "steampunk",
+        "accepted": true,
+        "svg": {
+          "sha256": "7554459dfb0fcef1f913d375ab3f6d6d26a4d45e8ced56876025ac40be9df1be",
+          "bytes": 41793,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 541,
+          "paths": 282,
+          "groups": 33,
+          "filters": 24,
+          "gradients": 2,
+          "liveText": 0
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 12160,
+            "sha256": "7af16bb6f3eaa169101116f7ed8954dd1e5df147a8268a57f25538c446aa3a3d",
+            "repeatSha256": "7af16bb6f3eaa169101116f7ed8954dd1e5df147a8268a57f25538c446aa3a3d",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 35754,
+            "sha256": "202716502241999fbd2405051004a41b78ae53dd77a835f84f3945bd5a9cfce7",
+            "repeatSha256": "202716502241999fbd2405051004a41b78ae53dd77a835f84f3945bd5a9cfce7",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 97611,
+            "sha256": "644d1d25922b2476c0434f8c9cd526000d9bcba46c0adfe241cdc2cbfd775eb7",
+            "repeatSha256": "644d1d25922b2476c0434f8c9cd526000d9bcba46c0adfe241cdc2cbfd775eb7",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 12160,
+            "sha256": "7af16bb6f3eaa169101116f7ed8954dd1e5df147a8268a57f25538c446aa3a3d",
+            "repeatSha256": "7af16bb6f3eaa169101116f7ed8954dd1e5df147a8268a57f25538c446aa3a3d",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 98728,
+            "sha256": "040ce82d25fae9efa8fdebd36a4c83a17b689d000375504b8416bc287be5960b",
+            "repeatSha256": "040ce82d25fae9efa8fdebd36a4c83a17b689d000375504b8416bc287be5960b",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 174546,
+            "sha256": "c72ab72f9596e4ee76cec3960eb900f11b637799315f1e0dba54d615a1593334",
+            "repeatSha256": "c72ab72f9596e4ee76cec3960eb900f11b637799315f1e0dba54d615a1593334",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 111982,
+            "sha256": "b72cb5ec0f09faefb1b3dfbea550a30d09fb6cb298ce50252d5de1d6ac6f008b",
+            "repeatSha256": "b72cb5ec0f09faefb1b3dfbea550a30d09fb6cb298ce50252d5de1d6ac6f008b",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": []
+      },
+      "run": {
+        "authored": 3,
+        "rendered": 2,
+        "compositionInspections": 2,
+        "compositionApproved": true,
+        "finalized": true
+      }
+    },
+    {
+      "cellId": "bench-art-composition-canary-v1--baroque-drama",
+      "familyId": "historical-ornament",
+      "registerId": "baroque-drama",
+      "accepted": true,
+      "findings": [],
+      "semantic": {
+        "acceptable": true,
+        "planSha256": "083991bd41cd5635cfc1b53d250709ec572e015020577491ea407fe14753c8ce",
+        "missingElementIds": [],
+        "missingRelationshipIds": [],
+        "mechanical": {
+          "coverage": 0.64251708984375,
+          "centroid": {
+            "x": -0.04768912676926,
+            "y": 0.1493458784554004
+          },
+          "balanceOffset": 0.15677513904835097,
+          "leftRight": 0.03125296855704379,
+          "topBottom": 0.21155124916880402,
+          "weightTiers": 7,
+          "elementCount": 89,
+          "balanced": true,
+          "hasWeightHierarchy": true,
+          "notes": [
+            "the mark is very heavy (fills >60% of the frame) — give it breathing room"
+          ]
+        },
+        "findings": []
+      },
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "bench-art-composition-canary-v1--baroque-drama",
+        "familyId": "historical-ornament",
+        "registerId": "baroque-drama",
+        "accepted": true,
+        "svg": {
+          "sha256": "9b6735c66cd1dc618d7f845886f9036d2a716d3dffe4d674f38a0350e07ec91d",
+          "bytes": 43351,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 579,
+          "paths": 245,
+          "groups": 48,
+          "filters": 39,
+          "gradients": 4,
+          "liveText": 0
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 14254,
+            "sha256": "ad2f98d239a989c95f841e5ecdf2716eacefe6d4eb5e4df4972ad05cb30a9779",
+            "repeatSha256": "ad2f98d239a989c95f841e5ecdf2716eacefe6d4eb5e4df4972ad05cb30a9779",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 42550,
+            "sha256": "07400c92b4acfffc1eb02dad61daffb8baca25d1d6acc17116c3950cbd74da78",
+            "repeatSha256": "07400c92b4acfffc1eb02dad61daffb8baca25d1d6acc17116c3950cbd74da78",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 118250,
+            "sha256": "fd9de9bcd268281e2b6a11438bdbd54acaa0583ff55b55499803e390277828ce",
+            "repeatSha256": "fd9de9bcd268281e2b6a11438bdbd54acaa0583ff55b55499803e390277828ce",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 14254,
+            "sha256": "ad2f98d239a989c95f841e5ecdf2716eacefe6d4eb5e4df4972ad05cb30a9779",
+            "repeatSha256": "ad2f98d239a989c95f841e5ecdf2716eacefe6d4eb5e4df4972ad05cb30a9779",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 110171,
+            "sha256": "6ab51e610d737baadd34c61b9904e1d1baf045f012fd81b37026e52aa9e544a4",
+            "repeatSha256": "6ab51e610d737baadd34c61b9904e1d1baf045f012fd81b37026e52aa9e544a4",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 192867,
+            "sha256": "2d3168bac7ca344c13bce488ad3912daa0a6b0f3ff549f9a3e759426376ff5a6",
+            "repeatSha256": "2d3168bac7ca344c13bce488ad3912daa0a6b0f3ff549f9a3e759426376ff5a6",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 120528,
+            "sha256": "29ec079d4020cb5b3f246d2191de0fc113e329924a29a172917fcc78b4f05360",
+            "repeatSha256": "29ec079d4020cb5b3f246d2191de0fc113e329924a29a172917fcc78b4f05360",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": []
+      },
+      "run": {
+        "authored": 2,
+        "rendered": 3,
+        "compositionInspections": 3,
+        "compositionApproved": true,
+        "finalized": true
+      }
+    },
+    {
+      "cellId": "bench-art-composition-canary-v1--art-nouveau",
+      "familyId": "organic-decorative",
+      "registerId": "art-nouveau",
+      "accepted": true,
+      "findings": [],
+      "semantic": {
+        "acceptable": true,
+        "planSha256": "1543cd266c4b9bbe675df760fa0b0559b3d5d3731fa27fecafd71f2768cb97da",
+        "missingElementIds": [],
+        "missingRelationshipIds": [],
+        "mechanical": {
+          "coverage": 0.40625,
+          "centroid": {
+            "x": -0.009751539963942308,
+            "y": -0.013845590444711538
+          },
+          "balanceOffset": 0.016934961069664477,
+          "leftRight": 0.023737980769230768,
+          "topBottom": 0.014122596153846154,
+          "weightTiers": 14,
+          "elementCount": 69,
+          "balanced": true,
+          "hasWeightHierarchy": true,
+          "notes": []
+        },
+        "findings": []
+      },
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "bench-art-composition-canary-v1--art-nouveau",
+        "familyId": "organic-decorative",
+        "registerId": "art-nouveau",
+        "accepted": true,
+        "svg": {
+          "sha256": "9c9b270e46f405df421bcd71f95593e0fd139136426e10953951e6696ea348e3",
+          "bytes": 5628,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 78,
+          "paths": 40,
+          "groups": 12,
+          "filters": 0,
+          "gradients": 0,
+          "liveText": 0
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 15992,
+            "sha256": "450e2741f182e459fa8abbd8dbdcb348d8c233c55b56f9025b63fb2fb664bf90",
+            "repeatSha256": "450e2741f182e459fa8abbd8dbdcb348d8c233c55b56f9025b63fb2fb664bf90",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 34265,
+            "sha256": "be0caca8815788d30d93630541ec91f59de527f4826455754583f602ecffc478",
+            "repeatSha256": "be0caca8815788d30d93630541ec91f59de527f4826455754583f602ecffc478",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 73922,
+            "sha256": "9f408270ea987d665a5f7a3e8f179ee1adb644810fae99dc39299dfca1d39338",
+            "repeatSha256": "9f408270ea987d665a5f7a3e8f179ee1adb644810fae99dc39299dfca1d39338",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 15992,
+            "sha256": "450e2741f182e459fa8abbd8dbdcb348d8c233c55b56f9025b63fb2fb664bf90",
+            "repeatSha256": "450e2741f182e459fa8abbd8dbdcb348d8c233c55b56f9025b63fb2fb664bf90",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 67240,
+            "sha256": "88d333ee396a22e9630d51a58e2b58a0f134c5ffd31bc05ed4dcedb0124ff1c8",
+            "repeatSha256": "88d333ee396a22e9630d51a58e2b58a0f134c5ffd31bc05ed4dcedb0124ff1c8",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 111323,
+            "sha256": "79eb2ad55cf72cb2002628a9c43003ffc021b5ec3517e4f9d657a89853de6f64",
+            "repeatSha256": "79eb2ad55cf72cb2002628a9c43003ffc021b5ec3517e4f9d657a89853de6f64",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 75477,
+            "sha256": "a714b964e374b7f6a4f6d417bd433caeb0411920eec564b3b145386c9f46c800",
+            "repeatSha256": "a714b964e374b7f6a4f6d417bd433caeb0411920eec564b3b145386c9f46c800",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": []
+      },
+      "run": {
+        "authored": 3,
+        "rendered": 2,
+        "compositionInspections": 2,
+        "compositionApproved": true,
+        "finalized": true
+      }
+    },
+    {
+      "cellId": "bench-art-composition-canary-v1--y2k",
+      "familyId": "digital-nostalgia",
+      "registerId": "y2k",
+      "accepted": false,
+      "findings": [
+        "Run lacks two mutations, renders, or composition inspections."
+      ],
+      "semantic": {
+        "acceptable": true,
+        "planSha256": "58e257eda0c664af64c0fd2e1b81d37c257e611803777d36cc86445c37fb0ad3",
+        "missingElementIds": [],
+        "missingRelationshipIds": [],
+        "mechanical": {
+          "coverage": 0.9354248046875,
+          "centroid": {
+            "x": 0.000181472660837792,
+            "y": -0.05092856909826439
+          },
+          "balanceOffset": 0.05092889241602768,
+          "leftRight": 0.00013049719431032232,
+          "topBottom": 0.0596372177998173,
+          "weightTiers": 10,
+          "elementCount": 90,
+          "balanced": true,
+          "hasWeightHierarchy": true,
+          "notes": [
+            "the mark is very heavy (fills >60% of the frame) — give it breathing room"
+          ]
+        },
+        "findings": []
+      },
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "bench-art-composition-canary-v1--y2k",
+        "familyId": "digital-nostalgia",
+        "registerId": "y2k",
+        "accepted": true,
+        "svg": {
+          "sha256": "8d35c3e50657633418c9fd841f67cd3ddce2d02dab238903163ad4ced7dc6dd0",
+          "bytes": 36222,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 501,
+          "paths": 152,
+          "groups": 46,
+          "filters": 28,
+          "gradients": 14,
+          "liveText": 0
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 24210,
+            "sha256": "93fef38dd003cf7fd4770d761025a6e76283121fcce076069d7c4b359dd404fa",
+            "repeatSha256": "93fef38dd003cf7fd4770d761025a6e76283121fcce076069d7c4b359dd404fa",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 71396,
+            "sha256": "747e64c1e9a4d0b8e146dab523b9dca5452e7fcddc4cd59f2f63f18e4a8aaf64",
+            "repeatSha256": "747e64c1e9a4d0b8e146dab523b9dca5452e7fcddc4cd59f2f63f18e4a8aaf64",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 198007,
+            "sha256": "6581b773cf0fa74dbc739ec896cb99c25c9ff2012f3c4272f88c73ea6b5b8bf0",
+            "repeatSha256": "6581b773cf0fa74dbc739ec896cb99c25c9ff2012f3c4272f88c73ea6b5b8bf0",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 24210,
+            "sha256": "93fef38dd003cf7fd4770d761025a6e76283121fcce076069d7c4b359dd404fa",
+            "repeatSha256": "93fef38dd003cf7fd4770d761025a6e76283121fcce076069d7c4b359dd404fa",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 182463,
+            "sha256": "c4ce2df2fa7260c82743fc6cbff545d65adc22c2bb062fad0e43433db0d968e0",
+            "repeatSha256": "c4ce2df2fa7260c82743fc6cbff545d65adc22c2bb062fad0e43433db0d968e0",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 324593,
+            "sha256": "5d754b5c7648484c081af4e00cf55ff82b43da652e65a14bce2da6f0757b8639",
+            "repeatSha256": "5d754b5c7648484c081af4e00cf55ff82b43da652e65a14bce2da6f0757b8639",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 180797,
+            "sha256": "8266b46029cada4e1e767cf8ced40fc0e2240c61b7df27ba4fe9a54380155345",
+            "repeatSha256": "8266b46029cada4e1e767cf8ced40fc0e2240c61b7df27ba4fe9a54380155345",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": []
+      },
+      "run": {
+        "authored": 3,
+        "rendered": 2,
+        "compositionInspections": 1,
+        "compositionApproved": true,
+        "finalized": true
+      }
+    },
+    {
+      "cellId": "bench-art-composition-canary-v1--surreal-assemblage",
+      "familyId": "collage-counterculture",
+      "registerId": "surreal-assemblage",
+      "accepted": true,
+      "findings": [],
+      "semantic": {
+        "acceptable": true,
+        "planSha256": "9b43b086be1c9ea8d1725e68b2badb882c0c7a90171be780eb98a9fd2ccaed3f",
+        "missingElementIds": [],
+        "missingRelationshipIds": [],
+        "mechanical": {
+          "coverage": 0.49005126953125,
+          "centroid": {
+            "x": -0.0008008080084692988,
+            "y": -0.20604702484742807
+          },
+          "balanceOffset": 0.2060485810238524,
+          "leftRight": 0.0018682276746792876,
+          "topBottom": 0.3598206501432308,
+          "weightTiers": 7,
+          "elementCount": 51,
+          "balanced": true,
+          "hasWeightHierarchy": true,
+          "notes": []
+        },
+        "findings": []
+      },
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "bench-art-composition-canary-v1--surreal-assemblage",
+        "familyId": "collage-counterculture",
+        "registerId": "surreal-assemblage",
+        "accepted": true,
+        "svg": {
+          "sha256": "803805fd046a899fd5d7099f2761e9ea78c1c649eef5020d9b681fb89609bb89",
+          "bytes": 18457,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 237,
+          "paths": 112,
+          "groups": 21,
+          "filters": 12,
+          "gradients": 2,
+          "liveText": 0
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 10733,
+            "sha256": "2707c6354fca7696e6fafcf1bb144c7e3ee9cf8e289311eef8b2c5cebb3ebf34",
+            "repeatSha256": "2707c6354fca7696e6fafcf1bb144c7e3ee9cf8e289311eef8b2c5cebb3ebf34",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 29455,
+            "sha256": "692ec80de14fc8cca88fa43901d7524fd205b676f332b3abd609a565a49678f2",
+            "repeatSha256": "692ec80de14fc8cca88fa43901d7524fd205b676f332b3abd609a565a49678f2",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 76721,
+            "sha256": "e76e383af692e1911a3f833d9b85b117e5eb6d3e876ef93bf391d935fdd4df9a",
+            "repeatSha256": "e76e383af692e1911a3f833d9b85b117e5eb6d3e876ef93bf391d935fdd4df9a",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 10733,
+            "sha256": "2707c6354fca7696e6fafcf1bb144c7e3ee9cf8e289311eef8b2c5cebb3ebf34",
+            "repeatSha256": "2707c6354fca7696e6fafcf1bb144c7e3ee9cf8e289311eef8b2c5cebb3ebf34",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 82180,
+            "sha256": "7c67ecf50805e8334824abf47a74e7d3f70d4696e3d5b6225411888a419a4bbe",
+            "repeatSha256": "7c67ecf50805e8334824abf47a74e7d3f70d4696e3d5b6225411888a419a4bbe",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 143380,
+            "sha256": "aa6b8e4cf8b9f2487ef7013268f6f7a95d3891dbb20180a9c2cab4dd38aed7be",
+            "repeatSha256": "aa6b8e4cf8b9f2487ef7013268f6f7a95d3891dbb20180a9c2cab4dd38aed7be",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 79400,
+            "sha256": "35d969adbbd59ce04eb5bea736e5affb0d68f19aedae33c064d2918b95021df0",
+            "repeatSha256": "35d969adbbd59ce04eb5bea736e5affb0d68f19aedae33c064d2918b95021df0",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": []
+      },
+      "run": {
+        "authored": 2,
+        "rendered": 2,
+        "compositionInspections": 2,
+        "compositionApproved": true,
+        "finalized": true
+      }
+    }
+  ],
+  "authority": "Only cells that pass mechanical, exact semantic binding, and the full two-inspection run contract are credited.",
+  "nextAuthority": "Repair or complete uncredited cells before independent review."
+}

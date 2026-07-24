@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "familyId": "collage-counterculture",
+  "registerId": "scrapbook",
+  "registerVersion": "1.0.0",
+  "selectionSource": "register",
+  "axes": {
+    "representation": "representational",
+    "depth": "layered",
+    "materiality": "tactile",
+    "detail": "editorial",
+    "lighting": "flat",
+    "texture": "collage"
+  },
+  "shortlist": [
+    {
+      "familyId": "collage-counterculture",
+      "registerId": "scrapbook",
+      "score": 17.5,
+      "evidence": [
+        "family-intent",
+        "register-intent",
+        "role:editorial-illustration"
+      ]
+    },
+    {
+      "familyId": "collage-counterculture",
+      "registerId": "anti-design",
+      "score": 5.5,
+      "evidence": [
+        "family-intent",
+        "role:editorial-illustration"
+      ]
+    }
+  ]
+}

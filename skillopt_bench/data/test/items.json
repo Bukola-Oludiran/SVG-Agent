@@ -1,0 +1,10 @@
+[
+  {
+    "id": "surreal-repair-final",
+    "task_type": "object-recognition",
+    "task_description": "Preserve the station while making the split pod independently recognizable.",
+    "blind_report": "output/bench-blind-composition-v1/reports/blind-b0661086bde02bc0.json",
+    "adjudication": "output/bench-blind-composition-v1/adjudications/blind-b0661086bde02bc0.json",
+    "decision": "output/bench-blind-composition-v1/decisions/blind-b0661086bde02bc0-decision.json"
+  }
+]

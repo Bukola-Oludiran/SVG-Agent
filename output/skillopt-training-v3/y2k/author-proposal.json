@@ -1,0 +1,198 @@
+{
+ "schemaVersion": 1,
+ "jobId": "skillopt-r3-y2k",
+ "iteration": 2,
+ "candidateSkillSha256": "313fac91aa7ef7dbe1e4705958de8b9184c21068c38fd701b60386634bcfd5a5",
+ "planSha256": "77e432082ab28583aa9bf43750762a85c6d3deff46a7b80c9c046c47f8ad32b8",
+ "baseDocumentSha256": "1bdbe82be128b3db556e2d12a0b1d91b1e66a59af7208918e09bf158cba315a6",
+ "rationale": "Each defect verified against frame-primary.png and baseDocument coordinates. (1) Vane gap: the blade path (M 0.03,0.5 -> 0.27,0.62 -> 0.15,0.515 -> 0.22,0.39 -> Z) tapers to a near-zero-width point exactly at the ball, so anti-aliasing erases the join and it reads as floating. Inserted a solid fillet triangle into 'vane' that shares the blade's own C-D edge (0.15,0.515)-(0.22,0.39) verbatim and roots at (0,0.48), 0.02 units inside the r=0.045 ball -- a real shared edge plus solid overlap, not proximity. (2) Rim fringing: no red or blue color exists anywhere in the palette, so the 'stray red/dark-blue strokes' the viewer named are channel-split fringing from the chromaticAberration filter 'ca' (dx 0.006), referenced from the 'station' node's paint.filter array. Neutralized at the reference source: setAttr on node 'station', path paint.filter.0, value empty string -- removing the active filter reference without touching any stroke geometry or ids. (3) Seed-pod: the closed capsule contour and two seam lines already exist, but nothing signals contained seeds, so it reads as a leaf. Added three gold ovals inside the existing pod-grad ellipse along the seam (verified inside the rx/ry bounds), giving it seed-vessel identity while leaving the outer silhouette and stems untouched. (4) Bubble: 'bubble-station-glance' center (0.4,-0.05) sits just outside the dome ellipse's true boundary at that y (x=0.386 there), leaving only a hairline sub-pixel overlap -- moved it and its highlight ~0.03-0.04 inward so roughly half the circle now genuinely crosses the dome edge. (5) Cheaply strengthened the preserved tether's ring-joint socket (radius 0.028->0.036, stroke 0.008->0.016) for a clearer grommet read. All committed element ids and relationships are structurally untouched; only additive inserts and numeric setAttr nudges were used.",
+ "operations": [
+  {
+   "op": "setAttr",
+   "id": "station",
+   "path": [
+    "paint",
+    "filter",
+    "0"
+   ],
+   "value": ""
+  },
+  {
+   "op": "insert",
+   "parentId": "vane",
+   "index": 8,
+   "shape": {
+    "id": "vane-blade-root-fillet",
+    "paint": {
+     "fill": {
+      "kind": "url",
+      "id": "vane-grad"
+     },
+     "stroke": {
+      "kind": "ref",
+      "ref": "chrome-dark"
+     },
+     "strokeWidth": 0.012
+    },
+    "kind": "path",
+    "commands": [
+     {
+      "op": "M",
+      "to": {
+       "x": 0.0,
+       "y": 0.48
+      }
+     },
+     {
+      "op": "L",
+      "to": {
+       "x": 0.15,
+       "y": 0.515
+      }
+     },
+     {
+      "op": "L",
+      "to": {
+       "x": 0.22,
+       "y": 0.39
+      }
+     },
+     {
+      "op": "Z"
+     }
+    ]
+   }
+  },
+  {
+   "op": "insert",
+   "parentId": "seed-pod",
+   "shape": {
+    "id": "seed-pod-seed-1",
+    "paint": {
+     "fill": {
+      "kind": "ref",
+      "ref": "gold"
+     },
+     "stroke": {
+      "kind": "ref",
+      "ref": "pod-leaf"
+     },
+     "strokeWidth": 0.006,
+     "opacity": 0.92
+    },
+    "kind": "ellipse",
+    "center": {
+     "x": -0.025,
+     "y": -0.44
+    },
+    "rx": 0.028,
+    "ry": 0.02
+   }
+  },
+  {
+   "op": "insert",
+   "parentId": "seed-pod",
+   "shape": {
+    "id": "seed-pod-seed-2",
+    "paint": {
+     "fill": {
+      "kind": "ref",
+      "ref": "gold"
+     },
+     "stroke": {
+      "kind": "ref",
+      "ref": "pod-leaf"
+     },
+     "strokeWidth": 0.006,
+     "opacity": 0.92
+    },
+    "kind": "ellipse",
+    "center": {
+     "x": 0.02,
+     "y": -0.5
+    },
+    "rx": 0.03,
+    "ry": 0.022
+   }
+  },
+  {
+   "op": "insert",
+   "parentId": "seed-pod",
+   "shape": {
+    "id": "seed-pod-seed-3",
+    "paint": {
+     "fill": {
+      "kind": "ref",
+      "ref": "gold"
+     },
+     "stroke": {
+      "kind": "ref",
+      "ref": "pod-leaf"
+     },
+     "strokeWidth": 0.006,
+     "opacity": 0.92
+    },
+    "kind": "ellipse",
+    "center": {
+     "x": -0.015,
+     "y": -0.57
+    },
+    "rx": 0.026,
+    "ry": 0.019
+   }
+  },
+  {
+   "op": "setAttr",
+   "id": "bubble-station-glance",
+   "path": [
+    "center",
+    "x"
+   ],
+   "value": 0.37
+  },
+  {
+   "op": "setAttr",
+   "id": "bubble-station-glance",
+   "path": [
+    "center",
+    "y"
+   ],
+   "value": -0.06
+  },
+  {
+   "op": "setAttr",
+   "id": "bubble-station-glance-hi",
+   "path": [
+    "center",
+    "x"
+   ],
+   "value": 0.33
+  },
+  {
+   "op": "setAttr",
+   "id": "bubble-station-glance-hi",
+   "path": [
+    "center",
+    "y"
+   ],
+   "value": -0.1
+  },
+  {
+   "op": "setAttr",
+   "id": "route-tether-socket",
+   "path": [
+    "r"
+   ],
+   "value": 0.036
+  },
+  {
+   "op": "setAttr",
+   "id": "route-tether-socket",
+   "path": [
+    "paint",
+    "strokeWidth"
+   ],
+   "value": 0.016
+  }
+ ]
+}

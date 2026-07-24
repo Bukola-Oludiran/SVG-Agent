@@ -1,0 +1,756 @@
+{
+  "schemaVersion": 1,
+  "jobId": "validation-art-nouveau-baseline",
+  "iteration": 1,
+  "candidateSkillSha256": "d4f197e5614b4b7c5946fa24c7787a5cd9d0d9e5dc732fcbac0956f07d314df9",
+  "planSha256": "8e8f696ed012429c1b1067ab1a66ec0e46aa493a35aeee960a687e33f591c7ed",
+  "baseDocumentSha256": "70a98f5da690e2c1562dc10d493ff8c3d1dc3338f74e296e9feb783e4df962c8",
+  "rationale": "Preserve the ornamental botanical construction while making the committed device, living origin, wind mechanism, and measurement path independently legible. Broaden the elongated focal housing slightly and add one high-contrast catalog console so it reads as an instrument rather than a vase or stem. Rebuild the base as a visibly split, sprouting form whose central shoot disappears behind the housing, creating emergence through overlap. Replace the flower-like crown with a mounted four-cup rotor whose shaft overlaps the housing mast. Strengthen the primary curve's continuation into the border, mark leaf offshoot junctions, and make the three-marker route visibly terminate at a control on the focal body. Ornament remains subordinate to the focal silhouette, functional junctions, and bottom-to-top reading path.",
+  "operations": [
+    {
+      "op": "setTransform",
+      "id": "station",
+      "transform": {
+        "scale": {
+          "x": 1.16,
+          "y": 1
+        }
+      }
+    },
+    {
+      "op": "insert",
+      "parentId": "station",
+      "shape": {
+        "kind": "group",
+        "children": [
+          {
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": 0.06
+            },
+            "width": 0.18,
+            "height": 0.27,
+            "rx": 0.045,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "cream"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "gold"
+              },
+              "strokeWidth": 0.014
+            }
+          },
+          {
+            "kind": "ellipse",
+            "center": {
+              "x": 0,
+              "y": 0.13
+            },
+            "rx": 0.055,
+            "ry": 0.035,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "sage"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "olive"
+              },
+              "strokeWidth": 0.008
+            }
+          },
+          {
+            "kind": "circle",
+            "center": {
+              "x": -0.048,
+              "y": 0.025
+            },
+            "r": 0.022,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "blush"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "gold"
+              },
+              "strokeWidth": 0.006
+            }
+          },
+          {
+            "kind": "circle",
+            "center": {
+              "x": 0,
+              "y": 0.025
+            },
+            "r": 0.022,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "leaf"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "gold"
+              },
+              "strokeWidth": 0.006
+            }
+          },
+          {
+            "kind": "circle",
+            "center": {
+              "x": 0.048,
+              "y": 0.025
+            },
+            "r": 0.022,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "copper"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "gold"
+              },
+              "strokeWidth": 0.006
+            }
+          },
+          {
+            "kind": "path",
+            "commands": [
+              {
+                "op": "M",
+                "to": {
+                  "x": -0.055,
+                  "y": -0.055
+                }
+              },
+              {
+                "op": "C",
+                "c1": {
+                  "x": -0.018,
+                  "y": -0.075
+                },
+                "c2": {
+                  "x": 0.018,
+                  "y": -0.035
+                },
+                "to": {
+                  "x": 0.055,
+                  "y": -0.065
+                }
+              }
+            ],
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "olive"
+              },
+              "strokeWidth": 0.01
+            }
+          }
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "id": "germinating-seed",
+      "shape": {
+        "id": "germinating-seed",
+        "kind": "group",
+        "children": [
+          {
+            "kind": "ellipse",
+            "center": {
+              "x": 0,
+              "y": -0.75
+            },
+            "rx": 0.245,
+            "ry": 0.14,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "copper"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "gold"
+              },
+              "strokeWidth": 0.012
+            }
+          },
+          {
+            "kind": "ellipse",
+            "center": {
+              "x": 0,
+              "y": -0.75
+            },
+            "rx": 0.17,
+            "ry": 0.085,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "blush"
+              },
+              "opacity": 0.85
+            }
+          },
+          {
+            "kind": "path",
+            "commands": [
+              {
+                "op": "M",
+                "to": {
+                  "x": -0.02,
+                  "y": -0.7
+                }
+              },
+              {
+                "op": "C",
+                "c1": {
+                  "x": -0.13,
+                  "y": -0.6
+                },
+                "c2": {
+                  "x": -0.28,
+                  "y": -0.62
+                },
+                "to": {
+                  "x": -0.25,
+                  "y": -0.79
+                }
+              },
+              {
+                "op": "C",
+                "c1": {
+                  "x": -0.15,
+                  "y": -0.76
+                },
+                "c2": {
+                  "x": -0.08,
+                  "y": -0.72
+                },
+                "to": {
+                  "x": -0.02,
+                  "y": -0.7
+                }
+              }
+            ],
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "copper"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "gold"
+              },
+              "strokeWidth": 0.01
+            }
+          },
+          {
+            "kind": "path",
+            "commands": [
+              {
+                "op": "M",
+                "to": {
+                  "x": 0.02,
+                  "y": -0.7
+                }
+              },
+              {
+                "op": "C",
+                "c1": {
+                  "x": 0.13,
+                  "y": -0.6
+                },
+                "c2": {
+                  "x": 0.28,
+                  "y": -0.62
+                },
+                "to": {
+                  "x": 0.25,
+                  "y": -0.79
+                }
+              },
+              {
+                "op": "C",
+                "c1": {
+                  "x": 0.15,
+                  "y": -0.76
+                },
+                "c2": {
+                  "x": 0.08,
+                  "y": -0.72
+                },
+                "to": {
+                  "x": 0.02,
+                  "y": -0.7
+                }
+              }
+            ],
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "copper"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "gold"
+              },
+              "strokeWidth": 0.01
+            }
+          },
+          {
+            "kind": "path",
+            "commands": [
+              {
+                "op": "M",
+                "to": {
+                  "x": 0,
+                  "y": -0.7
+                }
+              },
+              {
+                "op": "C",
+                "c1": {
+                  "x": -0.005,
+                  "y": -0.59
+                },
+                "c2": {
+                  "x": 0.005,
+                  "y": -0.49
+                },
+                "to": {
+                  "x": 0,
+                  "y": -0.39
+                }
+              }
+            ],
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "leaf"
+              },
+              "strokeWidth": 0.035
+            }
+          },
+          {
+            "kind": "path",
+            "commands": [
+              {
+                "op": "M",
+                "to": {
+                  "x": -0.005,
+                  "y": -0.56
+                }
+              },
+              {
+                "op": "C",
+                "c1": {
+                  "x": -0.14,
+                  "y": -0.55
+                },
+                "c2": {
+                  "x": -0.18,
+                  "y": -0.44
+                },
+                "to": {
+                  "x": -0.08,
+                  "y": -0.41
+                }
+              },
+              {
+                "op": "C",
+                "c1": {
+                  "x": -0.04,
+                  "y": -0.47
+                },
+                "c2": {
+                  "x": -0.02,
+                  "y": -0.52
+                },
+                "to": {
+                  "x": -0.005,
+                  "y": -0.56
+                }
+              }
+            ],
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "sage"
+              }
+            }
+          },
+          {
+            "kind": "path",
+            "commands": [
+              {
+                "op": "M",
+                "to": {
+                  "x": 0.005,
+                  "y": -0.54
+                }
+              },
+              {
+                "op": "C",
+                "c1": {
+                  "x": 0.13,
+                  "y": -0.5
+                },
+                "c2": {
+                  "x": 0.18,
+                  "y": -0.4
+                },
+                "to": {
+                  "x": 0.08,
+                  "y": -0.38
+                }
+              },
+              {
+                "op": "C",
+                "c1": {
+                  "x": 0.04,
+                  "y": -0.44
+                },
+                "c2": {
+                  "x": 0.02,
+                  "y": -0.5
+                },
+                "to": {
+                  "x": 0.005,
+                  "y": -0.54
+                }
+              }
+            ],
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "leaf"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "id": "wind-vane",
+      "shape": {
+        "id": "wind-vane",
+        "kind": "group",
+        "children": [
+          {
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": 0.59
+            },
+            "width": 0.035,
+            "height": 0.26,
+            "rx": 0.01,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "copper"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "gold"
+              },
+              "strokeWidth": 0.008
+            }
+          },
+          {
+            "kind": "circle",
+            "center": {
+              "x": 0,
+              "y": 0.74
+            },
+            "r": 0.16,
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "gold"
+              },
+              "strokeWidth": 0.016
+            }
+          },
+          {
+            "kind": "line",
+            "a": {
+              "x": -0.15,
+              "y": 0.74
+            },
+            "b": {
+              "x": 0.15,
+              "y": 0.74
+            },
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "copper"
+              },
+              "strokeWidth": 0.018
+            }
+          },
+          {
+            "kind": "line",
+            "a": {
+              "x": 0,
+              "y": 0.59
+            },
+            "b": {
+              "x": 0,
+              "y": 0.89
+            },
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "copper"
+              },
+              "strokeWidth": 0.018
+            }
+          },
+          {
+            "kind": "circle",
+            "center": {
+              "x": 0,
+              "y": 0.74
+            },
+            "r": 0.052,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "gold"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "cream"
+              },
+              "strokeWidth": 0.01
+            }
+          },
+          {
+            "kind": "ellipse",
+            "center": {
+              "x": 0.17,
+              "y": 0.74
+            },
+            "rx": 0.055,
+            "ry": 0.032,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "sage"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "gold"
+              },
+              "strokeWidth": 0.007
+            }
+          },
+          {
+            "kind": "ellipse",
+            "center": {
+              "x": -0.17,
+              "y": 0.74
+            },
+            "rx": 0.055,
+            "ry": 0.032,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "leaf"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "gold"
+              },
+              "strokeWidth": 0.007
+            }
+          },
+          {
+            "kind": "ellipse",
+            "center": {
+              "x": 0,
+              "y": 0.91
+            },
+            "rx": 0.032,
+            "ry": 0.055,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "sage"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "gold"
+              },
+              "strokeWidth": 0.007
+            }
+          },
+          {
+            "kind": "ellipse",
+            "center": {
+              "x": 0,
+              "y": 0.57
+            },
+            "rx": 0.032,
+            "ry": 0.055,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "leaf"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "gold"
+              },
+              "strokeWidth": 0.007
+            }
+          }
+        ]
+      }
+    },
+    {
+      "op": "insert",
+      "parentId": "whiplash-curve",
+      "shape": {
+        "kind": "path",
+        "commands": [
+          {
+            "op": "M",
+            "to": {
+              "x": 0.6,
+              "y": 0.84
+            }
+          },
+          {
+            "op": "C",
+            "c1": {
+              "x": 0.52,
+              "y": 0.9
+            },
+            "c2": {
+              "x": 0.36,
+              "y": 0.94
+            },
+            "to": {
+              "x": 0.22,
+              "y": 0.92
+            }
+          }
+        ],
+        "paint": {
+          "fill": {
+            "kind": "none"
+          },
+          "stroke": {
+            "kind": "ref",
+            "ref": "gold"
+          },
+          "strokeWidth": 0.03
+        }
+      }
+    },
+    {
+      "op": "insert",
+      "parentId": "wind-leaves",
+      "shape": {
+        "kind": "group",
+        "children": [
+          {
+            "kind": "circle",
+            "center": {
+              "x": -0.09,
+              "y": -0.12
+            },
+            "r": 0.024,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "copper"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "gold"
+              },
+              "strokeWidth": 0.007
+            }
+          },
+          {
+            "kind": "circle",
+            "center": {
+              "x": 0.18,
+              "y": 0.38
+            },
+            "r": 0.024,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "copper"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "gold"
+              },
+              "strokeWidth": 0.007
+            }
+          }
+        ]
+      }
+    },
+    {
+      "op": "setAttr",
+      "id": "field-markers",
+      "path": [
+        "children",
+        "3",
+        "paint",
+        "strokeWidth"
+      ],
+      "value": 0.014
+    },
+    {
+      "op": "insert",
+      "parentId": "field-markers",
+      "shape": {
+        "kind": "circle",
+        "center": {
+          "x": 0,
+          "y": -0.08
+        },
+        "r": 0.026,
+        "paint": {
+          "fill": {
+            "kind": "ref",
+            "ref": "cream"
+          },
+          "stroke": {
+            "kind": "ref",
+            "ref": "gold"
+          },
+          "strokeWidth": 0.012
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-9747ece8d53536d57d8031ad3b70d218",
+  "primarySubject": "A walking human figure holding or pulling a tethered oval, fish-like object toward a box-shaped instrument.",
+  "secondarySubjects": [
+    "An oval fish- or capsule-like object with three circular interior marks and a pointed tail",
+    "A rectangular machine with two round indicators, a lower gauge-like panel, short legs, and a mast",
+    "A double-ended horizontal arrow mounted at the top of the machine's mast",
+    "Three small triangular flags planted along a ground line"
+  ],
+  "action": "The figure appears to walk right while holding a line attached to the oval object; the flags form a route toward the stationary machine.",
+  "relationships": [
+    {
+      "from": "human figure",
+      "to": "oval fish-like object",
+      "type": "holds-or-pulls",
+      "confidence": 0.86,
+      "evidence": "A continuous curved line leaves the figure's hand area and terminates in a small ring at the left edge of the oval object."
+    },
+    {
+      "from": "human figure",
+      "to": "rectangular machine",
+      "type": "approaches",
+      "confidence": 0.68,
+      "evidence": "The figure faces right and the sweeping ground line and intervening flags lead toward the machine."
+    },
+    {
+      "from": "triangular flags",
+      "to": "ground line",
+      "type": "planted-along",
+      "confidence": 0.96,
+      "evidence": "Each triangular flag sits on a vertical pole that terminates at the same sweeping baseline."
+    },
+    {
+      "from": "double-ended arrow",
+      "to": "rectangular machine",
+      "type": "mounted-on",
+      "confidence": 0.97,
+      "evidence": "A straight vertical mast visibly connects the arrow's central hub to the top of the machine."
+    },
+    {
+      "from": "oval fish-like object",
+      "to": "rectangular machine",
+      "type": "positioned-toward",
+      "confidence": 0.48,
+      "evidence": "The oval object's pointed right end faces the machine, but no direct physical connection is visible."
+    }
+  ],
+  "focalPoint": "The figure's hand, tether ring, and central oval object form the highest-information focal cluster.",
+  "silhouetteCoherence": 4,
+  "sceneCoherence": 3,
+  "recognizabilityConfidence": 0.72,
+  "visibleDefects": [
+    "The oval object's identity is ambiguous between a fish, capsule, seed pod, or mechanical component.",
+    "The hand, tether, attachment ring, and oval outline converge into a dense tangent that becomes harder to parse at thumbnail size.",
+    "Several baseline, flag-pole, machine-leg, and machine-edge strokes collide near the lower right, producing a cluttered junction.",
+    "The machine's two upper circles and lower curved panel can read as a face, competing with its interpretation as an instrument.",
+    "The double-ended arrow is visually clear but its functional relationship to the rest of the scene is not evident from the pixels alone."
+  ],
+  "oneSentenceReading": "A person leads a tethered fish-like capsule past route flags toward a small monitoring machine topped by a bidirectional arrow."
+}

@@ -1,0 +1,14 @@
+Cell: seed-courier-field-station-v1--cottage-botanical
+Family: organic-decorative
+Register: cottage-botanical@1.0.0
+Role: editorial-illustration
+Brief SHA-256: 603434916b1345e137579a896bc86c25662dc362e7034a7c1a27088c6b16e58f
+
+Create a square, self-contained SVG illustration of the Seed Courier field station: a compact wind-powered device that catalogs seeds, weather, and migratory routes. Depict the station integrated with a germinating seed, wind-shaped leaves, and three field markers. Keep the same subject facts across the study. Do not write the family name, register name, style label, or prompt into the artwork. The committed register must change composition and construction—not merely palette, typography, texture, or decorative overlay.
+
+Signature evidence required: A named plant or domestic subject anchors a loose herbarium arrangement with small provenance labels and visible paper.
+- Select specific species and one domestic context.
+- Draw the main specimen before small tools, insects, or labels.
+- Arrange secondary evidence loosely but preserve a clear specimen hierarchy.
+
+The output is not accepted unless run.json proves at least two author operations, one render, and finalization.

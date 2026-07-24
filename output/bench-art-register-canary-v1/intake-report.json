@@ -1,0 +1,3561 @@
+{
+  "schemaVersion": 1,
+  "canaryId": "bench-art-register-canary-v1",
+  "status": "mechanical-passed-awaiting-independent-review",
+  "authority": "provider-free-plan-and-candidate-inspection",
+  "externalApiCalls": 0,
+  "candidateDirectory": "/Users/damioludiran/jays-workspace/svg-agent/output/bench-art-register-canary-v1/candidates",
+  "summary": {
+    "planned": 32,
+    "received": 32,
+    "missing": 0,
+    "accepted": 32,
+    "mechanicallyReadyFamilies": 8
+  },
+  "missingRegisters": [],
+  "families": [
+    {
+      "familyId": "character-cartoon",
+      "candidateCount": 4,
+      "acceptedCount": 4,
+      "uniqueConstructionFingerprints": 4,
+      "mechanicalReady": true
+    },
+    {
+      "familyId": "printmaking-ink",
+      "candidateCount": 4,
+      "acceptedCount": 4,
+      "uniqueConstructionFingerprints": 4,
+      "mechanicalReady": true
+    },
+    {
+      "familyId": "technical-information",
+      "candidateCount": 4,
+      "acceptedCount": 4,
+      "uniqueConstructionFingerprints": 4,
+      "mechanicalReady": true
+    },
+    {
+      "familyId": "mechanical-retrofuture",
+      "candidateCount": 4,
+      "acceptedCount": 4,
+      "uniqueConstructionFingerprints": 4,
+      "mechanicalReady": true
+    },
+    {
+      "familyId": "historical-ornament",
+      "candidateCount": 4,
+      "acceptedCount": 4,
+      "uniqueConstructionFingerprints": 4,
+      "mechanicalReady": true
+    },
+    {
+      "familyId": "organic-decorative",
+      "candidateCount": 4,
+      "acceptedCount": 4,
+      "uniqueConstructionFingerprints": 4,
+      "mechanicalReady": true
+    },
+    {
+      "familyId": "digital-nostalgia",
+      "candidateCount": 4,
+      "acceptedCount": 4,
+      "uniqueConstructionFingerprints": 4,
+      "mechanicalReady": true
+    },
+    {
+      "familyId": "collage-counterculture",
+      "candidateCount": 4,
+      "acceptedCount": 4,
+      "uniqueConstructionFingerprints": 4,
+      "mechanicalReady": true
+    }
+  ],
+  "candidates": [
+    {
+      "cellId": "seed-courier-field-station-v1--rubber-hose",
+      "familyId": "character-cartoon",
+      "registerId": "rubber-hose",
+      "accepted": true,
+      "sourceSha256": "44aa61165853e97447c5b24ecc0aa453e31fa9a8e4db60c42a501893daa4221a",
+      "constructionSha256": "d1245efb52e767d7da5ea7667d7461ec138e7b923cebec4469762972c01c89bd",
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "seed-courier-field-station-v1--rubber-hose",
+        "familyId": "character-cartoon",
+        "registerId": "rubber-hose",
+        "accepted": true,
+        "svg": {
+          "sha256": "44aa61165853e97447c5b24ecc0aa453e31fa9a8e4db60c42a501893daa4221a",
+          "bytes": 7860,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 118,
+          "paths": 17,
+          "groups": 15,
+          "filters": 0,
+          "gradients": 0,
+          "liveText": 0
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 11835,
+            "sha256": "d65cc78a0334bf3afb74fe99a94222b387732d83516a8ef5192f97c840fc4076",
+            "repeatSha256": "d65cc78a0334bf3afb74fe99a94222b387732d83516a8ef5192f97c840fc4076",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 23217,
+            "sha256": "52a692af0f6ef1166623eadc0f06c7895516adaa012307cc6d48ab083da15f67",
+            "repeatSha256": "52a692af0f6ef1166623eadc0f06c7895516adaa012307cc6d48ab083da15f67",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 48410,
+            "sha256": "daae13522a0a0b9c7cfca43e41d91fd38888f06b0e884479d19f830b3044eb5e",
+            "repeatSha256": "daae13522a0a0b9c7cfca43e41d91fd38888f06b0e884479d19f830b3044eb5e",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 11835,
+            "sha256": "d65cc78a0334bf3afb74fe99a94222b387732d83516a8ef5192f97c840fc4076",
+            "repeatSha256": "d65cc78a0334bf3afb74fe99a94222b387732d83516a8ef5192f97c840fc4076",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 48357,
+            "sha256": "71b06552d205f16b4799d89bd1c48c41fe185d0be495f599d236f41a3f243620",
+            "repeatSha256": "71b06552d205f16b4799d89bd1c48c41fe185d0be495f599d236f41a3f243620",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 75107,
+            "sha256": "79a6f37864eb0f92542edfc030c9e68a0d08b503c49129aa6ee98dc96b85b0de",
+            "repeatSha256": "79a6f37864eb0f92542edfc030c9e68a0d08b503c49129aa6ee98dc96b85b0de",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 42886,
+            "sha256": "336208808882ccd3fb1f6f07ea9ac16c1c2cca90ec97e404d2157803d5db7ff2",
+            "repeatSha256": "336208808882ccd3fb1f6f07ea9ac16c1c2cca90ec97e404d2157803d5db7ff2",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": []
+      },
+      "findings": []
+    },
+    {
+      "cellId": "seed-courier-field-station-v1--kawaii-mascot",
+      "familyId": "character-cartoon",
+      "registerId": "kawaii-mascot",
+      "accepted": true,
+      "sourceSha256": "c9881b709f8a6c45a98706f72f530f877a85567f1501ba9b3052648e0f1289d4",
+      "constructionSha256": "eff4fa2af067ee28c10e9d6401e9c05f462d86f1bb5c327ef0af71f6ef481cc4",
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "seed-courier-field-station-v1--kawaii-mascot",
+        "familyId": "character-cartoon",
+        "registerId": "kawaii-mascot",
+        "accepted": true,
+        "svg": {
+          "sha256": "c9881b709f8a6c45a98706f72f530f877a85567f1501ba9b3052648e0f1289d4",
+          "bytes": 2738,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 47,
+          "paths": 3,
+          "groups": 9,
+          "filters": 0,
+          "gradients": 0,
+          "liveText": 0
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 6054,
+            "sha256": "61e1e56c9f4871271c1a83f65ba3cb2e2264658a8de7c71191990fe08f0bd41e",
+            "repeatSha256": "61e1e56c9f4871271c1a83f65ba3cb2e2264658a8de7c71191990fe08f0bd41e",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 11827,
+            "sha256": "719b4d9e5efa19f9c70db2c91f64f0ebcac26ac4e5a35b8d9e1f451890e37efa",
+            "repeatSha256": "719b4d9e5efa19f9c70db2c91f64f0ebcac26ac4e5a35b8d9e1f451890e37efa",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 24528,
+            "sha256": "7c0ec762aee51c6aae6a1214b049e7c2a9cc96d5656330a5acf670e63cae7718",
+            "repeatSha256": "7c0ec762aee51c6aae6a1214b049e7c2a9cc96d5656330a5acf670e63cae7718",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 6054,
+            "sha256": "61e1e56c9f4871271c1a83f65ba3cb2e2264658a8de7c71191990fe08f0bd41e",
+            "repeatSha256": "61e1e56c9f4871271c1a83f65ba3cb2e2264658a8de7c71191990fe08f0bd41e",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 25288,
+            "sha256": "ee5eab9fd7bc8e77f7f97b46f8d790aded218da2fa4329997410fb21940c1fdf",
+            "repeatSha256": "ee5eab9fd7bc8e77f7f97b46f8d790aded218da2fa4329997410fb21940c1fdf",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 39697,
+            "sha256": "5f0a6ab35a243f61f8a40391038db1cbc8cf7315148b416442351078927f8d4b",
+            "repeatSha256": "5f0a6ab35a243f61f8a40391038db1cbc8cf7315148b416442351078927f8d4b",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 22303,
+            "sha256": "85d21e262422163cba7752b248738b45d015098952a3cdf24374df2118d226d5",
+            "repeatSha256": "85d21e262422163cba7752b248738b45d015098952a3cdf24374df2118d226d5",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": []
+      },
+      "findings": []
+    },
+    {
+      "cellId": "seed-courier-field-station-v1--kidcore-toy",
+      "familyId": "character-cartoon",
+      "registerId": "kidcore-toy",
+      "accepted": true,
+      "sourceSha256": "87d677d5a8993390aa91a837f32c51d6666378d1adb163b7caeeba4c77b1abc5",
+      "constructionSha256": "58f833325c4816535c5d631a8ced5a425a06c6eed6d01af0930d9bc285c3c9d1",
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "seed-courier-field-station-v1--kidcore-toy",
+        "familyId": "character-cartoon",
+        "registerId": "kidcore-toy",
+        "accepted": true,
+        "svg": {
+          "sha256": "87d677d5a8993390aa91a837f32c51d6666378d1adb163b7caeeba4c77b1abc5",
+          "bytes": 34258,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 552,
+          "paths": 14,
+          "groups": 79,
+          "filters": 58,
+          "gradients": 15,
+          "liveText": 0
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 21987,
+            "sha256": "21c47ad23d2a4916d7448252b709ffbf2da2a9b9cf2bd8a866d94a88faaea90f",
+            "repeatSha256": "21c47ad23d2a4916d7448252b709ffbf2da2a9b9cf2bd8a866d94a88faaea90f",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 58767,
+            "sha256": "653828fa0d91631271955ee7ebee57d1bc9c1fe1dc76d7d01386bd8061fa3076",
+            "repeatSha256": "653828fa0d91631271955ee7ebee57d1bc9c1fe1dc76d7d01386bd8061fa3076",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 148464,
+            "sha256": "714dbfc6a889766e8e11d91b40a4b3863df2a4db27dcafe6c6fcdfbbeca54d28",
+            "repeatSha256": "714dbfc6a889766e8e11d91b40a4b3863df2a4db27dcafe6c6fcdfbbeca54d28",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 21987,
+            "sha256": "21c47ad23d2a4916d7448252b709ffbf2da2a9b9cf2bd8a866d94a88faaea90f",
+            "repeatSha256": "21c47ad23d2a4916d7448252b709ffbf2da2a9b9cf2bd8a866d94a88faaea90f",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 131146,
+            "sha256": "df6113e53d99fb3ea68f48c0487cf11fb5ff54ff808b45d690472e818d6a5b96",
+            "repeatSha256": "df6113e53d99fb3ea68f48c0487cf11fb5ff54ff808b45d690472e818d6a5b96",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 231732,
+            "sha256": "b71b62f4bb4e14a7e59e1f30dc635bf8dd518f591b34bf3e87c070d644311dbb",
+            "repeatSha256": "b71b62f4bb4e14a7e59e1f30dc635bf8dd518f591b34bf3e87c070d644311dbb",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 125698,
+            "sha256": "08be8a2e802b1250fbfa603a5961b821e755c755c11660a5b755c7fff38f9c8d",
+            "repeatSha256": "08be8a2e802b1250fbfa603a5961b821e755c755c11660a5b755c7fff38f9c8d",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": []
+      },
+      "findings": []
+    },
+    {
+      "cellId": "seed-courier-field-station-v1--lowbrow-grotesque",
+      "familyId": "character-cartoon",
+      "registerId": "lowbrow-grotesque",
+      "accepted": true,
+      "sourceSha256": "2528449dffecf51a18042692faf60f566190e97e3437516b8bd58c3548d7d49d",
+      "constructionSha256": "15b624fe437f10ea78d9e7e2176e9df92546c9028f8a4378f6e494825bb000e8",
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "seed-courier-field-station-v1--lowbrow-grotesque",
+        "familyId": "character-cartoon",
+        "registerId": "lowbrow-grotesque",
+        "accepted": true,
+        "svg": {
+          "sha256": "2528449dffecf51a18042692faf60f566190e97e3437516b8bd58c3548d7d49d",
+          "bytes": 17802,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 354,
+          "paths": 36,
+          "groups": 13,
+          "filters": 0,
+          "gradients": 0,
+          "liveText": 0
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 17261,
+            "sha256": "310ba090b8b5adc41c47a25205ff4e87bbfcfa187b9f4637d772ad60fb8c8693",
+            "repeatSha256": "310ba090b8b5adc41c47a25205ff4e87bbfcfa187b9f4637d772ad60fb8c8693",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 32746,
+            "sha256": "375c7beb92e5c3c4dd53bcb1d697b195ee7a814024d8ad487a03c7f98df69b41",
+            "repeatSha256": "375c7beb92e5c3c4dd53bcb1d697b195ee7a814024d8ad487a03c7f98df69b41",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 69433,
+            "sha256": "9521a648cb417a2015e8b36f30cb21b0205b2f7f09c9d1193b53e292229bd953",
+            "repeatSha256": "9521a648cb417a2015e8b36f30cb21b0205b2f7f09c9d1193b53e292229bd953",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 17261,
+            "sha256": "310ba090b8b5adc41c47a25205ff4e87bbfcfa187b9f4637d772ad60fb8c8693",
+            "repeatSha256": "310ba090b8b5adc41c47a25205ff4e87bbfcfa187b9f4637d772ad60fb8c8693",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 62404,
+            "sha256": "a756d7c7c6cdbd9ec4a1125700d4c769f5ae855ace13bee6b525d3034e870c0d",
+            "repeatSha256": "a756d7c7c6cdbd9ec4a1125700d4c769f5ae855ace13bee6b525d3034e870c0d",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 98798,
+            "sha256": "7b3800ed3d1e861b8028976c5c084451bc49f22bba4f6c37c1a603ae428ed69b",
+            "repeatSha256": "7b3800ed3d1e861b8028976c5c084451bc49f22bba4f6c37c1a603ae428ed69b",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 58748,
+            "sha256": "c82a644ac282af99b2693b6c1452f5322c76ec135b24d3d9a2cfb1b1bdc950b3",
+            "repeatSha256": "c82a644ac282af99b2693b6c1452f5322c76ec135b24d3d9a2cfb1b1bdc950b3",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": []
+      },
+      "findings": []
+    },
+    {
+      "cellId": "seed-courier-field-station-v1--risograph",
+      "familyId": "printmaking-ink",
+      "registerId": "risograph",
+      "accepted": true,
+      "sourceSha256": "42752113497bd9494230639f6da93a8751893258258a937f2d3ac01aed9fe3a0",
+      "constructionSha256": "74422996e2d3d22b5de0d8049257f5bff95de24f4bdc71b9a22a10200ab3d1b9",
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "seed-courier-field-station-v1--risograph",
+        "familyId": "printmaking-ink",
+        "registerId": "risograph",
+        "accepted": true,
+        "svg": {
+          "sha256": "42752113497bd9494230639f6da93a8751893258258a937f2d3ac01aed9fe3a0",
+          "bytes": 18020,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 398,
+          "paths": 16,
+          "groups": 8,
+          "filters": 0,
+          "gradients": 0,
+          "liveText": 0
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 9380,
+            "sha256": "a7cd579bc610c812bbaeda16156e29accbc5c670b6bc970403cf86927ba61855",
+            "repeatSha256": "a7cd579bc610c812bbaeda16156e29accbc5c670b6bc970403cf86927ba61855",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 19227,
+            "sha256": "680ef0d84e24100a696b03ec735727e38612825051d72910ead372d9966d7076",
+            "repeatSha256": "680ef0d84e24100a696b03ec735727e38612825051d72910ead372d9966d7076",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 40654,
+            "sha256": "72fd06721ef889d2d753c28c0e04817ea73ba831b9f10f71e9a848efd2bcc66f",
+            "repeatSha256": "72fd06721ef889d2d753c28c0e04817ea73ba831b9f10f71e9a848efd2bcc66f",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 9380,
+            "sha256": "a7cd579bc610c812bbaeda16156e29accbc5c670b6bc970403cf86927ba61855",
+            "repeatSha256": "a7cd579bc610c812bbaeda16156e29accbc5c670b6bc970403cf86927ba61855",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 37080,
+            "sha256": "4cd095e62891d3d6fcddb9074c0531640dac6560a5fa1b4b6377cf0e91aa6206",
+            "repeatSha256": "4cd095e62891d3d6fcddb9074c0531640dac6560a5fa1b4b6377cf0e91aa6206",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 57341,
+            "sha256": "3c436bc6110abef70a180bf995e5cc99bf11e32985c3a23e870cb383c4fa1208",
+            "repeatSha256": "3c436bc6110abef70a180bf995e5cc99bf11e32985c3a23e870cb383c4fa1208",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 36316,
+            "sha256": "edfae481fc64fdd9dd35aefc2e139fd7523583db6ecb4c15fa98402c1da9691a",
+            "repeatSha256": "edfae481fc64fdd9dd35aefc2e139fd7523583db6ecb4c15fa98402c1da9691a",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": []
+      },
+      "findings": []
+    },
+    {
+      "cellId": "seed-courier-field-station-v1--pop-halftone",
+      "familyId": "printmaking-ink",
+      "registerId": "pop-halftone",
+      "accepted": true,
+      "sourceSha256": "4aa9f203413edc229bf405d250c68256b45f7e626401f46f9fdad0ba67d494fc",
+      "constructionSha256": "12415ddd59c362d5e0186fd9f13d18c624dfa7158d664600283d5983325f4e93",
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "seed-courier-field-station-v1--pop-halftone",
+        "familyId": "printmaking-ink",
+        "registerId": "pop-halftone",
+        "accepted": true,
+        "svg": {
+          "sha256": "4aa9f203413edc229bf405d250c68256b45f7e626401f46f9fdad0ba67d494fc",
+          "bytes": 14104,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 323,
+          "paths": 20,
+          "groups": 11,
+          "filters": 0,
+          "gradients": 0,
+          "liveText": 2
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 11948,
+            "sha256": "e975c3909bc4452a928385977f08ef189dc363a693761029f2e96f5b6e1ad805",
+            "repeatSha256": "e975c3909bc4452a928385977f08ef189dc363a693761029f2e96f5b6e1ad805",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 24537,
+            "sha256": "8fd72fcb97628059216cf653b68e0936778c7d164a19ce8295b8544d56a8bb53",
+            "repeatSha256": "8fd72fcb97628059216cf653b68e0936778c7d164a19ce8295b8544d56a8bb53",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 51214,
+            "sha256": "dfb4ee9b06220457fda5f6f4d094dde82480e67d143545e83736b96d9b1b355d",
+            "repeatSha256": "dfb4ee9b06220457fda5f6f4d094dde82480e67d143545e83736b96d9b1b355d",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 11948,
+            "sha256": "e975c3909bc4452a928385977f08ef189dc363a693761029f2e96f5b6e1ad805",
+            "repeatSha256": "e975c3909bc4452a928385977f08ef189dc363a693761029f2e96f5b6e1ad805",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 52858,
+            "sha256": "9ef136ef81fd2494a0290bc6a58dcab61eb07e2e5989401039cf8a484d483aea",
+            "repeatSha256": "9ef136ef81fd2494a0290bc6a58dcab61eb07e2e5989401039cf8a484d483aea",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 83150,
+            "sha256": "b21c6802fe7688e7e23fcd3632012005c7d51c524ca3524f879d46c840765ab6",
+            "repeatSha256": "b21c6802fe7688e7e23fcd3632012005c7d51c524ca3524f879d46c840765ab6",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 45959,
+            "sha256": "f41445482a1be06674b869b4fb9920d5978d29ca76d5d20f03d6211c087c1d69",
+            "repeatSha256": "f41445482a1be06674b869b4fb9920d5978d29ca76d5d20f03d6211c087c1d69",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": [
+          {
+            "severity": "warning",
+            "code": "live-text",
+            "message": "2 live text nodes require the vendored-font raster policy."
+          }
+        ]
+      },
+      "findings": []
+    },
+    {
+      "cellId": "seed-courier-field-station-v1--monoline",
+      "familyId": "printmaking-ink",
+      "registerId": "monoline",
+      "accepted": true,
+      "sourceSha256": "ffff7db7eb3ce8570465b185781f53c0e900f510ed2d7f59728310a719358cf9",
+      "constructionSha256": "686949c8cabc891e1b375bfd883a8de882a4046958d210fec5011d320ca93b3c",
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "seed-courier-field-station-v1--monoline",
+        "familyId": "printmaking-ink",
+        "registerId": "monoline",
+        "accepted": true,
+        "svg": {
+          "sha256": "ffff7db7eb3ce8570465b185781f53c0e900f510ed2d7f59728310a719358cf9",
+          "bytes": 2244,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 32,
+          "paths": 16,
+          "groups": 6,
+          "filters": 0,
+          "gradients": 0,
+          "liveText": 0
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 4305,
+            "sha256": "768cf7d0e91cd8a7b1642f649c7617b01947a6947510af7e4925d0d58dba1a7f",
+            "repeatSha256": "768cf7d0e91cd8a7b1642f649c7617b01947a6947510af7e4925d0d58dba1a7f",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 8638,
+            "sha256": "de273cee573899d733928ca8a3a2c1889a08ad148d459e302c7b5a179a5650ed",
+            "repeatSha256": "de273cee573899d733928ca8a3a2c1889a08ad148d459e302c7b5a179a5650ed",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 18245,
+            "sha256": "53f5157ccfd40323fdb5b36b3aeeac7439dad92221f36a4d335e720d807efddf",
+            "repeatSha256": "53f5157ccfd40323fdb5b36b3aeeac7439dad92221f36a4d335e720d807efddf",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 4305,
+            "sha256": "768cf7d0e91cd8a7b1642f649c7617b01947a6947510af7e4925d0d58dba1a7f",
+            "repeatSha256": "768cf7d0e91cd8a7b1642f649c7617b01947a6947510af7e4925d0d58dba1a7f",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 19974,
+            "sha256": "4a2b55db8b0adc99e998d428b97624d525b56452118eef6a48faa4aafa3ea26f",
+            "repeatSha256": "4a2b55db8b0adc99e998d428b97624d525b56452118eef6a48faa4aafa3ea26f",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 31307,
+            "sha256": "440aa5cb47ec4ebd1dd5f6ba95cd042a4c3265bc0881f2b6dd2154379089326b",
+            "repeatSha256": "440aa5cb47ec4ebd1dd5f6ba95cd042a4c3265bc0881f2b6dd2154379089326b",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 15502,
+            "sha256": "0b9d35469dfb2ad8a6b0571d2b2ae7956f462b9f65f2290f5d92f85ab101f39d",
+            "repeatSha256": "0b9d35469dfb2ad8a6b0571d2b2ae7956f462b9f65f2290f5d92f85ab101f39d",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": []
+      },
+      "findings": []
+    },
+    {
+      "cellId": "seed-courier-field-station-v1--pointillist-stipple",
+      "familyId": "printmaking-ink",
+      "registerId": "pointillist-stipple",
+      "accepted": true,
+      "sourceSha256": "ce02687c042af5c916ba1de47b53ba344d184bf2263913cbef452e543daea5b6",
+      "constructionSha256": "b9a00010024fbb7be9a9215eaecead0c60795767fb7267349bf2824d427d8121",
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "seed-courier-field-station-v1--pointillist-stipple",
+        "familyId": "printmaking-ink",
+        "registerId": "pointillist-stipple",
+        "accepted": true,
+        "svg": {
+          "sha256": "ce02687c042af5c916ba1de47b53ba344d184bf2263913cbef452e543daea5b6",
+          "bytes": 194983,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 4981,
+          "paths": 24,
+          "groups": 36,
+          "filters": 0,
+          "gradients": 0,
+          "liveText": 0
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 8085,
+            "sha256": "7247067709c3108a5e262548d71b3e6185bfe21990c5e3b9c7dcc5e46e0585ea",
+            "repeatSha256": "7247067709c3108a5e262548d71b3e6185bfe21990c5e3b9c7dcc5e46e0585ea",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 14764,
+            "sha256": "38262ae41f47e459538e10697174f6fe4e5f733880ca13c4b0b4041220899154",
+            "repeatSha256": "38262ae41f47e459538e10697174f6fe4e5f733880ca13c4b0b4041220899154",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 32529,
+            "sha256": "390f3bcc0dd302f0295e6c958286f744f932b5ecc5a998caa7526c70e428fbdd",
+            "repeatSha256": "390f3bcc0dd302f0295e6c958286f744f932b5ecc5a998caa7526c70e428fbdd",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 8085,
+            "sha256": "7247067709c3108a5e262548d71b3e6185bfe21990c5e3b9c7dcc5e46e0585ea",
+            "repeatSha256": "7247067709c3108a5e262548d71b3e6185bfe21990c5e3b9c7dcc5e46e0585ea",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 30248,
+            "sha256": "5b0c46e6ed34620fcf8b43c67e53c183aac403da9848434bdfb60487f8bfc4a5",
+            "repeatSha256": "5b0c46e6ed34620fcf8b43c67e53c183aac403da9848434bdfb60487f8bfc4a5",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 49299,
+            "sha256": "1c40b8c6b7a3dd919a853d277716503197742112c55a337b8e46de659731559a",
+            "repeatSha256": "1c40b8c6b7a3dd919a853d277716503197742112c55a337b8e46de659731559a",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 23835,
+            "sha256": "6155287ca50512d21811d82022a8d72e957cd0dd079b5fed6583d46307033917",
+            "repeatSha256": "6155287ca50512d21811d82022a8d72e957cd0dd079b5fed6583d46307033917",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": []
+      },
+      "findings": []
+    },
+    {
+      "cellId": "seed-courier-field-station-v1--blueprint",
+      "familyId": "technical-information",
+      "registerId": "blueprint",
+      "accepted": true,
+      "sourceSha256": "a96435adecf3ca24bdf4631357297d717c9a23f243f37202fbd5ead25cc68aae",
+      "constructionSha256": "2b7f67e00c600682bcfacacfb06d0c3d0f3d71e8832a231e20aa2a372ef6f90d",
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "seed-courier-field-station-v1--blueprint",
+        "familyId": "technical-information",
+        "registerId": "blueprint",
+        "accepted": true,
+        "svg": {
+          "sha256": "a96435adecf3ca24bdf4631357297d717c9a23f243f37202fbd5ead25cc68aae",
+          "bytes": 13763,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 140,
+          "paths": 49,
+          "groups": 23,
+          "filters": 0,
+          "gradients": 0,
+          "liveText": 35
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 8824,
+            "sha256": "0c43931a0276a9af6b6d611375f1ff049b0540d3dbc04123ab1a9625ff51c398",
+            "repeatSha256": "0c43931a0276a9af6b6d611375f1ff049b0540d3dbc04123ab1a9625ff51c398",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 18659,
+            "sha256": "3a65b676a54e8fe58a0b87083fa0000e7407d64fd8be6a9cb3571fab50945324",
+            "repeatSha256": "3a65b676a54e8fe58a0b87083fa0000e7407d64fd8be6a9cb3571fab50945324",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 40721,
+            "sha256": "8431cbd0261695d78c582c837393a6228942f9e9c1629bec67f6e67bbfe9c2ca",
+            "repeatSha256": "8431cbd0261695d78c582c837393a6228942f9e9c1629bec67f6e67bbfe9c2ca",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 8824,
+            "sha256": "0c43931a0276a9af6b6d611375f1ff049b0540d3dbc04123ab1a9625ff51c398",
+            "repeatSha256": "0c43931a0276a9af6b6d611375f1ff049b0540d3dbc04123ab1a9625ff51c398",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 35791,
+            "sha256": "778145be87d4ed1f711588315b995bf1b14be65f99c1925ed1813487462ea746",
+            "repeatSha256": "778145be87d4ed1f711588315b995bf1b14be65f99c1925ed1813487462ea746",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 57034,
+            "sha256": "ea356adf585e35eedb79d93546f338e51b08111df94754f56210b1cd041b6864",
+            "repeatSha256": "ea356adf585e35eedb79d93546f338e51b08111df94754f56210b1cd041b6864",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 32794,
+            "sha256": "9b7024fba04dbcc5c282f1464f069e1eca824c82ce97ef4672e31871a2c291a5",
+            "repeatSha256": "9b7024fba04dbcc5c282f1464f069e1eca824c82ce97ef4672e31871a2c291a5",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": [
+          {
+            "severity": "warning",
+            "code": "live-text",
+            "message": "35 live text nodes require the vendored-font raster policy."
+          }
+        ]
+      },
+      "findings": []
+    },
+    {
+      "cellId": "seed-courier-field-station-v1--isometric",
+      "familyId": "technical-information",
+      "registerId": "isometric",
+      "accepted": true,
+      "sourceSha256": "8fe6b23696c8d8dbccb26f0293b600999f3b7eedcb21dc8c5b02bdf8a39292b1",
+      "constructionSha256": "a065bb5eeac20241e13ee6eb47d21692a5bb2e83d70546e0c45955a481642762",
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "seed-courier-field-station-v1--isometric",
+        "familyId": "technical-information",
+        "registerId": "isometric",
+        "accepted": true,
+        "svg": {
+          "sha256": "8fe6b23696c8d8dbccb26f0293b600999f3b7eedcb21dc8c5b02bdf8a39292b1",
+          "bytes": 16961,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 214,
+          "paths": 130,
+          "groups": 39,
+          "filters": 0,
+          "gradients": 0,
+          "liveText": 14
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 13289,
+            "sha256": "8404e76df5ce9a362449eb2521e4c72ee3b035da0d3dc2e2190bd158b1e03e40",
+            "repeatSha256": "8404e76df5ce9a362449eb2521e4c72ee3b035da0d3dc2e2190bd158b1e03e40",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 27729,
+            "sha256": "b59c7a0eb0f892f333bf902071c1f45014a99f0388ebbea0881e2f4929100c2f",
+            "repeatSha256": "b59c7a0eb0f892f333bf902071c1f45014a99f0388ebbea0881e2f4929100c2f",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 49811,
+            "sha256": "4b27475504ba960820ab1039bda77f8781e33b76a3fda7e5694bddfa5fa40130",
+            "repeatSha256": "4b27475504ba960820ab1039bda77f8781e33b76a3fda7e5694bddfa5fa40130",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 13289,
+            "sha256": "8404e76df5ce9a362449eb2521e4c72ee3b035da0d3dc2e2190bd158b1e03e40",
+            "repeatSha256": "8404e76df5ce9a362449eb2521e4c72ee3b035da0d3dc2e2190bd158b1e03e40",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 38802,
+            "sha256": "dd3d24fac72aaaa3962fc01ab8e328541c9c613bc157108dab753dcb703e1726",
+            "repeatSha256": "dd3d24fac72aaaa3962fc01ab8e328541c9c613bc157108dab753dcb703e1726",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 61571,
+            "sha256": "a430fb86e3a961c8fa82bc856fadb9c404239516af82c77e0ea90e5e14193dc5",
+            "repeatSha256": "a430fb86e3a961c8fa82bc856fadb9c404239516af82c77e0ea90e5e14193dc5",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 41636,
+            "sha256": "5e56db85834e8d8a9b2288d94f0703cae499c3998eb54a5c5959933e5255191c",
+            "repeatSha256": "5e56db85834e8d8a9b2288d94f0703cae499c3998eb54a5c5959933e5255191c",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": [
+          {
+            "severity": "warning",
+            "code": "live-text",
+            "message": "14 live text nodes require the vendored-font raster policy."
+          }
+        ]
+      },
+      "findings": []
+    },
+    {
+      "cellId": "seed-courier-field-station-v1--pictogram",
+      "familyId": "technical-information",
+      "registerId": "pictogram",
+      "accepted": true,
+      "sourceSha256": "4641d8541d92dfcf2cc4082a73411d21f6ce08680479ddf5b2ff7523921afe9d",
+      "constructionSha256": "7e7a50e33334c1c91a520dfad9f2f51465531ce3d02dacab6134bea7b9c98144",
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "seed-courier-field-station-v1--pictogram",
+        "familyId": "technical-information",
+        "registerId": "pictogram",
+        "accepted": true,
+        "svg": {
+          "sha256": "4641d8541d92dfcf2cc4082a73411d21f6ce08680479ddf5b2ff7523921afe9d",
+          "bytes": 5319,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 64,
+          "paths": 14,
+          "groups": 13,
+          "filters": 0,
+          "gradients": 0,
+          "liveText": 11
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 5252,
+            "sha256": "1af1a8b3de480c553dbc5676c8f4237c985ad2dc1ffec388f24da91cff9c5d30",
+            "repeatSha256": "1af1a8b3de480c553dbc5676c8f4237c985ad2dc1ffec388f24da91cff9c5d30",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 11376,
+            "sha256": "50dd87fa39db15f3b5f483b76c7a5eb62de16f0996b367e5b648a041d1dcd69a",
+            "repeatSha256": "50dd87fa39db15f3b5f483b76c7a5eb62de16f0996b367e5b648a041d1dcd69a",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 25276,
+            "sha256": "9309fca7912215e5b49acd4450ebc3d50d1a00198df59d7d3e2af9045c6e7805",
+            "repeatSha256": "9309fca7912215e5b49acd4450ebc3d50d1a00198df59d7d3e2af9045c6e7805",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 5252,
+            "sha256": "1af1a8b3de480c553dbc5676c8f4237c985ad2dc1ffec388f24da91cff9c5d30",
+            "repeatSha256": "1af1a8b3de480c553dbc5676c8f4237c985ad2dc1ffec388f24da91cff9c5d30",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 19830,
+            "sha256": "b12aa12f3e5d20cea127e93e643d35163444434ec3b9c0553461c238470ba825",
+            "repeatSha256": "b12aa12f3e5d20cea127e93e643d35163444434ec3b9c0553461c238470ba825",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 31934,
+            "sha256": "e582c05694b29ff0061a383733ca88cd69c36c25e7c53ad83b9123df575708ae",
+            "repeatSha256": "e582c05694b29ff0061a383733ca88cd69c36c25e7c53ad83b9123df575708ae",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 19284,
+            "sha256": "ea0c26a18ab192d76e9d3e52bd72b194145baa0fb14e63f20de6887c0b2b9f54",
+            "repeatSha256": "ea0c26a18ab192d76e9d3e52bd72b194145baa0fb14e63f20de6887c0b2b9f54",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": [
+          {
+            "severity": "warning",
+            "code": "live-text",
+            "message": "11 live text nodes require the vendored-font raster policy."
+          }
+        ]
+      },
+      "findings": []
+    },
+    {
+      "cellId": "seed-courier-field-station-v1--surveillance-imaging",
+      "familyId": "technical-information",
+      "registerId": "surveillance-imaging",
+      "accepted": true,
+      "sourceSha256": "e7759f9b3b29f60e679bf6865d9919b718272731871e7e914f38883c1ec2159c",
+      "constructionSha256": "320788a28f7a3514b033cfcbe2232f20bfc0778ba63a2ae64ff5113e8b033069",
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "seed-courier-field-station-v1--surveillance-imaging",
+        "familyId": "technical-information",
+        "registerId": "surveillance-imaging",
+        "accepted": true,
+        "svg": {
+          "sha256": "e7759f9b3b29f60e679bf6865d9919b718272731871e7e914f38883c1ec2159c",
+          "bytes": 21931,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 343,
+          "paths": 280,
+          "groups": 29,
+          "filters": 0,
+          "gradients": 0,
+          "liveText": 15
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 6616,
+            "sha256": "862e399a849e8c35139db314ba2367d00d904b80a611c797bf9cbc9602d5c808",
+            "repeatSha256": "862e399a849e8c35139db314ba2367d00d904b80a611c797bf9cbc9602d5c808",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 13202,
+            "sha256": "49b9c5b32beafa967c5a1c47c224bdf62ec51c2a8ea647f246b073b97b0ad2ec",
+            "repeatSha256": "49b9c5b32beafa967c5a1c47c224bdf62ec51c2a8ea647f246b073b97b0ad2ec",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 28321,
+            "sha256": "80a8c39a1af16bd53fa4adb3ef31eccf0f83c47666290ef413f29d69ef3d6a21",
+            "repeatSha256": "80a8c39a1af16bd53fa4adb3ef31eccf0f83c47666290ef413f29d69ef3d6a21",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 6616,
+            "sha256": "862e399a849e8c35139db314ba2367d00d904b80a611c797bf9cbc9602d5c808",
+            "repeatSha256": "862e399a849e8c35139db314ba2367d00d904b80a611c797bf9cbc9602d5c808",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 24280,
+            "sha256": "cc48a44e4cd040131a772dcd80036648d1041671dc85bc522b0070074aefdf1a",
+            "repeatSha256": "cc48a44e4cd040131a772dcd80036648d1041671dc85bc522b0070074aefdf1a",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 37856,
+            "sha256": "a155c60d65fe41c046951be9c878f8f72c44a1f840baca96e10db87e86b96691",
+            "repeatSha256": "a155c60d65fe41c046951be9c878f8f72c44a1f840baca96e10db87e86b96691",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 21224,
+            "sha256": "d3998a0563a6b2f0c54a58936b9b60b02f683ae906402e703b79f15e74436879",
+            "repeatSha256": "d3998a0563a6b2f0c54a58936b9b60b02f683ae906402e703b79f15e74436879",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": [
+          {
+            "severity": "warning",
+            "code": "live-text",
+            "message": "15 live text nodes require the vendored-font raster policy."
+          }
+        ]
+      },
+      "findings": []
+    },
+    {
+      "cellId": "seed-courier-field-station-v1--steampunk",
+      "familyId": "mechanical-retrofuture",
+      "registerId": "steampunk",
+      "accepted": true,
+      "sourceSha256": "84f573f77cd097a7bee34a58e5dec25b56d9f065936cfe0c3f447c7dc7c31653",
+      "constructionSha256": "9b8bedce308c28aae039d713559ae1541bf17533b93bf4cb1b6a248e9082249f",
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "seed-courier-field-station-v1--steampunk",
+        "familyId": "mechanical-retrofuture",
+        "registerId": "steampunk",
+        "accepted": true,
+        "svg": {
+          "sha256": "84f573f77cd097a7bee34a58e5dec25b56d9f065936cfe0c3f447c7dc7c31653",
+          "bytes": 51976,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 632,
+          "paths": 363,
+          "groups": 45,
+          "filters": 33,
+          "gradients": 3,
+          "liveText": 4
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 3862,
+            "sha256": "774bfbff24d3ef06272dec01743d7fb214c5b6cc3175381fa61c829c612f5382",
+            "repeatSha256": "774bfbff24d3ef06272dec01743d7fb214c5b6cc3175381fa61c829c612f5382",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 11082,
+            "sha256": "8052d7ad875b977366eaffd8219d955de1ba022f83232de3504e099d039e0c1c",
+            "repeatSha256": "8052d7ad875b977366eaffd8219d955de1ba022f83232de3504e099d039e0c1c",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 30781,
+            "sha256": "a3496f3dc52141679b517e72722f2943ab960d2c7fa925754b0b43d9ba5882b4",
+            "repeatSha256": "a3496f3dc52141679b517e72722f2943ab960d2c7fa925754b0b43d9ba5882b4",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 3862,
+            "sha256": "774bfbff24d3ef06272dec01743d7fb214c5b6cc3175381fa61c829c612f5382",
+            "repeatSha256": "774bfbff24d3ef06272dec01743d7fb214c5b6cc3175381fa61c829c612f5382",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 29610,
+            "sha256": "0a85ab6f5adbbac400d878580238fcc2bcdc08a8f04c7905e2d952284396e701",
+            "repeatSha256": "0a85ab6f5adbbac400d878580238fcc2bcdc08a8f04c7905e2d952284396e701",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 57718,
+            "sha256": "8b3ee57819a27419b81e628d0e2c07e9c398b4a664cedfb7a4afae84d0eba72d",
+            "repeatSha256": "8b3ee57819a27419b81e628d0e2c07e9c398b4a664cedfb7a4afae84d0eba72d",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 29416,
+            "sha256": "7d5d4b623d4d7f6c17d12cf268d25d3c4ebe7c155d28f661b4296dca5cf2514c",
+            "repeatSha256": "7d5d4b623d4d7f6c17d12cf268d25d3c4ebe7c155d28f661b4296dca5cf2514c",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": [
+          {
+            "severity": "warning",
+            "code": "live-text",
+            "message": "4 live text nodes require the vendored-font raster policy."
+          }
+        ]
+      },
+      "findings": []
+    },
+    {
+      "cellId": "seed-courier-field-station-v1--dieselpunk",
+      "familyId": "mechanical-retrofuture",
+      "registerId": "dieselpunk",
+      "accepted": true,
+      "sourceSha256": "163c7e73f1bdb7dc132bdf5f426332ab30257f0c9a2938741b617c48e006f87d",
+      "constructionSha256": "4db8e1e270a41f4d91bd6679c67ac5c5f03f3c5560eedc40555db08331b55d16",
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "seed-courier-field-station-v1--dieselpunk",
+        "familyId": "mechanical-retrofuture",
+        "registerId": "dieselpunk",
+        "accepted": true,
+        "svg": {
+          "sha256": "163c7e73f1bdb7dc132bdf5f426332ab30257f0c9a2938741b617c48e006f87d",
+          "bytes": 82927,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 1006,
+          "paths": 589,
+          "groups": 74,
+          "filters": 54,
+          "gradients": 5,
+          "liveText": 5
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 4303,
+            "sha256": "30e08feba3c66807ac579c55eacc22f1fc15f61192f6205df57856b66d5fa40d",
+            "repeatSha256": "30e08feba3c66807ac579c55eacc22f1fc15f61192f6205df57856b66d5fa40d",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 12446,
+            "sha256": "da14aaa3bcaeb4f0b1eff511279373182046c6a4b1cf4d883ca723bba04aa1d7",
+            "repeatSha256": "da14aaa3bcaeb4f0b1eff511279373182046c6a4b1cf4d883ca723bba04aa1d7",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 34444,
+            "sha256": "4b330b1e41e41f86b05d0bb1a43ee283d0b5f290f01982742a0c1ca92e4482ca",
+            "repeatSha256": "4b330b1e41e41f86b05d0bb1a43ee283d0b5f290f01982742a0c1ca92e4482ca",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 4303,
+            "sha256": "30e08feba3c66807ac579c55eacc22f1fc15f61192f6205df57856b66d5fa40d",
+            "repeatSha256": "30e08feba3c66807ac579c55eacc22f1fc15f61192f6205df57856b66d5fa40d",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 23925,
+            "sha256": "cca16cf54488d9dbf6d2e0c8e45d715b8544c2867a1d6a470f37b748040c878c",
+            "repeatSha256": "cca16cf54488d9dbf6d2e0c8e45d715b8544c2867a1d6a470f37b748040c878c",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 47060,
+            "sha256": "a464b7c2157f71b251268144a8adee40e2c5df2fe83bb137bca0f5aa513b4e72",
+            "repeatSha256": "a464b7c2157f71b251268144a8adee40e2c5df2fe83bb137bca0f5aa513b4e72",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 35145,
+            "sha256": "2ad9ce7f86a3668001cca1952cf65e6ccd2d7cdcdf491bd7d52d786d1b2289a1",
+            "repeatSha256": "2ad9ce7f86a3668001cca1952cf65e6ccd2d7cdcdf491bd7d52d786d1b2289a1",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": [
+          {
+            "severity": "warning",
+            "code": "live-text",
+            "message": "5 live text nodes require the vendored-font raster policy."
+          }
+        ]
+      },
+      "findings": []
+    },
+    {
+      "cellId": "seed-courier-field-station-v1--rocketpunk-atomic",
+      "familyId": "mechanical-retrofuture",
+      "registerId": "rocketpunk-atomic",
+      "accepted": true,
+      "sourceSha256": "6adb7cf8d587ffca3748e932318f145dbdcf31a8d3b99df565ab98142cde5595",
+      "constructionSha256": "b4e4c1723c1c7ad9c45611cda1080f027317beaa2aa396de6bc58ace22767ee5",
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "seed-courier-field-station-v1--rocketpunk-atomic",
+        "familyId": "mechanical-retrofuture",
+        "registerId": "rocketpunk-atomic",
+        "accepted": true,
+        "svg": {
+          "sha256": "6adb7cf8d587ffca3748e932318f145dbdcf31a8d3b99df565ab98142cde5595",
+          "bytes": 30804,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 420,
+          "paths": 184,
+          "groups": 38,
+          "filters": 25,
+          "gradients": 5,
+          "liveText": 0
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 11367,
+            "sha256": "333cf9fd45f8ec5f9936740fe64ba64387d53e1fba1edcf4e1ae42930b3322d6",
+            "repeatSha256": "333cf9fd45f8ec5f9936740fe64ba64387d53e1fba1edcf4e1ae42930b3322d6",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 31763,
+            "sha256": "0482af1743dadd280163cf241c3172c35081ffa3fd1e4c4c18f711fdb043c2ba",
+            "repeatSha256": "0482af1743dadd280163cf241c3172c35081ffa3fd1e4c4c18f711fdb043c2ba",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 85840,
+            "sha256": "270ea71be7eb4a1062fc52babf0b6fb5b1f521642b2944f1b5999f9d76575305",
+            "repeatSha256": "270ea71be7eb4a1062fc52babf0b6fb5b1f521642b2944f1b5999f9d76575305",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 11367,
+            "sha256": "333cf9fd45f8ec5f9936740fe64ba64387d53e1fba1edcf4e1ae42930b3322d6",
+            "repeatSha256": "333cf9fd45f8ec5f9936740fe64ba64387d53e1fba1edcf4e1ae42930b3322d6",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 83187,
+            "sha256": "cc31c7e3e642233a9bdea45ae98ca17818af849dd1fb1008864820fa88738e8f",
+            "repeatSha256": "cc31c7e3e642233a9bdea45ae98ca17818af849dd1fb1008864820fa88738e8f",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 148912,
+            "sha256": "f992253303985367a9d76bcba50daa2fdb4af85e6b6e5f74c75880cf39f32fee",
+            "repeatSha256": "f992253303985367a9d76bcba50daa2fdb4af85e6b6e5f74c75880cf39f32fee",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 105324,
+            "sha256": "b76c25f88777e61bec78c199c97001c474f88280b2b1eb9298f69ce9e13a611b",
+            "repeatSha256": "b76c25f88777e61bec78c199c97001c474f88280b2b1eb9298f69ce9e13a611b",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": []
+      },
+      "findings": []
+    },
+    {
+      "cellId": "seed-courier-field-station-v1--cybernetic-apparatus",
+      "familyId": "mechanical-retrofuture",
+      "registerId": "cybernetic-apparatus",
+      "accepted": true,
+      "sourceSha256": "c6744d59fbfd4a17c0e62d55dbe65f6c383790d19052ac1a925393b179d25d6a",
+      "constructionSha256": "9f88f7c0f8a74f253e622c8656ed51daf840853acd41da3cf2154f5f91b250d0",
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "seed-courier-field-station-v1--cybernetic-apparatus",
+        "familyId": "mechanical-retrofuture",
+        "registerId": "cybernetic-apparatus",
+        "accepted": true,
+        "svg": {
+          "sha256": "c6744d59fbfd4a17c0e62d55dbe65f6c383790d19052ac1a925393b179d25d6a",
+          "bytes": 26171,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 365,
+          "paths": 101,
+          "groups": 29,
+          "filters": 21,
+          "gradients": 6,
+          "liveText": 0
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 8264,
+            "sha256": "e36004c570cd87bb6fac6a3f9b5e506d9a8f2bbfa4ca855d80ef8819c1e70307",
+            "repeatSha256": "e36004c570cd87bb6fac6a3f9b5e506d9a8f2bbfa4ca855d80ef8819c1e70307",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 22520,
+            "sha256": "1edc272d95876e4887bd3da029eee71cd764cd2ff87baa334d7129de82d17233",
+            "repeatSha256": "1edc272d95876e4887bd3da029eee71cd764cd2ff87baa334d7129de82d17233",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 57127,
+            "sha256": "ecf98a59db5f0fd162da68b78ee03d90893179b3b6c9689b5e0b6c362f2af177",
+            "repeatSha256": "ecf98a59db5f0fd162da68b78ee03d90893179b3b6c9689b5e0b6c362f2af177",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 8264,
+            "sha256": "e36004c570cd87bb6fac6a3f9b5e506d9a8f2bbfa4ca855d80ef8819c1e70307",
+            "repeatSha256": "e36004c570cd87bb6fac6a3f9b5e506d9a8f2bbfa4ca855d80ef8819c1e70307",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 51393,
+            "sha256": "5b4eaf771f9394992bee7cd2352ec039b7875033c120a0396490420134b04d05",
+            "repeatSha256": "5b4eaf771f9394992bee7cd2352ec039b7875033c120a0396490420134b04d05",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 87890,
+            "sha256": "f94776d59b98013e6c0124fff359e3d2ec9e0fd84def213e5c3fa0ac1177d015",
+            "repeatSha256": "f94776d59b98013e6c0124fff359e3d2ec9e0fd84def213e5c3fa0ac1177d015",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 49635,
+            "sha256": "ab29c1d217a51564ff86856628dd16ddb3c74cb42f98779c906a9b3d2c9cbad3",
+            "repeatSha256": "ab29c1d217a51564ff86856628dd16ddb3c74cb42f98779c906a9b3d2c9cbad3",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": []
+      },
+      "findings": []
+    },
+    {
+      "cellId": "seed-courier-field-station-v1--neoclassical-restraint",
+      "familyId": "historical-ornament",
+      "registerId": "neoclassical-restraint",
+      "accepted": true,
+      "sourceSha256": "6b27b6184df5fe9fd47b16e1f6f3d461d12cdb3f317039a81a465a11b300603f",
+      "constructionSha256": "e90c9db901ae54e0f623061c1fed3a58cc74e4fff410bf16a49784a14bf50f15",
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "seed-courier-field-station-v1--neoclassical-restraint",
+        "familyId": "historical-ornament",
+        "registerId": "neoclassical-restraint",
+        "accepted": true,
+        "svg": {
+          "sha256": "6b27b6184df5fe9fd47b16e1f6f3d461d12cdb3f317039a81a465a11b300603f",
+          "bytes": 22661,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 338,
+          "paths": 107,
+          "groups": 38,
+          "filters": 26,
+          "gradients": 5,
+          "liveText": 0
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 5505,
+            "sha256": "fd271b2d09bd5622172a04ef6e89ede4b110a11a72e59dd9e801cc37f6b2816e",
+            "repeatSha256": "fd271b2d09bd5622172a04ef6e89ede4b110a11a72e59dd9e801cc37f6b2816e",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 14124,
+            "sha256": "c0aff3e072304cfed7552397bf9b0319d2e27f726a1a6fa1cfc6f62671d84368",
+            "repeatSha256": "c0aff3e072304cfed7552397bf9b0319d2e27f726a1a6fa1cfc6f62671d84368",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 38955,
+            "sha256": "b7c1982cbba1d1430c37ec5a99aaae5f28d4d7c1fb23f833db5db57699cb03a7",
+            "repeatSha256": "b7c1982cbba1d1430c37ec5a99aaae5f28d4d7c1fb23f833db5db57699cb03a7",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 5505,
+            "sha256": "fd271b2d09bd5622172a04ef6e89ede4b110a11a72e59dd9e801cc37f6b2816e",
+            "repeatSha256": "fd271b2d09bd5622172a04ef6e89ede4b110a11a72e59dd9e801cc37f6b2816e",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 41796,
+            "sha256": "76478b513cec6b0c6f16af5e4038db3614872fec050242747c57178aee851a08",
+            "repeatSha256": "76478b513cec6b0c6f16af5e4038db3614872fec050242747c57178aee851a08",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 75306,
+            "sha256": "005aeeb5111895dfb1216fbbb6ee0dfe9a89742531afe71e9ce2d56eb3ea2f3f",
+            "repeatSha256": "005aeeb5111895dfb1216fbbb6ee0dfe9a89742531afe71e9ce2d56eb3ea2f3f",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 35250,
+            "sha256": "0a487716772398e7b39b49b2699f74615dbc927a97b3faa8482e5146ac8c76d5",
+            "repeatSha256": "0a487716772398e7b39b49b2699f74615dbc927a97b3faa8482e5146ac8c76d5",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": []
+      },
+      "findings": []
+    },
+    {
+      "cellId": "seed-courier-field-station-v1--baroque-drama",
+      "familyId": "historical-ornament",
+      "registerId": "baroque-drama",
+      "accepted": true,
+      "sourceSha256": "cf9cf27f7bd9c5068a275a75f128f00514ea14a8b8a79eb9cc58e74a498a3f7b",
+      "constructionSha256": "ccfc2af4712e7ae9bd940fb888afcd02285da81e29b429723302008cf297472e",
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "seed-courier-field-station-v1--baroque-drama",
+        "familyId": "historical-ornament",
+        "registerId": "baroque-drama",
+        "accepted": true,
+        "svg": {
+          "sha256": "cf9cf27f7bd9c5068a275a75f128f00514ea14a8b8a79eb9cc58e74a498a3f7b",
+          "bytes": 58674,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 797,
+          "paths": 366,
+          "groups": 54,
+          "filters": 40,
+          "gradients": 4,
+          "liveText": 0
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 4810,
+            "sha256": "952bf06adb58f3258c2ee6f19785b32aff20d095d7c36f1dd6dc631ef67bd18a",
+            "repeatSha256": "952bf06adb58f3258c2ee6f19785b32aff20d095d7c36f1dd6dc631ef67bd18a",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 12529,
+            "sha256": "285c4bad2146154a2c9a2802859314462968b7073a4a088af5e15e6e8dda0db9",
+            "repeatSha256": "285c4bad2146154a2c9a2802859314462968b7073a4a088af5e15e6e8dda0db9",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 30552,
+            "sha256": "12e0bee06d5d4e0c59379b6ba6296514cd0d0cd9cdd9536cc00b871fe47fc841",
+            "repeatSha256": "12e0bee06d5d4e0c59379b6ba6296514cd0d0cd9cdd9536cc00b871fe47fc841",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 4810,
+            "sha256": "952bf06adb58f3258c2ee6f19785b32aff20d095d7c36f1dd6dc631ef67bd18a",
+            "repeatSha256": "952bf06adb58f3258c2ee6f19785b32aff20d095d7c36f1dd6dc631ef67bd18a",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 35219,
+            "sha256": "e2c18fc18c195aa47a4161a9093d73a291d1da4ad41b3b55870d5316f4d57d2a",
+            "repeatSha256": "e2c18fc18c195aa47a4161a9093d73a291d1da4ad41b3b55870d5316f4d57d2a",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 58004,
+            "sha256": "7800202bd046cda122ff49016c4883bf8d2594ba8021d7f4b04037e568fcf496",
+            "repeatSha256": "7800202bd046cda122ff49016c4883bf8d2594ba8021d7f4b04037e568fcf496",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 34367,
+            "sha256": "d079ac90c889657f6436e297d9d2bfbcead4c4859e416f8fd5dec3903fa04f6c",
+            "repeatSha256": "d079ac90c889657f6436e297d9d2bfbcead4c4859e416f8fd5dec3903fa04f6c",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": []
+      },
+      "findings": []
+    },
+    {
+      "cellId": "seed-courier-field-station-v1--regency-refinement",
+      "familyId": "historical-ornament",
+      "registerId": "regency-refinement",
+      "accepted": true,
+      "sourceSha256": "4d6105f0a143a4dd7a4ce20c20650d031574982c5e52ad55fa3db83edc248573",
+      "constructionSha256": "38d33b6906e9775bc0f880b0dd79750c0730932907c1f69353e2cc20472e3325",
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "seed-courier-field-station-v1--regency-refinement",
+        "familyId": "historical-ornament",
+        "registerId": "regency-refinement",
+        "accepted": true,
+        "svg": {
+          "sha256": "4d6105f0a143a4dd7a4ce20c20650d031574982c5e52ad55fa3db83edc248573",
+          "bytes": 19615,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 273,
+          "paths": 120,
+          "groups": 34,
+          "filters": 16,
+          "gradients": 1,
+          "liveText": 0
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 9503,
+            "sha256": "e31fec8aae25d36ba93cf50d1d458c59dc102e3cb55c9eee0c725c0b5b7ed768",
+            "repeatSha256": "e31fec8aae25d36ba93cf50d1d458c59dc102e3cb55c9eee0c725c0b5b7ed768",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 26719,
+            "sha256": "29bc80fde54f619497e02736df207d707afb0122a493f795cb58969da96eca84",
+            "repeatSha256": "29bc80fde54f619497e02736df207d707afb0122a493f795cb58969da96eca84",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 73922,
+            "sha256": "5a18a00ac8cc7c96cbe9885968a28c95014569180d3f9f58cd203f176026e9a1",
+            "repeatSha256": "5a18a00ac8cc7c96cbe9885968a28c95014569180d3f9f58cd203f176026e9a1",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 9503,
+            "sha256": "e31fec8aae25d36ba93cf50d1d458c59dc102e3cb55c9eee0c725c0b5b7ed768",
+            "repeatSha256": "e31fec8aae25d36ba93cf50d1d458c59dc102e3cb55c9eee0c725c0b5b7ed768",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 81617,
+            "sha256": "4b5529a12a82e8d00bace85da85184a2b2ebeab0276c8e80caa95fddd7f55e60",
+            "repeatSha256": "4b5529a12a82e8d00bace85da85184a2b2ebeab0276c8e80caa95fddd7f55e60",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 144778,
+            "sha256": "bca284d58669cde9246580765da65b2b251e9a4a8b443ff475d1662186bcca0d",
+            "repeatSha256": "bca284d58669cde9246580765da65b2b251e9a4a8b443ff475d1662186bcca0d",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 81126,
+            "sha256": "4dfa90b1b1eb022f51be34847ee0c8bef120097f96410dc5d1b60508074afb58",
+            "repeatSha256": "4dfa90b1b1eb022f51be34847ee0c8bef120097f96410dc5d1b60508074afb58",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": []
+      },
+      "findings": []
+    },
+    {
+      "cellId": "seed-courier-field-station-v1--victorian-density",
+      "familyId": "historical-ornament",
+      "registerId": "victorian-density",
+      "accepted": true,
+      "sourceSha256": "cb6d8b194a07c720d0d23142d441f01935713d727315f3195f54623bb90a491a",
+      "constructionSha256": "f18c957b2e076999b6091cb9a10b21870e0a42f6af1cadad84f4366014f5b7a0",
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "seed-courier-field-station-v1--victorian-density",
+        "familyId": "historical-ornament",
+        "registerId": "victorian-density",
+        "accepted": true,
+        "svg": {
+          "sha256": "cb6d8b194a07c720d0d23142d441f01935713d727315f3195f54623bb90a491a",
+          "bytes": 87758,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 1418,
+          "paths": 352,
+          "groups": 56,
+          "filters": 37,
+          "gradients": 2,
+          "liveText": 0
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 15967,
+            "sha256": "41f2266345e27e3337f86d8f7f868092318667698e8037c6a277bf4c5beb5a3f",
+            "repeatSha256": "41f2266345e27e3337f86d8f7f868092318667698e8037c6a277bf4c5beb5a3f",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 49092,
+            "sha256": "9a50f03b897f2110a2b42a9bc8249df5884e153dae57a572ca7a6459a8723db9",
+            "repeatSha256": "9a50f03b897f2110a2b42a9bc8249df5884e153dae57a572ca7a6459a8723db9",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 137604,
+            "sha256": "b46a429b9e19da1d9b90387bdfc8e6000c4e76101da98a62be163f7c2707b7d1",
+            "repeatSha256": "b46a429b9e19da1d9b90387bdfc8e6000c4e76101da98a62be163f7c2707b7d1",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 15967,
+            "sha256": "41f2266345e27e3337f86d8f7f868092318667698e8037c6a277bf4c5beb5a3f",
+            "repeatSha256": "41f2266345e27e3337f86d8f7f868092318667698e8037c6a277bf4c5beb5a3f",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 163223,
+            "sha256": "e46f88156b899c13e13ffc1e1ad2ed02007f7dab9bd565ba52b168e8188e427f",
+            "repeatSha256": "e46f88156b899c13e13ffc1e1ad2ed02007f7dab9bd565ba52b168e8188e427f",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 294698,
+            "sha256": "367d2464cb1bcc7f9997c921f44446bc06cda35f9288b6a81dce852c5297e4c2",
+            "repeatSha256": "367d2464cb1bcc7f9997c921f44446bc06cda35f9288b6a81dce852c5297e4c2",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 161992,
+            "sha256": "98676c65c528699368fe49a5087fb31fc2e227818489a1e81fc28dcaa8fc5254",
+            "repeatSha256": "98676c65c528699368fe49a5087fb31fc2e227818489a1e81fc28dcaa8fc5254",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": []
+      },
+      "findings": []
+    },
+    {
+      "cellId": "seed-courier-field-station-v1--art-nouveau",
+      "familyId": "organic-decorative",
+      "registerId": "art-nouveau",
+      "accepted": true,
+      "sourceSha256": "df5abfb455ebf415fa35360d7ab0361d3eec1fa07020ec3d2e5694773c1a1f80",
+      "constructionSha256": "9a9bde5653812dd6ac4fbd92e4540e2eadad7d138c01bc0d54823fc63ad687d5",
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "seed-courier-field-station-v1--art-nouveau",
+        "familyId": "organic-decorative",
+        "registerId": "art-nouveau",
+        "accepted": true,
+        "svg": {
+          "sha256": "df5abfb455ebf415fa35360d7ab0361d3eec1fa07020ec3d2e5694773c1a1f80",
+          "bytes": 8106,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 93,
+          "paths": 43,
+          "groups": 12,
+          "filters": 0,
+          "gradients": 0,
+          "liveText": 0
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 16672,
+            "sha256": "c5d6e7aaabb49819d8b0d1a9aeadaa3a2ce1faadea3d3224de59b6db780989a1",
+            "repeatSha256": "c5d6e7aaabb49819d8b0d1a9aeadaa3a2ce1faadea3d3224de59b6db780989a1",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 38186,
+            "sha256": "a749137035ed6f041a74086bed968ae551b1e72f218cb136152a1b259a4d3062",
+            "repeatSha256": "a749137035ed6f041a74086bed968ae551b1e72f218cb136152a1b259a4d3062",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 78863,
+            "sha256": "667c7e024e0b81e8de6a8b6d2c16bf4a37dfe6718f67e4a7afe8697a9d1d12e8",
+            "repeatSha256": "667c7e024e0b81e8de6a8b6d2c16bf4a37dfe6718f67e4a7afe8697a9d1d12e8",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 16672,
+            "sha256": "c5d6e7aaabb49819d8b0d1a9aeadaa3a2ce1faadea3d3224de59b6db780989a1",
+            "repeatSha256": "c5d6e7aaabb49819d8b0d1a9aeadaa3a2ce1faadea3d3224de59b6db780989a1",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 67396,
+            "sha256": "336d2e0190eecdb5c0e172b979e5ff873439705de61a8e6c4e4f83e7c398fbf9",
+            "repeatSha256": "336d2e0190eecdb5c0e172b979e5ff873439705de61a8e6c4e4f83e7c398fbf9",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 106488,
+            "sha256": "4a7d2de2ab1185840926d6683efdb32d15d56986958c801bfcd0c66f18f6aa72",
+            "repeatSha256": "4a7d2de2ab1185840926d6683efdb32d15d56986958c801bfcd0c66f18f6aa72",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 61383,
+            "sha256": "ad1b287cca079241665b4608d3628dbb3981991d28a27a38a6efeb66fa683a41",
+            "repeatSha256": "ad1b287cca079241665b4608d3628dbb3981991d28a27a38a6efeb66fa683a41",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": []
+      },
+      "findings": []
+    },
+    {
+      "cellId": "seed-courier-field-station-v1--biomorphic",
+      "familyId": "organic-decorative",
+      "registerId": "biomorphic",
+      "accepted": true,
+      "sourceSha256": "8c369ca971b1eb283955d80df3f931062d7382db86732425b898ef9ceb64f18a",
+      "constructionSha256": "beeb25b7bb991fc2dea46aa07a96d4a209b775c421c77e98659b03ad2484f986",
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "seed-courier-field-station-v1--biomorphic",
+        "familyId": "organic-decorative",
+        "registerId": "biomorphic",
+        "accepted": true,
+        "svg": {
+          "sha256": "8c369ca971b1eb283955d80df3f931062d7382db86732425b898ef9ceb64f18a",
+          "bytes": 5091,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 66,
+          "paths": 27,
+          "groups": 12,
+          "filters": 0,
+          "gradients": 0,
+          "liveText": 0
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 12368,
+            "sha256": "23e47ecb061cb4fa045b2642bf2910642351efbd87a9e77d254bba4de0f7047e",
+            "repeatSha256": "23e47ecb061cb4fa045b2642bf2910642351efbd87a9e77d254bba4de0f7047e",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 25014,
+            "sha256": "643ff32a08090cbcd9b3591e37f8dda9ad6a6b250c7c6a17484064d6dbacc54f",
+            "repeatSha256": "643ff32a08090cbcd9b3591e37f8dda9ad6a6b250c7c6a17484064d6dbacc54f",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 50570,
+            "sha256": "a2a8d70e41ae666702f11693fa6a577bfcd3f78b239a68c015b78e11d2f777df",
+            "repeatSha256": "a2a8d70e41ae666702f11693fa6a577bfcd3f78b239a68c015b78e11d2f777df",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 12368,
+            "sha256": "23e47ecb061cb4fa045b2642bf2910642351efbd87a9e77d254bba4de0f7047e",
+            "repeatSha256": "23e47ecb061cb4fa045b2642bf2910642351efbd87a9e77d254bba4de0f7047e",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 43412,
+            "sha256": "a4a216d1ecfc86de9ecf38c514a6889569af4d114bbfba484e96337f5007a049",
+            "repeatSha256": "a4a216d1ecfc86de9ecf38c514a6889569af4d114bbfba484e96337f5007a049",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 68750,
+            "sha256": "1d7f7a112530f3a7473f402f2b65d24b08d8c8dc84db30c42e2ad8ffb46b7f28",
+            "repeatSha256": "1d7f7a112530f3a7473f402f2b65d24b08d8c8dc84db30c42e2ad8ffb46b7f28",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 40636,
+            "sha256": "0e811c5b4a1d84a3e0287248389f4ea99b9e4a85c63390c716446d7fffc686da",
+            "repeatSha256": "0e811c5b4a1d84a3e0287248389f4ea99b9e4a85c63390c716446d7fffc686da",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": []
+      },
+      "findings": []
+    },
+    {
+      "cellId": "seed-courier-field-station-v1--cottage-botanical",
+      "familyId": "organic-decorative",
+      "registerId": "cottage-botanical",
+      "accepted": true,
+      "sourceSha256": "1b042ba825f931a0e1c95b851eaefc025f7f96a22301ed00c3c0f42055e000e3",
+      "constructionSha256": "f874c806e0e00eb6eacb253fb79d84360a85265fb444bc4c33dbce775339491b",
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "seed-courier-field-station-v1--cottage-botanical",
+        "familyId": "organic-decorative",
+        "registerId": "cottage-botanical",
+        "accepted": true,
+        "svg": {
+          "sha256": "1b042ba825f931a0e1c95b851eaefc025f7f96a22301ed00c3c0f42055e000e3",
+          "bytes": 16562,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 186,
+          "paths": 61,
+          "groups": 28,
+          "filters": 12,
+          "gradients": 1,
+          "liveText": 9
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 14014,
+            "sha256": "4a65ab3a7a74f5cd87c3a2881b0cf33b0ff8e0f66bb6a4002a4eaaeb88b7974b",
+            "repeatSha256": "4a65ab3a7a74f5cd87c3a2881b0cf33b0ff8e0f66bb6a4002a4eaaeb88b7974b",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 38010,
+            "sha256": "86cd92e245348f942abfce36831680b9e88ecf0ad8e741ab86ccc1e5ff8f1a19",
+            "repeatSha256": "86cd92e245348f942abfce36831680b9e88ecf0ad8e741ab86ccc1e5ff8f1a19",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 98834,
+            "sha256": "0e098d5ccf49e9be24fbae4c775c8cfaccdfe94f6eeaf641930a62386feb06f2",
+            "repeatSha256": "0e098d5ccf49e9be24fbae4c775c8cfaccdfe94f6eeaf641930a62386feb06f2",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 14014,
+            "sha256": "4a65ab3a7a74f5cd87c3a2881b0cf33b0ff8e0f66bb6a4002a4eaaeb88b7974b",
+            "repeatSha256": "4a65ab3a7a74f5cd87c3a2881b0cf33b0ff8e0f66bb6a4002a4eaaeb88b7974b",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 105873,
+            "sha256": "7a84ebac1f26b65d5e62f0d5f67f63f922561ad76434b2256342cc556a9ddae8",
+            "repeatSha256": "7a84ebac1f26b65d5e62f0d5f67f63f922561ad76434b2256342cc556a9ddae8",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 191829,
+            "sha256": "9ab7e1b9aabffc474383014f06833420b105c836466f8706352a6eea6295eeca",
+            "repeatSha256": "9ab7e1b9aabffc474383014f06833420b105c836466f8706352a6eea6295eeca",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 101836,
+            "sha256": "f1d4290837fbb45b0ff89b413833df73c3b17a6e6b12c80d4cd196f44d23abb0",
+            "repeatSha256": "f1d4290837fbb45b0ff89b413833df73c3b17a6e6b12c80d4cd196f44d23abb0",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": [
+          {
+            "severity": "warning",
+            "code": "live-text",
+            "message": "9 live text nodes require the vendored-font raster policy."
+          }
+        ]
+      },
+      "findings": []
+    },
+    {
+      "cellId": "seed-courier-field-station-v1--japandi-natural",
+      "familyId": "organic-decorative",
+      "registerId": "japandi-natural",
+      "accepted": true,
+      "sourceSha256": "2e4883c8c58691d89d237aaa860b90770c241b53271e78b0c1c592e3c9e73a98",
+      "constructionSha256": "d2ec08f8f4ac79086800d686bbbe809cb4276f609bf5cfc71aec20c496342de1",
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "seed-courier-field-station-v1--japandi-natural",
+        "familyId": "organic-decorative",
+        "registerId": "japandi-natural",
+        "accepted": true,
+        "svg": {
+          "sha256": "2e4883c8c58691d89d237aaa860b90770c241b53271e78b0c1c592e3c9e73a98",
+          "bytes": 13985,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 197,
+          "paths": 58,
+          "groups": 26,
+          "filters": 15,
+          "gradients": 3,
+          "liveText": 0
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 8193,
+            "sha256": "7862353f867e43495f438d3a2e64bc1edba06fdff0e2871a86b57e08cb6d2679",
+            "repeatSha256": "7862353f867e43495f438d3a2e64bc1edba06fdff0e2871a86b57e08cb6d2679",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 22866,
+            "sha256": "ae0a828a2a134354f91ed6ac48f5aa0653bfcfa44de4e33a67c52f36b5bc4af4",
+            "repeatSha256": "ae0a828a2a134354f91ed6ac48f5aa0653bfcfa44de4e33a67c52f36b5bc4af4",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 63315,
+            "sha256": "fc5bd34d8e84f7d88c76d732cf886e6cc6edc85311ac6634a16a3b816c7b6d82",
+            "repeatSha256": "fc5bd34d8e84f7d88c76d732cf886e6cc6edc85311ac6634a16a3b816c7b6d82",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 8193,
+            "sha256": "7862353f867e43495f438d3a2e64bc1edba06fdff0e2871a86b57e08cb6d2679",
+            "repeatSha256": "7862353f867e43495f438d3a2e64bc1edba06fdff0e2871a86b57e08cb6d2679",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 67555,
+            "sha256": "9286b4c872a77f8bffe008bff67338f1f6b1fe4357b52522d871d910e02c0ba6",
+            "repeatSha256": "9286b4c872a77f8bffe008bff67338f1f6b1fe4357b52522d871d910e02c0ba6",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 124069,
+            "sha256": "290f374e0fd47ae76f39fde33bd298c5a8299f4450b84db91305105248c609d0",
+            "repeatSha256": "290f374e0fd47ae76f39fde33bd298c5a8299f4450b84db91305105248c609d0",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 62950,
+            "sha256": "fa555b978d37ab6acb640584b7b0c0258a9a7abe3faebab9d0693a61dc6218fa",
+            "repeatSha256": "fa555b978d37ab6acb640584b7b0c0258a9a7abe3faebab9d0693a61dc6218fa",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": []
+      },
+      "findings": []
+    },
+    {
+      "cellId": "seed-courier-field-station-v1--pixel-art",
+      "familyId": "digital-nostalgia",
+      "registerId": "pixel-art",
+      "accepted": true,
+      "sourceSha256": "e081685fad9319041c297bc2c3e56ecee96225aea32bfc9559772c554ce97cdb",
+      "constructionSha256": "828555caf204a83cb726bf7023ccc6c1ef836c33cdee0de80043e3f245277e71",
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "seed-courier-field-station-v1--pixel-art",
+        "familyId": "digital-nostalgia",
+        "registerId": "pixel-art",
+        "accepted": true,
+        "svg": {
+          "sha256": "e081685fad9319041c297bc2c3e56ecee96225aea32bfc9559772c554ce97cdb",
+          "bytes": 27101,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 514,
+          "paths": 463,
+          "groups": 50,
+          "filters": 0,
+          "gradients": 0,
+          "liveText": 0
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 3565,
+            "sha256": "b6508ba55f1d9c20a202e61ee188be705e7ef3aaa96eb67e30230995e4b9e607",
+            "repeatSha256": "b6508ba55f1d9c20a202e61ee188be705e7ef3aaa96eb67e30230995e4b9e607",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 6531,
+            "sha256": "696cc73eb07f73b73981e93673a491300827bdafb4accad513e1ff3c9ad901c6",
+            "repeatSha256": "696cc73eb07f73b73981e93673a491300827bdafb4accad513e1ff3c9ad901c6",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 12426,
+            "sha256": "9d549a6ff26c82fee7ca634d953112bed7658dc081721a6f0092c979d28bfc7f",
+            "repeatSha256": "9d549a6ff26c82fee7ca634d953112bed7658dc081721a6f0092c979d28bfc7f",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 3565,
+            "sha256": "b6508ba55f1d9c20a202e61ee188be705e7ef3aaa96eb67e30230995e4b9e607",
+            "repeatSha256": "b6508ba55f1d9c20a202e61ee188be705e7ef3aaa96eb67e30230995e4b9e607",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 11877,
+            "sha256": "c1dfbb95183dc1eee3f44fd4cafcd0b059e5e1a2617c1e33800dd54e25ad29a3",
+            "repeatSha256": "c1dfbb95183dc1eee3f44fd4cafcd0b059e5e1a2617c1e33800dd54e25ad29a3",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 18851,
+            "sha256": "76237ea7bd9f2fe707e8daae29c2e0961bdde8558ab0fc6e6053a68837690f88",
+            "repeatSha256": "76237ea7bd9f2fe707e8daae29c2e0961bdde8558ab0fc6e6053a68837690f88",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 10370,
+            "sha256": "0146b0440c54623038895209f47c084a2f476b341f4243dffad11ead2fb60f30",
+            "repeatSha256": "0146b0440c54623038895209f47c084a2f476b341f4243dffad11ead2fb60f30",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": []
+      },
+      "findings": []
+    },
+    {
+      "cellId": "seed-courier-field-station-v1--y2k",
+      "familyId": "digital-nostalgia",
+      "registerId": "y2k",
+      "accepted": true,
+      "sourceSha256": "008fd5fd83d6a0d4f6581f90baecf640fd922b65472f3591c58d43d2f1a30351",
+      "constructionSha256": "3239e0eae0123a0156f18e4311198f8e7bb917824c959b30a28f697a6cfc797c",
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "seed-courier-field-station-v1--y2k",
+        "familyId": "digital-nostalgia",
+        "registerId": "y2k",
+        "accepted": true,
+        "svg": {
+          "sha256": "008fd5fd83d6a0d4f6581f90baecf640fd922b65472f3591c58d43d2f1a30351",
+          "bytes": 34594,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 478,
+          "paths": 101,
+          "groups": 52,
+          "filters": 34,
+          "gradients": 21,
+          "liveText": 0
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 21139,
+            "sha256": "a9c10f53ad0b62c7c9cacef40224e0dc75eaa5b0c4eda8e8d1fe36b07780dff9",
+            "repeatSha256": "a9c10f53ad0b62c7c9cacef40224e0dc75eaa5b0c4eda8e8d1fe36b07780dff9",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 61617,
+            "sha256": "6fa6490fc429bfbb56ba6023a8941b0c4bc66cd6fb3ff55605102fe036ee6fe5",
+            "repeatSha256": "6fa6490fc429bfbb56ba6023a8941b0c4bc66cd6fb3ff55605102fe036ee6fe5",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 174094,
+            "sha256": "0d3ebd6ec1d4caf4fe9e7cb8bf6723cd4b0437f987dd90ce2e08bd018006b318",
+            "repeatSha256": "0d3ebd6ec1d4caf4fe9e7cb8bf6723cd4b0437f987dd90ce2e08bd018006b318",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 21139,
+            "sha256": "a9c10f53ad0b62c7c9cacef40224e0dc75eaa5b0c4eda8e8d1fe36b07780dff9",
+            "repeatSha256": "a9c10f53ad0b62c7c9cacef40224e0dc75eaa5b0c4eda8e8d1fe36b07780dff9",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 182824,
+            "sha256": "6515ccabe38f32b85e42b889da6352f460225191cbfbf61bf0ae96a7922896cf",
+            "repeatSha256": "6515ccabe38f32b85e42b889da6352f460225191cbfbf61bf0ae96a7922896cf",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 332316,
+            "sha256": "3f6b98a5ae77934b8536c2b7d1fe6dd2129ea5ad78943a9c19bcf0ec532ad6a6",
+            "repeatSha256": "3f6b98a5ae77934b8536c2b7d1fe6dd2129ea5ad78943a9c19bcf0ec532ad6a6",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 147246,
+            "sha256": "33688fc5ae2b333daddbaae86e0677ed5f7a754656a080a8f56f46cbf6f3b738",
+            "repeatSha256": "33688fc5ae2b333daddbaae86e0677ed5f7a754656a080a8f56f46cbf6f3b738",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": []
+      },
+      "findings": []
+    },
+    {
+      "cellId": "seed-courier-field-station-v1--synthwave",
+      "familyId": "digital-nostalgia",
+      "registerId": "synthwave",
+      "accepted": true,
+      "sourceSha256": "4cd7f8a219a54437dca1d17ad69a200758ef4edab23dc1fc58f8a5bd70d39e3c",
+      "constructionSha256": "629bb71a545b600a550a07d558772e12a37aaeec68444489e8185acee4f90db1",
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "seed-courier-field-station-v1--synthwave",
+        "familyId": "digital-nostalgia",
+        "registerId": "synthwave",
+        "accepted": true,
+        "svg": {
+          "sha256": "4cd7f8a219a54437dca1d17ad69a200758ef4edab23dc1fc58f8a5bd70d39e3c",
+          "bytes": 8586,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 132,
+          "paths": 44,
+          "groups": 14,
+          "filters": 0,
+          "gradients": 7,
+          "liveText": 0
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 14781,
+            "sha256": "9083b9f01178add42d6630b8f418b33b4f85b2bd85e7249ad3cdbacf9c874dad",
+            "repeatSha256": "9083b9f01178add42d6630b8f418b33b4f85b2bd85e7249ad3cdbacf9c874dad",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 37127,
+            "sha256": "f9a024e45a4693450addb7eae805f8ebb2ed6940104284024bbbff5483481923",
+            "repeatSha256": "f9a024e45a4693450addb7eae805f8ebb2ed6940104284024bbbff5483481923",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 81724,
+            "sha256": "124df1d486626ea59e20332cdbeec556a1f7f740f8850507da02b1c4e6769dc0",
+            "repeatSha256": "124df1d486626ea59e20332cdbeec556a1f7f740f8850507da02b1c4e6769dc0",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 14781,
+            "sha256": "9083b9f01178add42d6630b8f418b33b4f85b2bd85e7249ad3cdbacf9c874dad",
+            "repeatSha256": "9083b9f01178add42d6630b8f418b33b4f85b2bd85e7249ad3cdbacf9c874dad",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 75287,
+            "sha256": "c16d4b8b58bae579cc76299306bbb42f6374538bfeec5eda464c62ee1616064e",
+            "repeatSha256": "c16d4b8b58bae579cc76299306bbb42f6374538bfeec5eda464c62ee1616064e",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 121477,
+            "sha256": "b37327cc6f6afc4fee79ece0756b483c584223175fd7f738a10f28a078d97ace",
+            "repeatSha256": "b37327cc6f6afc4fee79ece0756b483c584223175fd7f738a10f28a078d97ace",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 82620,
+            "sha256": "0bfdfcb665cc64731e7d5a3cc11d7ad43635ad124e6ea0bb6eb2598db0035d5f",
+            "repeatSha256": "0bfdfcb665cc64731e7d5a3cc11d7ad43635ad124e6ea0bb6eb2598db0035d5f",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": []
+      },
+      "findings": []
+    },
+    {
+      "cellId": "seed-courier-field-station-v1--vaporwave",
+      "familyId": "digital-nostalgia",
+      "registerId": "vaporwave",
+      "accepted": true,
+      "sourceSha256": "6829bba8c1b28c0904e2014bb2472e4e2c0e04005161f43b4237ce1e5bf1504b",
+      "constructionSha256": "87d27909622ac8789dc5313b7c76a1f79c2f6114cec6b6f06cc783967de50260",
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "seed-courier-field-station-v1--vaporwave",
+        "familyId": "digital-nostalgia",
+        "registerId": "vaporwave",
+        "accepted": true,
+        "svg": {
+          "sha256": "6829bba8c1b28c0904e2014bb2472e4e2c0e04005161f43b4237ce1e5bf1504b",
+          "bytes": 16162,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 187,
+          "paths": 65,
+          "groups": 21,
+          "filters": 1,
+          "gradients": 6,
+          "liveText": 24
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 19207,
+            "sha256": "0f3f88cc686977e3d1421b6b0953d0ddcbaafc56f96935779c3462f4744661e8",
+            "repeatSha256": "0f3f88cc686977e3d1421b6b0953d0ddcbaafc56f96935779c3462f4744661e8",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 46840,
+            "sha256": "64770f1de453e2aa877e961251b4dc56c56bbca465213bdaba06d376275cdb42",
+            "repeatSha256": "64770f1de453e2aa877e961251b4dc56c56bbca465213bdaba06d376275cdb42",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 108082,
+            "sha256": "8c31b99f57b5dd3b7ea9acb71d7fc5dc9939e94e1e324fcf2681f47547bc1103",
+            "repeatSha256": "8c31b99f57b5dd3b7ea9acb71d7fc5dc9939e94e1e324fcf2681f47547bc1103",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 19207,
+            "sha256": "0f3f88cc686977e3d1421b6b0953d0ddcbaafc56f96935779c3462f4744661e8",
+            "repeatSha256": "0f3f88cc686977e3d1421b6b0953d0ddcbaafc56f96935779c3462f4744661e8",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 106932,
+            "sha256": "7fb9fef3562de0af86b098a5e24f1e349e02538a6999e7c0fd59853ad9b9c981",
+            "repeatSha256": "7fb9fef3562de0af86b098a5e24f1e349e02538a6999e7c0fd59853ad9b9c981",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 175090,
+            "sha256": "08921aab364d4e557e4093214e67b242eed9b6fb6f28186e51ca269eedd6204c",
+            "repeatSha256": "08921aab364d4e557e4093214e67b242eed9b6fb6f28186e51ca269eedd6204c",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 89087,
+            "sha256": "3a180f12108bce292a2936858d54f141eed395f6876ceb6ae406f49954e83913",
+            "repeatSha256": "3a180f12108bce292a2936858d54f141eed395f6876ceb6ae406f49954e83913",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": [
+          {
+            "severity": "warning",
+            "code": "live-text",
+            "message": "24 live text nodes require the vendored-font raster policy."
+          }
+        ]
+      },
+      "findings": []
+    },
+    {
+      "cellId": "seed-courier-field-station-v1--scrapbook",
+      "familyId": "collage-counterculture",
+      "registerId": "scrapbook",
+      "accepted": true,
+      "sourceSha256": "a3058254b6dc2bd41994d6be4a3c82c668ed76cf20e88b981908e2712725bb2b",
+      "constructionSha256": "2cfd15e01f19af4220bb2f98fee7918390e7b25fa1e91888a07d9028eb647109",
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "seed-courier-field-station-v1--scrapbook",
+        "familyId": "collage-counterculture",
+        "registerId": "scrapbook",
+        "accepted": true,
+        "svg": {
+          "sha256": "a3058254b6dc2bd41994d6be4a3c82c668ed76cf20e88b981908e2712725bb2b",
+          "bytes": 12903,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 102,
+          "paths": 34,
+          "groups": 14,
+          "filters": 0,
+          "gradients": 0,
+          "liveText": 9
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 4758,
+            "sha256": "b0238533a9ff1a1e964f3e3bddf29abf571b0983c93a988c2c9cc5b8936acac9",
+            "repeatSha256": "b0238533a9ff1a1e964f3e3bddf29abf571b0983c93a988c2c9cc5b8936acac9",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 10023,
+            "sha256": "aeaa27c689123dc01589a13271b88b7e81542158fa6afd18d9eb8a3d878c3a58",
+            "repeatSha256": "aeaa27c689123dc01589a13271b88b7e81542158fa6afd18d9eb8a3d878c3a58",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 22188,
+            "sha256": "bbf16f55800814135b28113455f2a5e82ff2f0be99aee135bbd18dc33e4a0155",
+            "repeatSha256": "bbf16f55800814135b28113455f2a5e82ff2f0be99aee135bbd18dc33e4a0155",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 4758,
+            "sha256": "b0238533a9ff1a1e964f3e3bddf29abf571b0983c93a988c2c9cc5b8936acac9",
+            "repeatSha256": "b0238533a9ff1a1e964f3e3bddf29abf571b0983c93a988c2c9cc5b8936acac9",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 22520,
+            "sha256": "e77d58498172417370a18285fb85426cf230d2155650ff970806ff23e66cd604",
+            "repeatSha256": "e77d58498172417370a18285fb85426cf230d2155650ff970806ff23e66cd604",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 34737,
+            "sha256": "7766937f025d4285e6a9eb02a1036591bf6e8f19fc33e249acae1d57811efd81",
+            "repeatSha256": "7766937f025d4285e6a9eb02a1036591bf6e8f19fc33e249acae1d57811efd81",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 22565,
+            "sha256": "b178eea5c9c8164397e1ed940942ddedf5f041e6ae39158b80fdec4c1f1a9c97",
+            "repeatSha256": "b178eea5c9c8164397e1ed940942ddedf5f041e6ae39158b80fdec4c1f1a9c97",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": [
+          {
+            "severity": "warning",
+            "code": "live-text",
+            "message": "9 live text nodes require the vendored-font raster policy."
+          }
+        ]
+      },
+      "findings": []
+    },
+    {
+      "cellId": "seed-courier-field-station-v1--mixed-media",
+      "familyId": "collage-counterculture",
+      "registerId": "mixed-media",
+      "accepted": true,
+      "sourceSha256": "e569cf889f70d62cc3c4fb8b1b6be090580b7dcff29fcbbebfcecc148e168446",
+      "constructionSha256": "775657f8513e588413f414f327adb320c47f0bb5999192c50c93d9a16e9ce6d8",
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "seed-courier-field-station-v1--mixed-media",
+        "familyId": "collage-counterculture",
+        "registerId": "mixed-media",
+        "accepted": true,
+        "svg": {
+          "sha256": "e569cf889f70d62cc3c4fb8b1b6be090580b7dcff29fcbbebfcecc148e168446",
+          "bytes": 18933,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 179,
+          "paths": 75,
+          "groups": 24,
+          "filters": 10,
+          "gradients": 1,
+          "liveText": 0
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 12399,
+            "sha256": "53c113146c5b89efe3e0cc262d5d0d7857cca537915987a24391f34d252ac328",
+            "repeatSha256": "53c113146c5b89efe3e0cc262d5d0d7857cca537915987a24391f34d252ac328",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 29917,
+            "sha256": "e727c24f5387b5924d759c8acdf4fd808a7e8721627586eaf35eb72bfebfc92d",
+            "repeatSha256": "e727c24f5387b5924d759c8acdf4fd808a7e8721627586eaf35eb72bfebfc92d",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 77199,
+            "sha256": "f58fc3747cf14fe76ec4eca8b566b725bdb72ffc37df5fd73f4fe25622ef6076",
+            "repeatSha256": "f58fc3747cf14fe76ec4eca8b566b725bdb72ffc37df5fd73f4fe25622ef6076",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 12399,
+            "sha256": "53c113146c5b89efe3e0cc262d5d0d7857cca537915987a24391f34d252ac328",
+            "repeatSha256": "53c113146c5b89efe3e0cc262d5d0d7857cca537915987a24391f34d252ac328",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 75791,
+            "sha256": "de68f96040b3aa4976322e7f25447b41a0ca050ccd325e0c618baad307b1166c",
+            "repeatSha256": "de68f96040b3aa4976322e7f25447b41a0ca050ccd325e0c618baad307b1166c",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 129784,
+            "sha256": "5d4dd8b66756457b8f4e16ff9b8e630c4040b0cd6ff6601c001f6a5da8e72d09",
+            "repeatSha256": "5d4dd8b66756457b8f4e16ff9b8e630c4040b0cd6ff6601c001f6a5da8e72d09",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 64754,
+            "sha256": "a448e164c54ed8bb1e0f03e7aa5c1994fca8fc96b613df6d8e51b50b99192091",
+            "repeatSha256": "a448e164c54ed8bb1e0f03e7aa5c1994fca8fc96b613df6d8e51b50b99192091",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": []
+      },
+      "findings": []
+    },
+    {
+      "cellId": "seed-courier-field-station-v1--anti-design",
+      "familyId": "collage-counterculture",
+      "registerId": "anti-design",
+      "accepted": true,
+      "sourceSha256": "f6ec4d2be76600f59ce9a540192a8d5ad72ccc3aba56fb0ebe04686147c913a6",
+      "constructionSha256": "3daa018e20c84129134ccb0d5754734e1f7b6c4c0c873dfc4d8c32da0fc07e13",
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "seed-courier-field-station-v1--anti-design",
+        "familyId": "collage-counterculture",
+        "registerId": "anti-design",
+        "accepted": true,
+        "svg": {
+          "sha256": "f6ec4d2be76600f59ce9a540192a8d5ad72ccc3aba56fb0ebe04686147c913a6",
+          "bytes": 11289,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 66,
+          "paths": 33,
+          "groups": 14,
+          "filters": 0,
+          "gradients": 0,
+          "liveText": 0
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 7328,
+            "sha256": "1b516897a21376308da5bada18bea2527097cf8df33c58219db2e0b72878035d",
+            "repeatSha256": "1b516897a21376308da5bada18bea2527097cf8df33c58219db2e0b72878035d",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 14632,
+            "sha256": "1fbb6b35527459d6d61eb681252c5ec57e795b32a4c441dbd5311e68bd903c80",
+            "repeatSha256": "1fbb6b35527459d6d61eb681252c5ec57e795b32a4c441dbd5311e68bd903c80",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 31995,
+            "sha256": "c16533b45c4ab251431943e164c97e44d9fa42c3451e5a7c334e33fecb7304eb",
+            "repeatSha256": "c16533b45c4ab251431943e164c97e44d9fa42c3451e5a7c334e33fecb7304eb",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 7328,
+            "sha256": "1b516897a21376308da5bada18bea2527097cf8df33c58219db2e0b72878035d",
+            "repeatSha256": "1b516897a21376308da5bada18bea2527097cf8df33c58219db2e0b72878035d",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 35684,
+            "sha256": "4ee9ae8e15ca2950b5f8a6752773d81468591759692f5178bce6f4e74587a263",
+            "repeatSha256": "4ee9ae8e15ca2950b5f8a6752773d81468591759692f5178bce6f4e74587a263",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 55520,
+            "sha256": "ad599d99667748dcbd5aa054195f9335875f8f0d4d887da9f94b9205de20b78a",
+            "repeatSha256": "ad599d99667748dcbd5aa054195f9335875f8f0d4d887da9f94b9205de20b78a",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 30201,
+            "sha256": "014bec0a62a2346530f6e13fd486214f7e9aab2a0bbb421f7a8da28a4f7fa8df",
+            "repeatSha256": "014bec0a62a2346530f6e13fd486214f7e9aab2a0bbb421f7a8da28a4f7fa8df",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": []
+      },
+      "findings": []
+    },
+    {
+      "cellId": "seed-courier-field-station-v1--surreal-assemblage",
+      "familyId": "collage-counterculture",
+      "registerId": "surreal-assemblage",
+      "accepted": true,
+      "sourceSha256": "cb49bc040e5e612d549f657f41edb31b6a3406a83866fa5c5fccdeae251a539b",
+      "constructionSha256": "4031f0b9cd0ae29fbf0306ee1bae649c5c8b1d6558d3dc67bd8bb44b56fee9ef",
+      "mechanical": {
+        "schemaVersion": 2,
+        "controlId": "seed-courier-field-station-v1--surreal-assemblage",
+        "familyId": "collage-counterculture",
+        "registerId": "surreal-assemblage",
+        "accepted": true,
+        "svg": {
+          "sha256": "cb49bc040e5e612d549f657f41edb31b6a3406a83866fa5c5fccdeae251a539b",
+          "bytes": 39365,
+          "width": 512,
+          "height": 512,
+          "viewBox": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "elements": 484,
+          "paths": 200,
+          "groups": 46,
+          "filters": 32,
+          "gradients": 6,
+          "liveText": 0
+        },
+        "rasters": [
+          {
+            "width": 128,
+            "height": 128,
+            "bytes": 11185,
+            "sha256": "71502ba260cd5b12ed1d700e85bb00d9fad5e558efb58dcf4e7452b65ef596a1",
+            "repeatSha256": "71502ba260cd5b12ed1d700e85bb00d9fad5e558efb58dcf4e7452b65ef596a1",
+            "deterministic": true
+          },
+          {
+            "width": 256,
+            "height": 256,
+            "bytes": 32005,
+            "sha256": "bfc67843a5ab9088108d0274adc14723649e45584c7fc0641c87aa105b261068",
+            "repeatSha256": "bfc67843a5ab9088108d0274adc14723649e45584c7fc0641c87aa105b261068",
+            "deterministic": true
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "bytes": 85346,
+            "sha256": "9a1d8b6234bf22a052bdf89e8d47047fd84705415385475ec24b770b8e9afbba",
+            "repeatSha256": "9a1d8b6234bf22a052bdf89e8d47047fd84705415385475ec24b770b8e9afbba",
+            "deterministic": true
+          }
+        ],
+        "projections": [
+          {
+            "targetId": "icon-square",
+            "mode": "contain",
+            "width": 128,
+            "height": 128,
+            "bytes": 11185,
+            "sha256": "71502ba260cd5b12ed1d700e85bb00d9fad5e558efb58dcf4e7452b65ef596a1",
+            "repeatSha256": "71502ba260cd5b12ed1d700e85bb00d9fad5e558efb58dcf4e7452b65ef596a1",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-landscape",
+            "mode": "cover",
+            "width": 640,
+            "height": 360,
+            "bytes": 96205,
+            "sha256": "7fead07676120879bc8905226bf89648c47545244c4c817b77de09078fc69501",
+            "repeatSha256": "7fead07676120879bc8905226bf89648c47545244c4c817b77de09078fc69501",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "hero-landscape",
+            "mode": "cover",
+            "width": 960,
+            "height": 540,
+            "bytes": 174725,
+            "sha256": "f28622a1abe917fe244272fdf19fc22a6e7d1fee42a569be618fd9b329c8abf4",
+            "repeatSha256": "f28622a1abe917fe244272fdf19fc22a6e7d1fee42a569be618fd9b329c8abf4",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          },
+          {
+            "targetId": "editorial-portrait",
+            "mode": "cover",
+            "width": 360,
+            "height": 640,
+            "bytes": 92191,
+            "sha256": "1c565a0bc9f556da5a5b10dad3dab50f4f3fc3fb808b073d8817653190b43732",
+            "repeatSha256": "1c565a0bc9f556da5a5b10dad3dab50f4f3fc3fb808b073d8817653190b43732",
+            "deterministic": true,
+            "cropSafeRegionVisible": true
+          }
+        ],
+        "findings": []
+      },
+      "findings": []
+    }
+  ],
+  "nextAuthority": "Two independent blinded reviewers must label the complete 32-register evidence packet."
+}

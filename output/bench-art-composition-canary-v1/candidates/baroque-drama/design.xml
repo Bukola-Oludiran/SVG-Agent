@@ -1,0 +1,239 @@
+<Document size="512" background="#0c0907" lightAngle="125" lightIntensity="1" lightElevation="50" seed="23">
+  <Palette>
+    <Color name="gilt" hex="#e0c04a" />
+    <Color name="giltMid" hex="#c9a227" />
+    <Color name="giltDeep" hex="#8b6914" />
+    <Color name="bronze" hex="#6b4423" />
+    <Color name="darkBronze" hex="#3d2416" />
+    <Color name="ebony" hex="#14100c" />
+    <Color name="cream" hex="#f5ecd8" />
+    <Color name="podGreen" hex="#4a7038" />
+    <Color name="podLight" hex="#7da85a" />
+    <Color name="steel" hex="#b0b8c0" />
+    <Color name="rust" hex="#7a3f28" />
+    <Color name="field" hex="#1a120c" />
+    <Color name="leaf" hex="#3a5a30" />
+    <Color name="shadow" hex="#050302" />
+    <Color name="panel" hex="#15201a" />
+    <Color name="screen" hex="#2a4535" />
+    <Color name="frameWood" hex="#2a1c12" />
+  </Palette>
+  <Root>
+    <Group id="outer-frame" material="brushed-metal" elevation="0.04">
+      <Rect center="0 0" width="1.9" height="1.9" rx="0.03" fill="shadow" />
+      <Rect center="0 0" width="1.84" height="1.84" rx="0.028" fill="frameWood" stroke="giltDeep" strokeWidth="0.04" />
+      <Rect center="0 0" width="1.72" height="1.72" rx="0.022" fill="none" stroke="gilt" strokeWidth="0.016" />
+      <Rect center="0 0" width="1.64" height="1.64" rx="0.018" fill="none" stroke="giltMid" strokeWidth="0.007" />
+      <Symmetry mirror="both">
+        <Group>
+          <Circle center="0.82 0.82" r="0.09" fill="giltDeep" />
+          <Circle center="0.82 0.82" r="0.058" fill="gilt" />
+          <Circle center="0.82 0.82" r="0.024" fill="cream" />
+          <Rect center="0.68 0.82" width="0.12" height="0.028" rx="0.01" fill="giltMid" />
+          <Rect center="0.82 0.68" width="0.028" height="0.12" rx="0.01" fill="giltMid" />
+        </Group>
+      </Symmetry>
+      <Symmetry mirror="vertical">
+        <Circle center="0.86 0" r="0.048" fill="gilt" />
+      </Symmetry>
+      <Symmetry mirror="horizontal">
+        <Circle center="0 0.86" r="0.048" fill="gilt" />
+      </Symmetry>
+    </Group>
+    <Group id="scroll-mass" material="brushed-metal" elevation="0.12">
+      <Path fill="gilt" stroke="giltDeep" strokeWidth="0.008">
+        <M to="-0.68 0.15" />
+        <C c1="-0.82 0.35" c2="-0.8 0.72" to="-0.48 0.78" />
+        <C c1="-0.28 0.82" c2="-0.18 0.65" to="-0.26 0.5" />
+        <C c1="-0.32 0.38" c2="-0.45 0.42" to="-0.52 0.55" />
+        <C c1="-0.6 0.66" c2="-0.7 0.55" to="-0.62 0.38" />
+        <C c1="-0.56 0.25" c2="-0.58 0.12" to="-0.68 0.15" />
+        <Z />
+      </Path>
+      <Path fill="giltDeep">
+        <M to="-0.55 0.42" />
+        <C c1="-0.62 0.55" c2="-0.5 0.68" to="-0.38 0.6" />
+        <C c1="-0.3 0.55" c2="-0.34 0.45" to="-0.42 0.44" />
+        <C c1="-0.48 0.43" c2="-0.52 0.38" to="-0.55 0.42" />
+        <Z />
+      </Path>
+      <Circle center="-0.46 0.52" r="0.04" fill="cream" />
+      <Path fill="giltMid" stroke="giltDeep" strokeWidth="0.005">
+        <M to="-0.75 -0.08" />
+        <C c1="-0.88 0.08" c2="-0.85 0.38" to="-0.65 0.42" />
+        <C c1="-0.52 0.44" c2="-0.5 0.25" to="-0.56 0.12" />
+        <C c1="-0.6 0.02" c2="-0.68 -0.05" to="-0.75 -0.08" />
+        <Z />
+      </Path>
+      <Path fill="gilt">
+        <M to="-0.4 0.7" />
+        <C c1="-0.5 0.88" c2="-0.2 0.95" to="-0.05 0.82" />
+        <C c1="0.02 0.76" c2="-0.08 0.7" to="-0.18 0.72" />
+        <C c1="-0.28 0.68" c2="-0.34 0.68" to="-0.4 0.7" />
+        <Z />
+      </Path>
+      <Path fill="giltDeep" stroke="darkBronze" strokeWidth="0.008">
+        <M to="0.68 -0.12" />
+        <C c1="0.82 -0.32" c2="0.8 -0.7" to="0.48 -0.76" />
+        <C c1="0.28 -0.8" c2="0.18 -0.62" to="0.26 -0.48" />
+        <C c1="0.32 -0.36" c2="0.45 -0.4" to="0.52 -0.52" />
+        <C c1="0.6 -0.64" c2="0.7 -0.52" to="0.62 -0.36" />
+        <C c1="0.56 -0.22" c2="0.58 -0.1" to="0.68 -0.12" />
+        <Z />
+      </Path>
+      <Path fill="darkBronze">
+        <M to="0.55 -0.4" />
+        <C c1="0.62 -0.52" c2="0.5 -0.66" to="0.38 -0.58" />
+        <C c1="0.3 -0.52" c2="0.34 -0.42" to="0.42 -0.42" />
+        <C c1="0.48 -0.42" c2="0.52 -0.36" to="0.55 -0.4" />
+        <Z />
+      </Path>
+      <Circle center="0.46 -0.5" r="0.035" fill="giltMid" />
+      <Path fill="giltDeep">
+        <M to="0.75 0.1" />
+        <C c1="0.88 -0.06" c2="0.85 -0.36" to="0.65 -0.4" />
+        <C c1="0.52 -0.42" c2="0.5 -0.22" to="0.56 -0.1" />
+        <C c1="0.6 0" c2="0.68 0.06" to="0.75 0.1" />
+        <Z />
+      </Path>
+      <Path fill="giltDeep">
+        <M to="0.4 -0.68" />
+        <C c1="0.5 -0.86" c2="0.2 -0.92" to="0.05 -0.8" />
+        <C c1="-0.02 -0.74" c2="0.08 -0.68" to="0.18 -0.7" />
+        <C c1="0.28 -0.66" c2="0.34 -0.66" to="0.4 -0.68" />
+        <Z />
+      </Path>
+      <Path fill="giltMid">
+        <M to="0.55 0.45" />
+        <C c1="0.7 0.55" c2="0.72 0.25" to="0.58 0.18" />
+        <C c1="0.48 0.14" c2="0.45 0.3" to="0.5 0.38" />
+        <C c1="0.52 0.42" c2="0.53 0.44" to="0.55 0.45" />
+        <Z />
+      </Path>
+      <Path fill="giltMid">
+        <M to="-0.55 -0.42" />
+        <C c1="-0.7 -0.52" c2="-0.72 -0.22" to="-0.58 -0.15" />
+        <C c1="-0.48 -0.12" c2="-0.45 -0.28" to="-0.5 -0.36" />
+        <C c1="-0.52 -0.4" c2="-0.53 -0.42" to="-0.55 -0.42" />
+        <Z />
+      </Path>
+      <Path fill="giltDeep">
+        <M to="-0.35 -0.68" />
+        <C c1="-0.42 -0.84" c2="-0.15 -0.9" to="-0.02 -0.78" />
+        <C c1="0.04 -0.72" c2="-0.05 -0.66" to="-0.15 -0.68" />
+        <C c1="-0.24 -0.64" c2="-0.3 -0.64" to="-0.35 -0.68" />
+        <Z />
+      </Path>
+    </Group>
+    <Group id="foliage" material="matte-plastic" elevation="0.07">
+      <Ellipse center="-0.5 0.6" rx="0.065" ry="0.12" rotate="-30" fill="leaf" />
+      <Ellipse center="-0.38 0.68" rx="0.05" ry="0.1" rotate="-5" fill="podGreen" />
+      <Ellipse center="-0.58 0.42" rx="0.045" ry="0.09" rotate="-60" fill="leaf" />
+      <Ellipse center="0.5 -0.58" rx="0.065" ry="0.11" rotate="150" fill="leaf" />
+      <Ellipse center="0.38 -0.66" rx="0.05" ry="0.095" rotate="175" fill="podGreen" />
+      <Ellipse center="0.58 -0.4" rx="0.045" ry="0.085" rotate="120" fill="leaf" />
+    </Group>
+    <Group id="cartouche" material="brushed-metal" elevation="0.16">
+      <Ellipse center="0 0.06" rx="0.5" ry="0.58" fill="giltDeep" />
+      <Ellipse center="0 0.06" rx="0.455" ry="0.53" fill="gilt" />
+      <Ellipse center="0 0.06" rx="0.41" ry="0.485" fill="giltMid" />
+      <Ellipse center="0 0.06" rx="0.37" ry="0.44" material="matte-plastic" elevation="0" fill="field" />
+      <Ellipse center="0 0.06" rx="0.355" ry="0.425" fill="none" stroke="gilt" strokeWidth="0.012" />
+      <Ellipse center="0 0.06" rx="0.33" ry="0.4" fill="none" stroke="giltDeep" strokeWidth="0.005" />
+      <Path fill="gilt" stroke="giltDeep" strokeWidth="0.006">
+        <M to="-0.44 0.22" />
+        <C c1="-0.58 0.32" c2="-0.62 0" to="-0.48 -0.08" />
+        <C c1="-0.4 -0.14" c2="-0.35 0.02" to="-0.37 0.12" />
+        <C c1="-0.38 0.18" c2="-0.41 0.2" to="-0.44 0.22" />
+        <Z />
+      </Path>
+      <Path fill="giltDeep" stroke="darkBronze" strokeWidth="0.006">
+        <M to="0.44 -0.12" />
+        <C c1="0.58 -0.22" c2="0.62 0.1" to="0.48 0.18" />
+        <C c1="0.4 0.24" c2="0.35 0.08" to="0.37 -0.02" />
+        <C c1="0.38 -0.08" c2="0.41 -0.1" to="0.44 -0.12" />
+        <Z />
+      </Path>
+      <Path fill="gilt">
+        <M to="-0.12 0.52" />
+        <L to="-0.06 0.52" />
+        <C c1="-0.04 0.68" c2="0.04 0.68" to="0.06 0.52" />
+        <L to="0.12 0.52" />
+        <C c1="0.08 0.74" c2="-0.08 0.74" to="-0.12 0.52" />
+        <Z />
+      </Path>
+      <Circle center="0 0.58" r="0.032" fill="cream" />
+      <Path fill="giltMid">
+        <M to="-0.18 -0.42" />
+        <C c1="-0.08 -0.52" c2="0.08 -0.52" to="0.18 -0.42" />
+        <L to="0.1 -0.4" />
+        <C c1="0.05 -0.45" c2="-0.05 -0.45" to="-0.1 -0.4" />
+        <Z />
+      </Path>
+    </Group>
+    <Group id="markers" material="brushed-metal" elevation="0.14">
+      <Rect center="0 -0.58" width="0.045" height="0.2" rx="0.01" fill="steel" />
+      <Polygon points="0 -0.45, -0.06 -0.56, 0.06 -0.56" fill="rust" />
+      <Circle center="0 -0.7" r="0.038" fill="gilt" />
+      <Circle center="0 -0.7" r="0.016" fill="cream" />
+      <Rect center="-0.2 -0.54" width="0.036" height="0.15" rx="0.008" fill="steel" />
+      <Polygon points="-0.2 -0.44, -0.25 -0.53, -0.15 -0.53" fill="rust" />
+      <Circle center="-0.2 -0.63" r="0.028" fill="giltMid" />
+      <Rect center="0.2 -0.54" width="0.036" height="0.15" rx="0.008" fill="steel" />
+      <Polygon points="0.2 -0.44, 0.15 -0.53, 0.25 -0.53" fill="rust" />
+      <Circle center="0.2 -0.63" r="0.028" fill="giltMid" />
+    </Group>
+    <Group id="station" material="matte-plastic" elevation="0.22">
+      <Rect center="0 0.04" width="0.44" height="0.38" rx="0.065" fill="darkBronze" />
+      <Rect center="0 0.05" width="0.36" height="0.3" rx="0.045" fill="rust" />
+      <Rect center="0 0.2" width="0.36" height="0.055" rx="0.018" material="brushed-metal" elevation="0.03" fill="giltDeep" />
+      <Group material="glossy-screen" elevation="0.06">
+        <Rect center="0 0.06" width="0.27" height="0.17" rx="0.022" fill="panel" />
+        <Rect center="0 0.06" width="0.23" height="0.13" rx="0.015" fill="screen" />
+        <Circle center="-0.065 0.09" r="0.02" fill="podLight" />
+        <Circle center="0 0.09" r="0.02" fill="cream" opacity="0.9" />
+        <Circle center="0.065 0.09" r="0.02" fill="gilt" />
+        <Rect center="0 0.02" width="0.18" height="0.022" rx="0.005" fill="podGreen" opacity="0.8" />
+      </Group>
+      <Rect center="0 -0.12" width="0.38" height="0.065" rx="0.018" material="brushed-metal" elevation="0.03" fill="ebony" />
+      <Rect center="0 -0.12" width="0.28" height="0.018" fill="giltMid" opacity="0.65" />
+      <Rect center="-0.19 0.02" width="0.042" height="0.15" rx="0.01" fill="ebony" />
+      <Rect center="0.19 0.02" width="0.042" height="0.15" rx="0.01" fill="ebony" />
+      <Rect center="-0.19 0.05" width="0.028" height="0.01" fill="steel" opacity="0.55" />
+      <Rect center="-0.19 -0.01" width="0.028" height="0.01" fill="steel" opacity="0.55" />
+      <Rect center="0.19 0.05" width="0.028" height="0.01" fill="steel" opacity="0.55" />
+      <Rect center="0.19 -0.01" width="0.028" height="0.01" fill="steel" opacity="0.55" />
+      <Circle center="0 0.26" r="0.05" material="brushed-metal" elevation="0.04" fill="steel" />
+      <Circle center="0 0.26" r="0.028" fill="ebony" />
+      <Circle center="0 0.26" r="0.012" fill="gilt" />
+      <Rect center="0 -0.18" width="0.32" height="0.05" rx="0.012" material="brushed-metal" elevation="0.03" fill="giltDeep" />
+      <Ellipse center="0 -0.22" rx="0.2" ry="0.03" fill="shadow" opacity="0.6" />
+    </Group>
+    <Group id="seed-pod" material="matte-plastic" elevation="0.26">
+      <Ellipse center="0.14 -0.05" rx="0.09" ry="0.125" rotate="-12" fill="shadow" opacity="0.4" />
+      <Ellipse center="0.155 -0.045" rx="0.088" ry="0.12" rotate="-12" fill="podGreen" />
+      <Ellipse center="0.13 0" rx="0.045" ry="0.07" rotate="-12" fill="podLight" opacity="0.85" />
+      <Ellipse center="0.155 -0.045" rx="0.016" ry="0.09" rotate="-12" fill="leaf" opacity="0.7" />
+      <Path fill="leaf">
+        <M to="0.05 0" />
+        <C c1="0.01 0.05" c2="-0.03 -0.02" to="0.03 -0.09" />
+        <C c1="0.07 -0.12" c2="0.12 -0.06" to="0.1 -0.02" />
+        <C c1="0.08 0" c2="0.06 0" to="0.05 0" />
+        <Z />
+      </Path>
+      <Ellipse center="0.09 -0.13" rx="0.038" ry="0.065" rotate="40" fill="leaf" />
+      <Circle center="0.21 -0.14" r="0.018" fill="podLight" />
+    </Group>
+    <Group id="vane" material="brushed-metal" elevation="0.3">
+      <Rect center="0 0.44" width="0.03" height="0.34" rx="0.008" fill="steel" />
+      <Rect center="0 0.44" width="0.01" height="0.34" fill="cream" opacity="0.3" />
+      <Polygon points="0.02 0.54, 0.24 0.62, 0.02 0.7, 0.07 0.62" fill="gilt" />
+      <Polygon points="0.24 0.62, 0.34 0.58, 0.24 0.68" fill="giltMid" />
+      <Polygon points="-0.02 0.56, -0.22 0.5, -0.02 0.66, -0.07 0.58" fill="cream" />
+      <Circle center="0 0.62" r="0.042" fill="giltDeep" />
+      <Circle center="0 0.62" r="0.02" fill="steel" />
+      <Circle center="-0.2 0.52" r="0.03" fill="rust" />
+      <Circle center="-0.2 0.52" r="0.012" fill="gilt" />
+    </Group>
+  </Root>
+</Document>

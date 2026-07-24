@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "jobId": "skillopt-r3-y2k",
+  "iteration": 2,
+  "proposalSha256s": {
+    "candidateSkill": "313fac91aa7ef7dbe1e4705958de8b9184c21068c38fd701b60386634bcfd5a5",
+    "plan": "77e432082ab28583aa9bf43750762a85c6d3deff46a7b80c9c046c47f8ad32b8",
+    "baseDocument": "1bdbe82be128b3db556e2d12a0b1d91b1e66a59af7208918e09bf158cba315a6"
+  },
+  "documentSha256": "6e6c6cf5c690d9cf8858350f3797ef39a26d0cd6bf56a2dd9a4d8ade4b81c283",
+  "svgSha256": "b26db2a290fcd50835b348faa1dbf11ebec2062715e7516f36ad9d944b5aa959",
+  "composition": {
+    "acceptable": true,
+    "planSha256": "58e257eda0c664af64c0fd2e1b81d37c257e611803777d36cc86445c37fb0ad3",
+    "missingElementIds": [],
+    "missingRelationshipIds": [],
+    "structurallyUnboundRelationshipIds": [],
+    "mechanical": {
+      "coverage": 0.935546875,
+      "centroid": {
+        "x": 0.0002120302713987474,
+        "y": -0.0509066332854906
+      },
+      "balanceOffset": 0.05090707484524533,
+      "leftRight": 0.00026096033402922753,
+      "topBottom": 0.0596294363256785,
+      "weightTiers": 11,
+      "elementCount": 109,
+      "balanced": true,
+      "hasWeightHierarchy": true,
+      "notes": [
+        "the mark is very heavy (fills >60% of the frame) — give it breathing room"
+      ]
+    },
+    "findings": []
+  },
+  "warnings": [],
+  "authority": "quarantined-evidence-only"
+}

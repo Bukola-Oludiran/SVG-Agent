@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "familyId": "technical-information",
+  "registerId": "isometric",
+  "registerVersion": "1.0.0",
+  "selectionSource": "register",
+  "axes": {
+    "representation": "stylized",
+    "depth": "volumetric",
+    "materiality": "clean",
+    "detail": "editorial",
+    "lighting": "studio",
+    "texture": "clean"
+  },
+  "shortlist": [
+    {
+      "familyId": "technical-information",
+      "registerId": "isometric",
+      "score": 17.5,
+      "evidence": [
+        "family-intent",
+        "register-intent",
+        "role:diagram"
+      ]
+    },
+    {
+      "familyId": "technical-information",
+      "registerId": "blueprint",
+      "score": 5.5,
+      "evidence": [
+        "family-intent",
+        "role:diagram"
+      ]
+    }
+  ]
+}

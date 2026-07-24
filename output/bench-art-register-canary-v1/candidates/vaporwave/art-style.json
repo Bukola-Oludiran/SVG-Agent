@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "familyId": "digital-nostalgia",
+  "registerId": "vaporwave",
+  "registerVersion": "1.0.0",
+  "selectionSource": "register",
+  "axes": {
+    "representation": "stylized",
+    "depth": "layered",
+    "materiality": "clean",
+    "detail": "hero",
+    "lighting": "dramatic",
+    "texture": "collage"
+  },
+  "shortlist": [
+    {
+      "familyId": "digital-nostalgia",
+      "registerId": "vaporwave",
+      "score": 17.5,
+      "evidence": [
+        "family-intent",
+        "register-intent",
+        "role:editorial-illustration"
+      ]
+    },
+    {
+      "familyId": "digital-nostalgia",
+      "registerId": "pixel-art",
+      "score": 5.5,
+      "evidence": [
+        "family-intent",
+        "role:editorial-illustration"
+      ]
+    }
+  ]
+}

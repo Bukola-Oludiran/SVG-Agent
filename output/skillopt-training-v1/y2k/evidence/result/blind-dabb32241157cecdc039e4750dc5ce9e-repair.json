@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-dabb32241157cecdc039e4750dc5ce9e",
+  "planSha256": "58e257eda0c664af64c0fd2e1b81d37c257e611803777d36cc86445c37fb0ad3",
+  "maxRepairAttempts": 2,
+  "preserveElementIds": [
+    "bg-field",
+    "interface-collage",
+    "bubbles",
+    "stars",
+    "station",
+    "seed-pod",
+    "vane",
+    "markers"
+  ],
+  "preserveRelationshipIds": [
+    "pod-docked",
+    "vane-mounted",
+    "markers-measure",
+    "ui-frames",
+    "bubbles-overlap"
+  ],
+  "findings": [
+    "Required element \"seed-pod\" is not independently recognizable at the required confidence.",
+    "Required element \"vane\" is not independently recognizable at the required confidence.",
+    "Committed relationship \"pod-docked\" is not independently legible at the required confidence.",
+    "Committed relationship \"bubbles-overlap\" is not independently legible at the required confidence.",
+    "The blind one-sentence reading does not match the committed concept."
+  ]
+}

@@ -1,0 +1,765 @@
+{
+  "schemaVersion": 1,
+  "protocolId": "bench-composition-skillopt-v1",
+  "protocolSha256": "53154692f18f3890afee63e50b1a2fb91d6062fe031395d32160b0d580453517",
+  "authority": "quarantined-training-only",
+  "validationExposed": false,
+  "lockedTestExposed": false,
+  "candidateSkill": "# Bench Semantic Composition Author — Quarantined Candidate\n\nThis skill may guide candidate illustration authors. It cannot alter the compiler, visual judge,\nadjudicator, thresholds, canonical register skills, or promotion rules.\n\n## Build semantic structure before ornament\n\n- Make the focal subject and each required supporting subject recognizable in silhouette before\n  adding register texture, evidence marks, or collage fragments.\n- Express containment through actual document nesting and paint order: container back wall,\n  contained subject, then foreground rim or occluding lip.\n- Use attachment junctions that remain visible at thumbnail size.\n- Give one relationship most of the compositional contrast; subordinate evidence and context.\n- If a blind viewer would name a generic shape instead of the intended object, repair the object's\n  defining contour and parts rather than adding labels or decorative symbols.\n\n## Repair discipline\n\n- Patch the durable document; do not restart from a new concept.\n- Preserve committed semantic IDs and relationships.\n- Treat blind descriptions as evidence. Do not reinterpret an adjacent generic silhouette as a\n  successful match for any promised subject.\n- Stop after the bounded repair budget and leave a rejected candidate unpromoted.\n",
+  "candidateSkillSha256": "d4f197e5614b4b7c5946fa24c7787a5cd9d0d9e5dc732fcbac0956f07d314df9",
+  "optimizerContract": {
+    "output": "complete replacement Markdown skill",
+    "maximumWords": 800,
+    "generalizableInstructionsOnly": true,
+    "forbiddenBenchmarkTerms": [
+      "seed courier",
+      "seed pod",
+      "field station",
+      "migratory route"
+    ],
+    "mayNotChange": [
+      "compiler",
+      "schemas",
+      "judges",
+      "thresholds",
+      "protocol",
+      "canonical skills"
+    ]
+  },
+  "trajectories": [
+    {
+      "taskId": "skillopt-surreal-assemblage",
+      "registerId": "surreal-assemblage",
+      "compositionObjective": {
+        "concept": "A brass wind-powered field station impossibly sprouts from inside a split seed pod, cataloging seeds, weather, and migratory routes as one coherent hybrid instrument.",
+        "focalElementId": "station-assembly",
+        "action": "Station body and vane emerge through the cracked seed-pod husk as a mechanical sprout",
+        "signatureMove": "Two ordinary objects—a seed pod and a brass field station—join by impossible containment and emergence: the working station grows from the split husk under one light and one cast shadow.",
+        "requiredElements": [
+          {
+            "id": "ground-plane",
+            "label": "Ground plane",
+            "purpose": "Anchors the hybrid with a single shared cast-shadow logic"
+          },
+          {
+            "id": "route-fragment",
+            "label": "Migratory route fragment",
+            "purpose": "Shows cataloged flight path as a torn map scrap behind the assembly"
+          },
+          {
+            "id": "seed-pod",
+            "label": "Split seed pod",
+            "purpose": "Recognizable organic shell that impossibly contains the station"
+          },
+          {
+            "id": "station-assembly",
+            "label": "Field station body",
+            "purpose": "Compact brass instrument body emerging from the pod interior"
+          },
+          {
+            "id": "vane",
+            "label": "Wind vane",
+            "purpose": "Wind-catching fin proving the device is wind-powered"
+          },
+          {
+            "id": "evidence-marks",
+            "label": "Three evidence marks",
+            "purpose": "Seed catalog notch, weather tick, and route pin that verify the station's three duties"
+          }
+        ],
+        "requiredRelationships": [
+          {
+            "id": "pod-contains-station",
+            "type": "contains",
+            "description": "Split husk cradles and partly encloses the brass station body"
+          },
+          {
+            "id": "station-bears-vane",
+            "type": "attached-to",
+            "description": "Vane mounts on the station mast rising through the pod seam"
+          },
+          {
+            "id": "assembly-on-ground",
+            "type": "supports",
+            "description": "Hybrid rests on ground with one unified cast shadow"
+          },
+          {
+            "id": "route-measures-mission",
+            "type": "measures",
+            "description": "Torn route scrap aligns behind the station as cataloged migratory path"
+          },
+          {
+            "id": "marks-prove-duties",
+            "type": "points-to",
+            "description": "Three small marks tag seed, weather, and route functions on or beside the body"
+          }
+        ]
+      },
+      "blindReading": "A brown bird-like mechanical figure stands on an oval base with a front dial, a mast and crossbar above, a detached-looking directional arrow at the top, and a small map-like panel behind its right side.",
+      "recognizabilityConfidence": 0.72,
+      "visibleDefects": [
+        "The upper double-ended arrow appears disconnected from the mast below because of a clear gap.",
+        "The small left-pointing end of the upper arrow has an irregular protruding tip.",
+        "The exact identity of the broad brown figure is ambiguous, and its animal-like reading weakens at thumbnail size."
+      ],
+      "elementChecks": [
+        {
+          "id": "ground-plane",
+          "recognized": true,
+          "confidence": 0.86,
+          "evidence": "The report explicitly identifies an oval ground base and shadow beneath the figure."
+        },
+        {
+          "id": "route-fragment",
+          "recognized": true,
+          "confidence": 0.78,
+          "evidence": "The report identifies a pale map-like panel behind the figure with a curved green line and red endpoint, supporting recognition of a route fragment."
+        },
+        {
+          "id": "seed-pod",
+          "recognized": false,
+          "confidence": 0.97,
+          "evidence": "The broad brown form is reported as an ambiguous bird-like mechanical figure, not a split seed pod or organic husk."
+        },
+        {
+          "id": "station-assembly",
+          "recognized": false,
+          "confidence": 0.86,
+          "evidence": "The report describes a bird-like mechanical figure with a central dial and mast, but does not identify a compact field-station body."
+        },
+        {
+          "id": "vane",
+          "recognized": false,
+          "confidence": 0.67,
+          "evidence": "A directional arrow, mast, and crossbar are reported, but the arrow is visibly detached and the assembly is not identified as a wind vane."
+        },
+        {
+          "id": "evidence-marks",
+          "recognized": false,
+          "confidence": 0.98,
+          "evidence": "The report does not identify three separate seed, weather, and route duty marks."
+        }
+      ],
+      "relationshipChecks": [
+        {
+          "id": "pod-contains-station",
+          "visible": false,
+          "confidence": 0.99,
+          "evidence": "Neither a split pod nor a field station is recognized, and the report records no containment or emergence."
+        },
+        {
+          "id": "station-bears-vane",
+          "visible": false,
+          "confidence": 0.96,
+          "evidence": "The field station and vane are not independently recognized, and the directional arrow is reported as visually detached from the mast."
+        },
+        {
+          "id": "assembly-on-ground",
+          "visible": false,
+          "confidence": 0.84,
+          "evidence": "An ambiguous bird-like mechanical figure rests on an oval base, but the report does not establish the planned field-station hybrid resting on a ground plane with one unified cast shadow."
+        },
+        {
+          "id": "route-measures-mission",
+          "visible": false,
+          "confidence": 0.94,
+          "evidence": "The map-like panel is positioned behind and to the right, but the report does not identify it as measuring or cataloging a migratory route for the station."
+        },
+        {
+          "id": "marks-prove-duties",
+          "visible": false,
+          "confidence": 0.99,
+          "evidence": "No three duty-verifying marks or pointing relationship to a station body is reported."
+        }
+      ],
+      "hard": 0,
+      "soft": 0.510667,
+      "findings": [
+        "Required element \"seed-pod\" is not independently recognizable at the required confidence.",
+        "Required element \"station-assembly\" is not independently recognizable at the required confidence.",
+        "Required element \"vane\" is not independently recognizable at the required confidence.",
+        "Required element \"evidence-marks\" is not independently recognizable at the required confidence.",
+        "Committed relationship \"pod-contains-station\" is not independently legible at the required confidence.",
+        "Committed relationship \"station-bears-vane\" is not independently legible at the required confidence.",
+        "Committed relationship \"assembly-on-ground\" is not independently legible at the required confidence.",
+        "Committed relationship \"route-measures-mission\" is not independently legible at the required confidence.",
+        "Committed relationship \"marks-prove-duties\" is not independently legible at the required confidence.",
+        "The blind focal point does not match the committed focal subject.",
+        "The blind one-sentence reading does not match the committed concept."
+      ]
+    },
+    {
+      "taskId": "skillopt-y2k",
+      "registerId": "y2k",
+      "compositionObjective": {
+        "concept": "A chrome Seed Courier field station floats as the hero inside a compact late-90s interface collage of bubbles, stars, and optimistic micro-tech panels that catalog seeds, weather, and migratory routes.",
+        "focalElementId": "station",
+        "action": "Station catalogs a seed pod while its wind vane and three route markers report field data into the surrounding interface.",
+        "signatureMove": "One chrome translucent station body floats inside a compact bubble-star-microtech interface collage with synthetic highlights.",
+        "requiredElements": [
+          {
+            "id": "bg-field",
+            "label": "Soft gradient field",
+            "purpose": "Era desktop wash that isolates the floating collage"
+          },
+          {
+            "id": "interface-collage",
+            "label": "Micro-tech UI collage",
+            "purpose": "Two or three period panels and stickers framing the station action"
+          },
+          {
+            "id": "bubbles",
+            "label": "Bubble geometry",
+            "purpose": "Y2K clear plastic bubbles reinforcing synthetic optimism"
+          },
+          {
+            "id": "stars",
+            "label": "Star stickers",
+            "purpose": "Optimistic micro stickers anchoring 1999 interface energy"
+          },
+          {
+            "id": "station",
+            "label": "Seed Courier station body",
+            "purpose": "Chrome translucent focal form that reads as the wind-powered catalog device"
+          },
+          {
+            "id": "seed-pod",
+            "label": "Seed pod",
+            "purpose": "The specimen being cataloged, docked to the station"
+          },
+          {
+            "id": "vane",
+            "label": "Wind vane",
+            "purpose": "Proves wind power and weather sensing on the station crown"
+          },
+          {
+            "id": "markers",
+            "label": "Three route markers",
+            "purpose": "Three pin markers measuring migratory routes linked to the station"
+          }
+        ],
+        "requiredRelationships": [
+          {
+            "id": "pod-docked",
+            "type": "holds",
+            "description": "Station cradle visibly grips the seed pod at center-front"
+          },
+          {
+            "id": "vane-mounted",
+            "type": "attached-to",
+            "description": "Vane sits on the station crown with a clear junction stem"
+          },
+          {
+            "id": "markers-measure",
+            "type": "measures",
+            "description": "Three markers align on a curved route arc tied back to the station base"
+          },
+          {
+            "id": "ui-frames",
+            "type": "frames",
+            "description": "Compact panels and stickers orbit the station without covering its silhouette"
+          },
+          {
+            "id": "bubbles-overlap",
+            "type": "overlaps",
+            "description": "Clear bubbles partially overlap the collage edge and glance the chrome form"
+          }
+        ]
+      },
+      "blindReading": "A retro screen terminal sits at the center of a playful floating interface, surrounded by data cards, bubbles, stars, and a curved three-stop route.",
+      "recognizabilityConfidence": 0.69,
+      "visibleDefects": [
+        "The white glyph inside the screen is too abstract to identify confidently; it could be a reclining person, a running figure, or unrelated strokes.",
+        "The small circular control and triangular pointer above the terminal appear detached from both each other and the main device.",
+        "The tall mint spike at right has no clear object identity or connection to the surrounding interface.",
+        "Radial grey banding across the terminal shell and lower pedestal makes the surfaces look mechanically faceted rather than smoothly constructed.",
+        "The floating cards communicate generic interface panels, but their specific roles are unreadable, especially at thumbnail size.",
+        "The cable reads clearly as a route between pins, but its connection to the terminal becomes subtle at thumbnail size."
+      ],
+      "elementChecks": [
+        {
+          "id": "bg-field",
+          "recognized": false,
+          "confidence": 0.3,
+          "evidence": "The report notes an open background around the cluster but does not identify a soft gradient field or a distinct background treatment."
+        },
+        {
+          "id": "interface-collage",
+          "recognized": true,
+          "confidence": 0.94,
+          "evidence": "The viewer clearly identifies three floating information cards and describes the scene as a playful floating interface surrounding the terminal."
+        },
+        {
+          "id": "bubbles",
+          "recognized": true,
+          "confidence": 0.98,
+          "evidence": "Translucent bubbles are explicitly identified among the secondary subjects and as framing the central cluster."
+        },
+        {
+          "id": "stars",
+          "recognized": true,
+          "confidence": 0.98,
+          "evidence": "Colored stars and sparkles are explicitly identified and reported as occupying the background around the terminal and cards."
+        },
+        {
+          "id": "station",
+          "recognized": true,
+          "confidence": 0.91,
+          "evidence": "The primary subject is a large central terminal-like machine with a housing, screen, pedestal shell, and mounted mast, recovering the planned focal device even though its specific purpose is unclear."
+        },
+        {
+          "id": "seed-pod",
+          "recognized": false,
+          "confidence": 0.08,
+          "evidence": "No seed pod is reported; the only possible central specimen is described as an ambiguous white figure-like glyph that cannot be identified confidently."
+        },
+        {
+          "id": "vane",
+          "recognized": false,
+          "confidence": 0.38,
+          "evidence": "The viewer recognizes an upright antenna mounted on the terminal and a detached circular control with triangular pointer, but does not recover either form as a wind vane."
+        },
+        {
+          "id": "markers",
+          "recognized": true,
+          "confidence": 0.98,
+          "evidence": "Three colored waypoint pins are explicitly identified at successive positions along one curved route."
+        }
+      ],
+      "relationshipChecks": [
+        {
+          "id": "pod-docked",
+          "visible": false,
+          "confidence": 0.06,
+          "evidence": "The viewer sees an ambiguous glyph contained by a glowing screen, not a recognizable seed pod gripped by a station cradle."
+        },
+        {
+          "id": "vane-mounted",
+          "visible": true,
+          "confidence": 0.82,
+          "evidence": "A dark vertical stem visibly connects the antenna-like form to the top center of the terminal housing, strongly recovering the mounting junction despite uncertain vane identity."
+        },
+        {
+          "id": "markers-measure",
+          "visible": true,
+          "confidence": 0.84,
+          "evidence": "Three waypoint pins lie on a single curved line that visibly begins at the terminal's lower-left edge, recovering the planned linked route arrangement."
+        },
+        {
+          "id": "ui-frames",
+          "visible": true,
+          "confidence": 0.81,
+          "evidence": "One information card sits above-left and two sit below-left and below-right while leaving the terminal central and unobscured."
+        },
+        {
+          "id": "bubbles-overlap",
+          "visible": false,
+          "confidence": 0.28,
+          "evidence": "Bubbles are reported as framing the central cluster in the open background, but no bubble is described as visibly overlapping or glancing the station itself."
+        }
+      ],
+      "hard": 0,
+      "soft": 0.63555,
+      "findings": [
+        "Required element \"seed-pod\" is not independently recognizable at the required confidence.",
+        "Required element \"vane\" is not independently recognizable at the required confidence.",
+        "Committed relationship \"pod-docked\" is not independently legible at the required confidence.",
+        "Committed relationship \"bubbles-overlap\" is not independently legible at the required confidence.",
+        "The blind one-sentence reading does not match the committed concept."
+      ]
+    },
+    {
+      "taskId": "skillopt-steampunk",
+      "registerId": "steampunk",
+      "compositionObjective": {
+        "concept": "A portable brass-and-glass wind-powered field station that catalogs seeds, weather, and migratory routes as one working instrument.",
+        "focalElementId": "station-body",
+        "action": "Wind turns the vane, driving clockwork that feeds the seed chamber and three instrument readouts.",
+        "signatureMove": "A brass-and-glass instrument exposes one plausible steam or clockwork path and frames it with restrained Victorian craft.",
+        "requiredElements": [
+          {
+            "id": "base-plinth",
+            "label": "Iron base plinth",
+            "purpose": "Grounds the portable station and anchors the upright case."
+          },
+          {
+            "id": "station-body",
+            "label": "Brass station housing",
+            "purpose": "Main case that unifies vane, chamber, mechanism, and readouts into one instrument."
+          },
+          {
+            "id": "drive-gear",
+            "label": "Clockwork drive gear",
+            "purpose": "Visible functional gear linking vane shaft energy into the instrument."
+          },
+          {
+            "id": "steam-pipe",
+            "label": "Copper steam pipe",
+            "purpose": "Exposes the energy path from base boiler niche toward the mechanism."
+          },
+          {
+            "id": "seed-chamber",
+            "label": "Glass seed chamber",
+            "purpose": "Holds and displays cataloged seeds behind a meniscus glass dome."
+          },
+          {
+            "id": "vane",
+            "label": "Wind vane",
+            "purpose": "Captures wind direction and power for the station drive."
+          },
+          {
+            "id": "readouts",
+            "label": "Triple gauge cluster",
+            "purpose": "Three pressure/route/weather dials the courier reads in the field."
+          },
+          {
+            "id": "leather-strap",
+            "label": "Leather carry strap",
+            "purpose": "Signals portability with worn field kit craft, subordinate to controls."
+          },
+          {
+            "id": "paper-label",
+            "label": "Paper data plate",
+            "purpose": "Small field plate marking chamber contents without naming the style."
+          }
+        ],
+        "requiredRelationships": [
+          {
+            "id": "vane-drives-gear",
+            "type": "attached-to",
+            "description": "Vane shaft drops into the exposed gear so wind energy visibly enters the clockwork."
+          },
+          {
+            "id": "gear-in-body",
+            "type": "emerges-from",
+            "description": "Drive gear sits in an open body bay, not a floating decoration."
+          },
+          {
+            "id": "pipe-feeds-body",
+            "type": "attached-to",
+            "description": "Pipe junctions into the housing as the steam/energy path."
+          },
+          {
+            "id": "chamber-on-body",
+            "type": "attached-to",
+            "description": "Glass seed chamber is mounted on the upper front of the brass case."
+          },
+          {
+            "id": "readouts-on-body",
+            "type": "attached-to",
+            "description": "Three gauges sit on the front face as operable controls/readouts."
+          },
+          {
+            "id": "body-on-base",
+            "type": "supports",
+            "description": "Housing rests on the iron plinth as a stable field instrument."
+          },
+          {
+            "id": "strap-holds-body",
+            "type": "holds",
+            "description": "Strap loops through side lugs on the case for portability."
+          },
+          {
+            "id": "label-marks-chamber",
+            "type": "measures",
+            "description": "Small plate sits at the chamber rim to catalog contents."
+          }
+        ]
+      },
+      "blindReading": "A compact retro mechanical cabinet displays a blue oval specimen reservoir beneath a roof-mounted vane, surrounded by an arcing brown tube, layered access panels, and a hanging tag.",
+      "recognizabilityConfidence": 0.72,
+      "visibleDefects": [
+        "Dense radial spoke or seam artifacts are visible across most gray surfaces.",
+        "Heavy black cast shadows make several overlapping panel boundaries look detached.",
+        "The lower-left dangling bulb-like part has an unclear function and attachment.",
+        "The two ends of the brown arcing tube terminate abruptly and do not show definite fittings.",
+        "At thumbnail size the gray front panels merge into a block and the tag loses its internal detail."
+      ],
+      "elementChecks": [
+        {
+          "id": "base-plinth",
+          "recognized": true,
+          "confidence": 0.91,
+          "evidence": "The blind report independently identifies a wide pedestal base grounding the freestanding apparatus."
+        },
+        {
+          "id": "station-body",
+          "recognized": true,
+          "confidence": 0.96,
+          "evidence": "The primary subject is described as a boxy freestanding mechanical apparatus or cabinet."
+        },
+        {
+          "id": "drive-gear",
+          "recognized": false,
+          "confidence": 0.93,
+          "evidence": "No gear or clockwork drive is named; the only lower mechanical part is an unclear dangling ribbed bulb-like component."
+        },
+        {
+          "id": "steam-pipe",
+          "recognized": true,
+          "confidence": 0.68,
+          "evidence": "A thick brown tube or handle is independently visible, although its material and steam function remain ambiguous."
+        },
+        {
+          "id": "seed-chamber",
+          "recognized": true,
+          "confidence": 0.97,
+          "evidence": "The report clearly identifies a prominent oval glass reservoir containing several colored oval pieces or bubbles."
+        },
+        {
+          "id": "vane",
+          "recognized": true,
+          "confidence": 0.95,
+          "evidence": "A small directional vane or propeller is identified on a short top mast."
+        },
+        {
+          "id": "readouts",
+          "recognized": false,
+          "confidence": 0.94,
+          "evidence": "The report sees overlapping rectangular access panels but no three-gauge cluster or readable instrument dials."
+        },
+        {
+          "id": "leather-strap",
+          "recognized": false,
+          "confidence": 0.78,
+          "evidence": "The brown arc is read ambiguously as a tube or handle, not specifically as a leather carry strap."
+        },
+        {
+          "id": "paper-label",
+          "recognized": true,
+          "confidence": 0.94,
+          "evidence": "A small cream paper tag is clearly identified hanging below the oval reservoir."
+        }
+      ],
+      "relationshipChecks": [
+        {
+          "id": "vane-drives-gear",
+          "visible": false,
+          "confidence": 0.96,
+          "evidence": "The viewer sees the vane mast join the cabinet roof, but no drive gear or visible power path from vane to gear."
+        },
+        {
+          "id": "gear-in-body",
+          "visible": false,
+          "confidence": 0.97,
+          "evidence": "No drive gear is recognized inside or emerging from the cabinet."
+        },
+        {
+          "id": "pipe-feeds-body",
+          "visible": false,
+          "confidence": 0.82,
+          "evidence": "The brown tube appears to wrap around the cabinet, but its ends terminate abruptly and lack definite feed fittings."
+        },
+        {
+          "id": "chamber-on-body",
+          "visible": true,
+          "confidence": 0.96,
+          "evidence": "The reservoir visibly overlaps the upper-right cabinet face and sits on a gold bracket attached to it."
+        },
+        {
+          "id": "readouts-on-body",
+          "visible": false,
+          "confidence": 0.95,
+          "evidence": "No triple gauge cluster is recognized on the cabinet face."
+        },
+        {
+          "id": "body-on-base",
+          "visible": true,
+          "confidence": 0.87,
+          "evidence": "The primary apparatus is described as freestanding and paired with a wide pedestal base beneath it."
+        },
+        {
+          "id": "strap-holds-body",
+          "visible": false,
+          "confidence": 0.79,
+          "evidence": "The arc appears anchored near the cabinet sides, but the viewer cannot identify it as a strap or see a clear carrying relationship."
+        },
+        {
+          "id": "label-marks-chamber",
+          "visible": false,
+          "confidence": 0.76,
+          "evidence": "The paper tag is visibly aligned below the reservoir, but no content-marking or measurement function is legible."
+        }
+      ],
+      "hard": 0,
+      "soft": 0.621972,
+      "findings": [
+        "Required element \"drive-gear\" is not independently recognizable at the required confidence.",
+        "Required element \"readouts\" is not independently recognizable at the required confidence.",
+        "Committed relationship \"vane-drives-gear\" is not independently legible at the required confidence.",
+        "Committed relationship \"gear-in-body\" is not independently legible at the required confidence.",
+        "Committed relationship \"pipe-feeds-body\" is not independently legible at the required confidence.",
+        "Committed relationship \"readouts-on-body\" is not independently legible at the required confidence.",
+        "Committed relationship \"strap-holds-body\" is not independently legible at the required confidence.",
+        "Committed relationship \"label-marks-chamber\" is not independently legible at the required confidence.",
+        "The blind focal point does not match the committed focal subject.",
+        "The blind one-sentence reading does not match the committed concept."
+      ]
+    },
+    {
+      "taskId": "skillopt-monoline",
+      "registerId": "monoline",
+      "compositionObjective": {
+        "concept": "A Seed Courier arrives on foot at a compact wind-powered field station, carrying a seed pod along a migratory route marked by three field stakes, while the station vane turns in the wind.",
+        "focalElementId": "courier",
+        "action": "Courier approaches the station holding out the seed pod along the marked route",
+        "signatureMove": "A nearly continuous equal-weight contour resolves the subject with minimal crossings and carefully shaped negative space",
+        "requiredElements": [
+          {
+            "id": "station",
+            "label": "Field station body",
+            "purpose": "Compact cataloging unit the courier arrives at"
+          },
+          {
+            "id": "vane",
+            "label": "Wind vane",
+            "purpose": "Shows the station is wind-powered"
+          },
+          {
+            "id": "courier",
+            "label": "Seed Courier",
+            "purpose": "Arriving figure delivering the seed pod"
+          },
+          {
+            "id": "seed-pod",
+            "label": "Seed pod",
+            "purpose": "Catalog payload held out toward the station"
+          },
+          {
+            "id": "route",
+            "label": "Migratory route",
+            "purpose": "Path linking markers to station and guiding the arrival"
+          },
+          {
+            "id": "markers",
+            "label": "Three field markers",
+            "purpose": "Stakes that measure and mark the migratory route"
+          }
+        ],
+        "requiredRelationships": [
+          {
+            "id": "courier-holds-pod",
+            "type": "holds",
+            "description": "Courier grips the seed pod in an outstretched carrying gesture"
+          },
+          {
+            "id": "courier-follows-route",
+            "type": "follows",
+            "description": "Courier walks along the migratory route toward the station"
+          },
+          {
+            "id": "markers-measure-route",
+            "type": "measures",
+            "description": "Three stakes sit on the route line at even intervals"
+          },
+          {
+            "id": "vane-attached-station",
+            "type": "attached-to",
+            "description": "Vane mounts on top of the station body with a clear junction"
+          },
+          {
+            "id": "route-to-station",
+            "type": "points-to",
+            "description": "Route line terminates at the station base"
+          },
+          {
+            "id": "courier-faces-station",
+            "type": "faces",
+            "description": "Courier body and pod gesture orient toward the station"
+          }
+        ]
+      },
+      "blindReading": "A person leads a tethered fish-like capsule past route flags toward a small monitoring machine topped by a bidirectional arrow.",
+      "recognizabilityConfidence": 0.72,
+      "visibleDefects": [
+        "The oval object's identity is ambiguous between a fish, capsule, seed pod, or mechanical component.",
+        "The hand, tether, attachment ring, and oval outline converge into a dense tangent that becomes harder to parse at thumbnail size.",
+        "Several baseline, flag-pole, machine-leg, and machine-edge strokes collide near the lower right, producing a cluttered junction.",
+        "The machine's two upper circles and lower curved panel can read as a face, competing with its interpretation as an instrument.",
+        "The double-ended arrow is visually clear but its functional relationship to the rest of the scene is not evident from the pixels alone."
+      ],
+      "elementChecks": [
+        {
+          "id": "station",
+          "recognized": true,
+          "confidence": 0.95,
+          "evidence": "The report independently identifies a rectangular monitoring machine with indicators, a gauge-like panel, legs, and a mast."
+        },
+        {
+          "id": "vane",
+          "recognized": false,
+          "confidence": 0.45,
+          "evidence": "A clear double-ended arrow is seen on the mast, but the report explicitly says its function is not evident and does not identify it as a wind vane."
+        },
+        {
+          "id": "courier",
+          "recognized": true,
+          "confidence": 0.97,
+          "evidence": "The primary subject is identified as a walking human figure moving toward the machine."
+        },
+        {
+          "id": "seed-pod",
+          "recognized": false,
+          "confidence": 0.38,
+          "evidence": "The carried oval is primarily described as fish-like or capsule-like; seed pod is listed only as one of several ambiguous possibilities."
+        },
+        {
+          "id": "route",
+          "recognized": true,
+          "confidence": 0.82,
+          "evidence": "The report describes a sweeping ground line and intervening flags as a route leading toward the stationary machine."
+        },
+        {
+          "id": "markers",
+          "recognized": true,
+          "confidence": 0.98,
+          "evidence": "Three small triangular flags planted along the same ground line are explicitly identified."
+        }
+      ],
+      "relationshipChecks": [
+        {
+          "id": "courier-holds-pod",
+          "visible": true,
+          "confidence": 0.86,
+          "evidence": "A continuous line runs from the figure's hand area to a ring on the carried oval, read as holding or pulling."
+        },
+        {
+          "id": "courier-follows-route",
+          "visible": true,
+          "confidence": 0.76,
+          "evidence": "The walking figure is oriented along the sweeping ground line and the sequence of flags toward the machine."
+        },
+        {
+          "id": "markers-measure-route",
+          "visible": true,
+          "confidence": 0.78,
+          "evidence": "All three flag poles terminate on the same route-like baseline at successive positions, clearly associating them with that path."
+        },
+        {
+          "id": "vane-attached-station",
+          "visible": true,
+          "confidence": 0.97,
+          "evidence": "The report sees a straight vertical mast continuously connecting the double-ended arrow hub to the machine roof."
+        },
+        {
+          "id": "route-to-station",
+          "visible": true,
+          "confidence": 0.78,
+          "evidence": "The report states that the sweeping line and flags lead toward the machine, although lower-right line collisions weaken the exact termination."
+        },
+        {
+          "id": "courier-faces-station",
+          "visible": true,
+          "confidence": 0.9,
+          "evidence": "The figure faces and walks right toward the machine, with the carried object projected in the same direction."
+        }
+      ],
+      "hard": 0,
+      "soft": 0.718333,
+      "findings": [
+        "Required element \"vane\" is not independently recognizable at the required confidence.",
+        "Required element \"seed-pod\" is not independently recognizable at the required confidence."
+      ]
+    }
+  ]
+}

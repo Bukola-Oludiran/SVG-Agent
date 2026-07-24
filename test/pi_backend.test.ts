@@ -32,7 +32,10 @@ beforeEach(() => {
 afterEach(() => {
   delete process.env.LLM_BACKEND
   delete process.env.NVIDIA_API_KEY
+  delete process.env.XAI_API_KEY
   delete process.env.PI_MODEL
+  delete process.env.PI_PROVIDER
+  delete process.env.PI_BASE_URL
 })
 
 describe('PI backend wiring (svg-agent)', () => {
@@ -41,6 +44,22 @@ describe('PI backend wiring (svg-agent)', () => {
     expect(b.kind).toBe('pi')
     expect(hasApiKey()).toBe(true)
     expect(activeBackend()).toContain('nvidia')
+  })
+
+  it('selects Grok 4.5 defaults from an explicit xAI backend', () => {
+    process.env.LLM_BACKEND = 'xai'
+    process.env.XAI_API_KEY = 'xai-test-key'
+    delete process.env.NVIDIA_API_KEY
+    delete process.env.PI_MODEL
+
+    const b = resolveBackend()
+    expect(b).toMatchObject({
+      kind: 'pi',
+      provider: 'xai',
+      model: 'grok-4.5',
+      baseUrl: 'https://api.x.ai/v1',
+    })
+    expect(activeBackend()).toContain('grok-4.5')
   })
 
   it('forces a tool call and returns the validated object', async () => {

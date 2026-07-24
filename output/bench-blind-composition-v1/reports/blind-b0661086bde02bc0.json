@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-b0661086bde02bc0",
+  "primarySubject": "A stylized weather-vane-like instrument on a tall pedestal",
+  "secondarySubjects": [
+    "A circular dial gauge",
+    "A large wooden boat- or bowl-shaped base",
+    "A right-pointing arrow",
+    "Small colored indicator dots"
+  ],
+  "action": "The arrow points to the right while the instrument stands upright on its base.",
+  "relationships": [
+    {
+      "from": "right-pointing arrow",
+      "to": "vertical instrument mast",
+      "type": "mounted atop",
+      "confidence": 0.98,
+      "evidence": "The arrow is visibly attached to the top of the central vertical shaft."
+    },
+    {
+      "from": "circular dial gauge",
+      "to": "pedestal housing",
+      "type": "embedded in",
+      "confidence": 0.99,
+      "evidence": "The dial is centered within the gold-brown rectangular housing."
+    },
+    {
+      "from": "pedestal housing",
+      "to": "wooden base",
+      "type": "supported by",
+      "confidence": 0.99,
+      "evidence": "A vertical post visibly extends from the housing into the large brown base."
+    },
+    {
+      "from": "instrument",
+      "to": "wooden boat- or bowl-shaped base",
+      "type": "positioned on",
+      "confidence": 0.94,
+      "evidence": "The central post rises from the center of the broad curved base."
+    }
+  ],
+  "focalPoint": "The central gold-brown instrument housing and its bright circular gauge, leading upward to the arrow.",
+  "silhouetteCoherence": 4,
+  "sceneCoherence": 4,
+  "recognizabilityConfidence": 0.8,
+  "visibleDefects": [
+    "The exact identity of the large curved base is ambiguous: it can read as a boat, bowl, or decorative platform.",
+    "A curved brown element at the far left appears detached or visually unexplained.",
+    "At thumbnail scale, the small colored dots and dial details become indistinct."
+  ],
+  "oneSentenceReading": "A compact, cartoon-like directional instrument with a gauge and right-pointing weather-vane arrow stands on a broad wooden vessel-shaped base."
+}

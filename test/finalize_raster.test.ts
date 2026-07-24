@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { optimize } from '../src/finalize/optimize'
+import { optimize, optimizeToSourceBudget } from '../src/finalize/optimize'
 import { makeVariations } from '../src/finalize/variations'
 import { applyPatch } from '../src/ir/patch'
 import { rasterize } from '../src/raster/rasterize'
@@ -33,6 +33,17 @@ describe('optimize', () => {
     expect(out).toContain('<svg')
     expect(out).toContain('viewBox')
     expect(out.length).toBeLessThanOrEqual(svg.length)
+  })
+
+  it('prunes only unreferenced ids when a governed source budget requires it', () => {
+    const source = '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><defs><clipPath id="keep-name"><circle cx="32" cy="32" r="24"/></clipPath></defs><g clip-path="url(#keep-name)"><circle id="unused-edit-id" cx="32" cy="32" r="32" fill="#f40"/></g></svg>'
+    const editable = optimize(source)
+    const budgeted = optimizeToSourceBudget(source, Buffer.byteLength(editable) - 1)
+
+    expect(budgeted).toContain('id="keep-name"')
+    expect(budgeted).toContain('url(#keep-name)')
+    expect(budgeted).not.toContain('unused-edit-id')
+    expect(rasterize(budgeted, { width: 64 })).toEqual(rasterize(editable, { width: 64 }))
   })
 })
 

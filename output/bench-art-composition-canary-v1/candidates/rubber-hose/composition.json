@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "registerId": "rubber-hose",
+  "concept": "A rubber-hose Seed Courier in a vaudeville pose carries a seed pod while reading the wind vane on a compact field station.",
+  "focalElementId": "seed-courier",
+  "action": "Courier holds seed pod and reads the station vane along one elastic action line",
+  "viewpoint": "front",
+  "readingPath": [
+    "seed-courier",
+    "seed-pod",
+    "weather-vane",
+    "field-station"
+  ],
+  "negativeSpace": "Open sky and ground around the staged figure so the hose silhouette and props stay readable",
+  "signatureMove": "One elastic action line connects gloved hands, hose-like limbs, pie-cut eyes, and a staged vaudeville pose.",
+  "elements": [
+    {
+      "id": "sky-ground",
+      "label": "Sky and ground wash",
+      "role": "context",
+      "layer": "background",
+      "purpose": "Simple two-plane stage so the character silhouette reads cleanly"
+    },
+    {
+      "id": "field-station",
+      "label": "Field station body",
+      "role": "supporting",
+      "layer": "middle",
+      "purpose": "Compact wind-powered catalog device anchoring the scene"
+    },
+    {
+      "id": "weather-vane",
+      "label": "Wind vane",
+      "role": "evidence",
+      "layer": "middle",
+      "purpose": "Readable vane the Courier studies for weather and routes"
+    },
+    {
+      "id": "seed-courier",
+      "label": "Seed Courier",
+      "role": "focal",
+      "layer": "foreground",
+      "purpose": "Hose-limb keeper whose pose carries the story"
+    },
+    {
+      "id": "seed-pod",
+      "label": "Seed pod",
+      "role": "evidence",
+      "layer": "foreground",
+      "purpose": "Catalog cargo visibly held in a gloved hand"
+    },
+    {
+      "id": "courier-face",
+      "label": "Pie-cut face",
+      "role": "supporting",
+      "layer": "foreground",
+      "purpose": "Expression landmarks aimed at the vane"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "carries-pod",
+      "from": "seed-courier",
+      "to": "seed-pod",
+      "type": "holds",
+      "description": "Gloved hand grips the seed pod against the body"
+    },
+    {
+      "id": "reads-vane",
+      "from": "seed-courier",
+      "to": "weather-vane",
+      "type": "faces",
+      "description": "Head and free hand orient toward the spinning vane"
+    },
+    {
+      "id": "vane-on-station",
+      "from": "weather-vane",
+      "to": "field-station",
+      "type": "attached-to",
+      "description": "Vane mounts on the station mast as one unit"
+    },
+    {
+      "id": "courier-at-station",
+      "from": "seed-courier",
+      "to": "field-station",
+      "type": "supports",
+      "description": "Courier stands at the station reading its instruments"
+    },
+    {
+      "id": "face-on-courier",
+      "from": "courier-face",
+      "to": "seed-courier",
+      "type": "attached-to",
+      "description": "Pie-cut eyes and smile sit on the Courier head as expression landmarks"
+    }
+  ]
+}

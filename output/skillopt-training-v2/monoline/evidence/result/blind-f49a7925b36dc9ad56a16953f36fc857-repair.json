@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-f49a7925b36dc9ad56a16953f36fc857",
+  "planSha256": "f27f299b6a6a350b3402af2192d52e8455c604b8b72d60446c9a37b080215190",
+  "maxRepairAttempts": 2,
+  "preserveElementIds": [
+    "station",
+    "vane",
+    "courier",
+    "seed-pod",
+    "route",
+    "markers"
+  ],
+  "preserveRelationshipIds": [
+    "courier-holds-pod",
+    "courier-follows-route",
+    "markers-measure-route",
+    "vane-attached-station",
+    "route-to-station",
+    "courier-faces-station"
+  ],
+  "findings": [
+    "Blind recognizability confidence 0.35 is below 0.65.",
+    "Blind scene coherence 2/5 is below 3/5.",
+    "Required element \"station\" is not independently recognizable at the required confidence.",
+    "Required element \"vane\" is not independently recognizable at the required confidence.",
+    "Required element \"seed-pod\" is not independently recognizable at the required confidence.",
+    "Required element \"route\" is not independently recognizable at the required confidence.",
+    "Committed relationship \"courier-follows-route\" is not independently legible at the required confidence.",
+    "Committed relationship \"markers-measure-route\" is not independently legible at the required confidence.",
+    "Committed relationship \"route-to-station\" is not independently legible at the required confidence.",
+    "Committed relationship \"courier-faces-station\" is not independently legible at the required confidence.",
+    "The blind focal point does not match the committed focal subject.",
+    "The blind one-sentence reading does not match the committed concept."
+  ]
+}

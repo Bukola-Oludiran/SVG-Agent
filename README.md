@@ -48,11 +48,22 @@ cp .env.example .env.local        # add ANTHROPIC_API_KEY (only the LLM stages n
 
 npm run web                       # http://localhost:5174 — brief → live SVG + variants + critique log
 npx tsx cli.ts generate "minimalist logo for 'Lunar Brew' coffee shop, crescent moon + coffee bean" --rounds 3 --out dist
+npx tsx cli.ts agent "brass expedition compass" --mode illustration --art-register steampunk --asset-role hero-object --out dist-compass
 npx tsx cli.ts render dist/ir.json --out out.svg   # deterministic; no key
 
-npm test          # 38 tests (deterministic core + mocked pipeline + PI backend)
+npm test          # deterministic core + mocked pipeline + PI backend
 npm run typecheck
+npm run bench:art-audit # provider-free register readiness + positive-control evidence
 ```
+
+Illustration runs resolve one governed Bench art commitment before authoring and write it to
+`art-style.json` beside the SVG and MoonXML IR. The canonical eight-family, 32-register catalog and
+rollout gates are documented in [`docs/BENCH_ART_FAMILIES_V1.md`](docs/BENCH_ART_FAMILIES_V1.md).
+
+Collage registers accept caller-approved PNG slots through `runAgent({ rasterAssets })`. Build each
+slot with `createGovernedRasterAsset(...)`; it derives dimensions and SHA-256 from the bytes and
+requires explicit license provenance. The model receives only approved ids and descriptions. It
+cannot introduce URLs, inline payloads, or its own license claims.
 
 ### LLM backends (Anthropic or PI / NVIDIA)
 

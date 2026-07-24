@@ -10,3 +10,9 @@ dist-illustration/
 out/
 test-results
 playwright-report
+
+# SkillOpt bench: local python env, caches, and the pinned upstream clone
+# (pin commit recorded in skillopt_bench/README.md; re-clone to reproduce)
+.venv-skillopt/
+__pycache__/
+reference-projects/SkillOpt/

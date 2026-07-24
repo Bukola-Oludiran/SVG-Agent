@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "registerId": "monoline",
+  "concept": "A Seed Courier arrives on foot at a compact wind-powered field station, carrying a seed pod along a migratory route marked by three field stakes, while the station vane turns in the wind.",
+  "focalElementId": "courier",
+  "action": "Courier approaches the station holding out the seed pod along the marked route",
+  "viewpoint": "front",
+  "readingPath": [
+    "courier",
+    "seed-pod",
+    "route",
+    "markers",
+    "station",
+    "vane"
+  ],
+  "negativeSpace": "Open ground between route stakes and under the raised vane arm keeps the continuous contour legible at icon scale",
+  "signatureMove": "A nearly continuous equal-weight contour resolves the subject with minimal crossings and carefully shaped negative space",
+  "elements": [
+    {
+      "id": "station",
+      "label": "Field station body",
+      "role": "supporting",
+      "layer": "middle",
+      "purpose": "Compact cataloging unit the courier arrives at"
+    },
+    {
+      "id": "vane",
+      "label": "Wind vane",
+      "role": "evidence",
+      "layer": "foreground",
+      "purpose": "Shows the station is wind-powered"
+    },
+    {
+      "id": "courier",
+      "label": "Seed Courier",
+      "role": "focal",
+      "layer": "foreground",
+      "purpose": "Arriving figure delivering the seed pod"
+    },
+    {
+      "id": "seed-pod",
+      "label": "Seed pod",
+      "role": "evidence",
+      "layer": "foreground",
+      "purpose": "Catalog payload held out toward the station"
+    },
+    {
+      "id": "route",
+      "label": "Migratory route",
+      "role": "supporting",
+      "layer": "background",
+      "purpose": "Path linking markers to station and guiding the arrival"
+    },
+    {
+      "id": "markers",
+      "label": "Three field markers",
+      "role": "evidence",
+      "layer": "middle",
+      "purpose": "Stakes that measure and mark the migratory route"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "courier-holds-pod",
+      "from": "courier",
+      "to": "seed-pod",
+      "type": "holds",
+      "description": "Courier grips the seed pod in an outstretched carrying gesture"
+    },
+    {
+      "id": "courier-follows-route",
+      "from": "courier",
+      "to": "route",
+      "type": "follows",
+      "description": "Courier walks along the migratory route toward the station"
+    },
+    {
+      "id": "markers-measure-route",
+      "from": "markers",
+      "to": "route",
+      "type": "measures",
+      "description": "Three stakes sit on the route line at even intervals"
+    },
+    {
+      "id": "vane-attached-station",
+      "from": "vane",
+      "to": "station",
+      "type": "attached-to",
+      "description": "Vane mounts on top of the station body with a clear junction"
+    },
+    {
+      "id": "route-to-station",
+      "from": "route",
+      "to": "station",
+      "type": "points-to",
+      "description": "Route line terminates at the station base"
+    },
+    {
+      "id": "courier-faces-station",
+      "from": "courier",
+      "to": "station",
+      "type": "faces",
+      "description": "Courier body and pod gesture orient toward the station"
+    }
+  ]
+}

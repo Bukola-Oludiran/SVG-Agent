@@ -1,0 +1,85 @@
+<Document size="512" background="#f7f4ef" seed="11">
+  <Palette>
+    <Color name="ink" hex="#1a1a1a" />
+    <Color name="paper" hex="#f7f4ef" />
+  </Palette>
+  <Root>
+    <Group id="route">
+      <Path fill="none" stroke="ink" strokeWidth="0.028" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-0.82 -0.42" />
+        <C c1="-0.5 -0.36" c2="-0.2 -0.48" to="0.1 -0.4" />
+        <C c1="0.28 -0.35" c2="0.4 -0.38" to="0.28 -0.38" />
+      </Path>
+    </Group>
+    <Group id="markers">
+      <Group id="marker-1">
+        <Line a="-0.22 -0.42" b="-0.22 -0.18" stroke="ink" strokeWidth="0.028" strokeLinecap="round" />
+        <Polygon points="-0.22 -0.1, -0.3 -0.2, -0.14 -0.2" fill="none" stroke="ink" strokeWidth="0.028" strokeLinejoin="round" />
+      </Group>
+      <Group id="marker-2">
+        <Line a="0.02 -0.4" b="0.02 -0.16" stroke="ink" strokeWidth="0.028" strokeLinecap="round" />
+        <Polygon points="0.02 -0.08, -0.06 -0.18, 0.1 -0.18" fill="none" stroke="ink" strokeWidth="0.028" strokeLinejoin="round" />
+      </Group>
+      <Group id="marker-3">
+        <Line a="0.22 -0.38" b="0.22 -0.14" stroke="ink" strokeWidth="0.028" strokeLinecap="round" />
+        <Polygon points="0.22 -0.06, 0.14 -0.16, 0.3 -0.16" fill="none" stroke="ink" strokeWidth="0.028" strokeLinejoin="round" />
+      </Group>
+    </Group>
+    <Group id="station">
+      <Rect center="0.52 -0.08" width="0.4" height="0.5" rx="0.04" fill="none" stroke="ink" strokeWidth="0.028" strokeLinejoin="round" />
+      <Rect center="0.52 -0.14" width="0.16" height="0.2" rx="0.02" fill="none" stroke="ink" strokeWidth="0.028" strokeLinejoin="round" />
+      <Line a="0.32 -0.33" b="0.72 -0.33" stroke="ink" strokeWidth="0.028" strokeLinecap="round" />
+      <Circle center="0.52 0.08" r="0.04" fill="none" stroke="ink" strokeWidth="0.028" />
+    </Group>
+    <Group id="vane">
+      <Line a="0.52 0.17" b="0.52 0.44" stroke="ink" strokeWidth="0.028" strokeLinecap="round" />
+      <Path fill="none" stroke="ink" strokeWidth="0.028" strokeLinecap="round" strokeLinejoin="round">
+        <M to="0.34 0.44" />
+        <L to="0.52 0.44" />
+        <L to="0.52 0.54" />
+        <L to="0.7 0.44" />
+        <L to="0.52 0.44" />
+        <L to="0.52 0.34" />
+        <L to="0.34 0.44" />
+      </Path>
+      <Circle center="0.52 0.44" r="0.028" fill="none" stroke="ink" strokeWidth="0.028" />
+    </Group>
+    <Group id="courier">
+      <Circle center="-0.55 0.3" r="0.1" fill="none" stroke="ink" strokeWidth="0.028" />
+      <Path fill="none" stroke="ink" strokeWidth="0.028" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-0.55 0.2" />
+        <L to="-0.55 -0.06" />
+      </Path>
+      <Path fill="none" stroke="ink" strokeWidth="0.028" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-0.55 -0.06" />
+        <L to="-0.66 -0.4" />
+      </Path>
+      <Path fill="none" stroke="ink" strokeWidth="0.028" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-0.55 -0.06" />
+        <L to="-0.42 -0.4" />
+      </Path>
+      <Path fill="none" stroke="ink" strokeWidth="0.028" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-0.55 0.12" />
+        <L to="-0.7 0" />
+      </Path>
+      <Path fill="none" stroke="ink" strokeWidth="0.028" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-0.55 0.12" />
+        <L to="-0.3 0.08" />
+      </Path>
+    </Group>
+    <Group id="seed-pod">
+      <Path fill="none" stroke="ink" strokeWidth="0.028" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-0.28 0.18" />
+        <C c1="-0.18 0.22" c2="-0.1 0.16" to="-0.1 0.06" />
+        <C c1="-0.1 -0.04" c2="-0.16 -0.08" to="-0.24 -0.04" />
+        <C c1="-0.32 0" c2="-0.34 0.1" to="-0.28 0.18" />
+        <Z />
+      </Path>
+      <Line a="-0.28 0.18" b="-0.3 0.26" stroke="ink" strokeWidth="0.028" strokeLinecap="round" />
+      <Path fill="none" stroke="ink" strokeWidth="0.028" strokeLinecap="round">
+        <M to="-0.22 0.12" />
+        <Q c="-0.2 0.04" to="-0.2 0" />
+      </Path>
+    </Group>
+  </Root>
+</Document>

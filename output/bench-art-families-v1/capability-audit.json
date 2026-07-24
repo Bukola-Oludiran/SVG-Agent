@@ -1,0 +1,1651 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "npm run bench:art-audit",
+  "capabilities": [
+    {
+      "id": "vector-geometry",
+      "version": "1.0.0",
+      "status": "native",
+      "description": "Rect, circle, ellipse, line, polyline, polygon, and path primitives.",
+      "evidence": [
+        "src/ir/types.ts",
+        "src/compile/resolve.ts"
+      ]
+    },
+    {
+      "id": "semantic-groups",
+      "version": "1.0.0",
+      "status": "native",
+      "description": "Named, nested, transformable groups preserve editable layer structure.",
+      "evidence": [
+        "src/ir/types.ts",
+        "src/compile/resolve.ts"
+      ]
+    },
+    {
+      "id": "structured-paths",
+      "version": "1.0.0",
+      "status": "native",
+      "description": "Typed path commands compile deterministically to SVG path data.",
+      "evidence": [
+        "src/ir/types.ts",
+        "src/compile/path.ts"
+      ]
+    },
+    {
+      "id": "symmetry-patterns",
+      "version": "1.0.0",
+      "status": "native",
+      "description": "Rotational/reflection symmetry and wallpaper groups generate repeated geometry.",
+      "evidence": [
+        "src/ir/types.ts",
+        "src/compile/resolve.ts"
+      ]
+    },
+    {
+      "id": "boolean-offset",
+      "version": "1.0.0",
+      "status": "native",
+      "description": "Boolean and offset nodes operate on flattened vector rings.",
+      "evidence": [
+        "src/compile/booleans.ts",
+        "src/geometry/stroke.ts"
+      ]
+    },
+    {
+      "id": "isometric-extrusion",
+      "version": "1.0.0",
+      "status": "native",
+      "description": "Extrusion nodes provide governed volumetric vector construction.",
+      "evidence": [
+        "src/ir/types.ts",
+        "src/compile/resolve.ts"
+      ]
+    },
+    {
+      "id": "vector-gradients",
+      "version": "1.0.0",
+      "status": "native",
+      "description": "Linear, radial, and conic gradient definitions are supported.",
+      "evidence": [
+        "src/ir/types.ts",
+        "src/compile/resolve.ts"
+      ]
+    },
+    {
+      "id": "material-lighting",
+      "version": "1.0.0",
+      "status": "native",
+      "description": "Material presets and global lighting produce coherent physical surfaces.",
+      "evidence": [
+        "src/ir/types.ts",
+        "src/compile/resolve.ts"
+      ]
+    },
+    {
+      "id": "shadows-relief",
+      "version": "1.0.0",
+      "status": "native",
+      "description": "Drop/inner shadows, blur, bevel, and lighting definitions provide relief.",
+      "evidence": [
+        "src/ir/types.ts",
+        "src/compile/resolve.ts"
+      ]
+    },
+    {
+      "id": "masks-clips",
+      "version": "1.0.0",
+      "status": "native",
+      "description": "Clip paths and masks bound effects and compositions.",
+      "evidence": [
+        "src/ir/types.ts",
+        "src/compile/resolve.ts"
+      ]
+    },
+    {
+      "id": "seeded-jitter",
+      "version": "1.0.0",
+      "status": "native",
+      "description": "Authored jitter is deterministic for a declared seed.",
+      "evidence": [
+        "src/ir/types.ts",
+        "src/compile/resolve.ts"
+      ]
+    },
+    {
+      "id": "paper-texture",
+      "version": "1.0.0",
+      "status": "native",
+      "description": "Pencil/paper texture is exposed as a governed definition.",
+      "evidence": [
+        "src/ir/types.ts",
+        "src/compile/resolve.ts"
+      ]
+    },
+    {
+      "id": "outline-typography",
+      "version": "1.0.0",
+      "status": "native",
+      "description": "Vendored fonts lower text into editable deterministic path geometry.",
+      "evidence": [
+        "src/type/glyphs.ts",
+        "src/type/fonts/manifest.ts"
+      ]
+    },
+    {
+      "id": "text-path-warp",
+      "version": "1.0.0",
+      "status": "native",
+      "description": "Outlined type supports paths, vertical setting, and envelope warps.",
+      "evidence": [
+        "src/type/glyphs.ts"
+      ]
+    },
+    {
+      "id": "constraint-grids",
+      "version": "1.0.0",
+      "status": "native",
+      "description": "Alignment, distribution, snapping, concentric, and golden-ratio constraints are resolved.",
+      "evidence": [
+        "src/ir/types.ts",
+        "src/compile/resolve.ts"
+      ]
+    },
+    {
+      "id": "animation",
+      "version": "1.0.0",
+      "status": "native",
+      "description": "Bounded SVG animation and reduced-motion output are supported.",
+      "evidence": [
+        "src/ir/types.ts",
+        "src/compile/resolve.ts"
+      ]
+    },
+    {
+      "id": "raster-vectorization",
+      "version": "1.0.0",
+      "status": "native",
+      "description": "Raster sources can be traced into governed vector geometry.",
+      "evidence": [
+        "src/vectorize/raster-trace.ts"
+      ]
+    },
+    {
+      "id": "layered-ink-plates",
+      "version": "1.0.0",
+      "status": "composable",
+      "description": "Named groups, masks, and flat fills form independently printable ink plates.",
+      "evidence": [
+        "src/ir/types.ts",
+        "src/compile/resolve.ts"
+      ]
+    },
+    {
+      "id": "registration-offset",
+      "version": "1.0.0",
+      "status": "composable",
+      "description": "A bounded transform on a named plate provides deliberate misregistration.",
+      "evidence": [
+        "src/ir/types.ts"
+      ]
+    },
+    {
+      "id": "technical-callouts",
+      "version": "1.0.0",
+      "status": "composable",
+      "description": "Lines, arrow geometry, outlined labels, and constraints form attached callouts.",
+      "evidence": [
+        "src/ir/types.ts",
+        "src/type/glyphs.ts"
+      ]
+    },
+    {
+      "id": "contour-hierarchy",
+      "version": "1.0.0",
+      "status": "composable",
+      "description": "Named paths with bounded stroke weights produce outer/detail contour hierarchy.",
+      "evidence": [
+        "src/ir/types.ts"
+      ]
+    },
+    {
+      "id": "character-silhouette",
+      "version": "1.0.0",
+      "status": "composable",
+      "description": "Structured paths and semantic groups support pose-first character masses.",
+      "evidence": [
+        "src/ir/types.ts",
+        "src/compile/resolve.ts"
+      ]
+    },
+    {
+      "id": "ornamental-frames",
+      "version": "1.0.0",
+      "status": "composable",
+      "description": "Symmetry, offsets, paths, and clipping construct bounded ornamental frames.",
+      "evidence": [
+        "src/ir/types.ts",
+        "src/compile/resolve.ts"
+      ]
+    },
+    {
+      "id": "botanical-curves",
+      "version": "1.0.0",
+      "status": "composable",
+      "description": "Bezier paths, symmetry, and named groups construct botanical systems.",
+      "evidence": [
+        "src/ir/types.ts",
+        "src/compile/path.ts"
+      ]
+    },
+    {
+      "id": "sensor-overlays",
+      "version": "1.0.0",
+      "status": "composable",
+      "description": "Outlined labels, paths, grids, and masks construct semantic evidence overlays.",
+      "evidence": [
+        "src/ir/types.ts",
+        "src/type/glyphs.ts"
+      ]
+    },
+    {
+      "id": "halftone-field",
+      "version": "1.0.0",
+      "status": "native",
+      "description": "Bounded MoonXML halftone fields map authored or directional tone to dot area.",
+      "evidence": [
+        "src/components/processFields.ts",
+        "src/ir/xml.ts"
+      ]
+    },
+    {
+      "id": "density-stipple",
+      "version": "1.0.0",
+      "status": "native",
+      "description": "Bounded seeded stipple fields map authored or directional tone to dot density.",
+      "evidence": [
+        "src/components/processFields.ts",
+        "src/ir/xml.ts"
+      ]
+    },
+    {
+      "id": "pixel-grid",
+      "version": "1.0.0",
+      "status": "native",
+      "description": "Bounded MoonXML pixel grids lower explicit tone maps to aligned editable vector cells.",
+      "evidence": [
+        "src/components/processFields.ts",
+        "src/ir/xml.ts"
+      ]
+    },
+    {
+      "id": "governed-raster-fragments",
+      "version": "1.0.0",
+      "status": "native",
+      "description": "Caller-approved, digest-verified PNG slots support attributed deterministic crops with no URL fetching.",
+      "evidence": [
+        "src/raster/governed-fragment.ts",
+        "src/ir/types.ts",
+        "src/ir/xml.ts",
+        "src/compile/resolve.ts"
+      ]
+    },
+    {
+      "id": "torn-paper-edge",
+      "version": "1.0.0",
+      "status": "native",
+      "description": "A bounded seeded torn-paper silhouette lowers to editable polygon geometry and luminance masks.",
+      "evidence": [
+        "src/components/tornPaper.ts",
+        "src/ir/xml.ts"
+      ]
+    },
+    {
+      "id": "crop-safe-region",
+      "version": "1.0.0",
+      "status": "missing",
+      "description": "The document contract does not declare protected crop-safe regions.",
+      "evidence": []
+    },
+    {
+      "id": "non-square-canvas",
+      "version": "1.0.0",
+      "status": "missing",
+      "description": "The current Document canvas is square; arbitrary aspect-ratio output is not yet contractual.",
+      "evidence": []
+    }
+  ],
+  "summary": {
+    "registers": 32,
+    "ready": 32,
+    "blocked": 0,
+    "acceptedPositiveControls": 8,
+    "positiveControls": 8
+  },
+  "registers": [
+    {
+      "schemaVersion": 1,
+      "registerId": "rubber-hose",
+      "ready": true,
+      "native": [
+        "vector-geometry",
+        "semantic-groups",
+        "structured-paths",
+        "seeded-jitter",
+        "paper-texture"
+      ],
+      "composable": [
+        "character-silhouette",
+        "contour-hierarchy"
+      ],
+      "missing": []
+    },
+    {
+      "schemaVersion": 1,
+      "registerId": "kawaii-mascot",
+      "ready": true,
+      "native": [
+        "vector-geometry",
+        "semantic-groups",
+        "structured-paths",
+        "vector-gradients"
+      ],
+      "composable": [
+        "character-silhouette",
+        "contour-hierarchy"
+      ],
+      "missing": []
+    },
+    {
+      "schemaVersion": 1,
+      "registerId": "kidcore-toy",
+      "ready": true,
+      "native": [
+        "vector-geometry",
+        "semantic-groups",
+        "structured-paths",
+        "vector-gradients",
+        "material-lighting",
+        "shadows-relief",
+        "masks-clips"
+      ],
+      "composable": [
+        "character-silhouette",
+        "contour-hierarchy"
+      ],
+      "missing": []
+    },
+    {
+      "schemaVersion": 1,
+      "registerId": "lowbrow-grotesque",
+      "ready": true,
+      "native": [
+        "vector-geometry",
+        "semantic-groups",
+        "structured-paths",
+        "paper-texture",
+        "seeded-jitter"
+      ],
+      "composable": [
+        "character-silhouette",
+        "contour-hierarchy"
+      ],
+      "missing": []
+    },
+    {
+      "schemaVersion": 1,
+      "registerId": "risograph",
+      "ready": true,
+      "native": [
+        "vector-geometry",
+        "semantic-groups",
+        "structured-paths",
+        "paper-texture"
+      ],
+      "composable": [
+        "layered-ink-plates",
+        "registration-offset"
+      ],
+      "missing": []
+    },
+    {
+      "schemaVersion": 1,
+      "registerId": "pop-halftone",
+      "ready": true,
+      "native": [
+        "vector-geometry",
+        "semantic-groups",
+        "structured-paths",
+        "halftone-field"
+      ],
+      "composable": [
+        "contour-hierarchy"
+      ],
+      "missing": [],
+      "fallback": "Use risograph until the governed halftone field ships."
+    },
+    {
+      "schemaVersion": 1,
+      "registerId": "monoline",
+      "ready": true,
+      "native": [
+        "vector-geometry",
+        "semantic-groups",
+        "structured-paths"
+      ],
+      "composable": [
+        "contour-hierarchy"
+      ],
+      "missing": []
+    },
+    {
+      "schemaVersion": 1,
+      "registerId": "pointillist-stipple",
+      "ready": true,
+      "native": [
+        "vector-geometry",
+        "semantic-groups",
+        "structured-paths",
+        "density-stipple"
+      ],
+      "composable": [],
+      "missing": [],
+      "fallback": "Use monoline until density-mapped stippling ships."
+    },
+    {
+      "schemaVersion": 1,
+      "registerId": "blueprint",
+      "ready": true,
+      "native": [
+        "vector-geometry",
+        "semantic-groups",
+        "structured-paths",
+        "constraint-grids",
+        "outline-typography",
+        "masks-clips"
+      ],
+      "composable": [
+        "technical-callouts"
+      ],
+      "missing": []
+    },
+    {
+      "schemaVersion": 1,
+      "registerId": "isometric",
+      "ready": true,
+      "native": [
+        "vector-geometry",
+        "semantic-groups",
+        "structured-paths",
+        "constraint-grids",
+        "outline-typography",
+        "isometric-extrusion"
+      ],
+      "composable": [
+        "technical-callouts"
+      ],
+      "missing": []
+    },
+    {
+      "schemaVersion": 1,
+      "registerId": "pictogram",
+      "ready": true,
+      "native": [
+        "vector-geometry",
+        "semantic-groups",
+        "structured-paths",
+        "constraint-grids"
+      ],
+      "composable": [
+        "contour-hierarchy"
+      ],
+      "missing": []
+    },
+    {
+      "schemaVersion": 1,
+      "registerId": "surveillance-imaging",
+      "ready": true,
+      "native": [
+        "vector-geometry",
+        "semantic-groups",
+        "structured-paths",
+        "constraint-grids",
+        "outline-typography",
+        "pixel-grid"
+      ],
+      "composable": [
+        "technical-callouts",
+        "sensor-overlays"
+      ],
+      "missing": [],
+      "fallback": "Use blueprint for evidence-led technical imagery until pixel-grid output ships."
+    },
+    {
+      "schemaVersion": 1,
+      "registerId": "steampunk",
+      "ready": true,
+      "native": [
+        "vector-geometry",
+        "semantic-groups",
+        "structured-paths",
+        "vector-gradients",
+        "material-lighting",
+        "shadows-relief",
+        "masks-clips",
+        "boolean-offset",
+        "symmetry-patterns",
+        "outline-typography"
+      ],
+      "composable": [],
+      "missing": []
+    },
+    {
+      "schemaVersion": 1,
+      "registerId": "dieselpunk",
+      "ready": true,
+      "native": [
+        "vector-geometry",
+        "semantic-groups",
+        "structured-paths",
+        "vector-gradients",
+        "material-lighting",
+        "shadows-relief",
+        "masks-clips",
+        "boolean-offset"
+      ],
+      "composable": [
+        "contour-hierarchy"
+      ],
+      "missing": []
+    },
+    {
+      "schemaVersion": 1,
+      "registerId": "rocketpunk-atomic",
+      "ready": true,
+      "native": [
+        "vector-geometry",
+        "semantic-groups",
+        "structured-paths",
+        "vector-gradients",
+        "material-lighting",
+        "shadows-relief",
+        "masks-clips",
+        "isometric-extrusion",
+        "symmetry-patterns"
+      ],
+      "composable": [],
+      "missing": []
+    },
+    {
+      "schemaVersion": 1,
+      "registerId": "cybernetic-apparatus",
+      "ready": true,
+      "native": [
+        "vector-geometry",
+        "semantic-groups",
+        "structured-paths",
+        "vector-gradients",
+        "material-lighting",
+        "shadows-relief",
+        "masks-clips",
+        "animation"
+      ],
+      "composable": [
+        "technical-callouts"
+      ],
+      "missing": []
+    },
+    {
+      "schemaVersion": 1,
+      "registerId": "neoclassical-restraint",
+      "ready": true,
+      "native": [
+        "vector-geometry",
+        "semantic-groups",
+        "structured-paths",
+        "symmetry-patterns",
+        "boolean-offset",
+        "outline-typography"
+      ],
+      "composable": [
+        "ornamental-frames"
+      ],
+      "missing": []
+    },
+    {
+      "schemaVersion": 1,
+      "registerId": "baroque-drama",
+      "ready": true,
+      "native": [
+        "vector-geometry",
+        "semantic-groups",
+        "structured-paths",
+        "symmetry-patterns",
+        "boolean-offset",
+        "shadows-relief",
+        "vector-gradients"
+      ],
+      "composable": [
+        "ornamental-frames"
+      ],
+      "missing": []
+    },
+    {
+      "schemaVersion": 1,
+      "registerId": "regency-refinement",
+      "ready": true,
+      "native": [
+        "vector-geometry",
+        "semantic-groups",
+        "structured-paths",
+        "symmetry-patterns",
+        "boolean-offset",
+        "outline-typography"
+      ],
+      "composable": [
+        "ornamental-frames"
+      ],
+      "missing": []
+    },
+    {
+      "schemaVersion": 1,
+      "registerId": "victorian-density",
+      "ready": true,
+      "native": [
+        "vector-geometry",
+        "semantic-groups",
+        "structured-paths",
+        "symmetry-patterns",
+        "boolean-offset",
+        "paper-texture",
+        "outline-typography"
+      ],
+      "composable": [
+        "ornamental-frames"
+      ],
+      "missing": []
+    },
+    {
+      "schemaVersion": 1,
+      "registerId": "art-nouveau",
+      "ready": true,
+      "native": [
+        "vector-geometry",
+        "semantic-groups",
+        "structured-paths",
+        "symmetry-patterns",
+        "boolean-offset",
+        "text-path-warp"
+      ],
+      "composable": [
+        "ornamental-frames",
+        "botanical-curves"
+      ],
+      "missing": []
+    },
+    {
+      "schemaVersion": 1,
+      "registerId": "biomorphic",
+      "ready": true,
+      "native": [
+        "vector-geometry",
+        "semantic-groups",
+        "structured-paths",
+        "vector-gradients",
+        "masks-clips"
+      ],
+      "composable": [
+        "botanical-curves"
+      ],
+      "missing": []
+    },
+    {
+      "schemaVersion": 1,
+      "registerId": "cottage-botanical",
+      "ready": true,
+      "native": [
+        "vector-geometry",
+        "semantic-groups",
+        "structured-paths",
+        "paper-texture",
+        "seeded-jitter"
+      ],
+      "composable": [
+        "botanical-curves"
+      ],
+      "missing": []
+    },
+    {
+      "schemaVersion": 1,
+      "registerId": "japandi-natural",
+      "ready": true,
+      "native": [
+        "vector-geometry",
+        "semantic-groups",
+        "structured-paths",
+        "paper-texture",
+        "constraint-grids"
+      ],
+      "composable": [
+        "botanical-curves"
+      ],
+      "missing": []
+    },
+    {
+      "schemaVersion": 1,
+      "registerId": "pixel-art",
+      "ready": true,
+      "native": [
+        "vector-geometry",
+        "semantic-groups",
+        "structured-paths",
+        "pixel-grid"
+      ],
+      "composable": [],
+      "missing": [],
+      "fallback": "Use Y2K until governed pixel construction and nearest-neighbour export ship."
+    },
+    {
+      "schemaVersion": 1,
+      "registerId": "y2k",
+      "ready": true,
+      "native": [
+        "vector-geometry",
+        "semantic-groups",
+        "structured-paths",
+        "vector-gradients",
+        "material-lighting",
+        "shadows-relief",
+        "masks-clips",
+        "outline-typography"
+      ],
+      "composable": [],
+      "missing": []
+    },
+    {
+      "schemaVersion": 1,
+      "registerId": "synthwave",
+      "ready": true,
+      "native": [
+        "vector-geometry",
+        "semantic-groups",
+        "structured-paths",
+        "vector-gradients",
+        "constraint-grids",
+        "animation"
+      ],
+      "composable": [],
+      "missing": []
+    },
+    {
+      "schemaVersion": 1,
+      "registerId": "vaporwave",
+      "ready": true,
+      "native": [
+        "vector-geometry",
+        "semantic-groups",
+        "structured-paths",
+        "vector-gradients",
+        "masks-clips",
+        "outline-typography"
+      ],
+      "composable": [],
+      "missing": []
+    },
+    {
+      "schemaVersion": 1,
+      "registerId": "scrapbook",
+      "ready": true,
+      "native": [
+        "vector-geometry",
+        "semantic-groups",
+        "structured-paths",
+        "governed-raster-fragments",
+        "torn-paper-edge"
+      ],
+      "composable": [],
+      "missing": [],
+      "fallback": "Use anti-design for a vector-only counterculture composition."
+    },
+    {
+      "schemaVersion": 1,
+      "registerId": "mixed-media",
+      "ready": true,
+      "native": [
+        "vector-geometry",
+        "semantic-groups",
+        "structured-paths",
+        "governed-raster-fragments",
+        "masks-clips",
+        "paper-texture"
+      ],
+      "composable": [],
+      "missing": [],
+      "fallback": "Use surreal assemblage for a vector-only layered composition."
+    },
+    {
+      "schemaVersion": 1,
+      "registerId": "anti-design",
+      "ready": true,
+      "native": [
+        "vector-geometry",
+        "semantic-groups",
+        "structured-paths",
+        "outline-typography",
+        "constraint-grids"
+      ],
+      "composable": [
+        "registration-offset"
+      ],
+      "missing": []
+    },
+    {
+      "schemaVersion": 1,
+      "registerId": "surreal-assemblage",
+      "ready": true,
+      "native": [
+        "vector-geometry",
+        "semantic-groups",
+        "structured-paths",
+        "vector-gradients",
+        "material-lighting",
+        "shadows-relief",
+        "masks-clips"
+      ],
+      "composable": [],
+      "missing": []
+    }
+  ],
+  "positiveControls": [
+    {
+      "schemaVersion": 2,
+      "controlId": "mechanical-retrofuture-brass-compass",
+      "familyId": "mechanical-retrofuture",
+      "registerId": "steampunk",
+      "accepted": true,
+      "svg": {
+        "sha256": "0be7703bf4c2494874bf2056f877659dd098a6fe22f0ea3665067538c740f7b3",
+        "bytes": 25491,
+        "width": 512,
+        "height": 512,
+        "viewBox": [
+          0,
+          0,
+          512,
+          512
+        ],
+        "elements": 285,
+        "paths": 100,
+        "groups": 34,
+        "filters": 30,
+        "gradients": 1,
+        "liveText": 4
+      },
+      "rasters": [
+        {
+          "width": 128,
+          "height": 128,
+          "bytes": 20156,
+          "sha256": "0fb0984ecaf11e425f3b2ac84e40d927fa0b80fca4cd3672447f67e07fdbb62d",
+          "repeatSha256": "0fb0984ecaf11e425f3b2ac84e40d927fa0b80fca4cd3672447f67e07fdbb62d",
+          "deterministic": true
+        },
+        {
+          "width": 256,
+          "height": 256,
+          "bytes": 64136,
+          "sha256": "e8049457f05af066c5a161bd1c1646b4fa9ea4ece7daf66d5da971a5c56dc044",
+          "repeatSha256": "e8049457f05af066c5a161bd1c1646b4fa9ea4ece7daf66d5da971a5c56dc044",
+          "deterministic": true
+        },
+        {
+          "width": 512,
+          "height": 512,
+          "bytes": 186069,
+          "sha256": "ba84d939afba661aabca8e4c3527025540de8f901d1f2b111953a5b985c1dc19",
+          "repeatSha256": "ba84d939afba661aabca8e4c3527025540de8f901d1f2b111953a5b985c1dc19",
+          "deterministic": true
+        }
+      ],
+      "projections": [
+        {
+          "targetId": "icon-square",
+          "mode": "contain",
+          "width": 128,
+          "height": 128,
+          "bytes": 20156,
+          "sha256": "0fb0984ecaf11e425f3b2ac84e40d927fa0b80fca4cd3672447f67e07fdbb62d",
+          "repeatSha256": "0fb0984ecaf11e425f3b2ac84e40d927fa0b80fca4cd3672447f67e07fdbb62d",
+          "deterministic": true,
+          "cropSafeRegionVisible": true
+        },
+        {
+          "targetId": "editorial-landscape",
+          "mode": "cover",
+          "width": 640,
+          "height": 360,
+          "bytes": 192204,
+          "sha256": "b98a8e8b300c18a6227533df6f939f7a3eb7631635b5385efd8aae6d37ffacbe",
+          "repeatSha256": "b98a8e8b300c18a6227533df6f939f7a3eb7631635b5385efd8aae6d37ffacbe",
+          "deterministic": true,
+          "cropSafeRegionVisible": true
+        },
+        {
+          "targetId": "hero-landscape",
+          "mode": "cover",
+          "width": 960,
+          "height": 540,
+          "bytes": 364044,
+          "sha256": "6c49a1b7ee15a0c9cfeec0806a78d5bd56862685874b2d4586c0d92f44d4f571",
+          "repeatSha256": "6c49a1b7ee15a0c9cfeec0806a78d5bd56862685874b2d4586c0d92f44d4f571",
+          "deterministic": true,
+          "cropSafeRegionVisible": true
+        },
+        {
+          "targetId": "editorial-portrait",
+          "mode": "cover",
+          "width": 360,
+          "height": 640,
+          "bytes": 171959,
+          "sha256": "ae9ac0156ba40ab9b68106ea0971f623495c41d3fef361cae1ffc3eda27cc1b8",
+          "repeatSha256": "ae9ac0156ba40ab9b68106ea0971f623495c41d3fef361cae1ffc3eda27cc1b8",
+          "deterministic": true,
+          "cropSafeRegionVisible": true
+        }
+      ],
+      "findings": [
+        {
+          "severity": "warning",
+          "code": "live-text",
+          "message": "4 live text nodes require the vendored-font raster policy."
+        }
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "controlId": "character-cartoon-kawaii-mascot",
+      "familyId": "character-cartoon",
+      "registerId": "kawaii-mascot",
+      "accepted": true,
+      "svg": {
+        "sha256": "548b1a9d979bc8fc017a86d3d9523eb5a50fc019aa5a5cdaaf018f9516333563",
+        "bytes": 2579,
+        "width": 512,
+        "height": 512,
+        "viewBox": [
+          0,
+          0,
+          512,
+          512
+        ],
+        "elements": 36,
+        "paths": 2,
+        "groups": 16,
+        "filters": 0,
+        "gradients": 0,
+        "liveText": 0
+      },
+      "rasters": [
+        {
+          "width": 128,
+          "height": 128,
+          "bytes": 7466,
+          "sha256": "3989a8d9e48b6a2aa5ee8fcb4f0e7a9c7a75321ea0995f1f3cca0aec267f2601",
+          "repeatSha256": "3989a8d9e48b6a2aa5ee8fcb4f0e7a9c7a75321ea0995f1f3cca0aec267f2601",
+          "deterministic": true
+        },
+        {
+          "width": 256,
+          "height": 256,
+          "bytes": 14596,
+          "sha256": "b05818ce1bd2cd7dc97b1e9648b2d14e6e604237b49e53fac8ccaf9f3a70398d",
+          "repeatSha256": "b05818ce1bd2cd7dc97b1e9648b2d14e6e604237b49e53fac8ccaf9f3a70398d",
+          "deterministic": true
+        },
+        {
+          "width": 512,
+          "height": 512,
+          "bytes": 31782,
+          "sha256": "578e5e2b973e9477fc4ddec0fe76c1d8ca2feb1e9fcc375b6866999d90149141",
+          "repeatSha256": "578e5e2b973e9477fc4ddec0fe76c1d8ca2feb1e9fcc375b6866999d90149141",
+          "deterministic": true
+        }
+      ],
+      "projections": [
+        {
+          "targetId": "icon-square",
+          "mode": "contain",
+          "width": 128,
+          "height": 128,
+          "bytes": 7466,
+          "sha256": "3989a8d9e48b6a2aa5ee8fcb4f0e7a9c7a75321ea0995f1f3cca0aec267f2601",
+          "repeatSha256": "3989a8d9e48b6a2aa5ee8fcb4f0e7a9c7a75321ea0995f1f3cca0aec267f2601",
+          "deterministic": true,
+          "cropSafeRegionVisible": true
+        },
+        {
+          "targetId": "editorial-landscape",
+          "mode": "cover",
+          "width": 640,
+          "height": 360,
+          "bytes": 28353,
+          "sha256": "89dd09bf8eeac55c56b1eb74f1e5c7a8f0139de33c76f7b0f39cd3a7b525d027",
+          "repeatSha256": "89dd09bf8eeac55c56b1eb74f1e5c7a8f0139de33c76f7b0f39cd3a7b525d027",
+          "deterministic": true,
+          "cropSafeRegionVisible": true
+        },
+        {
+          "targetId": "hero-landscape",
+          "mode": "cover",
+          "width": 960,
+          "height": 540,
+          "bytes": 45440,
+          "sha256": "9a778c64d64d00f82720598fa2a7e20ace676516992c356b6c5b52416b9f1d06",
+          "repeatSha256": "9a778c64d64d00f82720598fa2a7e20ace676516992c356b6c5b52416b9f1d06",
+          "deterministic": true,
+          "cropSafeRegionVisible": true
+        },
+        {
+          "targetId": "editorial-portrait",
+          "mode": "cover",
+          "width": 360,
+          "height": 640,
+          "bytes": 28528,
+          "sha256": "95990880b506dcb7ed39263818625671095cdfe81aa6aae3e8e43f728dbeeb8d",
+          "repeatSha256": "95990880b506dcb7ed39263818625671095cdfe81aa6aae3e8e43f728dbeeb8d",
+          "deterministic": true,
+          "cropSafeRegionVisible": true
+        }
+      ],
+      "findings": []
+    },
+    {
+      "schemaVersion": 2,
+      "controlId": "printmaking-ink-risograph",
+      "familyId": "printmaking-ink",
+      "registerId": "risograph",
+      "accepted": true,
+      "svg": {
+        "sha256": "20dc5d5f1612c2547ee3c1d9564ebc5822664773290ae68faaaec1b06727605d",
+        "bytes": 29675,
+        "width": 512,
+        "height": 512,
+        "viewBox": [
+          0,
+          0,
+          512,
+          512
+        ],
+        "elements": 319,
+        "paths": 4,
+        "groups": 6,
+        "filters": 1,
+        "gradients": 0,
+        "liveText": 0
+      },
+      "rasters": [
+        {
+          "width": 128,
+          "height": 128,
+          "bytes": 14019,
+          "sha256": "e3d10c91c3c9719959c056e0a1770707ec1e564ed7c08c5ad25e0b5eaf0068c4",
+          "repeatSha256": "e3d10c91c3c9719959c056e0a1770707ec1e564ed7c08c5ad25e0b5eaf0068c4",
+          "deterministic": true
+        },
+        {
+          "width": 256,
+          "height": 256,
+          "bytes": 46198,
+          "sha256": "a45bba92feb5afc7b91d1706c0319f157409a859a72809f7a213d0df137a83fd",
+          "repeatSha256": "a45bba92feb5afc7b91d1706c0319f157409a859a72809f7a213d0df137a83fd",
+          "deterministic": true
+        },
+        {
+          "width": 512,
+          "height": 512,
+          "bytes": 155933,
+          "sha256": "e9e95b92f43b878ad3ffe6b747fc30cbc23440c1b489b942bfb58e717b0ba1b4",
+          "repeatSha256": "e9e95b92f43b878ad3ffe6b747fc30cbc23440c1b489b942bfb58e717b0ba1b4",
+          "deterministic": true
+        }
+      ],
+      "projections": [
+        {
+          "targetId": "icon-square",
+          "mode": "contain",
+          "width": 128,
+          "height": 128,
+          "bytes": 14019,
+          "sha256": "e3d10c91c3c9719959c056e0a1770707ec1e564ed7c08c5ad25e0b5eaf0068c4",
+          "repeatSha256": "e3d10c91c3c9719959c056e0a1770707ec1e564ed7c08c5ad25e0b5eaf0068c4",
+          "deterministic": true,
+          "cropSafeRegionVisible": true
+        },
+        {
+          "targetId": "editorial-landscape",
+          "mode": "cover",
+          "width": 640,
+          "height": 360,
+          "bytes": 209500,
+          "sha256": "ace56bd81eb393ed1d8048ae7127ec0bf65981d3e026a85298934f438cabd43e",
+          "repeatSha256": "ace56bd81eb393ed1d8048ae7127ec0bf65981d3e026a85298934f438cabd43e",
+          "deterministic": true,
+          "cropSafeRegionVisible": true
+        },
+        {
+          "targetId": "hero-landscape",
+          "mode": "cover",
+          "width": 960,
+          "height": 540,
+          "bytes": 430371,
+          "sha256": "0d46f6e5240bd47ea6076ad272de091455e984cf029499fc276417557ec4154d",
+          "repeatSha256": "0d46f6e5240bd47ea6076ad272de091455e984cf029499fc276417557ec4154d",
+          "deterministic": true,
+          "cropSafeRegionVisible": true
+        },
+        {
+          "targetId": "editorial-portrait",
+          "mode": "cover",
+          "width": 360,
+          "height": 640,
+          "bytes": 216621,
+          "sha256": "8eb892eef597a44c3eb62d68d30fd31dae46a61088a8f183385b0cec7d449543",
+          "repeatSha256": "8eb892eef597a44c3eb62d68d30fd31dae46a61088a8f183385b0cec7d449543",
+          "deterministic": true,
+          "cropSafeRegionVisible": true
+        }
+      ],
+      "findings": []
+    },
+    {
+      "schemaVersion": 2,
+      "controlId": "technical-information-blueprint",
+      "familyId": "technical-information",
+      "registerId": "blueprint",
+      "accepted": true,
+      "svg": {
+        "sha256": "ecee29741ebfa16aedc0f41e3a29631fc4a213a0932113de2f6f064e09796b3c",
+        "bytes": 38329,
+        "width": 512,
+        "height": 512,
+        "viewBox": [
+          0,
+          0,
+          512,
+          512
+        ],
+        "elements": 354,
+        "paths": 5,
+        "groups": 167,
+        "filters": 0,
+        "gradients": 0,
+        "liveText": 0
+      },
+      "rasters": [
+        {
+          "width": 128,
+          "height": 128,
+          "bytes": 7006,
+          "sha256": "5c69211bc5bf8795bad49f19667273a3fcc352e145c0dcb7363add513caeb573",
+          "repeatSha256": "5c69211bc5bf8795bad49f19667273a3fcc352e145c0dcb7363add513caeb573",
+          "deterministic": true
+        },
+        {
+          "width": 256,
+          "height": 256,
+          "bytes": 13581,
+          "sha256": "6b638972a0cdca84ab9f268f8ebc1d4334ea72b78c8844e31b27d7c53142408c",
+          "repeatSha256": "6b638972a0cdca84ab9f268f8ebc1d4334ea72b78c8844e31b27d7c53142408c",
+          "deterministic": true
+        },
+        {
+          "width": 512,
+          "height": 512,
+          "bytes": 31117,
+          "sha256": "b6f62108104b5324da9ee72c30c87422b979429bcf6b04c844197762f46f260f",
+          "repeatSha256": "b6f62108104b5324da9ee72c30c87422b979429bcf6b04c844197762f46f260f",
+          "deterministic": true
+        }
+      ],
+      "projections": [
+        {
+          "targetId": "icon-square",
+          "mode": "contain",
+          "width": 128,
+          "height": 128,
+          "bytes": 7006,
+          "sha256": "5c69211bc5bf8795bad49f19667273a3fcc352e145c0dcb7363add513caeb573",
+          "repeatSha256": "5c69211bc5bf8795bad49f19667273a3fcc352e145c0dcb7363add513caeb573",
+          "deterministic": true,
+          "cropSafeRegionVisible": true
+        },
+        {
+          "targetId": "editorial-landscape",
+          "mode": "cover",
+          "width": 640,
+          "height": 360,
+          "bytes": 26442,
+          "sha256": "0a106ffdf29cf8bc0be4758ec4904ce375cd9019fdaecc58a3cb5e0cc923c4e1",
+          "repeatSha256": "0a106ffdf29cf8bc0be4758ec4904ce375cd9019fdaecc58a3cb5e0cc923c4e1",
+          "deterministic": true,
+          "cropSafeRegionVisible": true
+        },
+        {
+          "targetId": "hero-landscape",
+          "mode": "cover",
+          "width": 960,
+          "height": 540,
+          "bytes": 39515,
+          "sha256": "46540872085c1cf26fabb444bb299efad6bf13aa99f41574f058b462367202b6",
+          "repeatSha256": "46540872085c1cf26fabb444bb299efad6bf13aa99f41574f058b462367202b6",
+          "deterministic": true,
+          "cropSafeRegionVisible": true
+        },
+        {
+          "targetId": "editorial-portrait",
+          "mode": "cover",
+          "width": 360,
+          "height": 640,
+          "bytes": 24958,
+          "sha256": "c1e4cc6e5c2f57a94c8ea25bafabdf53530399b637324096de9a0dea9471886d",
+          "repeatSha256": "c1e4cc6e5c2f57a94c8ea25bafabdf53530399b637324096de9a0dea9471886d",
+          "deterministic": true,
+          "cropSafeRegionVisible": true
+        }
+      ],
+      "findings": []
+    },
+    {
+      "schemaVersion": 2,
+      "controlId": "historical-ornament-neoclassical",
+      "familyId": "historical-ornament",
+      "registerId": "neoclassical-restraint",
+      "accepted": true,
+      "svg": {
+        "sha256": "61eb30ee66a72364380f6293479a53dad226cde873cc58fd55bc3b6790bd6031",
+        "bytes": 14251,
+        "width": 512,
+        "height": 512,
+        "viewBox": [
+          0,
+          0,
+          512,
+          512
+        ],
+        "elements": 33,
+        "paths": 8,
+        "groups": 10,
+        "filters": 0,
+        "gradients": 0,
+        "liveText": 0
+      },
+      "rasters": [
+        {
+          "width": 128,
+          "height": 128,
+          "bytes": 4535,
+          "sha256": "6566a10ea6893bad9ec2d1c71145480e256d95e16e9abd980c64b8033a97a605",
+          "repeatSha256": "6566a10ea6893bad9ec2d1c71145480e256d95e16e9abd980c64b8033a97a605",
+          "deterministic": true
+        },
+        {
+          "width": 256,
+          "height": 256,
+          "bytes": 9896,
+          "sha256": "0767545c87bd111302e888de455372d36df3c02aaaa7c6b21827c5ccadb87192",
+          "repeatSha256": "0767545c87bd111302e888de455372d36df3c02aaaa7c6b21827c5ccadb87192",
+          "deterministic": true
+        },
+        {
+          "width": 512,
+          "height": 512,
+          "bytes": 22121,
+          "sha256": "3e43513ec426528c3226142ba2231f698b842da9303b8a6423d7c4de72fa470f",
+          "repeatSha256": "3e43513ec426528c3226142ba2231f698b842da9303b8a6423d7c4de72fa470f",
+          "deterministic": true
+        }
+      ],
+      "projections": [
+        {
+          "targetId": "icon-square",
+          "mode": "contain",
+          "width": 128,
+          "height": 128,
+          "bytes": 4535,
+          "sha256": "6566a10ea6893bad9ec2d1c71145480e256d95e16e9abd980c64b8033a97a605",
+          "repeatSha256": "6566a10ea6893bad9ec2d1c71145480e256d95e16e9abd980c64b8033a97a605",
+          "deterministic": true,
+          "cropSafeRegionVisible": true
+        },
+        {
+          "targetId": "editorial-landscape",
+          "mode": "cover",
+          "width": 640,
+          "height": 360,
+          "bytes": 18405,
+          "sha256": "a6a50852fe571153863e255acb3ef771fe19f0c1e4d0cc6e469aa44138fc1bf3",
+          "repeatSha256": "a6a50852fe571153863e255acb3ef771fe19f0c1e4d0cc6e469aa44138fc1bf3",
+          "deterministic": true,
+          "cropSafeRegionVisible": true
+        },
+        {
+          "targetId": "hero-landscape",
+          "mode": "cover",
+          "width": 960,
+          "height": 540,
+          "bytes": 32436,
+          "sha256": "00062dc35e5d7bb942048cab9a9064dcc8b8be9eab7a3853ecc16286ca6547bf",
+          "repeatSha256": "00062dc35e5d7bb942048cab9a9064dcc8b8be9eab7a3853ecc16286ca6547bf",
+          "deterministic": true,
+          "cropSafeRegionVisible": true
+        },
+        {
+          "targetId": "editorial-portrait",
+          "mode": "cover",
+          "width": 360,
+          "height": 640,
+          "bytes": 19907,
+          "sha256": "7a0d85a6d485a6f4119dc25933544706481b937c0b60d253d3110d4199c72889",
+          "repeatSha256": "7a0d85a6d485a6f4119dc25933544706481b937c0b60d253d3110d4199c72889",
+          "deterministic": true,
+          "cropSafeRegionVisible": true
+        }
+      ],
+      "findings": []
+    },
+    {
+      "schemaVersion": 2,
+      "controlId": "organic-decorative-art-nouveau",
+      "familyId": "organic-decorative",
+      "registerId": "art-nouveau",
+      "accepted": true,
+      "svg": {
+        "sha256": "440e2cd88a3da956055dba207f1c4992e33c2f44f70d81555dd7d59abd24b33c",
+        "bytes": 4608,
+        "width": 512,
+        "height": 512,
+        "viewBox": [
+          0,
+          0,
+          512,
+          512
+        ],
+        "elements": 31,
+        "paths": 8,
+        "groups": 14,
+        "filters": 0,
+        "gradients": 0,
+        "liveText": 0
+      },
+      "rasters": [
+        {
+          "width": 128,
+          "height": 128,
+          "bytes": 10232,
+          "sha256": "feeb1237ce3f6479f25ed04a31ddc4d8db1f2933edcf333ceca5621cbdc9e666",
+          "repeatSha256": "feeb1237ce3f6479f25ed04a31ddc4d8db1f2933edcf333ceca5621cbdc9e666",
+          "deterministic": true
+        },
+        {
+          "width": 256,
+          "height": 256,
+          "bytes": 18283,
+          "sha256": "7ed7bbaa055f0f7795e857ec5447daeb4df518148039674940c005f846056b6a",
+          "repeatSha256": "7ed7bbaa055f0f7795e857ec5447daeb4df518148039674940c005f846056b6a",
+          "deterministic": true
+        },
+        {
+          "width": 512,
+          "height": 512,
+          "bytes": 40221,
+          "sha256": "696acfa6dd590e05602c52a4b38035d3824da54df56cf893c33bbeb45570d400",
+          "repeatSha256": "696acfa6dd590e05602c52a4b38035d3824da54df56cf893c33bbeb45570d400",
+          "deterministic": true
+        }
+      ],
+      "projections": [
+        {
+          "targetId": "icon-square",
+          "mode": "contain",
+          "width": 128,
+          "height": 128,
+          "bytes": 10232,
+          "sha256": "feeb1237ce3f6479f25ed04a31ddc4d8db1f2933edcf333ceca5621cbdc9e666",
+          "repeatSha256": "feeb1237ce3f6479f25ed04a31ddc4d8db1f2933edcf333ceca5621cbdc9e666",
+          "deterministic": true,
+          "cropSafeRegionVisible": true
+        },
+        {
+          "targetId": "editorial-landscape",
+          "mode": "cover",
+          "width": 640,
+          "height": 360,
+          "bytes": 37581,
+          "sha256": "42f0561bfb344b445a44cd22d02636eebe4125d893c452fbdab8fb145dc0af96",
+          "repeatSha256": "42f0561bfb344b445a44cd22d02636eebe4125d893c452fbdab8fb145dc0af96",
+          "deterministic": true,
+          "cropSafeRegionVisible": true
+        },
+        {
+          "targetId": "hero-landscape",
+          "mode": "cover",
+          "width": 960,
+          "height": 540,
+          "bytes": 61126,
+          "sha256": "e7611d0ac8567d004857f8d57e408d325c55f2424552f04f95656909dbed8798",
+          "repeatSha256": "e7611d0ac8567d004857f8d57e408d325c55f2424552f04f95656909dbed8798",
+          "deterministic": true,
+          "cropSafeRegionVisible": true
+        },
+        {
+          "targetId": "editorial-portrait",
+          "mode": "cover",
+          "width": 360,
+          "height": 640,
+          "bytes": 35374,
+          "sha256": "4122b27addb73d461f2c246f953d635618d82119492eaf802ec7a95f4a43b8c0",
+          "repeatSha256": "4122b27addb73d461f2c246f953d635618d82119492eaf802ec7a95f4a43b8c0",
+          "deterministic": true,
+          "cropSafeRegionVisible": true
+        }
+      ],
+      "findings": []
+    },
+    {
+      "schemaVersion": 2,
+      "controlId": "digital-nostalgia-pixel-art",
+      "familyId": "digital-nostalgia",
+      "registerId": "pixel-art",
+      "accepted": true,
+      "svg": {
+        "sha256": "000333f5d0cfcaae1592db9fb8d84453997115a0465ed007509dcf71b54dd791",
+        "bytes": 8762,
+        "width": 512,
+        "height": 512,
+        "viewBox": [
+          0,
+          0,
+          512,
+          512
+        ],
+        "elements": 75,
+        "paths": 1,
+        "groups": 5,
+        "filters": 0,
+        "gradients": 0,
+        "liveText": 0
+      },
+      "rasters": [
+        {
+          "width": 128,
+          "height": 128,
+          "bytes": 1710,
+          "sha256": "8e248a6c44aba6298a1a2aa92ce11106ff3212abd5819af1441abafc88d442dd",
+          "repeatSha256": "8e248a6c44aba6298a1a2aa92ce11106ff3212abd5819af1441abafc88d442dd",
+          "deterministic": true
+        },
+        {
+          "width": 256,
+          "height": 256,
+          "bytes": 3353,
+          "sha256": "2d18dd4cc542b182a34cd02c2bdef130c15914af5773b26af543dcdf9c1d206f",
+          "repeatSha256": "2d18dd4cc542b182a34cd02c2bdef130c15914af5773b26af543dcdf9c1d206f",
+          "deterministic": true
+        },
+        {
+          "width": 512,
+          "height": 512,
+          "bytes": 6940,
+          "sha256": "c378df7a6b9cbe9eab1999534dd1024f4db358e912775011166e936dfb626ec9",
+          "repeatSha256": "c378df7a6b9cbe9eab1999534dd1024f4db358e912775011166e936dfb626ec9",
+          "deterministic": true
+        }
+      ],
+      "projections": [
+        {
+          "targetId": "icon-square",
+          "mode": "contain",
+          "width": 128,
+          "height": 128,
+          "bytes": 1710,
+          "sha256": "8e248a6c44aba6298a1a2aa92ce11106ff3212abd5819af1441abafc88d442dd",
+          "repeatSha256": "8e248a6c44aba6298a1a2aa92ce11106ff3212abd5819af1441abafc88d442dd",
+          "deterministic": true,
+          "cropSafeRegionVisible": true
+        },
+        {
+          "targetId": "editorial-landscape",
+          "mode": "cover",
+          "width": 640,
+          "height": 360,
+          "bytes": 3339,
+          "sha256": "55712f026b14e479ffbdb5205a5dbd70ca286d9aeb220632462c6cadc49b12b8",
+          "repeatSha256": "55712f026b14e479ffbdb5205a5dbd70ca286d9aeb220632462c6cadc49b12b8",
+          "deterministic": true,
+          "cropSafeRegionVisible": true
+        },
+        {
+          "targetId": "hero-landscape",
+          "mode": "cover",
+          "width": 960,
+          "height": 540,
+          "bytes": 5789,
+          "sha256": "9a9d0785e9ed986bdf9c0128f5501103e4aebca9c5388619b8a4d1f1e08e5138",
+          "repeatSha256": "9a9d0785e9ed986bdf9c0128f5501103e4aebca9c5388619b8a4d1f1e08e5138",
+          "deterministic": true,
+          "cropSafeRegionVisible": true
+        },
+        {
+          "targetId": "editorial-portrait",
+          "mode": "cover",
+          "width": 360,
+          "height": 640,
+          "bytes": 6272,
+          "sha256": "3f01371e4b6934bbb989c80f17efba5aca3444407b21d3315b8ee83eb6c5feaf",
+          "repeatSha256": "3f01371e4b6934bbb989c80f17efba5aca3444407b21d3315b8ee83eb6c5feaf",
+          "deterministic": true,
+          "cropSafeRegionVisible": true
+        }
+      ],
+      "findings": []
+    },
+    {
+      "schemaVersion": 2,
+      "controlId": "collage-counterculture-scrapbook",
+      "familyId": "collage-counterculture",
+      "registerId": "scrapbook",
+      "accepted": true,
+      "svg": {
+        "sha256": "8edbcfcad2595d34ef455f1c561326358eda119c6019517d03ece98471773aca",
+        "bytes": 12797,
+        "width": 512,
+        "height": 512,
+        "viewBox": [
+          0,
+          0,
+          512,
+          512
+        ],
+        "elements": 17,
+        "paths": 3,
+        "groups": 3,
+        "filters": 0,
+        "gradients": 0,
+        "liveText": 0
+      },
+      "rasters": [
+        {
+          "width": 128,
+          "height": 128,
+          "bytes": 5682,
+          "sha256": "6180634a0ccbc50df8c1464a8e4d4b870d31b4427bac9a1f63b96d044b2dc45c",
+          "repeatSha256": "6180634a0ccbc50df8c1464a8e4d4b870d31b4427bac9a1f63b96d044b2dc45c",
+          "deterministic": true
+        },
+        {
+          "width": 256,
+          "height": 256,
+          "bytes": 12770,
+          "sha256": "7d7294e347636981a3dd45967de75d01bc0a1742feb8cd52d042d28a51a485df",
+          "repeatSha256": "7d7294e347636981a3dd45967de75d01bc0a1742feb8cd52d042d28a51a485df",
+          "deterministic": true
+        },
+        {
+          "width": 512,
+          "height": 512,
+          "bytes": 30924,
+          "sha256": "b97f34e7f23c8d5f5b258dee11fb12379eb2c5fb0704ed7d1626b79a147998eb",
+          "repeatSha256": "b97f34e7f23c8d5f5b258dee11fb12379eb2c5fb0704ed7d1626b79a147998eb",
+          "deterministic": true
+        }
+      ],
+      "projections": [
+        {
+          "targetId": "icon-square",
+          "mode": "contain",
+          "width": 128,
+          "height": 128,
+          "bytes": 5690,
+          "sha256": "f7818c9d6db3851dd36eb2edb15042c6cb0b17093ba07259487a05b54ead72b9",
+          "repeatSha256": "f7818c9d6db3851dd36eb2edb15042c6cb0b17093ba07259487a05b54ead72b9",
+          "deterministic": true,
+          "cropSafeRegionVisible": true
+        },
+        {
+          "targetId": "editorial-landscape",
+          "mode": "cover",
+          "width": 640,
+          "height": 360,
+          "bytes": 29419,
+          "sha256": "013480241fa88327fa9258fada8e77fab739272c7b88fd1d883a0a65c7b9c0fe",
+          "repeatSha256": "013480241fa88327fa9258fada8e77fab739272c7b88fd1d883a0a65c7b9c0fe",
+          "deterministic": true,
+          "cropSafeRegionVisible": true
+        },
+        {
+          "targetId": "hero-landscape",
+          "mode": "cover",
+          "width": 960,
+          "height": 540,
+          "bytes": 52838,
+          "sha256": "65d66b0b58a0e89c00d7b579f3e16eb06a4f3e99ee495f256321a128621dbc70",
+          "repeatSha256": "65d66b0b58a0e89c00d7b579f3e16eb06a4f3e99ee495f256321a128621dbc70",
+          "deterministic": true,
+          "cropSafeRegionVisible": true
+        },
+        {
+          "targetId": "editorial-portrait",
+          "mode": "cover",
+          "width": 360,
+          "height": 640,
+          "bytes": 27935,
+          "sha256": "e2b43829104c415924ba80650dc2d675c764f7b6141242c91cfe200747754624",
+          "repeatSha256": "e2b43829104c415924ba80650dc2d675c764f7b6141242c91cfe200747754624",
+          "deterministic": true,
+          "cropSafeRegionVisible": true
+        }
+      ],
+      "findings": []
+    }
+  ]
+}

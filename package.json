@@ -13,7 +13,21 @@
     "cli": "tsx cli.ts",
     "web": "vite --config web/vite.config.ts",
     "e2e": "playwright test",
-    "web:e2e": "vite --config web/e2e.vite.config.ts"
+    "web:e2e": "vite --config web/e2e.vite.config.ts",
+    "bench:art-audit": "tsx scripts/bench-capability-audit.ts",
+    "bench:register-canary": "tsx scripts/bench-register-canary.ts",
+    "bench:register-canary:author": "tsx scripts/bench-register-canary-author.ts",
+    "bench:composition-canary": "tsx scripts/bench-composition-canary.ts",
+    "bench:composition-canary:author": "tsx scripts/bench-composition-canary-author.ts",
+    "bench:composition:blind-evidence": "tsx scripts/bench-blind-composition-evidence.ts",
+    "bench:composition:blind-decide": "tsx scripts/bench-blind-composition-decide.ts",
+    "bench:skillopt:bridge": "tsx scripts/bench-skillopt-subagent-bridge.ts",
+    "bench:skillopt:protocol": "tsx scripts/bench-skillopt-protocol.ts",
+    "bench:skillopt:author-packet": "tsx scripts/bench-skillopt-author-packet.ts",
+    "bench:skillopt:author-worker": "tsx scripts/bench-skillopt-author-worker.ts",
+    "bench:skillopt:worker-evidence": "tsx scripts/bench-skillopt-worker-evidence.ts",
+    "bench:skillopt:training-bundle": "tsx scripts/bench-skillopt-training-bundle.ts",
+    "bench:skillopt:promotion-check": "tsx scripts/bench-skillopt-promotion-check.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.104.1",

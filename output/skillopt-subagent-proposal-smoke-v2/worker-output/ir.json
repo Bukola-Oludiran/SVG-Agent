@@ -1,0 +1,1256 @@
+{
+  "size": 512,
+  "background": {
+    "kind": "hex",
+    "value": "#1a1814"
+  },
+  "palette": {
+    "soil": {
+      "kind": "hex",
+      "value": "#3a3228"
+    },
+    "soil-lit": {
+      "kind": "hex",
+      "value": "#5c4e3c"
+    },
+    "pod": {
+      "kind": "hex",
+      "value": "#8b5a2b"
+    },
+    "pod-dark": {
+      "kind": "hex",
+      "value": "#5c3a18"
+    },
+    "pod-inner": {
+      "kind": "hex",
+      "value": "#c4a06a"
+    },
+    "pod-edge": {
+      "kind": "hex",
+      "value": "#a07040"
+    },
+    "brass": {
+      "kind": "hex",
+      "value": "#b8974e"
+    },
+    "brass-dark": {
+      "kind": "hex",
+      "value": "#7a6230"
+    },
+    "brass-bright": {
+      "kind": "hex",
+      "value": "#d4b86a"
+    },
+    "steel": {
+      "kind": "hex",
+      "value": "#8a9098"
+    },
+    "paper": {
+      "kind": "hex",
+      "value": "#e8dcc4"
+    },
+    "ink": {
+      "kind": "hex",
+      "value": "#2a241c"
+    },
+    "route": {
+      "kind": "hex",
+      "value": "#4a7a52"
+    },
+    "mark-seed": {
+      "kind": "hex",
+      "value": "#c4783a"
+    },
+    "mark-weather": {
+      "kind": "hex",
+      "value": "#5a8a9a"
+    },
+    "mark-route": {
+      "kind": "hex",
+      "value": "#8a5a6a"
+    }
+  },
+  "rasterAssets": [
+    {
+      "id": "owned-landscape-cutout",
+      "mediaType": "image/png",
+      "dataBase64": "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",
+      "width": 192,
+      "height": 128,
+      "sha256": "9158446472f10a28acce04560384b6240760ece0ab8c76a29a82726e014c9941",
+      "description": "Owned geometric landscape fragment generated for the scrapbook control",
+      "provenance": {
+        "license": "owned",
+        "sourceRef": "bench-positive-control:collage-landscape-v1",
+        "attestedBy": "Davinci Bench"
+      }
+    }
+  ],
+  "root": {
+    "kind": "group",
+    "children": [
+      {
+        "id": "ground-plane",
+        "material": "matte-plastic",
+        "elevation": 0,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "soil"
+              }
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0.05,
+              "y": -0.62
+            },
+            "rx": 0.95,
+            "ry": 0.24
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "soil-lit"
+              },
+              "opacity": 0.4
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0.12,
+              "y": -0.58
+            },
+            "rx": 0.5,
+            "ry": 0.1
+          }
+        ]
+      },
+      {
+        "id": "seed-pod",
+        "material": "matte-plastic",
+        "elevation": 0,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "pod-dark"
+              }
+            },
+            "jitter": {
+              "rotationDeg": 0.4,
+              "offset": 0.003
+            },
+            "kind": "path",
+            "commands": [
+              {
+                "op": "M",
+                "to": {
+                  "x": 0,
+                  "y": -0.78
+                }
+              },
+              {
+                "op": "C",
+                "c1": {
+                  "x": -0.36,
+                  "y": -0.72
+                },
+                "c2": {
+                  "x": -0.61,
+                  "y": -0.48
+                },
+                "to": {
+                  "x": -0.58,
+                  "y": -0.18
+                }
+              },
+              {
+                "op": "C",
+                "c1": {
+                  "x": -0.56,
+                  "y": 0.04
+                },
+                "c2": {
+                  "x": -0.4,
+                  "y": 0.2
+                },
+                "to": {
+                  "x": -0.2,
+                  "y": 0.15
+                }
+              },
+              {
+                "op": "C",
+                "c1": {
+                  "x": -0.1,
+                  "y": 0.12
+                },
+                "c2": {
+                  "x": -0.04,
+                  "y": 0.06
+                },
+                "to": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              {
+                "op": "C",
+                "c1": {
+                  "x": 0.04,
+                  "y": 0.06
+                },
+                "c2": {
+                  "x": 0.1,
+                  "y": 0.12
+                },
+                "to": {
+                  "x": 0.2,
+                  "y": 0.15
+                }
+              },
+              {
+                "op": "C",
+                "c1": {
+                  "x": 0.4,
+                  "y": 0.2
+                },
+                "c2": {
+                  "x": 0.56,
+                  "y": 0.04
+                },
+                "to": {
+                  "x": 0.58,
+                  "y": -0.18
+                }
+              },
+              {
+                "op": "C",
+                "c1": {
+                  "x": 0.61,
+                  "y": -0.48
+                },
+                "c2": {
+                  "x": 0.36,
+                  "y": -0.72
+                },
+                "to": {
+                  "x": 0,
+                  "y": -0.78
+                }
+              },
+              {
+                "op": "Z"
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "pod-dark"
+              },
+              "strokeWidth": 0.045
+            },
+            "kind": "path",
+            "commands": [
+              {
+                "op": "M",
+                "to": {
+                  "x": 0.16,
+                  "y": 0.12
+                }
+              },
+              {
+                "op": "C",
+                "c1": {
+                  "x": 0.25,
+                  "y": 0.28
+                },
+                "c2": {
+                  "x": 0.43,
+                  "y": 0.25
+                },
+                "to": {
+                  "x": 0.4,
+                  "y": 0.11
+                }
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "pod-inner"
+              }
+            },
+            "kind": "path",
+            "commands": [
+              {
+                "op": "M",
+                "to": {
+                  "x": 0,
+                  "y": -0.69
+                }
+              },
+              {
+                "op": "C",
+                "c1": {
+                  "x": -0.22,
+                  "y": -0.58
+                },
+                "c2": {
+                  "x": -0.34,
+                  "y": -0.37
+                },
+                "to": {
+                  "x": -0.31,
+                  "y": -0.16
+                }
+              },
+              {
+                "op": "C",
+                "c1": {
+                  "x": -0.29,
+                  "y": 0
+                },
+                "c2": {
+                  "x": -0.17,
+                  "y": 0.09
+                },
+                "to": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              {
+                "op": "C",
+                "c1": {
+                  "x": 0.17,
+                  "y": 0.09
+                },
+                "c2": {
+                  "x": 0.29,
+                  "y": 0
+                },
+                "to": {
+                  "x": 0.31,
+                  "y": -0.16
+                }
+              },
+              {
+                "op": "C",
+                "c1": {
+                  "x": 0.34,
+                  "y": -0.37
+                },
+                "c2": {
+                  "x": 0.22,
+                  "y": -0.58
+                },
+                "to": {
+                  "x": 0,
+                  "y": -0.69
+                }
+              },
+              {
+                "op": "Z"
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "pod-dark"
+              },
+              "strokeWidth": 0.012,
+              "opacity": 0.65
+            },
+            "kind": "path",
+            "commands": [
+              {
+                "op": "M",
+                "to": {
+                  "x": -0.5,
+                  "y": -0.43
+                }
+              },
+              {
+                "op": "C",
+                "c1": {
+                  "x": -0.38,
+                  "y": -0.34
+                },
+                "c2": {
+                  "x": -0.22,
+                  "y": -0.24
+                },
+                "to": {
+                  "x": -0.08,
+                  "y": -0.16
+                }
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "pod-dark"
+              },
+              "strokeWidth": 0.012,
+              "opacity": 0.65
+            },
+            "kind": "path",
+            "commands": [
+              {
+                "op": "M",
+                "to": {
+                  "x": 0.5,
+                  "y": -0.43
+                }
+              },
+              {
+                "op": "C",
+                "c1": {
+                  "x": 0.38,
+                  "y": -0.34
+                },
+                "c2": {
+                  "x": 0.22,
+                  "y": -0.24
+                },
+                "to": {
+                  "x": 0.08,
+                  "y": -0.16
+                }
+              }
+            ]
+          },
+          {
+            "id": "route-fragment",
+            "material": "matte-paper",
+            "elevation": 0,
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "paper"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "ink"
+                  },
+                  "strokeWidth": 0.008
+                },
+                "kind": "polygon",
+                "points": [
+                  {
+                    "x": 0.16,
+                    "y": 0.02
+                  },
+                  {
+                    "x": 0.33,
+                    "y": 0.08
+                  },
+                  {
+                    "x": 0.48,
+                    "y": 0.04
+                  },
+                  {
+                    "x": 0.62,
+                    "y": 0.13
+                  },
+                  {
+                    "x": 0.57,
+                    "y": 0.42
+                  },
+                  {
+                    "x": 0.4,
+                    "y": 0.37
+                  },
+                  {
+                    "x": 0.25,
+                    "y": 0.43
+                  }
+                ]
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "none"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "route"
+                  },
+                  "strokeWidth": 0.018
+                },
+                "kind": "path",
+                "commands": [
+                  {
+                    "op": "M",
+                    "to": {
+                      "x": 0.23,
+                      "y": 0.1
+                    }
+                  },
+                  {
+                    "op": "C",
+                    "c1": {
+                      "x": 0.3,
+                      "y": 0.28
+                    },
+                    "c2": {
+                      "x": 0.47,
+                      "y": 0.17
+                    },
+                    "to": {
+                      "x": 0.54,
+                      "y": 0.34
+                    }
+                  }
+                ]
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "mark-route"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0.54,
+                  "y": 0.34
+                },
+                "r": 0.018
+              }
+            ]
+          },
+          {
+            "id": "station-assembly",
+            "material": "matte-plastic",
+            "elevation": 0,
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "brass-dark"
+                  }
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0,
+                  "y": -0.35
+                },
+                "width": 0.12,
+                "height": 0.5,
+                "rx": 0.025
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "brass"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "brass-dark"
+                  },
+                  "strokeWidth": 0.012
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0,
+                  "y": 0.05
+                },
+                "width": 0.34,
+                "height": 0.44,
+                "rx": 0.045
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "brass-bright"
+                  }
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": 0,
+                  "y": 0.3
+                },
+                "rx": 0.2,
+                "ry": 0.06
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "brass-dark"
+                  }
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0,
+                  "y": -0.13
+                },
+                "width": 0.36,
+                "height": 0.075,
+                "rx": 0.018
+              },
+              {
+                "material": "glossy-screen",
+                "elevation": 0,
+                "kind": "group",
+                "children": [
+                  {
+                    "paint": {
+                      "fill": {
+                        "kind": "hex",
+                        "value": "#1a2420"
+                      }
+                    },
+                    "kind": "circle",
+                    "center": {
+                      "x": 0,
+                      "y": 0.08
+                    },
+                    "r": 0.11
+                  },
+                  {
+                    "paint": {
+                      "fill": {
+                        "kind": "ref",
+                        "ref": "paper"
+                      }
+                    },
+                    "kind": "circle",
+                    "center": {
+                      "x": 0,
+                      "y": 0.08
+                    },
+                    "r": 0.082
+                  },
+                  {
+                    "paint": {
+                      "fill": {
+                        "kind": "none"
+                      },
+                      "stroke": {
+                        "kind": "ref",
+                        "ref": "ink"
+                      },
+                      "strokeWidth": 0.009
+                    },
+                    "kind": "path",
+                    "commands": [
+                      {
+                        "op": "M",
+                        "to": {
+                          "x": -0.052,
+                          "y": 0.055
+                        }
+                      },
+                      {
+                        "op": "L",
+                        "to": {
+                          "x": -0.064,
+                          "y": 0.075
+                        }
+                      },
+                      {
+                        "op": "M",
+                        "to": {
+                          "x": 0,
+                          "y": 0.014
+                        }
+                      },
+                      {
+                        "op": "L",
+                        "to": {
+                          "x": 0,
+                          "y": 0.03
+                        }
+                      },
+                      {
+                        "op": "M",
+                        "to": {
+                          "x": 0.052,
+                          "y": 0.055
+                        }
+                      },
+                      {
+                        "op": "L",
+                        "to": {
+                          "x": 0.064,
+                          "y": 0.075
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "paint": {
+                      "stroke": {
+                        "kind": "ref",
+                        "ref": "mark-weather"
+                      },
+                      "strokeWidth": 0.014
+                    },
+                    "kind": "line",
+                    "a": {
+                      "x": 0,
+                      "y": 0.08
+                    },
+                    "b": {
+                      "x": 0.05,
+                      "y": 0.13
+                    }
+                  },
+                  {
+                    "paint": {
+                      "fill": {
+                        "kind": "ref",
+                        "ref": "brass-dark"
+                      }
+                    },
+                    "kind": "circle",
+                    "center": {
+                      "x": 0,
+                      "y": 0.08
+                    },
+                    "r": 0.013
+                  }
+                ]
+              },
+              {
+                "id": "evidence-marks",
+                "material": "matte-paper",
+                "elevation": 0,
+                "kind": "group",
+                "children": [
+                  {
+                    "id": "mark-seed-tag",
+                    "kind": "group",
+                    "children": [
+                      {
+                        "paint": {
+                          "fill": {
+                            "kind": "ref",
+                            "ref": "mark-seed"
+                          }
+                        },
+                        "kind": "ellipse",
+                        "center": {
+                          "x": -0.1,
+                          "y": -0.13
+                        },
+                        "rx": 0.018,
+                        "ry": 0.026
+                      }
+                    ]
+                  },
+                  {
+                    "id": "mark-weather-tag",
+                    "kind": "group",
+                    "children": [
+                      {
+                        "paint": {
+                          "fill": {
+                            "kind": "ref",
+                            "ref": "mark-weather"
+                          }
+                        },
+                        "kind": "path",
+                        "commands": [
+                          {
+                            "op": "M",
+                            "to": {
+                              "x": -0.018,
+                              "y": -0.15
+                            }
+                          },
+                          {
+                            "op": "L",
+                            "to": {
+                              "x": 0,
+                              "y": -0.105
+                            }
+                          },
+                          {
+                            "op": "L",
+                            "to": {
+                              "x": 0.018,
+                              "y": -0.15
+                            }
+                          },
+                          {
+                            "op": "Z"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "mark-route-pin",
+                    "kind": "group",
+                    "children": [
+                      {
+                        "paint": {
+                          "fill": {
+                            "kind": "ref",
+                            "ref": "mark-route"
+                          }
+                        },
+                        "kind": "circle",
+                        "center": {
+                          "x": 0.1,
+                          "y": -0.13
+                        },
+                        "r": 0.019
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "steel"
+                  }
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0,
+                  "y": 0.52
+                },
+                "width": 0.055,
+                "height": 0.46,
+                "rx": 0.012
+              },
+              {
+                "paint": {
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "steel"
+                  },
+                  "strokeWidth": 0.024
+                },
+                "kind": "line",
+                "a": {
+                  "x": -0.2,
+                  "y": 0.62
+                },
+                "b": {
+                  "x": 0.2,
+                  "y": 0.62
+                }
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "brass-dark"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": -0.22,
+                  "y": 0.62
+                },
+                "r": 0.042
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "brass-dark"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0.22,
+                  "y": 0.62
+                },
+                "r": 0.042
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "brass-bright"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0,
+                  "y": 0.62
+                },
+                "r": 0.03
+              },
+              {
+                "id": "vane",
+                "material": "matte-plastic",
+                "elevation": 0,
+                "kind": "group",
+                "children": [
+                  {
+                    "paint": {
+                      "stroke": {
+                        "kind": "ref",
+                        "ref": "brass-bright"
+                      },
+                      "strokeWidth": 0.026
+                    },
+                    "kind": "line",
+                    "a": {
+                      "x": -0.27,
+                      "y": 0.9
+                    },
+                    "b": {
+                      "x": 0.22,
+                      "y": 0.9
+                    }
+                  },
+                  {
+                    "paint": {
+                      "fill": {
+                        "kind": "ref",
+                        "ref": "brass-dark"
+                      }
+                    },
+                    "kind": "polygon",
+                    "points": [
+                      {
+                        "x": -0.28,
+                        "y": 0.9
+                      },
+                      {
+                        "x": -0.17,
+                        "y": 0.97
+                      },
+                      {
+                        "x": -0.17,
+                        "y": 0.83
+                      }
+                    ]
+                  },
+                  {
+                    "paint": {
+                      "fill": {
+                        "kind": "ref",
+                        "ref": "steel"
+                      }
+                    },
+                    "kind": "circle",
+                    "center": {
+                      "x": 0,
+                      "y": 0.9
+                    },
+                    "r": 0.034
+                  },
+                  {
+                    "paint": {
+                      "fill": {
+                        "kind": "ref",
+                        "ref": "brass-bright"
+                      }
+                    },
+                    "kind": "polygon",
+                    "points": [
+                      {
+                        "x": 0.34,
+                        "y": 0.9
+                      },
+                      {
+                        "x": 0.2,
+                        "y": 1
+                      },
+                      {
+                        "x": 0.2,
+                        "y": 0.8
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "pod"
+              }
+            },
+            "kind": "path",
+            "commands": [
+              {
+                "op": "M",
+                "to": {
+                  "x": -0.56,
+                  "y": -0.3
+                }
+              },
+              {
+                "op": "C",
+                "c1": {
+                  "x": -0.46,
+                  "y": -0.06
+                },
+                "c2": {
+                  "x": -0.27,
+                  "y": 0.1
+                },
+                "to": {
+                  "x": -0.07,
+                  "y": -0.02
+                }
+              },
+              {
+                "op": "C",
+                "c1": {
+                  "x": -0.16,
+                  "y": -0.22
+                },
+                "c2": {
+                  "x": -0.18,
+                  "y": -0.43
+                },
+                "to": {
+                  "x": 0,
+                  "y": -0.69
+                }
+              },
+              {
+                "op": "C",
+                "c1": {
+                  "x": -0.23,
+                  "y": -0.59
+                },
+                "c2": {
+                  "x": -0.44,
+                  "y": -0.48
+                },
+                "to": {
+                  "x": -0.56,
+                  "y": -0.3
+                }
+              },
+              {
+                "op": "Z"
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "pod-edge"
+              }
+            },
+            "kind": "path",
+            "commands": [
+              {
+                "op": "M",
+                "to": {
+                  "x": 0.56,
+                  "y": -0.3
+                }
+              },
+              {
+                "op": "C",
+                "c1": {
+                  "x": 0.46,
+                  "y": -0.06
+                },
+                "c2": {
+                  "x": 0.27,
+                  "y": 0.1
+                },
+                "to": {
+                  "x": 0.07,
+                  "y": -0.02
+                }
+              },
+              {
+                "op": "C",
+                "c1": {
+                  "x": 0.16,
+                  "y": -0.22
+                },
+                "c2": {
+                  "x": 0.18,
+                  "y": -0.43
+                },
+                "to": {
+                  "x": 0,
+                  "y": -0.69
+                }
+              },
+              {
+                "op": "C",
+                "c1": {
+                  "x": 0.23,
+                  "y": -0.59
+                },
+                "c2": {
+                  "x": 0.44,
+                  "y": -0.48
+                },
+                "to": {
+                  "x": 0.56,
+                  "y": -0.3
+                }
+              },
+              {
+                "op": "Z"
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "pod-edge"
+              }
+            },
+            "kind": "path",
+            "commands": [
+              {
+                "op": "M",
+                "to": {
+                  "x": -0.16,
+                  "y": -0.55
+                }
+              },
+              {
+                "op": "C",
+                "c1": {
+                  "x": -0.08,
+                  "y": -0.62
+                },
+                "c2": {
+                  "x": 0.08,
+                  "y": -0.62
+                },
+                "to": {
+                  "x": 0.16,
+                  "y": -0.55
+                }
+              },
+              {
+                "op": "C",
+                "c1": {
+                  "x": 0.08,
+                  "y": -0.47
+                },
+                "c2": {
+                  "x": -0.08,
+                  "y": -0.47
+                },
+                "to": {
+                  "x": -0.16,
+                  "y": -0.55
+                }
+              },
+              {
+                "op": "Z"
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "mark-seed"
+              }
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": -0.31,
+              "y": -0.47
+            },
+            "rx": 0.04,
+            "ry": 0.057
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass-bright"
+              }
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": -0.17,
+              "y": -0.54
+            },
+            "rx": 0.037,
+            "ry": 0.052
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass-bright"
+              }
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0.17,
+              "y": -0.54
+            },
+            "rx": 0.037,
+            "ry": 0.052
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "mark-seed"
+              }
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0.31,
+              "y": -0.47
+            },
+            "rx": 0.04,
+            "ry": 0.057
+          }
+        ]
+      }
+    ]
+  },
+  "globalLight": {
+    "angleDeg": 125,
+    "intensity": 0.95,
+    "elevation": 52
+  },
+  "imperfection": {
+    "seed": 11
+  }
+}

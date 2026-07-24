@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-294eae1641600588142eb291ad71bd9f",
+  "primarySubject": "A glossy metallic-gray domed robot/creature with a mint-green bar-chart screen on its face, ribbed shell sides, two side arms, a dangling green teardrop/leaf below, and a propeller-like antenna on top, on a pastel purple background.",
+  "secondarySubjects": [
+    "Purple-topped rectangular card icon (top-left) with a yellow circle and gray text-bar lines",
+    "Pink rectangular card icon (bottom-left) with a white circle and gray text-bar lines",
+    "White/lavender card icon (bottom-right) showing a connected-dot line chart in pink, green and yellow",
+    "Pink five-point star (upper-left of center) and yellow five-point star (upper-right)",
+    "Small cyan star and scattered white diamond sparkles",
+    "Several translucent blue-white glass bubbles of varying size scattered around the frame",
+    "Tall thin curved teal leaf/feather/arrow shape on the right edge",
+    "Teal beaded wire looping from the creature's left side through pink, mint, and yellow pin markers to a lower point"
+  ],
+  "action": "No clear action is depicted; the central figure and all surrounding elements are static, floating in place with no motion cues or interaction implied.",
+  "relationships": [
+    {
+      "from": "central domed creature",
+      "to": "beaded teal wire with pink/mint/yellow pins",
+      "type": "physically attached cable/tether",
+      "confidence": 0.5,
+      "evidence": "The wire visibly originates from a small ring joint just under the creature's left arm and trails downward in an S-curve through three colored pin markers to a yellow endpoint near bottom-center."
+    },
+    {
+      "from": "central domed creature",
+      "to": "four card icons at the corners",
+      "type": "thematic grouping / decorative orbit",
+      "confidence": 0.3,
+      "evidence": "Cards share the same accent colors (yellow, pink, mint, cyan) as the creature and are placed at roughly symmetric corners, but no line, gaze, or gesture connects them directly to the figure."
+    },
+    {
+      "from": "central domed creature",
+      "to": "stars and bubbles",
+      "type": "ambient background decoration",
+      "confidence": 0.6,
+      "evidence": "Stars and translucent bubbles of varying size are distributed around the creature with no overlap or contact, reading as atmospheric filler rather than a narrative element."
+    }
+  ],
+  "focalPoint": "The mint-green rectangular screen with white bar-chart glyph embedded in the creature's dome, due to its brightness and contrast against the surrounding gray metal and purple background.",
+  "silhouetteCoherence": 3,
+  "sceneCoherence": 2,
+  "recognizabilityConfidence": 0.35,
+  "visibleDefects": [
+    "Thin red and dark-blue outline strokes trace opposite edges of the dome rim, reading as unintended stray color fringing rather than deliberate two-tone shading.",
+    "The top propeller/antenna blade appears to float slightly disconnected from its ball-joint mount, breaking silhouette continuity at that point.",
+    "Uniform hard-edged black drop shadows under every element (creature, cards, bubbles, stars) flatten depth cues and make the pieces look pasted onto the background rather than lit within one consistent scene.",
+    "The creature's identity is ambiguous — dome, screen, propeller, mechanical arms, and organic leaf/teardrop do not resolve into one legible object category."
+  ],
+  "oneSentenceReading": "A metallic gray domed robot-like figure with a bar-chart screen and a dangling green leaf sits at the center of a pastel purple scene, loosely surrounded by floating UI cards, stars, bubbles, and a beaded wire, reading more as a decorative icon collage than a coherent narrative scene, a reading that holds at thumbnail size though fine details like the propeller and rim strokes blur away."
+}

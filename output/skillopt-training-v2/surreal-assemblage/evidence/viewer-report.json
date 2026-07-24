@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-39a686e1776d21e059a599d521011b3b",
+  "primarySubject": "A vertical totem-like assemblage: a golden clock-tower column mounted through a wide saucer-shaped brown/tan disc, capped top and bottom by symmetric metal finials on a central rod.",
+  "secondarySubjects": [
+    "Wide brown/tan saucer-hull disc with lighter tan underside, scattered orange/pale-yellow oval pebbles, and a dark curling hook at its left edge",
+    "Round cream clock face with dark rim and a single blue hand near the tower's middle",
+    "Small cluster of ornaments (orange curved sliver, blue teardrop, pink/magenta bead) mounted on a dark bar below the clock face",
+    "White triangular flag/sail shape with a thin curved green line/stem resting on the disc surface",
+    "Top T-bar finial with two brown spherical knobs flanking a central yellow sphere",
+    "Bottom finial: a gray dart/arrow shape and a gold dart/arrow shape meeting at a yellow sphere"
+  ],
+  "action": "No implied motion or narrative action; the composition presents a static, symmetrical stacked arrangement of disparate object-fragments mounted along one vertical rod.",
+  "relationships": [
+    {
+      "from": "clock-tower column",
+      "to": "central rod",
+      "type": "mounted on / continuous with",
+      "confidence": 0.9,
+      "evidence": "the gold tower's lower edge aligns seamlessly with the vertical metal rod passing through it and into the disc below"
+    },
+    {
+      "from": "central rod",
+      "to": "saucer/hull disc",
+      "type": "pierces / passes through",
+      "confidence": 0.85,
+      "evidence": "the rod visibly continues below the tower straight through the center of the wide disc shape, emerging at the bottom"
+    },
+    {
+      "from": "small bead cluster (orange/blue/pink)",
+      "to": "dark bar below clock face",
+      "type": "attached to",
+      "confidence": 0.6,
+      "evidence": "the three small colored shapes sit directly on a short dark horizontal bar just under the clock housing"
+    },
+    {
+      "from": "white triangular flag",
+      "to": "disc surface",
+      "type": "resting on / attached to",
+      "confidence": 0.4,
+      "evidence": "the white triangle and its green curved line sit atop the tan disc surface near the rod, but no clear mount point is visible"
+    },
+    {
+      "from": "top T-bar",
+      "to": "bottom dart finial",
+      "type": "visual mirror / structural bookend",
+      "confidence": 0.55,
+      "evidence": "both terminate the rod with a horizontal symmetric element (spheres above, darts below), suggesting a paired compass/weathervane motif"
+    }
+  ],
+  "focalPoint": "The golden clock-tower with its cream clock face and blue hand, positioned at the vertical and horizontal center of the composition.",
+  "silhouetteCoherence": 4,
+  "sceneCoherence": 2,
+  "recognizabilityConfidence": 0.35,
+  "visibleDefects": [
+    "At thumbnail size the three small ornament shapes (orange/blue/pink) below the clock face blur into an indistinct smudge, losing individual identity",
+    "The white triangular flag and thin green line are barely perceptible at 256px, reading as a faint pale smear",
+    "The scattered oval 'pebble' shapes on the disc surface lose color distinction and read as generic blobs at thumbnail size",
+    "No clear ground, base, or context anchors the object in space; it floats against a flat black background at both sizes",
+    "The dark curling hook shape at the left edge of the disc is ambiguous, could be read as a claw, a tail, or a stray line"
+  ],
+  "oneSentenceReading": "A surreal vertical totem stacks a golden clock-tower, an ornamented saucer-like disc with scattered pebbles and a small flag, and mirrored dart/sphere finials along one central rod, reading as a coherent sculptural silhouette but an incoherent literal scene."
+}

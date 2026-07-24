@@ -1,0 +1,2311 @@
+{
+  "size": 512,
+  "background": {
+    "kind": "hex",
+    "value": "#1a1814"
+  },
+  "palette": {
+    "iron": {
+      "kind": "hex",
+      "value": "#3a3632"
+    },
+    "iron-dark": {
+      "kind": "hex",
+      "value": "#242018"
+    },
+    "brass": {
+      "kind": "hex",
+      "value": "#c9a24a"
+    },
+    "brass-light": {
+      "kind": "hex",
+      "value": "#e0c060"
+    },
+    "brass-dark": {
+      "kind": "hex",
+      "value": "#8f6e2a"
+    },
+    "copper": {
+      "kind": "hex",
+      "value": "#b06848"
+    },
+    "copper-dark": {
+      "kind": "hex",
+      "value": "#7a4430"
+    },
+    "glass": {
+      "kind": "hex",
+      "value": "#b0d4d4"
+    },
+    "glass-tint": {
+      "kind": "hex",
+      "value": "#7aabab"
+    },
+    "seed": {
+      "kind": "hex",
+      "value": "#d4a848"
+    },
+    "seed-dark": {
+      "kind": "hex",
+      "value": "#9a7028"
+    },
+    "leather": {
+      "kind": "hex",
+      "value": "#6a4228"
+    },
+    "paper": {
+      "kind": "hex",
+      "value": "#f0e6d0"
+    },
+    "ink": {
+      "kind": "hex",
+      "value": "#1e1810"
+    },
+    "gauge-face": {
+      "kind": "hex",
+      "value": "#f4ecdc"
+    },
+    "needle": {
+      "kind": "hex",
+      "value": "#a01818"
+    },
+    "rivet": {
+      "kind": "hex",
+      "value": "#5a4a30"
+    },
+    "cream": {
+      "kind": "hex",
+      "value": "#ddd0b0"
+    }
+  },
+  "rasterAssets": [],
+  "root": {
+    "kind": "group",
+    "children": [
+      {
+        "id": "base-plinth",
+        "material": "brushed-metal",
+        "elevation": 0.02,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "iron"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": -0.74
+            },
+            "width": 1.18,
+            "height": 0.16,
+            "rx": 0.035
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "iron-dark"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": -0.64
+            },
+            "width": 0.98,
+            "height": 0.07,
+            "rx": 0.02
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "iron-dark"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.44,
+              "y": -0.84
+            },
+            "width": 0.18,
+            "height": 0.07,
+            "rx": 0.018
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "iron-dark"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.44,
+              "y": -0.84
+            },
+            "width": 0.18,
+            "height": 0.07,
+            "rx": 0.018
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "rivet"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.44,
+              "y": -0.8
+            },
+            "r": 0.03
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "rivet"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.44,
+              "y": -0.8
+            },
+            "r": 0.03
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "iron-dark"
+              }
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": -0.3,
+              "y": -0.62
+            },
+            "rx": 0.1,
+            "ry": 0.04
+          }
+        ]
+      },
+      {
+        "id": "station-body",
+        "material": "brushed-metal",
+        "elevation": 0.08,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.02,
+              "y": -0.1
+            },
+            "width": 0.96,
+            "height": 0.98,
+            "rx": 0.055
+          },
+          {
+            "kind": "group",
+            "children": [
+              {
+                "kind": "polygon",
+                "points": [
+                  {
+                    "x": -0.46,
+                    "y": 0.39
+                  },
+                  {
+                    "x": 0.5,
+                    "y": 0.39
+                  },
+                  {
+                    "x": 0.61,
+                    "y": 0.48
+                  },
+                  {
+                    "x": -0.35,
+                    "y": 0.48
+                  }
+                ],
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "brass-light"
+                  },
+                  "opacity": 0.72
+                }
+              },
+              {
+                "kind": "polygon",
+                "points": [
+                  {
+                    "x": 0.5,
+                    "y": 0.39
+                  },
+                  {
+                    "x": 0.61,
+                    "y": 0.48
+                  },
+                  {
+                    "x": 0.61,
+                    "y": -0.5
+                  },
+                  {
+                    "x": 0.5,
+                    "y": -0.59
+                  }
+                ],
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "brass-dark"
+                  },
+                  "opacity": 0.9
+                }
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass-dark"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.42,
+              "y": -0.1
+            },
+            "width": 0.12,
+            "height": 0.9,
+            "rx": 0.03
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass-dark"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.46,
+              "y": -0.1
+            },
+            "width": 0.1,
+            "height": 0.9,
+            "rx": 0.03
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass-dark"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.18,
+              "y": 0.45
+            },
+            "width": 0.28,
+            "height": 0.18,
+            "rx": 0.04
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.18,
+              "y": 0.55
+            },
+            "r": 0.08
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "iron-dark"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.2,
+              "y": -0.12
+            },
+            "width": 0.4,
+            "height": 0.48,
+            "rx": 0.035
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "brass-dark"
+              },
+              "strokeWidth": 0.012
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.2,
+              "y": -0.12
+            },
+            "width": 0.36,
+            "height": 0.44,
+            "rx": 0.028
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass-light"
+              },
+              "opacity": 0.25
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.24,
+              "y": -0.18
+            },
+            "width": 0.48,
+            "height": 0.62,
+            "rx": 0.04
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "rivet"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.42,
+              "y": 0.28
+            },
+            "r": 0.025
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "rivet"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.42,
+              "y": 0.05
+            },
+            "r": 0.025
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "rivet"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.42,
+              "y": -0.2
+            },
+            "r": 0.025
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "rivet"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.42,
+              "y": -0.42
+            },
+            "r": 0.025
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "rivet"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.46,
+              "y": 0.28
+            },
+            "r": 0.025
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "rivet"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.46,
+              "y": 0.05
+            },
+            "r": 0.025
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "rivet"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.46,
+              "y": -0.2
+            },
+            "r": 0.025
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "rivet"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.46,
+              "y": -0.42
+            },
+            "r": 0.025
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "brass-light"
+              },
+              "strokeWidth": 0.02
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.5,
+              "y": 0.12
+            },
+            "r": 0.042
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "brass-light"
+              },
+              "strokeWidth": 0.02
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.52,
+              "y": 0.12
+            },
+            "r": 0.042
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass-dark"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.5,
+              "y": 0.12
+            },
+            "r": 0.018
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass-dark"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.52,
+              "y": 0.12
+            },
+            "r": 0.018
+          }
+        ]
+      },
+      {
+        "id": "steam-pipe",
+        "material": "brushed-metal",
+        "elevation": 0.1,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "copper"
+              }
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": -0.3,
+              "y": -0.55
+            },
+            "rx": 0.095,
+            "ry": 0.075
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "iron-dark"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.3,
+              "y": -0.52
+            },
+            "r": 0.028
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass-light"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.3,
+              "y": -0.52
+            },
+            "r": 0.012
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "copper"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.3,
+              "y": -0.38
+            },
+            "width": 0.065,
+            "height": 0.26,
+            "rx": 0.028
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "copper"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.3,
+              "y": -0.24
+            },
+            "r": 0.05
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "copper"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.16,
+              "y": -0.24
+            },
+            "width": 0.26,
+            "height": 0.055,
+            "rx": 0.022
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass-dark"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.02,
+              "y": -0.24
+            },
+            "r": 0.042
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "copper-dark"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.02,
+              "y": -0.24
+            },
+            "r": 0.022
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass-dark"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.3,
+              "y": -0.44
+            },
+            "width": 0.08,
+            "height": 0.02,
+            "rx": 0.005
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass-dark"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.3,
+              "y": -0.32
+            },
+            "width": 0.08,
+            "height": 0.02,
+            "rx": 0.005
+          },
+          {
+            "kind": "path",
+            "commands": [
+              {
+                "op": "M",
+                "to": {
+                  "x": -0.02,
+                  "y": -0.24
+                }
+              },
+              {
+                "op": "C",
+                "c1": {
+                  "x": -0.02,
+                  "y": -0.14
+                },
+                "c2": {
+                  "x": -0.08,
+                  "y": -0.08
+                },
+                "to": {
+                  "x": -0.2,
+                  "y": -0.08
+                }
+              }
+            ],
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "copper"
+              },
+              "strokeWidth": 0.046
+            }
+          }
+        ]
+      },
+      {
+        "id": "drive-gear",
+        "material": "brushed-metal",
+        "elevation": 0.13,
+        "kind": "group",
+        "children": [
+          {
+            "kind": "rect",
+            "center": {
+              "x": -0.19,
+              "y": 0.01
+            },
+            "width": 0.44,
+            "height": 0.58,
+            "rx": 0.045,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "iron-dark"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "brass-dark"
+              },
+              "strokeWidth": 0.018
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass-dark"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.2,
+              "y": -0.08
+            },
+            "r": 0.155
+          },
+          {
+            "kind": "symmetry",
+            "symmetry": {
+              "op": "radial",
+              "count": 12,
+              "around": {
+                "x": -0.2,
+                "y": -0.08
+              }
+            },
+            "child": {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "brass"
+                }
+              },
+              "kind": "rect",
+              "center": {
+                "x": -0.2,
+                "y": 0.095
+              },
+              "width": 0.048,
+              "height": 0.06,
+              "rx": 0.006
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass-light"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.2,
+              "y": -0.08
+            },
+            "r": 0.07
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "iron-dark"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.2,
+              "y": -0.08
+            },
+            "r": 0.035
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.2,
+              "y": -0.08
+            },
+            "r": 0.014
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.18,
+              "y": 0.18
+            },
+            "r": 0.065
+          },
+          {
+            "kind": "symmetry",
+            "symmetry": {
+              "op": "radial",
+              "count": 8,
+              "around": {
+                "x": -0.18,
+                "y": 0.18
+              }
+            },
+            "child": {
+              "paint": {
+                "fill": {
+                  "kind": "ref",
+                  "ref": "brass-light"
+                }
+              },
+              "kind": "rect",
+              "center": {
+                "x": -0.18,
+                "y": 0.25
+              },
+              "width": 0.032,
+              "height": 0.038,
+              "rx": 0.004
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "iron"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.18,
+              "y": 0.18
+            },
+            "r": 0.028
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass-dark"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.18,
+              "y": 0.18
+            },
+            "r": 0.012
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass-dark"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.18,
+              "y": 0.38
+            },
+            "width": 0.04,
+            "height": 0.28,
+            "rx": 0.012
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.18,
+              "y": 0.28
+            },
+            "width": 0.07,
+            "height": 0.035,
+            "rx": 0.008
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "rivet"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.18,
+              "y": 0.18
+            },
+            "width": 0.055,
+            "height": 0.014,
+            "rx": 0.004
+          },
+          {
+            "kind": "group",
+            "children": [
+              {
+                "kind": "circle",
+                "center": {
+                  "x": -0.18,
+                  "y": 0.51
+                },
+                "r": 0.052,
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "brass"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "brass-light"
+                  },
+                  "strokeWidth": 0.012
+                }
+              },
+              {
+                "kind": "circle",
+                "center": {
+                  "x": -0.18,
+                  "y": 0.51
+                },
+                "r": 0.025,
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "iron-dark"
+                  }
+                }
+              },
+              {
+                "kind": "line",
+                "a": {
+                  "x": -0.215,
+                  "y": 0.51
+                },
+                "b": {
+                  "x": -0.145,
+                  "y": 0.51
+                },
+                "paint": {
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "brass-light"
+                  },
+                  "strokeWidth": 0.012
+                }
+              }
+            ]
+          },
+          {
+            "kind": "group",
+            "children": [
+              {
+                "kind": "line",
+                "a": {
+                  "x": -0.11,
+                  "y": 0.18
+                },
+                "b": {
+                  "x": 0.11,
+                  "y": 0.18
+                },
+                "paint": {
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "brass-dark"
+                  },
+                  "strokeWidth": 0.038
+                }
+              },
+              {
+                "kind": "line",
+                "a": {
+                  "x": -0.09,
+                  "y": 0.18
+                },
+                "b": {
+                  "x": 0.09,
+                  "y": 0.18
+                },
+                "paint": {
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "brass-light"
+                  },
+                  "strokeWidth": 0.012
+                }
+              },
+              {
+                "kind": "circle",
+                "center": {
+                  "x": 0.11,
+                  "y": 0.18
+                },
+                "r": 0.035,
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "copper"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "brass-dark"
+                  },
+                  "strokeWidth": 0.01
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "seed-chamber",
+        "material": "glass",
+        "elevation": 0.17,
+        "kind": "group",
+        "children": [
+          {
+            "kind": "rect",
+            "center": {
+              "x": 0.26,
+              "y": 0.14
+            },
+            "width": 0.36,
+            "height": 0.09,
+            "rx": 0.025,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass-dark"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "brass-light"
+              },
+              "strokeWidth": 0.012
+            }
+          },
+          {
+            "kind": "rect",
+            "center": {
+              "x": 0.26,
+              "y": 0.34
+            },
+            "width": 0.3,
+            "height": 0.36,
+            "rx": 0.135,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "glass"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "brass"
+              },
+              "strokeWidth": 0.022,
+              "opacity": 0.72
+            }
+          },
+          {
+            "kind": "rect",
+            "center": {
+              "x": 0.26,
+              "y": 0.33
+            },
+            "width": 0.245,
+            "height": 0.285,
+            "rx": 0.105,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "glass-tint"
+              },
+              "opacity": 0.24
+            }
+          },
+          {
+            "kind": "rect",
+            "center": {
+              "x": 0.26,
+              "y": 0.535
+            },
+            "width": 0.17,
+            "height": 0.065,
+            "rx": 0.02,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "brass-light"
+              },
+              "strokeWidth": 0.01
+            }
+          },
+          {
+            "kind": "ellipse",
+            "center": {
+              "x": 0.19,
+              "y": 0.27
+            },
+            "rx": 0.04,
+            "ry": 0.025,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "seed"
+              }
+            }
+          },
+          {
+            "kind": "ellipse",
+            "center": {
+              "x": 0.3,
+              "y": 0.3
+            },
+            "rx": 0.035,
+            "ry": 0.022,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "seed-dark"
+              }
+            }
+          },
+          {
+            "kind": "ellipse",
+            "center": {
+              "x": 0.25,
+              "y": 0.38
+            },
+            "rx": 0.042,
+            "ry": 0.024,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "seed"
+              }
+            }
+          },
+          {
+            "kind": "ellipse",
+            "center": {
+              "x": 0.33,
+              "y": 0.42
+            },
+            "rx": 0.03,
+            "ry": 0.019,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "seed-dark"
+              }
+            }
+          },
+          {
+            "kind": "ellipse",
+            "center": {
+              "x": 0.18,
+              "y": 0.44
+            },
+            "rx": 0.027,
+            "ry": 0.018,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "seed"
+              }
+            }
+          },
+          {
+            "kind": "rect",
+            "center": {
+              "x": 0.18,
+              "y": 0.37
+            },
+            "width": 0.025,
+            "height": 0.2,
+            "rx": 0.012,
+            "paint": {
+              "fill": {
+                "kind": "hex",
+                "value": "#ffffff"
+              },
+              "opacity": 0.33
+            }
+          },
+          {
+            "kind": "circle",
+            "center": {
+              "x": 0.08,
+              "y": 0.14
+            },
+            "r": 0.022,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass-light"
+              }
+            }
+          },
+          {
+            "kind": "circle",
+            "center": {
+              "x": 0.44,
+              "y": 0.14
+            },
+            "r": 0.022,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass-light"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "readouts",
+        "material": "brushed-metal",
+        "elevation": 0.15,
+        "kind": "group",
+        "children": [
+          {
+            "kind": "rect",
+            "center": {
+              "x": 0.21,
+              "y": -0.28
+            },
+            "width": 0.56,
+            "height": 0.49,
+            "rx": 0.055,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "iron-dark"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "brass-dark"
+              },
+              "strokeWidth": 0.018
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.08,
+              "y": -0.18
+            },
+            "r": 0.115
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass-dark"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.08,
+              "y": -0.18
+            },
+            "r": 0.095
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "gauge-face"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.08,
+              "y": -0.18
+            },
+            "r": 0.085
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.01
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.08,
+              "y": -0.105
+            },
+            "b": {
+              "x": 0.08,
+              "y": -0.09
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.01
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.145,
+              "y": -0.18
+            },
+            "b": {
+              "x": 0.16,
+              "y": -0.18
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.01
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.08,
+              "y": -0.255
+            },
+            "b": {
+              "x": 0.08,
+              "y": -0.27
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.01
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.015,
+              "y": -0.18
+            },
+            "b": {
+              "x": 0,
+              "y": -0.18
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.006
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.125,
+              "y": -0.13
+            },
+            "b": {
+              "x": 0.135,
+              "y": -0.12
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.006
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.125,
+              "y": -0.23
+            },
+            "b": {
+              "x": 0.135,
+              "y": -0.24
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "needle"
+              },
+              "strokeWidth": 0.014
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.08,
+              "y": -0.18
+            },
+            "b": {
+              "x": 0.08,
+              "y": -0.115
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "iron"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.08,
+              "y": -0.18
+            },
+            "r": 0.016
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass-light"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.08,
+              "y": -0.18
+            },
+            "r": 0.007
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.34,
+              "y": -0.18
+            },
+            "r": 0.115
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass-dark"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.34,
+              "y": -0.18
+            },
+            "r": 0.095
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "gauge-face"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.34,
+              "y": -0.18
+            },
+            "r": 0.085
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.01
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.34,
+              "y": -0.105
+            },
+            "b": {
+              "x": 0.34,
+              "y": -0.09
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.01
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.405,
+              "y": -0.18
+            },
+            "b": {
+              "x": 0.42,
+              "y": -0.18
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.01
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.34,
+              "y": -0.255
+            },
+            "b": {
+              "x": 0.34,
+              "y": -0.27
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.01
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.275,
+              "y": -0.18
+            },
+            "b": {
+              "x": 0.26,
+              "y": -0.18
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.006
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.385,
+              "y": -0.13
+            },
+            "b": {
+              "x": 0.395,
+              "y": -0.12
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "needle"
+              },
+              "strokeWidth": 0.014
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.34,
+              "y": -0.18
+            },
+            "b": {
+              "x": 0.395,
+              "y": -0.135
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "iron"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.34,
+              "y": -0.18
+            },
+            "r": 0.016
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass-light"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.34,
+              "y": -0.18
+            },
+            "r": 0.007
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.21,
+              "y": -0.42
+            },
+            "r": 0.1
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass-dark"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.21,
+              "y": -0.42
+            },
+            "r": 0.082
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "gauge-face"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.21,
+              "y": -0.42
+            },
+            "r": 0.072
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.009
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.21,
+              "y": -0.355
+            },
+            "b": {
+              "x": 0.21,
+              "y": -0.342
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.009
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.27,
+              "y": -0.42
+            },
+            "b": {
+              "x": 0.283,
+              "y": -0.42
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.009
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.21,
+              "y": -0.485
+            },
+            "b": {
+              "x": 0.21,
+              "y": -0.498
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.009
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.15,
+              "y": -0.42
+            },
+            "b": {
+              "x": 0.137,
+              "y": -0.42
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "needle"
+              },
+              "strokeWidth": 0.012
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.21,
+              "y": -0.42
+            },
+            "b": {
+              "x": 0.165,
+              "y": -0.375
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "iron"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.21,
+              "y": -0.42
+            },
+            "r": 0.014
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass-light"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.21,
+              "y": -0.42
+            },
+            "r": 0.006
+          }
+        ]
+      },
+      {
+        "id": "vane",
+        "material": "brushed-metal",
+        "elevation": 0.19,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass-dark"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.18,
+              "y": 0.62
+            },
+            "width": 0.038,
+            "height": 0.22,
+            "rx": 0.01
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.18,
+              "y": 0.55
+            },
+            "r": 0.055
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "iron-dark"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.18,
+              "y": 0.55
+            },
+            "r": 0.028
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass-light"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.18,
+              "y": 0.74
+            },
+            "r": 0.05
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "iron-dark"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.18,
+              "y": 0.74
+            },
+            "r": 0.022
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              }
+            },
+            "kind": "polygon",
+            "points": [
+              {
+                "x": -0.18,
+                "y": 0.74
+              },
+              {
+                "x": 0.18,
+                "y": 0.7
+              },
+              {
+                "x": -0.18,
+                "y": 0.66
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass-light"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.18,
+              "y": 0.7
+            },
+            "r": 0.028
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "copper"
+              }
+            },
+            "kind": "polygon",
+            "points": [
+              {
+                "x": -0.18,
+                "y": 0.74
+              },
+              {
+                "x": -0.48,
+                "y": 0.84
+              },
+              {
+                "x": -0.48,
+                "y": 0.64
+              }
+            ]
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "brass-dark"
+              },
+              "strokeWidth": 0.022
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.48,
+              "y": 0.74
+            },
+            "b": {
+              "x": -0.18,
+              "y": 0.74
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "brass-dark"
+              },
+              "strokeWidth": 0.012
+            },
+            "kind": "line",
+            "a": {
+              "x": -0.4,
+              "y": 0.8
+            },
+            "b": {
+              "x": -0.4,
+              "y": 0.68
+            }
+          }
+        ]
+      },
+      {
+        "id": "leather-strap",
+        "material": "rubber",
+        "elevation": 0.16,
+        "kind": "group",
+        "children": [
+          {
+            "kind": "path",
+            "commands": [
+              {
+                "op": "M",
+                "to": {
+                  "x": -0.5,
+                  "y": 0.12
+                }
+              },
+              {
+                "op": "C",
+                "c1": {
+                  "x": -0.68,
+                  "y": 0.27
+                },
+                "c2": {
+                  "x": -0.55,
+                  "y": 0.5
+                },
+                "to": {
+                  "x": -0.08,
+                  "y": 0.56
+                }
+              }
+            ],
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "leather"
+              },
+              "strokeWidth": 0.048
+            }
+          },
+          {
+            "kind": "path",
+            "commands": [
+              {
+                "op": "M",
+                "to": {
+                  "x": 0.52,
+                  "y": 0.12
+                }
+              },
+              {
+                "op": "C",
+                "c1": {
+                  "x": 0.69,
+                  "y": 0.27
+                },
+                "c2": {
+                  "x": 0.65,
+                  "y": 0.48
+                },
+                "to": {
+                  "x": 0.5,
+                  "y": 0.56
+                }
+              }
+            ],
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "leather"
+              },
+              "strokeWidth": 0.048
+            }
+          },
+          {
+            "kind": "rect",
+            "center": {
+              "x": 0.21,
+              "y": 0.56
+            },
+            "width": 0.58,
+            "height": 0.06,
+            "rx": 0.028,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "leather"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "brass-dark"
+              },
+              "strokeWidth": 0.008
+            }
+          },
+          {
+            "kind": "rect",
+            "center": {
+              "x": 0.21,
+              "y": 0.56
+            },
+            "width": 0.13,
+            "height": 0.078,
+            "rx": 0.012,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass-dark"
+              }
+            }
+          },
+          {
+            "kind": "rect",
+            "center": {
+              "x": 0.21,
+              "y": 0.56
+            },
+            "width": 0.07,
+            "height": 0.038,
+            "rx": 0.006,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "brass"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "paper-label",
+        "material": "matte-paper",
+        "elevation": 0.18,
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "paper"
+              }
+            },
+            "jitter": {
+              "rotationDeg": 1.8,
+              "offset": 0.01,
+              "peelCorner": "br"
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.26,
+              "y": 0.08
+            },
+            "width": 0.3,
+            "height": 0.095,
+            "rx": 0.014
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.007,
+              "opacity": 0.6
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.13,
+              "y": 0.105
+            },
+            "b": {
+              "x": 0.39,
+              "y": 0.105
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.006,
+              "opacity": 0.45
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.13,
+              "y": 0.07
+            },
+            "b": {
+              "x": 0.36,
+              "y": 0.07
+            }
+          },
+          {
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.005,
+              "opacity": 0.35
+            },
+            "kind": "line",
+            "a": {
+              "x": 0.13,
+              "y": 0.055
+            },
+            "b": {
+              "x": 0.32,
+              "y": 0.055
+            }
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "needle"
+              },
+              "opacity": 0.75
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.14,
+              "y": 0.08
+            },
+            "width": 0.025,
+            "height": 0.07,
+            "rx": 0.004
+          }
+        ]
+      }
+    ]
+  },
+  "globalLight": {
+    "angleDeg": 125,
+    "intensity": 0.95,
+    "elevation": 52
+  },
+  "imperfection": {
+    "seed": 11
+  }
+}

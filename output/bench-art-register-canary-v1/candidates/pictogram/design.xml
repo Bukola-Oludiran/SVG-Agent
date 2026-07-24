@@ -1,0 +1,94 @@
+<Document size="512" background="#f4f1ea">
+  <Palette>
+    <Color name="ink" hex="#1a1f2e" />
+    <Color name="ink-soft" hex="#4a5368" />
+    <Color name="paper" hex="#f4f1ea" />
+    <Color name="fill" hex="#2a3142" />
+    <Color name="seed" hex="#5c6b4a" />
+    <Color name="mute" hex="#9aa1b2" />
+  </Palette>
+  <Defs>
+    <Grid id="g8" divisions="8" golden="false" />
+  </Defs>
+  <Root>
+    <Group id="frame">
+      <Rect center="0 0.02" width="1.78" height="1.78" rx="0.03" fill="none" stroke="mute" strokeWidth="0.007" opacity="0.4" />
+    </Group>
+    <Group id="field-markers">
+      <Group id="marker-a">
+        <Line a="-0.42 -0.42" b="-0.42 -0.18" stroke="ink" strokeWidth="0.03" strokeLinecap="butt" />
+        <Polygon points="-0.42 -0.12, -0.5 -0.26, -0.34 -0.26" fill="ink" />
+        <Circle center="-0.42 -0.42" r="0.038" fill="paper" stroke="ink" strokeWidth="0.022" />
+        <Circle center="-0.42 -0.42" r="0.012" fill="ink" />
+      </Group>
+      <Group id="marker-b">
+        <Line a="0 -0.52" b="0 -0.28" stroke="ink" strokeWidth="0.03" strokeLinecap="butt" />
+        <Polygon points="0 -0.22, -0.08 -0.36, 0.08 -0.36" fill="ink" />
+        <Circle center="0 -0.52" r="0.038" fill="paper" stroke="ink" strokeWidth="0.022" />
+        <Circle center="0 -0.52" r="0.012" fill="ink" />
+      </Group>
+      <Group id="marker-c">
+        <Line a="0.42 -0.42" b="0.42 -0.18" stroke="ink" strokeWidth="0.03" strokeLinecap="butt" />
+        <Polygon points="0.42 -0.12, 0.34 -0.26, 0.5 -0.26" fill="ink" />
+        <Circle center="0.42 -0.42" r="0.038" fill="paper" stroke="ink" strokeWidth="0.022" />
+        <Circle center="0.42 -0.42" r="0.012" fill="ink" />
+      </Group>
+    </Group>
+    <Group id="station-body">
+      <Rect center="0 -0.14" width="0.92" height="0.07" rx="0.02" fill="ink" />
+      <Rect center="0 -0.06" width="0.7" height="0.12" rx="0.02" fill="fill" />
+      <Rect center="0 0.22" width="0.58" height="0.5" rx="0.05" fill="fill" />
+      <Rect center="0 0.2" width="0.4" height="0.34" rx="0.035" fill="paper" stroke="ink" strokeWidth="0.02" />
+      <Ellipse center="-0.1 0.26" rx="0.058" ry="0.078" fill="seed" />
+      <Ellipse center="0.1 0.26" rx="0.058" ry="0.078" fill="seed" />
+      <Ellipse center="0 0.1" rx="0.058" ry="0.078" fill="seed" />
+      <Rect center="0 0.5" width="0.66" height="0.09" rx="0.018" fill="ink" />
+      <Line a="-0.2 0.5" b="-0.14 0.5" stroke="paper" strokeWidth="0.018" strokeLinecap="square" />
+      <Line a="-0.05 0.5" b="0.01 0.5" stroke="paper" strokeWidth="0.018" strokeLinecap="square" />
+      <Line a="0.1 0.5" b="0.16 0.5" stroke="paper" strokeWidth="0.018" strokeLinecap="square" />
+    </Group>
+    <Group id="mast">
+      <Rect center="0 0.64" width="0.055" height="0.22" rx="0.01" fill="ink" />
+    </Group>
+    <Group id="wind-rotor">
+      <Symmetry radial="3" around="0 0.82">
+        <Ellipse center="0 0.96" rx="0.042" ry="0.13" fill="fill" stroke="ink" strokeWidth="0.014" />
+      </Symmetry>
+      <Circle center="0 0.82" r="0.052" fill="ink" />
+      <Circle center="0 0.82" r="0.02" fill="paper" />
+    </Group>
+    <Group id="directional-vane">
+      <Rect center="0.2 0.82" width="0.32" height="0.038" rx="0.006" fill="ink" />
+      <Polygon points="0.36 0.82, 0.56 0.96, 0.56 0.68" fill="ink" />
+      <Polygon points="-0.05 0.82, -0.18 0.9, -0.18 0.74" fill="fill" stroke="ink" strokeWidth="0.012" />
+    </Group>
+    <Group id="callouts">
+      <Group id="callout-chamber">
+        <Circle center="-0.32 0.2" r="0.024" fill="paper" stroke="ink" strokeWidth="0.014" />
+        <Line a="-0.34 0.2" b="-0.58 0.2" stroke="ink-soft" strokeWidth="0.012" />
+        <Text at="-0.6 0.28" content="SEED" fontSize="0.052" fontWeight="700" anchor="end" fill="ink" />
+        <Text at="-0.6 0.2" content="CHAMBER" fontSize="0.052" fontWeight="700" anchor="end" fill="ink" />
+        <Text at="-0.6 0.12" content="catalog hold" fontSize="0.038" anchor="end" fill="ink-soft" />
+      </Group>
+      <Group id="callout-vane">
+        <Circle center="0.56 0.82" r="0.024" fill="paper" stroke="ink" strokeWidth="0.014" />
+        <Polyline points="0.58 0.82, 0.7 0.82, 0.7 0.62" fill="none" stroke="ink-soft" strokeWidth="0.012" />
+        <Text at="0.7 0.54" content="DIRECTIONAL" fontSize="0.046" fontWeight="700" anchor="middle" fill="ink" />
+        <Text at="0.7 0.46" content="VANE" fontSize="0.046" fontWeight="700" anchor="middle" fill="ink" />
+        <Text at="0.7 0.38" content="route bearing" fontSize="0.036" anchor="middle" fill="ink-soft" />
+      </Group>
+      <Group id="callout-markers">
+        <Circle center="0.42 -0.28" r="0.024" fill="paper" stroke="ink" strokeWidth="0.014" />
+        <Polyline points="0.44 -0.28, 0.62 -0.28, 0.62 -0.48" fill="none" stroke="ink-soft" strokeWidth="0.012" />
+        <Text at="0.62 -0.54" content="FIELD" fontSize="0.046" fontWeight="700" anchor="middle" fill="ink" />
+        <Text at="0.62 -0.62" content="MARKERS ×3" fontSize="0.046" fontWeight="700" anchor="middle" fill="ink" />
+        <Text at="0.62 -0.7" content="survey datum" fontSize="0.036" anchor="middle" fill="ink-soft" />
+      </Group>
+    </Group>
+    <Group id="title-plate">
+      <Line a="-0.78 -0.68" b="-0.22 -0.68" stroke="ink" strokeWidth="0.012" />
+      <Text at="-0.78 -0.76" content="SEED COURIER" fontSize="0.048" fontWeight="700" anchor="start" fill="ink" />
+      <Text at="-0.78 -0.84" content="FIELD STATION" fontSize="0.04" anchor="start" fill="ink-soft" />
+    </Group>
+  </Root>
+</Document>

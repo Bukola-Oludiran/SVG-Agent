@@ -1,0 +1,719 @@
+{
+  "size": 512,
+  "background": {
+    "kind": "hex",
+    "value": "#f3f0e8"
+  },
+  "palette": {
+    "body": {
+      "kind": "hex",
+      "value": "#6fbf78"
+    },
+    "bodyDeep": {
+      "kind": "hex",
+      "value": "#4f9a58"
+    },
+    "belly": {
+      "kind": "hex",
+      "value": "#e6f5d4"
+    },
+    "limb": {
+      "kind": "hex",
+      "value": "#62b06a"
+    },
+    "face": {
+      "kind": "hex",
+      "value": "#2a3a2e"
+    },
+    "blush": {
+      "kind": "hex",
+      "value": "#f0a098"
+    },
+    "pod": {
+      "kind": "hex",
+      "value": "#c4783a"
+    },
+    "podDeep": {
+      "kind": "hex",
+      "value": "#8f5524"
+    },
+    "seed": {
+      "kind": "hex",
+      "value": "#f2d68c"
+    },
+    "seedDeep": {
+      "kind": "hex",
+      "value": "#e0b85a"
+    },
+    "vane": {
+      "kind": "hex",
+      "value": "#5c6d7a"
+    },
+    "vaneAccent": {
+      "kind": "hex",
+      "value": "#e8b84a"
+    },
+    "hat": {
+      "kind": "hex",
+      "value": "#3f5f48"
+    },
+    "hatBand": {
+      "kind": "hex",
+      "value": "#e8b84a"
+    },
+    "shadow": {
+      "kind": "hex",
+      "value": "#d8d2c6"
+    },
+    "hi": {
+      "kind": "hex",
+      "value": "#ffffff"
+    }
+  },
+  "rasterAssets": [],
+  "root": {
+    "kind": "group",
+    "children": [
+      {
+        "id": "ground",
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "shadow"
+              },
+              "opacity": 0.5
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0.02,
+              "y": -0.74
+            },
+            "rx": 0.52,
+            "ry": 0.075
+          }
+        ]
+      },
+      {
+        "id": "character",
+        "kind": "group",
+        "children": [
+          {
+            "id": "legs",
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "limb"
+                  }
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": -0.1,
+                  "y": -0.58
+                },
+                "rx": 0.1,
+                "ry": 0.13
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "limb"
+                  }
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": 0.16,
+                  "y": -0.58
+                },
+                "rx": 0.1,
+                "ry": 0.13
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "bodyDeep"
+                  }
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": -0.1,
+                  "y": -0.68
+                },
+                "rx": 0.085,
+                "ry": 0.045
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "bodyDeep"
+                  }
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": 0.16,
+                  "y": -0.68
+                },
+                "rx": 0.085,
+                "ry": 0.045
+              }
+            ]
+          },
+          {
+            "id": "body",
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "body"
+                  }
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": 0.02,
+                  "y": -0.2
+                },
+                "rx": 0.4,
+                "ry": 0.46
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "belly"
+                  }
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": 0.04,
+                  "y": -0.24
+                },
+                "rx": 0.24,
+                "ry": 0.26
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "hi"
+                  },
+                  "opacity": 0.32
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": -0.12,
+                  "y": 0
+                },
+                "rx": 0.1,
+                "ry": 0.14
+              }
+            ]
+          },
+          {
+            "id": "hat",
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "hat"
+                  }
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": 0.02,
+                  "y": 0.24
+                },
+                "rx": 0.36,
+                "ry": 0.11
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "hat"
+                  }
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": 0.02,
+                  "y": 0.34
+                },
+                "rx": 0.24,
+                "ry": 0.15
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "hatBand"
+                  }
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": 0.02,
+                  "y": 0.24
+                },
+                "rx": 0.22,
+                "ry": 0.035
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "hi"
+                  },
+                  "opacity": 0.22
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": -0.06,
+                  "y": 0.38
+                },
+                "rx": 0.07,
+                "ry": 0.045
+              }
+            ]
+          },
+          {
+            "id": "arm-left",
+            "kind": "group",
+            "children": [
+              {
+                "transform": {
+                  "rotate": -35
+                },
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "limb"
+                  }
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": -0.34,
+                  "y": -0.28
+                },
+                "rx": 0.09,
+                "ry": 0.14
+              }
+            ]
+          },
+          {
+            "id": "seed-pod",
+            "kind": "group",
+            "children": [
+              {
+                "transform": {
+                  "rotate": -28
+                },
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "pod"
+                  }
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": -0.5,
+                  "y": -0.4
+                },
+                "rx": 0.17,
+                "ry": 0.26
+              },
+              {
+                "transform": {
+                  "rotate": -28
+                },
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "podDeep"
+                  },
+                  "opacity": 0.55
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": -0.48,
+                  "y": -0.4
+                },
+                "rx": 0.1,
+                "ry": 0.18
+              },
+              {
+                "transform": {
+                  "rotate": -28
+                },
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "podDeep"
+                  }
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": -0.44,
+                  "y": -0.38
+                },
+                "rx": 0.035,
+                "ry": 0.16
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "seed"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": -0.54,
+                  "y": -0.28
+                },
+                "r": 0.05
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "seed"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": -0.46,
+                  "y": -0.44
+                },
+                "r": 0.048
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "seedDeep"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": -0.58,
+                  "y": -0.48
+                },
+                "r": 0.042
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "limb"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": -0.4,
+                  "y": -0.36
+                },
+                "r": 0.075
+              },
+              {
+                "transform": {
+                  "rotate": -28
+                },
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "hi"
+                  },
+                  "opacity": 0.28
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": -0.58,
+                  "y": -0.3
+                },
+                "rx": 0.045,
+                "ry": 0.09
+              }
+            ]
+          },
+          {
+            "id": "arm-right",
+            "kind": "group",
+            "children": [
+              {
+                "transform": {
+                  "rotate": 40
+                },
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "limb"
+                  }
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": 0.34,
+                  "y": -0.08
+                },
+                "rx": 0.085,
+                "ry": 0.14
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "limb"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0.46,
+                  "y": 0.04
+                },
+                "r": 0.078
+              }
+            ]
+          },
+          {
+            "id": "face",
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "face"
+                  }
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": -0.08,
+                  "y": 0.06
+                },
+                "rx": 0.052,
+                "ry": 0.068
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "face"
+                  }
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": 0.14,
+                  "y": 0.07
+                },
+                "rx": 0.055,
+                "ry": 0.07
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "hi"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": -0.06,
+                  "y": 0.09
+                },
+                "r": 0.018
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "hi"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0.16,
+                  "y": 0.1
+                },
+                "r": 0.02
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "face"
+                  }
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": 0.04,
+                  "y": -0.04
+                },
+                "rx": 0.032,
+                "ry": 0.026
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "blush"
+                  },
+                  "opacity": 0.5
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": -0.18,
+                  "y": -0.04
+                },
+                "rx": 0.05,
+                "ry": 0.028
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "blush"
+                  },
+                  "opacity": 0.5
+                },
+                "kind": "ellipse",
+                "center": {
+                  "x": 0.24,
+                  "y": -0.03
+                },
+                "rx": 0.05,
+                "ry": 0.028
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "vane",
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "vane"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.62,
+              "y": -0.3
+            },
+            "width": 0.038,
+            "height": 0.7,
+            "rx": 0.019
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "vaneAccent"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.62,
+              "y": 0.1
+            },
+            "r": 0.05
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "vane"
+              }
+            },
+            "kind": "polygon",
+            "points": [
+              {
+                "x": 0.28,
+                "y": 0.1
+              },
+              {
+                "x": 0.54,
+                "y": 0.18
+              },
+              {
+                "x": 0.54,
+                "y": 0.02
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "vaneAccent"
+              }
+            },
+            "kind": "polygon",
+            "points": [
+              {
+                "x": 0.7,
+                "y": 0.1
+              },
+              {
+                "x": 0.86,
+                "y": 0.2
+              },
+              {
+                "x": 0.82,
+                "y": 0.1
+              },
+              {
+                "x": 0.86,
+                "y": 0
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "hi"
+              },
+              "opacity": 0.3
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.608,
+              "y": -0.18
+            },
+            "width": 0.012,
+            "height": 0.32,
+            "rx": 0.006
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "hi"
+              },
+              "opacity": 0.55
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.62,
+              "y": 0.1
+            },
+            "r": 0.018
+          }
+        ]
+      }
+    ]
+  }
+}

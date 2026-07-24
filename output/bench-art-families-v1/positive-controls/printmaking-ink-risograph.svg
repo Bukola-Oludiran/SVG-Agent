@@ -1,0 +1,329 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect x="0" y="0" width="512" height="512" fill="#f2ead8"/>
+  <defs>
+    <clipPath id="fruit-clip" clipPathUnits="userSpaceOnUse">
+      <circle cx="0" cy="0" r="0.58"/>
+    </clipPath>
+    <filter id="paper-tooth" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="9.8462" numOctaves="2" seed="17" result="pWarp"/>
+      <feDisplacementMap in="SourceGraphic" in2="pWarp" scale="0.00273" xChannelSelector="R" yChannelSelector="G" result="pBase"/>
+      <feTurbulence type="fractalNoise" baseFrequency="20.898 73.1429" numOctaves="1" seed="22" result="pStrokeN"/>
+      <feColorMatrix in="pStrokeN" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.05 0" result="pStrokeA"/>
+      <feComposite in="pStrokeA" in2="pBase" operator="in" result="pStrokeC"/>
+      <feBlend in="pBase" in2="pStrokeC" mode="multiply" result="pS1"/>
+      <feTurbulence type="fractalNoise" baseFrequency="11.6364" numOctaves="2" seed="26" result="pBlotchN"/>
+      <feColorMatrix in="pBlotchN" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.08 0" result="pBlotchA"/>
+      <feComposite in="pBlotchA" in2="pBase" operator="in" result="pBlotchC"/>
+      <feBlend in="pS1" in2="pBlotchC" mode="screen" result="pS2"/>
+      <feTurbulence type="fractalNoise" baseFrequency="232.7273" numOctaves="2" seed="34" result="pToothN"/>
+      <feColorMatrix in="pToothN" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.14 0" result="pToothA"/>
+      <feComposite in="pToothA" in2="pBase" operator="in" result="pToothC"/>
+      <feBlend in="pS2" in2="pToothC" mode="screen" result="pOut"/>
+    </filter>
+  </defs>
+  <g transform="matrix(256 0 0 -256 256 256)">
+    <g filter="url(#paper-tooth)">
+      <g id="blue-plate" fill="#147f9c">
+        <circle cx="-0.03" cy="0" r="0.59"/>
+        <path d="M -0.08 0.57 C -0.2 0.82 -0.52 0.79 -0.59 0.55 C -0.4 0.49 -0.19 0.47 -0.08 0.57 Z"/>
+      </g>
+    </g>
+    <g filter="url(#paper-tooth)">
+      <g id="red-plate" fill="#ef4b5f" opacity="0.88">
+        <path d="M -0.5 0.27 C -0.23 0.48 0.27 0.46 0.53 0.17 C 0.39 -0.18 0.08 -0.47 -0.33 -0.42 C -0.52 -0.2 -0.58 0.02 -0.5 0.27 Z"/>
+        <g id="riso-dots" clip-path="url(#fruit-clip)">
+          <circle id="riso-dots-r0c0" cx="-0.4958" cy="0.4453" r="0.0078"/>
+          <circle id="riso-dots-r0c1" cx="-0.4375" cy="0.4453" r="0.0078"/>
+          <circle id="riso-dots-r0c2" cx="-0.3792" cy="0.4453" r="0.0078"/>
+          <circle id="riso-dots-r0c3" cx="-0.3208" cy="0.4453" r="0.0078"/>
+          <circle id="riso-dots-r0c4" cx="-0.2625" cy="0.4453" r="0.0078"/>
+          <circle id="riso-dots-r0c5" cx="-0.2042" cy="0.4453" r="0.0078"/>
+          <circle id="riso-dots-r0c6" cx="-0.1458" cy="0.4453" r="0.0078"/>
+          <circle id="riso-dots-r0c7" cx="-0.0875" cy="0.4453" r="0.0085"/>
+          <circle id="riso-dots-r0c8" cx="-0.0292" cy="0.4453" r="0.0103"/>
+          <circle id="riso-dots-r0c9" cx="0.0292" cy="0.4453" r="0.0118"/>
+          <circle id="riso-dots-r0c10" cx="0.0875" cy="0.4453" r="0.0132"/>
+          <circle id="riso-dots-r0c11" cx="0.1458" cy="0.4453" r="0.0144"/>
+          <circle id="riso-dots-r0c12" cx="0.2042" cy="0.4453" r="0.0155"/>
+          <circle id="riso-dots-r0c13" cx="0.2625" cy="0.4453" r="0.0166"/>
+          <circle id="riso-dots-r0c14" cx="0.3208" cy="0.4453" r="0.0176"/>
+          <circle id="riso-dots-r0c15" cx="0.3792" cy="0.4453" r="0.0185"/>
+          <circle id="riso-dots-r0c16" cx="0.4375" cy="0.4453" r="0.0194"/>
+          <circle id="riso-dots-r0c17" cx="0.4958" cy="0.4453" r="0.0203"/>
+          <circle id="riso-dots-r1c0" cx="-0.4958" cy="0.3859" r="0.0078"/>
+          <circle id="riso-dots-r1c1" cx="-0.4375" cy="0.3859" r="0.0078"/>
+          <circle id="riso-dots-r1c2" cx="-0.3792" cy="0.3859" r="0.0078"/>
+          <circle id="riso-dots-r1c3" cx="-0.3208" cy="0.3859" r="0.0078"/>
+          <circle id="riso-dots-r1c4" cx="-0.2625" cy="0.3859" r="0.0078"/>
+          <circle id="riso-dots-r1c5" cx="-0.2042" cy="0.3859" r="0.0078"/>
+          <circle id="riso-dots-r1c6" cx="-0.1458" cy="0.3859" r="0.0081"/>
+          <circle id="riso-dots-r1c7" cx="-0.0875" cy="0.3859" r="0.01"/>
+          <circle id="riso-dots-r1c8" cx="-0.0292" cy="0.3859" r="0.0115"/>
+          <circle id="riso-dots-r1c9" cx="0.0292" cy="0.3859" r="0.0129"/>
+          <circle id="riso-dots-r1c10" cx="0.0875" cy="0.3859" r="0.0142"/>
+          <circle id="riso-dots-r1c11" cx="0.1458" cy="0.3859" r="0.0153"/>
+          <circle id="riso-dots-r1c12" cx="0.2042" cy="0.3859" r="0.0164"/>
+          <circle id="riso-dots-r1c13" cx="0.2625" cy="0.3859" r="0.0174"/>
+          <circle id="riso-dots-r1c14" cx="0.3208" cy="0.3859" r="0.0183"/>
+          <circle id="riso-dots-r1c15" cx="0.3792" cy="0.3859" r="0.0192"/>
+          <circle id="riso-dots-r1c16" cx="0.4375" cy="0.3859" r="0.0201"/>
+          <circle id="riso-dots-r1c17" cx="0.4958" cy="0.3859" r="0.0209"/>
+          <circle id="riso-dots-r2c0" cx="-0.4958" cy="0.3266" r="0.0078"/>
+          <circle id="riso-dots-r2c1" cx="-0.4375" cy="0.3266" r="0.0078"/>
+          <circle id="riso-dots-r2c2" cx="-0.3792" cy="0.3266" r="0.0078"/>
+          <circle id="riso-dots-r2c3" cx="-0.3208" cy="0.3266" r="0.0078"/>
+          <circle id="riso-dots-r2c4" cx="-0.2625" cy="0.3266" r="0.0078"/>
+          <circle id="riso-dots-r2c5" cx="-0.2042" cy="0.3266" r="0.0078"/>
+          <circle id="riso-dots-r2c6" cx="-0.1458" cy="0.3266" r="0.0096"/>
+          <circle id="riso-dots-r2c7" cx="-0.0875" cy="0.3266" r="0.0112"/>
+          <circle id="riso-dots-r2c8" cx="-0.0292" cy="0.3266" r="0.0126"/>
+          <circle id="riso-dots-r2c9" cx="0.0292" cy="0.3266" r="0.0139"/>
+          <circle id="riso-dots-r2c10" cx="0.0875" cy="0.3266" r="0.0151"/>
+          <circle id="riso-dots-r2c11" cx="0.1458" cy="0.3266" r="0.0162"/>
+          <circle id="riso-dots-r2c12" cx="0.2042" cy="0.3266" r="0.0172"/>
+          <circle id="riso-dots-r2c13" cx="0.2625" cy="0.3266" r="0.0181"/>
+          <circle id="riso-dots-r2c14" cx="0.3208" cy="0.3266" r="0.019"/>
+          <circle id="riso-dots-r2c15" cx="0.3792" cy="0.3266" r="0.0199"/>
+          <circle id="riso-dots-r2c16" cx="0.4375" cy="0.3266" r="0.0207"/>
+          <circle id="riso-dots-r2c17" cx="0.4958" cy="0.3266" r="0.0215"/>
+          <circle id="riso-dots-r3c0" cx="-0.4958" cy="0.2672" r="0.0078"/>
+          <circle id="riso-dots-r3c1" cx="-0.4375" cy="0.2672" r="0.0078"/>
+          <circle id="riso-dots-r3c2" cx="-0.3792" cy="0.2672" r="0.0078"/>
+          <circle id="riso-dots-r3c3" cx="-0.3208" cy="0.2672" r="0.0078"/>
+          <circle id="riso-dots-r3c4" cx="-0.2625" cy="0.2672" r="0.0078"/>
+          <circle id="riso-dots-r3c5" cx="-0.2042" cy="0.2672" r="0.0092"/>
+          <circle id="riso-dots-r3c6" cx="-0.1458" cy="0.2672" r="0.0109"/>
+          <circle id="riso-dots-r3c7" cx="-0.0875" cy="0.2672" r="0.0123"/>
+          <circle id="riso-dots-r3c8" cx="-0.0292" cy="0.2672" r="0.0136"/>
+          <circle id="riso-dots-r3c9" cx="0.0292" cy="0.2672" r="0.0148"/>
+          <circle id="riso-dots-r3c10" cx="0.0875" cy="0.2672" r="0.0159"/>
+          <circle id="riso-dots-r3c11" cx="0.1458" cy="0.2672" r="0.017"/>
+          <circle id="riso-dots-r3c12" cx="0.2042" cy="0.2672" r="0.0179"/>
+          <circle id="riso-dots-r3c13" cx="0.2625" cy="0.2672" r="0.0189"/>
+          <circle id="riso-dots-r3c14" cx="0.3208" cy="0.2672" r="0.0197"/>
+          <circle id="riso-dots-r3c15" cx="0.3792" cy="0.2672" r="0.0206"/>
+          <circle id="riso-dots-r3c16" cx="0.4375" cy="0.2672" r="0.0214"/>
+          <circle id="riso-dots-r3c17" cx="0.4958" cy="0.2672" r="0.0222"/>
+          <circle id="riso-dots-r4c0" cx="-0.4958" cy="0.2078" r="0.0078"/>
+          <circle id="riso-dots-r4c1" cx="-0.4375" cy="0.2078" r="0.0078"/>
+          <circle id="riso-dots-r4c2" cx="-0.3792" cy="0.2078" r="0.0078"/>
+          <circle id="riso-dots-r4c3" cx="-0.3208" cy="0.2078" r="0.0078"/>
+          <circle id="riso-dots-r4c4" cx="-0.2625" cy="0.2078" r="0.0088"/>
+          <circle id="riso-dots-r4c5" cx="-0.2042" cy="0.2078" r="0.0106"/>
+          <circle id="riso-dots-r4c6" cx="-0.1458" cy="0.2078" r="0.012"/>
+          <circle id="riso-dots-r4c7" cx="-0.0875" cy="0.2078" r="0.0134"/>
+          <circle id="riso-dots-r4c8" cx="-0.0292" cy="0.2078" r="0.0146"/>
+          <circle id="riso-dots-r4c9" cx="0.0292" cy="0.2078" r="0.0157"/>
+          <circle id="riso-dots-r4c10" cx="0.0875" cy="0.2078" r="0.0168"/>
+          <circle id="riso-dots-r4c11" cx="0.1458" cy="0.2078" r="0.0177"/>
+          <circle id="riso-dots-r4c12" cx="0.2042" cy="0.2078" r="0.0187"/>
+          <circle id="riso-dots-r4c13" cx="0.2625" cy="0.2078" r="0.0196"/>
+          <circle id="riso-dots-r4c14" cx="0.3208" cy="0.2078" r="0.0204"/>
+          <circle id="riso-dots-r4c15" cx="0.3792" cy="0.2078" r="0.0212"/>
+          <circle id="riso-dots-r4c16" cx="0.4375" cy="0.2078" r="0.022"/>
+          <circle id="riso-dots-r4c17" cx="0.4958" cy="0.2078" r="0.0228"/>
+          <circle id="riso-dots-r5c0" cx="-0.4958" cy="0.1484" r="0.0078"/>
+          <circle id="riso-dots-r5c1" cx="-0.4375" cy="0.1484" r="0.0078"/>
+          <circle id="riso-dots-r5c2" cx="-0.3792" cy="0.1484" r="0.0078"/>
+          <circle id="riso-dots-r5c3" cx="-0.3208" cy="0.1484" r="0.0084"/>
+          <circle id="riso-dots-r5c4" cx="-0.2625" cy="0.1484" r="0.0102"/>
+          <circle id="riso-dots-r5c5" cx="-0.2042" cy="0.1484" r="0.0117"/>
+          <circle id="riso-dots-r5c6" cx="-0.1458" cy="0.1484" r="0.0131"/>
+          <circle id="riso-dots-r5c7" cx="-0.0875" cy="0.1484" r="0.0143"/>
+          <circle id="riso-dots-r5c8" cx="-0.0292" cy="0.1484" r="0.0155"/>
+          <circle id="riso-dots-r5c9" cx="0.0292" cy="0.1484" r="0.0165"/>
+          <circle id="riso-dots-r5c10" cx="0.0875" cy="0.1484" r="0.0175"/>
+          <circle id="riso-dots-r5c11" cx="0.1458" cy="0.1484" r="0.0185"/>
+          <circle id="riso-dots-r5c12" cx="0.2042" cy="0.1484" r="0.0194"/>
+          <circle id="riso-dots-r5c13" cx="0.2625" cy="0.1484" r="0.0202"/>
+          <circle id="riso-dots-r5c14" cx="0.3208" cy="0.1484" r="0.021"/>
+          <circle id="riso-dots-r5c15" cx="0.3792" cy="0.1484" r="0.0218"/>
+          <circle id="riso-dots-r5c16" cx="0.4375" cy="0.1484" r="0.0226"/>
+          <circle id="riso-dots-r5c17" cx="0.4958" cy="0.1484" r="0.0233"/>
+          <circle id="riso-dots-r6c0" cx="-0.4958" cy="0.0891" r="0.0078"/>
+          <circle id="riso-dots-r6c1" cx="-0.4375" cy="0.0891" r="0.0078"/>
+          <circle id="riso-dots-r6c2" cx="-0.3792" cy="0.0891" r="0.0079"/>
+          <circle id="riso-dots-r6c3" cx="-0.3208" cy="0.0891" r="0.0098"/>
+          <circle id="riso-dots-r6c4" cx="-0.2625" cy="0.0891" r="0.0114"/>
+          <circle id="riso-dots-r6c5" cx="-0.2042" cy="0.0891" r="0.0128"/>
+          <circle id="riso-dots-r6c6" cx="-0.1458" cy="0.0891" r="0.0141"/>
+          <circle id="riso-dots-r6c7" cx="-0.0875" cy="0.0891" r="0.0152"/>
+          <circle id="riso-dots-r6c8" cx="-0.0292" cy="0.0891" r="0.0163"/>
+          <circle id="riso-dots-r6c9" cx="0.0292" cy="0.0891" r="0.0173"/>
+          <circle id="riso-dots-r6c10" cx="0.0875" cy="0.0891" r="0.0183"/>
+          <circle id="riso-dots-r6c11" cx="0.1458" cy="0.0891" r="0.0192"/>
+          <circle id="riso-dots-r6c12" cx="0.2042" cy="0.0891" r="0.02"/>
+          <circle id="riso-dots-r6c13" cx="0.2625" cy="0.0891" r="0.0209"/>
+          <circle id="riso-dots-r6c14" cx="0.3208" cy="0.0891" r="0.0217"/>
+          <circle id="riso-dots-r6c15" cx="0.3792" cy="0.0891" r="0.0224"/>
+          <circle id="riso-dots-r6c16" cx="0.4375" cy="0.0891" r="0.0232"/>
+          <circle id="riso-dots-r6c17" cx="0.4958" cy="0.0891" r="0.0239"/>
+          <circle id="riso-dots-r7c0" cx="-0.4958" cy="0.0297" r="0.0078"/>
+          <circle id="riso-dots-r7c1" cx="-0.4375" cy="0.0297" r="0.0078"/>
+          <circle id="riso-dots-r7c2" cx="-0.3792" cy="0.0297" r="0.0095"/>
+          <circle id="riso-dots-r7c3" cx="-0.3208" cy="0.0297" r="0.0111"/>
+          <circle id="riso-dots-r7c4" cx="-0.2625" cy="0.0297" r="0.0125"/>
+          <circle id="riso-dots-r7c5" cx="-0.2042" cy="0.0297" r="0.0138"/>
+          <circle id="riso-dots-r7c6" cx="-0.1458" cy="0.0297" r="0.015"/>
+          <circle id="riso-dots-r7c7" cx="-0.0875" cy="0.0297" r="0.0161"/>
+          <circle id="riso-dots-r7c8" cx="-0.0292" cy="0.0297" r="0.0171"/>
+          <circle id="riso-dots-r7c9" cx="0.0292" cy="0.0297" r="0.0181"/>
+          <circle id="riso-dots-r7c10" cx="0.0875" cy="0.0297" r="0.019"/>
+          <circle id="riso-dots-r7c11" cx="0.1458" cy="0.0297" r="0.0199"/>
+          <circle id="riso-dots-r7c12" cx="0.2042" cy="0.0297" r="0.0207"/>
+          <circle id="riso-dots-r7c13" cx="0.2625" cy="0.0297" r="0.0215"/>
+          <circle id="riso-dots-r7c14" cx="0.3208" cy="0.0297" r="0.0223"/>
+          <circle id="riso-dots-r7c15" cx="0.3792" cy="0.0297" r="0.023"/>
+          <circle id="riso-dots-r7c16" cx="0.4375" cy="0.0297" r="0.0237"/>
+          <circle id="riso-dots-r7c17" cx="0.4958" cy="0.0297" r="0.0242"/>
+          <circle id="riso-dots-r8c0" cx="-0.4958" cy="-0.0297" r="0.0078"/>
+          <circle id="riso-dots-r8c1" cx="-0.4375" cy="-0.0297" r="0.0091"/>
+          <circle id="riso-dots-r8c2" cx="-0.3792" cy="-0.0297" r="0.0108"/>
+          <circle id="riso-dots-r8c3" cx="-0.3208" cy="-0.0297" r="0.0123"/>
+          <circle id="riso-dots-r8c4" cx="-0.2625" cy="-0.0297" r="0.0136"/>
+          <circle id="riso-dots-r8c5" cx="-0.2042" cy="-0.0297" r="0.0148"/>
+          <circle id="riso-dots-r8c6" cx="-0.1458" cy="-0.0297" r="0.0159"/>
+          <circle id="riso-dots-r8c7" cx="-0.0875" cy="-0.0297" r="0.0169"/>
+          <circle id="riso-dots-r8c8" cx="-0.0292" cy="-0.0297" r="0.0179"/>
+          <circle id="riso-dots-r8c9" cx="0.0292" cy="-0.0297" r="0.0188"/>
+          <circle id="riso-dots-r8c10" cx="0.0875" cy="-0.0297" r="0.0197"/>
+          <circle id="riso-dots-r8c11" cx="0.1458" cy="-0.0297" r="0.0205"/>
+          <circle id="riso-dots-r8c12" cx="0.2042" cy="-0.0297" r="0.0213"/>
+          <circle id="riso-dots-r8c13" cx="0.2625" cy="-0.0297" r="0.0221"/>
+          <circle id="riso-dots-r8c14" cx="0.3208" cy="-0.0297" r="0.0229"/>
+          <circle id="riso-dots-r8c15" cx="0.3792" cy="-0.0297" r="0.0236"/>
+          <circle id="riso-dots-r8c16" cx="0.4375" cy="-0.0297" r="0.0242"/>
+          <circle id="riso-dots-r8c17" cx="0.4958" cy="-0.0297" r="0.0242"/>
+          <circle id="riso-dots-r9c0" cx="-0.4958" cy="-0.0891" r="0.0087"/>
+          <circle id="riso-dots-r9c1" cx="-0.4375" cy="-0.0891" r="0.0105"/>
+          <circle id="riso-dots-r9c2" cx="-0.3792" cy="-0.0891" r="0.012"/>
+          <circle id="riso-dots-r9c3" cx="-0.3208" cy="-0.0891" r="0.0133"/>
+          <circle id="riso-dots-r9c4" cx="-0.2625" cy="-0.0891" r="0.0145"/>
+          <circle id="riso-dots-r9c5" cx="-0.2042" cy="-0.0891" r="0.0156"/>
+          <circle id="riso-dots-r9c6" cx="-0.1458" cy="-0.0891" r="0.0167"/>
+          <circle id="riso-dots-r9c7" cx="-0.0875" cy="-0.0891" r="0.0177"/>
+          <circle id="riso-dots-r9c8" cx="-0.0292" cy="-0.0891" r="0.0186"/>
+          <circle id="riso-dots-r9c9" cx="0.0292" cy="-0.0891" r="0.0195"/>
+          <circle id="riso-dots-r9c10" cx="0.0875" cy="-0.0891" r="0.0203"/>
+          <circle id="riso-dots-r9c11" cx="0.1458" cy="-0.0891" r="0.0212"/>
+          <circle id="riso-dots-r9c12" cx="0.2042" cy="-0.0891" r="0.0219"/>
+          <circle id="riso-dots-r9c13" cx="0.2625" cy="-0.0891" r="0.0227"/>
+          <circle id="riso-dots-r9c14" cx="0.3208" cy="-0.0891" r="0.0234"/>
+          <circle id="riso-dots-r9c15" cx="0.3792" cy="-0.0891" r="0.0242"/>
+          <circle id="riso-dots-r9c16" cx="0.4375" cy="-0.0891" r="0.0242"/>
+          <circle id="riso-dots-r9c17" cx="0.4958" cy="-0.0891" r="0.0242"/>
+          <circle id="riso-dots-r10c0" cx="-0.4958" cy="-0.1484" r="0.0101"/>
+          <circle id="riso-dots-r10c1" cx="-0.4375" cy="-0.1484" r="0.0117"/>
+          <circle id="riso-dots-r10c2" cx="-0.3792" cy="-0.1484" r="0.013"/>
+          <circle id="riso-dots-r10c3" cx="-0.3208" cy="-0.1484" r="0.0143"/>
+          <circle id="riso-dots-r10c4" cx="-0.2625" cy="-0.1484" r="0.0154"/>
+          <circle id="riso-dots-r10c5" cx="-0.2042" cy="-0.1484" r="0.0165"/>
+          <circle id="riso-dots-r10c6" cx="-0.1458" cy="-0.1484" r="0.0175"/>
+          <circle id="riso-dots-r10c7" cx="-0.0875" cy="-0.1484" r="0.0184"/>
+          <circle id="riso-dots-r10c8" cx="-0.0292" cy="-0.1484" r="0.0193"/>
+          <circle id="riso-dots-r10c9" cx="0.0292" cy="-0.1484" r="0.0202"/>
+          <circle id="riso-dots-r10c10" cx="0.0875" cy="-0.1484" r="0.021"/>
+          <circle id="riso-dots-r10c11" cx="0.1458" cy="-0.1484" r="0.0218"/>
+          <circle id="riso-dots-r10c12" cx="0.2042" cy="-0.1484" r="0.0225"/>
+          <circle id="riso-dots-r10c13" cx="0.2625" cy="-0.1484" r="0.0233"/>
+          <circle id="riso-dots-r10c14" cx="0.3208" cy="-0.1484" r="0.024"/>
+          <circle id="riso-dots-r10c15" cx="0.3792" cy="-0.1484" r="0.0242"/>
+          <circle id="riso-dots-r10c16" cx="0.4375" cy="-0.1484" r="0.0242"/>
+          <circle id="riso-dots-r10c17" cx="0.4958" cy="-0.1484" r="0.0242"/>
+          <circle id="riso-dots-r11c0" cx="-0.4958" cy="-0.2078" r="0.0113"/>
+          <circle id="riso-dots-r11c1" cx="-0.4375" cy="-0.2078" r="0.0128"/>
+          <circle id="riso-dots-r11c2" cx="-0.3792" cy="-0.2078" r="0.014"/>
+          <circle id="riso-dots-r11c3" cx="-0.3208" cy="-0.2078" r="0.0152"/>
+          <circle id="riso-dots-r11c4" cx="-0.2625" cy="-0.2078" r="0.0163"/>
+          <circle id="riso-dots-r11c5" cx="-0.2042" cy="-0.2078" r="0.0173"/>
+          <circle id="riso-dots-r11c6" cx="-0.1458" cy="-0.2078" r="0.0182"/>
+          <circle id="riso-dots-r11c7" cx="-0.0875" cy="-0.2078" r="0.0191"/>
+          <circle id="riso-dots-r11c8" cx="-0.0292" cy="-0.2078" r="0.02"/>
+          <circle id="riso-dots-r11c9" cx="0.0292" cy="-0.2078" r="0.0208"/>
+          <circle id="riso-dots-r11c10" cx="0.0875" cy="-0.2078" r="0.0216"/>
+          <circle id="riso-dots-r11c11" cx="0.1458" cy="-0.2078" r="0.0224"/>
+          <circle id="riso-dots-r11c12" cx="0.2042" cy="-0.2078" r="0.0231"/>
+          <circle id="riso-dots-r11c13" cx="0.2625" cy="-0.2078" r="0.0239"/>
+          <circle id="riso-dots-r11c14" cx="0.3208" cy="-0.2078" r="0.0242"/>
+          <circle id="riso-dots-r11c15" cx="0.3792" cy="-0.2078" r="0.0242"/>
+          <circle id="riso-dots-r11c16" cx="0.4375" cy="-0.2078" r="0.0242"/>
+          <circle id="riso-dots-r11c17" cx="0.4958" cy="-0.2078" r="0.0242"/>
+          <circle id="riso-dots-r12c0" cx="-0.4958" cy="-0.2672" r="0.0125"/>
+          <circle id="riso-dots-r12c1" cx="-0.4375" cy="-0.2672" r="0.0138"/>
+          <circle id="riso-dots-r12c2" cx="-0.3792" cy="-0.2672" r="0.0149"/>
+          <circle id="riso-dots-r12c3" cx="-0.3208" cy="-0.2672" r="0.016"/>
+          <circle id="riso-dots-r12c4" cx="-0.2625" cy="-0.2672" r="0.0171"/>
+          <circle id="riso-dots-r12c5" cx="-0.2042" cy="-0.2672" r="0.018"/>
+          <circle id="riso-dots-r12c6" cx="-0.1458" cy="-0.2672" r="0.0189"/>
+          <circle id="riso-dots-r12c7" cx="-0.0875" cy="-0.2672" r="0.0198"/>
+          <circle id="riso-dots-r12c8" cx="-0.0292" cy="-0.2672" r="0.0206"/>
+          <circle id="riso-dots-r12c9" cx="0.0292" cy="-0.2672" r="0.0215"/>
+          <circle id="riso-dots-r12c10" cx="0.0875" cy="-0.2672" r="0.0222"/>
+          <circle id="riso-dots-r12c11" cx="0.1458" cy="-0.2672" r="0.023"/>
+          <circle id="riso-dots-r12c12" cx="0.2042" cy="-0.2672" r="0.0237"/>
+          <circle id="riso-dots-r12c13" cx="0.2625" cy="-0.2672" r="0.0242"/>
+          <circle id="riso-dots-r12c14" cx="0.3208" cy="-0.2672" r="0.0242"/>
+          <circle id="riso-dots-r12c15" cx="0.3792" cy="-0.2672" r="0.0242"/>
+          <circle id="riso-dots-r12c16" cx="0.4375" cy="-0.2672" r="0.0242"/>
+          <circle id="riso-dots-r12c17" cx="0.4958" cy="-0.2672" r="0.0242"/>
+          <circle id="riso-dots-r13c0" cx="-0.4958" cy="-0.3266" r="0.0135"/>
+          <circle id="riso-dots-r13c1" cx="-0.4375" cy="-0.3266" r="0.0147"/>
+          <circle id="riso-dots-r13c2" cx="-0.3792" cy="-0.3266" r="0.0158"/>
+          <circle id="riso-dots-r13c3" cx="-0.3208" cy="-0.3266" r="0.0168"/>
+          <circle id="riso-dots-r13c4" cx="-0.2625" cy="-0.3266" r="0.0178"/>
+          <circle id="riso-dots-r13c5" cx="-0.2042" cy="-0.3266" r="0.0187"/>
+          <circle id="riso-dots-r13c6" cx="-0.1458" cy="-0.3266" r="0.0196"/>
+          <circle id="riso-dots-r13c7" cx="-0.0875" cy="-0.3266" r="0.0205"/>
+          <circle id="riso-dots-r13c8" cx="-0.0292" cy="-0.3266" r="0.0213"/>
+          <circle id="riso-dots-r13c9" cx="0.0292" cy="-0.3266" r="0.0221"/>
+          <circle id="riso-dots-r13c10" cx="0.0875" cy="-0.3266" r="0.0228"/>
+          <circle id="riso-dots-r13c11" cx="0.1458" cy="-0.3266" r="0.0235"/>
+          <circle id="riso-dots-r13c12" cx="0.2042" cy="-0.3266" r="0.0242"/>
+          <circle id="riso-dots-r13c13" cx="0.2625" cy="-0.3266" r="0.0242"/>
+          <circle id="riso-dots-r13c14" cx="0.3208" cy="-0.3266" r="0.0242"/>
+          <circle id="riso-dots-r13c15" cx="0.3792" cy="-0.3266" r="0.0242"/>
+          <circle id="riso-dots-r13c16" cx="0.4375" cy="-0.3266" r="0.0242"/>
+          <circle id="riso-dots-r13c17" cx="0.4958" cy="-0.3266" r="0.0242"/>
+          <circle id="riso-dots-r14c0" cx="-0.4958" cy="-0.3859" r="0.0144"/>
+          <circle id="riso-dots-r14c1" cx="-0.4375" cy="-0.3859" r="0.0156"/>
+          <circle id="riso-dots-r14c2" cx="-0.3792" cy="-0.3859" r="0.0166"/>
+          <circle id="riso-dots-r14c3" cx="-0.3208" cy="-0.3859" r="0.0176"/>
+          <circle id="riso-dots-r14c4" cx="-0.2625" cy="-0.3859" r="0.0186"/>
+          <circle id="riso-dots-r14c5" cx="-0.2042" cy="-0.3859" r="0.0194"/>
+          <circle id="riso-dots-r14c6" cx="-0.1458" cy="-0.3859" r="0.0203"/>
+          <circle id="riso-dots-r14c7" cx="-0.0875" cy="-0.3859" r="0.0211"/>
+          <circle id="riso-dots-r14c8" cx="-0.0292" cy="-0.3859" r="0.0219"/>
+          <circle id="riso-dots-r14c9" cx="0.0292" cy="-0.3859" r="0.0227"/>
+          <circle id="riso-dots-r14c10" cx="0.0875" cy="-0.3859" r="0.0234"/>
+          <circle id="riso-dots-r14c11" cx="0.1458" cy="-0.3859" r="0.0241"/>
+          <circle id="riso-dots-r14c12" cx="0.2042" cy="-0.3859" r="0.0242"/>
+          <circle id="riso-dots-r14c13" cx="0.2625" cy="-0.3859" r="0.0242"/>
+          <circle id="riso-dots-r14c14" cx="0.3208" cy="-0.3859" r="0.0242"/>
+          <circle id="riso-dots-r14c15" cx="0.3792" cy="-0.3859" r="0.0242"/>
+          <circle id="riso-dots-r14c16" cx="0.4375" cy="-0.3859" r="0.0242"/>
+          <circle id="riso-dots-r14c17" cx="0.4958" cy="-0.3859" r="0.0242"/>
+          <circle id="riso-dots-r15c0" cx="-0.4958" cy="-0.4453" r="0.0153"/>
+          <circle id="riso-dots-r15c1" cx="-0.4375" cy="-0.4453" r="0.0164"/>
+          <circle id="riso-dots-r15c2" cx="-0.3792" cy="-0.4453" r="0.0174"/>
+          <circle id="riso-dots-r15c3" cx="-0.3208" cy="-0.4453" r="0.0184"/>
+          <circle id="riso-dots-r15c4" cx="-0.2625" cy="-0.4453" r="0.0193"/>
+          <circle id="riso-dots-r15c5" cx="-0.2042" cy="-0.4453" r="0.0201"/>
+          <circle id="riso-dots-r15c6" cx="-0.1458" cy="-0.4453" r="0.0209"/>
+          <circle id="riso-dots-r15c7" cx="-0.0875" cy="-0.4453" r="0.0217"/>
+          <circle id="riso-dots-r15c8" cx="-0.0292" cy="-0.4453" r="0.0225"/>
+          <circle id="riso-dots-r15c9" cx="0.0292" cy="-0.4453" r="0.0232"/>
+          <circle id="riso-dots-r15c10" cx="0.0875" cy="-0.4453" r="0.024"/>
+          <circle id="riso-dots-r15c11" cx="0.1458" cy="-0.4453" r="0.0242"/>
+          <circle id="riso-dots-r15c12" cx="0.2042" cy="-0.4453" r="0.0242"/>
+          <circle id="riso-dots-r15c13" cx="0.2625" cy="-0.4453" r="0.0242"/>
+          <circle id="riso-dots-r15c14" cx="0.3208" cy="-0.4453" r="0.0242"/>
+          <circle id="riso-dots-r15c15" cx="0.3792" cy="-0.4453" r="0.0242"/>
+          <circle id="riso-dots-r15c16" cx="0.4375" cy="-0.4453" r="0.0242"/>
+          <circle id="riso-dots-r15c17" cx="0.4958" cy="-0.4453" r="0.0242"/>
+        </g>
+      </g>
+    </g>
+    <path id="fruit-contour" d="M -0.51 0.29 C -0.26 0.55 0.3 0.53 0.56 0.2 C 0.48 -0.25 0.12 -0.59 -0.37 -0.48 C -0.62 -0.18 -0.66 0.05 -0.51 0.29 Z" fill="none" stroke="#25313a" stroke-width="0.028"/>
+    <path id="caption" d="M -0.676 -0.725 L -0.659 -0.725 L -0.659 -0.78 L -0.652 -0.78 L -0.652 -0.725 L -0.635 -0.725 L -0.635 -0.718 L -0.676 -0.718 L -0.676 -0.725 Z M -0.61 -0.718 L -0.603 -0.78 L -0.593 -0.78 L -0.587 -0.733 L -0.587 -0.728 L -0.586 -0.723 L -0.586 -0.728 L -0.585 -0.733 L -0.58 -0.78 L -0.57 -0.78 L -0.563 -0.718 L -0.569 -0.718 L -0.574 -0.764 L -0.575 -0.77 L -0.575 -0.774 L -0.576 -0.77 L -0.577 -0.764 L -0.582 -0.718 L -0.59 -0.718 L -0.597 -0.764 L -0.597 -0.77 L -0.598 -0.774 L -0.598 -0.77 L -0.598 -0.764 L -0.603 -0.718 L -0.61 -0.718 Z M -0.536 -0.762 L -0.534 -0.77 L -0.531 -0.776 L -0.525 -0.78 L -0.517 -0.781 L -0.51 -0.78 L -0.504 -0.776 L -0.501 -0.77 L -0.499 -0.762 L -0.499 -0.736 L -0.501 -0.728 L -0.504 -0.722 L -0.51 -0.718 L -0.517 -0.717 L -0.525 -0.718 L -0.531 -0.722 L -0.534 -0.728 L -0.536 -0.736 L -0.536 -0.762 Z M -0.528 -0.763 L -0.528 -0.735 L -0.527 -0.73 L -0.525 -0.727 L -0.522 -0.725 L -0.517 -0.724 L -0.513 -0.725 L -0.51 -0.727 L -0.508 -0.73 L -0.507 -0.735 L -0.507 -0.763 L -0.508 -0.768 L -0.51 -0.771 L -0.513 -0.773 L -0.517 -0.774 L -0.522 -0.773 L -0.525 -0.771 L -0.527 -0.768 L -0.528 -0.763 Z M -0.396 -0.78 L -0.363 -0.78 L -0.363 -0.773 L -0.376 -0.773 L -0.376 -0.725 L -0.363 -0.725 L -0.363 -0.718 L -0.396 -0.718 L -0.396 -0.725 L -0.383 -0.725 L -0.383 -0.773 L -0.396 -0.773 L -0.396 -0.78 Z M -0.328 -0.78 L -0.321 -0.78 L -0.321 -0.745 L -0.321 -0.739 L -0.321 -0.732 L -0.322 -0.727 L -0.303 -0.78 L -0.293 -0.78 L -0.293 -0.718 L -0.3 -0.718 L -0.3 -0.753 L -0.3 -0.759 L -0.3 -0.766 L -0.299 -0.771 L -0.318 -0.718 L -0.328 -0.718 L -0.328 -0.78 Z M -0.259 -0.78 L -0.252 -0.78 L -0.252 -0.751 L -0.243 -0.751 L -0.228 -0.78 L -0.219 -0.78 L -0.236 -0.748 L -0.22 -0.718 L -0.229 -0.718 L -0.242 -0.745 L -0.252 -0.745 L -0.252 -0.718 L -0.259 -0.718 L -0.259 -0.78 Z M -0.192 -0.763 L -0.191 -0.77 L -0.187 -0.776 L -0.18 -0.78 L -0.172 -0.781 L -0.164 -0.78 L -0.158 -0.776 L -0.154 -0.77 L -0.153 -0.763 L -0.154 -0.757 L -0.157 -0.752 L -0.161 -0.748 L -0.166 -0.745 L -0.176 -0.743 L -0.181 -0.739 L -0.183 -0.734 L -0.182 -0.73 L -0.18 -0.727 L -0.177 -0.725 L -0.173 -0.724 L -0.169 -0.725 L -0.165 -0.727 L -0.163 -0.73 L -0.162 -0.734 L -0.155 -0.734 L -0.157 -0.725 L -0.163 -0.719 L -0.173 -0.717 L -0.182 -0.719 L -0.188 -0.725 L -0.19 -0.734 L -0.19 -0.739 L -0.187 -0.744 L -0.183 -0.748 L -0.178 -0.75 L -0.168 -0.753 L -0.163 -0.756 L -0.161 -0.763 L -0.161 -0.767 L -0.164 -0.771 L -0.167 -0.773 L -0.172 -0.774 L -0.177 -0.773 L -0.181 -0.771 L -0.183 -0.768 L -0.184 -0.763 L -0.192 -0.763 Z M -0.054 -0.789 L -0.046 -0.789 L -0.015 -0.709 L -0.023 -0.709 L -0.054 -0.789 Z M 0.085 -0.762 L 0.087 -0.77 L 0.09 -0.776 L 0.096 -0.78 L 0.104 -0.781 L 0.111 -0.78 L 0.117 -0.776 L 0.12 -0.77 L 0.122 -0.762 L 0.122 -0.736 L 0.12 -0.728 L 0.117 -0.722 L 0.111 -0.718 L 0.104 -0.717 L 0.096 -0.718 L 0.09 -0.722 L 0.087 -0.728 L 0.085 -0.736 L 0.085 -0.762 Z M 0.093 -0.763 L 0.093 -0.735 L 0.094 -0.73 L 0.096 -0.727 L 0.099 -0.725 L 0.104 -0.724 L 0.108 -0.725 L 0.111 -0.727 L 0.113 -0.73 L 0.114 -0.735 L 0.114 -0.763 L 0.113 -0.768 L 0.111 -0.771 L 0.108 -0.773 L 0.104 -0.774 L 0.099 -0.773 L 0.096 -0.771 L 0.094 -0.768 L 0.093 -0.763 Z M 0.155 -0.78 L 0.162 -0.78 L 0.162 -0.745 L 0.162 -0.739 L 0.162 -0.732 L 0.161 -0.727 L 0.18 -0.78 L 0.19 -0.78 L 0.19 -0.718 L 0.183 -0.718 L 0.183 -0.753 L 0.183 -0.759 L 0.183 -0.766 L 0.184 -0.771 L 0.165 -0.718 L 0.155 -0.718 L 0.155 -0.78 Z M 0.225 -0.78 L 0.26 -0.78 L 0.26 -0.773 L 0.232 -0.773 L 0.232 -0.751 L 0.257 -0.751 L 0.257 -0.744 L 0.232 -0.744 L 0.232 -0.725 L 0.26 -0.725 L 0.26 -0.718 L 0.225 -0.718 L 0.225 -0.78 Z M 0.362 -0.78 L 0.37 -0.78 L 0.37 -0.752 L 0.396 -0.752 L 0.396 -0.745 L 0.37 -0.745 L 0.37 -0.725 L 0.399 -0.725 L 0.399 -0.718 L 0.362 -0.718 L 0.362 -0.78 Z M 0.431 -0.78 L 0.438 -0.78 L 0.438 -0.754 L 0.449 -0.754 L 0.461 -0.78 L 0.469 -0.78 L 0.457 -0.753 L 0.461 -0.75 L 0.465 -0.747 L 0.468 -0.742 L 0.468 -0.736 L 0.466 -0.726 L 0.46 -0.72 L 0.45 -0.718 L 0.431 -0.718 L 0.431 -0.78 Z M 0.438 -0.747 L 0.438 -0.725 L 0.45 -0.725 L 0.454 -0.726 L 0.458 -0.728 L 0.46 -0.731 L 0.461 -0.736 L 0.46 -0.74 L 0.458 -0.744 L 0.454 -0.746 L 0.45 -0.747 L 0.438 -0.747 Z M 0.5 -0.763 L 0.501 -0.77 L 0.504 -0.776 L 0.51 -0.78 L 0.518 -0.781 L 0.525 -0.78 L 0.531 -0.776 L 0.534 -0.77 L 0.535 -0.763 L 0.535 -0.718 L 0.528 -0.718 L 0.528 -0.763 L 0.527 -0.768 L 0.525 -0.771 L 0.522 -0.773 L 0.518 -0.774 L 0.513 -0.773 L 0.51 -0.771 L 0.508 -0.768 L 0.507 -0.763 L 0.507 -0.718 L 0.5 -0.718 L 0.5 -0.763 Z M 0.57 -0.78 L 0.603 -0.78 L 0.603 -0.773 L 0.59 -0.773 L 0.59 -0.725 L 0.603 -0.725 L 0.603 -0.718 L 0.57 -0.718 L 0.57 -0.725 L 0.583 -0.725 L 0.583 -0.773 L 0.57 -0.773 L 0.57 -0.78 Z M 0.635 -0.725 L 0.652 -0.725 L 0.652 -0.78 L 0.659 -0.78 L 0.659 -0.725 L 0.676 -0.725 L 0.676 -0.718 L 0.635 -0.718 L 0.635 -0.725 Z" fill="#25313a" fill-rule="evenodd"/>
+  </g>
+</svg>

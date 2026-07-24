@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-dabb32241157cecdc039e4750dc5ce9e",
+  "primarySubject": "A rounded retro television or computer terminal with a glowing screen, pedestal-like lower shell, and a single upright antenna",
+  "secondarySubjects": [
+    "Three floating information cards",
+    "A curved cable or route with three colored waypoint pins",
+    "Translucent bubbles",
+    "Colored stars and sparkles",
+    "A detached circular control and triangular pointer above the terminal",
+    "A tall mint-colored decorative spike at right"
+  ],
+  "action": "The central terminal displays an ambiguous white figure-like glyph while the surrounding cards and waypoint cable present associated information",
+  "relationships": [
+    {
+      "from": "upright antenna",
+      "to": "central terminal",
+      "type": "mounted-on",
+      "confidence": 0.94,
+      "evidence": "The dark vertical stem meets the top center of the terminal housing."
+    },
+    {
+      "from": "glowing screen",
+      "to": "central terminal",
+      "type": "contained-by",
+      "confidence": 0.98,
+      "evidence": "The mint screen is visibly inset inside the central grey housing."
+    },
+    {
+      "from": "curved cable or route",
+      "to": "central terminal",
+      "type": "connected-to",
+      "confidence": 0.84,
+      "evidence": "A mint-and-grey line begins at the terminal's lower-left edge and curves downward across the scene."
+    },
+    {
+      "from": "three waypoint pins",
+      "to": "curved cable or route",
+      "type": "placed-along",
+      "confidence": 0.97,
+      "evidence": "Pink, green, and yellow circular pins are centered at successive positions on the same curved line."
+    },
+    {
+      "from": "three information cards",
+      "to": "central terminal",
+      "type": "surround",
+      "confidence": 0.81,
+      "evidence": "One card sits above-left and two sit below-left and below-right, leaving the terminal as the central focal object."
+    },
+    {
+      "from": "colored node diagram",
+      "to": "lower-right information card",
+      "type": "contained-by",
+      "confidence": 0.96,
+      "evidence": "Three colored circles joined by two grey segments are clearly drawn inside the lower-right panel."
+    },
+    {
+      "from": "bubbles and stars",
+      "to": "central cluster",
+      "type": "frame",
+      "confidence": 0.9,
+      "evidence": "The translucent circles and small stars occupy the open background around the terminal and cards."
+    }
+  ],
+  "focalPoint": "The bright mint screen at the center of the large grey terminal",
+  "silhouetteCoherence": 4,
+  "sceneCoherence": 3,
+  "recognizabilityConfidence": 0.69,
+  "visibleDefects": [
+    "The white glyph inside the screen is too abstract to identify confidently; it could be a reclining person, a running figure, or unrelated strokes.",
+    "The small circular control and triangular pointer above the terminal appear detached from both each other and the main device.",
+    "The tall mint spike at right has no clear object identity or connection to the surrounding interface.",
+    "Radial grey banding across the terminal shell and lower pedestal makes the surfaces look mechanically faceted rather than smoothly constructed.",
+    "The floating cards communicate generic interface panels, but their specific roles are unreadable, especially at thumbnail size.",
+    "The cable reads clearly as a route between pins, but its connection to the terminal becomes subtle at thumbnail size."
+  ],
+  "oneSentenceReading": "A retro screen terminal sits at the center of a playful floating interface, surrounded by data cards, bubbles, stars, and a curved three-stop route."
+}

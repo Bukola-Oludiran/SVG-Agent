@@ -1,0 +1,44 @@
+{
+  "protocolSha256": "53154692f18f3890afee63e50b1a2fb91d6062fe031395d32160b0d580453517",
+  "releaseCount": 0,
+  "tasks": [
+    {
+      "taskId": "skillopt-blueprint",
+      "split": "test",
+      "visibility": "sealed",
+      "familyId": "technical-information",
+      "registerId": "blueprint",
+      "compositionObjectiveId": "technical-leader-measurement",
+      "difficultyClass": "anchor",
+      "controlRole": "structural-control",
+      "rootLineageId": "7cf95071a763a0a3223f2602470ba3707d6224741d31ae489960fa90e166b1ef",
+      "familyCellKey": "seed-courier-field-station-v1::technical-information::blueprint::technical-leader-measurement",
+      "briefSha256": "b0fde3000c324318f6d2537379f57dbe9a3f33bc38d8c4e2480ec8f5c8246945",
+      "compositionSha256": "73793a8df8cc97e335be03aec32eb250ab06c6e4c377a25117ab71706c1a3f7e",
+      "artStyleSha256": "f5742aba9bf84748cfbc8f1598db77c90b779df37cdea87bae5cd48947ab85da",
+      "designXmlSha256": "33faa4fd8c98d5a9787c0099b3cea3e83efd157a2b035bbe139a20e7170bee2c",
+      "irSha256": "f98bfb13ad9078bd1b3378ea19dad6157386a7775755c3f4d09834e81b362d01",
+      "svgSha256": "ee787c95836c6e9a04a2a8b6d7f51943fa0f292859535c382e3be81721fb1116",
+      "externalAssetSha256s": []
+    },
+    {
+      "taskId": "skillopt-baroque-drama",
+      "split": "test",
+      "visibility": "sealed",
+      "familyId": "historical-ornament",
+      "registerId": "baroque-drama",
+      "compositionObjectiveId": "ornament-subordinate-emblem",
+      "difficultyClass": "challenge",
+      "controlRole": "none",
+      "rootLineageId": "e6bc8cef50085c3ae9f27682ef8d59962bfb5e3e8b13bb1321b2fefccc3606ce",
+      "familyCellKey": "seed-courier-field-station-v1::historical-ornament::baroque-drama::ornament-subordinate-emblem",
+      "briefSha256": "8a5ce50cf5511703abfe5874ece6b58e60abad44ebcb9ffd63d1aa0d075da4e5",
+      "compositionSha256": "b50d5bb0f07c5cb47f65f94e8eeda89be4b69674f68105053868269d5b565fab",
+      "artStyleSha256": "cef2d2a1fc18a15ca8264cd49e8826ebd586f5ad5b8a527485f54c489fc5de30",
+      "designXmlSha256": "809e8dd033df44b97183ec44df96f246e5bc8b021f1eeb954776940a7c928bce",
+      "irSha256": "a990c7f2e18afa026e8e62386039f494b9997c7741267ac4418d5e975cb9c5e3",
+      "svgSha256": "9b6735c66cd1dc618d7f845886f9036d2a716d3dffe4d674f38a0350e07ec91d",
+      "externalAssetSha256s": []
+    }
+  ]
+}

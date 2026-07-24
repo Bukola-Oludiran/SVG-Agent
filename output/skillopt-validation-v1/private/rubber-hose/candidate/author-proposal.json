@@ -1,0 +1,427 @@
+{
+  "schemaVersion": 1,
+  "jobId": "validation-rubber-hose-candidate",
+  "iteration": 1,
+  "candidateSkillSha256": "6a7133ea2af417cd411dce339c30741ad89f5792758d6b000d5c82bb0ca898e9",
+  "planSha256": "e19ed3f03eddda41d124468aaef4020342413b1a2459062f8423ac591a87e4b1",
+  "baseDocumentSha256": "a63e43ce7aa93e56372edc0d90625f4dc5ab847687e86566a597d4a11b46a137",
+  "rationale": "Preserve the existing staged rubber-hose character while making the three story junctions unambiguous. Rebuild the vane as a single mast-to-hub-to-arrow assembly with no floating control shapes. Add one long gloved pointing finger that continues the Courier's free-hand gesture toward that mast. Add three foreground glove fingers over the pod rim so the carry relationship is proven by occlusion rather than proximity. Finally add paired station feet and a shared contact bar so the compact instrument visibly rests on the same stage as the Courier. These are four bounded semantic repairs; all committed IDs, palette, elastic pose, pie-cut face, and sparse vaudeville staging remain intact.",
+  "operations": [
+    {
+      "op": "replace",
+      "id": "weather-vane",
+      "shape": {
+        "id": "weather-vane",
+        "transform": {
+          "translate": {
+            "x": 0.02,
+            "y": 0.02
+          },
+          "scale": 0.88
+        },
+        "kind": "group",
+        "children": [
+          {
+            "kind": "line",
+            "a": {
+              "x": 0.42,
+              "y": 0.14
+            },
+            "b": {
+              "x": 0.42,
+              "y": 0.34
+            },
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "metal"
+              },
+              "strokeWidth": 0.045,
+              "strokeLinecap": "round"
+            }
+          },
+          {
+            "kind": "line",
+            "a": {
+              "x": 0.42,
+              "y": 0.14
+            },
+            "b": {
+              "x": 0.42,
+              "y": 0.34
+            },
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.014,
+              "strokeLinecap": "round"
+            }
+          },
+          {
+            "kind": "line",
+            "a": {
+              "x": 0.17,
+              "y": 0.34
+            },
+            "b": {
+              "x": 0.72,
+              "y": 0.34
+            },
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.026,
+              "strokeLinecap": "round"
+            }
+          },
+          {
+            "kind": "polygon",
+            "points": [
+              {
+                "x": 0.72,
+                "y": 0.34
+              },
+              {
+                "x": 0.59,
+                "y": 0.43
+              },
+              {
+                "x": 0.61,
+                "y": 0.34
+              },
+              {
+                "x": 0.59,
+                "y": 0.25
+              }
+            ],
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "vane"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.012,
+              "strokeLinejoin": "round"
+            }
+          },
+          {
+            "kind": "path",
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "vane"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.012,
+              "strokeLinejoin": "round"
+            },
+            "commands": [
+              {
+                "op": "M",
+                "to": {
+                  "x": 0.17,
+                  "y": 0.34
+                }
+              },
+              {
+                "op": "L",
+                "to": {
+                  "x": 0.28,
+                  "y": 0.43
+                }
+              },
+              {
+                "op": "L",
+                "to": {
+                  "x": 0.28,
+                  "y": 0.25
+                }
+              },
+              {
+                "op": "Z"
+              }
+            ]
+          },
+          {
+            "kind": "circle",
+            "center": {
+              "x": 0.42,
+              "y": 0.34
+            },
+            "r": 0.035,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "accent"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.012
+            }
+          },
+          {
+            "kind": "path",
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.012,
+              "strokeLinecap": "round"
+            },
+            "commands": [
+              {
+                "op": "M",
+                "to": {
+                  "x": 0.15,
+                  "y": 0.53
+                }
+              },
+              {
+                "op": "C",
+                "c1": {
+                  "x": 0.27,
+                  "y": 0.58
+                },
+                "c2": {
+                  "x": 0.36,
+                  "y": 0.57
+                },
+                "to": {
+                  "x": 0.46,
+                  "y": 0.53
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "insert",
+      "parentId": "seed-courier",
+      "shape": {
+        "kind": "path",
+        "paint": {
+          "fill": {
+            "kind": "ref",
+            "ref": "glove"
+          },
+          "stroke": {
+            "kind": "ref",
+            "ref": "ink"
+          },
+          "strokeWidth": 0.012,
+          "strokeLinejoin": "round"
+        },
+        "commands": [
+          {
+            "op": "M",
+            "to": {
+              "x": 0.37,
+              "y": 0.12
+            }
+          },
+          {
+            "op": "C",
+            "c1": {
+              "x": 0.39,
+              "y": 0.16
+            },
+            "c2": {
+              "x": 0.4,
+              "y": 0.2
+            },
+            "to": {
+              "x": 0.4,
+              "y": 0.24
+            }
+          },
+          {
+            "op": "C",
+            "c1": {
+              "x": 0.4,
+              "y": 0.28
+            },
+            "c2": {
+              "x": 0.45,
+              "y": 0.28
+            },
+            "to": {
+              "x": 0.45,
+              "y": 0.23
+            }
+          },
+          {
+            "op": "C",
+            "c1": {
+              "x": 0.45,
+              "y": 0.18
+            },
+            "c2": {
+              "x": 0.43,
+              "y": 0.13
+            },
+            "to": {
+              "x": 0.41,
+              "y": 0.09
+            }
+          },
+          {
+            "op": "Z"
+          }
+        ]
+      }
+    },
+    {
+      "op": "insert",
+      "parentId": "seed-pod",
+      "shape": {
+        "kind": "group",
+        "children": [
+          {
+            "kind": "ellipse",
+            "center": {
+              "x": -0.44,
+              "y": -0.19
+            },
+            "rx": 0.052,
+            "ry": 0.024,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "glove"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.01
+            }
+          },
+          {
+            "kind": "ellipse",
+            "center": {
+              "x": -0.43,
+              "y": -0.23
+            },
+            "rx": 0.05,
+            "ry": 0.023,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "glove"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.01
+            }
+          },
+          {
+            "kind": "ellipse",
+            "center": {
+              "x": -0.4,
+              "y": -0.27
+            },
+            "rx": 0.044,
+            "ry": 0.022,
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "glove"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.01
+            }
+          }
+        ]
+      }
+    },
+    {
+      "op": "insert",
+      "parentId": "field-station",
+      "shape": {
+        "kind": "group",
+        "children": [
+          {
+            "kind": "line",
+            "a": {
+              "x": 0.35,
+              "y": -0.46
+            },
+            "b": {
+              "x": 0.35,
+              "y": -0.53
+            },
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.025,
+              "strokeLinecap": "round"
+            }
+          },
+          {
+            "kind": "line",
+            "a": {
+              "x": 0.49,
+              "y": -0.46
+            },
+            "b": {
+              "x": 0.49,
+              "y": -0.53
+            },
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.025,
+              "strokeLinecap": "round"
+            }
+          },
+          {
+            "kind": "line",
+            "a": {
+              "x": 0.31,
+              "y": -0.53
+            },
+            "b": {
+              "x": 0.53,
+              "y": -0.53
+            },
+            "paint": {
+              "stroke": {
+                "kind": "ref",
+                "ref": "ink"
+              },
+              "strokeWidth": 0.025,
+              "strokeLinecap": "round"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

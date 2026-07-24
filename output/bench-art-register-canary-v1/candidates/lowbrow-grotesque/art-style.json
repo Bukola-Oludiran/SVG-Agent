@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "familyId": "character-cartoon",
+  "registerId": "lowbrow-grotesque",
+  "registerVersion": "1.0.0",
+  "selectionSource": "register",
+  "axes": {
+    "representation": "stylized",
+    "depth": "layered",
+    "materiality": "tactile",
+    "detail": "hero",
+    "lighting": "dramatic",
+    "texture": "grain"
+  },
+  "shortlist": [
+    {
+      "familyId": "character-cartoon",
+      "registerId": "lowbrow-grotesque",
+      "score": 17.5,
+      "evidence": [
+        "family-intent",
+        "register-intent",
+        "role:character"
+      ]
+    },
+    {
+      "familyId": "character-cartoon",
+      "registerId": "kawaii-mascot",
+      "score": 5.5,
+      "evidence": [
+        "family-intent",
+        "role:character"
+      ]
+    }
+  ]
+}

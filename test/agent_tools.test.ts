@@ -51,6 +51,14 @@ const byName = (store: DesignStore, vision: boolean) => {
     return t
   }
 }
+const byOptions = (store: DesignStore, options: Parameters<typeof makeTools>[1]) => {
+  const m = new Map(makeTools(store, options).map((t) => [t.name, t]))
+  return (n: string): ToolDefinition => {
+    const t = m.get(n)
+    if (!t) throw new Error(`no tool ${n}`)
+    return t
+  }
+}
 const textOf = (content: { type: string; text?: string }[]): string =>
   content.filter((c) => c.type === 'text').map((c) => c.text ?? '').join('\n')
 
@@ -95,6 +103,28 @@ describe('agent tools (offline, no LLM)', () => {
     expect(r.content.every((c) => c.type === 'text')).toBe(true)
     expect(textOf(r.content)).toContain('<svg')
   })
+
+  it('enforces explicit author/render caps without discarding the current document', async () => {
+    const store = new DesignStore()
+    const tools = new Map(makeTools(store, {
+      vision: false,
+      maxAuthorOperations: 2,
+      maxRenders: 1,
+    }).map((tool) => [tool.name, tool]))
+    const author = tools.get('author_design')!
+    const render = tools.get('render')!
+
+    await call(author, '1', { xml: XML })
+    const second = await call(author, '2', { xml: XML })
+    expect(textOf(second.content)).toContain('budget is now exhausted')
+    await expect(call(author, '3', { xml: XML })).rejects.toThrow(/budget is exhausted/)
+
+    await call(render, '4', {})
+    await expect(call(render, '5', {})).rejects.toThrow(/budget is exhausted/)
+    expect(store.current?.size).toBe(256)
+    expect(store.authored).toBe(2)
+    expect(store.rendered).toBe(1)
+  })
 })
 
 // ── Slice 4 — illustration ("Picasso") mode ───────────────────────────────────
@@ -102,15 +132,36 @@ describe('agent tools (offline, no LLM)', () => {
 const ILLUSTRATION_XML = `<Document size="128" background="#1a1c22" lightAngle="90" lightIntensity="1" lightElevation="55">
   <Palette><Color name="deck" hex="#2b6fb0" /></Palette>
   <Root>
-    <Rect center="0 0" width="1.2" height="1.2" rx="0.1" fill="deck" material="matte-plastic" elevation="0.04" />
+    <Group id="station"><Rect center="0 0" width="1.2" height="1.2" rx="0.1" fill="deck" material="matte-plastic" elevation="0.04" /></Group>
+    <Group id="vane"><Line a="0 0.2" b="0 0.8" stroke="deck" strokeWidth="0.05" /></Group>
   </Root>
 </Document>`
+
+const COMPOSITION = {
+  schemaVersion: 1,
+  registerId: 'test-register',
+  concept: 'A field station supports one readable directional vane.',
+  focalElementId: 'station',
+  action: 'The station measures wind direction.',
+  viewpoint: 'front',
+  readingPath: ['station', 'vane'],
+  negativeSpace: 'Open field around the vane preserves its silhouette.',
+  signatureMove: 'A single axial instrument joins the body to the wind indicator.',
+  elements: [
+    { id: 'station', label: 'Station', role: 'focal', layer: 'middle', purpose: 'Primary measuring instrument.' },
+    { id: 'vane', label: 'Vane', role: 'supporting', layer: 'foreground', purpose: 'Shows the measured wind direction.' },
+  ],
+  relationships: [
+    { id: 'vane-junction', from: 'vane', to: 'station', type: 'attached-to', description: 'The vane visibly mounts to the station.' },
+  ],
+}
 
 describe('illustration mode (Slice 4)', () => {
   it('illustration MoonXML round-trips through author_design → compileToSvg with no warnings and a non-flat raster', async () => {
     const store = new DesignStore()
-    const tool = byName(store, true)
+    const tool = byOptions(store, { vision: true, mode: 'illustration' })
 
+    await call(tool('commit_composition'), '0', COMPOSITION)
     const a = await call(tool('author_design'), '1', { xml: ILLUSTRATION_XML })
     expect(textOf(a.content)).toContain('Design accepted')
     expect(store.current?.globalLight?.angleDeg).toBe(90)
@@ -120,6 +171,51 @@ describe('illustration mode (Slice 4)', () => {
     expect(warnings).toEqual([])
     // A derived material gradient/bevel ⇒ more than one color band over the host.
     expect(distinctColors(svg, 64)).toBeGreaterThan(1)
+  })
+
+  it('gates illustration authoring/finalization and invalidates approval after a focused patch', async () => {
+    const store = new DesignStore()
+    const tool = byOptions(store, { vision: false, mode: 'illustration' })
+
+    await expect(call(tool('author_design'), '0', { xml: ILLUSTRATION_XML })).rejects.toThrow(/commit_composition/)
+    await call(tool('commit_composition'), '1', COMPOSITION)
+    await call(tool('author_design'), '2', { xml: ILLUSTRATION_XML })
+    await call(tool('render'), '3', {})
+    await expect(call(tool('finalize'), '4', {})).rejects.toThrow(/inspect_composition/)
+
+    const judgment = {
+      conceptReads: true,
+      focalClear: true,
+      relationshipChecks: [{ id: 'vane-junction', visible: true, note: 'The vane stem meets the station body.' }],
+      extraneousElementIds: [],
+      notes: 'The instrument reads as one assembly.',
+    }
+    const inspected = await call(tool('inspect_composition'), '5', judgment)
+    expect(textOf(inspected.content)).toContain('COMPOSITION APPROVED')
+
+    await call(tool('patch_design'), '6', {
+      operations: [{ op: 'setTransform', id: 'vane', transform: { translate: { x: 0.05, y: 0 } } }],
+    })
+    await expect(call(tool('finalize'), '7', {})).rejects.toThrow(/Render the current revision/)
+    await call(tool('render'), '8', {})
+    await call(tool('inspect_composition'), '9', judgment)
+    await call(tool('finalize'), '10', {})
+    expect(store.finalized).toBe(true)
+    expect(store.authored).toBe(2)
+    expect(store.compositionInspections).toBe(2)
+  })
+
+  it('requires explicit inspection before mutating any rendered illustration revision', async () => {
+    const store = new DesignStore()
+    const tool = byOptions(store, { vision: false, mode: 'illustration' })
+    await call(tool('commit_composition'), '1', COMPOSITION)
+    await call(tool('author_design'), '2', { xml: ILLUSTRATION_XML })
+    await call(tool('render'), '3', {})
+
+    await expect(call(tool('patch_design'), '4', {
+      operations: [{ op: 'setTransform', id: 'vane', transform: { translate: { x: 0.05, y: 0 } } }],
+    })).rejects.toThrow(/inspect_composition before patching/)
+    await expect(call(tool('author_design'), '5', { xml: ILLUSTRATION_XML })).rejects.toThrow(/inspect_composition before replacing/)
   })
 
   it('makeResourceLoader(illustration) builds a loader whose system prompt is the Picasso prompt', async () => {

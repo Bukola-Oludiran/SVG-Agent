@@ -1,0 +1,3450 @@
+{
+  "size": 512,
+  "background": {
+    "kind": "hex",
+    "value": "#0a0618"
+  },
+  "palette": {
+    "void": {
+      "kind": "hex",
+      "value": "#0a0618"
+    },
+    "deep": {
+      "kind": "hex",
+      "value": "#1a0a2e"
+    },
+    "purple": {
+      "kind": "hex",
+      "value": "#4a1c6b"
+    },
+    "magenta": {
+      "kind": "hex",
+      "value": "#ff2e97"
+    },
+    "pink": {
+      "kind": "hex",
+      "value": "#ff71ce"
+    },
+    "cyan": {
+      "kind": "hex",
+      "value": "#01cdfe"
+    },
+    "mint": {
+      "kind": "hex",
+      "value": "#05ffa1"
+    },
+    "peach": {
+      "kind": "hex",
+      "value": "#ffb86c"
+    },
+    "cream": {
+      "kind": "hex",
+      "value": "#f8e9a1"
+    },
+    "chrome": {
+      "kind": "hex",
+      "value": "#c0c0c0"
+    },
+    "chromeDark": {
+      "kind": "hex",
+      "value": "#7a7a7a"
+    },
+    "chromeFace": {
+      "kind": "hex",
+      "value": "#d4d0c8"
+    },
+    "titleBlue": {
+      "kind": "hex",
+      "value": "#000080"
+    },
+    "white": {
+      "kind": "hex",
+      "value": "#ffffff"
+    },
+    "black": {
+      "kind": "hex",
+      "value": "#000000"
+    },
+    "wire": {
+      "kind": "hex",
+      "value": "#b967ff"
+    },
+    "terminal": {
+      "kind": "hex",
+      "value": "#0c1020"
+    },
+    "device": {
+      "kind": "hex",
+      "value": "#2a2832"
+    },
+    "deviceHi": {
+      "kind": "hex",
+      "value": "#4a4658"
+    }
+  },
+  "defs": [
+    {
+      "kind": "linearGradient",
+      "id": "skyGrad",
+      "from": {
+        "x": 0.5,
+        "y": 0
+      },
+      "to": {
+        "x": 0.5,
+        "y": 1
+      },
+      "stops": [
+        {
+          "offset": 0,
+          "color": {
+            "kind": "hex",
+            "value": "#120428"
+          }
+        },
+        {
+          "offset": 0.4,
+          "color": {
+            "kind": "hex",
+            "value": "#3d1570"
+          }
+        },
+        {
+          "offset": 0.65,
+          "color": {
+            "kind": "hex",
+            "value": "#c44569"
+          }
+        },
+        {
+          "offset": 1,
+          "color": {
+            "kind": "hex",
+            "value": "#ff6b35"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "linearGradient",
+      "id": "titleBar",
+      "from": {
+        "x": 0,
+        "y": 0.5
+      },
+      "to": {
+        "x": 1,
+        "y": 0.5
+      },
+      "stops": [
+        {
+          "offset": 0,
+          "color": {
+            "kind": "hex",
+            "value": "#000080"
+          }
+        },
+        {
+          "offset": 1,
+          "color": {
+            "kind": "hex",
+            "value": "#1084d0"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "linearGradient",
+      "id": "screenGlow",
+      "from": {
+        "x": 0.5,
+        "y": 0
+      },
+      "to": {
+        "x": 0.5,
+        "y": 1
+      },
+      "stops": [
+        {
+          "offset": 0,
+          "color": {
+            "kind": "hex",
+            "value": "#0a4a58"
+          }
+        },
+        {
+          "offset": 0.4,
+          "color": {
+            "kind": "hex",
+            "value": "#01cdfe"
+          }
+        },
+        {
+          "offset": 1,
+          "color": {
+            "kind": "hex",
+            "value": "#053540"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "linearGradient",
+      "id": "podGrad",
+      "from": {
+        "x": 0.25,
+        "y": 0.15
+      },
+      "to": {
+        "x": 0.75,
+        "y": 0.9
+      },
+      "stops": [
+        {
+          "offset": 0,
+          "color": {
+            "kind": "hex",
+            "value": "#05ffa1"
+          }
+        },
+        {
+          "offset": 0.45,
+          "color": {
+            "kind": "hex",
+            "value": "#01cdfe"
+          }
+        },
+        {
+          "offset": 1,
+          "color": {
+            "kind": "hex",
+            "value": "#b967ff"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "linearGradient",
+      "id": "vaneGrad",
+      "from": {
+        "x": 0,
+        "y": 0.5
+      },
+      "to": {
+        "x": 1,
+        "y": 0.5
+      },
+      "stops": [
+        {
+          "offset": 0,
+          "color": {
+            "kind": "hex",
+            "value": "#ff71ce"
+          }
+        },
+        {
+          "offset": 0.5,
+          "color": {
+            "kind": "hex",
+            "value": "#ff2e97"
+          }
+        },
+        {
+          "offset": 1,
+          "color": {
+            "kind": "hex",
+            "value": "#b967ff"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "linearGradient",
+      "id": "deviceBody",
+      "from": {
+        "x": 0.2,
+        "y": 0
+      },
+      "to": {
+        "x": 0.8,
+        "y": 1
+      },
+      "stops": [
+        {
+          "offset": 0,
+          "color": {
+            "kind": "hex",
+            "value": "#4a4658"
+          }
+        },
+        {
+          "offset": 0.5,
+          "color": {
+            "kind": "hex",
+            "value": "#2a2832"
+          }
+        },
+        {
+          "offset": 1,
+          "color": {
+            "kind": "hex",
+            "value": "#1a1820"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "gaussianBlur",
+      "id": "softGhost",
+      "blur": 0.012
+    },
+    {
+      "kind": "chromaticAberration",
+      "id": "ca",
+      "dx": 0.01,
+      "dy": 0
+    }
+  ],
+  "rasterAssets": [],
+  "root": {
+    "kind": "group",
+    "children": [
+      {
+        "id": "landscape",
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "url",
+                "id": "skyGrad"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0,
+              "y": 0
+            },
+            "width": 2.2,
+            "height": 2.2
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "hex",
+                "value": "#ff8c42"
+              },
+              "opacity": 0.95
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.05,
+              "y": -0.08
+            },
+            "r": 0.32
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "hex",
+                "value": "#ffd27a"
+              },
+              "opacity": 0.7
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.05,
+              "y": -0.08
+            },
+            "r": 0.24
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "hex",
+                "value": "#fff0c0"
+              },
+              "opacity": 0.5
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.05,
+              "y": -0.08
+            },
+            "r": 0.14
+          },
+          {
+            "id": "sun-bands",
+            "paint": {
+              "opacity": 0.55
+            },
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "void"
+                  }
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0.05,
+                  "y": -0.02
+                },
+                "width": 0.7,
+                "height": 0.025
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "void"
+                  }
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0.05,
+                  "y": -0.1
+                },
+                "width": 0.7,
+                "height": 0.02
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "void"
+                  }
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0.05,
+                  "y": -0.17
+                },
+                "width": 0.65,
+                "height": 0.018
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "void"
+                  }
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0.05,
+                  "y": 0.05
+                },
+                "width": 0.6,
+                "height": 0.015
+              }
+            ]
+          },
+          {
+            "id": "grid-plane",
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "hex",
+                    "value": "#12082a"
+                  },
+                  "opacity": 0.75
+                },
+                "kind": "polygon",
+                "points": [
+                  {
+                    "x": -1.2,
+                    "y": -0.28
+                  },
+                  {
+                    "x": 1.2,
+                    "y": -0.28
+                  },
+                  {
+                    "x": 1.6,
+                    "y": -1.2
+                  },
+                  {
+                    "x": -1.6,
+                    "y": -1.2
+                  }
+                ]
+              },
+              {
+                "paint": {
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "magenta"
+                  },
+                  "strokeWidth": 0.01,
+                  "opacity": 0.7
+                },
+                "kind": "line",
+                "a": {
+                  "x": -1.15,
+                  "y": -0.35
+                },
+                "b": {
+                  "x": 1.15,
+                  "y": -0.35
+                }
+              },
+              {
+                "paint": {
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "magenta"
+                  },
+                  "strokeWidth": 0.009,
+                  "opacity": 0.6
+                },
+                "kind": "line",
+                "a": {
+                  "x": -1.2,
+                  "y": -0.45
+                },
+                "b": {
+                  "x": 1.2,
+                  "y": -0.45
+                }
+              },
+              {
+                "paint": {
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "cyan"
+                  },
+                  "strokeWidth": 0.008,
+                  "opacity": 0.55
+                },
+                "kind": "line",
+                "a": {
+                  "x": -1.28,
+                  "y": -0.58
+                },
+                "b": {
+                  "x": 1.28,
+                  "y": -0.58
+                }
+              },
+              {
+                "paint": {
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "cyan"
+                  },
+                  "strokeWidth": 0.007,
+                  "opacity": 0.45
+                },
+                "kind": "line",
+                "a": {
+                  "x": -1.35,
+                  "y": -0.74
+                },
+                "b": {
+                  "x": 1.35,
+                  "y": -0.74
+                }
+              },
+              {
+                "paint": {
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "wire"
+                  },
+                  "strokeWidth": 0.006,
+                  "opacity": 0.4
+                },
+                "kind": "line",
+                "a": {
+                  "x": -1.45,
+                  "y": -0.94
+                },
+                "b": {
+                  "x": 1.45,
+                  "y": -0.94
+                }
+              },
+              {
+                "paint": {
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "pink"
+                  },
+                  "strokeWidth": 0.007,
+                  "opacity": 0.5
+                },
+                "kind": "line",
+                "a": {
+                  "x": 0,
+                  "y": -0.28
+                },
+                "b": {
+                  "x": 0,
+                  "y": -1.15
+                }
+              },
+              {
+                "paint": {
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "cyan"
+                  },
+                  "strokeWidth": 0.006,
+                  "opacity": 0.45
+                },
+                "kind": "line",
+                "a": {
+                  "x": -0.18,
+                  "y": -0.28
+                },
+                "b": {
+                  "x": -0.6,
+                  "y": -1.15
+                }
+              },
+              {
+                "paint": {
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "cyan"
+                  },
+                  "strokeWidth": 0.006,
+                  "opacity": 0.45
+                },
+                "kind": "line",
+                "a": {
+                  "x": 0.18,
+                  "y": -0.28
+                },
+                "b": {
+                  "x": 0.6,
+                  "y": -1.15
+                }
+              },
+              {
+                "paint": {
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "wire"
+                  },
+                  "strokeWidth": 0.005,
+                  "opacity": 0.4
+                },
+                "kind": "line",
+                "a": {
+                  "x": -0.36,
+                  "y": -0.28
+                },
+                "b": {
+                  "x": -1.1,
+                  "y": -1.15
+                }
+              },
+              {
+                "paint": {
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "wire"
+                  },
+                  "strokeWidth": 0.005,
+                  "opacity": 0.4
+                },
+                "kind": "line",
+                "a": {
+                  "x": 0.36,
+                  "y": -0.28
+                },
+                "b": {
+                  "x": 1.1,
+                  "y": -1.15
+                }
+              },
+              {
+                "paint": {
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "magenta"
+                  },
+                  "strokeWidth": 0.004,
+                  "opacity": 0.3
+                },
+                "kind": "line",
+                "a": {
+                  "x": -0.55,
+                  "y": -0.28
+                },
+                "b": {
+                  "x": -1.5,
+                  "y": -1.1
+                }
+              },
+              {
+                "paint": {
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "magenta"
+                  },
+                  "strokeWidth": 0.004,
+                  "opacity": 0.3
+                },
+                "kind": "line",
+                "a": {
+                  "x": 0.55,
+                  "y": -0.28
+                },
+                "b": {
+                  "x": 1.5,
+                  "y": -1.1
+                }
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "purple"
+                  },
+                  "opacity": 0.55
+                },
+                "kind": "polygon",
+                "points": [
+                  {
+                    "x": -0.6,
+                    "y": -0.45
+                  },
+                  {
+                    "x": -0.18,
+                    "y": -0.45
+                  },
+                  {
+                    "x": -0.25,
+                    "y": -0.58
+                  },
+                  {
+                    "x": -0.75,
+                    "y": -0.58
+                  }
+                ]
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "purple"
+                  },
+                  "opacity": 0.55
+                },
+                "kind": "polygon",
+                "points": [
+                  {
+                    "x": 0.18,
+                    "y": -0.45
+                  },
+                  {
+                    "x": 0.6,
+                    "y": -0.45
+                  },
+                  {
+                    "x": 0.75,
+                    "y": -0.58
+                  },
+                  {
+                    "x": 0.25,
+                    "y": -0.58
+                  }
+                ]
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "titleBlue"
+                  },
+                  "opacity": 0.3
+                },
+                "kind": "polygon",
+                "points": [
+                  {
+                    "x": -0.25,
+                    "y": -0.58
+                  },
+                  {
+                    "x": 0.25,
+                    "y": -0.58
+                  },
+                  {
+                    "x": 0.32,
+                    "y": -0.74
+                  },
+                  {
+                    "x": -0.32,
+                    "y": -0.74
+                  }
+                ]
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "purple"
+                  },
+                  "opacity": 0.4
+                },
+                "kind": "polygon",
+                "points": [
+                  {
+                    "x": -1.05,
+                    "y": -0.74
+                  },
+                  {
+                    "x": -0.32,
+                    "y": -0.74
+                  },
+                  {
+                    "x": -0.42,
+                    "y": -0.94
+                  },
+                  {
+                    "x": -1.25,
+                    "y": -0.94
+                  }
+                ]
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "purple"
+                  },
+                  "opacity": 0.4
+                },
+                "kind": "polygon",
+                "points": [
+                  {
+                    "x": 0.32,
+                    "y": -0.74
+                  },
+                  {
+                    "x": 1.05,
+                    "y": -0.74
+                  },
+                  {
+                    "x": 1.25,
+                    "y": -0.94
+                  },
+                  {
+                    "x": 0.42,
+                    "y": -0.94
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "wire-mountains",
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "none"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "wire"
+                  },
+                  "strokeWidth": 0.016
+                },
+                "kind": "polyline",
+                "points": [
+                  {
+                    "x": -1.15,
+                    "y": -0.28
+                  },
+                  {
+                    "x": -0.85,
+                    "y": 0.22
+                  },
+                  {
+                    "x": -0.55,
+                    "y": -0.08
+                  },
+                  {
+                    "x": -0.22,
+                    "y": 0.42
+                  },
+                  {
+                    "x": 0.12,
+                    "y": 0.02
+                  },
+                  {
+                    "x": 0.38,
+                    "y": 0.35
+                  },
+                  {
+                    "x": 0.62,
+                    "y": -0.05
+                  },
+                  {
+                    "x": 0.92,
+                    "y": 0.28
+                  },
+                  {
+                    "x": 1.15,
+                    "y": -0.28
+                  }
+                ]
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "none"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "cyan"
+                  },
+                  "strokeWidth": 0.006,
+                  "opacity": 0.7
+                },
+                "kind": "polyline",
+                "points": [
+                  {
+                    "x": -1.15,
+                    "y": -0.28
+                  },
+                  {
+                    "x": -0.85,
+                    "y": 0.22
+                  },
+                  {
+                    "x": -0.55,
+                    "y": -0.08
+                  },
+                  {
+                    "x": -0.22,
+                    "y": 0.42
+                  },
+                  {
+                    "x": 0.12,
+                    "y": 0.02
+                  },
+                  {
+                    "x": 0.38,
+                    "y": 0.35
+                  },
+                  {
+                    "x": 0.62,
+                    "y": -0.05
+                  },
+                  {
+                    "x": 0.92,
+                    "y": 0.28
+                  },
+                  {
+                    "x": 1.15,
+                    "y": -0.28
+                  }
+                ]
+              },
+              {
+                "paint": {
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "pink"
+                  },
+                  "strokeWidth": 0.005,
+                  "opacity": 0.45
+                },
+                "kind": "line",
+                "a": {
+                  "x": -0.22,
+                  "y": 0.42
+                },
+                "b": {
+                  "x": -0.22,
+                  "y": -0.28
+                }
+              },
+              {
+                "paint": {
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "mint"
+                  },
+                  "strokeWidth": 0.005,
+                  "opacity": 0.4
+                },
+                "kind": "line",
+                "a": {
+                  "x": 0.38,
+                  "y": 0.35
+                },
+                "b": {
+                  "x": 0.38,
+                  "y": -0.28
+                }
+              },
+              {
+                "paint": {
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "cyan"
+                  },
+                  "strokeWidth": 0.004,
+                  "opacity": 0.3
+                },
+                "kind": "line",
+                "a": {
+                  "x": -0.85,
+                  "y": 0.22
+                },
+                "b": {
+                  "x": -0.85,
+                  "y": -0.28
+                }
+              },
+              {
+                "paint": {
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "wire"
+                  },
+                  "strokeWidth": 0.004,
+                  "opacity": 0.3
+                },
+                "kind": "line",
+                "a": {
+                  "x": 0.92,
+                  "y": 0.28
+                },
+                "b": {
+                  "x": 0.92,
+                  "y": -0.28
+                }
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "wire"
+                  },
+                  "opacity": 0.08
+                },
+                "kind": "polygon",
+                "points": [
+                  {
+                    "x": -1.15,
+                    "y": -0.28
+                  },
+                  {
+                    "x": -0.85,
+                    "y": 0.22
+                  },
+                  {
+                    "x": -0.55,
+                    "y": -0.08
+                  },
+                  {
+                    "x": -0.22,
+                    "y": 0.42
+                  },
+                  {
+                    "x": 0.12,
+                    "y": 0.02
+                  },
+                  {
+                    "x": 0.38,
+                    "y": 0.35
+                  },
+                  {
+                    "x": 0.62,
+                    "y": -0.05
+                  },
+                  {
+                    "x": 0.92,
+                    "y": 0.28
+                  },
+                  {
+                    "x": 1.15,
+                    "y": -0.28
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "desktop-ui",
+        "kind": "group",
+        "children": [
+          {
+            "id": "main-window",
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "chromeFace"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "chromeDark"
+                  },
+                  "strokeWidth": 0.01
+                },
+                "kind": "rect",
+                "center": {
+                  "x": -0.12,
+                  "y": 0.48
+                },
+                "width": 1.28,
+                "height": 0.62,
+                "rx": 0.008
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "url",
+                    "id": "titleBar"
+                  }
+                },
+                "kind": "rect",
+                "center": {
+                  "x": -0.12,
+                  "y": 0.74
+                },
+                "width": 1.26,
+                "height": 0.09
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "white"
+                  }
+                },
+                "kind": "text",
+                "at": {
+                  "x": -0.68,
+                  "y": 0.73
+                },
+                "content": "SEED_COURIER.exe",
+                "fontSize": 0.052,
+                "fontFamily": "monospace",
+                "fontWeight": 700,
+                "anchor": "start"
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "chromeFace"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "chromeDark"
+                  },
+                  "strokeWidth": 0.007
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0.32,
+                  "y": 0.74
+                },
+                "width": 0.065,
+                "height": 0.055
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "chromeFace"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "chromeDark"
+                  },
+                  "strokeWidth": 0.007
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0.4,
+                  "y": 0.74
+                },
+                "width": 0.065,
+                "height": 0.055
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "chromeFace"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "chromeDark"
+                  },
+                  "strokeWidth": 0.007
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0.48,
+                  "y": 0.74
+                },
+                "width": 0.065,
+                "height": 0.055
+              },
+              {
+                "paint": {
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "black"
+                  },
+                  "strokeWidth": 0.009
+                },
+                "kind": "line",
+                "a": {
+                  "x": 0.455,
+                  "y": 0.725
+                },
+                "b": {
+                  "x": 0.505,
+                  "y": 0.755
+                }
+              },
+              {
+                "paint": {
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "black"
+                  },
+                  "strokeWidth": 0.009
+                },
+                "kind": "line",
+                "a": {
+                  "x": 0.505,
+                  "y": 0.725
+                },
+                "b": {
+                  "x": 0.455,
+                  "y": 0.755
+                }
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "terminal"
+                  }
+                },
+                "kind": "rect",
+                "center": {
+                  "x": -0.12,
+                  "y": 0.44
+                },
+                "width": 1.18,
+                "height": 0.46
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "mint"
+                  }
+                },
+                "kind": "text",
+                "at": {
+                  "x": -0.64,
+                  "y": 0.58
+                },
+                "content": "> CATALOG: seed/wx/route",
+                "fontSize": 0.038,
+                "fontFamily": "monospace",
+                "anchor": "start"
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "cyan"
+                  }
+                },
+                "kind": "text",
+                "at": {
+                  "x": -0.64,
+                  "y": 0.5
+                },
+                "content": "> WIND: 14kn NE   OK",
+                "fontSize": 0.036,
+                "fontFamily": "monospace",
+                "anchor": "start"
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "pink"
+                  }
+                },
+                "kind": "text",
+                "at": {
+                  "x": -0.64,
+                  "y": 0.42
+                },
+                "content": "> POD_LINK: ACTIVE",
+                "fontSize": 0.036,
+                "fontFamily": "monospace",
+                "anchor": "start"
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "cream"
+                  }
+                },
+                "kind": "text",
+                "at": {
+                  "x": -0.64,
+                  "y": 0.34
+                },
+                "content": "> MARKERS: 3 LOCKED",
+                "fontSize": 0.036,
+                "fontFamily": "monospace",
+                "anchor": "start"
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "white"
+                  }
+                },
+                "kind": "text",
+                "at": {
+                  "x": -0.64,
+                  "y": 0.26
+                },
+                "content": "> _",
+                "fontSize": 0.04,
+                "fontFamily": "monospace",
+                "anchor": "start"
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "chrome"
+                  }
+                },
+                "kind": "rect",
+                "center": {
+                  "x": -0.12,
+                  "y": 0.22
+                },
+                "width": 1.18,
+                "height": 0.055
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "black"
+                  }
+                },
+                "kind": "text",
+                "at": {
+                  "x": -0.64,
+                  "y": 0.21
+                },
+                "content": "COM1 | 9600 baud | FIELD",
+                "fontSize": 0.028,
+                "fontFamily": "monospace",
+                "anchor": "start"
+              }
+            ]
+          },
+          {
+            "id": "route-dialog",
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "chromeFace"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "chromeDark"
+                  },
+                  "strokeWidth": 0.01
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0.52,
+                  "y": 0.58
+                },
+                "width": 0.58,
+                "height": 0.42
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "url",
+                    "id": "titleBar"
+                  }
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0.52,
+                  "y": 0.74
+                },
+                "width": 0.56,
+                "height": 0.08
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "white"
+                  }
+                },
+                "kind": "text",
+                "at": {
+                  "x": 0.28,
+                  "y": 0.73
+                },
+                "content": "route.map",
+                "fontSize": 0.036,
+                "fontFamily": "monospace",
+                "anchor": "start"
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "chromeFace"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "chromeDark"
+                  },
+                  "strokeWidth": 0.006
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0.7,
+                  "y": 0.74
+                },
+                "width": 0.06,
+                "height": 0.05
+              },
+              {
+                "paint": {
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "black"
+                  },
+                  "strokeWidth": 0.008
+                },
+                "kind": "line",
+                "a": {
+                  "x": 0.68,
+                  "y": 0.725
+                },
+                "b": {
+                  "x": 0.72,
+                  "y": 0.755
+                }
+              },
+              {
+                "paint": {
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "black"
+                  },
+                  "strokeWidth": 0.008
+                },
+                "kind": "line",
+                "a": {
+                  "x": 0.72,
+                  "y": 0.725
+                },
+                "b": {
+                  "x": 0.68,
+                  "y": 0.755
+                }
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "hex",
+                    "value": "#0a1420"
+                  }
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0.52,
+                  "y": 0.52
+                },
+                "width": 0.5,
+                "height": 0.28
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "magenta"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0.35,
+                  "y": 0.55
+                },
+                "r": 0.03
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "cyan"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0.52,
+                  "y": 0.45
+                },
+                "r": 0.03
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "mint"
+                  }
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0.68,
+                  "y": 0.58
+                },
+                "r": 0.03
+              },
+              {
+                "paint": {
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "wire"
+                  },
+                  "strokeWidth": 0.01
+                },
+                "kind": "line",
+                "a": {
+                  "x": 0.35,
+                  "y": 0.55
+                },
+                "b": {
+                  "x": 0.52,
+                  "y": 0.45
+                }
+              },
+              {
+                "paint": {
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "wire"
+                  },
+                  "strokeWidth": 0.01
+                },
+                "kind": "line",
+                "a": {
+                  "x": 0.52,
+                  "y": 0.45
+                },
+                "b": {
+                  "x": 0.68,
+                  "y": 0.58
+                }
+              }
+            ]
+          },
+          {
+            "id": "route-ghost",
+            "paint": {
+              "opacity": 0.3,
+              "filter": [
+                "ca"
+              ]
+            },
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "none"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "cyan"
+                  },
+                  "strokeWidth": 0.012
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0.58,
+                  "y": 0.62
+                },
+                "width": 0.58,
+                "height": 0.42
+              }
+            ]
+          },
+          {
+            "id": "taskbar",
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "chromeFace"
+                  }
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0,
+                  "y": -0.93
+                },
+                "width": 2.2,
+                "height": 0.13
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "white"
+                  },
+                  "opacity": 0.5
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0,
+                  "y": -0.93
+                },
+                "width": 2.2,
+                "height": 0.01
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "chrome"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "white"
+                  },
+                  "strokeWidth": 0.008
+                },
+                "kind": "rect",
+                "center": {
+                  "x": -0.78,
+                  "y": -0.93
+                },
+                "width": 0.3,
+                "height": 0.09,
+                "rx": 0.015
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "black"
+                  }
+                },
+                "kind": "text",
+                "at": {
+                  "x": -0.78,
+                  "y": -0.94
+                },
+                "content": "Start",
+                "fontSize": 0.04,
+                "fontFamily": "sans-serif",
+                "fontWeight": 700,
+                "anchor": "middle"
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "chrome"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "chromeDark"
+                  },
+                  "strokeWidth": 0.005
+                },
+                "kind": "rect",
+                "center": {
+                  "x": -0.32,
+                  "y": -0.93
+                },
+                "width": 0.48,
+                "height": 0.08
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "black"
+                  }
+                },
+                "kind": "text",
+                "at": {
+                  "x": -0.32,
+                  "y": -0.94
+                },
+                "content": "SEED_COURIER",
+                "fontSize": 0.028,
+                "fontFamily": "monospace",
+                "anchor": "middle"
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "chrome"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "chromeDark"
+                  },
+                  "strokeWidth": 0.005
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0.22,
+                  "y": -0.93
+                },
+                "width": 0.36,
+                "height": 0.08
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "black"
+                  }
+                },
+                "kind": "text",
+                "at": {
+                  "x": 0.22,
+                  "y": -0.94
+                },
+                "content": "route.map",
+                "fontSize": 0.028,
+                "fontFamily": "monospace",
+                "anchor": "middle"
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "chrome"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "chromeDark"
+                  },
+                  "strokeWidth": 0.004
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0.78,
+                  "y": -0.93
+                },
+                "width": 0.3,
+                "height": 0.08
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "black"
+                  }
+                },
+                "kind": "text",
+                "at": {
+                  "x": 0.78,
+                  "y": -0.94
+                },
+                "content": "3:33 PM",
+                "fontSize": 0.03,
+                "fontFamily": "monospace",
+                "anchor": "middle"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "station",
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "url",
+                "id": "deviceBody"
+              },
+              "stroke": {
+                "kind": "hex",
+                "value": "#15141a"
+              },
+              "strokeWidth": 0.014
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.18,
+              "y": -0.18
+            },
+            "width": 0.78,
+            "height": 0.58,
+            "rx": 0.07
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "deviceHi"
+              },
+              "strokeWidth": 0.01
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.18,
+              "y": -0.18
+            },
+            "width": 0.72,
+            "height": 0.52,
+            "rx": 0.055
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "hex",
+                "value": "#0a0c10"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.18,
+              "y": -0.12
+            },
+            "width": 0.58,
+            "height": 0.34,
+            "rx": 0.025
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "url",
+                "id": "screenGlow"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.18,
+              "y": -0.12
+            },
+            "width": 0.52,
+            "height": 0.28,
+            "rx": 0.015
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "mint"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": -0.18,
+              "y": -0.02
+            },
+            "content": "FIELD OK",
+            "fontSize": 0.048,
+            "fontFamily": "monospace",
+            "fontWeight": 700,
+            "anchor": "middle"
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "white"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": -0.18,
+              "y": -0.11
+            },
+            "content": "SEED x247",
+            "fontSize": 0.042,
+            "fontFamily": "monospace",
+            "anchor": "middle"
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "cyan"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": -0.18,
+              "y": -0.19
+            },
+            "content": "WX 18C",
+            "fontSize": 0.036,
+            "fontFamily": "monospace",
+            "anchor": "middle"
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "pink"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": -0.18,
+              "y": -0.26
+            },
+            "content": "MIG ▲ NE",
+            "fontSize": 0.034,
+            "fontFamily": "monospace",
+            "anchor": "middle"
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "chrome"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "chromeDark"
+              },
+              "strokeWidth": 0.007
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.38,
+              "y": -0.38
+            },
+            "r": 0.04
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "cyan"
+              },
+              "stroke": {
+                "kind": "hex",
+                "value": "#0a3d4a"
+              },
+              "strokeWidth": 0.007
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.18,
+              "y": -0.38
+            },
+            "r": 0.04
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "chrome"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "chromeDark"
+              },
+              "strokeWidth": 0.007
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.02,
+              "y": -0.38
+            },
+            "r": 0.04
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "hex",
+                "value": "#0e0c14"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.54,
+              "y": -0.12
+            },
+            "width": 0.045,
+            "height": 0.14,
+            "rx": 0.012
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "hex",
+                "value": "#0e0c14"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.54,
+              "y": -0.28
+            },
+            "width": 0.045,
+            "height": 0.08,
+            "rx": 0.01
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "chrome"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "chromeDark"
+              },
+              "strokeWidth": 0.005
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.18,
+              "y": 0.02
+            },
+            "width": 0.028,
+            "height": 0.22,
+            "rx": 0.01
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "magenta"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "pink"
+              },
+              "strokeWidth": 0.008
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.18,
+              "y": 0.15
+            },
+            "r": 0.032
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "white"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "black"
+              },
+              "strokeWidth": 0.006
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.54,
+              "y": 0.08
+            },
+            "width": 0.04,
+            "height": 0.04
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "white"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "black"
+              },
+              "strokeWidth": 0.006
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.18,
+              "y": 0.08
+            },
+            "width": 0.04,
+            "height": 0.04
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "white"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "black"
+              },
+              "strokeWidth": 0.006
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.54,
+              "y": -0.44
+            },
+            "width": 0.04,
+            "height": 0.04
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "white"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "black"
+              },
+              "strokeWidth": 0.006
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.18,
+              "y": -0.44
+            },
+            "width": 0.04,
+            "height": 0.04
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "white"
+              },
+              "strokeWidth": 0.006,
+              "opacity": 0.5,
+              "strokeDasharray": [
+                0.025,
+                0.015
+              ]
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.18,
+              "y": -0.18
+            },
+            "width": 0.78,
+            "height": 0.58,
+            "rx": 0.07
+          }
+        ]
+      },
+      {
+        "id": "vane",
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "chrome"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "chromeDark"
+              },
+              "strokeWidth": 0.007
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.15,
+              "y": 0.12
+            },
+            "width": 0.032,
+            "height": 0.62,
+            "rx": 0.01
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "url",
+                "id": "vaneGrad"
+              },
+              "stroke": {
+                "kind": "hex",
+                "value": "#ff71ce"
+              },
+              "strokeWidth": 0.01
+            },
+            "kind": "polygon",
+            "points": [
+              {
+                "x": 0.15,
+                "y": 0.48
+              },
+              {
+                "x": 0.48,
+                "y": 0.4
+              },
+              {
+                "x": 0.15,
+                "y": 0.32
+              },
+              {
+                "x": 0.15,
+                "y": 0.36
+              },
+              {
+                "x": -0.12,
+                "y": 0.36
+              },
+              {
+                "x": -0.12,
+                "y": 0.44
+              },
+              {
+                "x": 0.15,
+                "y": 0.44
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "cream"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "peach"
+              },
+              "strokeWidth": 0.01
+            },
+            "kind": "circle",
+            "center": {
+              "x": -0.16,
+              "y": 0.4
+            },
+            "r": 0.045
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "white"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "magenta"
+              },
+              "strokeWidth": 0.012
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.15,
+              "y": 0.4
+            },
+            "r": 0.04
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "magenta"
+              }
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.15,
+              "y": 0.4
+            },
+            "r": 0.016
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "cyan"
+              },
+              "opacity": 0.28
+            },
+            "kind": "polygon",
+            "points": [
+              {
+                "x": 0.22,
+                "y": 0.54
+              },
+              {
+                "x": 0.55,
+                "y": 0.46
+              },
+              {
+                "x": 0.22,
+                "y": 0.38
+              },
+              {
+                "x": 0.22,
+                "y": 0.42
+              },
+              {
+                "x": -0.05,
+                "y": 0.42
+              },
+              {
+                "x": -0.05,
+                "y": 0.5
+              },
+              {
+                "x": 0.22,
+                "y": 0.5
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "mint"
+              },
+              "opacity": 0.18
+            },
+            "kind": "polygon",
+            "points": [
+              {
+                "x": 0.08,
+                "y": 0.56
+              },
+              {
+                "x": 0.41,
+                "y": 0.48
+              },
+              {
+                "x": 0.08,
+                "y": 0.4
+              },
+              {
+                "x": 0.08,
+                "y": 0.44
+              },
+              {
+                "x": -0.19,
+                "y": 0.44
+              },
+              {
+                "x": -0.19,
+                "y": 0.52
+              },
+              {
+                "x": 0.08,
+                "y": 0.52
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "seed-pod",
+        "kind": "group",
+        "children": [
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "magenta"
+              },
+              "strokeWidth": 0.014,
+              "opacity": 0.55
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0.58,
+              "y": -0.22
+            },
+            "rx": 0.18,
+            "ry": 0.26
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "cyan"
+              },
+              "strokeWidth": 0.012,
+              "opacity": 0.45
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0.42,
+              "y": -0.32
+            },
+            "rx": 0.18,
+            "ry": 0.26
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "url",
+                "id": "podGrad"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "mint"
+              },
+              "strokeWidth": 0.014
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0.5,
+              "y": -0.27
+            },
+            "rx": 0.175,
+            "ry": 0.25
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "white"
+              },
+              "strokeWidth": 0.01,
+              "opacity": 0.55
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0.5,
+              "y": -0.27
+            },
+            "rx": 0.055,
+            "ry": 0.22
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "hex",
+                "value": "#0a2030"
+              },
+              "opacity": 0.75
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.46,
+              "y": -0.18
+            },
+            "r": 0.035
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "hex",
+                "value": "#0a2030"
+              },
+              "opacity": 0.75
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.55,
+              "y": -0.28
+            },
+            "r": 0.03
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "hex",
+                "value": "#0a2030"
+              },
+              "opacity": 0.75
+            },
+            "kind": "circle",
+            "center": {
+              "x": 0.47,
+              "y": -0.36
+            },
+            "r": 0.032
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "peach"
+              }
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.5,
+              "y": -0.54
+            },
+            "width": 0.035,
+            "height": 0.09,
+            "rx": 0.012
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "mint"
+              },
+              "opacity": 0.85
+            },
+            "kind": "ellipse",
+            "center": {
+              "x": 0.62,
+              "y": -0.52
+            },
+            "rx": 0.07,
+            "ry": 0.028
+          },
+          {
+            "id": "pod-pixels",
+            "paint": {
+              "opacity": 0.4
+            },
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "white"
+                  }
+                },
+                "kind": "group",
+                "children": [
+                  {
+                    "kind": "rect",
+                    "center": {
+                      "x": 0.4816666666666667,
+                      "y": -0.21000000000000002
+                    },
+                    "width": 0.03666666666666667,
+                    "height": 0.04
+                  },
+                  {
+                    "kind": "rect",
+                    "center": {
+                      "x": 0.5183333333333333,
+                      "y": -0.21000000000000002
+                    },
+                    "width": 0.03666666666666667,
+                    "height": 0.04
+                  },
+                  {
+                    "kind": "rect",
+                    "center": {
+                      "x": 0.445,
+                      "y": -0.25
+                    },
+                    "width": 0.03666666666666667,
+                    "height": 0.04
+                  },
+                  {
+                    "kind": "rect",
+                    "center": {
+                      "x": 0.4816666666666667,
+                      "y": -0.25
+                    },
+                    "width": 0.03666666666666667,
+                    "height": 0.04
+                  },
+                  {
+                    "kind": "rect",
+                    "center": {
+                      "x": 0.5183333333333333,
+                      "y": -0.25
+                    },
+                    "width": 0.03666666666666667,
+                    "height": 0.04
+                  },
+                  {
+                    "kind": "rect",
+                    "center": {
+                      "x": 0.555,
+                      "y": -0.25
+                    },
+                    "width": 0.03666666666666667,
+                    "height": 0.04
+                  },
+                  {
+                    "kind": "rect",
+                    "center": {
+                      "x": 0.445,
+                      "y": -0.29000000000000004
+                    },
+                    "width": 0.03666666666666667,
+                    "height": 0.04
+                  },
+                  {
+                    "kind": "rect",
+                    "center": {
+                      "x": 0.4816666666666667,
+                      "y": -0.29000000000000004
+                    },
+                    "width": 0.03666666666666667,
+                    "height": 0.04
+                  },
+                  {
+                    "kind": "rect",
+                    "center": {
+                      "x": 0.5183333333333333,
+                      "y": -0.29000000000000004
+                    },
+                    "width": 0.03666666666666667,
+                    "height": 0.04
+                  },
+                  {
+                    "kind": "rect",
+                    "center": {
+                      "x": 0.555,
+                      "y": -0.29000000000000004
+                    },
+                    "width": 0.03666666666666667,
+                    "height": 0.04
+                  },
+                  {
+                    "kind": "rect",
+                    "center": {
+                      "x": 0.4816666666666667,
+                      "y": -0.33
+                    },
+                    "width": 0.03666666666666667,
+                    "height": 0.04
+                  },
+                  {
+                    "kind": "rect",
+                    "center": {
+                      "x": 0.5183333333333333,
+                      "y": -0.33
+                    },
+                    "width": 0.03666666666666667,
+                    "height": 0.04
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "chromeFace"
+              },
+              "opacity": 0.9
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.5,
+              "y": -0.42
+            },
+            "width": 0.14,
+            "height": 0.05,
+            "rx": 0.008
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "black"
+              }
+            },
+            "kind": "text",
+            "at": {
+              "x": 0.5,
+              "y": -0.43
+            },
+            "content": "ID:07",
+            "fontSize": 0.028,
+            "fontFamily": "monospace",
+            "fontWeight": 700,
+            "anchor": "middle"
+          }
+        ]
+      },
+      {
+        "id": "markers",
+        "kind": "group",
+        "children": [
+          {
+            "id": "marker-seed",
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "mint"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "white"
+                  },
+                  "strokeWidth": 0.014
+                },
+                "kind": "circle",
+                "center": {
+                  "x": -0.68,
+                  "y": 0.02
+                },
+                "r": 0.1
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "mint"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "white"
+                  },
+                  "strokeWidth": 0.008
+                },
+                "kind": "polygon",
+                "points": [
+                  {
+                    "x": -0.68,
+                    "y": -0.18
+                  },
+                  {
+                    "x": -0.58,
+                    "y": -0.02
+                  },
+                  {
+                    "x": -0.78,
+                    "y": -0.02
+                  }
+                ]
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "hex",
+                    "value": "#0a2030"
+                  }
+                },
+                "kind": "text",
+                "at": {
+                  "x": -0.68,
+                  "y": 0.03
+                },
+                "content": "S",
+                "fontSize": 0.08,
+                "fontFamily": "monospace",
+                "fontWeight": 700,
+                "anchor": "middle"
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "none"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "cyan"
+                  },
+                  "strokeWidth": 0.01,
+                  "opacity": 0.4
+                },
+                "kind": "circle",
+                "center": {
+                  "x": -0.63,
+                  "y": 0.08
+                },
+                "r": 0.1
+              }
+            ]
+          },
+          {
+            "id": "marker-wx",
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "cyan"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "white"
+                  },
+                  "strokeWidth": 0.014
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0,
+                  "y": -0.62
+                },
+                "width": 0.18,
+                "height": 0.18,
+                "rx": 0.025
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "cyan"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "white"
+                  },
+                  "strokeWidth": 0.006
+                },
+                "kind": "polygon",
+                "points": [
+                  {
+                    "x": 0,
+                    "y": -0.8
+                  },
+                  {
+                    "x": 0.09,
+                    "y": -0.64
+                  },
+                  {
+                    "x": -0.09,
+                    "y": -0.64
+                  }
+                ]
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "hex",
+                    "value": "#0a2030"
+                  }
+                },
+                "kind": "text",
+                "at": {
+                  "x": 0,
+                  "y": -0.63
+                },
+                "content": "W",
+                "fontSize": 0.08,
+                "fontFamily": "monospace",
+                "fontWeight": 700,
+                "anchor": "middle"
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "none"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "magenta"
+                  },
+                  "strokeWidth": 0.01,
+                  "opacity": 0.4
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0.06,
+                  "y": -0.57
+                },
+                "width": 0.18,
+                "height": 0.18,
+                "rx": 0.025
+              }
+            ]
+          },
+          {
+            "id": "marker-mig",
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "pink"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "white"
+                  },
+                  "strokeWidth": 0.014
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0.72,
+                  "y": 0.12
+                },
+                "r": 0.1
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "pink"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "white"
+                  },
+                  "strokeWidth": 0.008
+                },
+                "kind": "polygon",
+                "points": [
+                  {
+                    "x": 0.72,
+                    "y": -0.08
+                  },
+                  {
+                    "x": 0.82,
+                    "y": 0.08
+                  },
+                  {
+                    "x": 0.62,
+                    "y": 0.08
+                  }
+                ]
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "hex",
+                    "value": "#0a2030"
+                  }
+                },
+                "kind": "text",
+                "at": {
+                  "x": 0.72,
+                  "y": 0.13
+                },
+                "content": "M",
+                "fontSize": 0.08,
+                "fontFamily": "monospace",
+                "fontWeight": 700,
+                "anchor": "middle"
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "none"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "mint"
+                  },
+                  "strokeWidth": 0.01,
+                  "opacity": 0.4
+                },
+                "kind": "circle",
+                "center": {
+                  "x": 0.78,
+                  "y": 0.17
+                },
+                "r": 0.1
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "cream"
+              },
+              "strokeWidth": 0.012,
+              "opacity": 0.75,
+              "strokeDasharray": [
+                0.035,
+                0.02
+              ]
+            },
+            "kind": "polyline",
+            "points": [
+              {
+                "x": -0.68,
+                "y": 0.02
+              },
+              {
+                "x": 0,
+                "y": -0.62
+              },
+              {
+                "x": 0.72,
+                "y": 0.12
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "none"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "magenta"
+              },
+              "strokeWidth": 0.007,
+              "opacity": 0.4,
+              "strokeDasharray": [
+                0.025,
+                0.022
+              ]
+            },
+            "kind": "polyline",
+            "points": [
+              {
+                "x": -0.63,
+                "y": 0.08
+              },
+              {
+                "x": 0.06,
+                "y": -0.57
+              },
+              {
+                "x": 0.78,
+                "y": 0.17
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fracture",
+        "kind": "group",
+        "children": [
+          {
+            "id": "scanlines",
+            "paint": {
+              "opacity": 0.1
+            },
+            "kind": "group",
+            "children": [
+              {
+                "kind": "symmetry",
+                "symmetry": {
+                  "op": "repeat",
+                  "count": 22,
+                  "step": {
+                    "x": 0,
+                    "y": 0.09
+                  }
+                },
+                "child": {
+                  "paint": {
+                    "fill": {
+                      "kind": "ref",
+                      "ref": "black"
+                    }
+                  },
+                  "kind": "rect",
+                  "center": {
+                    "x": 0,
+                    "y": 0.95
+                  },
+                  "width": 2.2,
+                  "height": 0.03
+                }
+              }
+            ]
+          },
+          {
+            "id": "error-dialog",
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "chromeFace"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "chromeDark"
+                  },
+                  "strokeWidth": 0.01
+                },
+                "kind": "rect",
+                "center": {
+                  "x": -0.58,
+                  "y": 0.28
+                },
+                "width": 0.44,
+                "height": 0.22
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "titleBlue"
+                  }
+                },
+                "kind": "rect",
+                "center": {
+                  "x": -0.58,
+                  "y": 0.36
+                },
+                "width": 0.42,
+                "height": 0.055
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "white"
+                  }
+                },
+                "kind": "text",
+                "at": {
+                  "x": -0.76,
+                  "y": 0.35
+                },
+                "content": "Catalog.exe",
+                "fontSize": 0.028,
+                "fontFamily": "monospace",
+                "anchor": "start"
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "hex",
+                    "value": "#ffcc00"
+                  },
+                  "stroke": {
+                    "kind": "ref",
+                    "ref": "black"
+                  },
+                  "strokeWidth": 0.006
+                },
+                "kind": "circle",
+                "center": {
+                  "x": -0.72,
+                  "y": 0.22
+                },
+                "r": 0.035
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "black"
+                  }
+                },
+                "kind": "text",
+                "at": {
+                  "x": -0.72,
+                  "y": 0.21
+                },
+                "content": "!",
+                "fontSize": 0.04,
+                "fontFamily": "sans-serif",
+                "fontWeight": 700,
+                "anchor": "middle"
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "black"
+                  }
+                },
+                "kind": "text",
+                "at": {
+                  "x": -0.48,
+                  "y": 0.22
+                },
+                "content": "SEED NOT FOUND",
+                "fontSize": 0.03,
+                "fontFamily": "monospace",
+                "fontWeight": 700,
+                "anchor": "middle"
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "white"
+              },
+              "stroke": {
+                "kind": "ref",
+                "ref": "black"
+              },
+              "strokeWidth": 0.01
+            },
+            "kind": "polygon",
+            "points": [
+              {
+                "x": 0.28,
+                "y": -0.48
+              },
+              {
+                "x": 0.28,
+                "y": -0.28
+              },
+              {
+                "x": 0.35,
+                "y": -0.35
+              },
+              {
+                "x": 0.42,
+                "y": -0.22
+              },
+              {
+                "x": 0.47,
+                "y": -0.25
+              },
+              {
+                "x": 0.38,
+                "y": -0.38
+              },
+              {
+                "x": 0.48,
+                "y": -0.38
+              }
+            ]
+          },
+          {
+            "id": "jpeg-blocks",
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "magenta"
+                  },
+                  "opacity": 0.7
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0.78,
+                  "y": -0.48
+                },
+                "width": 0.09,
+                "height": 0.09
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "cyan"
+                  },
+                  "opacity": 0.7
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0.87,
+                  "y": -0.48
+                },
+                "width": 0.09,
+                "height": 0.09
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "peach"
+                  },
+                  "opacity": 0.7
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0.96,
+                  "y": -0.48
+                },
+                "width": 0.09,
+                "height": 0.09
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "mint"
+                  },
+                  "opacity": 0.7
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0.78,
+                  "y": -0.57
+                },
+                "width": 0.09,
+                "height": 0.09
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "purple"
+                  },
+                  "opacity": 0.7
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0.87,
+                  "y": -0.57
+                },
+                "width": 0.09,
+                "height": 0.09
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "pink"
+                  },
+                  "opacity": 0.7
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0.96,
+                  "y": -0.57
+                },
+                "width": 0.09,
+                "height": 0.09
+              }
+            ]
+          },
+          {
+            "id": "desktop-icon",
+            "paint": {
+              "opacity": 0.85
+            },
+            "kind": "group",
+            "children": [
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "hex",
+                    "value": "#e8c84a"
+                  }
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0.78,
+                  "y": 0.38
+                },
+                "width": 0.12,
+                "height": 0.1,
+                "rx": 0.01
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "hex",
+                    "value": "#d4a820"
+                  }
+                },
+                "kind": "rect",
+                "center": {
+                  "x": 0.76,
+                  "y": 0.42
+                },
+                "width": 0.06,
+                "height": 0.03
+              },
+              {
+                "paint": {
+                  "fill": {
+                    "kind": "ref",
+                    "ref": "white"
+                  }
+                },
+                "kind": "text",
+                "at": {
+                  "x": 0.78,
+                  "y": 0.28
+                },
+                "content": "seeds/",
+                "fontSize": 0.03,
+                "fontFamily": "monospace",
+                "anchor": "middle"
+              }
+            ]
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "cyan"
+              },
+              "opacity": 0.25
+            },
+            "kind": "rect",
+            "center": {
+              "x": 0.1,
+              "y": -0.72
+            },
+            "width": 1.8,
+            "height": 0.02
+          },
+          {
+            "paint": {
+              "fill": {
+                "kind": "ref",
+                "ref": "magenta"
+              },
+              "opacity": 0.2
+            },
+            "kind": "rect",
+            "center": {
+              "x": -0.2,
+              "y": 0.85
+            },
+            "width": 1.4,
+            "height": 0.015
+          }
+        ]
+      }
+    ]
+  },
+  "imperfection": {
+    "seed": 42
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-45b56ffbf552a4666ca98122d5c1ff02",
+  "planSha256": "9b43b086be1c9ea8d1725e68b2badb882c0c7a90171be780eb98a9fd2ccaed3f",
+  "blindReportSha256": "4791de273336d6254d9c2a709f1febec63667b5c8b5dd6727a278e4989a8ca4a",
+  "canonicalPlanSha256": "dc640e1fafce1377a8d9edfdff1eea2a51e541de4ebe1e0f96c03c266eebe8cd",
+  "canonicalBlindReportSha256": "fd602e6cee866bdbf5ed2a4486ac67018a5a6efaf3abe33089b20898f4251267",
+  "elementChecks": [
+    {
+      "id": "ground-plane",
+      "recognized": true,
+      "confidence": 0.6,
+      "evidence": "'Dark oval plate sits directly under the pod's lowest point' supporting from beneath — base contact restored, read as a plate rather than ground."
+    },
+    {
+      "id": "route-fragment",
+      "recognized": false,
+      "confidence": 0.45,
+      "evidence": "'A folded white paper or cloth shape with a green sliver resting inside the pod's cupped interior' — paper-like and now inside the pod, but not a route map; loses legibility at thumbnail."
+    },
+    {
+      "id": "seed-pod",
+      "recognized": true,
+      "confidence": 0.6,
+      "evidence": "'A large curled brown pod/leaf vessel' — the pod word finally appears; the beads on it still read as beads, not seeds."
+    },
+    {
+      "id": "station-assembly",
+      "recognized": true,
+      "confidence": 0.55,
+      "evidence": "'A round dial/gauge mounted atop a slender post' — gauge now leads the reading, though 'clock-like' persists in the one-sentence reading."
+    },
+    {
+      "id": "vane",
+      "recognized": false,
+      "confidence": 0.45,
+      "evidence": "The finials read as 'T-bar/dumbbell' and 'double-pointed arrow' — the round-2 weathervane reading did not recur."
+    },
+    {
+      "id": "evidence-marks",
+      "recognized": false,
+      "confidence": 0.4,
+      "evidence": "'A cluster of small colored discs... reads as visual clutter with no clear function'."
+    }
+  ],
+  "relationshipChecks": [
+    {
+      "id": "pod-contains-station",
+      "visible": true,
+      "confidence": 0.65,
+      "evidence": "'Skewered through... a continuous grey vertical rod runs... into the pod and out the bottom' at 0.8; the defect list flags pierces-vs-in-front ambiguity."
+    },
+    {
+      "id": "station-bears-vane",
+      "visible": true,
+      "confidence": 0.65,
+      "evidence": "T-bar 'mounted atop' at 0.85 and the arrow terminates the shaft at 0.75 — structural bearing reads, vane identity does not."
+    },
+    {
+      "id": "assembly-on-ground",
+      "visible": true,
+      "confidence": 0.6,
+      "evidence": "The plate 'supports from beneath' at 0.7 — the restored ground contact reads."
+    },
+    {
+      "id": "route-measures-mission",
+      "visible": false,
+      "confidence": 0.4,
+      "evidence": "The paper is 'contained within' the pod at 0.4 — presence, not a measuring/cataloging relationship."
+    },
+    {
+      "id": "marks-prove-duties",
+      "visible": false,
+      "confidence": 0.4,
+      "evidence": "The disc cluster reads as clutter with no function."
+    }
+  ],
+  "focalMatched": true,
+  "focalConfidence": 0.7,
+  "conceptMatched": false,
+  "conceptConfidence": 0.45,
+  "notes": "Three of the four targeted repairs registered: ground contact restored (plate supports from beneath), the husk finally reads as a pod vessel, and the relocated route-fragment reads as a document inside the pod. The de-clocking half-worked — 'dial/gauge' now leads but 'clock-like' persists. The weathervane reading regressed (T-bar/dumbbell + arrow, no compass motif this round), and the beads/discs still fail as seeds/evidence marks at thumbnail scale."
+}

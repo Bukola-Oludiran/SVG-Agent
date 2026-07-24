@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-e6b5cf0ff0ddf594",
+  "planSha256": "9b43b086be1c9ea8d1725e68b2badb882c0c7a90171be780eb98a9fd2ccaed3f",
+  "blindReportSha256": "3a0d955d3a3f079dc4d02bb2270ddc8aa5a17f683e6332e99a18c284e8c93d7d",
+  "elementChecks": [
+    {
+      "id": "ground-plane",
+      "recognized": true,
+      "confidence": 0.9,
+      "evidence": "The report identifies a dark oval ground shadow beneath the entire assembly."
+    },
+    {
+      "id": "route-fragment",
+      "recognized": false,
+      "confidence": 0.18,
+      "evidence": "A pale irregular shape is reported behind the instrument, but it is not identified as a torn migratory-route map fragment."
+    },
+    {
+      "id": "seed-pod",
+      "recognized": false,
+      "confidence": 0.06,
+      "evidence": "The two brown side forms are described only as ambiguous wheel- or wing-like ovals; they are not recognized as a split seed-pod husk."
+    },
+    {
+      "id": "station-assembly",
+      "recognized": true,
+      "confidence": 0.94,
+      "evidence": "The primary subject is a centered golden-and-gray mechanical instrument with a circular dial and upright mast."
+    },
+    {
+      "id": "vane",
+      "recognized": true,
+      "confidence": 0.79,
+      "evidence": "The report clearly identifies a mast topped by a horizontal right-pointing arrow, consistent with the intended vane."
+    },
+    {
+      "id": "evidence-marks",
+      "recognized": false,
+      "confidence": 0.12,
+      "evidence": "Small dial, plus-like symbols, and thin internal lines are noted as unclear at thumbnail size; no three distinct duty-verifying marks are recognized."
+    }
+  ],
+  "relationshipChecks": [
+    {
+      "id": "pod-contains-station",
+      "visible": false,
+      "confidence": 0.05,
+      "evidence": "The report observes overlap between the central instrument and brown side ovals, but neither a seed pod nor containment/emergence is identified."
+    },
+    {
+      "id": "station-bears-vane",
+      "visible": true,
+      "confidence": 0.99,
+      "evidence": "A gray vertical post is reported as rising directly from the instrument body to the right-pointing arrow."
+    },
+    {
+      "id": "assembly-on-ground",
+      "visible": true,
+      "confidence": 0.9,
+      "evidence": "The entire assembly is explicitly described as resting on the dark oval shadow beneath it."
+    },
+    {
+      "id": "route-measures-mission",
+      "visible": false,
+      "confidence": 0.18,
+      "evidence": "The pale rear shape is only described as partially behind and occluded; no route-fragment alignment or migratory measurement relationship is recognized."
+    },
+    {
+      "id": "marks-prove-duties",
+      "visible": false,
+      "confidence": 0.1,
+      "evidence": "No visible seed, weather, and route marks are identified as tagging or proving functions of the station body."
+    }
+  ],
+  "focalMatched": true,
+  "focalConfidence": 0.95,
+  "conceptMatched": false,
+  "conceptConfidence": 0.14,
+  "notes": "The central instrument and attached arrow-tipped mast read clearly as the focal mechanical assembly, but the seed-pod containment, route evidence, and three cataloging duties are not recognized. The report explicitly finds the overall object identity ambiguous."
+}

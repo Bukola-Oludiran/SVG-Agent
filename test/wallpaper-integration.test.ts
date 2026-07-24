@@ -97,6 +97,30 @@ function tiledDoc(group: WallpaperGroup): Document {
 }
 
 describe('wallpaper — codec + compile', () => {
+  it('retains authored ids on only one visual instance of a repeated motif', () => {
+    const doc: Document = {
+      size: 128,
+      root: {
+        kind: 'group',
+        children: [{
+          kind: 'symmetry',
+          id: 'repeat',
+          symmetry: { op: 'radial', count: 3 },
+          child: {
+            kind: 'group',
+            id: 'motif',
+            children: [{ kind: 'circle', id: 'dot', center: { x: 0.4, y: 0 }, r: 0.08 }],
+          },
+        }],
+      },
+    }
+    const { svg } = compileToSvg(doc)
+
+    expect(svg.match(/\bid="repeat"/g)).toHaveLength(1)
+    expect(svg.match(/\bid="motif"/g)).toHaveLength(1)
+    expect(svg.match(/\bid="dot"/g)).toHaveLength(1)
+  })
+
   it('round-trips deep-equal through MotionXML for every one of the 17 groups', () => {
     for (const g of WALLPAPER_GROUPS) {
       const doc = tiledDoc(g)

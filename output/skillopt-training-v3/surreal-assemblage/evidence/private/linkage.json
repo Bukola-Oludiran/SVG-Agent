@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "jobId": "skillopt-r3-surreal-assemblage",
+  "evidenceId": "blind-45b56ffbf552a4666ca98122d5c1ff02",
+  "candidateSkillSha256": "313fac91aa7ef7dbe1e4705958de8b9184c21068c38fd701b60386634bcfd5a5",
+  "canonicalPlanSha256": "dc640e1fafce1377a8d9edfdff1eea2a51e541de4ebe1e0f96c03c266eebe8cd",
+  "baseDocumentSha256": "62488e6d5273169f6ee398248980075024a2f866e0c130619682f0c897ad0963",
+  "finalDocumentSha256": "31d2ca2b4bd9bafbc7f1f18f2cc4bedffcb796b05e908e5e5a84ca9319f4031a",
+  "finalSvgSha256": "9c9f9beb2bae80f6ab107b5bcc820f9e4bca17171663db4fa59355157c296d34",
+  "manifestSha256": "14fe71a65a5ae7ec77c1fe719ada1b07eeafadbc86d4f9eb3711a6023add8334",
+  "viewerPromptSha256": "4ecc3f216dd9a193b07de40033b70a3a3931873e7382778e0b3feaa0d1e0a7ba",
+  "images": [
+    {
+      "filename": "frame-primary.png",
+      "sha256": "5f94a37ceddcf2c4dfa028b91fe2cbf9075ecdb276e97de8554cf366bce63157"
+    },
+    {
+      "filename": "frame-thumbnail.png",
+      "sha256": "fa8f528274397a339858728ad65633b4161effd2a1c160975c5e50637649cf43"
+    }
+  ],
+  "liveRollout": true,
+  "authority": "quarantined-evidence-only"
+}

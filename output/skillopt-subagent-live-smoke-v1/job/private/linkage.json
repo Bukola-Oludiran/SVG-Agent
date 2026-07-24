@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "jobId": "job-44f15f5ebbbc5b15",
+  "taskId": "surreal-live-skillopt-smoke",
+  "taskDescription": "Repair the existing illustration so a blind viewer recognizes a split seed pod containing and partly occluding the field station; preserve the readable station and vane.",
+  "skillSha256": "8f90b40f5c22b2f95a62300a40f1069b00d1fa3bc58be5df8e2a683a814afd21",
+  "planSha256": "9b43b086be1c9ea8d1725e68b2badb882c0c7a90171be780eb98a9fd2ccaed3f",
+  "sourceSvgSha256": "b0661086bde02bc09278ea0468295fd8ee87a974ba5d75a4993b8120b4a77edc",
+  "sourceCandidateDirectory": "/Users/damioludiran/jays-workspace/svg-agent/output/bench-art-composition-repair-v1/candidates/surreal-assemblage"
+}

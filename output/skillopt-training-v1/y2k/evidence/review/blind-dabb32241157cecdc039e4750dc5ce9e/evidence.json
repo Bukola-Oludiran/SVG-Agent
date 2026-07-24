@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-dabb32241157cecdc039e4750dc5ce9e",
+  "images": [
+    {
+      "role": "primary",
+      "filename": "frame-primary.png",
+      "sha256": "2fb1869c87f7a7e21a5a74e3d400d3264bf65c3e2b3d610c916705d78bc506bf",
+      "width": 768,
+      "height": 768
+    },
+    {
+      "role": "thumbnail",
+      "filename": "frame-thumbnail.png",
+      "sha256": "74c9650022637ff16e3ec7cb697d3845409241ee82d032df0f4074a0e158359c",
+      "width": 256,
+      "height": 256
+    }
+  ]
+}

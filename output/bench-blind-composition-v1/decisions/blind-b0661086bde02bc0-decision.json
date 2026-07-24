@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "blind-b0661086bde02bc0",
+  "accepted": false,
+  "findings": [
+    "Required element \"route-fragment\" is not independently recognizable at the required confidence.",
+    "Required element \"seed-pod\" is not independently recognizable at the required confidence.",
+    "Committed relationship \"pod-contains-station\" is not independently legible at the required confidence.",
+    "Committed relationship \"assembly-on-ground\" is not independently legible at the required confidence.",
+    "Committed relationship \"route-measures-mission\" is not independently legible at the required confidence.",
+    "Committed relationship \"marks-prove-duties\" is not independently legible at the required confidence.",
+    "The blind one-sentence reading does not match the committed concept."
+  ],
+  "requiredElementIds": [
+    "route-fragment",
+    "seed-pod",
+    "station-assembly",
+    "vane",
+    "evidence-marks"
+  ],
+  "relationshipIds": [
+    "pod-contains-station",
+    "station-bears-vane",
+    "assembly-on-ground",
+    "route-measures-mission",
+    "marks-prove-duties"
+  ]
+}
