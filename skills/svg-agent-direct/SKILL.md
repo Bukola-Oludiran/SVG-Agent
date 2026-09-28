@@ -1,0 +1,33 @@
+---
+name: svg-agent-direct
+description: Direct and assemble short films from SVG-Agent and Motion Studio projects, including storyboards, shot timing, cameras, continuity review, deterministic captures, offline playback, and silent MP4 export. Use for multi-shot storytelling; use svg-agent-animate for motion within one shot and svg-agent-rig for mesh or bone authoring.
+---
+
+# Direct an editable short film
+
+Deliver a story expressed in film and shot data, with a portable project, viewable film, and inspected evidence. Human creative feedback and automated validation answer different questions. Do not describe structural success as narrative approval or this local workflow as an optimized filmmaking model.
+
+Read [the film contract](references/film-format.md) before authoring. When planning how shots connect, use [the transition vocabulary](references/transitions.md). The implementation is in `$SVG_AGENT_DIR/src/film/`; default checkout is `~/Code/SVG-Agent`.
+
+1. Inspect available drawings and rigs before choosing actions. Write a short shot list with narrative purpose, framing, action beats, and start/end continuity. Specify the transition into the next shot and its narrative purpose; record any proposed effect duration in frames in the shot notes. Identify missing hands, expressions, and facing variants. A mesh can bend artwork; it cannot invent hidden anatomy or replace a walking pose.
+2. Make a rough animatic and inspect beginning, action peak, and end of each shot. Preserve the requested story and style. Record any assumptions and unresolved visual problems in the project notes.
+
+Before animating replacement anatomy, compare it with the source at the closest planned framing: silhouette and volume, joint/cuff shapes, hand-to-body proportions, finger articulation, line weight, palette, and texture. Revise visibly simplified or mechanical-looking parts before using the close view; preserving the face and costume alone does not preserve the drawing's style.
+3. Author each shot as a complete Studio project. Use `svg-agent-rig` for rest bones and weights, and `svg-agent-animate` for authored motion and its frame/onion review. Keep original vectors and stable target IDs. Use authored eye keys when seeded idle blinking would interrupt an acting beat.
+4. Assemble the film. Use one film clock and the existing renderer. Define pose visibility at frame zero; do not animate opacity on those same targets. Bake held-prop offsets from an evaluated anchor with `bakeAttachment` when needed, and inspect handoffs. Check planted feet rather than accepting a sliding character.
+5. Validate and capture the film with this skill's helper. Inspect the contact sheet, both sides of cuts, pose swaps, and interactions at composition resolution. Mesh evidence alone does not include all part/group motion. Revise the cause of a defect and use a new capture directory.
+
+Review silent beats for observable cause and change: establish the character's gaze toward the relevant object, keep expressive facial features visible, and contrast the reaction with the preceding pose through a readable preparation, change, and hold. Show the action connecting materially different prop states with intermediate artwork or a motivated cut; an unexplained visibility swap is not that action. Watch available playback at normal speed as well as sampled poses, and describe what the images actually communicate before comparing with the intended beats. Revise ambiguous attention or reactions; if playback was not inspected, leave timing judgments provisional.
+6. Package and render. Deliver the editable film, shot projects, offline player, and requested video. Include diagnostics, technical results, visual-review notes, and remaining limitations. A missing encoder or static WebGL fallback is incomplete video delivery, not a successful animated export.
+
+```sh
+bash <skill-dir>/scripts/film.sh validate film.project.json
+bash <skill-dir>/scripts/film.sh inspect film.project.json
+bash <skill-dir>/scripts/film.sh capture film.project.json /tmp/film-review-01
+bash <skill-dir>/scripts/film.sh package film.project.json /tmp/film-offline-01
+bash <skill-dir>/scripts/film.sh render film.project.json /tmp/film-render-01
+```
+
+The helper requires installed SVG-Agent dependencies and Chromium. Rendering MP4 also requires FFmpeg and ffprobe on PATH. It does not install dependencies or call model APIs. Output directories must be new. Capture/export drives exact frame seeks; never use screenshot delays to set animation time.
+
+For a direction revision, change camera keys, motion, cues, or shot durations in data, recapture the affected frames and adjacent cuts, and explain the observable change. Do not change playback code to hard-code a subject's actions.

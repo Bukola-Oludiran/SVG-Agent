@@ -10,9 +10,7 @@
 // The load-bearing correctness move is the UNION heal: per-glyph polygons are unioned into ONE clean
 // MultiPolygon, so overlapping/kerned glyphs and diacritics don't cancel under even-odd fill.
 
-import * as opentypeNs from 'opentype.js'
-import { fileURLToPath } from 'node:url'
-import { dirname, join } from 'node:path'
+import { loadVendoredFont, vendoredFontPath } from './font-loader'
 import * as pcNs from 'polygon-clipping'
 import type { MultiPolygon } from 'polygon-clipping'
 import { flattenToRings, FLATTEN_TOL } from '../compile/flatten'
@@ -31,11 +29,9 @@ interface OtFont {
   glyphs: { get(index: number): OtGlyph | undefined } // out-of-range index → undefined (corrupt GSUB)
   substitution: { getLigatures(feature: string): OtLigature[] }
 }
-const opentype = ((opentypeNs as { default?: unknown }).default ?? opentypeNs) as { loadSync(path: string): OtFont }
 const pc = ((pcNs as { default?: typeof pcNs }).default ?? pcNs) as typeof pcNs
 const { union } = pc
 
-const FONT_DIR = join(dirname(fileURLToPath(import.meta.url)), 'fonts')
 const fontCache = new Map<string, OtFont>()
 
 /** Apply a case transform to run content at ONE shared point (consumed by the `<text>` emit AND the
@@ -55,7 +51,7 @@ export function casedContent(content: string, c?: 'upper' | 'lower' | 'title'): 
 export function vendoredFontFiles(): string[] {
   const files = new Set<string>()
   for (const entry of Object.values(FONTS)) for (const f of Object.values(entry.files)) if (f) files.add(f)
-  return [...files].map((f) => join(FONT_DIR, f))
+  return [...files].map((f) => vendoredFontPath(f))
 }
 
 /** Load a vendored font (sync + memoized — the resolver is fully synchronous; no Promise/fetch). */
@@ -64,7 +60,7 @@ export function loadFont(name: FontName, weight: FontWeight = 'regular'): OtFont
   const file = entry.files[weight] ?? entry.files.regular!
   let font = fontCache.get(file)
   if (!font) {
-    font = opentype.loadSync(join(FONT_DIR, file))
+    font = loadVendoredFont(file) as OtFont
     fontCache.set(file, font)
   }
   return font

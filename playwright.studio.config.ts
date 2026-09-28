@@ -1,0 +1,16 @@
+import { defineConfig, devices } from '@playwright/test'
+/** Exercise the shipped static build, including lazy renderer and compiler/font chunks. */
+export default defineConfig({
+  testDir: './e2e',
+  testMatch: 'motion-studio.spec.ts',
+  fullyParallel: false,
+  use: { baseURL: 'http://localhost:5191', headless: true },
+  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  webServer: {
+    command:
+      'npx vite preview --config web/studio.vite.config.ts --port 5191 --strictPort',
+    url: 'http://localhost:5191/studio.html',
+    reuseExistingServer: false,
+    timeout: 30000,
+  },
+})

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Motion Studio · SVG-Agent</title>
+    <link rel="stylesheet" href="./studio.css" />
+  </head>
+  <body>
+    <header>
+      <strong>Motion Studio <small>SVG-Agent</small></strong
+      ><label class="button"
+        >Open<input
+          id="open"
+          type="file"
+          accept=".svg,.xml,.json"
+          hidden /></label
+      ><button id="demo">Example</button><button id="save">Save project</button
+      ><button id="save-motion">Save motion</button
+      ><button id="undo">Undo</button><button id="redo">Redo</button
+      ><span id="status" role="status">Ready</span>
+    </header>
+    <main>
+      <aside>
+        <h2>Parts & bones</h2>
+        <div id="tree"></div>
+        <hr />
+        <h2>Mesh rigging</h2>
+        <label
+          >Grid cells
+          <input
+            id="density"
+            type="number"
+            min="1"
+            max="64"
+            value="12" /></label
+        ><button id="rig">Rig checked SVG parts</button
+        ><label><input id="rest-mode" type="checkbox" /> Edit rest pose</label
+        ><button id="add-bone">Add bone</button
+        ><button id="delete-bone">Delete bone</button
+        ><label
+          >Parent
+          <select id="parent"></select></label
+        ><button id="auto-weights">Reset automatic weights</button
+        ><label
+          >Overlay
+          <select id="overlay-mode">
+            <option value="bones">Bones</option>
+            <option value="mesh">Mesh</option>
+            <option value="weights">Weights</option>
+          </select></label
+        ><label
+          >Brush
+          <select id="brush">
+            <option value="off">Off</option>
+            <option value="paint">Paint</option>
+            <option value="erase">Erase</option>
+          </select></label
+        ><label
+          >Radius
+          <input
+            id="radius"
+            type="number"
+            min="0.01"
+            step="0.05"
+            value="0.2" /></label
+        ><label
+          >Strength
+          <input
+            id="strength"
+            type="number"
+            min="0"
+            max="1"
+            step="0.05"
+            value="0.2"
+        /></label>
+      </aside>
+      <section id="stage-region">
+        <div id="stage"></div>
+        <svg id="overlay" aria-label="Rig and pivot controls"></svg>
+        <div id="empty">
+          Open SVG, MoonXML, a Scopper bundle, or a studio project.
+        </div>
+      </section>
+      <aside id="inspector">
+        <h2>Motion inspector</h2>
+        <p id="selection">Select a part</p>
+        <label
+          >Preset
+          <select id="verb">
+            <option>bob</option>
+            <option>swing</option>
+            <option>limb</option>
+            <option>breathe</option>
+            <option>blink</option>
+            <option>wag</option>
+            <option>fade</option>
+            <option>float</option>
+          </select></label
+        ><button id="add-preset">Add preset</button
+        ><label
+          >Track
+          <select id="track"></select></label
+        ><label
+          >Amount
+          <input id="amount" type="number" step="0.1" value="5" /></label
+        ><label
+          >Period
+          <input
+            id="period"
+            type="number"
+            min="0.01"
+            step="0.1"
+            value="2" /></label
+        ><label
+          >Delay <input id="delay" type="number" step="0.1" value="0" /></label
+        ><label
+          >Easing
+          <select id="ease"></select></label
+        ><button id="convert">Convert to keyframes</button
+        ><button id="delete-track">Delete track</button>
+        <hr />
+        <label
+          >Property
+          <select id="property">
+            <option>x</option>
+            <option>y</option>
+            <option>rotation</option>
+            <option>scaleX</option>
+            <option>scaleY</option>
+            <option>opacity</option>
+            <option>angle</option>
+          </select></label
+        ><label
+          >Value
+          <input id="key-value" type="number" step="0.1" value="0" /></label
+        ><label
+          >Key time
+          <input
+            id="key-time"
+            type="number"
+            min="0"
+            step="0.01"
+            value="0" /></label
+        ><button id="set-key">Set keyframe</button
+        ><button id="delete-key">Delete selected key</button>
+        <hr />
+        <h2>Sequences</h2>
+        <button id="add-sequence">New sequence step</button
+        ><label
+          >Sequence
+          <select id="sequence"></select></label
+        ><label
+          >Steps JSON
+          <textarea id="steps" rows="5" spellcheck="false"></textarea></label
+        ><button id="apply-sequence">Apply steps</button>
+      </aside>
+    </main>
+    <footer>
+      <div class="transport">
+        <button id="play">Play</button><button id="pause">Pause</button
+        ><button id="revert">Rest pose</button><output id="time">0.00s</output
+        ><input
+          id="scrub"
+          aria-label="Timeline time"
+          type="range"
+          min="0"
+          max="6"
+          step="0.001"
+          value="0"
+        /><label
+          >Preview
+          <input
+            id="duration"
+            type="number"
+            min="0.1"
+            max="3600"
+            step="0.5"
+            value="6"
+        /></label>
+      </div>
+      <div id="timeline"></div>
+    </footer>
+    <script type="module" src="./studio.ts"></script>
+  </body>
+</html>

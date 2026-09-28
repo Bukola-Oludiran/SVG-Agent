@@ -1,0 +1,1014 @@
+import { createMotion } from '../src/motion/player'
+import {
+  compileMotion,
+  convertPreset,
+  emptyMotion,
+  restValue,
+} from '../src/motion/core'
+import {
+  easingNames,
+  parseMotion,
+  parseProject,
+  validateMesh,
+} from '../src/motion/schema'
+import {
+  autoWeights,
+  importScopper,
+  paintWeights,
+  normalizedToPixel,
+  pixelToNormalized,
+  skinPart,
+  worldBones,
+} from '../src/motion/rig'
+import { rigSvg, sanitizeSvg } from '../src/motion/svg-import'
+import type {
+  Bone,
+  MeshPart,
+  MotionController,
+  Preset,
+  Property,
+  StudioProject,
+} from '../src/motion/types'
+const $ = <T extends HTMLElement = HTMLElement>(id: string) =>
+  document.getElementById(id) as T
+const input = (id: string) => $<HTMLInputElement>(id),
+  select = (id: string) => $<HTMLSelectElement>(id),
+  number = (id: string) => Number(input(id).value)
+let project: StudioProject | undefined,
+  player: MotionController | undefined,
+  selected = '',
+  trackId = '',
+  boneId = '',
+  keyIndex = -1,
+  time = 0,
+  generation = 0,
+  playing = false
+const checked = new Set<string>(),
+  undo: string[] = [],
+  redo: string[] = []
+const uid = () => crypto.randomUUID()
+const status = (message: string) => {
+  $('status').textContent = message
+}
+const fail = (error: unknown) =>
+  status(error instanceof Error ? error.message : String(error))
+const listen = (id: string, event: string, fn: () => unknown) =>
+  $(id).addEventListener(event, () => {
+    try {
+      Promise.resolve(fn()).catch(fail)
+    } catch (e) {
+      fail(e)
+    }
+  })
+const option = (value: string, label = value) => {
+  const o = document.createElement('option')
+  o.value = value
+  o.textContent = label
+  return o
+}
+for (const name of easingNames) select('ease').append(option(name))
+const snapshot = () => JSON.stringify(project)
+function validate() {
+  if (!project) return
+  project = parseProject(project)
+  compileMotion(project.motion)
+}
+async function edit(fn: () => void) {
+  if (!project) return
+  const before = snapshot()
+  try {
+    fn()
+    validate()
+    undo.push(before)
+    redo.length = 0
+    await rebuild()
+  } catch (e) {
+    project = JSON.parse(before) as StudioProject
+    await rebuild()
+    throw e
+  }
+}
+function part(): MeshPart | undefined {
+  return project?.asset.kind === 'mesh'
+    ? project.asset.parts.find((p) => p.id === selected)
+    : undefined
+}
+function activeTrack() {
+  return project?.motion.tracks.find((t) => t.id === trackId)
+}
+function activePreset() {
+  return project?.motion.presets.find((t) => t.id === trackId)
+}
+function stop() {
+  playing = false
+  player?.pause()
+  $('play').textContent = 'Play'
+}
+function updateTime(t: number) {
+  time = t
+  input('scrub').value = String(t)
+  $('time').textContent = `${t.toFixed(2)}s`
+  if (playing && project && t >= project.motion.previewDuration) {
+    player?.seek(0)
+  }
+  drawOverlay()
+}
+let locks = 0
+let disabledBefore = new Map<
+  | HTMLButtonElement
+  | HTMLInputElement
+  | HTMLSelectElement
+  | HTMLTextAreaElement,
+  boolean
+>()
+function lock() {
+  if (locks++ === 0) {
+    disabledBefore = new Map(
+      Array.from(
+        document.querySelectorAll<
+          | HTMLButtonElement
+          | HTMLInputElement
+          | HTMLSelectElement
+          | HTMLTextAreaElement
+        >('button,input,select,textarea'),
+      ).map((el) => [el, el.disabled]),
+    )
+    for (const el of disabledBefore.keys()) el.disabled = true
+    document.body.setAttribute('aria-busy', 'true')
+  }
+  return () => {
+    if (--locks === 0) {
+      for (const [el, disabled] of disabledBefore) el.disabled = disabled
+      document.body.removeAttribute('aria-busy')
+      $('undo').toggleAttribute('disabled', !undo.length)
+      $('redo').toggleAttribute('disabled', !redo.length)
+    }
+  }
+}
+async function rebuild() {
+  const unlock = lock()
+  try {
+    if (!project) return
+    const token = ++generation
+    stop()
+    player?.destroy()
+    player = undefined
+    $('stage').replaceChildren()
+    $('empty').hidden = true
+    const stage = $('stage')
+    let surface: HTMLElement | SVGSVGElement = stage
+    if (project.asset.kind === 'svg') {
+      const clean = sanitizeSvg(project.asset.source)
+      project.asset.source = clean.source
+      stage.innerHTML = clean.source
+      surface = stage.querySelector('svg')!
+      surface.addEventListener('click', (e) => {
+        const el = (e.target as Element).closest('[id]')
+        if (el && surface.contains(el)) {
+          selected = el.id
+          boneId = ''
+          refresh()
+          drawOverlay()
+        }
+      })
+    }
+    const created = await createMotion(surface, project.asset, project.motion, {
+      observeVisibility: false,
+      onTime: updateTime,
+    })
+    if (token !== generation) {
+      created.destroy()
+      return
+    }
+    player = created
+    player.seek(input('rest-mode').checked ? 0 : time)
+    if (input('rest-mode').checked) player.revert()
+    refresh()
+    drawOverlay()
+    status(player.diagnostics.map((d) => d.message).join('\n') || 'Ready')
+  } finally {
+    unlock()
+  }
+}
+function refresh() {
+  if (!project) return
+  input('duration').value = String(project.motion.previewDuration)
+  input('scrub').max = String(project.motion.previewDuration)
+  const tree = $('tree')
+  tree.replaceChildren()
+  const row = (id: string, bone = false) => {
+    const div = document.createElement('div')
+    div.className = `tree-row${bone ? ' bone' : ''}`
+    if (!bone && project!.asset.kind === 'svg') {
+      const check = document.createElement('input')
+      check.type = 'checkbox'
+      check.checked = checked.has(id)
+      check.setAttribute('aria-label', `Rig ${id}`)
+      check.onchange = () =>
+        check.checked ? checked.add(id) : checked.delete(id)
+      div.append(check)
+    }
+    const button = document.createElement('button')
+    button.textContent = id
+    button.classList.toggle(
+      'active',
+      bone ? boneId === id : selected === id && !boneId,
+    )
+    button.onclick = () => {
+      if (bone) boneId = id
+      else {
+        selected = id
+        boneId = ''
+      }
+      refresh()
+      drawOverlay()
+    }
+    div.append(button)
+    tree.append(div)
+  }
+  if (project.asset.kind === 'svg')
+    for (const el of Array.from(
+      $('stage').querySelectorAll<SVGGraphicsElement>('[id]'),
+    ))
+      if (
+        typeof el.getBBox === 'function' &&
+        !el.closest('defs,clipPath,mask,pattern,marker')
+      )
+        row(el.id)
+      else {
+      } // Keep SVG iteration separate from mesh parts.
+  if (project.asset.kind === 'mesh')
+    for (const g of project.asset.groups ?? []) row(g.id)
+  if (project.asset.kind === 'mesh')
+    for (const p of project.asset.parts) {
+      row(p.id)
+      for (const b of p.bones) {
+        const div = document.createElement('div')
+        div.className = 'tree-row bone'
+        const button = document.createElement('button')
+        button.textContent = b.id
+        button.classList.toggle('active', boneId === b.id)
+        button.onclick = () => {
+          selected = p.id
+          boneId = b.id
+          refresh()
+          drawOverlay()
+        }
+        div.append(button)
+        tree.append(div)
+      }
+    }
+  $('selection').textContent = boneId || selected || 'Select a part'
+  const tracks = [...project.motion.presets, ...project.motion.tracks].filter(
+    (t) => t.target === (boneId || selected),
+  )
+  select('track').replaceChildren(
+    ...tracks.map((t) => option(t.id, 'verb' in t ? t.verb : t.property)),
+  )
+  if (!tracks.some((t) => t.id === trackId)) trackId = tracks[0]?.id ?? ''
+  select('track').value = trackId
+  const preset = activePreset(),
+    track = activeTrack()
+  input('amount').value = String(preset?.amount ?? 5)
+  input('period').value = String(preset?.period ?? 2)
+  input('delay').value = String(preset?.delay ?? track?.delay ?? 0)
+  select('ease').value =
+    preset?.ease ?? track?.keys[keyIndex]?.ease ?? 'sine.inOut'
+  if (track) {
+    select('property').value = track.property
+    const key = track.keys[keyIndex]
+    if (key) {
+      input('key-value').value = String(key.value)
+      input('key-time').value = String(key.time)
+    }
+  }
+  select('parent').replaceChildren(
+    option('', 'None'),
+    ...(part()
+      ?.bones.filter((b) => b.id !== boneId)
+      .map((b) => option(b.id)) ?? []),
+  )
+  select('parent').value =
+    part()?.bones.find((b) => b.id === boneId)?.parent ?? ''
+  const prev = select('sequence').value
+  select('sequence').replaceChildren(
+    ...project.motion.sequences.map((s) => option(s.id)),
+  )
+  select('sequence').value = project.motion.sequences.some((s) => s.id === prev)
+    ? prev
+    : (project.motion.sequences[0]?.id ?? '')
+  $<HTMLTextAreaElement>('steps').value = JSON.stringify(
+    project.motion.sequences.find((s) => s.id === select('sequence').value)
+      ?.steps ?? [],
+    null,
+    2,
+  )
+  $('undo').toggleAttribute('disabled', !undo.length)
+  $('redo').toggleAttribute('disabled', !redo.length)
+  timeline()
+}
+function timeline() {
+  const root = $('timeline')
+  root.replaceChildren()
+  if (!project) return
+  const duration = project.motion.previewDuration
+  const lane = (label: string) => {
+    const row = document.createElement('div')
+    row.className = 'lane'
+    const text = document.createElement('span')
+    text.className = 'lane-label'
+    text.textContent = label
+    const body = document.createElement('div')
+    body.className = 'lane-body'
+    row.append(text, body)
+    root.append(row)
+    return body
+  }
+  for (const p of project.motion.presets) {
+    const body = lane(`${p.target} · ${p.verb}`),
+      block = document.createElement('button')
+    block.className = 'preset-block'
+    block.textContent = p.verb
+    block.style.left = `${(Math.max(0, p.delay ?? 0) / duration) * 100}%`
+    block.style.width = `${Math.min((p.period / duration) * 100, 100)}%`
+    block.onclick = () => {
+      selected = p.target
+      boneId = ''
+      trackId = p.id
+      refresh()
+      drawOverlay()
+    }
+    body.append(block)
+  }
+  for (const track of project.motion.tracks) {
+    const body = lane(`${track.target} · ${track.property}`)
+    track.keys.forEach((key, index) => {
+      if (key.time > duration) return
+      const button = document.createElement('button')
+      button.className = 'key'
+      button.style.left = `${(key.time / duration) * 100}%`
+      button.title = `${key.time}s: ${key.value}`
+      button.setAttribute(
+        'aria-label',
+        `${track.target} ${track.property} key ${index}`,
+      )
+      button.onpointerdown = (e) => {
+        e.preventDefault()
+        trackId = track.id
+        keyIndex = index
+        const meshPart =
+          project!.asset.kind === 'mesh'
+            ? project!.asset.parts.find((p) =>
+                p.bones.some((b) => b.id === track.target),
+              )
+            : undefined
+        selected = meshPart?.id ?? track.target
+        boneId = meshPart ? track.target : ''
+        const rect = body.getBoundingClientRect()
+        const end = (up: PointerEvent) => {
+          window.removeEventListener('pointerup', end)
+          const next = Math.max(
+            0,
+            Math.min(
+              duration,
+              ((up.clientX - rect.left) / rect.width) * duration,
+            ),
+          )
+          void edit(() => {
+            track.keys[index]!.time = Math.round(next * 100) / 100
+            track.keys.sort((a, b) => a.time - b.time)
+            keyIndex = track.keys.findIndex(
+              (k) => k.time === Math.round(next * 100) / 100,
+            )
+          }).catch(fail)
+        }
+        window.addEventListener('pointerup', end)
+        refresh()
+      }
+      body.append(button)
+    })
+  }
+  for (const sequence of project.motion.sequences) {
+    const body = lane(`Sequence · ${sequence.id}`)
+    let cursor = 0
+    const labels = new Map<string, number>()
+    for (const [index, step] of sequence.steps.entries()) {
+      let start = cursor
+      if (typeof step.at === 'number') start = step.at
+      if (typeof step.at === 'string') {
+        const [label, offset] = step.at.split('+=')
+        start = (labels.get(label!) ?? cursor) + Number(offset ?? 0)
+      }
+      const block = document.createElement('button')
+      block.className = 'sequence-block'
+      block.textContent = step.targets.join(', ')
+      block.style.left = `${(start / duration) * 100}%`
+      block.style.width = `${(step.duration / duration) * 100}%`
+      block.title = 'Drag to resize step'
+      const originalStart = start
+      block.onpointerdown = (e) => {
+        e.preventDefault()
+        const rect = body.getBoundingClientRect()
+        const end = (up: PointerEvent) => {
+          window.removeEventListener('pointerup', end)
+          void edit(() => {
+            sequence.steps[index]!.duration = Math.max(
+              0.01,
+              Math.round(
+                (((up.clientX - rect.left) / rect.width) * duration -
+                  originalStart) *
+                  100,
+              ) / 100,
+            )
+          }).catch(fail)
+        }
+        window.addEventListener('pointerup', end)
+      }
+      body.append(block)
+      cursor = Math.max(cursor, start + step.duration)
+      if (step.label) labels.set(step.label, start + step.duration)
+    }
+  }
+}
+function overlayPoint(x: number, y: number): [number, number] {
+  const region = $('stage-region').getBoundingClientRect(),
+    stage = $('stage').getBoundingClientRect()
+  if (project?.asset.kind === 'mesh') {
+    const asset = project.asset,
+      fit = Math.min(stage.width / asset.width, stage.height / asset.height),
+      p = normalizedToPixel(x, y, asset.width, asset.height)
+    return [
+      stage.left -
+        region.left +
+        (stage.width - asset.width * fit) / 2 +
+        p[0] * fit,
+      stage.top -
+        region.top +
+        (stage.height - asset.height * fit) / 2 +
+        p[1] * fit,
+    ]
+  }
+  return [x - region.left, y - region.top]
+}
+function pointerPoint(e: PointerEvent): [number, number] {
+  const stage = $('stage').getBoundingClientRect()
+  if (project?.asset.kind === 'mesh') {
+    const a = project.asset,
+      fit = Math.min(stage.width / a.width, stage.height / a.height)
+    return pixelToNormalized(
+      (e.clientX - stage.left - (stage.width - a.width * fit) / 2) / fit,
+      (e.clientY - stage.top - (stage.height - a.height * fit) / 2) / fit,
+      a.width,
+      a.height,
+    )
+  }
+  const svg = $('stage').querySelector('svg')!
+  const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(
+    svg.getScreenCTM()!.inverse(),
+  )
+  return [p.x, p.y]
+}
+function drawOverlay() {
+  const overlay = $('overlay')
+  overlay.replaceChildren()
+  if (!project) return
+  const add = (tag: string, attrs: Record<string, string | number>) => {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', tag)
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v))
+    overlay.append(el)
+    return el
+  }
+  const line = (a: [number, number], b: [number, number], color = '#6edcc2') =>
+    add('line', {
+      x1: a[0],
+      y1: a[1],
+      x2: b[0],
+      y2: b[1],
+      stroke: color,
+      'stroke-width': 2,
+    })
+  const handle = (p: [number, number], name: string) =>
+    add('circle', {
+      cx: p[0],
+      cy: p[1],
+      r: 6,
+      fill: '#7fe3c0',
+      stroke: '#10131a',
+      'stroke-width': 2,
+      'data-handle': name,
+    })
+  const p = part()
+  overlay.classList.toggle(
+    'painting',
+    !!p && input('rest-mode').checked && select('brush').value !== 'off',
+  )
+  if (p) {
+    const rest = input('rest-mode').checked,
+      samples = rest ? [] : compileMotion(project.motion).sample(time),
+      angles = Object.fromEntries(
+        samples
+          .filter((s) => s.property === 'angle')
+          .map((s) => [s.target, s.value]),
+      ),
+      positions = rest ? p.rest : skinPart(p, angles),
+      world = worldBones(p.bones, angles)
+    const pos = (i: number) =>
+      overlayPoint(positions[i * 2]!, positions[i * 2 + 1]!)
+    if (select('overlay-mode').value === 'mesh')
+      for (let i = 0; i < p.indices.length; i += 3) {
+        line(pos(p.indices[i]!), pos(p.indices[i + 1]!), '#54677a')
+        line(pos(p.indices[i + 1]!), pos(p.indices[i + 2]!), '#54677a')
+        line(pos(p.indices[i + 2]!), pos(p.indices[i]!), '#54677a')
+      }
+    if (select('overlay-mode').value === 'weights') {
+      const bi = p.bones.findIndex((b) => b.id === boneId)
+      for (let i = 0; i < p.rest.length / 2; i++) {
+        let w = 0
+        for (let k = 0; k < 4; k++)
+          if (p.skin.indices[i * 4 + k] === bi) w += p.skin.weights[i * 4 + k]!
+        const v = pos(i)
+        add('circle', {
+          cx: v[0],
+          cy: v[1],
+          r: 3,
+          fill: `hsl(${220 - w * 220} 90% 60%)`,
+        })
+      }
+    }
+    for (const [index, b] of p.bones.entries()) {
+      const m = world[index]!,
+        transform = (v: [number, number]): [number, number] =>
+          rest
+            ? v
+            : [
+                m[0] * v[0] + m[2] * v[1] + m[4],
+                m[1] * v[0] + m[3] * v[1] + m[5],
+              ],
+        a = overlayPoint(...transform(b.pivot)),
+        tip = overlayPoint(...transform(b.tip))
+      line(a, tip, b.id === boneId ? '#ffcc80' : '#7fe3c0')
+      if (rest) {
+        handle(a, `bone:${index}:pivot`)
+        handle(tip, `bone:${index}:tip`)
+      }
+    }
+  } else if (project.asset.kind === 'svg' && selected) {
+    const el = Array.from(
+      $('stage').querySelectorAll<SVGGraphicsElement>('[id]'),
+    ).find((el) => el.id === selected)
+    if (el) {
+      const r = el.getBoundingClientRect(),
+        a = overlayPoint(r.left, r.top)
+      add('rect', {
+        x: a[0],
+        y: a[1],
+        width: r.width,
+        height: r.height,
+        fill: 'none',
+        stroke: '#7fe3c0',
+        'stroke-dasharray': '4 3',
+      })
+      const pivot = activePreset()?.pivot ?? activeTrack()?.pivot
+      let x = r.left + r.width * 0.5,
+        y = r.top + r.height * 0.5
+      if (pivot?.kind === 'point') {
+        const svg = $('stage').querySelector('svg')!,
+          vb = svg.viewBox.baseVal
+        const point = new DOMPoint(
+          pivot.space === 'document'
+            ? pivot.x
+            : vb.x + ((pivot.x + 1) * vb.width) / 2,
+          pivot.space === 'document'
+            ? pivot.y
+            : vb.y + ((1 - pivot.y) * vb.height) / 2,
+        ).matrixTransform(svg.getScreenCTM()!)
+        x = point.x
+        y = point.y
+      } else if (pivot?.kind === 'box') {
+        x = r.left + r.width * pivot.x
+        y = r.top + r.height * pivot.y
+      }
+      handle(overlayPoint(x, y), 'pivot')
+    }
+  }
+}
+$('overlay').addEventListener('pointerdown', (e) => {
+  const event = e as PointerEvent
+  if (!project) return
+  const name = (event.target as Element).getAttribute('data-handle'),
+    p = part(),
+    brush = select('brush').value
+  if (!name && !(p && brush !== 'off' && input('rest-mode').checked)) return
+  event.preventDefault()
+  stop()
+  const before = snapshot()
+  const move = (ev: PointerEvent) => {
+    const point = pointerPoint(ev)
+    if (name?.startsWith('bone:') && p) {
+      const [, i, key] = name.split(':')
+      p.bones[Number(i)]![key as 'pivot' | 'tip'] = point
+    } else if (name === 'pivot') {
+      const t = activePreset() ?? activeTrack()
+      if (t)
+        t.pivot = { kind: 'point', space: 'document', x: point[0], y: point[1] }
+    } else if (p && boneId) {
+      paintWeights(
+        p,
+        boneId,
+        point,
+        Math.max(0.01, number('radius')),
+        number('strength') * (brush === 'erase' ? -1 : 1),
+      )
+    }
+    drawOverlay()
+  }
+  move(event)
+  const end = () => {
+    window.removeEventListener('pointermove', move)
+    window.removeEventListener('pointerup', end)
+    try {
+      validate()
+      undo.push(before)
+      redo.length = 0
+      void rebuild().catch(fail)
+    } catch (error) {
+      project = JSON.parse(before) as StudioProject
+      void rebuild()
+      fail(error)
+    }
+  }
+  window.addEventListener('pointermove', move)
+  window.addEventListener('pointerup', end)
+})
+async function openFile(file: File) {
+  const text = await file.text()
+  let next: StudioProject
+  let warnings: string[] = []
+  if (file.name.endsWith('.json')) {
+    const json: unknown = JSON.parse(text)
+    if ((json as { asset?: unknown }).asset) next = parseProject(json)
+    else if ((json as { parts?: unknown }).parts)
+      next = {
+        version: 1,
+        source: { kind: 'scopper', text },
+        asset: importScopper(json),
+        motion: emptyMotion(),
+      }
+    else {
+      if (!project) throw new Error('Open artwork before motion.json')
+      await edit(() => {
+        project!.motion = parseMotion(json)
+      })
+      return
+    }
+  } else {
+    let svg = text
+    const moonxml = !/<svg(?:\s|>)/i.test(text)
+    if (moonxml) {
+      const [{ xmlToDocument }, { compileToSvg }] = await Promise.all([
+        import('../src/ir/xml'),
+        import('../src/compile/resolve'),
+      ])
+      const doc = xmlToDocument(text)
+      await (await import('./font-loader.browser')).preloadFonts()
+      svg = compileToSvg(doc).svg
+    }
+    const clean = sanitizeSvg(svg)
+    warnings = clean.warnings
+    next = {
+      version: 1,
+      source: { kind: moonxml ? 'moonxml' : 'svg', text },
+      asset: { kind: 'svg', source: clean.source },
+      motion: emptyMotion(),
+    }
+  }
+  compileMotion(next.motion)
+  if (next.asset.kind === 'mesh') validateMesh(next.asset)
+  project = next
+  selected = ''
+  boneId = ''
+  trackId = ''
+  time = 0
+  undo.length = 0
+  redo.length = 0
+  checked.clear()
+  await rebuild()
+  if (warnings.length) status(warnings.join('\n'))
+}
+listen('open', 'change', async () => {
+  const file = input('open').files?.[0]
+  if (file) await openFile(file)
+  input('open').value = ''
+})
+const download = (name: string, value: unknown) => {
+  const url = URL.createObjectURL(
+    new Blob([JSON.stringify(value, null, 2)], { type: 'application/json' }),
+  )
+  const a = document.createElement('a')
+  a.href = url
+  a.download = name
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+listen('save', 'click', () => {
+  if (project) {
+    validate()
+    download('motion-studio.project.json', project)
+    status('Project downloaded')
+  }
+})
+listen('save-motion', 'click', () => {
+  if (project) {
+    compileMotion(project.motion)
+    download('motion.json', project.motion)
+  }
+})
+listen('undo', 'click', async () => {
+  const previous = undo.pop()
+  if (previous) {
+    redo.push(snapshot())
+    project = JSON.parse(previous) as StudioProject
+    await rebuild()
+  }
+})
+listen('redo', 'click', async () => {
+  const next = redo.pop()
+  if (next) {
+    undo.push(snapshot())
+    project = JSON.parse(next) as StudioProject
+    await rebuild()
+  }
+})
+listen('play', 'click', () => {
+  input('rest-mode').checked = false
+  playing = true
+  player?.play()
+  $('play').textContent = 'Playing'
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches)
+    status('Reduced motion enabled. Use the scrubber to inspect poses.')
+})
+listen('pause', 'click', stop)
+listen('revert', 'click', () => {
+  stop()
+  player?.revert()
+})
+listen('scrub', 'input', () => {
+  stop()
+  input('rest-mode').checked = false
+  player?.seek(number('scrub'))
+})
+listen('duration', 'change', () =>
+  edit(() => {
+    project!.motion.previewDuration = number('duration')
+  }),
+)
+listen('track', 'change', () => {
+  trackId = select('track').value
+  keyIndex = -1
+  refresh()
+  drawOverlay()
+})
+listen('add-preset', 'click', () =>
+  edit(() => {
+    if (!selected || boneId)
+      throw new Error(
+        'Select an artwork part for a preset; use angle keyframes for bones',
+      )
+    const verb = select('verb').value as Preset['verb']
+    const p: Preset = {
+      id: uid(),
+      target: selected,
+      verb,
+      amount: verb === 'breathe' ? 0.02 : 5,
+      period: 2,
+    }
+    project!.motion.presets.push(p)
+    trackId = p.id
+  }),
+)
+for (const id of ['amount', 'period', 'delay', 'ease'])
+  listen(id, 'change', () =>
+    edit(() => {
+      const p = activePreset(),
+        t = activeTrack()
+      if (p) {
+        p.amount = number('amount')
+        p.period = number('period')
+        p.delay = number('delay')
+        p.ease = select('ease').value
+      } else if (t) {
+        t.delay = number('delay')
+        if (keyIndex >= 0) t.keys[keyIndex]!.ease = select('ease').value
+      }
+    }),
+  )
+listen('convert', 'click', () =>
+  edit(() => {
+    project!.motion = convertPreset(project!.motion, trackId)
+    trackId = project!.motion.tracks.at(-1)?.id ?? ''
+  }),
+)
+listen('delete-track', 'click', () =>
+  edit(() => {
+    project!.motion.presets = project!.motion.presets.filter(
+      (t) => t.id !== trackId,
+    )
+    project!.motion.tracks = project!.motion.tracks.filter(
+      (t) => t.id !== trackId,
+    )
+    keyIndex = -1
+  }),
+)
+listen('set-key', 'click', () =>
+  edit(() => {
+    const target = boneId || selected
+    if (!target) throw new Error('Select a target')
+    const property = select('property').value as Property
+    if (boneId && property !== 'angle')
+      throw new Error('Bones use the angle property')
+    let track = project!.motion.tracks.find(
+      (t) => t.target === target && t.property === property,
+    )
+    if (!track) {
+      track = { id: uid(), target, property, keys: [] }
+      project!.motion.tracks.push(track)
+    }
+    const at = number('key-time'),
+      value = number('key-value')
+    const existing = track.keys.find((k) => k.time === at)
+    if (existing) {
+      existing.value = value
+      existing.ease = select('ease').value
+    } else track.keys.push({ time: at, value, ease: select('ease').value })
+    track.keys.sort((a, b) => a.time - b.time)
+    trackId = track.id
+    keyIndex = track.keys.findIndex((k) => k.time === at)
+  }),
+)
+listen('delete-key', 'click', () =>
+  edit(() => {
+    const t = activeTrack()
+    if (t && keyIndex >= 0) {
+      t.keys.splice(keyIndex, 1)
+      if (!t.keys.length)
+        project!.motion.tracks = project!.motion.tracks.filter(
+          (track) => track.id !== t.id,
+        )
+      keyIndex = -1
+    }
+  }),
+)
+listen('add-sequence', 'click', () =>
+  edit(() => {
+    const target = boneId || selected
+    if (!target) throw new Error('Select a target')
+    const property = (boneId ? 'angle' : select('property').value) as Property
+    project!.motion.sequences.push({
+      id: uid(),
+      repeat: true,
+      steps: [
+        {
+          targets: [target],
+          values: { [property]: number('key-value') || restValue(property) },
+          duration: 1,
+        },
+      ],
+    })
+  }),
+)
+listen('sequence', 'change', () => {
+  $<HTMLTextAreaElement>('steps').value = JSON.stringify(
+    project?.motion.sequences.find((s) => s.id === select('sequence').value)
+      ?.steps ?? [],
+    null,
+    2,
+  )
+})
+listen('apply-sequence', 'click', () =>
+  edit(() => {
+    const s = project!.motion.sequences.find(
+      (s) => s.id === select('sequence').value,
+    )
+    if (s) s.steps = JSON.parse($<HTMLTextAreaElement>('steps').value)
+  }),
+)
+listen('rig', 'click', async () => {
+  if (project?.asset.kind !== 'svg')
+    throw new Error('Open an SVG to create a rig')
+  const asset = await rigSvg(
+    project.asset.source,
+    [...checked],
+    number('density'),
+  )
+  await edit(() => {
+    project!.asset = asset
+    selected = asset.parts.find((p) => p.bones.length)?.id ?? asset.parts[0]!.id
+    boneId = asset.parts.find((p) => p.id === selected)?.bones[0]?.id ?? ''
+    input('rest-mode').checked = true
+  })
+  status('Rig created. Edit bones in rest pose, then add angle keyframes.')
+})
+const requireRest = () => {
+  if (!input('rest-mode').checked)
+    throw new Error('Enable Edit rest pose before changing the rig')
+}
+listen('rest-mode', 'change', () => {
+  stop()
+  if (input('rest-mode').checked) player?.revert()
+  else player?.seek(time)
+  drawOverlay()
+})
+listen('add-bone', 'click', () =>
+  edit(() => {
+    requireRest()
+    const p = part()
+    if (!p) throw new Error('Select a mesh part')
+    let nextBone = p.bones.length
+    while (p.bones.some((b) => b.id === `${p.id}:bone:${nextBone}`)) nextBone++
+    const parent = p.bones.find((b) => b.id === boneId),
+      pivot: Bone['pivot'] = parent ? [...parent.tip] : [0, 0],
+      b: Bone = {
+        id: `${p.id}:bone:${nextBone}`,
+        parent: parent?.id,
+        pivot,
+        tip: [pivot[0], pivot[1] + 0.25],
+      }
+    p.bones.push(b)
+    boneId = b.id
+    autoWeights(p)
+  }),
+)
+listen('delete-bone', 'click', () =>
+  edit(() => {
+    requireRest()
+    const p = part(),
+      b = p?.bones.find((b) => b.id === boneId)
+    if (!p || !b) return
+    p.bones = p.bones.filter((v) => v.id !== boneId)
+    for (const child of p.bones)
+      if (child.parent === boneId) child.parent = b.parent
+    project!.motion.tracks = project!.motion.tracks.filter(
+      (t) => t.target !== boneId,
+    )
+    autoWeights(p)
+    boneId = ''
+  }),
+)
+listen('parent', 'change', () =>
+  edit(() => {
+    requireRest()
+    const b = part()?.bones.find((b) => b.id === boneId)
+    if (b) b.parent = select('parent').value || undefined
+  }),
+)
+listen('auto-weights', 'click', () =>
+  edit(() => {
+    requireRest()
+    const p = part()
+    if (p) autoWeights(p)
+  }),
+)
+for (const id of ['overlay-mode', 'brush']) listen(id, 'change', drawOverlay)
+new ResizeObserver(drawOverlay).observe($('stage'))
+listen('demo', 'click', () =>
+  openFile(
+    new File(
+      [
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400"><rect id="background" width="400" height="400" rx="30" fill="#222e43"/><path id="tail" d="M230 250 C360 310 365 140 310 95 C350 220 275 215 230 225Z" fill="#ffb96b"/><ellipse id="body" cx="175" cy="250" rx="85" ry="65" fill="#e79b52"/><circle id="head" cx="130" cy="155" r="60" fill="#ffbf7c"/><path id="ears" d="M80 130 L77 60 L120 102 M145 100 L190 62 L182 142" fill="#ffbf7c"/><g id="eyes" fill="#222e43"><circle cx="110" cy="152" r="6"/><circle cx="150" cy="152" r="6"/></g><path id="nose" d="M125 173 L140 173 L132 182Z" fill="#222e43"/></svg>`,
+      ],
+      'fox.svg',
+      { type: 'image/svg+xml' },
+    ),
+  ),
+)
+// Explicit test/embedding seam: serializable project state and the same player used by the UI.
+Object.assign(window, {
+  motionStudio: {
+    get project() {
+      return project
+    },
+    get player() {
+      return player
+    },
+    openFile,
+    async load(value: StudioProject) {
+      project = parseProject(value)
+      time = 0
+      await rebuild()
+    },
+    select(id: string) {
+      const p =
+        project?.asset.kind === 'mesh'
+          ? project.asset.parts.find((p) => p.bones.some((b) => b.id === id))
+          : undefined
+      selected = p?.id ?? id
+      boneId = p ? id : ''
+      refresh()
+      drawOverlay()
+    },
+    get selected() {
+      return boneId || selected
+    },
+  },
+})
+window.addEventListener('beforeunload', () => player?.destroy())

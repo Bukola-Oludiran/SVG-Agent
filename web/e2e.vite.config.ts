@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite'
+import { browserCompilerPlugin } from './browser-compiler-plugin'
 import { fileURLToPath } from 'node:url'
 import { dirname, resolve } from 'node:path'
 
@@ -9,6 +10,7 @@ import { dirname, resolve } from 'node:path'
 // optimizer handles the CJS interop), so this config drops the engine import + the /api plugin.
 const here = dirname(fileURLToPath(import.meta.url))
 export default defineConfig({
+  plugins: [browserCompilerPlugin()],
   root: here,
   resolve: { alias: { '@': resolve(here, '../src') } },
   server: { port: 5190 },

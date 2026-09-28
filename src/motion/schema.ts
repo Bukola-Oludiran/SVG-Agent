@@ -1,0 +1,304 @@
+import { z } from 'zod'
+import type { MotionSpec, StudioProject, MeshAsset } from './types'
+const n = z.number().finite()
+const id = z.string().min(1)
+export const pivotSchema = z.discriminatedUnion('kind', [
+  z
+    .object({ kind: z.literal('box'), x: n, y: n, target: id.optional() })
+    .strict(),
+  z.object({ kind: z.literal('joint'), target: id }).strict(),
+  z.object({ kind: z.literal('root') }).strict(),
+  z
+    .object({
+      kind: z.literal('point'),
+      x: n,
+      y: n,
+      space: z.enum(['document', 'normalized']),
+    })
+    .strict(),
+])
+const property = z.enum([
+  'x',
+  'y',
+  'rotation',
+  'scaleX',
+  'scaleY',
+  'opacity',
+  'angle',
+])
+export const easingNames = [
+  'linear',
+  'power1.in',
+  'power1.out',
+  'sine.inOut',
+  'sine.in',
+  'sine.out',
+  'power2.in',
+  'power2.out',
+  'power2.inOut',
+  'power3.in',
+  'power3.out',
+  'back.out(2)',
+  'hold',
+] as const
+const ease = z.enum(easingNames)
+const keys = z
+  .array(
+    z
+      .object({ time: n.nonnegative(), value: n, ease: ease.optional() })
+      .strict(),
+  )
+  .min(1)
+  .superRefine((ks, ctx) => {
+    if (ks.some((k, i) => i > 0 && k.time <= ks[i - 1]!.time))
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Keyframe times must be strictly increasing',
+      })
+  })
+export const motionSchema = z
+  .object({
+    version: z.literal(1),
+    seed: n.int().default(1),
+    previewDuration: n.positive().max(3600).default(6),
+    presets: z
+      .array(
+        z
+          .object({
+            id,
+            target: id,
+            verb: z.enum([
+              'bob',
+              'swing',
+              'limb',
+              'breathe',
+              'blink',
+              'wag',
+              'fade',
+              'float',
+            ]),
+            amount: n.optional(),
+            period: n.positive(),
+            delay: n.optional(),
+            pivot: pivotSchema.optional(),
+            anchor: id.optional(),
+            gap: z
+              .tuple([n.positive(), n.positive()])
+              .refine((g) => g[1] >= g[0], 'Gap range is reversed')
+              .optional(),
+            closed: n.min(0).max(1).optional(),
+            from: n.optional(),
+            to: n.optional(),
+            ease: ease.optional(),
+          })
+          .strict(),
+      )
+      .default([]),
+    tracks: z
+      .array(
+        z
+          .object({
+            id,
+            target: id,
+            property,
+            keys,
+            timeEase: ease.optional(),
+            pivot: pivotSchema.optional(),
+            delay: n.optional(),
+            repeat: z.boolean().optional(),
+            repeatDelay: n.nonnegative().optional(),
+          })
+          .strict(),
+      )
+      .default([]),
+    sequences: z
+      .array(
+        z
+          .object({
+            id,
+            steps: z
+              .array(
+                z
+                  .object({
+                    targets: z.array(id).min(1),
+                    values: z.record(property, n),
+                    duration: n.positive(),
+                    at: z.union([n.nonnegative(), z.string()]).optional(),
+                    label: id.optional(),
+                    ease: ease.optional(),
+                    pivot: pivotSchema.optional(),
+                  })
+                  .strict(),
+              )
+              .min(1),
+            repeat: z.boolean().optional(),
+            repeatDelay: n.nonnegative().optional(),
+            delay: n.optional(),
+          })
+          .strict(),
+      )
+      .default([]),
+  })
+  .strict()
+const bone = z
+  .object({
+    id,
+    parent: id.optional(),
+    pivot: z.tuple([n, n]),
+    tip: z.tuple([n, n]),
+  })
+  .strict()
+export const meshSchema = z
+  .object({
+    kind: z.literal('mesh'),
+    width: n.positive().max(16384),
+    height: n.positive().max(16384),
+    groups: z
+      .array(
+        z
+          .object({ id, parent: id.optional(), bounds: z.tuple([n, n, n, n]) })
+          .strict(),
+      )
+      .optional(),
+    parts: z
+      .array(
+        z
+          .object({
+            id,
+            parent: id.optional(),
+            drawOrder: n,
+            rest: z.array(n),
+            uv: z.array(n),
+            indices: z.array(n.int().nonnegative()),
+            texture: z
+              .object({
+                format: z.enum(['png', 'rawRgba']),
+                width: n.int().positive().max(16384),
+                height: n.int().positive().max(16384),
+                data: z.string(),
+                rect: z.tuple([n, n, n.positive(), n.positive()]).optional(),
+              })
+              .strict(),
+            bones: z.array(bone),
+            skin: z
+              .object({
+                indices: z.array(n.int()),
+                weights: z.array(n.min(0).max(1)),
+                restWeights: z.array(n.min(0).max(1)),
+              })
+              .strict(),
+            oracle: z
+              .object({ angles: z.array(n), positions: z.array(n) })
+              .optional(),
+          })
+          .strict(),
+      )
+      .min(1),
+  })
+  .strict()
+export function validateMesh(input: unknown): MeshAsset {
+  const asset = meshSchema.parse(input) as MeshAsset
+  const ids = new Set<string>()
+  const groups = new Map((asset.groups ?? []).map((g) => [g.id, g]))
+  if (groups.size !== (asset.groups ?? []).length)
+    throw new Error('Duplicate group IDs')
+  for (const g of groups.values()) {
+    ids.add(g.id)
+    const seen = new Set([g.id])
+    let parent = g.parent
+    while (parent) {
+      if (seen.has(parent)) throw new Error('Cyclic group hierarchy')
+      seen.add(parent)
+      const ancestor = groups.get(parent)
+      if (!ancestor) throw new Error('Missing group parent')
+      parent = ancestor.parent
+    }
+  }
+  for (const p of asset.parts) {
+    if (p.parent && !groups.has(p.parent))
+      throw new Error('Missing part parent')
+    if (ids.has(p.id)) throw new Error(`Duplicate part ${p.id}`)
+    ids.add(p.id)
+    const count = p.rest.length / 2
+    if (
+      !Number.isInteger(count) ||
+      count < 3 ||
+      p.uv.length !== p.rest.length ||
+      p.indices.length % 3 ||
+      p.indices.some((i) => i >= count)
+    )
+      throw new Error(`Invalid mesh geometry: ${p.id}`)
+    if (
+      p.skin.indices.length !== count * 4 ||
+      p.skin.weights.length !== count * 4 ||
+      p.skin.restWeights.length !== count
+    )
+      throw new Error(`Invalid skin dimensions: ${p.id}`)
+    const byId = new Map(p.bones.map((b) => [b.id, b]))
+    if (byId.size !== p.bones.length) throw new Error('Duplicate bone IDs')
+    for (const b of p.bones) {
+      if (ids.has(b.id)) throw new Error(`Duplicate target ${b.id}`)
+      ids.add(b.id)
+      const visited = new Set([b.id])
+      let parent = b.parent
+      while (parent) {
+        if (visited.has(parent)) throw new Error('Cyclic bone hierarchy')
+        visited.add(parent)
+        const ancestor = byId.get(parent)
+        if (!ancestor) throw new Error(`Missing parent ${parent}`)
+        parent = ancestor.parent
+      }
+    }
+    for (let v = 0; v < count; v++) {
+      let sum = p.skin.restWeights[v]!
+      for (let k = 0; k < 4; k++) {
+        const i = v * 4 + k,
+          bi = p.skin.indices[i]!,
+          w = p.skin.weights[i]!
+        if (bi < -1 || bi >= p.bones.length || (w > 0 && bi < 0))
+          throw new Error(`Invalid bone index: ${p.id}`)
+        sum += w
+      }
+      if (Math.abs(sum - 1) > 1e-5)
+        throw new Error(`Weights must sum to one: ${p.id}`)
+    }
+  }
+  return asset
+}
+export function parseMotion(input: unknown): MotionSpec {
+  const spec = motionSchema.parse(input) as MotionSpec
+  const ids = [...spec.presets, ...spec.tracks, ...spec.sequences].map(
+    (t) => t.id,
+  )
+  if (new Set(ids).size !== ids.length)
+    throw new Error('Track IDs must be unique')
+  return spec
+}
+export function parseProject(input: unknown): StudioProject {
+  const p = z
+    .object({
+      version: z.literal(1),
+      source: z
+        .object({
+          kind: z.enum(['svg', 'moonxml', 'scopper']),
+          text: z.string(),
+        })
+        .strict(),
+      asset: z.union([
+        z
+          .object({
+            kind: z.literal('svg'),
+            source: z.string(),
+            anchors: z.record(pivotSchema).optional(),
+          })
+          .strict(),
+        meshSchema,
+      ]),
+      motion: motionSchema,
+    })
+    .strict()
+    .parse(input) as StudioProject
+  p.motion = parseMotion(p.motion)
+  if (p.asset.kind === 'mesh') p.asset = validateMesh(p.asset)
+  return p
+}

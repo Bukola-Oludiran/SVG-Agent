@@ -1,0 +1,36 @@
+---
+name: svg-agent-rig
+description: Create or repair Motion Studio mesh rigs from SVG/MoonXML parts or imported Scopper bundles, including rest-pose bones, parent chains, automatic skin weights, and weight edits. Use when flexible bending or attachment repair is needed; use svg-agent-animate for timing and motion on an existing rig.
+---
+
+# Build an editable mesh rig
+
+Deliver a Motion Studio project retaining its original artwork, textures, rest geometry, bones, and normalized weights. SVG mesh playback uses textured canvas rendering; do not describe it as vector path deformation or promise SVG-only export.
+
+1. Inspect the actual source and its identifiers:
+   ```sh
+   bash <skill-directory>/scripts/rig.sh --inspect drawing.svg
+   ```
+   Accept SVG, MoonXML, a studio project, or a Scopper bundle. Set `SVG_AGENT_DIR` for a checkout other than `~/Code/SVG-Agent`.
+2. Read [rig instructions](references/rig-format.md). Select non-overlapping drawable subtrees. Preserve paint order and source. If a filter, mask, clip, or opacity effect spans parts, group that artwork before splitting it; do not silently drop the effect.
+3. Author a rig instructions JSON. Prefer existing Scopper anchors when appropriate; otherwise place a small bone chain along the appendage. Connect a child's pivot to its parent's tip for a continuous joint. Edit rest geometry before animation, then generate or adjust weights.
+4. Build and inspect a diagnostic motion:
+   ```sh
+   bash <skill-directory>/scripts/rig.sh drawing.svg rig.json /tmp/fox-rig-01 --motion probe-motion.json
+   ```
+   Use modest positive and negative bone angles in `probe-motion.json` so bending and attachment failures are visible. A static preview cannot validate a deforming rig. If no motion is supplied, the project is built at rest; author a probe before claiming deformation quality.
+5. Open `frames.png` and `onion.png`; inspect `report.json`. Look for pinching, gaps, wrong draw order, texture clipping, over-rigid bending, and unintended movement of the root. A useful rig preserves the requested silhouette through the intended range, not merely one frame. Revise the rig and capture to a new directory.
+
+Return `project.json`, the rig/probe specifications, and evidence paths. The project opens directly in Motion Studio and plays through the standalone mesh player.
+
+## Rigging decisions
+
+- Scopper bundle bone indices become stable IDs such as `tail:bone:0`. Inspect the import rather than reconstructing its bones from appearance.
+- Mesh points use Scopper's aspect-aware normalized y-up space: a wide 2:1 asset spans approximately x ∈ [-2,2], y ∈ [-1,1]. Read the coordinate recipe before copying pivots from SVG.
+- Keep SVG group transforms separate from bone parenting. Do not add a second skeletal parent merely to reproduce an already inherited group movement.
+- Automatic weights use proximity to bone segments, normalized with at most four influences. Start with a short chain. Add geometry or bones where the intended bend needs them, not uniformly everywhere.
+- Moving or replacing bones changes the rest skeleton and regenerates automatic weights. Reapply intentional weight edits after that change. Never change rest positions to repair a single animated frame.
+- Weight-brush `strength` is positive to paint and negative to erase. Residual rest weight is valid; weights plus rest weight must sum to one.
+- Inspect the report's metric scope: mesh measurements cover skinning before part/group transforms. The rendered images are necessary to assess the complete composed pose. Existing rest gaps require judgment even if excess-gap checks pass.
+
+Use the existing renderer and its diagnostics. Do not substitute a screenshot approximation, bypass an oracle mismatch, or treat a WebGL fallback poster as successful animation.

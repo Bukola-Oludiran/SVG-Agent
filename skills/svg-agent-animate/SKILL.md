@@ -1,0 +1,41 @@
+---
+name: svg-agent-animate
+description: Author and repair deterministic motion.json animations for SVG-Agent drawings, ordinary SVGs, and existing Motion Studio projects; inspect sampled poses, joint drift, and visual motion before delivering. Use for breathing, blinking, swinging, sequenced actions, and bone-angle animation on an existing rig. For creating meshes or editing rest bones and weights, use svg-agent-rig.
+---
+
+# Animate an existing drawing
+
+Produce a replayable motion document and visual evidence using SVG-Agent's existing player. Preserve the drawing and its IDs unless the requested motion requires a drawing change. Work with the user's requested style and motion amplitude; gentle idle motion is a starting point, not a universal rule.
+
+## Author, capture, inspect
+
+1. Inspect the source and discover real target IDs:
+   ```sh
+   bash <skill-directory>/scripts/animate.sh --inspect drawing.svg
+   ```
+   Accepts `.svg`, MoonXML `.xml`, a saved studio project, or a Scopper rig bundle. Set `SVG_AGENT_DIR` if the checkout is not `~/Code/SVG-Agent`.
+2. Read [the motion contract](references/motion-format.md) when authoring JSON. Use presets for simple cycles; use property keys or sequences when the action needs particular timing. On an existing mesh, animate stable bone IDs with `angle` keys.
+
+A pose transition is the movement between two authored poses or acting states. Plan its anticipation, path, spacing, overlap and settling; easing alone does not define the action. Shot-to-shot transitions belong to the director workflow.
+
+For an acting beat or physical interaction, read [the acting workflow](references/acting-workflow.md). Establish story keys, movement extremes and connecting breakdown poses before adding inbetweens. Test their duration in a stepped animatic using outgoing `hold` keys; a pose sheet alone cannot establish timing. Make attention, intention, action and response visible through gaze, expression and supported body poses. Resolve unclear acting or broken construction before smoothing the motion, then design spacing, arcs and overlap around the accepted action. This additional workflow is for actions that need it; a requested idle bob or blink can stay a simple preset.
+3. Capture the real player at fixed times:
+   ```sh
+   bash <skill-directory>/scripts/animate.sh drawing.svg motion.json /tmp/fox-motion-01 --duration 6 --frames 12
+   ```
+   For motion already embedded in a project, use `project.json - <outDir>`. Use a new output directory each revision. The helper prints one JSON result and returns a nonzero exit code on structural or measurement failures.
+4. Open **both** `frames.png` and `onion.png` using the available image-viewing tool. Read `report.json`. Check attachment, timing, silhouette readability and unintended whole-body motion. Describe the visible action without reading your timing notes, then compare that description with every requested acting beat. If attention, decision or response is only implied by your notes, revise the pose contrast before delivery. When the existing artwork cannot express a necessary pose, use `svg-agent-draw` for an on-model replacement if artwork changes are permitted; compare its proportions, limb volume and detail with the original. Otherwise state the artistic limitation instead of claiming the beat reads. A passing report is not visual approval.
+5. Revise the cause of a failure and recapture. For fast impacts or blinks, increase frame count or shorten the sampled range: evenly spaced frames can miss a brief event. Do not conceal a failed target by deleting it from the checks.
+
+Deliver the motion file, matching source/project path, and evidence paths. State any remaining visual issue or runtime diagnostic. For deployment, respect reduced motion and visibility through the player; the capture helper deliberately enables explicit frame seeking.
+
+## Motion-specific decisions
+
+- IDs address real parts; `--prefix p1__` lets JSON use logical unprefixed IDs. Don't infer IDs from a screenshot.
+- All motion is relative to rest. `rotation:0`, translation `0`, and scale `1` return to rest. One independent owner per target/property: combine competing actions in one sequence instead of relying on overwrite order.
+- Pixel amplitudes are capture-screen pixels, seconds are time, and positive motion `y` is upward. Do not copy normalized drawing coordinates into pixel amplitudes.
+- Prefer an existing rig anchor or known joint over guessing a box corner. Shared tools and hands need a shared pivot. The player resolves pivots before movement; never measure a moving pose to redefine its rest pivot.
+- `seek(t)` determines the pose. Never use sleep, screenshot delays, or browser virtual time as animation timing.
+- The report measures only sampled poses. Read its `metricScope`: mesh landmark metrics currently measure skinning before part/group transform channels. Inspect rendered frames for composed mesh motion.
+
+For joint-check syntax and failure interpretation, read [evidence guidance](references/evidence.md). Change skill instructions only for demonstrated reusable failure patterns; keep subject-specific solutions in the authored asset.

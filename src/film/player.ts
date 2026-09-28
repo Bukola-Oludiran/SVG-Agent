@@ -1,0 +1,178 @@
+import { compileMotion } from '../motion/core';
+import { svgRenderer } from '../motion/svg-player';
+import { sanitizeSvg } from '../motion/svg-import';
+import type { Diagnostic, PoseRenderer } from '../motion/types';
+import { evaluateFilm, parseFilm, totalFrames } from './core';
+export interface FilmOptions {
+    respectReducedMotion?: boolean;
+    observeVisibility?: boolean;
+    onTime?: (seconds: number, shotId: string) => void;
+}
+export interface FilmController {
+    readonly time: number;
+    readonly diagnostics: Diagnostic[];
+    play(): void;
+    pause(): void;
+    seek(seconds: number): Promise<void>;
+    revert(): Promise<void>;
+    destroy(): void;
+}
+export async function createFilm(container: HTMLElement, input: unknown, options: FilmOptions = {}): Promise<FilmController> {
+    const film = parseFilm(input), duration = totalFrames(film) / film.fps;
+    const viewport = document.createElement('div'), composition = document.createElement('div');
+    viewport.style.cssText = 'position:relative;width:100%;height:100%;overflow:hidden';
+    composition.style.cssText = `position:absolute;width:${film.width}px;height:${film.height}px;transform-origin:0 0;background:${film.background}`;
+    viewport.append(composition);
+    container.append(viewport);
+    let dead = false, time = 0, wanted = false, visible = true, raf = 0, previous: number | undefined, serial = 0, queue = Promise.resolve(), active = -1;
+    const diagnostics: Diagnostic[] = [];
+    type Mounted = {
+        index: number;
+        node: HTMLDivElement;
+        renderer: PoseRenderer;
+        compiled: ReturnType<typeof compileMotion>;
+    };
+    const cache = new Map<number, Mounted>();
+    const media = matchMedia('(prefers-reduced-motion: reduce)');
+    const reduced = () => options.respectReducedMotion !== false && media.matches;
+    const fit = () => { const scale = Math.min(container.clientWidth / film.width, container.clientHeight / film.height); composition.style.transform = `translate(${(container.clientWidth - film.width * scale) / 2}px,${(container.clientHeight - film.height * scale) / 2}px) scale(${scale})`; };
+    fit();
+    const resize = new ResizeObserver(fit);
+    resize.observe(container);
+    const remove = (index: number) => { const m = cache.get(index); if (m) {
+        m.renderer.destroy();
+        m.node.remove();
+        cache.delete(index);
+    } };
+    async function mount(index: number): Promise<Mounted> {
+        const old = cache.get(index);
+        if (old)
+            return old;
+        // Preserve the visible shot while making room for a requested shot.
+        for (const key of cache.keys())
+            if (cache.size >= 2 && key !== active)
+                remove(key);
+        const node = document.createElement('div');
+        node.style.cssText = `position:absolute;width:${film.width}px;height:${film.height}px;visibility:hidden;transform-origin:0 0`;
+        composition.append(node);
+        const p = film.projects[film.shots[index]!.project]!;
+        let renderer: PoseRenderer;
+        try {
+            if (p.asset.kind === 'svg') {
+                const clean = sanitizeSvg(p.asset.source);
+                if (clean.warnings.length)
+                    throw Error(clean.warnings.join('; '));
+                node.innerHTML = clean.source;
+                const svg = node.querySelector('svg')!;
+                svg.style.cssText = 'display:block;width:100%;height:100%';
+                renderer = svgRenderer(svg, p.asset, { referenceViewport: { width: film.width, height: film.height } });
+            }
+            else {
+                const { meshRenderer } = await import('../motion/mesh-player');
+                renderer = await meshRenderer(node, p.asset);
+            }
+            if (dead) {
+                renderer.destroy();
+                throw Error('Film destroyed');
+            }
+            const mounted = { index, node, renderer, compiled: compileMotion(p.motion) };
+            cache.set(index, mounted);
+            return mounted;
+        }
+        catch (e) {
+            node.remove();
+            throw e;
+        }
+    }
+    function report(error: unknown) { diagnostics.push({ code: 'film-render', message: String(error) }); }
+    async function present(seconds: number, ticket: number) {
+        if (dead || ticket !== serial)
+            return;
+        const t = Math.max(0, Math.min(duration, seconds)), state = evaluateFilm(film, Math.floor(t * film.fps + 1e-7));
+        const m = await mount(state.shotIndex);
+        if (dead || ticket !== serial)
+            return;
+        const samples = m.compiled.sample(state.motionTime);
+        for (const [target, v] of Object.entries(state.visibility))
+            samples.push({ target, property: 'opacity', value: v ? 1 : 0 });
+        m.renderer.render(samples);
+        for (const d of m.renderer.diagnostics)
+            if (!diagnostics.some(x => x.code === d.code && x.message === d.message))
+                diagnostics.push(d);
+        const c = state.camera;
+        m.node.style.transform = `translate(${film.width / 2}px,${film.height / 2}px) scale(${c.scale}) translate(${-c.x}px,${-c.y}px)`;
+        for (const other of cache.values())
+            other.node.style.visibility = other === m ? 'visible' : 'hidden';
+        active = state.shotIndex;
+        time = t;
+        options.onTime?.(time, state.shotId);
+        for (const key of cache.keys())
+            if (key !== active && key !== active + 1)
+                remove(key);
+    }
+    function seek(seconds: number): Promise<void> {
+        if (dead)
+            return Promise.reject(Error('Film destroyed'));
+        if (!Number.isFinite(seconds))
+            return Promise.reject(Error('Time must be finite'));
+        const ticket = ++serial;
+        previous = undefined;
+        const task = queue.catch(() => { }).then(() => present(seconds, ticket));
+        queue = task;
+        // Queue bounded preloading. Never let its failure hide a successful current frame.
+        void task.then(() => { if (!dead && ticket === serial && active + 1 < film.shots.length) {
+            queue = queue.catch(() => { }).then(async () => { if (!dead && ticket === serial)
+                await mount(active + 1); }).catch(report);
+        } }).catch(() => { });
+        return task;
+    }
+    const stop = () => { cancelAnimationFrame(raf); raf = 0; previous = undefined; };
+    async function tick(now: number) {
+        raf = 0;
+        if (dead || !wanted || !visible || document.hidden || reduced()) {
+            previous = undefined;
+            return;
+        }
+        const next = Math.min(duration, time + (previous === undefined ? 0 : (now - previous) / 1000));
+        previous = now;
+        try {
+            const ticket = ++serial;
+            const task = queue.catch(() => { }).then(() => present(next, ticket));
+            queue = task;
+            await task;
+        }
+        catch (e) {
+            report(e);
+            wanted = false;
+        }
+        if (!dead && active + 1 < film.shots.length && !cache.has(active + 1)) {
+            const preload = active + 1;
+            queue = queue.catch(() => { }).then(async () => { if (!dead && active + 1 === preload)
+                await mount(preload); }).catch(report);
+        }
+        if (next >= duration)
+            wanted = false;
+        resume();
+    }
+    function resume() { if (!dead && wanted && visible && !document.hidden && !reduced() && !raf)
+        raf = requestAnimationFrame(now => void tick(now)); }
+    const visibility = () => { stop(); resume(); };
+    const onReduced = () => { stop(); if (reduced())
+        wanted = false; resume(); };
+    media.addEventListener('change', onReduced);
+    document.addEventListener('visibilitychange', visibility);
+    const observer = options.observeVisibility === false ? undefined : new IntersectionObserver(entries => { visible = entries[0]?.isIntersecting ?? true; visibility(); });
+    observer?.observe(container);
+    function destroy() { if (dead)
+        return; dead = true; wanted = false; ++serial; stop(); resize.disconnect(); observer?.disconnect(); media.removeEventListener('change', onReduced); document.removeEventListener('visibilitychange', visibility); for (const key of cache.keys())
+        remove(key); viewport.remove(); }
+    try {
+        await seek(0);
+    }
+    catch (e) {
+        destroy();
+        throw e;
+    }
+    return { get time() { return time; }, get diagnostics() { return diagnostics; }, play() { if (dead || reduced())
+            return; wanted = true; resume(); }, pause() { wanted = false; stop(); }, seek, revert() { wanted = false; stop(); return seek(0); }, destroy };
+}

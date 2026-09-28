@@ -1,0 +1,142 @@
+#!/usr/bin/env node
+import { readFile, writeFile, mkdir, access } from 'node:fs/promises';
+import { resolve, join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+import { createServer } from 'vite';
+import { chromium } from '@playwright/test';
+import { build } from 'esbuild';
+import { parseFilm, evaluateFilm, totalFrames } from '../src/film/core';
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const hash = (s: string | Buffer) => createHash('sha256').update(s).digest('hex');
+async function main() {
+    const [mode, input, output, ...args] = process.argv.slice(2);
+    if (!mode || !input || !['validate', 'inspect', 'capture', 'render', 'package'].includes(mode))
+        throw Error('Usage: film-agent.mts validate|inspect <film.json> | capture|render|package <film.json> <new-output-dir> [--frames 0,191,192]');
+    const source = await readFile(resolve(input), 'utf8'), film = parseFilm(JSON.parse(source)), count = totalFrames(film);
+    if (mode === 'validate' || mode === 'inspect') {
+        console.log(JSON.stringify({ ok: true, id: film.id, totalFrames: count, duration: count / film.fps, shots: film.shots.map((s, i) => ({ id: s.id, start: film.shots.slice(0, i).reduce((n, s) => n + s.durationFrames, 0), frames: s.durationFrames, project: s.project })) }));
+        return;
+    }
+    if (!output)
+        throw Error('Missing output directory');
+    const out = resolve(output);
+    try {
+        await access(out);
+        throw Error('Output directory already exists; choose a new directory');
+    }
+    catch (e) {
+        if ((e as NodeJS.ErrnoException).code !== 'ENOENT')
+            throw e;
+    }
+    await mkdir(out, { recursive: true });
+    await writeFile(join(out, 'film.project.json'), JSON.stringify(film));
+    if (mode === 'package') {
+        const result = await build({ entryPoints: [join(root, 'web/film.ts')], bundle: true, format: 'iife', platform: 'browser', target: 'es2022', minify: true, write: false, legalComments: 'eof' });
+        await writeFile(join(out, 'player.js'), result.outputFiles[0]!.contents);
+        const template = await readFile(join(root, 'web/film.html'), 'utf8');
+        await writeFile(join(out, 'film.html'), template.replace('<script type="module" src="./film.ts"></script>', `<script id="film-project" type="application/json">${JSON.stringify(film).replaceAll('<', '\\u003c')}</script><script src="player.js"></script>`));
+        console.log(JSON.stringify({ ok: true, html: join(out, 'film.html') }));
+        return;
+    }
+    let frames: number[] = [];
+    if (mode === 'render')
+        frames = Array.from({ length: count }, (_, i) => i);
+    else if (args[0] === '--frames' && args[1])
+        frames = args[1].split(',').map(Number);
+    else {
+        let start = 0;
+        for (const shot of film.shots) {
+            frames.push(start, start + Math.floor(shot.durationFrames / 2), start + shot.durationFrames - 1);
+            start += shot.durationFrames;
+        }
+    }
+    if (!frames.length || frames.some(f => !Number.isInteger(f) || f < 0 || f >= count) || new Set(frames).size !== frames.length)
+        throw Error('Invalid or duplicate capture frames');
+    const server = await createServer({ configFile: join(root, 'web/studio.vite.config.ts'), logLevel: 'silent', server: { host: '127.0.0.1', port: 0, open: false } });
+    let browser: Awaited<ReturnType<typeof chromium.launch>> | undefined;
+    const manifest: any = { version: 1, id: film.id, sourceSha256: hash(source), width: film.width, height: film.height, fps: film.fps, totalFrames: count, frames: [], diagnostics: [], visualReview: 'pending', node: process.version };
+    try {
+        await server.listen();
+        const address = server.httpServer!.address();
+        if (!address || typeof address === 'string')
+            throw Error('No capture port');
+        browser = await chromium.launch({ headless: true });
+        manifest.chromium = browser.version();
+        const page = await browser.newPage({ viewport: { width: film.width, height: film.height }, deviceScaleFactor: 1 });
+        const errors: string[] = [];
+        page.on('pageerror', e => errors.push(e.message));
+        await page.goto(`http://127.0.0.1:${address.port}/film.html`);
+        await page.waitForFunction(() => !!(window as any).filmCapture);
+        await page.addStyleTag({ content: `body{margin:0}main{padding:0;margin:0;max-width:none}main>*:not(#stage){display:none!important}#stage{width:${film.width}px;height:${film.height}px;aspect-ratio:auto;border:0;box-shadow:none}` });
+        await page.evaluate(f => (window as any).filmCapture.load(f), film);
+        for (const frame of frames) {
+            await page.evaluate(t => (window as any).filmCapture.seek(t), frame / film.fps);
+            const bytes = await page.locator('#stage').screenshot();
+            const name = `frame-${String(frame).padStart(6, '0')}.png`;
+            await writeFile(join(out, name), bytes);
+            manifest.frames.push({ frame, file: name, sha256: hash(bytes), shot: evaluateFilm(film, frame).shotId });
+            if (mode === 'render' && frame % 96 === 0)
+                process.stderr.write(`Rendered ${frame}/${count}\n`);
+        }
+        // Verify an actual rendered pose after backward and repeated seeking.
+        const last = frames.at(-1)!;
+        await page.evaluate(() => (window as any).filmCapture.seek(0));
+        await page.evaluate(t => (window as any).filmCapture.seek(t), last / film.fps);
+        manifest.deterministic = hash(await page.locator('#stage').screenshot()) === manifest.frames.at(-1).sha256;
+        if (!manifest.deterministic || errors.length)
+            throw Error(`Capture failed: deterministic=${manifest.deterministic}; ${errors.join('; ')}`);
+        if (mode === 'capture') {
+            const images = await Promise.all(manifest.frames.map(async (f: any) => ({ frame: f.frame, data: (await readFile(join(out, f.file))).toString('base64') })));
+            const sheet = await page.evaluate(async ({ images, width, height, fps }) => { const canvas = document.createElement('canvas'), cw = 400, ch = Math.round(height / width * cw) + 26; canvas.width = cw * 3; canvas.height = ch * Math.ceil(images.length / 3); const ctx = canvas.getContext('2d')!; ctx.fillStyle = '#eee5d5'; ctx.fillRect(0, 0, canvas.width, canvas.height); for (let i = 0; i < images.length; i++) {
+                const im = new Image();
+                im.src = 'data:image/png;base64,' + images[i].data;
+                await im.decode();
+                const x = i % 3 * cw, y = Math.floor(i / 3) * ch;
+                ctx.drawImage(im, x, y, cw, ch - 26);
+                ctx.fillStyle = '#392d26';
+                ctx.font = '12px sans-serif';
+                ctx.fillText(`${images[i].frame} · ${(images[i].frame / fps).toFixed(2)} s`, x + 8, y + ch - 8);
+            } return canvas.toDataURL('image/png').split(',')[1]; }, { images, width: film.width, height: film.height, fps: film.fps });
+            await writeFile(join(out, 'frames.png'), Buffer.from(sheet!, 'base64'));
+        }
+    }
+    finally {
+        await browser?.close();
+        await server.close();
+    }
+    if (mode === 'render') {
+        const version = spawnSync('ffmpeg', ['-version'], { encoding: 'utf8' });
+        manifest.ffmpeg = version.stdout?.split('\n')[0];
+        if (version.error || version.status !== 0) {
+            manifest.mp4Complete = false;
+            await writeFile(join(out, 'manifest.json'), JSON.stringify(manifest, null, 2));
+            throw Error('PNG sequence complete; FFmpeg missing, MP4 incomplete');
+        }
+        const ffargs = ['-v', 'error', '-framerate', String(film.fps), '-i', join(out, 'frame-%06d.png'), '-frames:v', String(count), '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', join(out, `${film.id}.mp4`)];
+        manifest.encoderArgs = ffargs;
+        const encoded = spawnSync('ffmpeg', ffargs, { encoding: 'utf8' });
+        if (encoded.status !== 0)
+            throw Error(encoded.stderr || 'Encoding failed');
+        manifest.mp4Complete = true;
+        const probe = spawnSync('ffprobe', ['-v', 'error', '-count_frames', '-show_streams', '-show_format', '-of', 'json', join(out, `${film.id}.mp4`)], { encoding: 'utf8' });
+        if (probe.status !== 0)
+            throw Error('ffprobe failed');
+        manifest.video = JSON.parse(probe.stdout);
+        const stream = manifest.video.streams[0];
+        if (manifest.video.streams.length !== 1 || stream.width !== film.width || stream.height !== film.height || Number(stream.nb_read_frames) !== count || stream.avg_frame_rate !== `${film.fps}/1` || Math.abs(Number(manifest.video.format.duration) - count / film.fps) > .001)
+            throw Error('Encoded video acceptance failed');
+        const qualityArgs = ['-i', join(out, `${film.id}.mp4`), '-framerate', String(film.fps), '-i', join(out, 'frame-%06d.png'), '-lavfi', '[0:v]format=yuv420p[a];[1:v]format=yuv420p[b];[a][b]psnr', '-f', 'null', '-'];
+        const quality = spawnSync('ffmpeg', qualityArgs, { encoding: 'utf8' }), match = quality.stderr.match(/average:([\d.]+|inf)/);
+        if (quality.status !== 0 || !match)
+            throw Error('Could not compare encoded video with PNG sequence');
+        const average = match[1] === 'inf' ? Infinity : Number(match[1]);
+        manifest.lossyComparison = { metric: 'PSNR', averageDb: match[1], minimumDb: 35, ok: average >= 35, args: qualityArgs };
+        if (average < 35)
+            throw Error(`Encoded video PSNR below 35 dB: ${average}`);
+    }
+    await writeFile(join(out, 'manifest.json'), JSON.stringify(manifest, null, 2));
+    console.log(JSON.stringify({ ok: true, output: out, frames: frames.length, deterministic: manifest.deterministic, mp4: manifest.mp4Complete ?? false }));
+}
+main().catch(e => { console.error(JSON.stringify({ ok: false, error: String(e) })); process.exitCode = 1; });

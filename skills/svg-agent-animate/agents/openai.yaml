@@ -1,0 +1,4 @@
+interface:
+  display_name: "SVG-Agent Animate"
+  short_description: "Author motion and inspect deterministic frame evidence"
+  default_prompt: "Use $svg-agent-animate to animate this drawing and inspect its sampled motion."

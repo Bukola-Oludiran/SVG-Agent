@@ -1,4 +1,5 @@
-import { createHash } from 'node:crypto'
+import { sha256 as hashBytes } from '@noble/hashes/sha256'
+import { bytesToHex } from '@noble/hashes/utils'
 import type { Document, GovernedRasterAsset, RasterAssetProvenance, Shape } from '../ir/types'
 
 export const GOVERNED_RASTER_ASSET_SCHEMA_VERSION = 1 as const
@@ -56,7 +57,7 @@ function pngDimensions(bytes: Uint8Array): { width: number; height: number } {
 }
 
 function sha256(bytes: Uint8Array): string {
-  return createHash('sha256').update(bytes).digest('hex')
+  return bytesToHex(hashBytes(bytes))
 }
 
 function validateMetadata(asset: GovernedRasterAsset): void {
@@ -73,7 +74,7 @@ function validateMetadata(asset: GovernedRasterAsset): void {
 
 export function createGovernedRasterAsset(input: CreateGovernedRasterAssetInput): GovernedRasterAsset {
   const dataBase64 = normalizedBase64(input.dataBase64)
-  const bytes = Buffer.from(dataBase64, 'base64')
+  const bytes = Uint8Array.from(atob(dataBase64), c => c.charCodeAt(0))
   if (bytes.byteLength > MAX_GOVERNED_RASTER_BYTES) throw new Error(`raster asset exceeds the ${MAX_GOVERNED_RASTER_BYTES}-byte budget`)
   const dimensions = pngDimensions(bytes)
   const asset: GovernedRasterAsset = {

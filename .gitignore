@@ -16,3 +16,6 @@ playwright-report
 .venv-skillopt/
 __pycache__/
 reference-projects/SkillOpt/
+
+# Static Motion Studio build
+dist-studio/

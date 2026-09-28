@@ -1,0 +1,4 @@
+interface:
+  display_name: "SVG-Agent Direct"
+  short_description: "Direct, assemble, and render editable short films"
+  default_prompt: "Use $svg-agent-direct to turn this story and artwork into an editable short film and inspect its continuity."
