@@ -61,6 +61,7 @@ export const motionSchema = z
     version: z.literal(1),
     seed: n.int().default(1),
     previewDuration: n.positive().max(3600).default(6),
+    steps: n.nonnegative().max(120).optional(),
     presets: z
       .array(
         z
@@ -76,6 +77,9 @@ export const motionSchema = z
               'wag',
               'fade',
               'float',
+              'squash',
+              'follow',
+              'jitter',
             ]),
             amount: n.optional(),
             period: n.positive(),
@@ -90,8 +94,30 @@ export const motionSchema = z
             from: n.optional(),
             to: n.optional(),
             ease: ease.optional(),
+            property: property.optional(),
+            source: z
+              .array(z.object({ target: id, property }).strict())
+              .min(1)
+              .optional(),
+            frequency: n.positive().max(30).optional(),
+            damping: n.nonnegative().max(4).optional(),
+            gain: n.optional(),
+            mode: z.enum(['drag', 'lag']).optional(),
+            rate: n.positive().max(60).optional(),
           })
-          .strict(),
+          .strict()
+          .superRefine((p, ctx) => {
+            if (p.verb === 'follow' && !p.source)
+              ctx.addIssue({
+                code: 'custom',
+                message: `Follow preset ${p.id} needs a source channel`,
+              })
+            if (p.verb === 'squash' && (p.amount ?? 0.1) <= -1)
+              ctx.addIssue({
+                code: 'custom',
+                message: 'Squash amount must be greater than -1',
+              })
+          }),
       )
       .default([]),
     tracks: z
@@ -107,6 +133,8 @@ export const motionSchema = z
             delay: n.optional(),
             repeat: z.boolean().optional(),
             repeatDelay: n.nonnegative().optional(),
+            steps: n.nonnegative().max(120).optional(),
+            preserveVolume: z.boolean().optional(),
           })
           .strict(),
       )
@@ -134,6 +162,7 @@ export const motionSchema = z
             repeat: z.boolean().optional(),
             repeatDelay: n.nonnegative().optional(),
             delay: n.optional(),
+            preserveVolume: z.boolean().optional(),
           })
           .strict(),
       )

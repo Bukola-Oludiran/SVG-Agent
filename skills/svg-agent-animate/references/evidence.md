@@ -11,6 +11,9 @@ The source, motion, and optional rig/joint inputs are hashed. A capture director
 - `joints[]`: rest gap, maximum gap, and excess gap over rest. An excess below one pixel is the smoke gate, not proof that an already-separated rest joint is correct. Inspect `restGapPx` too.
 - `deterministic`: last-frame landmarks agree after seeking backward and forward again. This does not prove a seamless loop; inspect the intended loop seam separately.
 - `diagnostics`/`browserErrors`: any entry fails the smoke gate. A static WebGL fallback is not valid motion evidence.
+- `paths[]`: for each part that moved more than 2 px, `chordPx` (distance between its two furthest sampled positions) and `arcRatio` (how far its path bows from that straight line, as a fraction of it). Near 0 is a straight path: correct for a bob or a designed mechanical slide, mechanical-looking for an organic swing, reach or head turn.
+- `principles`: computed from the compiled motion, not the browser. `volume[]` lists scaled parts: `preserved` (squash with constant area), `single-axis` or `both-axes`, with `maxAreaChange`. `twinning[]` lists parts on different pivots whose displacement channels move identically. `warnings` restates both in words. They are warnings, never failures: breathing legitimately changes volume, and two parts can deliberately move as one.
+- `exaggerate`: present when the capture used `--exaggerate <factor>`, which scales every displacement from rest (presets, keys and sequence values; timing unchanged; opacity clamped). Compare factors in separate directories, then write the chosen amplitudes back into the motion file; the flag never edits your input.
 - `visualReview:"pending"`: the helper never grants itself perceptual approval. Inspect images and state your judgment separately.
 
 Automatic SVG checks cover inferred `joint` pivots and shared box pivots. Add explicit anchors when the relationship is not encoded in the motion:

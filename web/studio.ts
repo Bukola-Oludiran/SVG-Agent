@@ -779,7 +779,7 @@ listen('add-preset', 'click', () =>
       id: uid(),
       target: selected,
       verb,
-      amount: verb === 'breathe' ? 0.02 : 5,
+      amount: verb === 'breathe' ? 0.02 : verb === 'squash' ? 0.1 : verb === 'jitter' ? 3 : 5,
       period: 2,
     }
     project!.motion.presets.push(p)

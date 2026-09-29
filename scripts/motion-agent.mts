@@ -8,6 +8,8 @@ import { createServer } from 'vite'
 import { chromium } from '@playwright/test'
 import { summarizeEvidence, samePose } from '../src/motion/agent-evidence'
 import type { PoseEvidence } from '../src/motion/agent-evidence'
+import { analyzePrinciples, scaleMotion } from '../src/motion/principles'
+import { parseMotion } from '../src/motion/schema'
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const hash = (s: string | Buffer) =>
   createHash('sha256').update(s).digest('hex')
@@ -16,7 +18,7 @@ async function main() {
     mode = args.shift()
   if (!['inspect', 'capture', 'rig'].includes(mode ?? ''))
     throw new Error(
-      'Usage: motion-agent.mts inspect <source> | capture <source> <motion.json|-> <outDir> | rig <source> <rig.json> <outDir> [--motion file] [--frames 12] [--duration 6] [--size 512] [--prefix p1__] [--joints file]',
+      'Usage: motion-agent.mts inspect <source> | capture <source> <motion.json|-> <outDir> | rig <source> <rig.json> <outDir> [--motion file] [--frames 12] [--duration 6] [--size 512] [--prefix p1__] [--joints file] [--exaggerate 1.5]',
     )
   const input = args.shift()
   if (!input) throw new Error('Missing source path')
@@ -36,6 +38,7 @@ async function main() {
         '--prefix',
         '--joints',
         '--motion',
+        '--exaggerate',
       ].includes(key) ||
       value === undefined
     )
@@ -92,6 +95,19 @@ async function main() {
       )
     )
       throw new Error('Invalid joint checks')
+  }
+  const exaggerate = flags['--exaggerate']
+    ? Number(flags['--exaggerate'])
+    : undefined
+  if (exaggerate !== undefined) {
+    if (mode === 'inspect')
+      throw new Error('--exaggerate applies to captures, not inspection')
+    // Motion embedded in a saved project is scaled the same way as a separate motion file.
+    if (motion === undefined && kind === 'json')
+      motion = (JSON.parse(source) as { motion?: unknown }).motion
+    if (motion === undefined)
+      throw new Error('--exaggerate needs a motion file or a project with motion')
+    motion = scaleMotion(parseMotion(motion), exaggerate)
   }
   const outDir = out ? resolve(out) : undefined
   if (outDir) {
@@ -236,6 +252,7 @@ async function main() {
       onionPath = join(outDir!, 'onion.png')
     await writeFile(sheetPath, Buffer.from(images.sheet, 'base64'))
     await writeFile(onionPath, Buffer.from(images.onion, 'base64'))
+    const principles = analyzePrinciples(loaded.project.motion, duration)
     const measurements = summarizeEvidence(rest, poses),
       deterministic = samePose(poses.at(-1)!, repeated)
     const ok =
@@ -259,7 +276,9 @@ async function main() {
       project: projectPath,
       motion: motionPath,
       metricScope: loaded.metricScope,
+      ...(exaggerate !== undefined ? { exaggerate } : {}),
       ...measurements,
+      principles,
       deterministic,
       diagnostics,
       browserErrors: errors,
@@ -280,6 +299,7 @@ async function main() {
         motion: motionPath,
         visualReview: 'pending',
         diagnostics,
+        principleWarnings: principles.warnings,
       }),
     )
     if (!ok) process.exitCode = 2

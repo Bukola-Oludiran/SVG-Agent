@@ -35,6 +35,7 @@ Deliver the motion file, matching source/project path, and evidence paths. State
 - All motion is relative to rest. `rotation:0`, translation `0`, and scale `1` return to rest. One independent owner per target/property: combine competing actions in one sequence instead of relying on overwrite order.
 - Pixel amplitudes are capture-screen pixels, seconds are time, and positive motion `y` is upward. Do not copy normalized drawing coordinates into pixel amplitudes.
 - Prefer an existing rig anchor or known joint over guessing a box corner. Shared tools and hands need a shared pivot. The player resolves pivots before movement; never measure a moving pose to redefine its rest pivot.
+- Encode principles with the primitives rather than approximating them by hand: `follow` for tails, ears, hair and hanging props trailing the body; `squash`/`preserveVolume` for soft squash & stretch; `jitter` for fire and smoke; `"steps": 12` for the on-twos look. See the motion contract for parameters. Read `principles.warnings` and `paths[]` in the report, and use `--exaggerate` captures to choose amplitude.
 - `seek(t)` determines the pose. Never use sleep, screenshot delays, or browser virtual time as animation timing.
 - The report measures only sampled poses. Read its `metricScope`: mesh landmark metrics currently measure skinning before part/group transform channels. Inspect rendered frames for composed mesh motion.
 

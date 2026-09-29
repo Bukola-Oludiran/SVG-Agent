@@ -27,6 +27,15 @@ export interface PropertyTrack {
   repeat?: boolean
   repeatDelay?: number
   timeEase?: string
+  /** Poses per second for this track (12 = "on twos" at 24 fps); 0 = smooth. Overrides the document. */
+  steps?: number
+  /** Drive the partner scale axis as 1/value so the part keeps its area (squash & stretch). */
+  preserveVolume?: boolean
+}
+/** A channel a `follow` preset reacts to. Several sources are summed (a chain's inherited motion). */
+export interface FollowSource {
+  target: string
+  property: Property
 }
 export interface Preset {
   id: string
@@ -40,6 +49,9 @@ export interface Preset {
     | 'wag'
     | 'fade'
     | 'float'
+    | 'squash'
+    | 'follow'
+    | 'jitter'
   amount?: number
   period: number
   delay?: number
@@ -50,6 +62,20 @@ export interface Preset {
   from?: number
   to?: number
   ease?: string
+  /** `follow`/`jitter`: the property driven (follow defaults to rotation, jitter to rotation). */
+  property?: Property
+  /** `follow`: the parent channel(s) whose motion this part drags behind. */
+  source?: FollowSource[]
+  /** `follow`: spring frequency in Hz (lower = heavier, more lag). Default 2.5. */
+  frequency?: number
+  /** `follow`: damping ratio (lower = more overshoot and settle). Default 0.35. */
+  damping?: number
+  /** `follow`: output units per source unit (degrees per degree, or degrees per pixel). Default 1. */
+  gain?: number
+  /** `follow`: 'drag' outputs the lag relative to the moving parent (for nested parts); 'lag' outputs the lagging copy itself. */
+  mode?: 'drag' | 'lag'
+  /** `jitter`: new random targets per second. Default 6. */
+  rate?: number
 }
 export interface SequenceStep {
   targets: string[]
@@ -66,11 +92,15 @@ export interface Sequence {
   repeat?: boolean
   repeatDelay?: number
   delay?: number
+  /** Scale channels in this sequence drive their partner axis as 1/value (squash & stretch). */
+  preserveVolume?: boolean
 }
 export interface MotionSpec {
   version: 1
   seed: number
   previewDuration: number
+  /** Poses per second for the whole document (12 = "on twos" at 24 fps). Absent/0 = smooth. */
+  steps?: number
   presets: Preset[]
   tracks: PropertyTrack[]
   sequences: Sequence[]

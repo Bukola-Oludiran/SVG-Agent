@@ -42,7 +42,40 @@ export function summarizeEvidence(rest: PoseEvidence, frames: PoseEvidence[]) {
       maxExcessGapPx: Math.max(0, ...gaps.map((v) => v - restGapPx)),
     }
   })
-  return { travel, joints }
+  // Arcs: how far the part's landmark centre bows away from the straight line between its two most
+  // distant positions, as a fraction of that distance. ~0 is a straight path: right for a bob or a
+  // designed mechanical slide, mechanical-looking for an organic swing, reach or head turn.
+  const paths = travel
+    .filter((t) => t.maxDisplacementPx > 2)
+    .map(({ target }) => {
+      const centres = [rest, ...frames]
+        .map((frame) => frame.parts[target] ?? [])
+        .filter((points) => points.length)
+        .map((points) => ({
+          x: points.reduce((s, p) => s + p.x, 0) / points.length,
+          y: points.reduce((s, p) => s + p.y, 0) / points.length,
+        }))
+      let a = centres[0]!,
+        b = centres[0]!,
+        chord = 0
+      for (let i = 0; i < centres.length; i++)
+        for (let j = i + 1; j < centres.length; j++) {
+          const d = distance(centres[i]!, centres[j]!)
+          if (d > chord) [a, b, chord] = [centres[i]!, centres[j]!, d]
+        }
+      const bow = chord
+        ? Math.max(
+            ...centres.map(
+              (c) =>
+                Math.abs((b.x - a.x) * (a.y - c.y) - (a.x - c.x) * (b.y - a.y)) /
+                chord,
+            ),
+          )
+        : 0
+      return { target, chordPx: chord, arcRatio: chord ? bow / chord : 0 }
+    })
+    .filter((p) => p.chordPx > 2)
+  return { travel, joints, paths }
 }
 export function samePose(
   a: PoseEvidence,

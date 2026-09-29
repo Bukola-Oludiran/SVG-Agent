@@ -33,3 +33,30 @@ Replace example targets with inspected IDs. A motion-only file needs matching ar
 Easing names include `linear`, `hold`, `sine.in`, `sine.out`, `sine.inOut`, `power1.in`, `power1.out`, `power2.in`, `power2.out`, `power2.inOut`, `power3.in`, `power3.out`, and `back.out(2)`. Check the schema before introducing a new name.
 
 Sequences have `id`, optional `repeat`, `repeatDelay`, `delay`, and `steps`. Each step has `targets`, `values`, and `duration`, plus optional `pivot`, `ease`, `at`, and `label`. Labels name the **end** of a step. `at:"impact+=0.15"` references an earlier label; numerical `at` is sequence-local seconds. A sequence channel keeps one pivot and may not overlap itself. Multiple properties can run together, but a preset and sequence cannot both own the same target/property.
+
+## Principle primitives
+
+These compile to ordinary keyed tracks, so every player, Studio and film path plays them unchanged. Prefer them over hand-keying the same idea.
+
+**Squash & stretch that keeps volume.** `squash` stretches by `amount` (negative squashes) and drives `scaleX` as `1/scaleY`, so the area stays constant. Its default pivot is the bottom centre (ground contact). For keyed or sequenced squash, set `"preserveVolume": true` on the `scaleY` track or on the sequence; that also claims the partner axis. `breathe` remains single-axis on purpose (a chest does change volume).
+
+```json
+{"id":"land","target":"body","verb":"squash","amount":-0.15,"period":0.5}
+```
+
+**Follow-through and drag.** `follow` drives a part from the motion it inherits. A damped spring chases the summed `source` channels, and the part receives the lag: it trails while the parent moves and overshoots, then settles, when the parent stops. `frequency` (Hz, default 2.5) sets heaviness: lower lags more. `damping` (default 0.35) sets settle: lower overshoots more. `gain` converts units: degrees per degree, or degrees per pixel when a `y` bob drives a rotation. `mode:"drag"` (default) is for a part nested inside the moving parent; `mode:"lag"` outputs the lagging copy itself. A looping source gives a seamless loop; a one-shot source settles after it ends.
+
+```json
+{"id":"tail","target":"fox-tail","verb":"follow","period":1,
+ "source":[{"target":"fox","property":"y"}],"gain":3,"frequency":2.2,"damping":0.25}
+```
+
+For a chain (elbow → forearm → hand), give each link the channels it inherits: the hand's `source` lists both the arm and forearm rotations. Give links further down the chain a lower `frequency` or `damping`, so the tip catches up last and overshoots furthest. Sources may be presets, keyed tracks, sequences or earlier follows; blinks cannot drive a follow.
+
+**Straight-ahead irregularity.** `jitter` produces seeded, looping, non-periodic-looking motion for fire, smoke, candle flames or loose strands. `property` defaults to `rotation`; `rate` is new targets per second (default 6). Opacity jitter only dims. The same seed always gives the same flicker.
+
+```json
+{"id":"flame","target":"fire","verb":"jitter","property":"scaleY","amount":0.08,"period":2,"rate":8}
+```
+
+**Timing on twos.** A document-level `"steps": 12` holds each pose for 1/12 s, the "on twos" look of hand-drawn animation at 24 fps. All channels change on the same frames. A track's own `steps` overrides it; `"steps": 0` keeps that track smooth (smoke drifting under an on-twos character).

@@ -30,7 +30,9 @@ Save a separate blocking motion/project so it remains reviewable. Use the existi
 
 These values only demonstrate the format; use real targets, authored pivots and task-specific poses. `hold` belongs to the departing key. It does not require duplicate timestamps, and it does not add a document frame rate. For a frame-planned action, convert frame positions to seconds using the intended delivery fps. Preserve constant channels where needed so every blocked pose has an unambiguous state.
 
-**Timing** determines when an event occurs and how long an action or pause lasts. Play the stepped animatic at its intended speed to judge whether the audience can notice, anticipate and understand the change. Move pose times or adjust the pose itself when the beat is unclear. A long pause is useful only if it lets a thought, effort or result read; do not use repeated holds to conceal an unfinished action.
+**Timing** determines when an event occurs and what it means: the same move with fewer inbetweens reads as a blow, with more as a stretch. `"steps": 12` shows the drawn-on-twos look of hand-drawn work, and suits ink artwork.
+
+Timing also sets how long an action or pause lasts. Play the stepped animatic at its intended speed to judge whether the audience can notice, anticipate and understand the change. Move pose times or adjust the pose itself when the beat is unclear. A long pause is useful only if it lets a thought, effort or result read; do not use repeated holds to conceal an unfinished action.
 
 ## Design spacing and movement
 
@@ -40,7 +42,13 @@ Track important points through successive frames or an onion view to inspect **a
 
 Distinguish **secondary acting** from **overlap**. A glance, hesitation or free-hand gesture supports the character's intention. Drag, follow-through and settling describe how connected parts respond to movement. Add either when it helps the main beat, after that beat is readable. Offset parts for a physical or expressive reason rather than staggering every channel uniformly.
 
-Let material govern deformation. Soft tissue or fabric can compress, stretch and recover while retaining convincing volume. Rigid shells, tools and bones usually articulate at joints; scaling them to fake a bend changes their construction. Exaggerate the idea through pose, timing and expression where that communicates better than deformation.
+Animate the body pose to pose first; add appendages afterwards. Tails, ears, hair, scarves and hanging props are the classic straight-ahead layer: drive them with `follow` from the body channel they inherit, instead of giving them their own clock. A tip that moves on a separate sine loop reads as a mechanism. Irregular phenomena such as fire, smoke and flames suit `jitter`; do not pose-to-pose them.
+
+Use slow in and slow out selectively. Moving into an impact accelerates (`power2.in` or `power3.in`) and stops abruptly; do not ease into the contact. The rebound, a lifted tool and a settling body do ease out. For a thrown or bouncing path, key `x` linear and `y` with `sine.out` up and `sine.in` down; the two channels together form the arc.
+
+Let material govern deformation. Soft tissue or fabric can compress, stretch and recover while retaining convincing volume. Rigid shells, tools and bones usually articulate at joints; scaling them to fake a bend changes their construction. Exaggerate the idea through pose, timing and expression where that communicates better than deformation. For soft forms use `squash` or `preserveVolume`, so a stretched part also narrows. Stretch most just before contact rather than for the whole fall, then squash on contact before settling.
+
+Anticipation can have more than one level (a counter-move before the wind-up) and can be a look: turn the eyes and head toward where the action will happen before it happens. Avoid twinning: paired limbs rarely do the same thing at the same moment; offset their timing, amount or pose. Push exaggeration past the point of too much and pull back: capture the same motion with `--exaggerate 1.5` and `--exaggerate 2` into separate directories and compare. A quick action needs a bigger extreme, or a longer hold on it, to register.
 
 ## Review the result at the right scale
 
@@ -48,4 +56,4 @@ Ask what visibly changed without reading the timing notes. Is the cause apparent
 
 Use exact event captures and adjacent frames to inspect contacts, support, shape continuity and release. Then review normal-speed playback to assess rhythm, force and whether a brief expression registers. Scrubbing and contact sheets answer different questions from playback. Report precisely which evidence was inspected: if only still samples were viewed, leave normal-speed timing unverified. A deterministic report or zero landmark drift is not artistic acceptance.
 
-This workflow is provisional manual guidance informed by the supplied animation-principles transcript and observed action-authoring failures. It has not been validated as a SkillOpt improvement.
+This workflow is provisional manual guidance informed by the supplied animation-principles transcript and observed action-authoring failures. The principle primitives (`squash`, `follow`, `jitter`, `steps`, `--exaggerate`) and report checks were added afterwards from the same source. Neither has been validated as a SkillOpt improvement.
