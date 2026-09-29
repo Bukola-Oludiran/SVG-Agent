@@ -51,16 +51,94 @@ export interface TwinFinding {
   targets: [string, string]
   amplitude: number
 }
+/** A stretch where no authored acting channel changes. Ambient preset loops and follow-through don't count. */
+export interface HoldFinding {
+  start: number
+  end: number
+  position: 'opening' | 'middle' | 'ending'
+}
 export interface PrinciplesReport {
   sampleRate: number
   steps: number
   volume: VolumeFinding[]
   twinning: TwinFinding[]
+  holds: HoldFinding[]
   warnings: string[]
 }
 
 const SAMPLE_RATE = 30
 const DISPLACEMENT: Property[] = ['x', 'y', 'rotation', 'angle']
+/** Longer than a deliberate pause before a payoff (0.3–0.75 s) reads as the clip waiting. */
+export const HOLD_LIMIT = 1
+/**
+ * Smallest travel that reads as acting at normal speed: 2 px or 2° for displacement, 2% for a
+ * factor. A 1° settle is real motion, but a viewer sees it as a freeze. Any visibility swap counts.
+ */
+const visibleTravel = (property: Property) =>
+  property === 'visible' ? 0.5 : DISPLACEMENT.includes(property) ? 2 : 0.02
+
+/**
+ * Holds: maximal stretches where no keyed track or sequence changes. Presets (breathe, bob, blink…)
+ * are ambient and follow is secondary motion, so neither keeps a clip from waiting.
+ */
+function findHolds(
+  spec: MotionSpec,
+  tracks: PropertyTrack[],
+  times: number[],
+): HoldFinding[] {
+  const authored = new Set(spec.tracks.map((t) => t.id))
+  const acting = tracks.filter(
+    (t) =>
+      authored.has(t.id) || spec.sequences.some((s) => t.id.startsWith(`${s.id}:`)),
+  )
+  // A pure idle loop (only presets) is a requested ambience, not a clip that stalls.
+  if (!acting.length) return []
+  const values = acting.map((t) =>
+    times.map((time) => sampleTrack(t, time, spec.steps) ?? restValue(t.property)),
+  )
+  // Grow a window from each start while every channel's travel inside it stays below what reads.
+  const holds: HoldFinding[] = [],
+    last = times.length - 1
+  for (let i = 0; i < last; ) {
+    const lo = values.map((v) => v[i]!),
+      hi = [...lo]
+    let j = i
+    while (j < last) {
+      const ok = acting.every((t, k) => {
+        const v = values[k]![j + 1]!
+        return Math.max(hi[k]!, v) - Math.min(lo[k]!, v) < visibleTravel(t.property)
+      })
+      if (!ok) break
+      j++
+      values.forEach((v, k) => {
+        lo[k] = Math.min(lo[k]!, v[j]!)
+        hi[k] = Math.max(hi[k]!, v[j]!)
+      })
+    }
+    if (times[j]! - times[i]! >= HOLD_LIMIT - 1e-9) {
+      holds.push({
+        start: times[i]!,
+        end: times[j]!,
+        position: i === 0 ? 'opening' : j === last ? 'ending' : 'middle',
+      })
+      i = j
+    } else i++
+  }
+  return holds
+}
+
+const seconds = (t: number) => `${t.toFixed(2)}s`
+function holdWarning(h: HoldFinding): string | undefined {
+  const span = `${seconds(h.start)}–${seconds(h.end)}`
+  if (h.position === 'opening')
+    return `Nothing acts ${span} (opening hold): start on an action or give the wait its own beat; ambient loops don't count`
+  if (h.position === 'middle')
+    return `Nothing acts ${span}: a dead hold. A pause before a payoff reads best at 0.3–0.75s`
+  // A final hold is often the button of a gag; only a very long one is worth a note.
+  if (h.end - h.start > 2 * HOLD_LIMIT)
+    return `Final hold ${span}: fine as a deliberate button, otherwise end sooner`
+  return undefined
+}
 
 /** Sampled report over [0, duration]. Twins are channels on different parts that move identically. */
 export function analyzePrinciples(
@@ -136,7 +214,9 @@ export function analyzePrinciples(
           amplitude: Math.max(a.amplitude, b.amplitude),
         })
     }
+  const holds = findHolds(spec, compiled.tracks, times)
   const warnings = [
+    ...holds.map(holdWarning).filter((w): w is string => w !== undefined),
     ...volume
       .filter((v) => v.kind !== 'preserved' && v.maxAreaChange > 0.03)
       .map(
@@ -148,5 +228,5 @@ export function analyzePrinciples(
         `${t.targets[0]} and ${t.targets[1]} move identically (${t.property}); offset timing or amount unless they are one rigid piece`,
     ),
   ]
-  return { sampleRate: SAMPLE_RATE, steps: spec.steps ?? 0, volume, twinning, warnings }
+  return { sampleRate: SAMPLE_RATE, steps: spec.steps ?? 0, volume, twinning, holds, warnings }
 }

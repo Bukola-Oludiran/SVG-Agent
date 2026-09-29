@@ -302,6 +302,44 @@ describe('principle checks', () => {
   })
 })
 
+describe('holds (the clip stops acting)', () => {
+  const hop = (keys: [number, number][]) =>
+    spec({
+      presets: [{ id: 'b', target: 'body', verb: 'breathe', amount: 0.02, period: 2 }],
+      tracks: [
+        { id: 'hop', target: 'body', property: 'y', keys: keys.map(([time, value]) => ({ time, value })) },
+      ],
+    })
+  it('finds opening, middle and ending holds, ignoring ambient presets', () => {
+    const r = analyzePrinciples(hop([[0, 0], [1.5, 0], [2, 40], [2.5, 0], [4, 0], [4.4, 30], [4.8, 0]]), 8)
+    expect(r.holds.map((h) => [h.position, h.start, h.end])).toEqual([
+      ['opening', 0, 1.5],
+      ['middle', 2.5, 4],
+      ['ending', 4.8, 8],
+    ])
+    expect(r.warnings.filter((w) => w.includes('Nothing acts'))).toHaveLength(2)
+    expect(r.warnings.some((w) => w.startsWith('Final hold 4.80s–8.00s'))).toBe(true)
+  })
+  it('allows a pause before a payoff and a short button', () => {
+    const r = analyzePrinciples(hop([[0, 0], [0.4, 40], [0.8, 0], [1.4, 0], [1.8, 20], [2.2, 0]]), 3)
+    expect(r.holds).toEqual([])
+  })
+  it('stays quiet for a requested idle loop', () => {
+    expect(analyzePrinciples(spec({ presets: [swing('s', 'tail')] }), 6).holds).toEqual([])
+  })
+  it('counts a face swap as acting', () => {
+    const r = analyzePrinciples(
+      spec({
+        tracks: [
+          { id: 'face', target: 'mouth-open', property: 'visible', keys: [{ time: 0, value: 0 }, { time: 0.9, value: 1 }, { time: 1.8, value: 0 }] },
+        ],
+      }),
+      2.5,
+    )
+    expect(r.holds).toEqual([])
+  })
+})
+
 describe('existing presets are unchanged', () => {
   it('keeps every original verb on its original channel', () => {
     const channels = (verb: Preset['verb']) =>

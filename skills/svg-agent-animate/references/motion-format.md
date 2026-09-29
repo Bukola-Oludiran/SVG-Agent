@@ -23,6 +23,7 @@ Replace example targets with inspected IDs. A motion-only file needs matching ar
 - `period` is a complete cycle. `delay` may be negative to advance phase. Do not use `period` to set blink gaps; use `gap`.
 - Pivots: `{kind:"box",x:0.5,y:1}` (bottom center on screen), `{kind:"joint",target:"torso"}`, `{kind:"root"}`, or `{kind:"point",space:"document",x:200,y:180}`. `space:"normalized"` is center-origin y-up; Scopper's aspect-aware normalized mesh coordinates differ from a generic SVG's root normalization.
 - To share a shoulder across an arm and mallet, use `{kind:"box",target:"arm",x:0.5,y:1}` on both channels.
+- Rotation is applied in the part's parent coordinates. In an ordinary SVG (y-down), positive `rotation` turns clockwise on screen. In SVG-Agent drawings (MoonXML, whose root flips to y-up), positive turns **counter-clockwise**. Capture one pose to confirm the direction before keying a reach.
 - Properties: `x`, `y`, `rotation`, `scaleX`, `scaleY`, `opacity`, `visible`; mesh bones use `angle`. Scale and opacity are factors, not offsets, so opacity keys can never reveal a part authored at opacity 0. Use `visible` for that: an absolute on/off switch (≥0.5 shows) that never interpolates, the latest key wins. Swap alternates such as closed eyes or an open mouth by keying the normal part to 0 and the alternate to 1 at the same time. `visible` is track-only (not presets or sequences); `opacity` still multiplies a visible part. Keys use strictly increasing, nonnegative seconds. Easing belongs to the outgoing key:
 
 ```json

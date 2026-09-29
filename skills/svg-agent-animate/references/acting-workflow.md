@@ -34,6 +34,12 @@ These values only demonstrate the format; use real targets, authored pivots and 
 
 Timing also sets how long an action or pause lasts. Play the stepped animatic at its intended speed to judge whether the audience can notice, anticipate and understand the change. Move pose times or adjust the pose itself when the beat is unclear. A long pause is useful only if it lets a thought, effort or result read; do not use repeated holds to conceal an unfinished action.
 
+Three timing rules, adapted from HeyGen's HyperFrames motion doctrine:
+
+- **Keep acting.** Pause the clip at any second: something meaningful should be mid-action, such as a look, a reaction, a prop in flight or a settle landing. Breathing, blinking and follow-through keep a character alive but do not count, and neither does action out of frame. The report's `principles.holds` lists every stretch of a second or more in which no keyed or sequenced channel travels visibly (2 px, 2°, 2%). Start the clip on an action or on its first cause, not on a waiting character.
+- **Pause before the payoff.** Put a 0.3–0.75 s beat between an action and its result, for example the drink and then the sour face, or the reach and then the flip. The pause lets the audience expect the result. Longer than that reads as the clip waiting; shorter loses the expectation.
+- **React on the cause's frame.** A reaction such as a face swap, recoil, squash or prop response starts on the same key time as its cause, not a few frames after. Scale it by mass: small parts snap, big ones take longer to respond. Delay is for a deliberate double take, and then it should be long enough to read as a choice.
+
 ## Design spacing and movement
 
 **Spacing** is how positions change between successive frames within that timing. After blocking works, retain the meaningful keys and breakdowns, then replace selected holds with suitable easing or additional property keys. Inspect intermediate poses, not just the curve names. Impact may accelerate into contact and stop abruptly; a deliberate reach may slow before contact. A universal smooth ease can erase the difference.
