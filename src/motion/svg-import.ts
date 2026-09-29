@@ -174,14 +174,24 @@ export function gridMesh(
 }
 /**
  * Joints of a limb (a `data-joints` path from the SVG-Agent compiler) in document pixels: on the
- * layer itself, or on its only descendant limb. Undefined when there is none or it is ambiguous.
+ * layer itself or its descendants. Several limbs are accepted when they trace the same joints (an
+ * ink underlay drawn a few pixels off the visible limb); the top one wins. Otherwise undefined.
  */
-function limbJoints(layer: Element, svg: Element): [number, number][] | undefined {
+function limbJoints(layer: Element, svg: Element, width: number): [number, number][] | undefined {
   const limbs = layer.hasAttribute('data-joints')
     ? [layer]
     : Array.from(layer.querySelectorAll('[data-joints]'))
-  if (limbs.length !== 1) return undefined
-  const el = limbs[0]!
+  if (!limbs.length) return undefined
+  const traced = limbs.map((el) => jointsInDocument(el, svg))
+  if (traced.some((j) => !j)) return undefined
+  const top = traced[traced.length - 1]!
+  const tolerance = 0.02 * width
+  const same = traced.every(
+    (j) => j!.length === top.length && j!.every(([x, y], i) => Math.hypot(x - top[i]![0], y - top[i]![1]) <= tolerance),
+  )
+  return same ? top : undefined
+}
+function jointsInDocument(el: Element, svg: Element): [number, number][] | undefined {
   const points = el
     .getAttribute('data-joints')!
     .split(',')
@@ -363,7 +373,7 @@ export async function rigSvg(
     part.parent = parentId(layer)
     if (hidden) part.hidden = true
     if (rigged) {
-      const joints = limbJoints(layer, svg)
+      const joints = limbJoints(layer, svg, width)
       if (joints) {
         // A limb drawn through joints gets its bone chain along those joints.
         part.bones = joints.slice(0, -1).map(([x, y], i) => ({
