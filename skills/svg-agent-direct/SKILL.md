@@ -1,6 +1,6 @@
 ---
 name: svg-agent-direct
-description: Direct and assemble short films from SVG-Agent and Motion Studio projects, including storyboards, shot timing, cameras, continuity review, deterministic captures, offline playback, and silent MP4 export. Use for multi-shot storytelling; use svg-agent-animate for motion within one shot and svg-agent-rig for mesh or bone authoring.
+description: Direct and assemble short films from SVG-Agent and Motion Studio projects, including storyboards, shot timing, cameras, continuity review, deterministic captures, offline playback, silent MP4 export, and HyperFrames clips for adding audio, captions, type and transitions. Use for multi-shot storytelling; use svg-agent-animate for motion within one shot and svg-agent-rig for mesh or bone authoring.
 ---
 
 # Direct an editable short film
@@ -30,7 +30,10 @@ bash <skill-dir>/scripts/film.sh inspect film.project.json
 bash <skill-dir>/scripts/film.sh capture film.project.json /tmp/film-review-01
 bash <skill-dir>/scripts/film.sh package film.project.json /tmp/film-offline-01
 bash <skill-dir>/scripts/film.sh render film.project.json /tmp/film-render-01
+bash <skill-dir>/scripts/film.sh hyperframes film.project.json /tmp/film-hf-01 --start 2
 ```
+
+**Audio, captions, type and transitions: HyperFrames.** This workflow's films are silent and have hard cuts only. For a voiceover, music, captions, kinetic type, title or end cards, or designed transitions, place the film inside a [HyperFrames](https://github.com/heygen-com/hyperframes) composition (HeyGen's HTML-to-video framework). The `hyperframes` mode writes `svg-agent-film.js` (the adapter bundle) and `snippet.html`: a full-frame clip with the film inlined, starting at `--start` seconds of composition time. Paste the snippet inside the root `[data-composition-id]` element and copy the bundle next to `index.html`. HyperFrames owns the clock: on every `hf-seek` event the adapter renders exactly that film frame and makes HyperFrames wait for it, so its captions and overlays can be timed to the film's beats (composition time = start + film time). The clip keeps `position:absolute;inset:0`; the film needs a sized container when its script runs. To hold the last frame under an end card, extend the clip's `data-duration`. Then follow HyperFrames' own `lint`, `snapshot` and `render` steps. `hyperframes init` installs HyperFrames skills globally unless `HYPERFRAMES_SKIP_SKILLS=1` is set, so ask the user first.
 
 The helper requires installed SVG-Agent dependencies and Chromium. Rendering MP4 also requires FFmpeg and ffprobe on PATH. It does not install dependencies or call model APIs. Output directories must be new. Capture/export drives exact frame seeks; never use screenshot delays to set animation time.
 

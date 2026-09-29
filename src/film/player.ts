@@ -101,8 +101,10 @@ export async function createFilm(container: HTMLElement, input: unknown, options
                 diagnostics.push(d);
         const c = state.camera;
         m.node.style.transform = `translate(${film.width / 2}px,${film.height / 2}px) scale(${c.scale}) translate(${-c.x}px,${-c.y}px)`;
+        // The active shot inherits visibility: an explicit 'visible' would escape a hidden host
+        // (a HyperFrames clip outside its time window) and show through.
         for (const other of cache.values())
-            other.node.style.visibility = other === m ? 'visible' : 'hidden';
+            other.node.style.visibility = other === m ? '' : 'hidden';
         active = state.shotIndex;
         time = t;
         options.onTime?.(time, state.shotId);

@@ -12,8 +12,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const hash = (s: string | Buffer) => createHash('sha256').update(s).digest('hex');
 async function main() {
     const [mode, input, output, ...args] = process.argv.slice(2);
-    if (!mode || !input || !['validate', 'inspect', 'capture', 'render', 'package'].includes(mode))
-        throw Error('Usage: film-agent.mts validate|inspect <film.json> | capture|render|package <film.json> <new-output-dir> [--frames 0,191,192]');
+    if (!mode || !input || !['validate', 'inspect', 'capture', 'render', 'package', 'hyperframes'].includes(mode))
+        throw Error('Usage: film-agent.mts validate|inspect <film.json> | capture|render|package <film.json> <new-output-dir> [--frames 0,191,192] | hyperframes <film.json> <new-output-dir> [--start 0]');
     const source = await readFile(resolve(input), 'utf8'), film = parseFilm(JSON.parse(source)), count = totalFrames(film);
     if (mode === 'validate' || mode === 'inspect') {
         console.log(JSON.stringify({ ok: true, id: film.id, totalFrames: count, duration: count / film.fps, shots: film.shots.map((s, i) => ({ id: s.id, start: film.shots.slice(0, i).reduce((n, s) => n + s.durationFrames, 0), frames: s.durationFrames, project: s.project })) }));
@@ -38,6 +38,33 @@ async function main() {
         const template = await readFile(join(root, 'web/film.html'), 'utf8');
         await writeFile(join(out, 'film.html'), template.replace('<script type="module" src="./film.ts"></script>', `<script id="film-project" type="application/json">${JSON.stringify(film).replaceAll('<', '\\u003c')}</script><script src="player.js"></script>`));
         console.log(JSON.stringify({ ok: true, html: join(out, 'film.html') }));
+        return;
+    }
+    if (mode === 'hyperframes') {
+        // A HyperFrames clip: the adapter bundle plus a paste-ready snippet with the film inlined, so the
+        // composition renders without fetching anything.
+        const start = args[0] === '--start' ? Number(args[1]) : 0;
+        if (!Number.isFinite(start) || start < 0)
+            throw Error('--start must be a nonnegative number of seconds');
+        const result = await build({ entryPoints: [join(root, 'src/film/hyperframes.ts')], bundle: true, format: 'iife', globalName: 'SVGAgentFilm', platform: 'browser', target: 'es2022', minify: true, write: false, legalComments: 'eof' });
+        await writeFile(join(out, 'svg-agent-film.js'), result.outputFiles[0]!.contents);
+        const id = `svg-film-${film.id.replace(/[^\w-]/g, '-')}`, duration = count / film.fps;
+        const snippet = `<!-- SVG-Agent film "${film.title}": ${duration}s, ${film.width}x${film.height} at ${film.fps} fps.
+     Paste inside the root [data-composition-id] element and copy svg-agent-film.js next to index.html.
+     HyperFrames seeks it through the hf-seek event; its clip window is data-start/data-duration. -->
+<div id="${id}" class="clip" data-start="${start}" data-duration="${duration}" data-track-index="1" style="position:absolute;inset:0"></div>
+<script type="application/json" id="${id}-data">${JSON.stringify(film).replaceAll('<', '\\u003c')}</script>
+<script src="svg-agent-film.js"></script>
+<script>
+  SVGAgentFilm.mountHyperFramesFilm(
+    document.getElementById("${id}"),
+    JSON.parse(document.getElementById("${id}-data").textContent),
+    { start: ${start} },
+  );
+</script>
+`;
+        await writeFile(join(out, 'snippet.html'), snippet);
+        console.log(JSON.stringify({ ok: true, bundle: join(out, 'svg-agent-film.js'), snippet: join(out, 'snippet.html'), clip: { id, start, duration } }));
         return;
     }
     let frames: number[] = [];

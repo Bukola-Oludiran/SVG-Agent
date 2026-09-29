@@ -27,8 +27,11 @@ npm run film -- inspect film.project.json
 npm run film -- capture film.project.json /tmp/review-new --frames 0,191,192,383,384,575
 npm run film -- package film.project.json /tmp/offline-new
 npm run film -- render film.project.json /tmp/render-new
+npm run film -- hyperframes film.project.json /tmp/hf-new --start 2
 ```
 
 Output directories must be new. Packaging embeds all project data and bundles the browser player: open `film.html` with `player.js` beside it, including from file://. Capture defaults to first/middle/last shot frames. Render drives exact frame seeks and writes a PNG sequence plus silent H.264 MP4 (CRF18/yuv420p). Chromium, FFmpeg, and ffprobe must already be installed. Encoding metadata and input/frame hashes are recorded in `manifest.json`; missing FFmpeg leaves PNGs but fails MP4 completion. Runtime diagnostics and static WebGL fallback fail capture/export. Deterministic raster hashes are scoped to the same browser environment; encoded video is lossy.
 
-Run `npm test -- test/film.test.ts`, `npx playwright test e2e/film.spec.ts`, and the existing motion/Studio checks after shared-renderer changes. Visual review remains necessary for story readability, prop handoffs, pose changes, and foot contacts.
+`npm run film -- hyperframes film.project.json /tmp/hf-new --start 2` bundles `src/film/hyperframes.ts` as `svg-agent-film.js` (global `SVGAgentFilm`) and writes `snippet.html`, a HyperFrames clip with the film inlined. `mountHyperFramesFilm(container, film, { start })` listens for HyperFrames' `hf-seek` event, renders film time `max(0, time − start)`, and passes that render to `detail.waitUntil` so HyperFrames captures after it. Playback, reduced-motion and off-screen pausing are disabled: HyperFrames seeks every frame. The listener is registered synchronously so no early seek is lost, and the container must already have a size.
+
+Run `npm test -- test/film.test.ts`, `npx playwright test e2e/film.spec.ts e2e/film-hyperframes.spec.ts`, and the existing motion/Studio checks after shared-renderer changes. Visual review remains necessary for story readability, prop handoffs, pose changes, and foot contacts.
