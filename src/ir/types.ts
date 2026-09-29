@@ -219,6 +219,19 @@ export interface PolygonShape extends Base {
 export interface PathShape extends Base {
   kind: 'path'
   commands: PathCmd[]
+  /** Set only when a `limb` lowers to this path: its joints, emitted as `data-joints` so a rig
+   * can place bones along them. Never authored directly and not part of the XML codec. */
+  joints?: Vec2[]
+}
+/** A filled tube through joints (hip → knee → ankle): per-joint widths ease between joints, round
+ * caps at both ends. A construction kind: it lowers to one path whose joints stay addressable. */
+export interface LimbShape extends Base {
+  kind: 'limb'
+  joints: Vec2[]
+  /** One width for the whole limb, or one per joint. */
+  widths: number[]
+  /** Smooth curve through the joints (default true) or straight segments. */
+  smooth?: boolean
 }
 
 export type RasterAssetLicense = 'owned' | 'cc0' | 'licensed'
@@ -432,6 +445,7 @@ export type Shape =
   | EllipseShape
   | LineShape
   | PolylineShape
+  | LimbShape
   | PolygonShape
   | PathShape
   | RasterFragmentShape

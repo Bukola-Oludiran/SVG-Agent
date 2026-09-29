@@ -172,6 +172,34 @@ export function gridMesh(
   autoWeights(part)
   return part
 }
+/**
+ * Joints of a limb (a `data-joints` path from the SVG-Agent compiler) in document pixels: on the
+ * layer itself, or on its only descendant limb. Undefined when there is none or it is ambiguous.
+ */
+function limbJoints(layer: Element, svg: Element): [number, number][] | undefined {
+  const limbs = layer.hasAttribute('data-joints')
+    ? [layer]
+    : Array.from(layer.querySelectorAll('[data-joints]'))
+  if (limbs.length !== 1) return undefined
+  const el = limbs[0]!
+  const points = el
+    .getAttribute('data-joints')!
+    .split(',')
+    .map((pair) => pair.trim().split(/\s+/).map(Number))
+  if (points.length < 2 || points.some((p) => p.length !== 2 || !p.every(Number.isFinite)))
+    return undefined
+  // Joints are in the element's own user space: map them through every transform up to the root.
+  let m = new DOMMatrix()
+  for (let node: Element | null = el; node && node !== svg; node = node.parentElement) {
+    const list = (node as SVGGraphicsElement).transform?.baseVal
+    const own = list?.numberOfItems ? list.consolidate()?.matrix : undefined
+    if (own) m = DOMMatrix.fromMatrix(own).multiply(m)
+  }
+  return points.map(([x, y]) => {
+    const p = new DOMPoint(x, y).matrixTransform(m)
+    return [p.x, p.y]
+  })
+}
 export async function rigSvg(
   source: string,
   selected: string[],
@@ -335,14 +363,25 @@ export async function rigSvg(
     part.parent = parentId(layer)
     if (hidden) part.hidden = true
     if (rigged) {
-      const pivot = pixelToNormalized(
-          (left + right) / 4,
-          bottom / 2,
-          width,
-          height,
-        ),
-        tip = pixelToNormalized((left + right) / 4, top / 2, width, height)
-      part.bones = [{ id: `${layer.id}:bone:0`, pivot, tip }]
+      const joints = limbJoints(layer, svg)
+      if (joints) {
+        // A limb drawn through joints gets its bone chain along those joints.
+        part.bones = joints.slice(0, -1).map(([x, y], i) => ({
+          id: `${layer.id}:bone:${i}`,
+          ...(i > 0 ? { parent: `${layer.id}:bone:${i - 1}` } : {}),
+          pivot: pixelToNormalized(x, y, width, height),
+          tip: pixelToNormalized(joints[i + 1]![0], joints[i + 1]![1], width, height),
+        }))
+      } else {
+        const pivot = pixelToNormalized(
+            (left + right) / 4,
+            bottom / 2,
+            width,
+            height,
+          ),
+          tip = pixelToNormalized((left + right) / 4, top / 2, width, height)
+        part.bones = [{ id: `${layer.id}:bone:0`, pivot, tip }]
+      }
       autoWeights(part)
     }
     parts.push(part)

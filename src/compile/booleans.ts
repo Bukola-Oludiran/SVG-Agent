@@ -36,6 +36,7 @@ const { difference, intersection, union, xor } = polygonClipping
 // Re-exported so every existing `from '../compile/booleans'` importer is byte-identical, while the
 // glyph engine imports the SAME flattener from ./flatten (no booleans ↔ glyphs cycle).
 import { flattenToRings } from './flatten'
+import { limbRibbon } from '../geometry/limb'
 export { FLATTEN_TOL, MAX_FLATTEN_VERTS, flattenBezier, flattenToRings } from './flatten'
 // The glyph engine — outlineText lowers to a real glyph-outline MultiPolygon, composing through the
 // same ring pipeline as every construction shape. (booleans → glyphs → flatten; no cycle.)
@@ -172,6 +173,8 @@ function baseRings(shape: Shape, tol: number): number[][][] {
       if (shape.points.length < 3) return []
       return [shape.points.map((p) => [p.x, p.y])]
     }
+    case 'limb':
+      return [limbRibbon(shape.joints, shape.widths, { smooth: shape.smooth })]
     case 'line':
       return []
     case 'text':

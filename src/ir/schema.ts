@@ -239,6 +239,14 @@ export const Shape: z.ZodType<unknown> = z.lazy(() =>
       children: z.array(Shape).min(2),
       flattenTol: z.number().positive().optional(),
     }),
+    // Limb construction — recursive-only (same rationale as boolean above).
+    z.object({
+      ...baseFields,
+      kind: z.literal('limb'),
+      joints: z.array(Vec2).min(2),
+      widths: z.array(z.number().positive()).min(1),
+      smooth: z.boolean().optional(),
+    }),
     // Offset construction — recursive-only (same rationale as boolean above).
     z.object({
       ...baseFields,

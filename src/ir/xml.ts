@@ -55,6 +55,7 @@ const SHAPE_TAG: Record<Shape['kind'], string> = {
   outlineText: 'OutlineText',
   boolean: 'Boolean',
   offset: 'Offset',
+  limb: 'Limb',
   extrude: 'Extrude',
   lens: 'Lens',
 }
@@ -541,6 +542,18 @@ function emitShape(w: Writer, s: Shape): void {
     case 'polyline':
     case 'polygon':
       return emitLeafShape(w, tag, { points: points(s.points), ...base }, s)
+    case 'limb':
+      return emitLeafShape(
+        w,
+        tag,
+        {
+          joints: points(s.joints),
+          widths: s.widths.map(num).join(', '),
+          ...(s.smooth != null ? { smooth: String(s.smooth) } : {}),
+          ...base,
+        },
+        s,
+      )
     case 'path':
       w.open(tag, base)
       for (const cmd of s.commands) emitPathCmd(w, cmd)
@@ -1048,6 +1061,18 @@ function parseShape(node: PoNode): Shape {
     case 'polyline':
     case 'polygon':
       return { kind, ...base, points: parsePoints(at.points) }
+    case 'limb': {
+      const widths = (at.widths ?? '').split(/[\s,]+/).filter(Boolean).map(Number)
+      if (!widths.length || widths.some((w) => !(w > 0)))
+        throw new XmlError('<Limb> needs widths="…" with one positive width, or one per joint')
+      return {
+        kind,
+        ...base,
+        joints: parsePoints(at.joints),
+        widths,
+        ...(at.smooth != null ? { smooth: at.smooth === 'true' } : {}),
+      }
+    }
     case 'path':
       return { kind, ...base, commands: shapeChildren(node).map(parsePathCmd) }
     case 'rasterFragment': {

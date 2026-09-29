@@ -47,7 +47,8 @@ import {
 } from '../coords/mat'
 import { DEFAULT_GRID_DIVISIONS, GOLDEN_SNAP_RINGS, PHI, npMatrix, ring, round6 } from '../coords/space'
 import { cosets, latticeBasis } from '../coords/wallpaper'
-import { EXTRUDE_DEFAULT_ANGLE, FLATTEN_TOL, extrudeGeometry, flattenToRings, foldBoolean, lowerToRings, multiPolygonToRings, offsetMultiPolygon, ringsToCommands } from './booleans'
+import { EXTRUDE_DEFAULT_ANGLE, FLATTEN_TOL, extrudeGeometry, flattenToRings, foldBoolean, lowerToRings, multiPolygonToRings, offsetMultiPolygon, ringsToCommands, unionRings } from './booleans'
+import { limbRibbon } from '../geometry/limb'
 import { commandsToD } from './path'
 import { hashId, mulberry32 } from './prng'
 import { lensPreset } from '../ir/lens-presets'
@@ -248,6 +249,8 @@ function geomCenter(s: Shape): Vec2 {
     case 'polyline':
     case 'polygon':
       return centroid(s.points)
+    case 'limb':
+      return centroid(s.joints)
     case 'path':
       return centroid(
         s.commands.flatMap((c) => ('to' in c ? [c.to] : [])),
@@ -502,7 +505,7 @@ function applyConstraint(
 // warnings.length !== 0 → generate.ts does not adopt. Surfaced, never silent.
 
 function hasConstruction(s: Shape): boolean {
-  if (s.kind === 'boolean' || s.kind === 'offset' || s.kind === 'extrude' || s.kind === 'lens' || s.kind === 'outlineText') return true
+  if (s.kind === 'boolean' || s.kind === 'offset' || s.kind === 'extrude' || s.kind === 'lens' || s.kind === 'outlineText' || s.kind === 'limb') return true
   if (s.kind === 'group') return s.children.some(hasConstruction)
   if (s.kind === 'symmetry') return hasConstruction(s.child)
   return false
@@ -673,6 +676,32 @@ function lowerOutlineText(
 }
 
 /** Lower one offset node to a single PathShape (or null on empty/failure). */
+/** Lower one limb to a single filled path (self-unioned ribbon) that remembers its joints. */
+function lowerLimb(node: Extract<Shape, { kind: 'limb' }>, warnings: string[]): Shape | null {
+  try {
+    const rings = multiPolygonToRings(unionRings([limbRibbon(node.joints, node.widths, { smooth: node.smooth })]))
+    if (!rings.length) {
+      warnings.push(`limb '${node.id ?? '<anon>'}' produced no geometry`)
+      return null
+    }
+    return {
+      kind: 'path',
+      commands: ringsToCommands(rings),
+      joints: node.joints,
+      ...(node.paint != null ? { paint: node.paint } : {}),
+      ...(node.id != null ? { id: node.id } : {}),
+      ...(node.transform != null ? { transform: node.transform } : {}),
+      ...(node.clip != null ? { clip: node.clip } : {}),
+      ...(node.mask != null ? { mask: node.mask } : {}),
+      ...(node.jitter != null ? { jitter: node.jitter } : {}),
+      ...(node.animate != null ? { animate: node.animate } : {}),
+    }
+  } catch (e) {
+    warnings.push(`limb '${node.id ?? '<anon>'}' failed: ${e instanceof Error ? e.message : String(e)}`)
+    return null
+  }
+}
+
 function lowerOffset(
   node: Extract<Shape, { kind: 'offset' }>,
   warnings: string[],
@@ -957,6 +986,8 @@ export function applyConstruction(doc: Document, warnings: string[]): Document {
         return lowerBoolean(s, warnings)
       case 'offset':
         return lowerOffset(s, warnings)
+      case 'limb':
+        return lowerLimb(s, warnings)
       case 'outlineText':
         return lowerOutlineText(s, warnings)
       case 'extrude':
@@ -1367,6 +1398,10 @@ export function bboxRadius(host: Shape): number {
       const c = geomCenter(host)
       return host.points.reduce((m, p) => Math.max(m, Math.hypot(p.x - c.x, p.y - c.y)), 0)
     }
+    case 'limb': {
+      const c = geomCenter(host)
+      return host.joints.reduce((m, p) => Math.max(m, Math.hypot(p.x - c.x, p.y - c.y)), 0) + Math.max(...host.widths) / 2
+    }
     case 'path': {
       const c = geomCenter(host)
       const pts = host.commands.flatMap((cmd) => ('to' in cmd ? [cmd.to] : []))
@@ -1531,6 +1566,8 @@ function geometryOnly(s: Shape): Shape {
       return { kind: 'rect', center: s.center, width: s.width, height: s.height }
     case 'polyline':
       return { kind: 'polyline', points: s.points }
+    case 'limb':
+      return { kind: 'limb', joints: s.joints, widths: s.widths, ...(s.smooth != null ? { smooth: s.smooth } : {}) }
     case 'polygon':
       return { kind: 'polygon', points: s.points }
     case 'path':
@@ -2459,10 +2496,16 @@ function buildShapeEl(
         attrs: {
           ...id,
           d: commandsToD(shape.commands, identityConv),
+          // A lowered Limb keeps its joints (in this element's own coordinates) for rigging.
+          ...(shape.joints ? { 'data-joints': shape.joints.map((p) => `${fmt(p.x, 4)} ${fmt(p.y, 4)}`).join(', ') } : {}),
           ...transformAttr(shape.transform),
           ...paint,
         },
       }
+
+    case 'limb':
+      // Lowered to a path by applyConstruction before emission; reaching here is a pipeline bug.
+      throw new Error('limb must be lowered before emission')
 
     case 'text': {
       // Local y-counterflip about the anchor so glyphs are upright under the
@@ -2567,6 +2610,8 @@ function fitSamplePoints(shape: Shape): Vec2[] {
     case 'polyline':
     case 'polygon':
       return shape.points
+    case 'limb':
+      return shape.joints
     case 'path':
       return flattenToRings(shape.commands, FLATTEN_TOL).flat().map((p) => ({ x: p[0]!, y: p[1]! }))
     case 'text':

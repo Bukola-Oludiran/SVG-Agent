@@ -19,6 +19,7 @@ The rig helper accepts `<source> <rig.json> <outDir>`. `--motion <motion.json>` 
 
 These coordinates are illustrative; measure the source rather than reusing them.
 
+- A selected part that is (or contains exactly one) SVG-Agent `<Limb>` gets its bone chain from the limb's joints automatically (`<id>:bone:0`, `:bone:1`, …, each child pivoting on its parent's tip). Other parts get one default vertical bone. Supplying `bones` in `parts` still replaces either.
 - `selectedParts` is required for SVG/MoonXML conversion and uses physical source IDs. It is unnecessary for an existing mesh project/bundle.
 - `density` is cells per axis, 1–64; default 12. All scene layers are retained, with textures at twice source dimensions. Selected parts receive meshes; the remainder stay static until explicitly animated.
 - Layers authored at opacity 0 (alternate eyes, mouths, hands) are kept: they are rasterized visible and marked `hidden`, and stay invisible until a `visible` track reveals them. Other partial opacity is baked into the texture.
