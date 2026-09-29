@@ -21,6 +21,7 @@ These coordinates are illustrative; measure the source rather than reusing them.
 
 - `selectedParts` is required for SVG/MoonXML conversion and uses physical source IDs. It is unnecessary for an existing mesh project/bundle.
 - `density` is cells per axis, 1–64; default 12. All scene layers are retained, with textures at twice source dimensions. Selected parts receive meshes; the remainder stay static until explicitly animated.
+- Layers authored at opacity 0 (alternate eyes, mouths, hands) are kept: they are rasterized visible and marked `hidden`, and stay invisible until a `visible` track reveals them. Other partial opacity is baked into the texture.
 - `parts` edits named mesh parts. Supplying `bones` replaces that part's entire rest skeleton and recomputes its weights; omitted `bones` preserves imported ones. `paints` applies afterward in order. Unknown IDs fail rather than silently choosing another target.
 - Existing-motion target IDs must still match the new bones. The helper does not silently rewrite animation bindings when you rename bones.
 - Edited parts discard the old Scopper oracle because it belongs to the original rig. Unedited imported parts retain their oracle validation.

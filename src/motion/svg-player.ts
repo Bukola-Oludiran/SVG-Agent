@@ -169,10 +169,17 @@ export function svgRenderer(
             }
             if (s.property === 'x') dx = s.value
             if (s.property === 'y') dy = -s.value
-            if (s.property === 'opacity')
-              el.style.opacity = String(opacity.get(el)! * s.value)
             if (s.property === 'angle')
               report(target, `Bone angle requires a mesh target: ${target}`)
+          }
+          // Opacity is a factor of rest; visible (on/off) can reveal a part authored at opacity 0.
+          const factor = group.find((s) => s.property === 'opacity')?.value,
+            visible = group.find((s) => s.property === 'visible')?.value
+          if (factor !== undefined || visible !== undefined) {
+            const rest = opacity.get(el)!
+            const base =
+              visible === undefined ? rest : visible >= 0.5 ? rest > 0 ? rest : 1 : 0
+            el.style.opacity = String(base * (factor ?? 1))
           }
           const inv = parentScreen.get(el)!.inverse()
           m.e += inv.a * dx + inv.c * dy

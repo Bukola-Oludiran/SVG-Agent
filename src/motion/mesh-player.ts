@@ -104,6 +104,7 @@ export async function meshRenderer(
     ...(asset.groups ?? []).map((g) => g.id),
   ])
   const groups = new Map((asset.groups ?? []).map((g) => [g.id, g]))
+  const hiddenParts = new Set(asset.parts.filter((p) => p.hidden).map((p) => p.id))
   const bounds = new Map<string, [number, number, number, number]>(
     (asset.groups ?? []).map((g) => [g.id, g.bounds]),
   )
@@ -219,7 +220,19 @@ export async function meshRenderer(
           px - c * sx * px + sn * sy * py + dx,
           py - sn * sx * px - c * sy * py + dy,
         ] as ReturnType<typeof identity>,
-        alpha: Math.max(0, Math.min(1, value('opacity', 1))),
+        alpha: Math.max(
+          0,
+          Math.min(
+            1,
+            (own.some((s) => s.property === 'visible')
+              ? value('visible', 1) >= 0.5
+                ? 1
+                : 0
+              : hiddenParts.has(id)
+                ? 0
+                : 1) * value('opacity', 1),
+          ),
+        ),
       }
     }
     for (const { part, mesh, geometry, positions } of built) {

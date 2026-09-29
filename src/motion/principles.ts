@@ -10,6 +10,7 @@ export function scaleMotion(spec: MotionSpec, factor: number): MotionSpec {
   if (!Number.isFinite(factor) || factor <= 0)
     throw new Error('Exaggeration factor must be a positive number')
   const around = (property: Property, value: number) => {
+    if (property === 'visible') return value
     const rest = restValue(property)
     const scaled = rest + (value - rest) * factor
     return property === 'opacity' ? Math.min(1, Math.max(0, scaled)) : scaled

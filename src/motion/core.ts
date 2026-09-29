@@ -183,7 +183,14 @@ export function sampleTrack(
   docSteps?: number,
 ): number | undefined {
   const local = trackTime(t, time, docSteps)
-  return local === undefined ? undefined : sampleKeys(t.keys, local)
+  if (local === undefined) return undefined
+  if (t.property === 'visible') {
+    // On/off never interpolates: the latest key at or before this time wins.
+    let v = t.keys[0]!.value
+    for (const k of t.keys) if (k.time <= local + 1e-9) v = k.value
+    return v
+  }
+  return sampleKeys(t.keys, local)
 }
 const FOLLOW_KEYS_PER_SECOND = 60
 const FOLLOW_SUBSTEPS = 4

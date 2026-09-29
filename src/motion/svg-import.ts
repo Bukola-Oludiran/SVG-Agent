@@ -244,11 +244,20 @@ export async function rigSvg(
       ancestor = ancestor.parentElement
     }
   }
+  const ownOpacity = (el: Element) =>
+    Number((el as SVGElement).style?.opacity || el.getAttribute('opacity') || 1)
   for (const [order, layer] of layers.entries()) {
     const clone = svg.cloneNode(true) as Element,
       target = Array.from(clone.querySelectorAll('[id]')).find(
         (el) => el.id === layer.id,
       )!
+    // A layer authored hidden (an alternate eye or mouth) is rasterized visible and kept, marked
+    // hidden, so a `visible` track can reveal it. Otherwise it would render empty and be dropped.
+    const hidden = ownOpacity(layer) === 0
+    if (hidden) {
+      target.setAttribute('opacity', '1')
+      ;(target as SVGElement).style?.removeProperty('opacity')
+    }
     for (const el of Array.from(clone.querySelectorAll('*')).reverse())
       if (
         !['defs', 'style', 'title', 'desc', 'metadata'].includes(
@@ -324,6 +333,7 @@ export async function rigSvg(
     }
     part.drawOrder = order
     part.parent = parentId(layer)
+    if (hidden) part.hidden = true
     if (rigged) {
       const pivot = pixelToNormalized(
           (left + right) / 4,

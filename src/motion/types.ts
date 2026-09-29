@@ -7,6 +7,8 @@ export type Property =
   | 'scaleY'
   | 'opacity'
   | 'angle'
+  /** Absolute on/off (>= 0.5 shows), stepped. Reveals parts authored hidden (opacity 0) at rest. */
+  | 'visible'
 export type Pivot =
   | { kind: 'box'; x: number; y: number; target?: string }
   | { kind: 'joint'; target: string }
@@ -132,6 +134,8 @@ export interface MeshPart {
     rect?: [number, number, number, number]
   }
   bones: Bone[]
+  /** Authored hidden (opacity 0) at rest; rasterized visible so a `visible` track can reveal it. */
+  hidden?: boolean
   skin: { indices: number[]; weights: number[]; restWeights: number[] }
   oracle?: { angles: number[]; positions: number[] }
 }

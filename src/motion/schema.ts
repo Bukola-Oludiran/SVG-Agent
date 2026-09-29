@@ -25,6 +25,7 @@ const property = z.enum([
   'scaleY',
   'opacity',
   'angle',
+  'visible',
 ])
 export const easingNames = [
   'linear',
@@ -112,6 +113,11 @@ export const motionSchema = z
                 code: 'custom',
                 message: `Follow preset ${p.id} needs a source channel`,
               })
+            if (p.property === 'visible')
+              ctx.addIssue({
+                code: 'custom',
+                message: 'Presets cannot drive visible; key it on a track',
+              })
             if (p.verb === 'squash' && (p.amount ?? 0.1) <= -1)
               ctx.addIssue({
                 code: 'custom',
@@ -149,7 +155,12 @@ export const motionSchema = z
                 z
                   .object({
                     targets: z.array(id).min(1),
-                    values: z.record(property, n),
+                    values: z
+                      .record(property, n)
+                      .refine(
+                        (v) => !('visible' in v),
+                        'Sequences cannot drive visible; key it on a track',
+                      ),
                     duration: n.positive(),
                     at: z.union([n.nonnegative(), z.string()]).optional(),
                     label: id.optional(),
@@ -209,6 +220,7 @@ export const meshSchema = z
               })
               .strict(),
             bones: z.array(bone),
+            hidden: z.boolean().optional(),
             skin: z
               .object({
                 indices: z.array(n.int()),

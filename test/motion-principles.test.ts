@@ -315,3 +315,43 @@ describe('existing presets are unchanged', () => {
     expect(channels('blink')).toEqual([])
   })
 })
+
+describe('visible (reveal parts hidden at rest)', () => {
+  const m = spec({
+    tracks: [
+      {
+        id: 'shut',
+        target: 'eyes-shut',
+        property: 'visible',
+        keys: [
+          { time: 0, value: 0 },
+          { time: 1, value: 1, ease: 'sine.inOut' },
+          { time: 1.5, value: 0 },
+        ],
+      },
+    ],
+  })
+  it('switches instantly instead of interpolating', () => {
+    expect(value(m, 0.99, 'eyes-shut', 'visible')).toBe(0)
+    expect(value(m, 1, 'eyes-shut', 'visible')).toBe(1)
+    expect(value(m, 1.49, 'eyes-shut', 'visible')).toBe(1)
+    expect(value(m, 1.5, 'eyes-shut', 'visible')).toBe(0)
+  })
+  it('is track-only and unaffected by exaggeration', () => {
+    expect(() =>
+      compileMotion(
+        spec({
+          sequences: [{ id: 's', steps: [{ targets: ['a'], values: { visible: 1 }, duration: 1 }] }],
+        }),
+      ),
+    ).toThrow(/Sequences cannot drive visible/)
+    expect(() =>
+      compileMotion(
+        spec({
+          presets: [{ id: 'j', target: 'a', verb: 'jitter', property: 'visible', period: 1 }],
+        }),
+      ),
+    ).toThrow(/Presets cannot drive visible/)
+    expect(scaleMotion(m, 2).tracks[0]!.keys.map((k) => k.value)).toEqual([0, 1, 0])
+  })
+})
