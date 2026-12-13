@@ -1,3 +1,5 @@
+import { sceneryParameters } from './scenery'
+import { validateScenery } from '../components/scenery'
 // Runtime validation for the authoring IR + the JSON Schema handed to Claude's
 // forced tool-call. zod is the single source; the JSON Schema is derived from it,
 // so the model's COMPOSE output and our runtime check can never drift apart.
@@ -195,10 +197,18 @@ const GovernedRasterAsset = z.object({
   }),
 })
 
+const Scenery = sceneryParameters.extend({
+  overrides: z.array(z.object({
+    target: z.string().min(1),
+    paint: Paint.optional(),
+    transform: Transform.optional(),
+  }).strict()).max(4096),
+})
+
 // Recursive Shape union (group/symmetry contain shapes).
 export const Shape: z.ZodType<unknown> = z.lazy(() =>
   z.discriminatedUnion('kind', [
-    z.object({ ...baseFields, kind: z.literal('group'), children: z.array(Shape) }),
+    z.object({ ...baseFields, kind: z.literal('group'), children: z.array(Shape), scenery: Scenery.optional() }),
     z.object({
       ...baseFields,
       kind: z.literal('symmetry'),
@@ -438,6 +448,11 @@ export function validateDocument(data: unknown): ValidationResult {
       validateGovernedRasterDocument(doc)
     } catch (error) {
       return { ok: false, error: `rasterAssets: ${error instanceof Error ? error.message : String(error)}` }
+    }
+    try {
+      validateScenery(doc)
+    } catch (error) {
+      return { ok: false, error: String(error) }
     }
     return { ok: true, doc }
   }

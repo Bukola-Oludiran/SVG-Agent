@@ -1,3 +1,4 @@
+export { expandScenery, type SceneryAction } from './scenery'
 // Components — reusable parametric generators harvested from TREE3, the raw layer a Track-B
 // design-intent vocabulary will compose over. Each returns Sanji IR (a Shape / Shape[]); deterministic,
 // normalized y-up.

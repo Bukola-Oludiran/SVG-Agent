@@ -1,3 +1,4 @@
+import { sceneryKinds, type SceneryOverride } from './scenery'
 // XML authoring surface for the SVG IR — a "visual medium" for the LLM, inspired by
 // PCBPnR's .grx: structure carries meaning (containment = parent/child + z-order),
 // the semantic TAG is the kind (<Circle> not {"kind":"circle"}), and spatial values
@@ -508,6 +509,21 @@ function emitLeafShape(w: Writer, tag: string, attrs: Record<string, string>, s:
 function emitShape(w: Writer, s: Shape): void {
   const tag = SHAPE_TAG[s.kind]
   const base = baseAttrs(s)
+  if (s.kind === 'group' && s.scenery) {
+    const { type, center, overrides, ...params } = s.scenery
+    w.open(type, {
+      ...base,
+      center: [center.x, center.y].join(' '),
+      ...Object.fromEntries(Object.entries(params).map(([k, v]) => [k, String(v)])),
+    })
+    for (const o of overrides) {
+      w.leaf('Override', { target: o.target, ...paintAttrs(o.paint), ...transformAttrs(o.transform) })
+    }
+    for (const child of s.children) emitShape(w, child)
+    emitAnimations(w, s.animate)
+    w.close(type)
+    return
+  }
   switch (s.kind) {
     case 'group':
       w.open(tag, base)
@@ -973,6 +989,33 @@ const splitIds = (s: string | undefined): string[] => (s ?? '').split(',').map((
 
 function parseShape(node: PoNode): Shape {
   const tag = tagOf(node)
+  const type = sceneryKinds.find((name) => name === tag)
+  if (type) {
+    const at = attrsOf(node)
+    if (at.center != null && at.center.trim().split(/[\s,]+/).length !== 2)
+      throw new XmlError('Scenery center needs two coordinates')
+    const overrides: SceneryOverride[] = []
+    const children: Shape[] = []
+    for (const item of shapeChildren(node)) {
+      if (tagOf(item) === 'Override') {
+        const attrs = attrsOf(item)
+        const paint = parsePaint(attrs)
+        const transform = parseTransform(attrs)
+        if (!paint && !transform) throw new XmlError('Override needs a paint or transform')
+        overrides.push({ target: attrs.target ?? '', paint, transform })
+      } else children.push(parseShape(item))
+    }
+    return {
+      kind: 'group', ...applyBase(at), animate: parseAnimations(node), children,
+      scenery: {
+        type, version: Number(at.version ?? 1) as 1, seed: Number(at.seed ?? 1),
+        center: parseVec2(at.center), width: Number(at.width), height: Number(at.height),
+        density: Number(at.density), spread: Number(at.spread ?? (type === 'PineForest' ? .06 : .55)),
+        roughness: Number(at.roughness ?? .65), maxElements: Number(at.maxElements ?? 4096),
+        base: at.base ?? '', light: at.light ?? '', shadow: at.shadow ?? '', overrides,
+      },
+    }
+  }
   if (tag === 'TornPaper') {
     const at = attrsOf(node)
     const base = applyBase(at)

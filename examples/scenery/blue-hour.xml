@@ -1,0 +1,69 @@
+<Document size="1200">
+  <Defs>
+    <LinearGradient id="polar" from="0 1" to="0 0">
+      <Stop offset="0" color="#0B153B"/><Stop offset=".24" color="#203C7A"/><Stop offset=".5" color="#3DAAC5"/><Stop offset=".63" color="#A9F2DD"/><Stop offset="1" color="#64BADA"/>
+    </LinearGradient>
+    <LinearGradient id="snow" from="0 1" to="0 0">
+      <Stop offset="0" color="#E2FFFA"/><Stop offset="1" color="#6FB3E4"/>
+    </LinearGradient>
+    <RadialGradient id="halo" center=".5 .5" r=".5">
+      <Stop offset="0" color="#FFCC73" opacity=".8"/><Stop offset="1" color="#FFCC73" opacity="0"/>
+    </RadialGradient>
+  </Defs>
+  <Root>
+    <Rect center="0 0" width="2" height="2" fill="url(polar)"/>
+    <Path fill="#4CEDCD" opacity=".18">
+      <M to="-1 .37"/><C c1="-.37 -.37" c2=".12 .76" to="1 .83"/><L to="1 .55"/><C c1=".12 .6" c2="-.32 -.53" to="-1 .31"/><Z/>
+      <M to="-1 .29"/><C c1="-.47 -.29" c2=".35 .48" to="1 .46"/><L to="1 .42"/><C c1=".39 .24" c2="-.31 -.52" to="-1 .26"/><Z/>
+    </Path>
+    <Path fill="#F6FFDE">
+      <M to="-.396 .835"/><C c1="-.71 .79" c2="-.672 .31" to="-.357 .332"/><Q c="-.178 .344" to="-.123 .517"/><C c1="-.327 .399" c2="-.534 .64" to="-.396 .835"/><Z/>
+    </Path>
+    <Group fill="#D5FFFD">
+      <Circle center="-.92 .67" r=".006"/><Circle center="-.74 .89" r=".004"/><Circle center="-.685 .42" r=".007"/>
+      <Circle center="-.24 .766" r=".006"/><Circle center="-.072 .89" r=".005"/><Circle center="-.08 .386" r=".005"/>
+      <Circle center=".059 .657" r=".009"/><Circle center=".205 .848" r=".005"/><Circle center=".19 .406" r=".004"/>
+      <Circle center=".417 .691" r=".007"/><Circle center=".588 .869" r=".004"/><Circle center=".735 .724" r=".005"/>
+      <Circle center=".74 .365" r=".007"/><Circle center=".914 .83" r=".008"/><Circle center="-.804 .358" r=".004"/>
+      <Path>
+        <M to="-.86 .544"/><L to="-.851 .594"/><L to="-.82 .603"/><L to="-.851 .611"/><L to="-.86 .662"/><L to="-.869 .611"/><L to="-.9 .603"/><L to="-.869 .594"/><Z/>
+        <M to=".245 .518"/><L to=".254 .59"/><L to=".306 .604"/><L to=".254 .618"/><L to=".245 .69"/><L to=".236 .618"/><L to=".184 .604"/><L to=".236 .59"/><Z/>
+        <M to=".61 .706"/><L to=".615 .747"/><L to=".642 .754"/><L to=".615 .761"/><L to=".61 .802"/><L to=".605 .761"/><L to=".578 .754"/><L to=".605 .747"/><Z/>
+      </Path>
+    </Group>
+    <CloudBank id="mist" seed="90" center="-.645 .194" width="1.48" height=".121" density="3" spread=".75" shadow="#51AEC8" base="#65C3CF" light="#96E6DC"/>
+    <MountainRange id="ice" seed="12" center="0 -.079" width="3.05" height=".887" density="6" spread=".45" roughness=".46" base="#4B8EBE" shadow="#315A9F" light="#CBFEF7"/>
+    <PineForest id="frost" seed="10" center="0 -.215" width="2.41" height=".473" density="64" spread=".064" base="#23538F" shadow="#1D4582" light="#60B3D5"/>
+    <Path fill="#75B9DD"><M to="-1 -.28"/><Q c="-.33 -.42" to="1 -.28"/><L to="1 -1"/><L to="-1 -1"/><Z/></Path>
+    <PineForest id="copse" seed="18" center=".675 -.145" width="1.02" height=".626" spread=".203" density="10" base="#173775" shadow="#142B61" light="#56ABD1"/>
+    <Path fill="url(snow)"><M to="-1 -.61"/><Q c=".46 -.212" to="1 -.44"/><L to="1 -1"/><L to="-1 -1"/><Z/></Path>
+    <Path fill="#5093CD"><M to=".068 -.488"/><L to=".52 -.429"/><L to=".98 -.444"/><L to=".41 -.497"/><Z/></Path>
+    <Group id="lodge">
+      <Path fill="none" stroke="#BAE4EF" strokeWidth=".017" strokeLinecap="round" opacity=".64">
+        <M to=".43 .046"/><C c1=".57 .112" c2=".232 .17" to=".419 .26"/><Q c=".553 .36" to=".438 .429"/>
+      </Path>
+      <Rect center=".43 -.049" width=".052" height=".192" fill="#192856"/>
+      <Polygon points=".074 -.482, .074 -.28, .241 -.074, .397 -.28, .397 -.473" fill="#203567"/>
+      <Polygon points=".397 -.473, .397 -.28, .579 -.244, .579 -.445" fill="#14204B"/>
+      <Polygon points=".242 -.077, .41 -.062, .608 -.255, .392 -.295" fill="#3964A2"/>
+      <Path fill="none" stroke="#DFFFFF" strokeWidth=".029" strokeLinejoin="round" strokeLinecap="round">
+        <M to=".044 -.299"/><L to=".233 -.063"/><L to=".412 -.051"/><L to=".6 -.241"/>
+        <M to=".233 -.063"/><L to=".415 -.289"/>
+      </Path>
+      <Circle center=".23 -.338" r=".195" fill="url(halo)"/>
+      <Rect center=".23 -.34" width=".094" height=".123" fill="#FFBA51"/>
+      <Rect center=".23 -.34" width=".072" height=".1" fill="#FFF6AE"/>
+      <Rect center=".23 -.34" width=".009" height=".124" fill="#A3462E"/>
+      <Rect center=".23 -.34" width=".094" height=".009" fill="#A3462E"/>
+      <Circle center=".23 -.192" r=".021" fill="#FFDD79"/>
+      <Rect center=".46 -.357" width=".031" height=".064" fill="#FFA538"/>
+      <Rect center=".524 -.348" width=".031" height=".064" fill="#FFCC66"/>
+    </Group>
+    <Path fill="#F5FFFF"><M to="-.23 -.548"/><Q c=".175 -.377" to=".767 -.496"/><Q c=".12 -.456" to="-.23 -.548"/><Z/></Path>
+    <Path fill="#C4E6FA"><M to=".193 -.479"/><C c1=".08 -.588" c2="-.29 -.511" to="-.17 -.676"/><C c1="-.04 -.834" c2=".41 -.879" to=".24 -1"/><L to=".64 -1"/><C c1=".61 -.764" c2="-.32 -.658" to=".05 -.554"/><Z/></Path>
+    <PineForest id="grove" seed="48" center="-.829 -.128" width="1.008" height="1.27" spread=".456" density="6" base="#152959" shadow="#0D1A44" light="#81D7E9"/>
+    <Path fill="#37649D"><M to="-1 -.636"/><Q c="-.44 -.67" to=".171 -1"/><L to="-1 -1"/><Z/></Path>
+    <PineForest id="near" seed="32" center=".95 -.426" width=".665" height="1.04" spread=".622" density="3" base="#152959" shadow="#0D1A44" light="#81D7E9"/>
+    <Path fill="#152959"><M to="1 -.83"/><Q c=".843 -.847" to=".563 -1"/><L to="1 -1"/><Z/></Path>
+  </Root>
+</Document>

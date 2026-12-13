@@ -1,3 +1,4 @@
+import { expandScenery } from '../components/scenery'
 // Authoring IR → resolved SVG element tree.
 //
 // Responsibilities (all the deterministic spatial work the LLM is bad at):
@@ -2719,6 +2720,7 @@ function fitMatrix(box: AABB, marginIn: number): Mat {
 export function resolve(doc: Document): ResolvedDoc {
   const warnings: string[] = []
   const palette = doc.palette ?? {}
+  doc = expandScenery(doc, warnings)
   const rasterAssets = validateGovernedRasterDocument(doc)
   // Pinned pass order:
   //   applyConstraints → applyConstruction → applyMaterials → expandConics → applyImperfection → defEl

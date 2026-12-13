@@ -1,3 +1,5 @@
+export { expandScenery, type SceneryAction } from './components/scenery'
+export type { SceneryParameters, SceneryRecipe, SceneryOverride } from './ir/scenery'
 // Public package surface.
 
 export { SvgAgent, type SvgAgentOptions } from './engine'

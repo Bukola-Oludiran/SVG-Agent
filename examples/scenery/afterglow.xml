@@ -1,0 +1,51 @@
+<Document size="1200">
+  <Defs>
+    <LinearGradient id="sky" from="0 1" to="0 0">
+      <Stop offset="0" color="#BB4558"/><Stop offset=".32" color="#FF8358"/><Stop offset=".62" color="#FFE598"/><Stop offset="1" color="#FFBC71"/>
+    </LinearGradient>
+    <LinearGradient id="water" from="0 1" to="0 0">
+      <Stop offset="0" color="#FFA86C"/><Stop offset=".4" color="#DD6F65"/><Stop offset="1" color="#583756"/>
+    </LinearGradient>
+  </Defs>
+  <Root>
+    <Rect center="0 0" width="2" height="2" fill="url(sky)"/>
+    <Circle center=".26 .36" r=".428" stroke="#FFBF75" strokeWidth=".003" fill="none"/>
+    <Circle center=".26 .36" r=".405" stroke="#FFBF75" strokeWidth=".002" fill="none"/>
+    <Circle center=".26 .36" r=".337" fill="#FFF2B2"/>
+    <CloudBank id="high" seed="17" center="-.71 .62" width="1.49" height=".17" density="3" spread=".63" base="#FFAF70" shadow="#F98B5F" light="#FFD784"/>
+    <CloudBank id="low" seed="18" center=".86 .39" width="1.38" height=".19" density="4" spread=".57" base="#FFBB70" shadow="#FFA065" light="#FFE68B"/>
+    <Path fill="#532D49">
+      <M to="-.32 .51"/><Q c="-.26 .53" to="-.22 .47"/><Q c="-.21 .51" to="-.145 .513"/><Q c="-.205 .491" to="-.221 .443"/><Q c="-.259 .497" to="-.32 .51"/><Z/>
+      <M to="-.08 .73"/><Q c="-.04 .745" to="-.018 .713"/><Q c=".01 .76" to=".055 .76"/><Q c=".01 .747" to="-.015 .692"/><Z/>
+      <M to="-.46 .41"/><Q c="-.42 .424" to="-.39 .39"/><Q c="-.36 .43" to="-.33 .423"/><Q c="-.36 .413" to="-.391 .374"/><Z/>
+    </Path>
+    <MountainRange id="haze" seed="49" center="0 .004" width="2.92" height=".705" density="10" spread=".375" base="#F28D60" shadow="#DA6052" light="#FFE08D"/>
+    <MountainRange id="west" seed="4" center="-.79 .06" width="1.99" height=".83" density="4" spread=".57" base="#BD4956" shadow="#953758" light="#FFB273"/>
+    <MountainRange id="east" seed="17" center=".89 -.04" width="1.78" height=".69" density="5" spread=".63" base="#A44056" shadow="#763455" light="#FA9765"/>
+    <PineForest id="distant" seed="6" center="0 -.226" width="2.2" height=".18" density="113" spread=".027" base="#663353" shadow="#593052" light="#A74652"/>
+    <Rect center="0 -.636" width="2" height=".728" fill="url(water)"/>
+    <Path fill="#FFDA87">
+      <M to="-.04 -.273"/><L to=".57 -.273"/><L to=".38 -.292"/><L to=".53 -.303"/><L to=".155 -.31"/><L to=".304 -.324"/><L to=".008 -.331"/><L to=".19 -.296"/><Z/>
+      <M to=".11 -.352"/><L to=".45 -.34"/><L to=".355 -.358"/><L to=".61 -.368"/><L to=".26 -.381"/><L to=".07 -.39"/><L to=".22 -.365"/><Z/>
+      <M to="-.07 -.42"/><L to=".34 -.4"/><L to=".43 -.416"/><L to=".2 -.42"/><L to=".39 -.444"/><L to=".126 -.443"/><L to=".2 -.426"/><Z/>
+      <M to=".154 -.477"/><L to=".47 -.46"/><L to=".3 -.487"/><Z/>
+      <M to=".05 -.517"/><L to=".3 -.505"/><L to=".359 -.52"/><Z/>
+      <M to=".19 -.584"/><L to=".375 -.57"/><L to=".246 -.59"/><Z/>
+      <M to=".056 -.67"/><L to=".29 -.658"/><L to=".206 -.676"/><Z/>
+    </Path>
+    <PineForest id="point" seed="3" center=".924 -.219" width="1.04" height=".39" density="26" spread=".118" base="#492746" shadow="#392445" light="#933E53"/>
+    <Polygon points=".32 -.42, .554 -.37, 1 -.34, 1 -.456" fill="#392445"/>
+    <PineForest id="grove" seed="1" center="-.754 -.195" width="1.21" height=".6" density="24" spread=".136" base="#352241" shadow="#26203D" light="#72314E"/>
+    <Polygon points="-1 -.397, -.554 -.413, -.32 -.447, -.228 -.51, -.37 -.512, -.29 -.54, -1 -.61" fill="#26203D"/>
+    <Path fill="#191832">
+      <M to="-.24 -.646"/><L to=".048 -.646"/><Q c=".004 -.693" to="-.188 -.682"/><Z/>
+      <M to="-.124 -.662"/><L to="-.124 -.49"/><L to="-.12 -.49"/><L to="-.12 -.662"/><Z/>
+      <M to="-.132 -.501"/><L to="-.211 -.631"/><L to="-.132 -.631"/><Z/>
+    </Path>
+    <Polygon points="-.109 -.524, -.109 -.632, -.014 -.632" fill="#FFE199"/>
+    <PineForest id="frame" seed="14" center="-.94 -.34" width=".74" height="1.15" density="6" spread=".47" base="#211C36" shadow="#12152B" light="#452342"/>
+    <PineForest id="shore" seed="6" center=".94 -.51" width=".75" height=".85" density="7" spread=".39" base="#211C36" shadow="#12152B" light="#452342"/>
+    <Polygon points="-1 -.75, -.65 -.817, -.58 -.896, -.32 -.942, -.19 -1, -1 -1" fill="#12152B"/>
+    <Polygon points="1 -.83, .725 -.86, .52 -.916, .23 -.976, .14 -1, 1 -1" fill="#12152B"/>
+  </Root>
+</Document>

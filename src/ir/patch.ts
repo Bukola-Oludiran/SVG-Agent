@@ -1,3 +1,4 @@
+import { editScenery, overrideScenery, type SceneryAction } from '../components/scenery'
 // Typed patch operations the critic applies to the AUTHORING IR. The critic
 // edits the design (it does not regenerate it), so each round refines the
 // previous IR — convergent, and preserving what already works. `addSymmetry`
@@ -8,6 +9,7 @@ import type { Document } from './types'
 import { validateDocument } from './schema'
 
 export type PatchOp =
+  | SceneryAction
   | { op: 'restyle'; id: string; paint: Paint } // merge paint
   | { op: 'setAttr'; id: string; path: string[]; value: unknown } // set a nested field
   | { op: 'setTransform'; id: string; transform: Transform }
@@ -101,8 +103,14 @@ function setNested(obj: Record<string, unknown>, path: string[], value: unknown)
 
 function applyOne(doc: Document, op: PatchOp): void {
   switch (op.op) {
+    case 'freeze':
+    case 'detach':
+    case 'regenerate':
+      editScenery(doc, op)
+      return
     case 'restyle': {
       const node = findById(doc.root, op.id)
+      if (!node && overrideScenery(doc, { target: op.id, paint: op.paint })) return
       if (!node) throw new Error(`no node "${op.id}"`)
       node.paint = { ...node.paint, ...op.paint }
       return
@@ -116,6 +124,7 @@ function applyOne(doc: Document, op: PatchOp): void {
     }
     case 'setTransform': {
       const node = findById(doc.root, op.id)
+      if (!node && overrideScenery(doc, { target: op.id, transform: op.transform })) return
       if (!node) throw new Error(`no node "${op.id}"`)
       node.transform = op.transform
       return

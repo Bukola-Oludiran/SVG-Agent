@@ -37,6 +37,10 @@ function parseFlags(args: string[]): { positional: string[]; flags: Record<strin
 async function main() {
   const [cmd, ...rest] = process.argv.slice(2)
   const { positional, flags } = parseFlags(rest)
+  if (cmd === 'scenery') {
+    const { sceneryCommand } = await import('./src/tools/scenery-cli')
+    return sceneryCommand(positional, flags)
+  }
   if (cmd === 'project') {
     const {projectCommand} = await import('./src/tools/project-cli')
     return projectCommand(positional,flags)
@@ -199,7 +203,7 @@ async function main() {
     return
   }
 
-  console.error('commands: project (editable artwork), agent (dedicated agent), generate (legacy pipeline), render (deterministic)')
+  console.error('commands: scenery (editable landscapes), project (editable artwork), agent (dedicated agent), generate (legacy pipeline), render (deterministic)')
   process.exit(1)
 }
 

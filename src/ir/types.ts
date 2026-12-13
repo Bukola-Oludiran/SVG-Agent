@@ -163,6 +163,8 @@ export interface KineticTextAnim extends AnimBase {
 export type Anim = DrawOnAnim | FadeInAnim | SlideInAnim | KineticTextAnim
 
 export interface Group extends Base {
+  /** A live recipe stores only detached instances in children. */
+  scenery?: import('./scenery').SceneryRecipe
   kind: 'group'
   children: Shape[]
 }
