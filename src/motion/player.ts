@@ -4,6 +4,7 @@ import type {
   MotionController,
   MotionOptions,
   PoseRenderer,
+  Sample,
 } from './types'
 export function controlMotion(
   surface: Element,
@@ -11,7 +12,17 @@ export function controlMotion(
   input: unknown,
   options: MotionOptions = {},
 ): MotionController {
-  const source = compileMotion(input)
+  return controlPlayback(surface, renderer, compileMotion(input), options)
+}
+
+// Interactive clips and ordinary tracks share one visibility-aware clock.
+export function controlPlayback(
+  surface: Element,
+  renderer: PoseRenderer,
+  source: { sample(time: number): Sample[] },
+  options: MotionOptions = {},
+  reducedStill?: () => Sample[],
+): MotionController {
   let compiled = source
   let time = 0,
     wanted = false,
@@ -40,15 +51,20 @@ export function controlMotion(
     if (previous !== undefined) time = time + (now - previous) / 1000
     previous = now
     render()
-    frame = requestAnimationFrame(tick)
+    resume()
   }
   const resume = () => {
     if (!dead && wanted && visible && !document.hidden && !reduced() && !frame)
       frame = requestAnimationFrame(tick)
   }
+  const showStill = () => {
+    renderer.restore()
+    if (reducedStill) renderer.render(reducedStill())
+  }
   const onReduced = () => {
     stop()
-    if (reduced() || resting) renderer.restore()
+    if (resting) renderer.restore()
+    else if (reduced()) showStill()
     else {
       render()
       resume()
@@ -59,7 +75,7 @@ export function controlMotion(
     options.observeVisibility === false
       ? undefined
       : new IntersectionObserver((entries) => {
-          visible = entries[0]?.isIntersecting ?? true
+          visible = entries.at(-1)?.isIntersecting ?? true
           stop()
           resume()
         })
@@ -69,6 +85,7 @@ export function controlMotion(
       renderer.restore()
       renderer.resize?.()
       if (!resting && (!reduced() || !wanted)) render()
+      else if (!resting && reducedStill) renderer.render(reducedStill())
     }
   })
   resize.observe(surface)
@@ -88,7 +105,7 @@ export function controlMotion(
       if (dead) return
       wanted = true
       resting = false
-      if (reduced()) renderer.restore()
+      if (reduced()) showStill()
       else resume()
     },
     pause() {

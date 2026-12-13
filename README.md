@@ -20,6 +20,10 @@ Open `pickup-player/film.html` to watch the two-shot film offline. To use Vector
 
 Run `npm run demo:repertoire -- repertoire-demo` to transfer the pickup from a robot to a fox. [The performance guide](docs/REPERTOIRE.md) covers character profiles, shot-specific holds, cut checks and portable export.
 
+## Export interactive greeting cards
+
+Run `npm run variants -- examples/repertoire/tea.json examples/repertoire/greetings.json tea-cards` with Playwright Chromium and Arial installed. Open `tea-cards/index.html` offline. Choose a greeting and select **Wave**. [The batch guide](docs/VARIANTS.md) explains the approved slots, reduced motion, cancellation and failure report.
+
 ## Logo generation
 
 ```

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "artwork":"fox.svg", "character":"fox.json", "idle":"idle.json", "wave":"wave.json",
+  "returnFrame":51,
+  "text":{"id":"greeting","x":640,"y":696,"width":1080,"height":75,"size":52,"fill":"#ffebbd","font":"Arial"},
+  "palettes":{
+    "tide":{"cup-body":"#287b88","cuff":"#ffb250"},
+    "plum":{"cup-body":"#764486","cuff":"#cbb1fe"},
+    "rose":{"cup-body":"#b0395b","cuff":"#ff8293"},
+    "pine":{"cup-body":"#216956","cuff":"#87dfab"},
+    "dusk":{"cup-body":"#4550a0","cuff":"#8abfff"}
+  },
+  "product":{"target":"emblem","paths":{
+    "moon":"M926 465A29 29 0 1 0 933 510A26 26 0 0 1 926 465",
+    "star":"M910 451L920 476L947 486L920 496L910 522L900 496L873 486L900 476Z",
+    "heart":"M910 516Q871 486 881 469Q894 454 910 472Q926 454 939 469Q949 486 910 516Z",
+    "leaf":"M883 511Q875 464 938 458Q944 511 891 516L920 480Z"
+  }}
+}

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
+    />
+    <title>SVG-Agent · Greeting cards</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: #ffedcf;
+        background: #141728;
+        font:
+          16px system-ui,
+          sans-serif;
+        display: grid;
+        place-items: center;
+        min-height: 100svh;
+      }
+      main {
+        width: min(92vw, 1040px, calc((100svh - 196px) * 16 / 9));
+        min-width: min(92vw, 540px);
+        margin: 24px auto;
+      }
+      header,
+      footer,
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      header,
+      footer {
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      header {
+        margin-bottom: 18px;
+      }
+      footer {
+        margin-top: 18px;
+      }
+      strong {
+        font-size: 14px;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+      strong span {
+        color: #ffaf77;
+        margin-right: 8px;
+      }
+      #art {
+        overflow: hidden;
+        border-radius: 16px;
+        box-shadow: 0 16px 40px #0003;
+      }
+      svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      button,
+      select {
+        border: 1px solid #505269;
+        background: #262a42;
+        color: inherit;
+        border-radius: 10px;
+        padding: 11px 17px;
+        font: 600 15px system-ui;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.48;
+        cursor: default;
+      }
+      button:focus-visible,
+      select:focus-visible {
+        outline: 3px solid #92dcd5;
+        outline-offset: 3px;
+      }
+      #wave {
+        background: #ffbb83;
+        border-color: #ffbb83;
+        color: #241c30;
+      }
+      output {
+        font-size: 14px;
+        color: #c6cadf;
+      }
+      @media (max-width: 520px) {
+        header,
+        footer {
+          gap: 14px;
+        }
+        strong {
+          font-size: 12px;
+        }
+        button,
+        select {
+          padding: 10px 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <strong><span aria-hidden="true">✦</span>SVG-Agent</strong
+        ><select aria-label="Greeting" id="cards" hidden></select>
+      </header>
+      <div id="art" role="img"></div>
+      <footer>
+        <nav aria-label="Animation">
+          <button id="wave">Wave</button
+          ><button id="cancel" disabled>Cancel</button>
+        </nav>
+        <output id="status" aria-live="polite"></output>
+      </footer>
+    </main>
+    <script id="project" type="application/json"></script>
+    <script type="module" src="./mascot.ts"></script>
+  </body>
+</html>

@@ -28,6 +28,7 @@
     "bench:skillopt:worker-evidence": "tsx scripts/bench-skillopt-worker-evidence.ts",
     "bench:skillopt:training-bundle": "tsx scripts/bench-skillopt-training-bundle.ts",
     "bench:skillopt:promotion-check": "tsx scripts/bench-skillopt-promotion-check.ts",
+    "variants": "tsx scripts/variants.mts",
     "demo:repertoire": "tsx scripts/repertoire.mts",
     "demo:pickup": "tsx scripts/pickup.mts",
     "studio": "vite --config web/studio.vite.config.ts --open /studio.html",
@@ -69,6 +70,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./motion": "./src/motion/player.ts",
+    "./motion/interactive": "./src/motion/interactive.ts",
     "./motion/ik": "./src/motion/ik.ts",
     "./project": "./src/project/store.ts",
     "./motion/core": "./src/motion/core.ts",

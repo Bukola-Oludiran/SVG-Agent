@@ -1,0 +1,22 @@
+{"version":1,"items":[
+  {"id": "ada", "text": "Tea for Ada", "palette": "tide", "product": "moon"},
+  {"id": "milo", "text": "Tea for Milo", "palette": "plum", "product": "star"},
+  {"id": "kai", "text": "Tea for Kai", "palette": "rose", "product": "heart"},
+  {"id": "rose", "text": "Tea for Rose", "palette": "pine", "product": "leaf"},
+  {"id": "lila", "text": "Tea for Lila", "palette": "dusk", "product": "moon"},
+  {"id": "finn", "text": "Tea for Finn", "palette": "tide", "product": "star"},
+  {"id": "noor", "text": "Tea for Noor", "palette": "plum", "product": "heart"},
+  {"id": "jude", "text": "Tea for Jude", "palette": "rose", "product": "leaf"},
+  {"id": "cleo", "text": "Tea for Cleo", "palette": "pine", "product": "moon"},
+  {"id": "hana", "text": "Tea for Hana", "palette": "dusk", "product": "star"},
+  {"id": "maya", "text": "Tea for Maya", "palette": "tide", "product": "heart"},
+  {"id": "ravi", "text": "Tea for Ravi", "palette": "plum", "product": "leaf"},
+  {"id": "aria", "text": "Tea for Aria", "palette": "rose", "product": "moon"},
+  {"id": "ellis", "text": "Tea for Ellis", "palette": "pine", "product": "star"},
+  {"id": "sam", "text": "Tea for Sam", "palette": "dusk", "product": "heart"},
+  {"id": "luna", "text": "Tea for Luna", "palette": "tide", "product": "leaf"},
+  {"id": "amara", "text": "Tea for Amara", "palette": "plum", "product": "moon"},
+  {"id": "leo", "text": "Tea for Leo", "palette": "rose", "product": "star"},
+  {"id": "remy", "text": "Tea for Remy", "palette": "pine", "product": "heart"},
+  {"id": "zoe", "text": "Tea for Zoe", "palette": "dusk", "product": "leaf"}
+]}

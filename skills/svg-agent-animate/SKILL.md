@@ -13,6 +13,8 @@ For moving SVG parents, planted feet and rotating props, read `docs/CONTACTS.md`
 
 To transfer a reach, use the source and destination rest projects with `motion.learn` and `motion.retarget`. See `docs/REPERTOIRE.md` for character roles and recipe examples. Check the destination hand, profile landmarks and rendered handle contact before approving timing.
 
+For an offline SVG mascot, see `docs/VARIANTS.md`. Check both clip endpoints, cancel during the gesture and verify the reduced-motion still. Inspect `report.json` for rejected cards before sharing the output.
+
 ## Author, capture, inspect
 
 1. Inspect the source and discover real target IDs:

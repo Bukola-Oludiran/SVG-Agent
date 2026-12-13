@@ -49,9 +49,9 @@
   <g id="teacup" data-motion-units="document" stroke="#18223d" stroke-width="9" stroke-linejoin="round">
     <path d="M873 443H826C785 443 785 511 826 511H872" fill="none" stroke-width="31"/>
     <path d="M873 443H826C785 443 785 511 826 511H872" fill="none" stroke="#90dece" stroke-width="15"/>
-    <path d="M839 424H981L973 513Q969 551 939 551H879Q847 551 845 515Z" fill="#83d6cd"/>
+    <path id="cup-body" d="M839 424H981L973 513Q969 551 939 551H879Q847 551 845 515Z" fill="#83d6cd"/>
     <ellipse cx="910" cy="424" rx="71" ry="12" fill="#924941"/>
-    <path d="M926 465A29 29 0 1 0 933 510A26 26 0 0 1 926 465" fill="#fff0bc" stroke="none"/>
+    <path id="emblem" d="M926 465A29 29 0 1 0 933 510A26 26 0 0 1 926 465" fill="#fff0bc" stroke="none"/>
   </g>
   <g id="sleeve" stroke="#19223a" stroke-width="10">
     <rect x="478" y="329" width="223" height="68" rx="33" fill="#21646c"/>
