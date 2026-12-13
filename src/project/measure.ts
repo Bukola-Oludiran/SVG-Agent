@@ -1,5 +1,5 @@
 import { renderIsolated } from '../raster/isolated'
-import { digest, inspectSvg } from './exchange'
+import { digest, inspectSvg, isolateArtwork } from './exchange'
 
 const projectOptions = { project: true, fonts: { loadSystemFonts: false } }
 export function previewDetails(source: string) {
@@ -117,5 +117,42 @@ function compare(
     contribution: area ? contributing / area : null,
     bounds: area ? { left, top, right, bottom } : null,
     ...(candidate ? { protectedChanges, changedPixels } : {}),
+  }
+}
+
+// A vertex edit can add coverage outside the original silhouette. Protect
+// every pixel outside the union of the original and revised selections.
+export function compareSelection(
+  before: string,
+  after: string,
+  targets: string[],
+  geometry: boolean,
+) {
+  const width = 640
+  const original = raster(before, width),
+    revised = raster(after, width)
+  const mask = raster(isolateArtwork(before, targets), width)
+  const added = geometry ? raster(isolateArtwork(after, targets), width) : mask
+  for (const image of [mask, added, revised])
+    if (image.width !== original.width || image.height !== original.height)
+      throw Error('Preview dimensions changed')
+  let protectedChanges = 0,
+    changedPixels = 0
+  for (let i = 0; i < original.pixels.length; i += 4) {
+    if (
+      ![0, 1, 2, 3].some(
+        (k) => original.pixels[i + k] !== revised.pixels[i + k],
+      )
+    )
+      continue
+    changedPixels++
+    if (!mask.pixels[i + 3] && !added.pixels[i + 3]) protectedChanges++
+  }
+  return {
+    width,
+    height: original.height,
+    targets,
+    protectedChanges,
+    changedPixels,
   }
 }

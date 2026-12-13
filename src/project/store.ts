@@ -1,3 +1,4 @@
+import { applyOperation, eligible, targets } from './revision'
 import { AssetCatalog, verifyPin } from './catalog'
 import { dependencies, reviseInstance } from './instances'
 import {
@@ -18,6 +19,7 @@ import {
   catalogAction,
   type Reference,
   editSchema,
+  revisionSchema,
   hash,
   headSchema,
   importData,
@@ -27,7 +29,12 @@ import {
   type Head,
   type Snapshot,
 } from './schema'
-import { createComparison, measurePart, previewDetails } from './measure'
+import {
+  compareSelection,
+  createComparison,
+  measurePart,
+  previewDetails,
+} from './measure'
 
 const write = (path: string, bytes: Uint8Array | string) =>
   writeFileSync(path, bytes, { flag: 'wx', flush: true })
@@ -171,8 +178,45 @@ export class ProjectStore {
     if (p?.asset.kind !== 'svg') throw Error('Select an SVG asset')
     return measurePart(p.asset.source, target, width)
   }
+  async editOptions(asset = 'main', revision = this.head().current) {
+    const base = this.snapshot(revision)
+    const all = projects(base.data)
+    const project = Object.hasOwn(all, asset) ? all[asset] : undefined
+    if (project?.asset.kind !== 'svg') throw Error('Select an SVG asset')
+    const linked = base.masters.some((m) => m.asset === asset)
+    const instances = (base.links ?? [])
+      .filter((l) => l.asset === asset)
+      .map((l) => l.instance)
+    const candidates = eligible(project, instances)
+    const { capabilities } = await import('../backends/vectorcraft/client')
+    const { tools: _, ...cli } = await capabilities()
+    const operations = Object.entries(candidates).map(([name, ids]) => {
+      const kind = name as keyof typeof candidates
+      const vectorcraft = cli.support[kind] && !linked
+      return {
+        kind,
+        targets: linked ? [] : ids,
+        limit: cli.limits[kind],
+        native: !linked,
+        vectorcraft,
+        status: linked
+          ? 'linked master requires single paint'
+          : !ids.length
+            ? 'no eligible targets'
+            : vectorcraft
+              ? 'verified'
+              : 'native only',
+        auto: linked ? null : 'native',
+        fallback: linked ? null : 'explicit native request',
+      }
+    })
+    return { asset, revision, linked, cli, operations }
+  }
   async stage(request: unknown) {
-    const edit = editSchema.parse(request)
+    const edit =
+      request && typeof request === 'object' && 'operation' in request
+        ? revisionSchema.parse(request)
+        : editSchema.parse(request)
     const h = this.head(),
       key = digest(JSON.stringify(edit))
     const prior = h.requests.find((r) => r.id === edit.requestId)
@@ -196,34 +240,78 @@ export class ProjectStore {
       throw Error('Use the linked VectorCraft master')
     let engine = 'native',
       preview: string | undefined
-    const change = { target: edit.target, fill: edit.fill }
-    let next = applyFill(source, change)
-    if (linked || edit.backend === 'vectorcraft') {
-      const { recolor } = await import('../backends/vectorcraft/client')
-      const result = await recolor(
-        source,
-        change,
-        linked ? this.master(edit.asset, h.current) : undefined,
-      )
-      engine = result.version
-      next = result.sourceSvg
-      masters.push({
-        asset: edit.asset,
-        sha: this.put(result.master, '.vectorcraft'),
-      })
-      preview = this.put(result.preview, '.png')
+    let next: string
+    let comparison: Record<string, unknown>
+    if ('operation' in edit) {
+      if (linked) throw Error('Use single paint on a linked VectorCraft master')
+      const op = edit.operation
+      const ids = targets(op)
+      const instances = (base.links ?? [])
+        .filter((l) => l.asset === edit.asset)
+        .map((l) => l.instance)
+      const allowed = new Set(eligible(asset, instances)[op.kind])
+      for (const id of ids)
+        if (!allowed.has(id))
+          throw Error('Unsupported ' + op.kind + ' target ' + id)
+      // The approved local operation is the only change allowed into playback.
+      next = applyOperation(source, op)
+      if (edit.backend === 'vectorcraft') {
+        const { revise } = await import('../backends/vectorcraft/client')
+        const result = await revise(source, op)
+        engine = result.version
+        preview = this.put(result.preview, '.png')
+      }
+      comparison = {
+        ...compareSelection(source, next, ids, op.kind === 'path'),
+        backend: engine,
+        warnings: [],
+        undo: edit.revision,
+        shots:
+          'shots' in base.data
+            ? base.data.shots
+                .filter((s) => s.project === edit.asset)
+                .map((s) => ({ id: s.id, frames: [0, s.durationFrames - 1] }))
+            : [],
+      }
+    } else {
+      const change = { target: edit.target, fill: edit.fill }
+      next = applyFill(source, change)
+      if (linked || edit.backend === 'vectorcraft') {
+        const { recolor } = await import('../backends/vectorcraft/client')
+        const result = await recolor(
+          source,
+          change,
+          linked ? this.master(edit.asset, h.current) : undefined,
+        )
+        engine = result.version
+        next = result.sourceSvg
+        masters.push({
+          asset: edit.asset,
+          sha: this.put(result.master, '.vectorcraft'),
+        })
+        preview = this.put(result.preview, '.png')
+      }
+      comparison = this.compare(source, edit.target, 640, next)
     }
-    const comparison = this.compare(source, edit.target, 640, next)
     if (comparison.protectedChanges)
       throw Error('Changes outside the selected paint mask')
     asset.asset.source = next
     asset.source = { kind: 'svg', text: next }
-    for (const link of base.links ?? []) {
-      const prefix = link.instance + '--'
-      if (link.asset !== edit.asset || !edit.target.startsWith(prefix)) continue
-      const target = edit.target.slice(prefix.length)
-      link.overrides = link.overrides.filter((o) => o.target !== target)
-      link.overrides.push({ target, fill: edit.fill })
+    const paints =
+      'operation' in edit
+        ? edit.operation.kind === 'palette'
+          ? edit.operation.changes
+          : []
+        : [edit]
+    for (const change of paints) {
+      for (const link of base.links ?? []) {
+        const prefix = link.instance + '--'
+        if (link.asset !== edit.asset || !change.target.startsWith(prefix))
+          continue
+        const target = change.target.slice(prefix.length)
+        link.overrides = link.overrides.filter((o) => o.target !== target)
+        link.overrides.push({ target, fill: change.fill })
+      }
     }
     const revision = this.save({
       links: base.links,

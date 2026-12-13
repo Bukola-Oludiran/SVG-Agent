@@ -56,7 +56,7 @@ export function inspectSvg(svg: string) {
     fill: string | null
     editable: boolean
   }[] = []
-  const refs: string[] = []
+  const references = new Map<string, number>()
   function visit(
     el: Element,
     parent: string | null,
@@ -88,7 +88,7 @@ export function inspectSvg(svg: string) {
       if (/url\s*\(/i.test(value)) {
         const match = /^url\(#([^\s()]+)\)$/.exec(value)
         if (!match) throw Error('External or ambiguous paint reference')
-        refs.push(match[1]!)
+        references.set(match[1]!, (references.get(match[1]!) ?? 0) + 1)
       }
     }
     const transform = el.getAttribute('transform') ?? ''
@@ -116,10 +116,11 @@ export function inspectSvg(svg: string) {
         visit(child as Element, id || parent, frames, isDef)
   }
   visit(root, null, [], false)
-  for (const ref of refs)
+  for (const ref of references.keys())
     if (!byId.has(ref)) throw Error('Unresolved SVG reference ' + ref)
   return {
     root,
+    references,
     bindings,
     byId,
     serialize: () => new XMLSerializer().serializeToString(root),
@@ -209,4 +210,47 @@ export function verifyExchange(
   if (expected !== applyFill(after, edit))
     throw Error('Unexpected changes outside the requested fill')
   return applyFill(source, edit)
+}
+
+// Include the selected leaves, their ancestor frames and the transitive set
+// of referenced definitions. Never send the whole film to a selected edit.
+export function isolateArtwork(source: string, ids: string[]) {
+  const view = inspectSvg(source)
+  const keep = new Set<Element>()
+  const pending = [...ids]
+  const scanned = new Set<string>()
+  function mark(node: Element) {
+    if (keep.has(node)) return
+    keep.add(node)
+    for (let i = 0; i < node.attributes.length; i++) {
+      const ref = /^url\(#([^()]+)\)$/.exec(
+        node.attributes.item(i)!.value.trim(),
+      )?.[1]
+      if (ref) pending.push(ref)
+    }
+  }
+  function subtree(node: Element) {
+    mark(node)
+    for (let c = node.firstChild; c; c = c.nextSibling)
+      if (c.nodeType === 1) subtree(c as Element)
+  }
+  while (pending.length) {
+    const id = pending.pop()!
+    if (scanned.has(id)) continue
+    scanned.add(id)
+    const node = view.byId.get(id)
+    if (!node) throw Error('Missing selected part ' + id)
+    subtree(node)
+    for (let p = node.parentNode; p?.nodeType === 1; p = p.parentNode)
+      mark(p as Element)
+  }
+  function prune(el: Element) {
+    for (let i = el.childNodes.length - 1; i >= 0; i--) {
+      const c = el.childNodes.item(i)!
+      if (c.nodeType !== 1 || !keep.has(c as Element)) el.removeChild(c)
+      else prune(c as Element)
+    }
+  }
+  prune(view.root)
+  return view.serialize()
 }

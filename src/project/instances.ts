@@ -116,8 +116,18 @@ function mount(
       if (child.nodeType === 1) rename(child as Element)
   }
   rename(inner)
-  if (previous) host.root.replaceChild(group, previous)
-  else host.root.appendChild(group)
+  const parent = link.parentGroup ? host.byId.get(link.parentGroup) : host.root
+  if (!parent || (link.parentGroup && parent.localName !== 'g'))
+    throw Error('Missing placement group')
+  for (
+    let n: Element | null = parent;
+    n && n !== host.root;
+    n = n.parentNode as Element | null
+  ) {
+    if (n.localName !== 'g') throw Error('Expected a visible placement group')
+  }
+  if (previous) parent.replaceChild(group, previous)
+  else parent.appendChild(group)
 }
 
 export function reviseInstance(
@@ -146,6 +156,16 @@ export function reviseInstance(
   const { asset } = link
   if (masters.some((m) => m.asset === asset))
     throw Error('Cannot replace artwork in a linked VectorCraft master')
+  if (
+    link.parentGroup &&
+    links.some(
+      (l) =>
+        l.asset === asset &&
+        (link.parentGroup === l.instance ||
+          link.parentGroup!.startsWith(l.instance + '--')),
+    )
+  )
+    throw Error('Detach the parent instance before nesting artwork')
   const project = projects(data)[asset]
   if (project?.asset.kind !== 'svg') throw Error('Choose an SVG asset')
   const art = load(action.art)

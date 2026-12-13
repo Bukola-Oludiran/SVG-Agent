@@ -1,3 +1,4 @@
+import { operationSchema } from './revision'
 import { z } from 'zod'
 import { parseFilm, type FilmProject } from '../film/core'
 import { compileMotion, emptyMotion, parseProject } from '../motion/core'
@@ -21,6 +22,11 @@ export const editSchema = paintChange.extend({
   revision: hash,
   requestId: z.string().min(1).max(128),
 })
+export const revisionSchema = editSchema
+  .omit({ target: true, fill: true })
+  .extend({
+    operation: operationSchema,
+  })
 const name = z.string().regex(/^[A-Za-z][A-Za-z0-9_.-]{0,79}$/)
 const instance = name.refine(
   (v) => !v.includes('--'),
@@ -38,6 +44,7 @@ const request = z
   })
   .strict()
 const placement = request.extend({
+  parentGroup: name.optional(),
   art: reference,
   material: reference.optional(),
   motion: reference.optional(),
@@ -132,7 +139,7 @@ export const recordSchema = z
     parent: hash.nullable(),
     data: z.unknown(),
     masters: z.array(z.object({ asset: z.string(), sha: hash })),
-    edit: editSchema.optional(),
+    edit: z.union([editSchema, revisionSchema]).optional(),
     links: z.array(catalogLink).optional(),
     action: catalogAction.optional(),
     engine: z.string(),

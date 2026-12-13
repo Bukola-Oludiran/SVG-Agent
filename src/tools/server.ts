@@ -21,7 +21,7 @@ import {
 import { holdAction, continuityReport } from '../film/revisions'
 import { compileMotion } from '../motion/core'
 import { projects } from '../project/schema'
-import { editSchema, hash } from '../project/schema'
+import { editSchema, hash, revisionSchema } from '../project/schema'
 
 const text = (data: unknown) => ({
   content: [{ type: 'text' as const, text: JSON.stringify(data) }],
@@ -53,6 +53,16 @@ export function projectServer(store: ProjectStore) {
     'scene.inspect',
     { inputSchema: { revision } },
     async (a) => text(store.inspect(a.revision)),
+  )
+  server.registerTool(
+    'scene.capabilities',
+    { description: 'Inspect eligible targets, limits and backend availability for scene.revise.', inputSchema: { revision, asset: z.string().optional() } },
+    async a => text(await store.editOptions(a.asset, a.revision)),
+  )
+  server.registerTool(
+    'scene.revise',
+    { description: 'Stage a palette, gradient stop or ornament edit. Preview it before revision.commit.', inputSchema: revisionSchema.shape },
+    async a => text(await store.stage(a)),
   )
   server.registerTool(
     'scene.patch',

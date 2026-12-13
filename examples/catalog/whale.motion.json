@@ -1,0 +1,402 @@
+{
+  "version": 1,
+  "seed": 724,
+  "previewDuration": 16,
+  "tracks": [
+    {
+      "id": "leviathan-y",
+      "target": "leviathan",
+      "property": "y",
+      "repeat": false,
+      "keys": [
+        {
+          "time": 0,
+          "value": 4,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.6,
+          "value": -21,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 5.3,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 8.7,
+          "value": 44,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 12,
+          "value": -30,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 15.95,
+          "value": 16,
+          "ease": "sine.inOut"
+        }
+      ]
+    },
+    {
+      "id": "leviathan-x",
+      "target": "leviathan",
+      "property": "x",
+      "repeat": false,
+      "keys": [
+        {
+          "time": 0,
+          "value": -68,
+          "ease": "linear"
+        },
+        {
+          "time": 16,
+          "value": 62,
+          "ease": "sine.inOut"
+        }
+      ]
+    },
+    {
+      "id": "leviathan-rotation",
+      "target": "leviathan",
+      "property": "rotation",
+      "repeat": false,
+      "keys": [
+        {
+          "time": 0,
+          "value": -2,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.7,
+          "value": -2.8,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 5.7,
+          "value": 3.4,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 9,
+          "value": -0.8,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 11,
+          "value": -3.3,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 15.5,
+          "value": 2.9,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "space": "document",
+        "x": 1030,
+        "y": 960
+      }
+    },
+    {
+      "id": "flukes-rotation",
+      "target": "flukes",
+      "property": "rotation",
+      "repeat": false,
+      "keys": [
+        {
+          "time": 0,
+          "value": 9,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.6,
+          "value": -7,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 4.4,
+          "value": 14,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 7.35,
+          "value": -12,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 10.25,
+          "value": 15,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 13.2,
+          "value": -10,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 16,
+          "value": 10,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "space": "document",
+        "x": 436,
+        "y": 929
+      }
+    },
+    {
+      "id": "peduncle-rotation",
+      "target": "peduncle",
+      "property": "rotation",
+      "repeat": false,
+      "keys": [
+        {
+          "time": 0,
+          "value": 3,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.7,
+          "value": 9,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 5.9,
+          "value": -12,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 8.9,
+          "value": 10,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 12,
+          "value": -11,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 15.1,
+          "value": 8,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 16,
+          "value": 6,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "space": "document",
+        "x": 741,
+        "y": 983
+      }
+    },
+    {
+      "id": "distantFin-rotation",
+      "target": "distantFin",
+      "property": "rotation",
+      "repeat": true,
+      "keys": [
+        {
+          "time": 0,
+          "value": -13,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 3.2,
+          "value": 12,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 6.4,
+          "value": -13,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "space": "document",
+        "x": 1262,
+        "y": 1116
+      }
+    },
+    {
+      "id": "iris-scaleY",
+      "target": "iris",
+      "property": "scaleY",
+      "repeat": false,
+      "keys": [
+        {
+          "time": 0,
+          "value": 0.98,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 4,
+          "value": 1,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 4.25,
+          "value": 0.06,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 4.48,
+          "value": 0.06,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 4.9,
+          "value": 1.1,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 5.5,
+          "value": 1,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 11.3,
+          "value": 1,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 11.52,
+          "value": 0.08,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 11.82,
+          "value": 1,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "space": "document",
+        "x": 1321,
+        "y": 994
+      }
+    },
+    {
+      "id": "pendant-rotation",
+      "target": "pendant",
+      "property": "rotation",
+      "repeat": true,
+      "keys": [
+        {
+          "time": 0,
+          "value": -32,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.76208,
+          "value": -11,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 3.52415,
+          "value": -32,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "space": "document",
+        "x": 890,
+        "y": 1067
+      }
+    },
+    {
+      "id": "fringe-rotation",
+      "target": "fringe",
+      "property": "rotation",
+      "repeat": true,
+      "keys": [
+        {
+          "time": 0,
+          "value": -32,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.44091,
+          "value": -11,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.88182,
+          "value": -32,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "space": "document",
+        "x": 716,
+        "y": 911
+      }
+    },
+    {
+      "id": "wing-rotation",
+      "target": "wing",
+      "property": "rotation",
+      "repeat": false,
+      "keys": [
+        {
+          "time": 0,
+          "value": 10,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.45,
+          "value": -18,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 5.6,
+          "value": 17,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 8.6,
+          "value": -16,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 11.7,
+          "value": 16,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 14.9,
+          "value": -18,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 16,
+          "value": -13,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "space": "document",
+        "x": 1166,
+        "y": 1053
+      }
+    }
+  ],
+  "presets": [],
+  "sequences": []
+}

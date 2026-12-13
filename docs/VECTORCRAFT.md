@@ -1,6 +1,66 @@
 # Edit artwork without losing motion
 
-This local pilot supports one solid fill change at a time. SVG-Agent owns the rest pose, pivots, motion and shots. VectorCraft owns an optional editable artwork master. A staged edit must survive reopening that master. The adapter compares two VectorCraft exports, then transfers just the verified fill to the original SVG tree. This preserves nested transforms even when VectorCraft flattens the export.
+SVG-Agent keeps the rest pose, anchors, motion and shots in the original tree. Use a scoped revision to alternate native and VectorCraft edits. Use the existing single-fill workflow to maintain a full VectorCraft master.
+
+## Stage a scoped revision
+
+Run these commands from the repository root. The example requires the tested VectorCraft CLI for the external edit. Native editing works offline without the binary.
+
+```sh
+export VECTORCRAFT_CLI=/absolute/path/to/vectorcraft-cli
+node --import tsx cli.ts project doctor
+node --import tsx cli.ts project init out-ornament test/fixtures/vectorcraft/ornament.svg
+node --import tsx cli.ts project capabilities out-ornament
+```
+
+Save one of the following objects in `change.json`. Indices start at zero.
+
+```json
+{"kind":"palette","changes":[{"target":"ribbon","fill":"#216594"},{"target":"east--lantern","fill":"#FF9042"}]}
+```
+
+```json
+{"kind":"gradient","target":"gem","index":1,"fill":"#FF9452"}
+```
+
+```json
+{"kind":"path","target":"ribbon","index":1,"dx":-3,"dy":4}
+```
+
+1. Copy the current revision from the capabilities result.
+2. Stage the request. Use a fresh request ID for each edit.
+3. Preview the returned revision and check `comparison`. A no-op can have zero changed pixels.
+4. Commit only the reviewed revision.
+
+```sh
+node --import tsx cli.ts project revise out-ornament change.json --revision CURRENT --request-id first --backend vectorcraft
+node --import tsx cli.ts project preview out-ornament --revision STAGED --out review.png
+node --import tsx cli.ts project commit out-ornament --revision STAGED
+```
+
+For film projects, pass `--asset KEY` to capabilities, revise and preview. MCP offers the same operations through `scene.capabilities` and `scene.revise`. Pass the object under `operation` along with `asset`, `revision`, `requestId` and `backend`. The comparison lists the affected shots and each shot's inclusive local frame range.
+
+| Operation | Accepted input |
+| --- | --- |
+| Palette | 1–32 distinct named shapes with explicit solid hex fills. Local changes on catalog instances survive compatible upgrades. |
+| Gradient | One stop color on a private linear fill with 2–16 opaque hex stops and strictly increasing numeric offsets from 0 to 1. Detach catalog artwork first. |
+| Path | One vertex of an unbound, untransformed, strictly convex closed path with 3–32 explicit absolute M/L/Z vertices and a solid fill. Each delta is at most 16 units per axis, with at most three decimal places. Preserve winding and convexity. Detach catalog artwork first. |
+
+For these three operations, `auto` chooses native. An explicit VectorCraft failure stops the request. After inspecting the error you can request the native backend. A project that already has a full VectorCraft master continues to require the existing single-fill workflow for that asset.
+
+The adapter checks the installed version, MCP input schemas and relevant command parameters against `src/backends/vectorcraft/tested.ts`. The recorded version is 0.12.0. Treat other builds and any skipped backend test as experimental. Verify with the real binary before updating signatures.
+
+For a scoped edit the adapter sends the selection, ancestor frames and referenced definitions to a temporary VectorCraft document. It saves and reopens the document and checks the entire exported selection against the expected change. The project keeps the original SVG hierarchy and applies the verified operation locally. Temporary masters do not create a persistent full-art link. SVG-Agent checks protected pixels at 640 px in the rest pose. A vertex adjustment uses the union of both silhouettes. Review motion separately.
+
+## Two Valleys
+
+```sh
+node --import tsx scripts/valleys.mts out-valleys
+node --import tsx scripts/film-agent.mts package out-valleys/offline/project.json out-player
+node --import tsx scripts/film-agent.mts render out-valleys/offline/project.json out-film
+```
+
+The demonstration uses the ten original whale tracks from *The Wandering Bell*. Each landscape uses the same pinned temple. The optional `parentGroup` on catalog placement binds the temple to the moving whale group. VectorCraft changes two lanterns in the night shot. The script verifies the unchanged sunset project, whale geometry, anchors, motion and offline reopen. Review `report.json`, `before.png`, `night.png` and `sunset.png`. The film is silent.
 
 ## Run the pickup example
 
@@ -85,7 +145,9 @@ For [2D arm references](REFERENCE.md), use `motion.reference`. For character tra
 ## Limits and recovery
 
 - Use trusted local project directories. Keep the manifest and all hash-named files together. Back up the directory before recovery. If a crash leaves `.write-lock`, check its PID and confirm that no writer is active before removing that lock. The store retains uncommitted objects.
-- Only named shapes with explicit solid hex fills are editable. Use six digits for a new color. The import checks reject duplicate IDs, singular transforms, scripts, external links, embedded animation, style rules, live text and unsupported elements. Do not flatten a rig to bypass a diagnostic.
+- For the single-fill workflow, select named shapes with explicit solid hex fills. Use six digits for a new color. The import checks reject duplicate IDs, singular transforms, scripts, external links, embedded animation, style rules, live text and unsupported elements. Do not flatten a rig to bypass a diagnostic.
 - Automatic part remapping, arbitrary geometry changes and edited mesh textures require a separate binding workflow. The panel accepts matching Studio projects. Use the film CLI for Film v1.
 - A finalized agent run still needs visual review. Incomplete agent output has a draft or empty status in `run.json` and exits with code 3.
-- Run `npm run typecheck`, `npm test` and `npm run studio:e2e`. Set `VECTORCRAFT_CLI` for the optional ten-edit test. Run `npm run e2e` for the browser suite. Human recognition and acting reviews are separate from these checks.
+- Run `npm run typecheck`, `npm test` and `npm run studio:e2e`. Set `VECTORCRAFT_CLI` for the linked-master and alternating ten-edit tests. Run `npm run e2e` for the browser suite. Human recognition and acting reviews are separate from these checks.
+
+To compare the two-valley motion with the original short, run `node --import tsx scripts/verify-valleys.mts out-player/film.html /path/to/original/film.project.json`. The check samples the whale and seven moving parts in document coordinates at every frame. It removes the camera transform before comparison. A changed parent frame can alter the visible path even when the keyframes match.
