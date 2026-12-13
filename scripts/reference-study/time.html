@@ -1,0 +1,101 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SVG-Agent · Motion work log</title>
+<style>
+*{box-sizing:border-box}body{background:#101c29;color:#faf5eb;font:16px/1.5 system-ui,sans-serif;margin:0}
+main{width:min(960px,92%);margin:4vw auto}small{color:#95e4ce;letter-spacing:.14em;font-weight:700}
+h1{letter-spacing:-.04em;font-size:clamp(30px,4vw,48px);margin:4px 0}p{color:#bdcad5;margin:.5em 0}
+h2{margin:0 0 12px;font-size:19px;overflow-wrap:anywhere}section{margin-top:24px;border-top:1px solid #466074;padding:18px 0 0}
+.group{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+article{background:#1a2b3d;border-radius:12px;padding:16px}h3{font-size:16px;margin:0 0 10px;color:#95e4ce}
+.row,footer{display:flex;align-items:center;gap:8px;margin:8px 0;flex-wrap:wrap}label{flex:1}
+button,input{font:inherit;padding:7px 10px;border-radius:8px;background:#203142;color:inherit;border:1px solid #526477}
+input{max-width:100px;font-variant-numeric:tabular-nums;text-align:right}button{cursor:pointer}
+button:hover{border-color:white}button:disabled{opacity:.45;cursor:default}button.active,#save{background:#95e4ce;color:#102833}
+footer{justify-content:space-between;margin-top:20px}footer p{flex:1}
+@media(max-width:760px){.group{grid-template-columns:1fr}button,input{font-size:14px;padding:6px}input{width:80px}}
+</style>
+<main><small>SVG-AGENT &nbsp; / &nbsp; PAIRED TRIAL</small><h1>Record active work time</h1>
+<p>Start a timer or enter measured seconds. Include marking and extraction in preparation. Count corrections and retries as cleanup. Use zero only for a phase that took no time.</p>
+<div id="entries"></div>
+<footer><p id="status" role="status"></p><button disabled id="save">Save time log</button></footer>
+<p>Only one timer runs at a time. Keep this page open until you save the log. It does not send or store your entries.</p></main>
+<script>
+const data=/*DATA*/null
+const el=id=>document.getElementById(id)
+const fields=[]
+let running
+function refresh(){
+ const complete=fields.every(f=>f.input.validity.valid)&&data.ids.every(id=>['keyed','imported'].every(method=>fields.some(f=>f.id===id&&f.method===method&&f.input.valueAsNumber>0)))
+ el('status').textContent=running?'Timing '+running.name:complete?'All times entered. Save the log before closing.':'Enter all phases and a positive total for each workflow.'
+ el('save').disabled=!!running||!complete
+}
+function update(){
+ if(running)running.input.value=(running.base+(performance.now()-running.start)/1000).toFixed(2)
+}
+function stop(){
+ if(!running)return
+ update()
+ running.input.readOnly=false
+ running.button.textContent='Start'
+ running.button.classList.remove('active')
+ running=undefined
+}
+function add(tag,parent,text){
+ const node=document.createElement(tag)
+ if(text)node.textContent=text
+ parent.append(node)
+ return node
+}
+for(const id of data.ids){
+ const section=add('section',el('entries'))
+ add('h2',section,id)
+ const group=add('div',section)
+ group.className='group'
+ for(const method of ['keyed','imported']){
+  const panel=add('article',group)
+  add('h3',panel,method==='keyed'?'Hand-keyed':'From landmarks')
+  for(const phase of ['preparation','cleanup','review']){
+   const row=add('div',panel)
+   row.className='row'
+   const name=[id,method,phase].join(' · ')
+   const label=add('label',row,phase[0].toUpperCase()+phase.slice(1))
+   const input=add('input',row)
+   input.type='number'
+   input.min='0'
+   input.step='any'
+   input.required=true
+   input.placeholder='sec'
+   input.id=label.htmlFor='t'+fields.length
+   input.setAttribute('aria-label',name+' in seconds')
+   input.oninput=refresh
+   const button=add('button',row,'Start')
+   button.onclick=()=>{
+    const wasRunning=running?.input===input
+    stop()
+    if(!wasRunning){
+     running={input,button,name,base:Math.max(0,input.valueAsNumber||0),start:performance.now()}
+     button.textContent='Pause'
+     button.classList.add('active')
+     input.readOnly=true
+    }
+    refresh()
+   }
+   fields.push({id,method,phase,input})
+  }
+ }
+}
+setInterval(update,100)
+el('save').onclick=()=>{
+ const rows=data.ids.map(id=>{
+  const row={id,keyed:{},imported:{}}
+  for(const f of fields)if(f.id===id)row[f.method][f.phase]=f.input.valueAsNumber
+  return row
+ })
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([JSON.stringify({type:'timing',protocol:data.protocol,rows},null,2)],{type:'application/json'}))
+ link.download='timing.json'
+ link.click()
+ setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+}
+refresh()
+</script></html>

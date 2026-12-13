@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SVG-Agent · KIT motion library</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f2ed;color:#192f34;font:15px/1.45 system-ui,sans-serif}main{width:min(1240px,94%);margin:28px auto 40px}
+header,nav,.tools,.controls,.title,.buttons{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.title{justify-content:space-between}h1{font-size:clamp(29px,4vw,46px);font-weight:680;letter-spacing:-.05em;line-height:1.1;margin:6px 0 10px}
+h2{font-size:19px;margin:0}small{font-weight:700;letter-spacing:.15em;color:#24716c}p{color:#4c6466;margin:7px 0}
+button,select{font:inherit;font-weight:560;border:1px solid #cfdbd7;border-radius:8px;background:white;color:#153c40;cursor:pointer;padding:9px 12px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #dd7724;outline-offset:2px}
+button:hover,select:hover{border-color:#157467}button[aria-pressed=true],#play{background:#105555;color:white;border-color:#105555}button:disabled{opacity:.6}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px;align-items:start;margin-top:22px}
+section,aside{padding:18px;background:white;border-radius:16px;border:1px solid #dee3de}
+#stage{background:#182e3d;aspect-ratio:16/9;border-radius:10px;overflow:hidden;margin:15px 0}svg{display:block;width:100%;height:100%}
+.controls{font-variant-numeric:tabular-nums;font-size:14px}#play{min-width:72px}input{accent-color:#13726a;min-width:100px;flex:1}
+#timeline{display:flex;height:7px;overflow:hidden;border-radius:5px;margin:15px 0 7px;background:#e3eae9}
+#timeline i{background:#3c948a}#timeline .gap{background:#ef972f}#timeline .free{background:#d7dfda}
+#note,#stats,footer{font-size:13px}#note{min-height:42px}hr{border:none;border-top:1px solid #dee3de;margin:16px 0}
+.buttons button{font-size:13px}#clips{overflow:auto;max-height:420px;padding:4px 4px 4px 1px}
+#clips button{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;margin-bottom:5px;padding:11px 10px;border-color:transparent}
+#clips button:not([aria-pressed=true]){background:#f4f7f6}#clips button:hover{border-color:#13726a}
+#clips span{font-size:12px}#clips .flag{font-weight:750;color:#a24d00}#clips [aria-pressed=true] .flag{color:#ffd198}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}#quality{grid-row:2;grid-column:1/3}.tools select{font-size:13px;flex:1;min-width:0;padding:8px 4px}
+footer{margin:16px 2px}a{color:#125f5b}#frame{min-width:79px;text-align:right}
+@media(max-width:900px){.grid{grid-template-columns:1fr}#clips{max-height:290px}main{margin-top:16px}.controls{gap:6px}section,aside{padding:12px}nav button{padding:7px 10px}#frame{min-width:58px}.controls input{min-width:65px}.controls #rate{font-size:12px;padding:7px 3px}#play{min-width:54px}.controls button{padding:7px 9px}}
+</style>
+<main>
+<header><div><small>SVG-AGENT &nbsp; / &nbsp; KIT Bimanual Actions</small><h1>Motion library</h1></div>
+<nav><button id="robot">Robot</button><button id="fox">Fox</button></nav></header>
+<div class="grid">
+<section>
+<div class="title"><h2 id="name"></h2><span id="stats"></span></div>
+<div id="stage"></div>
+<div class="controls"><button id="play">Play</button><button id="previous" aria-label="Previous frame">‹</button><button id="next" aria-label="Next frame">›</button>
+<input id="seek" aria-label="Frame" type="range" min="0" value="0"><output id="frame"></output>
+<select id="rate" aria-label="Speed"><option value="1">1×</option><option value=".5">0.5×</option><option value=".25">0.25×</option></select></div>
+<div id="timeline" aria-hidden="true"></div>
+<p id="note" role="status"></p>
+<hr>
+<div class="buttons"><strong>Save</strong><button id="recipe">Recipe</button><button id="action">Action</button><button id="project">Project</button><button id="reference">Landmarks</button><button id="rest">Rest project</button><button id="profile">Profile</button></div>
+</section>
+<aside><div class="title"><h2>Recordings</h2><output id="total"></output></div>
+<div class="tools">
+<select id="kind" aria-label="Motion"><option value="">All motions</option><option value="drink">Toast</option><option value="wipe">Sweep</option></select>
+<select id="quality" aria-label="Source coverage"><option value="">All coverage</option><option value="clear">Higher coverage</option><option value="flag">Review flagged</option></select>
+<select id="person" aria-label="Subject"><option value="">All subjects</option></select></div>
+<p>Coverage counts reliable wrist and shoulder frames during the action.</p>
+<div id="clips"></div></aside></div>
+<footer><p>Teal marks the active interval. Orange shows missing or low-confidence landmarks. Review clips below 80% coverage or with gaps over 0.2 s. Playback uses an assumed frame rate.</p>
+<p>Source · <a href="https://bimanual-actions.humanoids.kit.edu/original_dataset">KIT Bimanual Actions</a> · <a href="https://bimanual-actions.humanoids.kit.edu/terms-of-use">CC0 poses and annotations</a>. The toast uses a grip inferred from action labels. The sweep has no sponge. Both use an authored reach and recovery.</p></footer>
+</main><!--LIBRARY--></html>

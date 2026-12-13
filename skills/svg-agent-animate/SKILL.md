@@ -15,6 +15,8 @@ For moving SVG parents, planted feet and rotating props, read `docs/CONTACTS.md`
 
 For authorized 2D arm landmarks, see `docs/REFERENCE.md`. Call `motion.reference` without a grip first. Review the missing marks and contact suggestions. Apply a verified interval, correct the targets and run the reach and rendered contact checks before delivery. Keep the source landmarks, settings and corrected action together.
 
+For recorded toasts and hand sweeps, see `docs/KIT.md`. Select a recipe with adequate landmark coverage. Inspect missing intervals, use `motion.retarget` with the destination profile and check rendered contacts. The KIT arm data has no measured cup handle or verified per-take clock.
+
 To transfer a reach, use the source and destination rest projects with `motion.learn` and `motion.retarget`. See `docs/REPERTOIRE.md` for character roles and recipe examples. Check the destination hand, profile landmarks and rendered handle contact before approving timing.
 
 For an offline SVG mascot, see `docs/VARIANTS.md`. Check both clip endpoints, cancel during the gesture and verify the reduced-motion still. Inspect `report.json` for rejected cards before sharing the output.

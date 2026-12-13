@@ -74,6 +74,17 @@ const reference = {
 }
 write('reference', reference)
 write('settings', settings)
+write('study', {
+  version: 1,
+  study: 'synthetic-toast',
+  independent: false,
+  minReviewers: 3,
+  cases: ['robot', 'fox'].map((id) => ({
+    id,
+    reference: 'reference',
+    settings: 'settings',
+  })),
+})
 function error(a: ReachPose[], b: ReachPose[]) {
   const sum = a.reduce(
     (n, p, i) =>

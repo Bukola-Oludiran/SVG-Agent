@@ -69,3 +69,5 @@ The demo adds deterministic jitter, scale changes, translation and four unreliab
 Read `comparison.json` and `review.json`. Compare the paired `*-keyed.film.json` and `*-tracked.film.json` files. The synthetic comparison checks reconstruction. It cannot establish cleanup time savings or independent visual quality.
 
 Before expanding the feature, use authorized independent footage. Time marking, extraction, correction and review. Compare total time and failed contacts against hand-keying the same brief. Randomize the playback order and hide method labels for reviewers. Expand only if cleanup time falls without more contact failures or lower blind review scores.
+
+Use the [paired motion trial](REFERENCE-TRIAL.md) to record work time, prepare randomized playback and combine the results. The demo writes a sample `study.json`.

@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SVG-Agent · Motion review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101c29;color:#faf5eb;font:16px/1.5 system-ui,sans-serif}main{width:min(1440px,94%);margin:3vw auto}
+header,nav,.bar,.votes,.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.bar{justify-content:space-between}
+small{letter-spacing:.14em;font-size:12px;color:#81e2c3;font-weight:700}h1{letter-spacing:-.045em;font-size:clamp(27px,3vw,46px);margin:0}h2{font-size:19px;margin:0 0 10px}p{margin:.5em 0;color:#bdcad5}
+button,select{font:inherit;color:inherit;background:#203142;border:1px solid #466074;border-radius:8px;padding:8px 15px;cursor:pointer}
+button:hover,select:hover{border-color:white}button[aria-pressed=true],#play{color:#0b2830;background:#95e4ce;border-color:#95e4ce}
+button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffcd79}
+#pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 10px}canvas{display:block;width:100%;border-radius:12px}figure{margin:0;position:relative}
+figcaption{position:absolute;top:10px;left:12px;line-height:1;padding:7px 12px;border-radius:6px;background:#101c29;color:white;font-weight:700}
+output{font:15px ui-monospace,monospace}input{flex:1;min-width:130px;accent-color:#95e4ce}section{border-top:1px solid #385063;padding:20px 0;margin-top:22px}#save{color:#ffcf85}#note{font-size:14px}#play{min-width:88px}
+@media(max-width:670px){#pair{grid-template-columns:1fr;gap:6px;margin:10px 0}button,select{padding:6px 10px;font-size:14px}h1{font-size:24px}p{font-size:14px}section{margin-top:12px;padding:12px 0}figcaption{font-size:12px}}
+input[type=text]{background:#142536;color:white;border:1px solid #526477;padding:10px;font:inherit;border-radius:6px;min-width:120px;max-width:200px}#reviewer:invalid:not(:placeholder-shown){border-color:#ffad7e}
+</style>
+<main><header><div><small>SVG-AGENT &nbsp; / &nbsp; BLIND REVIEW</small><h1>Compare the motion</h1></div>
+<nav id="cases"></nav></header>
+<p>Watch both versions at normal speed. Check the wrist, the grip and the weight of the movement. Use the frame controls to inspect details.</p>
+<div id="pair"><figure><canvas width="1280" height="720" id="left"></canvas><figcaption>A</figcaption></figure><figure><canvas width="1280" height="720" id="right"></canvas><figcaption>B</figcaption></figure></div>
+<div class="controls"><button id="play">Play</button><button id="prev" aria-label="Previous frame">−1</button><button id="next" aria-label="Next frame">+1</button><input type="range" min="0" max="1" value="0" id="frame" aria-label="Frame"><output id="counter"></output>
+<select aria-label="Playback speed" id="speed"><option value="1">1×</option><option value=".5">0.5×</option><option value=".25">0.25×</option></select></div>
+<section><div class="bar"><div><h2>Which movement looks more natural?</h2><div class="votes"><button data-choice="A">A</button><button data-choice="B">B</button><button data-choice="Tie">No preference</button></div></div>
+<label>Reviewer code <input id="reviewer" type="text" maxlength="64" placeholder="e.g. R03" pattern="[A-Za-z0-9][A-Za-z0-9_\-]{0,63}" required></label><button id="save" disabled>Save review</button></div><p id="note" role="status"></p></section>
+<video hidden muted playsinline loop id="video"></video>
+</main>
+<script>
+const data=/*DATA*/null
+const el=id=>document.getElementById(id),v=el('video'),slider=el('frame'),reviewer=el('reviewer')
+const choices=[...document.querySelectorAll('[data-choice]')]
+const rows=data.cases.map(({id})=>({id,choice:null}))
+const flips=rows.map(()=>crypto.getRandomValues(new Uint8Array(1))[0]%2)
+let index=0,ready=false
+const buttonList=rows.map((_,i)=>{
+ const b=document.createElement('button')
+ b.textContent='Clip '+(i+1)
+ b.onclick=()=>load(i)
+ el('cases').append(b)
+ return b
+})
+function draw(time=v.currentTime){
+ if(!ready||v.readyState<2)return
+ const {fps,frames}=data.cases[index]
+ for(const [i,side] of ['left','right'].entries()){
+  el(side).getContext('2d').drawImage(v,1280*(flips[index]?1-i:i),0,1280,720,0,0,1280,720)
+ }
+ const frame=Math.min(frames-1,Math.floor(time*fps+.015))
+ slider.value=frame
+ el('counter').value=String(frame+1)+' / '+frames+' · '+fps+' fps'
+}
+if(v.requestVideoFrameCallback){
+ const tick=(now,info)=>{draw(info.mediaTime);v.requestVideoFrameCallback(tick)}
+ v.requestVideoFrameCallback(tick)
+}else v.ontimeupdate=()=>draw()
+v.onloadeddata=()=>{ready=true;draw();update()}
+v.onseeked=()=>draw()
+v.onerror=()=>{ready=false;update();el('note').textContent='Use a browser with WebM video support.'}
+const pick=label=>label==='Tie'?'tie':(label==='A')!==Boolean(flips[index])?'first':'second'
+function update(){
+ buttonList.forEach((b,i)=>b.setAttribute('aria-pressed',i===index))
+ for(const b of choices){
+  b.setAttribute('aria-pressed',rows[index].choice===pick(b.dataset.choice))
+  b.disabled=!ready
+ }
+ const count=rows.filter(r=>r.choice).length
+ el('note').textContent=count+' of '+rows.length+' reviewed. Enter your assigned code and save the review before closing. Nothing is sent online.'
+ el('save').disabled=count!==rows.length||!reviewer.validity.valid
+}
+function load(i){
+ v.pause()
+ ready=false
+ index=i
+ const c=data.cases[i]
+ slider.max=c.frames-1
+ v.src='data:video/webm;base64,'+c.media
+ v.playbackRate=+el('speed').value
+ update()
+}
+for(const b of choices)b.onclick=()=>{rows[index].choice=pick(b.dataset.choice);update()}
+reviewer.oninput=update
+v.onplay=()=>el('play').textContent='Pause'
+v.onpause=()=>el('play').textContent='Play'
+el('play').onclick=()=>v.paused?v.play().catch(()=>v.pause()):v.pause()
+el('speed').onchange=()=>v.playbackRate=+el('speed').value
+function seek(f){v.pause();slider.value=f;v.currentTime=(+slider.value+.03)/data.cases[index].fps}
+slider.oninput=()=>seek(+slider.value)
+el('prev').onclick=()=>seek(+slider.value-1)
+el('next').onclick=()=>seek(+slider.value+1)
+el('save').onclick=()=>{
+ const a=document.createElement('a')
+ const result={type:'ballot',packet:data.packet,reviewer:reviewer.value,rows}
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}))
+ a.download='review-'+reviewer.value+'.json'
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+load(0)
+</script></html>

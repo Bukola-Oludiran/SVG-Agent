@@ -36,6 +36,12 @@ Run `npm run demo:paths -- bend-lab` with Playwright Chromium installed. Open `b
 
 Run `npm run demo:reference -- reference-demo` to compare hand-keyed and imported arm motion on the robot and fox. [The reference guide](docs/REFERENCE.md) shows how to review gaps, trim a grip and save a corrected recipe in Motion Studio. The demo uses synthetic landmarks.
 
+Use the [paired motion trial](docs/REFERENCE-TRIAL.md) to measure cleanup time and total labor separately. It creates an offline blind comparison and checks rendered grips in Chromium. Synthetic clips can test the workflow but cannot establish time savings on independent footage.
+
+## Browse recorded arm motion
+
+Run `npm run kit:library -- examples/kit/sample.json kit-demo`. Open `kit-demo/index.html` offline to preview three recorded motions on the robot or fox and save reusable recipes. [The KIT guide](docs/KIT.md) explains how to build all 120 clips from CC0 landmarks, check the rendered contacts and run a blind comparison. Playback assumes 30 fps.
+
 ## Logo generation
 
 ```
