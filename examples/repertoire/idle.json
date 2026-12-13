@@ -1,0 +1,8 @@
+{
+  "version":1, "id":"idle", "limb":"arm.right", "hand":"grasp", "fps":24,
+  "keys":[
+    {"frame":0,"origin":"root","offset":[0.47,0.19],"ease":"sine.inOut"},
+    {"frame":36,"origin":"root","offset":[0.46,0.16],"ease":"sine.inOut"},
+    {"frame":71,"origin":"root","offset":[0.47,0.19]}
+  ]
+}

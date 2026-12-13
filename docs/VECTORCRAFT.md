@@ -80,6 +80,8 @@ Start `node --import tsx cli.ts project mcp /absolute/path/to/sleeve` from the c
 
 The server does not forward arbitrary VectorCraft commands. A temporary process uses a private read and write directory for each edit. The client checks the tool catalog, the named path, paint and output. A failed edit leaves the current revision unchanged. Repeating a committed request with the same data returns its recorded revision. Reuse with other data fails. A competing commit invalidates an older staged edit.
 
+For character transfer and shot timing, use `motion.learn`, `motion.retarget`, `film.inspect` and `film.hold`. See [the performance guide](REPERTOIRE.md).
+
 ## Limits and recovery
 
 - Use trusted local project directories. Keep the manifest and all hash-named files together. Back up the directory before recovery. If a crash leaves `.write-lock`, check its PID and confirm that no writer is active before removing that lock. The store retains uncommitted objects.

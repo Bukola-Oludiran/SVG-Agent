@@ -14,7 +14,7 @@ export async function projectCommand(
   }
   if (!dir)
     throw Error(
-      'project <init|inspect|measure|paint|preview|commit|undo|redo|export|master|solve|bake|mcp> DIR [INPUT]',
+      'project <init|inspect|measure|paint|preview|commit|undo|redo|export|master|solve|bake|learn|retarget|mcp> DIR [INPUT]',
     )
   const store = new ProjectStore(resolve(dir))
   const required = (v: string | undefined, name: string) => {
@@ -61,6 +61,29 @@ export async function projectCommand(
         return out(store.preview(flags.asset, flags.revision))
       case 'master':
         return out(store.master(flags.asset, flags.revision))
+      case 'learn': {
+        const { learnAction, retargetAction } =
+          await import('../characters/actions')
+        const { projects } = await import('../project/schema')
+        const all = projects(store.export(flags.revision))
+        const key = flags.asset ?? 'main'
+        if (!Object.hasOwn(all, key)) throw Error('Unknown asset ' + key)
+        const profile = JSON.parse(
+          readFileSync(required(flags.character, '--character'), 'utf8'),
+        )
+        const action = JSON.parse(
+          readFileSync(required(input, 'action JSON'), 'utf8'),
+        )
+        const recipe = learnAction(action, profile, {
+          limb: required(flags.limb, '--limb'),
+          hand: required(flags.hand, '--hand'),
+          prop: flags.prop,
+          face: flags.face,
+        })
+        retargetAction(all[key]!, profile, recipe)
+        return out(JSON.stringify(recipe, null, 2))
+      }
+      case 'retarget':
       case 'solve':
       case 'bake': {
         const { bakeReach, inspectReach } = await import('../motion/ik')
@@ -71,6 +94,19 @@ export async function projectCommand(
         const action = JSON.parse(
           readFileSync(required(input, 'action JSON'), 'utf8'),
         )
+        if (command === 'retarget') {
+          const { retargetAction } = await import('../characters/actions')
+          const profile = JSON.parse(
+            readFileSync(required(flags.character, '--character'), 'utf8'),
+          )
+          const result = retargetAction(all[key]!, profile, action)
+          const file = out(JSON.stringify(result.action, null, 2))
+          return {
+            ...file,
+            report: result.report,
+            performance: result.performance,
+          }
+        }
         if (command === 'solve') return inspectReach(all[key]!, action).report
         const result = bakeReach(all[key]!, action)
         out(JSON.stringify(result.project, null, 2))

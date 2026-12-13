@@ -1,0 +1,7 @@
+{
+  "version": 1, "id": "robot", "facing": "right",
+  "limbs": {"arm.right": {"upper":"upper","lower":"lower","hands":{"grasp":"hand"},
+    "chain":{"root":[480,350],"joint":[678,350],"tip":[876,350],"bend":-1}}},
+  "props":{"drink":{"target":"mug","handle":[843,478]}},
+  "faces":{"smile":"head"}
+}

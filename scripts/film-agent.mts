@@ -7,16 +7,24 @@ import { spawnSync } from 'node:child_process';
 import { createServer } from 'vite';
 import { chromium } from '@playwright/test';
 import { build } from 'esbuild';
+import {holdAction,continuityReport,portableFilm} from '../src/film/revisions';
 import { parseFilm, evaluateFilm, totalFrames } from '../src/film/core';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const hash = (s: string | Buffer) => createHash('sha256').update(s).digest('hex');
 async function main() {
     const [mode, input, output, ...args] = process.argv.slice(2);
-    if (!mode || !input || !['validate', 'inspect', 'capture', 'render', 'package', 'hyperframes'].includes(mode))
-        throw Error('Usage: film-agent.mts validate|inspect <film.json> | capture|render|package <film.json> <new-output-dir> [--frames 0,191,192] | hyperframes <film.json> <new-output-dir> [--start 0]');
+    if (!mode || !input || !['validate', 'inspect', 'capture', 'render', 'package', 'hyperframes','hold','portable'].includes(mode))
+        throw Error('Usage: film-agent.mts hold <film.json> <new.json> <shot-id> <local-frame> <frames> | portable <film.json> <new.json> | validate|inspect <film.json> | capture|render|package <film.json> <new-output-dir> [--frames 0,191,192] | hyperframes <film.json> <new-output-dir> [--start 0]');
     const source = await readFile(resolve(input), 'utf8'), film = parseFilm(JSON.parse(source)), count = totalFrames(film);
+    if (mode === 'hold' || mode === 'portable') {
+        if (!output) throw Error('Missing output JSON path');
+        const result=mode==='hold' ? holdAction(film,args[0]??'',Number(args[1]),Number(args[2])) : portableFilm(film);
+        await writeFile(resolve(output),JSON.stringify(result,null,2),{flag:'wx'});
+        console.log(JSON.stringify({ok:true,output}));
+        return;
+    }
     if (mode === 'validate' || mode === 'inspect') {
-        console.log(JSON.stringify({ ok: true, id: film.id, totalFrames: count, duration: count / film.fps, shots: film.shots.map((s, i) => ({ id: s.id, start: film.shots.slice(0, i).reduce((n, s) => n + s.durationFrames, 0), frames: s.durationFrames, project: s.project })) }));
+        console.log(JSON.stringify({ ok: true, id: film.id, totalFrames: count, duration: count / film.fps, ...(mode==='inspect'?{continuity:continuityReport(film)}:{}), shots: film.shots.map((s, i) => ({ id: s.id, start: film.shots.slice(0, i).reduce((n, s) => n + s.durationFrames, 0), frames: s.durationFrames, project: s.project })) }));
         return;
     }
     if (!output)

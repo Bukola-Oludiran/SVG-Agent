@@ -1,2 +1,24 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Motion Studio · Film</title><style>
-*{box-sizing:border-box}body{margin:0;background:#eae3d7;color:#392d26;font:15px/1.5 system-ui,sans-serif}main{max-width:1360px;padding:28px;margin:auto}h1{font:normal 36px Georgia;margin:4px 0 16px}.eyebrow{text-transform:uppercase;letter-spacing:.2em;font-size:11px}#stage{width:100%;aspect-ratio:16/9;background:#faf4e7;border:1px solid #cec0ab;box-shadow:0 15px 50px #392d2610}.controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:18px 0}button,.file{font:inherit;border:1px solid #a89980;border-radius:7px;background:#faf4e7;padding:8px 16px;color:inherit;cursor:pointer}#play{background:#392d26;color:#faf4e7}#seek{flex:1;min-width:140px;accent-color:#83633b}#markers{display:flex;gap:10px}#markers button{flex:1;text-align:left;font-size:12px}#status,footer{font-size:12px;color:#6b5a49}#clock{font-variant-numeric:tabular-nums}input[type=file]{max-width:280px}</style></head><body><main><div class="eyebrow">SVG-Agent / Film Studio</div><h1 id="title">A film from editable drawings</h1><div class="controls"><label class="file">Open film <input id="open" type="file" accept=".json"></label><button id="save">Download film</button><button id="shot">Download current shot</button></div><div id="stage"></div><div class="controls"><button id="play">Play</button><button id="rest">Start</button><label for="seek">Timeline</label><input id="seek" type="range" min="0" max="24" value="0" step="0.0416666667"><output id="clock">0.00 s</output></div><div id="markers"></div><p id="status" role="status">Open a film project to begin.</p><footer>Deterministic SVG and mesh animation · Explicit scrubbing remains available with reduced motion.</footer></main><script type="module" src="./film.ts"></script></body></html>
+*{box-sizing:border-box}body{margin:0;background:#eae3d7;color:#392d26;font:15px/1.5 system-ui,sans-serif}main{max-width:1360px;padding:28px;margin:auto}h1{font:normal 36px Georgia;margin:4px 0 16px}.eyebrow{text-transform:uppercase;letter-spacing:.2em;font-size:11px}#stage{width:100%;aspect-ratio:16/9;background:#faf4e7;border:1px solid #cec0ab;box-shadow:0 15px 50px #392d2610}.controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:18px 0}button,.file{font:inherit;border:1px solid #a89980;border-radius:7px;background:#faf4e7;padding:8px 16px;color:inherit;cursor:pointer}#play{background:#392d26;color:#faf4e7}#seek{flex:1;min-width:140px;accent-color:#83633b}#markers{display:flex;gap:10px}#markers button{flex:1;text-align:left;font-size:12px}#status,footer{font-size:12px;color:#6b5a49}#clock{font-variant-numeric:tabular-nums}input[type=file]{max-width:280px}
+#direction{margin:18px 0;padding:14px 18px;background:#f6f0e4;border:1px solid #d6c7b1;border-radius:10px}
+#direction summary{cursor:pointer;font-weight:600}
+#direction input,#direction select{padding:7px;border:1px solid #baaa93;border-radius:6px;font:inherit;color:inherit;background:#fffaf2}
+#direction input{width:76px}
+#direction p{margin:6px 0;font-size:13px}
+#apply-hold{background:#275a4f;color:#fff}
+#cut-list{padding-left:18px;font-size:13px}
+button:disabled{opacity:.5;cursor:default}
+</style></head><body><main><div class="eyebrow">SVG-Agent / Film Studio</div><h1 id="title">A film from editable drawings</h1><div class="controls"><label class="file">Open film <input id="open" type="file" accept=".json"></label><button id="save">Download film</button><button id="shot">Download current shot</button></div><div id="stage"></div><div class="controls"><button id="play">Play</button><button id="rest">Start</button><label for="seek">Timeline</label><input id="seek" type="range" min="0" max="24" value="0" step="0.0416666667"><output id="clock">0.00 s</output></div><div id="markers"></div><p id="status" role="status">Open a film project to begin.</p><details id="direction" hidden>
+<summary>Shot timing and continuity</summary>
+<div class="controls">
+<label>Shot <select id="timing-shot"></select></label>
+<label>Local frame <input type="number" id="timing-start" min="0" step="1"></label>
+<label>Hold frames <input type="number" id="timing-duration" min="0" step="1"></label>
+<button id="apply-hold">Apply hold</button>
+<button id="undo-hold" disabled>Undo timing</button>
+</div>
+<p id="timing-note"></p>
+<p>A hold delays only the selected action. The shot length stays fixed, so the last frames of that action drop out. Enter zero to remove a hold.</p>
+<ul id="cut-list"></ul>
+<div class="controls"><button id="save-cuts">Download cut report</button><button id="portable">Download compatible film</button></div>
+</details><footer>Deterministic SVG and mesh animation · Explicit scrubbing remains available with reduced motion.</footer></main><script type="module" src="./film.ts"></script></body></html>

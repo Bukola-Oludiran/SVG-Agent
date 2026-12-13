@@ -38,6 +38,13 @@
           <summary>Two-bone reach</summary>
           <p>Drag the gold target to adjust the pose. The mint line shows the solution.</p>
           <label class="button">Load action<input id="reach-input" type="file" accept=".json" hidden /></label>
+          <details id="transfer-panel">
+            <summary>Reuse a performance</summary>
+            <p>Load a profile for the open drawing. Then select a reusable action.</p>
+            <label class="button">Load character<input id="character-input" type="file" accept=".json" hidden /></label>
+            <label class="button">Load recipe<input id="recipe-input" type="file" accept=".json" hidden /></label>
+            <p id="transfer-result" role="status"></p>
+          </details>
           <div id="reach-tools" hidden>
             <div class="reach-row">
               <button id="reach-prev" aria-label="Previous target key">‹</button>

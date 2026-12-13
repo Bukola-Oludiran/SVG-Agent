@@ -1,3 +1,4 @@
+import { continuityReport,holdAction,portableFilm } from '../src/film/revisions';
 import { createFilm } from '../src/film/player';
 import type { FilmController } from '../src/film/player';
 import { parseFilm, totalFrames, evaluateFilm, exportShot } from '../src/film/core';
@@ -8,12 +9,41 @@ let player: FilmController | undefined, project: FilmProject | undefined, playin
 const showError = (error: unknown) => { el('status').textContent = String(error); };
 function download(name: string, data: unknown) { const url = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' })), a = document.createElement('a'); a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
 function pause() { player?.pause(); playing = false; el('play').textContent = 'Play'; }
-async function load(input: unknown) {
+const history:FilmProject[]=[];
+const shotSelect=el('timing-shot') as HTMLSelectElement;
+const startInput=el('timing-start') as HTMLInputElement;
+const durationInput=el('timing-duration') as HTMLInputElement;
+function updateTiming() {
+    const shot=project?.shots.find(s=>s.id===shotSelect.value);
+    const hold=shot?.performance?.hold;
+    startInput.value=String(hold?.frame??0);
+    durationInput.value=String(hold?.frames??0);
+    for(const input of [startInput,durationInput])input.disabled=!shot?.performance;
+    (el('apply-hold') as HTMLButtonElement).disabled=!shot?.performance;
+    (el('undo-hold') as HTMLButtonElement).disabled=!history.length;
+    el('timing-note').textContent=shot?.performance?shot.performance.id+' · '+shot.performance.tracks.length+' linked tracks · frames 0–'+(shot.durationFrames-1):'No performance is declared for this shot.';
+}
+shotSelect.onchange=updateTiming;
+function showCuts(film:FilmProject,selected?:string){
+    const report=continuityReport(film);
+    el('direction').hidden=false;
+    shotSelect.replaceChildren(...film.shots.map(s=>new Option(s.id,s.id)));
+    if(selected)shotSelect.value=selected;
+    updateTiming();
+    el('cut-list').replaceChildren(...report.cuts.map(c=>{
+        const item=document.createElement('li');
+        item.textContent=c.outgoing.shot+' → '+c.incoming.shot+' · frames '+c.outgoing.frame+' / '+c.incoming.frame+' · '+(c.review.join(', ')||'No declared state changes flagged');
+        return item;
+    }));
+}
+async function load(input: unknown,selected?:string) {
+    const next=parseFilm(input);
+    if(!selected)history.length=0;
     const ticket = ++loadSerial;
     pause();
     player?.destroy();
     player = undefined;
-    project = parseFilm(input);
+    project = next;
     el('title').textContent = project.title;
     slider.max = String(totalFrames(project) / project.fps);
     slider.step = String(1 / project.fps);
@@ -25,6 +55,7 @@ async function load(input: unknown) {
         return;
     }
     player = created;
+    showCuts(project,selected);
     const markers = el('markers');
     markers.replaceChildren();
     let start = 0;
@@ -37,6 +68,27 @@ async function load(input: unknown) {
     }
     el('status').textContent = player.diagnostics.length ? player.diagnostics.map(d => d.message).join('; ') : 'Ready · editable shot projects · offline playback';
 }
+async function revise(undo:boolean){
+    if(!project||!player)return;
+    try {
+        const id=shotSelect.value;
+        const candidate=undo?history.at(-1):holdAction(project,id,startInput.valueAsNumber,durationInput.valueAsNumber);
+        if(!candidate)return;
+        if(undo)history.pop();
+        else {history.push(project);if(history.length>12)history.shift();}
+        const index=candidate.shots.findIndex(s=>s.id===id);
+        const shot=candidate.shots[index]!;
+        const start=candidate.shots.slice(0,index).reduce((n,s)=>n+s.durationFrames,0);
+        const frame=start+(shot.performance?.hold?.frame??0);
+        await load(candidate,id);
+        await player?.seek(frame/candidate.fps);
+        el('status').textContent=undo?'Previous timing restored':'Applied timing to '+id;
+    } catch(e){showError(e);}
+}
+el('apply-hold').onclick=()=>void revise(false);
+el('undo-hold').onclick=()=>void revise(true);
+el('save-cuts').onclick=()=>{if(project)download(project.id+'.continuity.json',continuityReport(project));};
+el('portable').onclick=()=>{if(project)download(project.id+'.portable.film.json',portableFilm(project));};
 el('play').onclick = () => { if (playing)
     pause();
 else if (player) {

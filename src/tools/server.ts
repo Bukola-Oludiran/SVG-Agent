@@ -3,6 +3,13 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod'
 import type { ProjectStore } from '../project/store'
 import { bakeReach, inspectReach } from '../motion/ik'
+import {
+  learnAction,
+  retargetAction,
+  characterSchema,
+  recipeSchema,
+} from '../characters/actions'
+import { holdAction, continuityReport } from '../film/revisions'
 import { compileMotion } from '../motion/core'
 import { projects } from '../project/schema'
 import { editSchema, hash } from '../project/schema'
@@ -93,6 +100,80 @@ export function projectServer(store: ProjectStore) {
     },
     async (a) =>
       text(compileMotion(select(a.revision, a.asset).motion).sample(a.time)),
+  )
+  server.registerTool(
+    'motion.learn',
+    {
+      description:
+        'Normalize an edited reach into a reusable arm recipe. Check against the source rest project.',
+      inputSchema: {
+        ...selection,
+        character: characterSchema,
+        action: z.record(z.unknown()),
+        limb: z.string().min(1),
+        hand: z.string().min(1),
+        prop: z.string().optional(),
+        face: z.string().optional(),
+      },
+    },
+    async (a) => {
+      const recipe = learnAction(a.action, a.character, {
+        limb: a.limb,
+        hand: a.hand,
+        prop: a.prop,
+        face: a.face,
+      })
+      retargetAction(select(a.revision, a.asset), a.character, recipe)
+      return text(recipe)
+    },
+  )
+  server.registerTool(
+    'motion.retarget',
+    {
+      description:
+        'Map an arm action to a named character. Return editable targets, track IDs and diagnostics without changing the project.',
+      inputSchema: {
+        ...selection,
+        character: characterSchema,
+        recipe: recipeSchema,
+      },
+    },
+    async (a) => {
+      const { action, performance, report } = retargetAction(
+        select(a.revision, a.asset),
+        a.character,
+        a.recipe,
+      )
+      return text({ action, performance, report })
+    },
+  )
+  const film = (r?: string) => {
+    const value = store.export(r)
+    if (!('shots' in value)) throw Error('Select a film project')
+    return value
+  }
+  server.registerTool(
+    'film.inspect',
+    {
+      description:
+        'Inspect shared artwork and sample the last and first frame at each cut.',
+      inputSchema: { revision },
+    },
+    async (a) => text(continuityReport(film(a.revision))),
+  )
+  server.registerTool(
+    'film.hold',
+    {
+      description:
+        'Return a separate film with one action held at a shot-local frame. Zero duration removes a hold.',
+      inputSchema: {
+        revision,
+        shot: z.string().min(1),
+        frame: z.number().int().nonnegative(),
+        frames: z.number().int().nonnegative(),
+      },
+    },
+    async (a) => text(holdAction(film(a.revision), a.shot, a.frame, a.frames)),
   )
   for (const command of ['solve', 'bake'] as const)
     server.registerTool(

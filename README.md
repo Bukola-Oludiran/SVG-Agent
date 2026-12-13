@@ -16,6 +16,10 @@ Open `pickup-player/film.html` to watch the two-shot film offline. To use Vector
 
 [Edit a reach or plant a foot](docs/CONTACTS.md) in Motion Studio. Drag targets, preview the solution, correct a missed pickup and bake ordinary keyframes. The moving leg example checks a planted foot under a mirrored, moving parent. The capture helper measures contact from the rendered SVG.
 
+## Reuse an action
+
+Run `npm run demo:repertoire -- repertoire-demo` to transfer the pickup from a robot to a fox. [The performance guide](docs/REPERTOIRE.md) covers character profiles, shot-specific holds, cut checks and portable export.
+
 ## Logo generation
 
 ```

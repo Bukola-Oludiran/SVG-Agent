@@ -321,7 +321,10 @@ export function createReachEditor(host: EditorHost) {
       }
     })
   }
+  let profile: unknown
   function clear() {
+    profile = undefined
+    el('transfer-result').textContent = ''
     if (action) host.preview()
     loadToken++
     bakedMotion = undefined
@@ -333,29 +336,55 @@ export function createReachEditor(host: EditorHost) {
     el('reach-save-baked').hidden = true
     report.textContent = ''
   }
-  input('reach-input').onchange = async () => {
-    const file = input('reach-input').files?.[0]
-    input('reach-input').value = ''
-    if (!file) return
-    const token = ++loadToken
-    try {
-      const loaded = actionSchema.parse(JSON.parse(await file.text()))
-      if (token !== loadToken) return
-      if (!host.project())
-        throw Error('Open a project before loading an action.')
-      bakedMotion = undefined
-      check = undefined
-      action = loaded
-      history.length = 0
-      el('reach-tools').hidden = false
-      input('reach-time').max = input('reach-frame').max = String(last())
-      input('reach-interval').value = '0'
-      seek(host.time() * loaded.fps)
-      refresh()
-    } catch (e) {
-      if (token === loadToken) {
-        if (!action) clear()
-        message(e)
+  const transfer = el('transfer-result')
+  for (const name of ['reach-input', 'character-input', 'recipe-input']) {
+    input(name).onchange = async () => {
+      const file = input(name).files?.[0]
+      input(name).value = ''
+      if (!file) return
+      const token = ++loadToken
+      try {
+        const data = JSON.parse(await file.text())
+        if (token !== loadToken) return
+        const project = host.project()
+        if (!project) throw Error('Open a project before loading an action.')
+        let next: unknown = data
+        if (name !== 'reach-input') {
+          const { characterSchema, retargetAction } =
+            await import('../src/characters/actions')
+          if (token !== loadToken || project !== host.project()) return
+          if (name === 'character-input') {
+            const parsed = characterSchema.parse(data)
+            profile = parsed
+            transfer.textContent = 'Profile · ' + parsed.id
+            return
+          }
+          if (!profile) throw Error('Load a character profile first.')
+          const result = retargetAction(project, profile, data)
+          next = result.action
+          transfer.textContent =
+            characterSchema.parse(profile).id +
+            ' · ' +
+            result.action.id +
+            ' · ' +
+            result.report.frames +
+            ' frames'
+        } else transfer.textContent = ''
+        const loaded = actionSchema.parse(next)
+        bakedMotion = undefined
+        check = undefined
+        action = loaded
+        history.length = 0
+        el('reach-tools').hidden = false
+        input('reach-time').max = input('reach-frame').max = String(last())
+        input('reach-interval').value = '0'
+        seek(host.time() * loaded.fps)
+        refresh()
+      } catch (e) {
+        if (token !== loadToken) return
+        if (name === 'character-input') profile = undefined
+        if (name === 'reach-input') message(e)
+        else transfer.textContent = e instanceof Error ? e.message : String(e)
       }
     }
   }

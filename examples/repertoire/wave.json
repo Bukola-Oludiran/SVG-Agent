@@ -1,0 +1,14 @@
+{
+  "version": 1, "id":"wave", "limb":"arm.right", "hand":"grasp", "fps":24,
+  "keys":[
+    {"frame":0,"origin":"root","offset":[0.47,0.19],"ease":"sine.inOut"},
+    {"frame":7,"origin":"root","offset":[0.42,0.24],"ease":"sine.inOut"},
+    {"frame":19,"origin":"root","offset":[0.58,-0.39],"ease":"sine.inOut"},
+    {"frame":27,"origin":"root","offset":[0.79,-0.33],"ease":"sine.inOut"},
+    {"frame":35,"origin":"root","offset":[0.58,-0.39],"ease":"sine.inOut"},
+    {"frame":43,"origin":"root","offset":[0.79,-0.33],"ease":"sine.inOut"},
+    {"frame":51,"origin":"root","offset":[0.58,-0.39],"ease":"sine.inOut"},
+    {"frame":68,"origin":"root","offset":[0.47,0.19]},
+    {"frame":71,"origin":"root","offset":[0.47,0.19]}
+  ]
+}

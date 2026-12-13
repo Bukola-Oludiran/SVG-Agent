@@ -1,0 +1,7 @@
+{
+  "version": 1, "id": "fox", "facing": "right",
+  "limbs": {"arm.right": {"upper":"sleeve","lower":"forearm","hands":{"grasp":"paw"},
+    "chain":{"root":[505,363],"joint":[669,363],"tip":[860,363],"bend":-1}}},
+  "props":{"drink":{"target":"teacup","handle":[817,477]}},
+  "faces":{"smile":"mask"}
+}

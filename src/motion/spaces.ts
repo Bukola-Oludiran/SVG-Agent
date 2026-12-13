@@ -63,7 +63,7 @@ type Layer = {
   documentUnits: boolean
   unsupported: boolean
 }
-function ancestry(source: string) {
+export function svgAncestry(source: string) {
   const index = new Map<string, Layer[]>()
   const visit = (nodes: Record<string, any>[], parents: Layer[]) => {
     for (const node of nodes) {
@@ -120,7 +120,7 @@ export function svgChainSpace(
   lower: string,
   prop?: string,
 ) {
-  const path = ancestry(asset.source)
+  const path = svgAncestry(asset.source)
   const arm = path(upper),
     end = path(lower)
   const active = new Set(

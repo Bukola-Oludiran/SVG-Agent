@@ -2,7 +2,7 @@ import { compileMotion } from '../motion/core';
 import { svgRenderer } from '../motion/svg-player';
 import { sanitizeSvg } from '../motion/svg-import';
 import type { Diagnostic, PoseRenderer } from '../motion/types';
-import { evaluateFilm, parseFilm, totalFrames } from './core';
+import { evaluateFilm, parseFilm, totalFrames, shotMotion } from './core';
 export interface FilmOptions {
     respectReducedMotion?: boolean;
     observeVisibility?: boolean;
@@ -75,7 +75,7 @@ export async function createFilm(container: HTMLElement, input: unknown, options
                 renderer.destroy();
                 throw Error('Film destroyed');
             }
-            const mounted = { index, node, renderer, compiled: compileMotion(p.motion) };
+            const mounted = { index, node, renderer, compiled: compileMotion(shotMotion(p.motion, film.shots[index]!, film.fps)) };
             cache.set(index, mounted);
             return mounted;
         }
