@@ -23,12 +23,13 @@ import {
   type Head,
   type Snapshot,
 } from './schema'
-import { measurePart, previewDetails } from './measure'
+import { createComparison, measurePart, previewDetails } from './measure'
 
 const write = (path: string, bytes: Uint8Array | string) =>
   writeFileSync(path, bytes, { flag: 'wx', flush: true })
 // Each revision is immutable. Only the small manifest changes at publication.
 export class ProjectStore {
+  private readonly compare = createComparison()
   constructor(readonly dir: string) {}
   private file(name: string) {
     return join(this.dir, name)
@@ -189,7 +190,7 @@ export class ProjectStore {
       })
       preview = this.put(result.preview, '.png')
     }
-    const comparison = measurePart(source, edit.target, 640, next)
+    const comparison = this.compare(source, edit.target, 640, next)
     if (comparison.protectedChanges)
       throw Error('Changes outside the selected paint mask')
     asset.asset.source = next

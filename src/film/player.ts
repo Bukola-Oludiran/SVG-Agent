@@ -1,8 +1,12 @@
 import { compileMotion } from '../motion/core';
 import { svgRenderer } from '../motion/svg-player';
 import { sanitizeSvg } from '../motion/svg-import';
-import type { Diagnostic, PoseRenderer } from '../motion/types';
+import type { Diagnostic, PoseRenderer, Sample } from '../motion/types';
 import { evaluateFilm, parseFilm, totalFrames, shotMotion } from './core';
+export interface PreviewPose {
+    camera: { x:number; y:number; scale:number };
+    samples: Sample[];
+}
 export interface FilmOptions {
     respectReducedMotion?: boolean;
     observeVisibility?: boolean;
@@ -13,7 +17,7 @@ export interface FilmController {
     readonly diagnostics: Diagnostic[];
     play(): void;
     pause(): void;
-    seek(seconds: number): Promise<void>;
+    seek(seconds: number, preview?: PreviewPose): Promise<void>;
     revert(): Promise<void>;
     destroy(): void;
 }
@@ -85,21 +89,21 @@ export async function createFilm(container: HTMLElement, input: unknown, options
         }
     }
     function report(error: unknown) { diagnostics.push({ code: 'film-render', message: String(error) }); }
-    async function present(seconds: number, ticket: number) {
+    async function present(seconds: number, ticket: number, preview?: PreviewPose) {
         if (dead || ticket !== serial)
             return;
         const t = Math.max(0, Math.min(duration, seconds)), state = evaluateFilm(film, Math.floor(t * film.fps + 1e-7));
         const m = await mount(state.shotIndex);
         if (dead || ticket !== serial)
             return;
-        const samples = m.compiled.sample(state.motionTime);
+        const samples = preview ? [...preview.samples] : m.compiled.sample(state.motionTime);
         for (const [target, v] of Object.entries(state.visibility))
             samples.push({ target, property: 'opacity', value: v ? 1 : 0 });
         m.renderer.render(samples);
         for (const d of m.renderer.diagnostics)
             if (!diagnostics.some(x => x.code === d.code && x.message === d.message))
                 diagnostics.push(d);
-        const c = state.camera;
+        const c = preview?.camera ?? state.camera;
         m.node.style.transform = `translate(${film.width / 2}px,${film.height / 2}px) scale(${c.scale}) translate(${-c.x}px,${-c.y}px)`;
         // The active shot inherits visibility: an explicit 'visible' would escape a hidden host
         // (a HyperFrames clip outside its time window) and show through.
@@ -112,14 +116,14 @@ export async function createFilm(container: HTMLElement, input: unknown, options
             if (key !== active && key !== active + 1)
                 remove(key);
     }
-    function seek(seconds: number): Promise<void> {
+    function seek(seconds: number, preview?: PreviewPose): Promise<void> {
         if (dead)
             return Promise.reject(Error('Film destroyed'));
         if (!Number.isFinite(seconds))
             return Promise.reject(Error('Time must be finite'));
         const ticket = ++serial;
         previous = undefined;
-        const task = queue.catch(() => { }).then(() => present(seconds, ticket));
+        const task = queue.catch(() => { }).then(() => present(seconds, ticket, preview));
         queue = task;
         // Queue bounded preloading. Never let its failure hide a successful current frame.
         void task.then(() => { if (!dead && ticket === serial && active + 1 < film.shots.length) {

@@ -13,8 +13,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const hash = (s: string | Buffer) => createHash('sha256').update(s).digest('hex');
 async function main() {
     const [mode, input, output, ...args] = process.argv.slice(2);
-    if (!mode || !input || !['validate', 'inspect', 'capture', 'render', 'package', 'hyperframes','hold','portable'].includes(mode))
-        throw Error('Usage: film-agent.mts hold <film.json> <new.json> <shot-id> <local-frame> <frames> | portable <film.json> <new.json> | validate|inspect <film.json> | capture|render|package <film.json> <new-output-dir> [--frames 0,191,192] | hyperframes <film.json> <new-output-dir> [--start 0]');
+    if (!mode || !input || !['preview', 'validate', 'inspect', 'capture', 'render', 'package', 'hyperframes','hold','portable'].includes(mode))
+        throw Error('Usage: film-agent.mts preview <film.json> <new-output-dir> <requests.json> | hold <film.json> <new.json> <shot-id> <local-frame> <frames> | portable <film.json> <new.json> | validate|inspect <film.json> | capture|render|package <film.json> <new-output-dir> [--frames 0,191,192] | hyperframes <film.json> <new-output-dir> [--start 0]');
     const source = await readFile(resolve(input), 'utf8'), film = parseFilm(JSON.parse(source)), count = totalFrames(film);
     if (mode === 'hold' || mode === 'portable') {
         if (!output) throw Error('Missing output JSON path');
@@ -40,6 +40,20 @@ async function main() {
     }
     await mkdir(out, { recursive: true });
     await writeFile(join(out, 'film.project.json'), JSON.stringify(film));
+    if (mode === 'preview') {
+        if (!args[0]) throw Error('Expected a preview request file');
+        const {previewFrames} = await import('../src/film/preview');
+        const batch = JSON.parse(await readFile(resolve(args[0]), 'utf8'));
+        const results = [];
+        for await (const {bytes,...report} of previewFrames(film,batch)) {
+            const file: string = 'preview-'+String(results.length).padStart(3,'0')+'.png';
+            await writeFile(join(out,file),bytes);
+            results.push({file,...report});
+        }
+        await writeFile(join(out,'previews.json'),JSON.stringify({sourceSha256:hash(source),batch,results},null,2));
+        console.log(JSON.stringify({ok:true,output:out,previews:results.length}));
+        return;
+    }
     if (mode === 'package') {
         const result = await build({ entryPoints: [join(root, 'web/film.ts')], bundle: true, format: 'iife', platform: 'browser', target: 'es2022', minify: true, write: false, legalComments: 'eof' });
         await writeFile(join(out, 'player.js'), result.outputFiles[0]!.contents);

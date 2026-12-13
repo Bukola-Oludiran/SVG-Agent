@@ -1,5 +1,5 @@
 import { renderIsolated } from '../raster/isolated'
-import { inspectSvg } from './exchange'
+import { digest, inspectSvg } from './exchange'
 
 const projectOptions = { project: true, fonts: { loadSystemFonts: false } }
 export function previewDetails(source: string) {
@@ -32,6 +32,31 @@ function isolate(svg: string, target: string) {
   }
   return view.serialize()
 }
+// One immutable basis per open store. Never cache the candidate or a failure.
+// Hash the entire SVG, including definitions, ancestors, clips and masks.
+// Raster engine and font configuration are fixed for this process.
+function basis(svg: string, target: string, width: number) {
+  const removed = inspectSvg(svg)
+  const node = removed.byId.get(target)
+  if (!node || node.localName === 'svg') throw Error('Select a drawable part')
+  node.setAttribute('display', 'none')
+  return {
+    full: raster(svg, width),
+    mask: raster(isolate(svg, target), width),
+    hidden: raster(removed.serialize(), width),
+  }
+}
+
+export function createComparison() {
+  let previous: { key: string; layers: ReturnType<typeof basis> } | undefined
+  return (svg: string, target: string, width: number, changed: string) => {
+    const key = JSON.stringify([digest(svg), target, width])
+    if (previous?.key !== key)
+      previous = { key, layers: basis(svg, target, width) }
+    return compare(previous.layers, target, width, changed)
+  }
+}
+
 export function measurePart(
   svg: string,
   target: string,
@@ -40,14 +65,16 @@ export function measurePart(
 ) {
   if (!Number.isInteger(width) || width < 16 || width > 2048)
     throw Error('Measurement width must be 16–2048')
-  const removed = inspectSvg(svg),
-    node = removed.byId.get(target)
-  if (!node || node.localName === 'svg') throw Error('Select a drawable part')
-  node.setAttribute('display', 'none')
-  const full = raster(svg, width),
-    mask = raster(isolate(svg, target), width),
-    hidden = raster(removed.serialize(), width),
-    candidate = changed ? raster(changed, width) : undefined
+  return compare(basis(svg, target, width), target, width, changed)
+}
+
+function compare(
+  { full, mask, hidden }: ReturnType<typeof basis>,
+  target: string,
+  width: number,
+  changed?: string,
+) {
+  const candidate = changed ? raster(changed, width) : undefined
   if (
     [mask, hidden, candidate].some(
       (r) => r && (full.width !== r.width || full.height !== r.height),

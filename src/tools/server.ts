@@ -6,6 +6,7 @@ import {
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod'
+import { previewRequest } from '../compile/preview'
 import type { ProjectStore } from '../project/store'
 import { bakeReach, inspectReach } from '../motion/ik'
 import {
@@ -177,6 +178,28 @@ export function projectServer(store: ProjectStore) {
     if (!('shots' in value)) throw Error('Select a film project')
     return value
   }
+  server.registerTool(
+    'film.preview',
+    {
+      description: 'Compare up to six frame alternatives against one film revision. Use null edits for the original and verify to compare against a clean render. Read-only.',
+      inputSchema: {
+        revision,
+        width: z.number().int().min(16).max(1920).optional(),
+        requests: z.array(previewRequest).min(1).max(6),
+      },
+    },
+    async ({ revision: id, ...batch }) => {
+      const { previewFrames } = await import('../film/preview')
+      const content = []
+      for await (const { bytes, ...report } of previewFrames(film(id), batch)) {
+        content.push(
+          { type: 'text' as const, text: JSON.stringify(report) },
+          { type: 'image' as const, data: bytes.toString('base64'), mimeType: 'image/png' },
+        )
+      }
+      return { content }
+    },
+  )
   server.registerTool(
     'film.inspect',
     {
