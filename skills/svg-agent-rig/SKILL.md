@@ -9,6 +9,8 @@ The `docs/TRIAL.md` pickup example uses rigid SVG groups. Keep the shoulder and 
 
 Deliver a Motion Studio project retaining its original artwork, textures, rest geometry, bones, and normalized weights. SVG mesh playback uses textured canvas rendering; do not describe it as vector path deformation or promise SVG-only export.
 
+For an explicitly weighted cubic path, see `docs/PATH-RIG.md`. Enable `experimentalPaths` only for the opt-in player. Inspect cutouts and marked widths through the full bend. Retain textured mesh assets and the original rest art.
+
 1. Inspect the actual source and its identifiers:
    ```sh
    bash <skill-directory>/scripts/rig.sh --inspect drawing.svg

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "seed": 1,
+  "previewDuration": 3,
+  "presets": [],
+  "sequences": [],
+  "tracks": [
+    {
+      "id": "flex",
+      "target": "lower",
+      "property": "angle",
+      "keys": [
+        {
+          "time": 0,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 0.5,
+          "value": -19,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.5,
+          "value": 38,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2,
+          "value": 24,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.5,
+          "value": 32,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 3,
+          "value": 0,
+          "ease": "sine.inOut"
+        }
+      ]
+    }
+  ]
+}

@@ -28,6 +28,10 @@ Run `npm run variants -- examples/repertoire/tea.json examples/repertoire/greeti
 
 Run `npm run trial -- local-trial` in a new directory with Playwright Chromium installed. Set `VECTORCRAFT_CLI` for the integrated lane. Install FFmpeg and ffprobe for video delivery. Open `local-trial/results.json` to see failed and skipped checks. [The production trial](docs/TRIAL.md) covers the ten briefs, reference results, recovery steps and limits of this comparison.
 
+## Compare experimental vector bends
+
+Run `npm run demo:paths -- bend-lab` with Playwright Chromium installed. Open `bend-lab/index.html` offline. Compare the same motion on cubic paths and a textured mesh at 1× and 4×. [The path rig guide](docs/PATH-RIG.md) covers the opt-in player, diagnostics and animated SVG export. The Lottie preview still has measured differences at 1×.
+
 ## Logo generation
 
 ```
