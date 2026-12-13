@@ -1,8 +1,8 @@
-// SVG → PNG via resvg-js (no browser). Used to give the vision critic something
+// SVG → PNG in an isolated process. Used to give the vision critic something
 // to look at. resvg loads system fonts for <text>; if a brief leans on exotic
 // fonts, the proportional-font/Playwright path is the accuracy fallback (P-later).
 
-import { Resvg } from '@resvg/resvg-js'
+import { renderIsolated } from './isolated'
 
 export interface RasterizeOptions {
   /** Output width in px; height follows the SVG viewBox aspect ratio. Default 512. */
@@ -17,18 +17,16 @@ export interface RasterizeOptions {
   fonts?: { loadSystemFonts?: boolean; fontFiles?: string[]; defaultFontFamily?: string }
 }
 
+/** Use this form to include renderer identity and retry details in a report. */
+export function rasterizeDetailed(svg: string, opts: RasterizeOptions = {}) {
+  return renderIsolated(svg, opts)
+}
+
 export function rasterize(svg: string, opts: RasterizeOptions = {}): Uint8Array {
-  const f = opts.fonts
-  const resvg = new Resvg(svg, {
-    fitTo: { mode: 'width', value: opts.width ?? 512 },
-    ...(opts.background ? { background: opts.background } : {}),
-    font: {
-      loadSystemFonts: f?.loadSystemFonts ?? true,
-      ...(f?.fontFiles ? { fontFiles: f.fontFiles } : {}),
-      ...(f?.defaultFontFamily ? { defaultFontFamily: f.defaultFontFamily } : {}),
-    },
-  })
-  return resvg.render().asPng()
+  const result = rasterizeDetailed(svg, opts)
+  if (result.renderer === 'chromium')
+    console.warn('Preview used Chromium after ' + result.fallback)
+  return result.bytes
 }
 
 /** PNG as a base64 data URL (for embedding in a vision prompt or an <img>). */

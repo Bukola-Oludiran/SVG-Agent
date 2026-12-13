@@ -89,9 +89,18 @@ async function main() {
     }
     if (!frames.length || frames.some(f => !Number.isInteger(f) || f < 0 || f >= count) || new Set(frames).size !== frames.length)
         throw Error('Invalid or duplicate capture frames');
+    const stages: {stage:string; ms:number; hostPeakKiB:number}[] = [];
+    let stage = 'load', started = performance.now();
+    const advance = (next:string) => {
+        const now = performance.now();
+        stages.push({stage, ms:Math.round(now-started), hostPeakKiB:process.resourceUsage().maxRSS});
+        started = now;
+        stage = next;
+    };
+    const manifest: any = { version: 1, id: film.id, sourceSha256: hash(source), width: film.width, height: film.height, fps: film.fps, totalFrames: count, frames: [], diagnostics: [], visualReview: 'pending', node: process.version, renderer:'chromium', stages };
+    try {
     const server = await createServer({ configFile: join(root, 'web/studio.vite.config.ts'), logLevel: 'silent', server: { host: '127.0.0.1', port: 0, open: false } });
     let browser: Awaited<ReturnType<typeof chromium.launch>> | undefined;
-    const manifest: any = { version: 1, id: film.id, sourceSha256: hash(source), width: film.width, height: film.height, fps: film.fps, totalFrames: count, frames: [], diagnostics: [], visualReview: 'pending', node: process.version };
     try {
         await server.listen();
         const address = server.httpServer!.address();
@@ -107,19 +116,25 @@ async function main() {
         await page.waitForFunction(() => !!(window as any).filmCapture);
         await page.addStyleTag({ content: `body{margin:0}main{padding:0;margin:0;max-width:none}main>*:not(#stage){display:none!important}#stage{width:${film.width}px;height:${film.height}px;aspect-ratio:auto;border:0;box-shadow:none}` });
         await page.evaluate(f => (window as any).filmCapture.load(f), film);
+        advance('capture');
         for (const frame of frames) {
+            const begin = performance.now();
             await page.evaluate(t => (window as any).filmCapture.seek(t), frame / film.fps);
             const bytes = await page.locator('#stage').screenshot();
             const name = `frame-${String(frame).padStart(6, '0')}.png`;
             await writeFile(join(out, name), bytes);
-            manifest.frames.push({ frame, file: name, sha256: hash(bytes), shot: evaluateFilm(film, frame).shotId });
+            manifest.frames.push({ frame, file: name, sha256: hash(bytes), captureMs: Math.round(performance.now()-begin), shot: evaluateFilm(film, frame).shotId });
             if (mode === 'render' && frame % 96 === 0)
                 process.stderr.write(`Rendered ${frame}/${count}\n`);
         }
-        // Check a moving pose as well as the endpoints after out-of-order seeks.
+        advance('reverse-seeks');
+        // Retain the midpoint check and sample up to 12 poses back to front.
         manifest.recheckedFrames = [];
         manifest.deterministic = true;
-        for (const i of new Set([0, Math.floor(frames.length / 2), frames.length - 1])) {
+        const checks = Math.min(12, frames.length);
+        const indices = Array.from({length:checks}, (_,i) => Math.round(i*(frames.length-1)/Math.max(1,checks-1)));
+        if (checks === 12) indices[6] = Math.floor(frames.length/2);
+        for (const i of indices.reverse()) {
             const pose = manifest.frames[i];
             await page.evaluate(t => (window as any).filmCapture.seek(t), pose.frame / film.fps);
             const same = hash(await page.locator('#stage').screenshot()) === pose.sha256;
@@ -128,6 +143,7 @@ async function main() {
         }
         if (!manifest.deterministic || errors.length)
             throw Error(`Capture failed: deterministic=${manifest.deterministic}; ${errors.join('; ')}`);
+        advance('contact-sheet-and-close');
         if (mode === 'capture') {
             const images = await Promise.all(manifest.frames.map(async (f: any) => ({ frame: f.frame, data: (await readFile(join(out, f.file))).toString('base64') })));
             const sheet = await page.evaluate(async ({ images, width, height, fps }) => { const canvas = document.createElement('canvas'), cw = 400, ch = Math.round(height / width * cw) + 26; canvas.width = cw * 3; canvas.height = ch * Math.ceil(images.length / 3); const ctx = canvas.getContext('2d')!; ctx.fillStyle = '#eee5d5'; ctx.fillRect(0, 0, canvas.width, canvas.height); for (let i = 0; i < images.length; i++) {
@@ -148,6 +164,7 @@ async function main() {
         await server.close();
     }
     if (mode === 'render') {
+        advance('encode');
         const version = spawnSync('ffmpeg', ['-version'], { encoding: 'utf8' });
         manifest.ffmpeg = version.stdout?.split('\n')[0];
         if (version.error || version.status !== 0) {
@@ -161,6 +178,7 @@ async function main() {
         if (encoded.status !== 0)
             throw Error(encoded.stderr || 'Encoding failed');
         manifest.mp4Complete = true;
+        advance('verify');
         const probe = spawnSync('ffprobe', ['-v', 'error', '-count_frames', '-show_streams', '-show_format', '-of', 'json', join(out, `${film.id}.mp4`)], { encoding: 'utf8' });
         if (probe.status !== 0)
             throw Error('ffprobe failed');
@@ -176,6 +194,13 @@ async function main() {
         manifest.lossyComparison = { metric: 'PSNR', averageDb: match[1], minimumDb: 35, ok: average >= 35, args: qualityArgs };
         if (average < 35)
             throw Error(`Encoded video PSNR below 35 dB: ${average}`);
+    }
+    advance('done');
+    } catch (error) {
+        manifest.failure = {stage, message:String(error)};
+        advance('failed');
+        await writeFile(join(out, 'manifest.json'), JSON.stringify(manifest, null, 2));
+        throw error;
     }
     await writeFile(join(out, 'manifest.json'), JSON.stringify(manifest, null, 2));
     console.log(JSON.stringify({ ok: true, output: out, frames: frames.length, deterministic: manifest.deterministic, mp4: manifest.mp4Complete ?? false }));

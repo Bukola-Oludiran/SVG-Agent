@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 420 1920 1080" width="1920" height="1080">
+ <g transform="matrix(960 0 0 -960 960 960)">
+  <g id="lamp"><ellipse id="lantern" fill="#ff712c" cx="0" cy="0" rx=".1" ry=".18"/></g>
+ </g>
+</svg>

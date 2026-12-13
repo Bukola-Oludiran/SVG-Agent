@@ -1,25 +1,19 @@
-import { Resvg } from '@resvg/resvg-js'
+import { renderIsolated } from '../raster/isolated'
 import { inspectSvg } from './exchange'
 
-function rendererFor(source: string, width: number) {
-  const renderer = new Resvg(source, {
-    fitTo: { mode: 'width', value: width },
-    font: { loadSystemFonts: false },
-  })
-  if (
-    (width * renderer.height) / renderer.width > 4096 ||
-    renderer.height > 4096 ||
-    renderer.width > 4096
-  )
-    throw Error('Preview exceeds the raster limit')
-  return renderer
+const projectOptions = { project: true, fonts: { loadSystemFonts: false } }
+export function previewDetails(source: string) {
+  return renderIsolated(source, { ...projectOptions, width: 640 })
 }
 export function renderPreview(source: string) {
-  return rendererFor(source, 640).render().asPng()
+  const result = previewDetails(source)
+  if (result.renderer === 'chromium')
+    console.warn('Preview used Chromium after ' + result.fallback)
+  return result.bytes
 }
 function raster(source: string, width: number) {
-  const image = rendererFor(source, width).render()
-  return { width: image.width, height: image.height, pixels: image.pixels }
+  const image = renderIsolated(source, { ...projectOptions, width, raw: true })
+  return { width: image.width, height: image.height, pixels: image.bytes }
 }
 
 // Retain the ancestor transforms, paints and all definitions while removing siblings.

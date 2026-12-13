@@ -51,17 +51,15 @@ export function projectServer(store: ProjectStore) {
   server.registerTool(
     'scene.preview',
     { inputSchema: { revision, asset: z.string().optional() } },
-    async (a) => ({
-      content: [
-        {
-          type: 'image' as const,
-          mimeType: 'image/png',
-          data: Buffer.from(store.preview(a.asset, a.revision)).toString(
-            'base64',
-          ),
-        },
-      ],
-    }),
+    async (a) => {
+      const { bytes, ...report } = store.previewDetails(a.asset, a.revision)
+      return {
+        content: [
+          { type: 'image' as const, mimeType: 'image/png', data: bytes.toString('base64') },
+          { type: 'text' as const, text: JSON.stringify(report) },
+        ],
+      }
+    },
   )
   server.registerTool(
     'revision.commit',

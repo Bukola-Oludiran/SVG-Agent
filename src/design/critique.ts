@@ -4,7 +4,7 @@
 // (resvg renders deterministically), so the loop is FALSIFIABLE in CI without an API key: a lopsided
 // composition flags `balanced:false`; a flat one flags `hasWeightHierarchy:false`.
 
-import { Resvg } from '@resvg/resvg-js'
+import { renderIsolated } from '../raster/isolated'
 import { compileToSvg } from '../compile/resolve'
 import type { Document, Shape } from '../ir/types'
 
@@ -71,13 +71,13 @@ export function fitToFrame(svg: string, opts: { fill?: number; size?: number } =
     vy = parseFloat(vb[2]!),
     vw = parseFloat(vb[3]!),
     vh = parseFloat(vb[4]!)
-  let img: ReturnType<Resvg['render']>
+  let img: ReturnType<typeof renderIsolated>
   try {
-    img = new Resvg(svg, { fitTo: { mode: 'width', value: px }, background: 'white' }).render()
+    img = renderIsolated(svg, { width: px, background: 'white', raw: true })
   } catch {
     return svg
   }
-  const { pixels, width, height } = img
+  const { bytes: pixels, width, height } = img
   const bg = detectBackground(pixels, width, height)
   let minX = width,
     minY = height,
@@ -116,8 +116,8 @@ export function compositionReport(doc: Document, opts: { size?: number } = {}): 
   // Render on white, then DETECT the actual background from the corners — the IR's full-frame brand-bg
   // fill must count as background, not ink, or coverage reads ≈ 100% and the (vision-off on GLM) critic
   // wrongly flags every dark-bg mark as over-scaled. See detectBackground.
-  const img = new Resvg(svg, { fitTo: { mode: 'width', value: px }, background: 'white' }).render()
-  const { pixels, width, height } = img
+  const img = renderIsolated(svg, { width: px, background: 'white', raw: true })
+  const { bytes: pixels, width, height } = img
   const bg = detectBackground(pixels, width, height)
   let total = 0
   let sx = 0

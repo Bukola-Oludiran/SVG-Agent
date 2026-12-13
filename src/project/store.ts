@@ -23,7 +23,7 @@ import {
   type Head,
   type Snapshot,
 } from './schema'
-import { measurePart, renderPreview } from './measure'
+import { measurePart, previewDetails } from './measure'
 
 const write = (path: string, bytes: Uint8Array | string) =>
   writeFileSync(path, bytes, { flag: 'wx', flush: true })
@@ -124,10 +124,16 @@ export class ProjectStore {
     return this.get(entry.sha, '.vectorcraft')
   }
   preview(asset = 'main', id = this.head().current) {
+    const result = this.previewDetails(asset, id)
+    if (result.renderer === 'chromium')
+      console.warn('Preview used Chromium after ' + result.fallback)
+    return result.bytes
+  }
+  previewDetails(asset = 'main', id = this.head().current) {
     const all = projects(this.snapshot(id).data)
     const p = Object.hasOwn(all, asset) ? all[asset] : undefined
     if (p?.asset.kind !== 'svg') throw Error('Select an SVG asset')
-    return renderPreview(p.asset.source)
+    return previewDetails(p.asset.source)
   }
 
   measure(

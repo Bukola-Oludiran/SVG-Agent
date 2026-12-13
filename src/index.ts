@@ -77,7 +77,7 @@ export type {
   BlindCompositionDecision,
   BlindCompositionThresholds,
 } from './agent/blind-composition'
-export { rasterize, rasterizeToDataUrl } from './raster/rasterize'
+export { rasterize, rasterizeDetailed, rasterizeToDataUrl } from './raster/rasterize'
 export { withGuides, guideGroup } from './raster/overlay'
 
 // Picasso vectorization: decomposed raster parts (named RGBA cutouts) → editable Sanji IR.

@@ -57,8 +57,10 @@ export async function projectCommand(
         return store.move(required(flags.revision, '--revision'), command)
       case 'export':
         return out(JSON.stringify(store.export(flags.revision), null, 2))
-      case 'preview':
-        return out(store.preview(flags.asset, flags.revision))
+      case 'preview': {
+        const { bytes, ...report } = store.previewDetails(flags.asset, flags.revision)
+        return { ...out(bytes), ...report }
+      }
       case 'master':
         return out(store.master(flags.asset, flags.revision))
       case 'learn': {
