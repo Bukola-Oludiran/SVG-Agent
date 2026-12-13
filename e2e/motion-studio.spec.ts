@@ -355,3 +355,45 @@ test('maps a reusable wave onto a different arm and keeps the targets editable',
   await expect(page.locator('#status')).toContainText('Reach baked')
   expect(await page.evaluate(()=>(window as any).motionStudio.project.motion.tracks.map((t:any)=>t.target))).toEqual(['sleeve','forearm'])
 })
+
+test('review a landmark gap, trim the grip and save corrected targets as a recipe', async ({ page }) => {
+  const byId = (id: string) => page.locator('#' + id)
+  await byId('open').setInputFiles(resolve('examples/repertoire/fox.svg'))
+  await expect(page.locator('#stage #paw')).toHaveCount(1)
+  await page.locator('#reach-panel > summary').click()
+  await page.locator('#transfer-panel summary').click()
+  await byId('character-input').setInputFiles(resolve('examples/repertoire/fox.json'))
+  await expect(byId('transfer-result')).toContainText('Profile · fox')
+  const input = JSON.parse(readFileSync('examples/reference/wave.json', 'utf8'))
+  input.prop = 'drink'
+  for (const sample of input.samples) {
+    sample.wrist.point = [188, 132]
+    sample.handle = { point: [188, 132], confidence: 1 }
+  }
+  await byId('reference-input').setInputFiles({
+    name: 'hold.json', mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(input)),
+  })
+  await expect(byId('reference-review')).toContainText('Wrist gaps · 1–7')
+  await expect(byId('reference-grip')).toHaveValue('')
+  await byId('reference-grip').selectOption('0')
+  await expect(byId('reference-first')).toHaveValue('8')
+  await byId('reference-first').fill('12')
+  await byId('reference-last').fill('10')
+  await byId('reference-apply').click()
+  await expect(byId('transfer-result')).toContainText('valid frame interval')
+  await expect(byId('reach-tools')).toBeHidden()
+  await byId('reference-last').fill('43')
+  await byId('reference-apply').click()
+  await expect(byId('reach-contact')).toContainText('Source gap')
+  await expect(byId('reach-frame')).toHaveValue('1')
+  await byId('reach-x').fill('800')
+  await byId('reach-x').press('Tab')
+  const download = page.waitForEvent('download')
+  await byId('reference-save').click()
+  const recipe = JSON.parse(readFileSync(await (await download).path(), 'utf8'))
+  expect(recipe.grip).toMatchObject({ prop: 'drink', start: 12, end: 44 })
+  expect(recipe.keys[1].offset[0]).toBeCloseTo((800 - 505) / 355)
+  await byId('reach-bake').click()
+  await expect(byId('status')).toContainText('Reach baked')
+})

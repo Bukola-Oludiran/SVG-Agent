@@ -1,3 +1,4 @@
+import manual from '../examples/reference/wave.json'
 import { readFileSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -257,6 +258,15 @@ it('normalizes and transfers an action with MCP without editing the source proje
       character: fox,
       recipe: from,
     })
+    const reference = await call('motion.reference', {
+      asset: 'other',
+      character: fox,
+      reference: manual,
+      settings: { smoothing: 1 },
+    })
+    expect(reference.report.canBake).toBe(true)
+    expect(reference.action.upper).toBe('sleeve')
+    expect(reference.review.occlusions).toEqual([{ start: 1, end: 8 }])
     expect(to.action.grip.target).toBe('teacup')
     expect(to.action.grip.handle).toEqual([817, 477])
     expect(to.report.canBake).toBe(true)

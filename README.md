@@ -32,6 +32,10 @@ Run `npm run trial -- local-trial` in a new directory with Playwright Chromium i
 
 Run `npm run demo:paths -- bend-lab` with Playwright Chromium installed. Open `bend-lab/index.html` offline. Compare the same motion on cubic paths and a textured mesh at 1× and 4×. [The path rig guide](docs/PATH-RIG.md) covers the opt-in player, diagnostics and animated SVG export. The Lottie preview still has measured differences at 1×.
 
+## Import 2D motion references
+
+Run `npm run demo:reference -- reference-demo` to compare hand-keyed and imported arm motion on the robot and fox. [The reference guide](docs/REFERENCE.md) shows how to review gaps, trim a grip and save a corrected recipe in Motion Studio. The demo uses synthetic landmarks.
+
 ## Logo generation
 
 ```

@@ -14,7 +14,7 @@ export async function projectCommand(
   }
   if (!dir)
     throw Error(
-      'project <init|inspect|measure|paint|preview|commit|undo|redo|export|master|solve|bake|learn|retarget|mcp> DIR [INPUT]',
+      'project <init|inspect|measure|paint|preview|commit|undo|redo|export|master|solve|bake|learn|reference|retarget|mcp> DIR [INPUT]',
     )
   const store = new ProjectStore(resolve(dir))
   const required = (v: string | undefined, name: string) => {
@@ -83,6 +83,7 @@ export async function projectCommand(
         retargetAction(all[key]!, profile, recipe)
         return out(JSON.stringify(recipe, null, 2))
       }
+      case 'reference':
       case 'retarget':
       case 'solve':
       case 'bake': {
@@ -94,11 +95,23 @@ export async function projectCommand(
         const action = JSON.parse(
           readFileSync(required(input, 'action JSON'), 'utf8'),
         )
-        if (command === 'retarget') {
+        if (command === 'retarget' || command === 'reference') {
           const { retargetAction } = await import('../characters/actions')
           const profile = JSON.parse(
             readFileSync(required(flags.character, '--character'), 'utf8'),
           )
+          if (command === 'reference') {
+            const { importReference } = await import('../characters/reference')
+            const settings = flags.settings
+              ? JSON.parse(readFileSync(flags.settings, 'utf8'))
+              : {}
+            const result = importReference(all[key]!, profile, action, settings)
+            return {
+              ...out(JSON.stringify(result.action, null, 2)),
+              review: result.review,
+              report: result.report,
+            }
+          }
           const result = retargetAction(all[key]!, profile, action)
           const file = out(JSON.stringify(result.action, null, 2))
           return {

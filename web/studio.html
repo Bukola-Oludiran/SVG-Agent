@@ -40,9 +40,20 @@
           <label class="button">Load action<input id="reach-input" type="file" accept=".json" hidden /></label>
           <details id="transfer-panel">
             <summary>Reuse a performance</summary>
-            <p>Load a profile for the open drawing. Then select a reusable action.</p>
+            <p>Load a profile for the open drawing. Then load a recipe or 2D landmarks.</p>
             <label class="button">Load character<input id="character-input" type="file" accept=".json" hidden /></label>
             <label class="button">Load recipe<input id="recipe-input" type="file" accept=".json" hidden /></label>
+            <label class="button">Load landmarks<input id="reference-input" type="file" accept=".json" hidden /></label>
+            <div id="reference-panel" hidden>
+              <p id="reference-review"></p>
+              <label>Smoothing radius <input id="reference-smooth" type="number" min="0" max="12" step="1" value="2" /></label>
+              <label id="reference-grip-row">Grip <select id="reference-grip"></select></label>
+              <div id="reference-range" hidden>
+                <label>First frame <input id="reference-first" type="number" min="0" /></label>
+                <label>Last frame <input id="reference-last" type="number" min="0" /></label>
+              </div>
+              <button id="reference-apply">Replace action from landmarks</button>
+            </div>
             <p id="transfer-result" role="status"></p>
           </details>
           <div id="reach-tools" hidden>
@@ -56,6 +67,10 @@
               <input id="reach-time" type="range" min="0" step="1" value="0" aria-label="Action frame" />
             </div>
             <div id="reach-contact"></div>
+            <div id="reference-tools" hidden>
+              <button id="reference-gap">Next gap</button>
+              <button id="reference-save">Save recipe</button>
+            </div>
             <div class="reach-row">
               <label>X <input type="number" id="reach-x" step="any" aria-label="Target X" /></label>
               <label>Y <input type="number" id="reach-y" step="any" aria-label="Target Y" /></label>

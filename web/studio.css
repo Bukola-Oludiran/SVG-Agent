@@ -326,3 +326,10 @@ select:focus-visible {
 #reach-tools #reach-jump { width: 100%; color: #ffbf98; border-color: #b06b54 }
 #reach-panel #reach-report { font-size: 12px; font-variant-numeric: tabular-nums }
 #reach-panel #reach-report[data-error] { color: #ffbf98 }
+
+#reference-panel label:not([hidden]) { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px }
+#reference-panel input { width: 74px }
+#reference-panel select { max-width: 60% }
+#reference-panel [hidden] { display: none }
+#reference-review { max-height: 95px; overflow: auto; overflow-wrap: anywhere }
+#reference-tools button, #reference-apply { font-size: 12px; padding: 6px }

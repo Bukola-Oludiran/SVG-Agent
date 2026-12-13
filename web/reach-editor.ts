@@ -1,4 +1,14 @@
 import {
+  analyzeReference,
+  importReference,
+  type MotionReference,
+} from '../src/characters/reference'
+import {
+  characterSchema,
+  learnAction,
+  retargetAction,
+} from '../src/characters/actions'
+import {
   actionSchema,
   bakeReach,
   inspectReach,
@@ -158,7 +168,10 @@ export function createReachEditor(host: EditorHost) {
       (interval ? ' · ' + interval.start + '–' + (interval.end - 1) : '') +
       ' / ' +
       action.fps +
-      ' fps'
+      ' fps' +
+      (applied?.gaps.some((g) => frame >= g.start && frame < g.end)
+        ? ' · Source gap'
+        : '')
     if (p) {
       input('reach-x').value = fmt(p.goal[0])
       input('reach-y').value = fmt(p.goal[1])
@@ -322,7 +335,125 @@ export function createReachEditor(host: EditorHost) {
     })
   }
   let profile: unknown
+  let pending: ReturnType<typeof analyzeReference> | undefined
+  let applied:
+    | { take: MotionReference; gaps: { start: number; end: number }[] }
+    | undefined
+  const transfer = el('transfer-result')
+  const gripChoice = el('reference-grip') as HTMLSelectElement
+  const range = (g: { start: number; end: number }) =>
+    g.start + '–' + (g.end - 1)
+  function resetReference() {
+    pending = applied = undefined
+    el('reference-panel').hidden = el('reference-tools').hidden = true
+  }
+  function showReference(data: unknown) {
+    const draft = analyzeReference(data)
+    pending = draft
+    const { occlusions, missingHandle, candidates, frames, source } =
+      draft.review
+    const ranges = (items: typeof candidates) =>
+      items.map(range).join(', ') || 'none'
+    el('reference-review').textContent =
+      source.label +
+      ' · ' +
+      frames +
+      ' frames. Wrist gaps · ' +
+      ranges(occlusions) +
+      (draft.take.prop
+        ? '. Handle gaps · ' +
+          ranges(missingHandle) +
+          '. Suggested grips · ' +
+          ranges(candidates)
+        : '')
+    input('reference-smooth').value = '2'
+    gripChoice.replaceChildren(
+      new Option('No grip', ''),
+      ...candidates.map((g, i) => new Option(range(g), String(i))),
+      new Option('Manual', 'manual'),
+    )
+    el('reference-grip-row').hidden = !draft.take.prop
+    el('reference-range').hidden = true
+    el('reference-panel').hidden = false
+    transfer.textContent =
+      'Review the landmarks before replacing the current action.'
+  }
+  gripChoice.onchange = () => {
+    if (!pending) return
+    el('reference-range').hidden = !gripChoice.value
+    const grip = pending.review.candidates[Number(gripChoice.value)]
+    input('reference-first').value = String(grip?.start ?? 0)
+    input('reference-last').value = String(
+      (grip?.end ?? pending.review.frames) - 1,
+    )
+  }
+  function loadAction(next: unknown) {
+    const loaded = actionSchema.parse(next)
+    resetReference()
+    bakedMotion = undefined
+    check = undefined
+    action = loaded
+    history.length = 0
+    el('reach-tools').hidden = false
+    input('reach-time').max = input('reach-frame').max = String(last())
+    input('reach-interval').value = '0'
+    seek(host.time() * loaded.fps)
+    refresh()
+  }
+  el('reference-apply').onclick = () => {
+    const project = host.project()
+    if (!project || !profile || !pending) return
+    try {
+      const { take, review } = pending
+      const grip = gripChoice.value
+        ? {
+            start: input('reference-first').valueAsNumber,
+            end: input('reference-last').valueAsNumber + 1,
+          }
+        : undefined
+      const result = importReference(project, profile, take, {
+        smoothing: input('reference-smooth').valueAsNumber,
+        grip,
+      })
+      loadAction(result.action)
+      const gaps = [...review.occlusions, ...review.missingHandle].sort(
+        (a, b) => a.start - b.start,
+      )
+      applied = { take, gaps }
+      el('reference-tools').hidden = false
+      el('reference-gap').hidden = !gaps.length
+      transfer.textContent =
+        take.id +
+        ' · ' +
+        review.frames +
+        ' frames · ' +
+        (grip ? 'Grip ' + range(grip) : 'No grip') +
+        (gaps.length ? ' · Review source gaps' : '')
+      seek(gaps[0]?.start ?? 0)
+    } catch (e) {
+      transfer.textContent = e instanceof Error ? e.message : String(e)
+    }
+  }
+  el('reference-gap').onclick = () => {
+    const gaps = applied?.gaps
+    if (gaps?.length)
+      seek((gaps.find((g) => g.start > frame) ?? gaps[0]!).start)
+  }
+  el('reference-save').onclick = () => {
+    const project = host.project()
+    if (!action || !applied || !project || !profile) return
+    try {
+      if (!check?.report.canBake)
+        throw Error('Resolve the reach errors before saving a recipe.')
+      const recipe = learnAction(action, profile, applied.take)
+      retargetAction(project, profile, recipe)
+      host.save('reference.recipe.json', recipe)
+    } catch (e) {
+      message(e)
+    }
+  }
   function clear() {
+    resetReference()
     profile = undefined
     el('transfer-result').textContent = ''
     if (action) host.preview()
@@ -336,8 +467,12 @@ export function createReachEditor(host: EditorHost) {
     el('reach-save-baked').hidden = true
     report.textContent = ''
   }
-  const transfer = el('transfer-result')
-  for (const name of ['reach-input', 'character-input', 'recipe-input']) {
+  for (const name of [
+    'reach-input',
+    'character-input',
+    'recipe-input',
+    'reference-input',
+  ]) {
     input(name).onchange = async () => {
       const file = input(name).files?.[0]
       input(name).value = ''
@@ -350,16 +485,15 @@ export function createReachEditor(host: EditorHost) {
         if (!project) throw Error('Open a project before loading an action.')
         let next: unknown = data
         if (name !== 'reach-input') {
-          const { characterSchema, retargetAction } =
-            await import('../src/characters/actions')
-          if (token !== loadToken || project !== host.project()) return
           if (name === 'character-input') {
             const parsed = characterSchema.parse(data)
+            resetReference()
             profile = parsed
             transfer.textContent = 'Profile · ' + parsed.id
             return
           }
           if (!profile) throw Error('Load a character profile first.')
+          if (name === 'reference-input') return showReference(data)
           const result = retargetAction(project, profile, data)
           next = result.action
           transfer.textContent =
@@ -370,19 +504,13 @@ export function createReachEditor(host: EditorHost) {
             result.report.frames +
             ' frames'
         } else transfer.textContent = ''
-        const loaded = actionSchema.parse(next)
-        bakedMotion = undefined
-        check = undefined
-        action = loaded
-        history.length = 0
-        el('reach-tools').hidden = false
-        input('reach-time').max = input('reach-frame').max = String(last())
-        input('reach-interval').value = '0'
-        seek(host.time() * loaded.fps)
-        refresh()
+        loadAction(next)
       } catch (e) {
         if (token !== loadToken) return
-        if (name === 'character-input') profile = undefined
+        if (name === 'reference-input') {
+          pending = undefined
+          el('reference-panel').hidden = true
+        }
         if (name === 'reach-input') message(e)
         else transfer.textContent = e instanceof Error ? e.message : String(e)
       }

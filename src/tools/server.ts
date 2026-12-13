@@ -1,3 +1,8 @@
+import {
+  importReference,
+  referenceSchema,
+  referenceOptions,
+} from '../characters/reference'
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod'
@@ -126,6 +131,28 @@ export function projectServer(store: ProjectStore) {
       retargetAction(select(a.revision, a.asset), a.character, recipe)
       return text(recipe)
     },
+  )
+  server.registerTool(
+    'motion.reference',
+    {
+      description:
+        'Map authorized 2D landmarks to editable arm targets. Review gaps and candidate grips. Only settings.grip attaches a prop. Read only.',
+      inputSchema: {
+        ...selection,
+        character: characterSchema,
+        reference: referenceSchema,
+        settings: referenceOptions.optional(),
+      },
+    },
+    async (a) =>
+      text(
+        importReference(
+          select(a.revision, a.asset),
+          a.character,
+          a.reference,
+          a.settings,
+        ),
+      ),
   )
   server.registerTool(
     'motion.retarget',

@@ -1,0 +1,287 @@
+{
+  "version": 1,
+  "id": "hello",
+  "source": {
+    "label": "Original wave sketch",
+    "method": "manual"
+  },
+  "facing": "right",
+  "limb": "arm.right",
+  "hand": "grasp",
+  "fps": 24,
+  "armSpan": 100,
+  "samples": [
+    {
+      "time": 0.0,
+      "shoulder": {
+        "point": [
+          100,
+          100
+        ],
+        "confidence": 1
+      },
+      "wrist": {
+        "point": [
+          147,
+          119
+        ],
+        "confidence": 1
+      }
+    },
+    {
+      "time": 0.15,
+      "shoulder": {
+        "point": [
+          100,
+          100
+        ],
+        "confidence": 1
+      },
+      "wrist": {
+        "point": [
+          143,
+          123
+        ],
+        "confidence": 0.2
+      }
+    },
+    {
+      "time": 0.3333333,
+      "shoulder": {
+        "point": [
+          100,
+          100
+        ],
+        "confidence": 1
+      },
+      "wrist": {
+        "point": [
+          152,
+          99
+        ],
+        "confidence": 1
+      }
+    },
+    {
+      "time": 0.5,
+      "shoulder": {
+        "point": [
+          100,
+          100
+        ],
+        "confidence": 1
+      },
+      "wrist": {
+        "point": [
+          157,
+          75
+        ],
+        "confidence": 1
+      }
+    },
+    {
+      "time": 0.6666667,
+      "shoulder": {
+        "point": [
+          100,
+          100
+        ],
+        "confidence": 1
+      },
+      "wrist": {
+        "point": [
+          158,
+          61
+        ],
+        "confidence": 1
+      }
+    },
+    {
+      "time": 0.8333333,
+      "shoulder": {
+        "point": [
+          100,
+          100
+        ],
+        "confidence": 1
+      },
+      "wrist": {
+        "point": [
+          171,
+          64
+        ],
+        "confidence": 1
+      }
+    },
+    {
+      "time": 1.0,
+      "shoulder": {
+        "point": [
+          100,
+          100
+        ],
+        "confidence": 1
+      },
+      "wrist": {
+        "point": [
+          179,
+          67
+        ],
+        "confidence": 1
+      }
+    },
+    {
+      "time": 1.1666667,
+      "shoulder": {
+        "point": [
+          100,
+          100
+        ],
+        "confidence": 1
+      },
+      "wrist": {
+        "point": [
+          171,
+          64
+        ],
+        "confidence": 1
+      }
+    },
+    {
+      "time": 1.3333333,
+      "shoulder": {
+        "point": [
+          100,
+          100
+        ],
+        "confidence": 1
+      },
+      "wrist": {
+        "point": [
+          158,
+          61
+        ],
+        "confidence": 1
+      }
+    },
+    {
+      "time": 1.5,
+      "shoulder": {
+        "point": [
+          100,
+          100
+        ],
+        "confidence": 1
+      },
+      "wrist": {
+        "point": [
+          171,
+          64
+        ],
+        "confidence": 1
+      }
+    },
+    {
+      "time": 1.6666667,
+      "shoulder": {
+        "point": [
+          100,
+          100
+        ],
+        "confidence": 1
+      },
+      "wrist": {
+        "point": [
+          179,
+          67
+        ],
+        "confidence": 1
+      }
+    },
+    {
+      "time": 1.8333333,
+      "shoulder": {
+        "point": [
+          100,
+          100
+        ],
+        "confidence": 1
+      },
+      "wrist": {
+        "point": [
+          171,
+          64
+        ],
+        "confidence": 1
+      }
+    },
+    {
+      "time": 2.0,
+      "shoulder": {
+        "point": [
+          100,
+          100
+        ],
+        "confidence": 1
+      },
+      "wrist": {
+        "point": [
+          158,
+          61
+        ],
+        "confidence": 1
+      }
+    },
+    {
+      "time": 2.1666667,
+      "shoulder": {
+        "point": [
+          100,
+          100
+        ],
+        "confidence": 1
+      },
+      "wrist": {
+        "point": [
+          154,
+          80
+        ],
+        "confidence": 1
+      }
+    },
+    {
+      "time": 2.3333333,
+      "shoulder": {
+        "point": [
+          100,
+          100
+        ],
+        "confidence": 1
+      },
+      "wrist": {
+        "point": [
+          151,
+          104
+        ],
+        "confidence": 1
+      }
+    },
+    {
+      "time": 2.5,
+      "shoulder": {
+        "point": [
+          100,
+          100
+        ],
+        "confidence": 1
+      },
+      "wrist": {
+        "point": [
+          147,
+          119
+        ],
+        "confidence": 1
+      }
+    }
+  ]
+}

@@ -58,6 +58,7 @@ export const recipeSchema = z
         start: frame,
         end: frame,
         rotateWithWrist: z.boolean().optional(),
+        blendFrames: num.positive().max(120).optional(),
       })
       .strict()
       .optional(),
@@ -78,6 +79,25 @@ function requireRole<T>(map: Record<string, T>, key: string, kind: string): T {
   return map[key]!
 }
 const facing = (c: Character) => (c.facing === 'left' ? -1 : 1)
+// Dense samples have no long interpolation segment to absorb a change
+// in handle position. Use the same moving origin on export and import.
+export function gripWeight(
+  frame: number,
+  start: number,
+  end: number,
+  blendFrames: number,
+) {
+  const distance = Math.max(start - frame, frame - end + 1, 0)
+  return (1 + Math.cos(Math.PI * Math.min(1, distance / blendFrames))) / 2
+}
+
+function blendedOrigin(root: Point, handle: Point, weight: number): Point {
+  return [
+    root[0] + (handle[0] - root[0]) * weight,
+    root[1] + (handle[1] - root[1]) * weight,
+  ]
+}
+
 export function learnAction(
   source: unknown,
   profile: unknown,
@@ -112,13 +132,25 @@ export function learnAction(
     )
       throw Error('Source grip does not match the prop')
   }
+  const blendFrames =
+    g && a.keys.every((k, i) => k.frame === i) ? a.fps / 4 : undefined
   const keys = a.keys.map((k, i) => {
     // Include both interpolation endpoints at pickup and release.
     const atHandle =
       g &&
-      (a.keys[i + 1]?.frame ?? k.frame) >= g.start &&
-      (a.keys[i - 1]?.frame ?? k.frame) < g.end
-    const origin = atHandle ? g!.handle : a.chain.root
+      (blendFrames
+        ? k.frame >= g.start && k.frame < g.end
+        : (a.keys[i + 1]?.frame ?? k.frame) >= g.start &&
+          (a.keys[i - 1]?.frame ?? k.frame) < g.end)
+    const origin = atHandle
+      ? g!.handle
+      : g && blendFrames
+        ? blendedOrigin(
+            a.chain.root,
+            g.handle,
+            gripWeight(k.frame, g.start, g.end, blendFrames),
+          )
+        : a.chain.root
     return {
       frame: k.frame,
       origin: atHandle ? 'handle' : 'root',
@@ -145,13 +177,14 @@ export function learnAction(
             start: g.start,
             end: g.end,
             rotateWithWrist: g.rotateWithWrist,
+            ...(blendFrames ? { blendFrames } : {}),
           },
         }
       : {}),
   })
 }
 
-export function retargetAction(
+export function mapAction(
   project: StudioProject,
   profile: unknown,
   input: unknown,
@@ -191,7 +224,17 @@ export function retargetAction(
     fps: recipe.fps,
     tolerance: recipe.tolerance,
     keys: recipe.keys.map((k) => {
-      const center = k.origin === 'handle' ? prop?.handle : limb.chain.root
+      const grip = recipe.grip
+      const center =
+        k.origin === 'handle'
+          ? prop?.handle
+          : prop && grip?.blendFrames
+            ? blendedOrigin(
+                limb.chain.root,
+                prop.handle,
+                gripWeight(k.frame, grip.start, grip.end, grip.blendFrames),
+              )
+            : limb.chain.root
       if (!center) throw Error('A handle key requires a prop')
       const point: Point = [
         center[0] + facing(c) * k.offset[0] * scale,
@@ -210,6 +253,20 @@ export function retargetAction(
         }
       : {}),
   })
+  return { action, recipe, character: c, hand }
+}
+
+export function retargetAction(
+  project: StudioProject,
+  profile: unknown,
+  input: unknown,
+) {
+  const {
+    action,
+    recipe,
+    character: c,
+    hand,
+  } = mapAction(project, profile, input)
   const result = bakeReach(project, action)
   const tracks = result.project.motion.tracks
     .slice(project.motion.tracks.length)

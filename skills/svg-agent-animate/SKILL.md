@@ -13,6 +13,8 @@ For a two-bone reach, keep the editable action and rest project together. See `d
 
 For moving SVG parents, planted feet and rotating props, read `docs/CONTACTS.md` in the checkout. Run `animate.sh rest.project.json - <new-output-directory> --action action.json`. Check `reach-report.json` for solver failures and `report.json` for rendered `contactChecks`. Preserve the unbaked project and the action with the output. Verify that the declared landmarks coincide with the artwork.
 
+For authorized 2D arm landmarks, see `docs/REFERENCE.md`. Call `motion.reference` without a grip first. Review the missing marks and contact suggestions. Apply a verified interval, correct the targets and run the reach and rendered contact checks before delivery. Keep the source landmarks, settings and corrected action together.
+
 To transfer a reach, use the source and destination rest projects with `motion.learn` and `motion.retarget`. See `docs/REPERTOIRE.md` for character roles and recipe examples. Check the destination hand, profile landmarks and rendered handle contact before approving timing.
 
 For an offline SVG mascot, see `docs/VARIANTS.md`. Check both clip endpoints, cancel during the gesture and verify the reduced-motion still. Inspect `report.json` for rejected cards before sharing the output.
