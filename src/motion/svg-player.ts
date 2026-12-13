@@ -1,3 +1,4 @@
+import { bindPaths } from './path-player'
 import { controlMotion } from './player'
 import { compileMotion } from './core'
 import type {
@@ -35,11 +36,13 @@ export function svgRenderer(
       el,
     ]),
   )
+  const curves = asset.pathRig ? bindPaths(asset.pathRig, byId, diagnostics) : undefined
   const base = new Map<SVGGraphicsElement, DOMMatrix>(),
     parentScreen = new Map<SVGGraphicsElement, DOMMatrix>(),
     boxes = new Map<SVGGraphicsElement, DOMRect>(),
     opacity = new Map<SVGGraphicsElement, number>()
   const restore = () => {
+    curves?.restore()
     for (const [el, attrs] of saved)
       for (const [key, value] of Object.entries(attrs)) {
         if (value === null) el.removeAttribute(key)
@@ -125,7 +128,7 @@ export function svgRenderer(
     render(samples) {
       restore()
       const groups = new Map<string, Sample[]>()
-      for (const s of samples) {
+      for (const s of curves?.render(samples) ?? samples) {
         const g = groups.get(s.target) ?? []
         g.push(s)
         groups.set(s.target, g)
@@ -183,6 +186,8 @@ export function svgRenderer(
               visible === undefined ? rest : visible >= 0.5 ? rest > 0 ? rest : 1 : 0
             el.style.opacity = String(base * (factor ?? 1))
           }
+          // An opacity cue must not replace a bone attachment's posed matrix.
+          if (curves && group.every(s => s.property === 'visible' || s.property === 'opacity')) continue
           // An attached prop can opt into document units so resizing the
           // standalone player keeps its position relative to the hand.
           if (el.getAttribute('data-motion-units') === 'document') {

@@ -22,6 +22,8 @@ function mount(
   model: ReturnType<typeof compilePathRig>,
   options: PathOptions,
 ): PoseRenderer {
+  if (model.rig.attachments?.length)
+    throw Error('Supply the source SVG for attached artwork')
   const { width, height, paths } = model.rig
   const ns = 'http://www.w3.org/2000/svg'
   const svg = document.createElementNS(ns, 'svg')
@@ -83,4 +85,81 @@ export function createPathMotion(
     compiled.motion,
     options,
   )
+}
+
+// Embedded rigs retain the original SVG hierarchy and paint. Only d and the
+// attached bone groups change. Sibling curves share one local coordinate frame.
+export function bindPaths(
+  input: unknown,
+  elements: Map<string, SVGGraphicsElement>,
+  diagnostics: PoseRenderer['diagnostics'],
+) {
+  const model = compilePathRig(input)
+  const bones = new Set(model.rig.bones.map((b) => b.id))
+  for (const id of bones)
+    if (elements.has(id)) throw Error('Bone shadows artwork ' + id)
+  const requireNode = (id: string, tag: string) => {
+    const node = elements.get(id)
+    if (
+      !node ||
+      node.localName !== tag ||
+      node.hasAttribute('transform') ||
+      node.style.transform
+    )
+      throw Error('Missing or transformed ' + tag + ' ' + id)
+    return node
+  }
+  const paths = model.rig.paths.map((p) => requireNode(p.id, 'path'))
+  const groups = (model.rig.attachments ?? []).map((a) =>
+    requireNode(a.id, 'g'),
+  )
+  const controlled = new Set(
+    [...model.rig.paths, ...(model.rig.attachments ?? [])].map((e) => e.id),
+  )
+  for (const group of groups)
+    if ([...paths, ...groups].some((el) => el !== group && group.contains(el)))
+      throw Error('Nested path attachment ' + group.id)
+  for (const { a, b, id } of model.rig.seams ?? []) {
+    if (
+      elements.get(a.path)!.parentElement !==
+      elements.get(b.path)!.parentElement
+    )
+      throw Error('Different seam frames ' + id)
+  }
+  const rest = model.sample([])
+  const show = (pose: typeof rest) => {
+    pose.paths.forEach((path, i) => paths[i]!.setAttribute('d', path.d))
+    pose.attachments.forEach(({ matrix }, i) =>
+      groups[i]!.setAttribute('transform', 'matrix(' + matrix.join(' ') + ')'),
+    )
+  }
+  return {
+    restore() {
+      rest.paths.forEach((path, i) => paths[i]!.setAttribute('d', path.d))
+      groups.forEach((el) => el.removeAttribute('transform'))
+    },
+    render(samples: Parameters<PoseRenderer['render']>[0]) {
+      const pose = model.sample(samples.filter((s) => bones.has(s.target)))
+      for (const issue of pose.diagnostics) {
+        if (
+          !diagnostics.some(
+            (d) => d.code === issue.code && d.target === issue.target,
+          )
+        )
+          diagnostics.push({
+            ...issue,
+            message: issue.target + ': ' + issue.message,
+          })
+      }
+      show(pose.diagnostics.length ? rest : pose)
+      return samples.filter((s) => {
+        if (
+          controlled.has(s.target) &&
+          !['opacity', 'visible'].includes(s.property)
+        )
+          throw Error('Animate the common parent of ' + s.target)
+        return !bones.has(s.target)
+      })
+    },
+  }
 }

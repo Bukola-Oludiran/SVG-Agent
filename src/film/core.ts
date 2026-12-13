@@ -23,7 +23,7 @@ export const totalFrames = (film: FilmProject) => film.shots.reduce((n, s) => n 
 export function targetIds(project: StudioProject): Set<string> {
     if (project.asset.kind === 'mesh')
         return new Set([...project.asset.parts.flatMap(p => [p.id, ...p.bones.map(b => b.id)]), ...(project.asset.groups ?? []).map(g => g.id)]);
-    return new Set([...project.asset.source.matchAll(/\sid\s*=\s*["']([^"']+)["']/g)].map(m => m[1]!));
+    return new Set([...(project.asset.pathRig?.bones.map(b => b.id) ?? []), ...[...project.asset.source.matchAll(/\sid\s*=\s*["']([^"']+)["']/g)].map(m => m[1]!)]);
 }
 export function parseFilm(input: unknown): FilmProject {
     const data = schema.parse(input);
@@ -70,7 +70,7 @@ export function parseFilm(input: unknown): FilmProject {
             throw Error('Camera keys must increase within shot'); });
         const last = new Map<string, number>();
         for (const c of s.visibility) {
-            if (!targets.has(c.target))
+            if (!targets.has(c.target) || (p.asset.kind === 'svg' && p.asset.pathRig?.bones.some(b => b.id === c.target)))
                 throw Error(`Unknown visibility target: ${c.target}`);
             if (c.frame >= s.durationFrames || c.frame <= (last.get(c.target) ?? -1))
                 throw Error('Visibility cues must increase within each target');

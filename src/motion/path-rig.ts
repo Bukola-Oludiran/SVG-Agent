@@ -23,7 +23,8 @@ const knot = z
   .strict()
 const color = z.string().regex(/^#[0-9a-f]{6}$/i)
 const index = z.number().int().nonnegative()
-const schema = z
+const edge = z.object({ path: name, edge: index }).strict()
+export const pathRigSchema = z
   .object({
     version: z.literal(1),
     width: scalar.positive(),
@@ -41,6 +42,14 @@ const schema = z
       )
       .min(1)
       .max(16),
+    seams: z
+      .array(z.object({ id: name, a: edge, b: edge }).strict())
+      .max(32)
+      .optional(),
+    attachments: z
+      .array(z.object({ id: name, bone: name }).strict())
+      .max(64)
+      .optional(),
     paths: z
       .array(
         z
@@ -62,7 +71,7 @@ const schema = z
       .max(16),
   })
   .strict()
-export type PathRig = z.infer<typeof schema>
+export type PathRig = z.infer<typeof pathRigSchema>
 type Knot = z.infer<typeof knot>
 type Point = z.infer<typeof point>
 export type Vertex = { p: Vec2; i: Vec2; o: Vec2 }
@@ -222,7 +231,7 @@ function checkGeometry(
 }
 
 export function compilePathRig(input: unknown) {
-  const rig = schema.parse(input)
+  const rig = pathRigSchema.parse(input)
   const ids = new Set<string>()
   for (const item of [...rig.bones, ...rig.paths]) {
     if (ids.has(item.id)) throw Error('Duplicate target ' + item.id)
@@ -275,6 +284,12 @@ export function compilePathRig(input: unknown) {
       throw Error('Invalid rest path ' + path.id + ' ' + problems[0]!.code)
     return { path, rest, areas }
   })
+  const joined = prepareSeams(rig)
+  for (const { id, bone } of rig.attachments ?? []) {
+    if (ids.has(id) || !boneIds.has(bone))
+      throw Error('Invalid path attachment ' + id)
+    ids.add(id)
+  }
   function sample(samples: Sample[]) {
     const angles: Record<string, number> = Object.create(null)
     for (const s of samples) {
@@ -298,7 +313,7 @@ export function compilePathRig(input: unknown) {
       return { x: px, y: py }
     }
     const diagnostics: Diagnostic[] = []
-    const paths = prepared.map(({ path, rest, areas }) => {
+    const paths = prepared.map(({ path }) => {
       const deform = (n: Knot, index: number, nodes: Knot[]) => {
         const p = transform(n.p, n.weights)
         let i = transform(n.i, n.inWeights ?? n.weights),
@@ -324,10 +339,48 @@ export function compilePathRig(input: unknown) {
         return { p, i, o }
       }
       const contours = path.contours.map((nodes) => nodes.map(deform))
-      diagnostics.push(...checkGeometry(path, rest, contours, areas))
-      return { id: path.id, contours, d: pathData(contours, path.closed) }
+      return { id: path.id, contours, d: '' }
     })
-    return { paths, diagnostics }
+    const seams = joined.map(({ id, a, b }) => {
+      const [u, v] = edgeVertices(paths[a.path]!.contours[0]!, a.edge)
+      const [q, p] = edgeVertices(paths[b.path]!.contours[0]!, b.edge)
+      // Reversed cubic control hull. Its maximum error also bounds all points
+      // on the edge by the convex-hull property of Bernstein polynomials.
+      const gap = Math.max(
+        dist(u.p, p.p),
+        dist(v.p, q.p),
+        dist(u.o, p.i),
+        dist(v.i, q.o),
+      )
+      const tangent = Math.max(
+        joinTangent(u, p, diagnostics, id),
+        joinTangent(q, v, diagnostics, id),
+      )
+      if (gap > eps)
+        diagnostics.push({
+          target: id,
+          code: 'open-seam',
+          message: 'Shared curve separated',
+        })
+      return { id, gap, tangent }
+    })
+    const widths: number[] = []
+    prepared.forEach(({ path, rest, areas }, i) => {
+      const pose = paths[i]!
+      diagnostics.push(...checkGeometry(path, rest, pose.contours, areas))
+      for (const [a, b] of path.sections) {
+        widths.push(
+          dist(pose.contours[0]![a]!.p, pose.contours[0]![b]!.p) /
+            dist(rest[0]![a]!.p, rest[0]![b]!.p),
+        )
+      }
+      pose.d = pathData(pose.contours, path.closed)
+    })
+    const attachments = (rig.attachments ?? []).map(({ id, bone }) => ({
+      id,
+      matrix: matrices[rig.bones.findIndex((b) => b.id === bone)]!,
+    }))
+    return { paths, diagnostics, seams, widths, attachments }
   }
   return { rig: structuredClone(rig), sample }
 }
@@ -346,4 +399,122 @@ export function compilePathMotion(input: unknown, spec: unknown) {
   )
     throw Error('Path motion requires angle tracks on known bones')
   return { model, motion }
+}
+
+type Edge = z.infer<typeof edge>
+function edgeVertices<T>(nodes: T[], index: number): [T, T] {
+  if (!nodes[index]) throw Error('Missing shared edge ' + index)
+  return [nodes[index]!, nodes[(index + 1) % nodes.length]!]
+}
+function seamNodes(rig: PathRig, edge: Edge) {
+  const path = rig.paths.find((p) => p.id === edge.path)
+  if (!path?.closed) throw Error('Missing closed seam path ' + edge.path)
+  return edgeVertices(path.contours[0]!, edge.edge)
+}
+function prepareSeams(rig: PathRig) {
+  const used = new Set<string>()
+  const labels = new Set<string>()
+  return (rig.seams ?? []).map(({ id, a, b }) => {
+    if (labels.has(id) || a.path === b.path) throw Error('Invalid seam ' + id)
+    labels.add(id)
+    const bind = (edge: Edge) => {
+      const path = rig.paths.findIndex((p) => p.id === edge.path)
+      const nodes = seamNodes(rig, edge)
+      for (const n of nodes) {
+        const key = edge.path + ':' + rig.paths[path]!.contours[0]!.indexOf(n)
+        if (used.has(key) || n.smooth)
+          throw Error('Conflicting seam control ' + key)
+        used.add(key)
+      }
+      return { path, edge: edge.edge, nodes }
+    }
+    const left = bind(a),
+      right = bind(b)
+    const [u, v] = left.nodes,
+      [q, p] = right.nodes
+    for (const [start, end] of [
+      [u, p],
+      [q, v],
+    ] as const) {
+      const same = (x: number[], y: number[]) =>
+        x.length === y.length && x.every((n, i) => n === y[i])
+      if (
+        !same(start.p, end.p) ||
+        !same(start.o, end.i) ||
+        !same(start.weights, end.weights) ||
+        !same(start.outWeights ?? start.weights, end.inWeights ?? end.weights)
+      )
+        throw Error(
+          'Unequal rest curve or weights at ' +
+            id +
+            ' (' +
+            a.path +
+            ', ' +
+            b.path +
+            ')',
+        )
+      const incoming = normalize(sub(vec(start.p), vec(start.i))),
+        outgoing = normalize(sub(vec(end.o), vec(end.p)))
+      if (dot(incoming, outgoing) < 1 - 1e-6)
+        throw Error('Discontinuous outline at ' + id)
+    }
+    return { id, a: left, b: right }
+  })
+}
+
+function joinTangent(
+  start: Vertex,
+  end: Vertex,
+  diagnostics: Diagnostic[],
+  id: string,
+) {
+  const incoming = sub(start.p, start.i),
+    outgoing = sub(end.o, end.p)
+  const direction = normalize(add(normalize(incoming), normalize(outgoing)))
+  if (Math.min(len(incoming), len(outgoing), len(direction)) < eps) {
+    diagnostics.push({
+      code: 'foldover',
+      target: id,
+      message: 'Seam tangent collapsed',
+    })
+    return 180
+  }
+  start.i = sub(start.p, scale(direction, len(incoming)))
+  end.o = add(end.p, scale(direction, len(outgoing)))
+  return (
+    (Math.acos(
+      Math.max(
+        -1,
+        Math.min(
+          1,
+          dot(normalize(sub(start.p, start.i)), normalize(sub(end.o, end.p))),
+        ),
+      ),
+    ) *
+      180) /
+    Math.PI
+  )
+}
+
+export function seamControls(rig: PathRig, id: string) {
+  const seam = rig.seams?.find((s) => s.id === id)
+  if (!seam) throw Error('Unknown seam ' + id)
+  const [u, v] = seamNodes(rig, seam.a)
+  return { first: [...u.o] as Point, second: [...v.i] as Point }
+}
+
+export function editSeam(
+  input: PathRig,
+  id: string,
+  first: Point,
+  second: Point,
+) {
+  const rig = structuredClone(input)
+  const seam = rig.seams?.find((s) => s.id === id)
+  if (!seam) throw Error('Unknown seam ' + id)
+  const [u, v] = seamNodes(rig, seam.a),
+    [q, p] = seamNodes(rig, seam.b)
+  u.o = p.i = first
+  v.i = q.o = second
+  return compilePathRig(rig).rig
 }

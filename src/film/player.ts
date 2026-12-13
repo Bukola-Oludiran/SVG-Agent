@@ -99,9 +99,10 @@ export async function createFilm(container: HTMLElement, input: unknown, options
         const samples = preview ? [...preview.samples] : m.compiled.sample(state.motionTime);
         for (const [target, v] of Object.entries(state.visibility))
             samples.push({ target, property: 'opacity', value: v ? 1 : 0 });
+        // Deform curves and apply the sampled SVG group transforms at the same shot time.
         m.renderer.render(samples);
         for (const d of m.renderer.diagnostics)
-            if (!diagnostics.some(x => x.code === d.code && x.message === d.message))
+            if (!diagnostics.some(x => x.code === d.code && x.target === d.target && x.message === d.message))
                 diagnostics.push(d);
         const c = preview?.camera ?? state.camera;
         m.node.style.transform = `translate(${film.width / 2}px,${film.height / 2}px) scale(${c.scale}) translate(${-c.x}px,${-c.y}px)`;

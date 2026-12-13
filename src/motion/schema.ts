@@ -1,3 +1,5 @@
+import { compileMotion } from './core'
+import { compilePathRig, pathRigSchema } from './path-rig'
 import { z } from 'zod'
 import type { MotionSpec, StudioProject, MeshAsset } from './types'
 const n = z.number().finite()
@@ -331,6 +333,7 @@ export function parseProject(input: unknown): StudioProject {
             kind: z.literal('svg'),
             source: z.string(),
             anchors: z.record(pivotSchema).optional(),
+            pathRig: z.lazy(() => pathRigSchema).optional(),
           })
           .strict(),
         meshSchema,
@@ -341,5 +344,32 @@ export function parseProject(input: unknown): StudioProject {
     .parse(input) as StudioProject
   p.motion = parseMotion(p.motion)
   if (p.asset.kind === 'mesh') p.asset = validateMesh(p.asset)
+  if (p.asset.kind === 'svg' && p.asset.pathRig) {
+    const rig = compilePathRig(p.asset.pathRig).rig
+    const bones = new Set(rig.bones.map((b) => b.id))
+    const controlled = new Set(
+      [...rig.paths, ...(rig.attachments ?? [])].map((v) => v.id),
+    )
+    const ids = [
+      ...p.asset.source.matchAll(/\sid\s*=\s*["']([^"']+)["']/g),
+    ].map((m) => m[1]!)
+    for (const id of controlled)
+      if (ids.filter((n) => n === id).length !== 1)
+        throw Error('Expected unique path binding ' + id)
+    for (const id of bones)
+      if (ids.includes(id)) throw Error('Bone shadows artwork ' + id)
+    for (const preset of p.motion.presets)
+      if (bones.has(preset.target) || controlled.has(preset.target))
+        throw Error('Apply presets to the common parent of ' + preset.target)
+    for (const t of compileMotion(p.motion).tracks) {
+      if (bones.has(t.target) !== (t.property === 'angle'))
+        throw Error('Expected angle on a path bone: ' + t.target)
+      if (
+        controlled.has(t.target) &&
+        !['opacity', 'visible'].includes(t.property)
+      )
+        throw Error('Animate the common parent of ' + t.target)
+    }
+  }
   return p
 }

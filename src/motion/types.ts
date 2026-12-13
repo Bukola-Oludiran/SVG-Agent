@@ -151,6 +151,7 @@ export interface MeshAsset {
   }[]
 }
 export interface SvgAsset {
+  pathRig?: import('./path-rig').PathRig
   kind: 'svg'
   source: string
   anchors?: Record<string, Pivot>

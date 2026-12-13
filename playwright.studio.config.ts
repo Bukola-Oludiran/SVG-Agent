@@ -2,7 +2,7 @@ import { defineConfig, devices } from '@playwright/test'
 /** Exercise the shipped static build, including lazy renderer and compiler/font chunks. */
 export default defineConfig({
   testDir: './e2e',
-  testMatch: 'motion-studio.spec.ts',
+  testMatch: ['motion-studio.spec.ts', 'path-studio.spec.ts'],
   fullyParallel: false,
   use: { baseURL: 'http://localhost:5191', headless: true },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],

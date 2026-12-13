@@ -143,6 +143,9 @@ function ancestry(node: Element) {
 function boundIds(project: StudioProject) {
   const ids = new Set<string>()
   if (project.asset.kind !== 'svg') throw Error('Expected SVG')
+  for (const path of project.asset.pathRig?.paths ?? []) ids.add(path.id)
+  for (const attachment of project.asset.pathRig?.attachments ?? [])
+    ids.add(attachment.id)
   for (const [id, pivot] of Object.entries(project.asset.anchors ?? {})) {
     ids.add(id)
     if ('target' in pivot && pivot.target) ids.add(pivot.target)

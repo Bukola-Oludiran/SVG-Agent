@@ -1,8 +1,45 @@
-# Direct path deformation · Experimental
+# Bézier deformation in Motion Studio
 
-This prototype keeps a closed silhouette, a cutout and an open stripe as cubic SVG paths while the joint moves. It uses the motion clock and the existing bone transforms. It is opt-in and leaves Studio projects, Film v1 and the default players unchanged. Keep the mesh renderer for textured art.
+Use an SVG project with an optional `asset.pathRig` to animate weighted cubic curves alongside ordinary SVG groups. Existing rigid SVG and mesh projects keep their renderers. The standalone path player still requires `experimentalPaths`. Lottie remains experimental.
 
-## Run the comparison
+## Open the Studio study
+
+Run these commands at the repository root with npm dependencies and Chromium installed. Choose a new output directory.
+
+```sh
+node --import tsx scripts/path-study.mts path-study
+node --import tsx scripts/verify-path-study.mts path-study
+node --import tsx scripts/film-agent.mts render path-study/film.project.json path-film
+```
+
+1. Open `path-study/whale.project.json` in Motion Studio. For Film Studio, use `film.project.json`.
+2. Select **bend** under **Parts & bones**. Scrub to 5.90 seconds and then 8.90 seconds.
+3. Under **Shared Bézier edge**, change **First X** from 674 to 680. Select **Apply to both paths**. The diagram shows the rest curve. The stage shows the current pose.
+4. Select **Undo**. Check that the field returns to 674.
+5. Select **Redo**. Save and reopen the project. Check that both sides still share the edited curve.
+
+The study keeps the original catalog whale in `source.text`. The prepared SVG in `asset.source` replaces the overlapping tail and body with two paths that share one edge. It binds the flukes and jewel as rigid attachments. The two original rotation tracks drive bone angles. The other eight tracks still drive SVG groups. The arm and pennant also open directly from `examples/path-rig`. Load `bend.json` after a bare rig to add motion. The whale needs its generated project because the rig alone has no attachment artwork.
+
+## Binding rules
+
+- Match each rig path to one untransformed SVG path by ID. SVG paint, stroke widths and stacking order come from the prepared artwork. Use even-odd fill for cutouts.
+- A seam pairs two oppositely directed cubic edges on closed outer contours. Edge `k` goes from knot `k` to the next knot, wrapping at the end. Both paths must share a parent. The endpoints, handles and corresponding weights must match in reverse order. Do not reuse a seam knot or mark it smooth. The exterior handles must already share a tangent at rest.
+- Use one angle track per moving bone. Apply overall motion to a common parent. An attachment maps an untransformed SVG group ID to a bone in the same coordinate frame. Do not nest controlled paths or attachments inside an attachment.
+- Invalid poses show the rest curves. Check the named curve in the diagnostic. The offline path exporter refuses invalid poses. Use Film Studio to render projects with attached artwork.
+
+## Supported example ranges
+
+| Rig | Tested bone range | Frames at 24 fps | Observed local width relative to rest |
+| --- | --- | ---: | --- |
+| Arm | lower −38° to +38° | 72 | 94.55–100% |
+| Pennant with cutout | lower −38° to +38° | 72 | 94.55–100% |
+| Whale | bend −12° to +10°, fan −12° to +15° on the catalog timeline | 384 | 96.30–103.86% |
+
+The verifier samples each main bend at one-degree steps with other bones at rest. It also checks every timeline frame in both seek directions. The ranges apply to these rigs and weights. Recheck after editing. The whale measurement covers the authored combination of bend and fan angles.
+
+At 1× and 4× the verifier rasterizes the posed SVG path data on a transparent canvas. It checks the centers of cutouts and samples the shared edge at 601 positions with three horizontal offsets. It excludes decoration and background. Normalized alpha coverage must differ by less than 1% between scales. This is an area check, not pixel equality. A separate control-point bound checks the entire shared cubic against 0.5 document pixels. The report in `results.json` includes maximum tangent error in degrees, width ratios and the expected failures at 145°. Review the full film and the isolated curves at frames 65, 142 and 214. The stills use the frame number and scale in their filenames.
+
+## Standalone arm comparison
 
 Use a checkout with npm dependencies and Playwright Chromium installed. Run from the project root. Choose a fresh directory.
 

@@ -1,3 +1,5 @@
+import { compilePathRig, editSeam, seamControls } from '../src/motion/path-rig'
+import { pathRestSvg } from '../src/motion/path-export'
 import {createReachEditor} from './reach-editor'
 import { createMotion } from '../src/motion/player'
 import {
@@ -108,6 +110,12 @@ function stop() {
 function updateTime(t: number) {
   reach.update(t)
   time = t
+  if (
+    project?.asset.kind === 'svg' &&
+    project.asset.pathRig &&
+    player?.diagnostics.length
+  )
+    status(player.diagnostics.map((d) => d.message).join(' · '))
   input('scrub').value = String(t)
   $('time').textContent = `${t.toFixed(2)}s`
   if (playing && project && t >= project.motion.previewDuration) {
@@ -193,10 +201,80 @@ async function rebuild() {
     reach.refresh()
   }
 }
+const handleFields = ['curve-x1', 'curve-y1', 'curve-x2', 'curve-y2']
+function drawCurve(reset: boolean) {
+  const rig = project?.asset.kind === 'svg' ? project.asset.pathRig : undefined
+  const seam = rig?.seams?.find((s) => s.id === select('curve-seam').value)
+  if (!rig || !seam) return
+  const handles = seamControls(rig, seam.id)
+  if (reset)
+    [...handles.first, ...handles.second].forEach(
+      (n, i) => (input(handleFields[i]!).value = String(n)),
+    )
+  const nodes = rig.paths.find((p) => p.id === seam.a.path)!.contours[0]!
+  const start = nodes[seam.a.edge]!.p,
+    end = nodes[(seam.a.edge + 1) % nodes.length]!.p
+  const [x, y, u, v] = handleFields.map(number) as [
+    number,
+    number,
+    number,
+    number,
+  ]
+  const view = $('curve-view')
+  const left = Math.min(start[0], end[0], x, u),
+    top = Math.min(start[1], end[1], y, v)
+  const w = Math.max(start[0], end[0], x, u) - left,
+    h = Math.max(start[1], end[1], y, v) - top
+  const pad = Math.max(w, h, 1) * 0.12
+  view.setAttribute(
+    'viewBox',
+    [left - pad, top - pad, w + 2 * pad, h + 2 * pad].join(' '),
+  )
+  const paths = view.querySelectorAll('path')
+  paths[0]!.setAttribute('d', `M${start}L${x} ${y} M${end}L${u} ${v}`)
+  paths[1]!.setAttribute('d', `M${start}C${x} ${y} ${u} ${v} ${end}`)
+  view.querySelectorAll('circle').forEach((dot, i) => {
+    dot.setAttribute('cx', String(i ? u : x))
+    dot.setAttribute('cy', String(i ? v : y))
+    dot.setAttribute('r', String(pad * 0.3))
+  })
+  $('curve-note').textContent =
+    seam.a.path + ' ↔ ' + seam.b.path + ' · rest coordinates'
+}
+listen('curve-seam', 'change', () => drawCurve(true))
+for (const field of handleFields) listen(field, 'input', () => drawCurve(false))
+listen('curve-update', 'click', () =>
+  edit(() => {
+    const asset = project!.asset
+    if (asset.kind !== 'svg' || !asset.pathRig) throw Error('Open a path rig')
+    if (handleFields.some((id) => !input(id).value))
+      throw Error('Enter four control coordinates')
+    asset.pathRig = editSeam(
+      asset.pathRig,
+      select('curve-seam').value,
+      [number('curve-x1'), number('curve-y1')],
+      [number('curve-x2'), number('curve-y2')],
+    )
+    const doc = new DOMParser().parseFromString(asset.source, 'image/svg+xml')
+    for (const path of compilePathRig(asset.pathRig).sample([]).paths)
+      doc.getElementById(path.id)!.setAttribute('d', path.d)
+    asset.source = new XMLSerializer().serializeToString(doc.documentElement)
+  }),
+)
+
 function refresh() {
   if (!project) return
   input('duration').value = String(project.motion.previewDuration)
   input('scrub').max = String(project.motion.previewDuration)
+  const rig = project.asset.kind === 'svg' ? project.asset.pathRig : undefined
+  $('curve-panel').hidden = !rig?.seams?.length
+  if (rig?.seams?.length) {
+    const control = select('curve-seam'),
+      old = control.value
+    control.replaceChildren(...rig.seams.map((s) => option(s.id)))
+    if (rig.seams.some((s) => s.id === old)) control.value = old
+    drawCurve(true)
+  }
   const tree = $('tree')
   tree.replaceChildren()
   const row = (id: string, bone = false) => {
@@ -218,8 +296,10 @@ function refresh() {
       bone ? boneId === id : selected === id && !boneId,
     )
     button.onclick = () => {
-      if (bone) boneId = id
-      else {
+      if (bone) {
+        boneId = id
+        select('property').value = 'angle'
+      } else {
         selected = id
         boneId = ''
       }
@@ -229,6 +309,7 @@ function refresh() {
     div.append(button)
     tree.append(div)
   }
+  for (const bone of rig?.bones ?? []) row(bone.id, true)
   if (project.asset.kind === 'svg')
     for (const el of Array.from(
       $('stage').querySelectorAll<SVGGraphicsElement>('[id]'),
@@ -366,7 +447,10 @@ function timeline() {
               )
             : undefined
         selected = meshPart?.id ?? track.target
-        boneId = meshPart ? track.target : ''
+        const curveBone =
+          project!.asset.kind === 'svg' &&
+          project!.asset.pathRig?.bones.some((b) => b.id === track.target)
+        boneId = meshPart || curveBone ? track.target : ''
         const rect = body.getBoundingClientRect()
         const end = (up: PointerEvent) => {
           window.removeEventListener('pointerup', end)
@@ -714,7 +798,16 @@ async function openFile(file: File) {
   if (file.name.endsWith('.json')) {
     const json: unknown = JSON.parse(text)
     if ((json as { asset?: unknown }).asset) next = parseProject(json)
-    else if ((json as { parts?: unknown }).parts)
+    else if ((json as { paths?: unknown }).paths) {
+      const pathRig = compilePathRig(json).rig
+      const source = pathRestSvg(pathRig)
+      next = parseProject({
+        version: 1,
+        source: { kind: 'svg', text: source },
+        asset: { kind: 'svg', source, pathRig },
+        motion: emptyMotion(),
+      })
+    } else if ((json as { parts?: unknown }).parts)
       next = {
         version: 1,
         source: { kind: 'scopper', text },
@@ -963,6 +1056,7 @@ listen('apply-sequence', 'click', () =>
 listen('rig', 'click', async () => {
   if (project?.asset.kind !== 'svg')
     throw new Error('Open an SVG to create a rig')
+  if (project.asset.pathRig) throw Error('Keep the vector rig or open a separate SVG for mesh conversion')
   const asset = await rigSvg(
     project.asset.source,
     [...checked],
@@ -1071,7 +1165,10 @@ Object.assign(window, {
           ? project.asset.parts.find((p) => p.bones.some((b) => b.id === id))
           : undefined
       selected = p?.id ?? id
-      boneId = p ? id : ''
+      const pathBone =
+        project?.asset.kind === 'svg' &&
+        project.asset.pathRig?.bones.some((b) => b.id === id)
+      boneId = p || pathBone ? id : ''
       refresh()
       drawOverlay()
     },

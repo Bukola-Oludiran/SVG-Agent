@@ -1,4 +1,4 @@
-import { compilePathMotion } from './path-rig'
+import { compilePathRig, compilePathMotion } from './path-rig'
 
 const round = (n: number) => Number(n.toFixed(5))
 const constant = (k: unknown) => ({ a: 0, k })
@@ -19,6 +19,8 @@ const transform = {
 export function exportPathFrames(input: unknown, spec: unknown, fps: number) {
   const { model, motion } = compilePathMotion(input, spec)
   const { width, height, paths } = model.rig
+  if (model.rig.attachments?.length)
+    throw Error('Export attached artwork through Film Studio')
   const duration = motion.spec.previewDuration,
     count = Math.round(fps * duration)
   if (
@@ -39,7 +41,12 @@ export function exportPathFrames(input: unknown, spec: unknown, fps: number) {
     const frame = model.sample(motion.sample(index / fps))
     if (frame.diagnostics.length)
       throw Error(
-        'Invalid geometry at frame ' + index + ' ' + frame.diagnostics[0]!.code,
+        'Invalid geometry at frame ' +
+          index +
+          ' ' +
+          frame.diagnostics[0]!.target +
+          ' ' +
+          frame.diagnostics[0]!.code,
       )
     return frame.paths
   })
@@ -149,4 +156,21 @@ export function exportPathFrames(input: unknown, spec: unknown, fps: number) {
     layers,
   }
   return { svg, lottie }
+}
+
+// Generate an ordinary SVG rest drawing for Studio. Embedded rigs use the
+// existing SVG paint and stacking order during playback.
+export function pathRestSvg(input: unknown) {
+  const model = compilePathRig(input)
+  const { width, height, paths } = model.rig
+  if (model.rig.attachments?.length)
+    throw Error('Supply the source SVG for attached artwork')
+  const body = model
+    .sample([])
+    .paths.map(({ id, d }, i) => {
+      const p = paths[i]!
+      return `<path id="${id}" d="${d}" fill="${p.fill ?? 'none'}" fill-rule="evenodd" stroke="${p.stroke ?? 'none'}" stroke-width="${p.strokeWidth ?? 0}" stroke-linecap="round" stroke-linejoin="round"/>`
+    })
+    .join('')
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">${body}</svg>`
 }

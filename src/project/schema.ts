@@ -166,7 +166,9 @@ export function parseData(input: unknown): Project {
     const requireId = (id: string) => {
       if (!byId.has(id)) throw Error('Missing motion target ' + id)
     }
+    const bones = new Set(project.asset.pathRig?.bones.map((b) => b.id))
     for (const t of motion.tracks) {
+      if (t.property === 'angle' && bones.has(t.target)) continue
       requireId(t.target)
       if (t.pivot && 'target' in t.pivot && t.pivot.target)
         requireId(t.pivot.target)

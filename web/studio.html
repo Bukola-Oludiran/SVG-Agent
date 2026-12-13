@@ -25,6 +25,21 @@
         <h2>Parts & bones</h2>
         <div id="tree"></div>
         <hr />
+        <details id="curve-panel" hidden open>
+          <summary>Shared Bézier edge</summary>
+          <label>Seam <select id="curve-seam"></select></label>
+          <svg id="curve-view" aria-label="Shared curve and its two handles" role="img">
+            <path fill="none" stroke="#637693" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+            <path fill="none" stroke="#80e8c6" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+            <circle fill="#ffcc80"/><circle fill="#94baff"/>
+          </svg>
+          <label>First X <input id="curve-x1" type="number" step=".5"/></label>
+          <label>First Y <input id="curve-y1" type="number" step=".5"/></label>
+          <label>Second X <input id="curve-x2" type="number" step=".5"/></label>
+          <label>Second Y <input id="curve-y2" type="number" step=".5"/></label>
+          <button id="curve-update">Apply to both paths</button>
+          <p id="curve-note"></p>
+        </details>
         <details id="artwork">
           <summary>Linked artwork</summary>
           <p>Compare a project exported by the artwork CLI. Only solid fill edits are accepted.</p>
