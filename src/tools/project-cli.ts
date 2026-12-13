@@ -15,7 +15,7 @@ export async function projectCommand(
   }
   if (!dir)
     throw Error(
-      'project <register|search|instance|pack|init|inspect|capabilities|revise|measure|paint|preview|commit|undo|redo|export|master|solve|bake|learn|reference|retarget|mcp> DIR [INPUT]',
+      'project <register|search|instance|pack|init|inspect|capabilities|swim|revise|measure|paint|preview|commit|undo|redo|export|master|solve|bake|learn|reference|retarget|mcp> DIR [INPUT]',
     )
   const store = new ProjectStore(resolve(dir))
   const required = (v: string | undefined, name: string) => {
@@ -56,6 +56,14 @@ export async function projectCommand(
         )
       case 'capabilities':
         return store.editOptions(flags.asset, flags.revision)
+      case 'swim':
+        return store.stageSwim({
+          plan: JSON.parse(readFileSync(required(input, 'swim plan JSON'), 'utf8')),
+          asset: flags.asset,
+          mode: required(flags.mode,'--mode'),
+          revision: flags.revision,
+          requestId: flags['request-id'],
+        })
       case 'revise':
         return store.stage({
           operation: JSON.parse(readFileSync(required(input, 'operation JSON'), 'utf8')),

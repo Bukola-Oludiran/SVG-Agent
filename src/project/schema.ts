@@ -1,3 +1,4 @@
+import { swimMode, swimSchema } from '../motion/swim'
 import { operationSchema } from './revision'
 import { z } from 'zod'
 import { parseFilm, type FilmProject } from '../film/core'
@@ -22,6 +23,10 @@ export const editSchema = paintChange.extend({
   revision: hash,
   requestId: z.string().min(1).max(128),
 })
+export const swimRequest = editSchema
+  .pick({ asset: true, revision: true, requestId: true })
+  .extend({ plan: swimSchema, mode: swimMode })
+  .strict()
 export const revisionSchema = editSchema
   .omit({ target: true, fill: true })
   .extend({
@@ -142,6 +147,7 @@ export const recordSchema = z
     edit: z.union([editSchema, revisionSchema]).optional(),
     links: z.array(catalogLink).optional(),
     action: catalogAction.optional(),
+    swim: swimRequest.optional(),
     engine: z.string(),
     preview: hash.optional(),
     comparison: z.record(z.unknown()).optional(),

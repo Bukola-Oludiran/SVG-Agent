@@ -1,0 +1,18 @@
+{
+  "period": 3,
+  "amplitude": 10,
+  "lag": 0.46,
+  "curvature": 0.0016,
+  "taper": [
+    {"joint":"trunk","gain":0.18},
+    {"joint":"tail","gain":0.94},
+    {"joint":"tip","gain":1.2}
+  ],
+  "travel": [
+    {"time":0,"x":-56,"y":-136,"bank":1},
+    {"time":1.5,"x":-32,"y":-108,"bank":6},
+    {"time":3,"x":6,"y":-10,"bank":10},
+    {"time":4.5,"x":44,"y":92,"bank":5},
+    {"time":6,"x":72,"y":130,"bank":1}
+  ]
+}

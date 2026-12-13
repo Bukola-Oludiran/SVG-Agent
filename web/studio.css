@@ -346,3 +346,9 @@ aside:has(#curve-panel:not([hidden])) #tree {
 #curve-panel input[type='number'] { width: 96px }
 #curve-panel summary { cursor: pointer; color: #80e8c6 }
 #curve-update { width: 100% }
+#swim-panel { margin-bottom: 14px }
+#swim-panel summary { cursor: pointer; font-weight: 600; color: #80e8c6 }
+#swim-panel input[type=number], #swim-panel select { width: 90px }
+#swim-panel button { width: 100% }
+#swim-help { font-size: 12px; color: #b1c5d8 }
+aside:has(#swim-panel[open]:not([hidden])) #tree { max-height: 135px; overflow: auto }

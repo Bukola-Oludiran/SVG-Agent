@@ -25,6 +25,22 @@
         <h2>Parts & bones</h2>
         <div id="tree"></div>
         <hr />
+        <details id="swim-panel" hidden>
+          <summary>Swim along a spine</summary>
+          <label class="button">Load swim plan<input type="file" id="swim-file" accept=".json" hidden></label>
+          <div id="swim-controls" hidden>
+            <label>Period (s)<input id="swim-period" type="number" step=".5" min=".5"></label>
+            <label>Stroke (°)<input id="swim-amplitude" type="number" step=".5" min="0"></label>
+            <label>Lag (cycles)<input id="swim-lag" type="number" step=".01" min="0" max="1"></label>
+            <button id="swim-apply">Bake swim</button>
+            <p id="swim-help"></p>
+            <label>Section<select id="swim-joint"></select></label>
+            <label>Adjust (°)<input id="swim-degrees" type="number" step=".25" value="1"></label>
+            <label>Radius (s)<input id="swim-radius" type="number" step=".1" value=".4"></label>
+            <button id="swim-correct">Correct at playhead</button>
+            <button id="swim-save">Save swim plan</button>
+          </div>
+        </details>
         <details id="curve-panel" hidden open>
           <summary>Shared Bézier edge</summary>
           <label>Seam <select id="curve-seam"></select></label>

@@ -1,3 +1,4 @@
+import { compileSwim } from '../motion/swim'
 import { applyOperation, eligible, targets } from './revision'
 import { AssetCatalog, verifyPin } from './catalog'
 import { dependencies, reviseInstance } from './instances'
@@ -20,6 +21,7 @@ import {
   type Reference,
   editSchema,
   revisionSchema,
+  swimRequest,
   hash,
   headSchema,
   importData,
@@ -123,8 +125,17 @@ export class ProjectStore {
     return this.inspect()
   }
   inspect(id = this.head().current) {
-    const { data, edit, engine, masters, parent, comparison, links, action } =
-      this.snapshot(id)
+    const {
+      data,
+      edit,
+      engine,
+      masters,
+      parent,
+      comparison,
+      links,
+      action,
+      swim,
+    } = this.snapshot(id)
     const assets = Object.entries(projects(data)).map(([asset, p]) => ({
       asset,
       kind: p.asset.kind,
@@ -144,6 +155,7 @@ export class ProjectStore {
       comparison,
       links,
       action,
+      swim,
     }
   }
   export(id = this.head().current) {
@@ -211,6 +223,37 @@ export class ProjectStore {
       }
     })
     return { asset, revision, linked, cli, operations }
+  }
+  stageSwim(input: unknown) {
+    const swim = swimRequest.parse(input)
+    const head = this.head()
+    const previous = head.requests.find((r) => r.id === swim.requestId)
+    if (previous) {
+      if (previous.key !== digest(JSON.stringify(swim)))
+        throw Error('Request ID reused with different parameters')
+      return this.inspect(previous.revision)
+    }
+    if (head.current !== swim.revision) throw Error('Stale revision')
+    const base = this.snapshot(head.current)
+    const assets = projects(base.data)
+    if (!Object.hasOwn(assets, swim.asset)) throw Error('Missing swim asset')
+    const { project, report } = compileSwim(
+      assets[swim.asset]!,
+      swim.plan,
+      swim.mode,
+    )
+    assets[swim.asset]!.motion = project.motion
+    const revision = this.save({
+      version: 1,
+      parent: head.current,
+      engine: 'swim',
+      swim,
+      links: base.links,
+      masters: base.masters,
+      data: parseData(base.data),
+      comparison: { ...report, asset: swim.asset, undo: head.current },
+    })
+    return this.inspect(revision)
   }
   async stage(request: unknown) {
     const edit =
@@ -395,7 +438,7 @@ export class ProjectStore {
 
   commit(id: string) {
     const candidate = this.snapshot(id),
-      edit = candidate.edit ?? candidate.action
+      edit = candidate.edit ?? candidate.action ?? candidate.swim
     if (!edit) throw Error('No staged change')
     const result = this.update((h) => {
       const prior = h.requests.find((r) => r.id === edit.requestId)

@@ -1,0 +1,13 @@
+{
+ "root":"koi","origin":[960,960],
+ "joints":[
+ {"name":"trunk","bone":"chest","width":425,"limit":6,"guide":[946,938]},
+ {"name":"tail","bone":"caudal","width":200,"limit":14,"guide":[653,1000]},
+ {"name":"tip","bone":"veil","width":90,"limit":18,"guide":[342,980]}
+ ],
+ "mounts":[
+ {"name":"eye","group":"face","joint":"trunk","point":[1420,910]},
+ {"name":"fin","group":"face","joint":"trunk","point":[1182,1020]},
+ {"name":"ornament","group":"streamer","joint":"tip","point":[510,976]}
+ ]
+}

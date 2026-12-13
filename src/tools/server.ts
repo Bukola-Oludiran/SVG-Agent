@@ -21,7 +21,7 @@ import {
 import { holdAction, continuityReport } from '../film/revisions'
 import { compileMotion } from '../motion/core'
 import { projects } from '../project/schema'
-import { editSchema, hash, revisionSchema } from '../project/schema'
+import { editSchema, hash, revisionSchema, swimRequest } from '../project/schema'
 
 const text = (data: unknown) => ({
   content: [{ type: 'text' as const, text: JSON.stringify(data) }],
@@ -58,6 +58,11 @@ export function projectServer(store: ProjectStore) {
     'scene.capabilities',
     { description: 'Inspect eligible targets, limits and backend availability for scene.revise.', inputSchema: { revision, asset: z.string().optional() } },
     async a => text(await store.editOptions(a.asset, a.revision)),
+  )
+  server.registerTool(
+    'motion.swim',
+    { description: 'Stage a named spine recipe, revise its stroke or correct a local interval. Inspect the returned revision before revision.commit.', inputSchema: swimRequest.shape },
+    async a => text(store.stageSwim(a)),
   )
   server.registerTool(
     'scene.revise',

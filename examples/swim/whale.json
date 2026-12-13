@@ -1,0 +1,17 @@
+{
+ "root":"leviathan","origin":[960,960],
+ "joints":[
+ {"name":"trunk","bone":"spine","width":315,"limit":4,"guide":[843,964]},
+ {"name":"tail","bone":"bend","width":130,"limit":10,"guide":[581,977]},
+ {"name":"tip","bone":"fan","width":60,"limit":12}
+ ],
+ "mounts":[
+ {"name":"eye","group":"hull","joint":"trunk","point":[1321,994]},
+ {"name":"fin","group":"hull","joint":"trunk","point":[1166,1053]},
+ {"name":"farFin","group":"rear","joint":"trunk","point":[1262,1116]},
+ {"name":"saddle","group":"platform","joint":"trunk","point":[960,835]},
+ {"name":"temple","group":"platform","joint":"trunk","point":[960,835],"level":{"target":"shrine","limit":2}},
+ {"name":"ornament","group":"tailJewel","joint":"tail","point":[436,929]},
+ {"name":"flukes","group":"finRig","joint":"tip","point":[436,929]}
+ ]
+}

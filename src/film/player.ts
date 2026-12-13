@@ -21,7 +21,35 @@ export interface FilmController {
     revert(): Promise<void>;
     destroy(): void;
 }
+// Hidden, preloaded shots still participate in document-wide SVG paint lookup.
+// Scope definitions per mount so a reverse seek cannot pick up another sky.
+let sequence = 0;
+function scopeDefinitions(svg: SVGSVGElement, prefix: string) {
+    const names = new Map<string, string>();
+    for (const def of Array.from(svg.querySelectorAll('defs [id]'))) {
+        names.set(def.id, prefix + def.id);
+        def.id = prefix + def.id;
+    }
+    if (!names.size) return;
+    for (const node of [svg, ...Array.from(svg.querySelectorAll('*'))])
+        for (const attr of Array.from(node.attributes)) {
+            const value = attr.value;
+            if (
+                attr.localName === 'href' &&
+                value.startsWith('#') &&
+                names.has(value.slice(1))
+            )
+                attr.value = '#' + names.get(value.slice(1));
+            else if (value.includes('url('))
+                attr.value = value.replace(
+                    /url\(\s*['"]?#([^\s'")]+)['"]?\s*\)/g,
+                    (ref, id) =>
+                        names.has(id) ? 'url(#' + names.get(id) + ')' : ref,
+                );
+        }
+}
 export async function createFilm(container: HTMLElement, input: unknown, options: FilmOptions = {}): Promise<FilmController> {
+    const scope = 'film-' + ++sequence + '-';
     const film = parseFilm(input), duration = totalFrames(film) / film.fps;
     const viewport = document.createElement('div'), composition = document.createElement('div');
     viewport.style.cssText = 'position:relative;width:100%;height:100%;overflow:hidden';
@@ -68,6 +96,7 @@ export async function createFilm(container: HTMLElement, input: unknown, options
                     throw Error(clean.warnings.join('; '));
                 node.innerHTML = clean.source;
                 const svg = node.querySelector('svg')!;
+                scopeDefinitions(svg, scope + index + '-');
                 svg.style.cssText = 'display:block;width:100%;height:100%';
                 renderer = svgRenderer(svg, p.asset, { referenceViewport: { width: film.width, height: film.height } });
             }

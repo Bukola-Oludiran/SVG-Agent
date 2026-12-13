@@ -1,3 +1,4 @@
+import { compileSwim, swimSchema, type SwimPlan } from '../src/motion/swim'
 import { compilePathRig, editSeam, seamControls } from '../src/motion/path-rig'
 import { pathRestSvg } from '../src/motion/path-export'
 import {createReachEditor} from './reach-editor'
@@ -70,7 +71,13 @@ const option = (value: string, label = value) => {
   return o
 }
 for (const name of easingNames) select('ease').append(option(name))
-const snapshot = () => JSON.stringify(project)
+let swim: SwimPlan | undefined
+const snapshot = () => JSON.stringify({ project, swim })
+function restoreEdit(state: string) {
+  const saved = JSON.parse(state)
+  project = saved.project
+  swim = saved.swim
+}
 function validate() {
   if (!project) return
   project = parseProject(project)
@@ -86,7 +93,7 @@ async function edit(fn: () => void) {
     redo.length = 0
     await rebuild()
   } catch (e) {
-    project = JSON.parse(before) as StudioProject
+    restoreEdit(before)
     await rebuild()
     throw e
   }
@@ -267,6 +274,21 @@ function refresh() {
   input('duration').value = String(project.motion.previewDuration)
   input('scrub').max = String(project.motion.previewDuration)
   const rig = project.asset.kind === 'svg' ? project.asset.pathRig : undefined
+  $('swim-panel').hidden = !rig
+  $('swim-controls').hidden = !swim
+  if (swim) {
+    for (const key of ['period', 'amplitude', 'lag'] as const)
+      input('swim-' + key).value = String(swim.recipe[key])
+    const picker = select('swim-joint'),
+      old = picker.value
+    picker.replaceChildren(...swim.body.joints.map((j) => option(j.name)))
+    if (swim.body.joints.some((j) => j.name === old)) picker.value = old
+    const baked = hasSwim()
+    $('swim-apply').textContent = baked ? 'Update stroke' : 'Bake swim'
+    $('swim-help').textContent = baked
+      ? 'Rebuild the stroke and keep travel keys.'
+      : 'Bake travel, banking and stroke.'
+  }
   $('curve-panel').hidden = !rig?.seams?.length
   if (rig?.seams?.length) {
     const control = select('curve-seam'),
@@ -719,7 +741,7 @@ $('overlay').addEventListener('pointerdown', (e) => {
       redo.length = 0
       void rebuild().catch(fail)
     } catch (error) {
-      project = JSON.parse(before) as StudioProject
+      restoreEdit(before)
       void rebuild()
       fail(error)
     }
@@ -845,6 +867,7 @@ async function openFile(file: File) {
   compileMotion(next.motion)
   if (next.asset.kind === 'mesh') validateMesh(next.asset)
   reach.clear()
+  swim = undefined
   project = next
   selected = ''
   boneId = ''
@@ -871,6 +894,55 @@ const download = (name: string, value: unknown) => {
   a.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
+const hasSwim = () =>
+  project?.motion.tracks.some(
+    (t) => t.id === 'swim:' + swim?.body.root + ':rotation',
+  )
+function loadSwim(value: unknown) {
+  const next = swimSchema.parse(value)
+  if (project?.asset.kind !== 'svg' || !project.asset.pathRig)
+    throw Error('Open a path rig first')
+  const bones = new Set(project.asset.pathRig.bones.map((b) => b.id))
+  if (next.body.joints.some((j) => !bones.has(j.bone)))
+    throw Error('Swim plan does not match these bones')
+  swim = next
+  $<HTMLDetailsElement>('swim-panel').open = true
+  refresh()
+}
+listen('swim-file', 'change', async () => {
+  const file = input('swim-file').files?.[0]
+  input('swim-file').value = ''
+  if (file) loadSwim(JSON.parse(await file.text()))
+})
+listen('swim-save', 'click', () => download('motion.swim.json', swim))
+listen('swim-apply', 'click', () =>
+  edit(() => {
+    const plan = structuredClone(swim!)
+    for (const key of ['period', 'amplitude', 'lag'] as const) {
+      if (!input('swim-' + key).value) throw Error('Enter a value for ' + key)
+      plan.recipe[key] = number('swim-' + key)
+    }
+    project = compileSwim(project!, plan, hasSwim() ? 'stroke' : 'bake').project
+    swim = plan
+  }),
+)
+listen('swim-correct', 'click', () =>
+  edit(() => {
+    const correction = {
+      joint: select('swim-joint').value,
+      time,
+      radius: number('swim-radius'),
+      degrees: number('swim-degrees'),
+    }
+    const plan = swim!
+    project = compileSwim(
+      project!,
+      { ...plan, corrections: [correction] },
+      'correct',
+    ).project
+    plan.corrections.push(correction)
+  }),
+)
 listen('save', 'click', () => {
   if (project) {
     validate()
@@ -888,7 +960,7 @@ listen('undo', 'click', async () => {
   const previous = undo.pop()
   if (previous) {
     redo.push(snapshot())
-    project = JSON.parse(previous) as StudioProject
+    restoreEdit(previous)
     await rebuild()
   }
 })
@@ -896,7 +968,7 @@ listen('redo', 'click', async () => {
   const next = redo.pop()
   if (next) {
     undo.push(snapshot())
-    project = JSON.parse(next) as StudioProject
+    restoreEdit(next)
     await rebuild()
   }
 })
@@ -1146,6 +1218,7 @@ listen('demo', 'click', () =>
 // Explicit test/embedding seam: serializable project state and the same player used by the UI.
 Object.assign(window, {
   motionStudio: {
+    loadSwim,
     get project() {
       return project
     },
@@ -1156,6 +1229,7 @@ Object.assign(window, {
     async load(value: StudioProject) {
       reach.clear()
       project = parseProject(value)
+      swim = undefined
       time = 0
       await rebuild()
     },
