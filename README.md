@@ -24,6 +24,10 @@ Run `npm run demo:repertoire -- repertoire-demo` to transfer the pickup from a r
 
 Run `npm run variants -- examples/repertoire/tea.json examples/repertoire/greetings.json tea-cards` with Playwright Chromium and Arial installed. Open `tea-cards/index.html` offline. Choose a greeting and select **Wave**. [The batch guide](docs/VARIANTS.md) explains the approved slots, reduced motion, cancellation and failure report.
 
+## Reproduce the production trial
+
+Run `npm run trial -- local-trial` in a new directory with Playwright Chromium installed. Set `VECTORCRAFT_CLI` for the integrated lane. Install FFmpeg and ffprobe for video delivery. Open `local-trial/results.json` to see failed and skipped checks. [The production trial](docs/TRIAL.md) covers the ten briefs, reference results, recovery steps and limits of this comparison.
+
 ## Logo generation
 
 ```

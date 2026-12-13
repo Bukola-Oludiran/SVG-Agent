@@ -5,6 +5,8 @@ description: Create or repair Motion Studio mesh rigs from SVG/MoonXML parts or 
 
 # Build an editable mesh rig
 
+The `docs/TRIAL.md` pickup example uses rigid SVG groups. Keep the shoulder and elbow pivots, hand marker, prop handle and named parent groups when updating its art. For a mesh, run separate skinning and texture checks. The SVG paint trial does not verify mesh rebinding.
+
 Deliver a Motion Studio project retaining its original artwork, textures, rest geometry, bones, and normalized weights. SVG mesh playback uses textured canvas rendering; do not describe it as vector path deformation or promise SVG-only export.
 
 1. Inspect the actual source and its identifiers:

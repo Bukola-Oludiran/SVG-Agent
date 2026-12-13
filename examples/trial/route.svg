@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#f9e5bd"/>
+  <g id="motif"><path d="M190 420H417L593 244H846L1026 424" stroke="#153b4a" stroke-width="26" stroke-linejoin="round" fill="none"/><g fill="#f9e5bd" stroke="#153b4a" stroke-width="17"><circle cx="190" cy="420" r="32"/><circle cx="593" cy="244" r="32"/><circle cx="846" cy="244" r="32"/></g></g>
+  <path id="badge" fill="#cf543e" d="M1026 487L949 362H1103Z"/>
+</svg>

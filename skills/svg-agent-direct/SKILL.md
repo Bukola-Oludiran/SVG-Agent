@@ -5,6 +5,8 @@ description: Direct and assemble short films from SVG-Agent and Motion Studio pr
 
 # Direct an editable short film
 
+For a release rehearsal, follow `docs/TRIAL.md`. Inspect both sides of the cut, the sampled grip and the two exported shot projects. Check the video row in `results.json` before reporting delivery. A skipped encoder or backend does not count as a pass.
+
 Deliver a story expressed in film and shot data, with a portable project, viewable film, and inspected evidence. Human creative feedback and automated validation answer different questions. Do not describe structural success as narrative approval or this local workflow as an optimized filmmaking model.
 
 Read [the film contract](references/film-format.md) before authoring. When planning how shots connect, use [the transition vocabulary](references/transitions.md). The implementation is in `$SVG_AGENT_DIR/src/film/`; default checkout is `~/Code/SVG-Agent`.

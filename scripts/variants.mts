@@ -7,8 +7,7 @@ import {
   rmSync,
 } from 'node:fs'
 import { resolve, dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
-import { build } from 'esbuild'
+import { mascotPackage, type Card } from './mascot-package'
 import { chromium } from '@playwright/test'
 import {
   batchSchema,
@@ -35,28 +34,8 @@ const { clips, make, timing, protectedLayers } = prepareVariants(
   json(template.idle),
   json(template.wave),
 )
-const web = fileURLToPath(new URL('../web/', import.meta.url))
-const bundle = await build({
-  entryPoints: [join(web, 'mascot.ts')],
-  platform: 'browser',
-  bundle: true,
-  format: 'iife',
-  minify: true,
-  write: false,
-  target: 'es2022',
-  legalComments: 'eof',
-})
-const html = read(join(web, 'mascot.html')).replace(
-  '<script type="module" src="./mascot.ts"></script>',
-  () => '<script>' + bundle.outputFiles[0]!.text + '</script>',
-)
-type Card = { id: string; source: string; text: string }
-function pageHtml(cards: Card[]) {
-  return html.replace(
-    '<script id="project" type="application/json">',
-    (tag) => tag + JSON.stringify({ cards, clips }).replaceAll('<', '\\u003c'),
-  )
-}
+const render = await mascotPackage()
+const pageHtml = (cards: Card[]) => render(clips, cards)
 const out = resolve(directory)
 mkdirSync(out)
 const write = (file: string, data: unknown) =>

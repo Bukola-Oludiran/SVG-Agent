@@ -28,6 +28,8 @@
     "bench:skillopt:worker-evidence": "tsx scripts/bench-skillopt-worker-evidence.ts",
     "bench:skillopt:training-bundle": "tsx scripts/bench-skillopt-training-bundle.ts",
     "bench:skillopt:promotion-check": "tsx scripts/bench-skillopt-promotion-check.ts",
+    "trial:check": "tsc --noEmit --target es2022 --module ESNext --moduleResolution bundler --strict --noUnusedLocals --noUnusedParameters --noUncheckedIndexedAccess --skipLibCheck scripts/trial/run.mts scripts/variants.mts",
+    "trial": "tsx scripts/trial/run.mts",
     "variants": "tsx scripts/variants.mts",
     "demo:repertoire": "tsx scripts/repertoire.mts",
     "demo:pickup": "tsx scripts/pickup.mts",
