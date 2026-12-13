@@ -387,6 +387,15 @@ function applyConstraints(doc: Document, warnings: string[]): Document {
   applySnapRefs(clone.root, grids, warnings)
 
   for (const c of clone.constraints ?? []) {
+    if (c.kind === 'align' || c.kind === 'distribute') {
+      const ids = c.kind === 'align' ? [c.a,c.b] : c.ids
+      const siblings = (node: Shape): boolean => node.kind === 'group' &&
+        (ids.every(id => node.children.some(child => child.id === id)) || node.children.some(siblings))
+      if (!siblings(clone.root)) {
+        warnings.push(`${c.kind} needs sibling targets in a common group`)
+        continue
+      }
+    }
     applyConstraint(c, get, grids, warnings)
   }
   return clone
@@ -480,9 +489,48 @@ function applyConstraint(
       break
     }
     case 'align':
-    case 'distribute':
-      warnings.push(`constraint "${c.kind}" not implemented in v1 (best-effort: skipped)`)
+    case 'distribute': {
+      const ids = c.kind === 'align' ? [c.a, c.b] : c.ids
+      if (new Set(ids).size !== ids.length || ids.length < 2) {
+        warnings.push(`${c.kind} requires distinct targets`)
+        break
+      }
+      const nodes = ids.map(get)
+      const axis = c.kind === 'distribute' ? c.axis : ['top','bottom','cy'].includes(c.edge) ? 'y' : 'x'
+      const items = nodes.flatMap(node => {
+        if (!node) return []
+        const localWarnings: string[] = []
+        const box = contentBBox({kind:'group',children:[node]}, localWarnings)
+        if (!box || localWarnings.length) return []
+        const lo = axis === 'x' ? box.minX : box.minY
+        const hi = axis === 'x' ? box.maxX : box.maxY
+        return [{node, lo, hi}]
+      })
+      if (items.length !== ids.length) {
+        warnings.push(`${c.kind}: unable to measure all targets`)
+        break
+      }
+      const shift = (s: Shape, d: number) => {
+        const center = effectiveCenter(s)
+        center[axis] += d
+        setCenter(s, center)
+      }
+      if (c.kind === 'align') {
+        const edge = ({lo, hi}: typeof items[number]) =>
+          c.edge === 'left' || c.edge === 'bottom' ? lo : c.edge === 'right' || c.edge === 'top' ? hi : (lo + hi) / 2
+        shift(items[0]!.node, edge(items[1]!) - edge(items[0]!))
+      } else {
+        items.sort((a,b) => a.lo - b.lo)
+        const span = items.at(-1)!.hi - items[0]!.lo
+        const gap = (span - items.reduce((n,i) => n + i.hi - i.lo, 0)) / (items.length - 1)
+        let start = items[0]!.hi + gap
+        for (const item of items.slice(1,-1)) {
+          shift(item.node, start - item.lo)
+          start += item.hi - item.lo + gap
+        }
+      }
       break
+    }
   }
 }
 

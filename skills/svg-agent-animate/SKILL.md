@@ -7,6 +7,8 @@ description: Author and repair deterministic motion.json animations for SVG-Agen
 
 Produce a replayable motion document and visual evidence using SVG-Agent's existing player. Preserve the drawing and its IDs unless the requested motion requires a drawing change. Work with the user's requested style and motion amplitude; gentle idle motion is a starting point, not a universal rule.
 
+For a two-bone reach, keep the editable action and rest project together. See `docs/VECTORCRAFT.md` in the checkout and `examples/pickup/action.json`. Check `project solve` before using `project bake`. Inspect the actual rendered grip before and after pickup and release, including fractional seeks. Record any missing evidence.
+
 ## Author, capture, inspect
 
 1. Inspect the source and discover real target IDs:

@@ -1,0 +1,22 @@
+{
+  "id":"toast","upper":"upper","lower":"lower","fps":24,
+  "chain":{"root":[480,350],"joint":[678,350],"tip":[876,350],"bend":-1},
+  "keys":[
+    {"frame":0,"point":[665,426],"ease":"sine.inOut"},
+    {"frame":17,"point":[665,426],"ease":"sine.inOut"},
+    {"frame":23,"point":[638,442],"ease":"sine.in"},
+    {"frame":36,"point":[746,435],"ease":"sine.out"},
+    {"frame":46,"point":[843,478]},
+    {"frame":52,"point":[843,478],"ease":"sine.in"},
+    {"frame":61,"point":[816,393],"ease":"sine.out"},
+    {"frame":74,"point":[685,286],"ease":"sine.inOut"},
+    {"frame":81,"point":[690,302],"ease":"sine.inOut"},
+    {"frame":93,"point":[690,302],"ease":"sine.in"},
+    {"frame":106,"point":[805,383],"ease":"sine.out"},
+    {"frame":116,"point":[843,478]},
+    {"frame":121,"point":[843,478],"ease":"sine.inOut"},
+    {"frame":138,"point":[657,424],"ease":"sine.out"},
+    {"frame":143,"point":[665,426]}
+  ],
+  "grip":{"target":"mug","start":48,"end":120,"handle":[843,478]}
+}

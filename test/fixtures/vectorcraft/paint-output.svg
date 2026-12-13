@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <clipPath id="clip-path-1">
+      <path d="M200 128 C200 167.764 167.764 200 128 200 C88.235 200 56 167.764 56 128 C56 88.235 88.235 56 128 56 C167.764 56 200 88.235 200 128 Z"/>
+    </clipPath>
+    <linearGradient id="linear-gradient-1" x1="0" y1="0" x2="256" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#feca31"/>
+      <stop offset="1" stop-color="#ad5800"/>
+    </linearGradient>
+  </defs>
+  <title>paint-input.svg</title>
+  <g id="badge" clip-path="url(#clip-path-1)">
+    <path id="plate" d="M0 0 L256 0 L256 256 L0 256 Z" fill="url(#linear-gradient-1)"/>
+  </g>
+</svg>

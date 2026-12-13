@@ -18,6 +18,12 @@ const distance = (a: EvidencePoint, b: EvidencePoint) =>
   Math.hypot(a.x - b.x, a.y - b.y)
 /** Measurements describe sampled landmarks, not a perceptual score or continuous-time proof. */
 export function summarizeEvidence(rest: PoseEvidence, frames: PoseEvidence[]) {
+  for (const frame of frames) {
+    for (const [id, points] of Object.entries(rest.parts))
+      if (frame.parts[id]?.length !== points.length) throw Error(`Missing landmark on ${id} at ${frame.time}s`)
+    for (const id of Object.keys(rest.joints))
+      if (!frame.joints[id]) throw Error(`Missing joint ${id} at ${frame.time}s`)
+  }
   const travel = Object.entries(rest.parts).map(([target, points]) => ({
     target,
     maxDisplacementPx: Math.max(

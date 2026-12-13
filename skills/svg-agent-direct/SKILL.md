@@ -9,6 +9,8 @@ Deliver a story expressed in film and shot data, with a portable project, viewab
 
 Read [the film contract](references/film-format.md) before authoring. When planning how shots connect, use [the transition vocabulary](references/transitions.md). The implementation is in `$SVG_AGENT_DIR/src/film/`; default checkout is `~/Code/SVG-Agent`.
 
+For a solid fill revision, see `docs/VECTORCRAFT.md` in the checkout. Stage the change with `project paint` on a copy of a Film v1 project. Select the right asset. Verify every shot that uses it. Check the motion hash and the rendered contact across cuts before accepting the revision.
+
 1. Inspect available drawings and rigs before choosing actions. Write a short shot list with narrative purpose, framing, action beats, and start/end continuity. Specify the transition into the next shot and its narrative purpose; record any proposed effect duration in frames in the shot notes. Identify missing hands, expressions, and facing variants. A mesh can bend artwork; it cannot invent hidden anatomy or replace a walking pose.
 2. Make a rough animatic and inspect beginning, action peak, and end of each shot. Preserve the requested story and style. Record any assumptions and unresolved visual problems in the project notes.
 

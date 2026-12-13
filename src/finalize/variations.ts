@@ -89,7 +89,8 @@ function mapDefColors(d: Def, fn: (c: Color) => Color): Def {
 function lightnessOf(c: Color): number | null {
   if (c.kind === 'hsl') return c.l
   if (c.kind === 'hex') {
-    const v = c.value.replace('#', '')
+    const raw = c.value.replace('#', '')
+    const v = raw.length === 3 || raw.length === 4 ? [...raw].map(d => d + d).join('') : raw
     if (v.length < 6) return null
     const r = parseInt(v.slice(0, 2), 16)
     const g = parseInt(v.slice(2, 4), 16)

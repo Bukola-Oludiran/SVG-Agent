@@ -27,7 +27,11 @@ import type { FringeOpts } from '../components/fringe'
 
 /** A full session snapshot — pure JSON, so History can clone it and undo restores doc + registry in
  *  lockstep (anchors/targets/id-counters can never desync from the Document). */
+type Join = { a: string; b: string; opts: NonNullable<Parameters<typeof readsAsOne>[2]> }
+
 interface Snap {
+  joins: Array<Join & { id: string }>
+  nests: Array<{ id: string; host: string; source: Part; margin?: number }>
   doc: Document
   parts: Record<string, Part> // named registry; relationship ops address parts by id, never by geometry
   groupIds: Record<string, string> // partId → the IR Group.id its shapes live under
@@ -79,6 +83,27 @@ export interface PartResult {
   anchorNames: string[]
 }
 
+function dependencyOrder(snap: Snap) {
+  const relations = [...snap.joins, ...snap.nests]
+  const byId = new Map(relations.map(r => [r.id, r]))
+  if (byId.size !== relations.length) throw Error('Conflicting relationships')
+  const visiting = new Set<string>(), done = new Set<string>()
+  const sorted: typeof relations = []
+  const visit = (id: string) => {
+    if (!Object.hasOwn(snap.parts, id)) throw Error('Missing relationship endpoint '+id)
+    const r = byId.get(id)
+    if (!r || done.has(id)) return
+    if (visiting.has(id)) throw Error('Cyclic relationship at '+id)
+    visiting.add(id)
+    for (const p of 'host' in r ? [r.host] : [r.a, r.b]) visit(p)
+    visiting.delete(id)
+    done.add(id)
+    sorted.push(r)
+  }
+  for (const r of relations) visit(r.id)
+  return sorted
+}
+
 export class DesignSession {
   private history: History<Snap>
   /** Finalized artifacts (set by finalize) — read by the runner, mirroring DesignStore. */
@@ -88,7 +113,28 @@ export class DesignSession {
   rendered = 0
 
   constructor(opts: CanvasOpts = {}) {
-    this.history = new History<Snap>({ doc: seedDoc(opts), parts: {}, groupIds: {}, targets: {}, idState: {}, seen: [] })
+    this.history = new History<Snap>({ doc: seedDoc(opts), joins: [], nests: [], parts: {}, groupIds: {}, targets: {}, idState: {}, seen: [] })
+  }
+
+  /** Save the authoring registry as well as the document. Undo starts fresh on reopen. */
+  save() {
+    return { version: 1 as const, snapshot: this.history.current }
+  }
+
+  static restore(value: ReturnType<DesignSession['save']>): DesignSession {
+    const snap = structuredClone(value.snapshot)
+    const validated = validateDocument(snap.doc)
+    if (value.version !== 1 || !validated.ok || !validated.doc) throw Error('Invalid session')
+    snap.doc = validated.doc
+    for (const [id, part] of Object.entries(snap.parts)) {
+      const group = findShapeById(snap.doc.root, snap.groupIds[id]!)
+      if (group?.kind !== 'group' || !part.anchors) throw Error('Missing part '+id)
+      part.shapes = group.children
+    }
+    dependencyOrder(snap)
+    const session = new DesignSession()
+    session.history.reset(snap)
+    return session
   }
 
   /** Number of named parts authored (for transcripts). */
@@ -122,7 +168,7 @@ export class DesignSession {
 
   /** Reset the canvas envelope (size/background/palette/fit) and clear all parts — must precede authoring. */
   setCanvas(opts: CanvasOpts = {}): void {
-    this.history.reset({ doc: seedDoc(opts), parts: {}, groupIds: {}, targets: {}, idState: {}, seen: [] })
+    this.history.reset({ doc: seedDoc(opts), joins: [], nests: [], parts: {}, groupIds: {}, targets: {}, idState: {}, seen: [] })
   }
 
   // ── deterministic id minting ────────────────────────────────────────────────
@@ -193,6 +239,7 @@ export class DesignSession {
     const part: Part = { shapes: [connector], anchors: b ? boxAnchors(b) : {} }
     const groupId = this.mint(snap, 'join')
     this.commit(snap, [{ op: 'insert', parentId: ROOT, shape: wrap(groupId, part.shapes) }], () => {
+      snap.joins.push({ id, a: aId, b: bId, opts })
       snap.parts[id] = part
       snap.groupIds[id] = groupId
     })
@@ -202,21 +249,54 @@ export class DesignSession {
   /** Replace a placed part's group in place with `next` (a re-arranged Part), keeping its id + anchors fresh.
    *  Carries the group's existing paint forward (e.g. a relight filter) so a reposition after relight does
    *  NOT silently drop the shading and orphan its Def. */
-  private move(snap: Snap, partId: string, next: Part): void {
-    const groupId = snap.groupIds[partId]
-    if (!groupId) throw new Error(`unknown part "${partId}"`)
-    const prevPaint = findShapeById(snap.doc.root, groupId)?.paint
-    const group: Group = { kind: 'group', id: groupId, children: next.shapes, ...(prevPaint ? { paint: prevPaint } : {}) }
-    this.commit(snap, [{ op: 'replace', id: groupId, shape: group }], () => {
-      snap.parts[partId] = next // remapped anchors stay valid after the move
+  private move(snap: Snap, partId: string, next: Part, nesting = false): void {
+    if (snap.joins.some(j => j.id === partId)) throw new Error(`Detach connector "${partId}" before moving it`)
+    if (!nesting && snap.nests.some(r => r.id === partId)) throw Error('Detach the nested part before moving it')
+    const changed = new Map([[partId, next]])
+    const part = (id: string) => changed.get(id) ?? this.requirePart(snap, id)
+    for (const relation of dependencyOrder(snap)) {
+      if ('host' in relation) {
+        if (changed.has(relation.host)) changed.set(relation.id,
+          nestParts(relation.source, part(relation.host), {margin:relation.margin}))
+        continue
+      }
+      const {id,a,b,opts} = relation
+      if (!changed.has(a) && !changed.has(b)) continue
+      const connector = readsAsOne(part(a), part(b), opts)
+      const bounds = bbox(connector.commands)
+      changed.set(id, { shapes: [connector], anchors: bounds ? boxAnchors(bounds) : {} })
+    }
+    const ops: PatchOp[] = []
+    for (const [id, replacement] of changed) {
+      const groupId = snap.groupIds[id]!
+      const paint = findShapeById(snap.doc.root, groupId)?.paint
+      ops.push({ op: 'replace', id: groupId, shape: { ...wrap(groupId, replacement.shapes), ...(paint ? { paint } : {}) } })
+    }
+    this.commit(snap, ops, () => {
+      for (const [id, replacement] of changed) snap.parts[id] = replacement
     })
   }
 
+  detachJoin(id: string): void {
+    const snap = this.history.current
+    if (!snap.joins.some(j => j.id === id)) throw new Error(`Unknown connector "${id}"`)
+    snap.joins = snap.joins.filter(j => j.id !== id)
+    this.history.commit(snap)
+  }
+
+  detachNest(id: string): void {
+    const snap = this.history.current
+    if (!snap.nests.some(n => n.id === id)) throw Error('Unknown nested part '+id)
+    snap.nests = snap.nests.filter(n => n.id !== id)
+    this.history.commit(snap)
+  }
+
   /** Nest `innerId` centered inside `outerId` with margin (the inner part moves). */
-  nest(innerId: string, outerId: string, margin?: number): void {
+  nest(innerId: string, outerId: string, margin?: number, linked = false): void {
     const snap = this.history.current
     const np = nestParts(this.requirePart(snap, innerId), this.requirePart(snap, outerId), margin != null ? { margin } : {})
-    this.move(snap, innerId, np)
+    if (linked) snap.nests.push({id:innerId, host:outerId, margin, source:this.requirePart(snap,innerId)})
+    this.move(snap, innerId, np, linked)
   }
 
   /** Move (and optionally scale) a part so its `anchor` sits at a target point or a named layout target. */

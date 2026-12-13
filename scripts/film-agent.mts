@@ -89,7 +89,8 @@ async function main() {
         const address = server.httpServer!.address();
         if (!address || typeof address === 'string')
             throw Error('No capture port');
-        browser = await chromium.launch({ headless: true });
+        // A cropped repaint can change antialiasing after a large seek. Rasterize complete tiles.
+        browser = await chromium.launch({ headless: true, args: ['--disable-partial-raster'] });
         manifest.chromium = browser.version();
         const page = await browser.newPage({ viewport: { width: film.width, height: film.height }, deviceScaleFactor: 1 });
         const errors: string[] = [];
@@ -107,11 +108,16 @@ async function main() {
             if (mode === 'render' && frame % 96 === 0)
                 process.stderr.write(`Rendered ${frame}/${count}\n`);
         }
-        // Verify an actual rendered pose after backward and repeated seeking.
-        const last = frames.at(-1)!;
-        await page.evaluate(() => (window as any).filmCapture.seek(0));
-        await page.evaluate(t => (window as any).filmCapture.seek(t), last / film.fps);
-        manifest.deterministic = hash(await page.locator('#stage').screenshot()) === manifest.frames.at(-1).sha256;
+        // Check a moving pose as well as the endpoints after out-of-order seeks.
+        manifest.recheckedFrames = [];
+        manifest.deterministic = true;
+        for (const i of new Set([0, Math.floor(frames.length / 2), frames.length - 1])) {
+            const pose = manifest.frames[i];
+            await page.evaluate(t => (window as any).filmCapture.seek(t), pose.frame / film.fps);
+            const same = hash(await page.locator('#stage').screenshot()) === pose.sha256;
+            manifest.recheckedFrames.push({frame: pose.frame, same});
+            if (!same) manifest.deterministic = false;
+        }
         if (!manifest.deterministic || errors.length)
             throw Error(`Capture failed: deterministic=${manifest.deterministic}; ${errors.join('; ')}`);
         if (mode === 'capture') {

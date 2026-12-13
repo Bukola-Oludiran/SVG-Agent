@@ -640,7 +640,85 @@ $('overlay').addEventListener('pointerdown', (e) => {
   window.addEventListener('pointermove', move)
   window.addEventListener('pointerup', end)
 })
+// The desktop CLI handles native files. Import only verified paint changes here.
+let candidate: {before:string; next:StudioProject} | undefined
+function clearCandidate() {
+  candidate = undefined
+  $('art-diff').replaceChildren()
+  input('art-apply').disabled = true
+}
+listen('art-revert', 'click', clearCandidate)
+listen('art-input', 'change', async () => {
+  clearCandidate()
+  const file = input('art-input').files?.[0]
+  input('art-input').value = ''
+  if (!file) return
+  const next = parseProject(JSON.parse(await file.text()))
+  if (project?.asset.kind !== 'svg' || next.asset.kind !== 'svg')
+    throw new Error('Open the original SVG project first. Mesh changes require rig review.')
+  if (JSON.stringify(next.motion) !== JSON.stringify(project.motion))
+    throw new Error('Motion differs. Export the matching project first.')
+  const dom = new DOMParser()
+  const before = dom.parseFromString(project.asset.source, 'image/svg+xml')
+  const clean = sanitizeSvg(next.asset.source)
+  if (clean.warnings.length) throw new Error(clean.warnings.join(' '))
+  const after = dom.parseFromString(clean.source, 'image/svg+xml')
+  const deltas: string[] = []
+  for (const original of Array.from(before.querySelectorAll('path[id],rect[id],circle[id],polygon[id],ellipse[id],polyline[id]'))) {
+    const updated = after.getElementById(original.id)
+    const fill = updated?.getAttribute('fill')
+    const old = original.getAttribute('fill')
+    if (fill === old) continue
+    if (!old || !/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(old) || !fill || !/^#[0-9a-f]{6}$/i.test(fill))
+      throw new Error('Missing part or unsupported paint on '+original.id)
+    original.setAttribute('fill',fill)
+    deltas.push(original.id+' · '+old+' → '+fill)
+  }
+  if (!before.documentElement.isEqualNode(after.documentElement))
+    throw new Error('Artwork structure changed. Rebind the source before applying colors.')
+  if (!deltas.length) throw new Error('No color changes')
+  candidate = {before:snapshot(),next:{...project,asset:{...project.asset,source:clean.source},source:{kind:'svg',text:clean.source}}}
+  $('art-diff').textContent = deltas.join(' / ')
+  input('art-apply').disabled = false
+})
+listen('art-apply','click',async()=>{
+  const update=candidate
+  if(!update || update.before!==snapshot())throw new Error('The project changed. Inspect the update again.')
+  await edit(()=>{project=update.next})
+  clearCandidate()
+  status('Colors updated. Use Undo to restore the previous artwork.')
+})
+
+let action: import('../src/motion/ik').ReachAction | undefined
+listen('reach-input','change',async()=>{
+  const file=input('reach-input').files?.[0]
+  input('reach-input').value=''
+  if(!file)return
+  action=undefined
+  const {actionSchema}=await import('../src/motion/ik')
+  action=actionSchema.parse(JSON.parse(await file.text()))
+  select('reach-bend').value=String(action.chain.bend)
+  $('reach-report').textContent=action.upper+' → '+action.lower
+})
+for(const op of ['check','bake']){
+  listen('reach-'+op,'click',async()=>{
+    const {bakeReach}=await import('../src/motion/ik')
+    if(!project||!action)throw Error('Open a project and load an action first')
+    const spec={...action,chain:{...action.chain,bend:Number(select('reach-bend').value)}}
+    const result=bakeReach(project,op==='check'?{...spec,required:false}:spec)
+    const {frames,maxError,failures}=result.report
+    $('reach-report').textContent=frames+' frames · peak error '+maxError.toFixed(3)+' px'+
+      (failures.length?' · first miss at frame '+failures[0]!.frame:'')
+    if(op==='bake'){
+      await edit(()=>{project!.motion=result.project.motion})
+      status('Reach baked. Undo to adjust and bake again.')
+    }
+  })
+}
 async function openFile(file: File) {
+  action=undefined
+  $('reach-report').textContent=''
+  clearCandidate()
   const text = await file.text()
   let next: StudioProject
   let warnings: string[] = []

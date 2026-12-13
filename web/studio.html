@@ -25,6 +25,25 @@
         <h2>Parts & bones</h2>
         <div id="tree"></div>
         <hr />
+        <details id="artwork">
+          <summary>Linked artwork</summary>
+          <p>Compare a project exported by the artwork CLI. Only solid fill edits are accepted.</p>
+          <label class="button">Inspect update<input id="art-input" type="file" accept=".json" hidden /></label>
+          <p id="art-diff" role="status"></p>
+          <button id="art-apply" disabled>Apply colors</button>
+          <button id="art-revert">Discard preview</button>
+        </details>
+        <hr />
+        <details id="reach-panel">
+          <summary>Two-bone reach</summary>
+          <p>Load an action with shoulder, elbow and hand landmarks. Bake a copy into the timeline.</p>
+          <label class="button">Load action<input id="reach-input" type="file" accept=".json" hidden /></label>
+          <label>Bend direction<select id="reach-bend"><option value="1">Positive</option><option value="-1">Negative</option></select></label>
+          <button id="reach-check">Check reach</button>
+          <button id="reach-bake">Bake keys</button>
+          <p id="reach-report"></p>
+        </details>
+        <hr />
         <h2>Mesh rigging</h2>
         <label
           >Grid cells

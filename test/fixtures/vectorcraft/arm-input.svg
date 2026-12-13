@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <g transform="matrix(128 0 0 -128 128 128)">
+    <g id="arm">
+      <circle id="hand" cx="0.3" cy="0.3" r="0.1" fill="#da5026">
+        <animate attributeName="opacity" values="0;1" dur="1s" begin="0s" fill="freeze"/>
+      </circle>
+      <line id="forearm" x1="0" y1="0" x2="0.3" y2="0.3" stroke="#14488b" stroke-width="0.05"/>
+    </g>
+  </g>
+</svg>

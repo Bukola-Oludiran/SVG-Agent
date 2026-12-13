@@ -52,8 +52,10 @@ export function svgRenderer(
     const scale = Math.min(v.width / box.width, v.height / box.height)
     return new DOMMatrix().translate((v.width-box.width*scale)/2,(v.height-box.height*scale)/2).scale(scale).translate(-box.x,-box.y).multiply(svg.getScreenCTM()!.inverse())
   }
+  let documentFrame = new DOMMatrix()
   const measure = () => {
     const ref = coordinateReference()
+    documentFrame = ref.multiply(svg.getScreenCTM()!)
     for (const el of elements) {
       base.set(
         el,
@@ -180,6 +182,13 @@ export function svgRenderer(
             const base =
               visible === undefined ? rest : visible >= 0.5 ? rest > 0 ? rest : 1 : 0
             el.style.opacity = String(base * (factor ?? 1))
+          }
+          // An attached prop can opt into document units so resizing the
+          // standalone player keeps its position relative to the hand.
+          if (el.getAttribute('data-motion-units') === 'document') {
+            const offset = new DOMPoint(dx, dy, 0, 0).matrixTransform(documentFrame)
+            dx = offset.x
+            dy = offset.y
           }
           const inv = parentScreen.get(el)!.inverse()
           m.e += inv.a * dx + inv.c * dy

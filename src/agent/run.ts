@@ -276,13 +276,14 @@ export async function runAgent(brief: string, opts: RunAgentOptions = {}): Promi
   }
 
   if (isDesign) {
-    // Fallback finalize so the caller always gets an artifact, then read results off the session.
+    // Preserve the authored status when recovering a draft after an incomplete session.
+    const finalized = designSession!.finalized
     if (!designSession!.finalized && designSession!.partIds.length > 0) designSession!.finalize()
     return {
       svg: designSession!.finalSvg,
       ir: designSession!.partIds.length > 0 ? designSession!.document : undefined,
       variations: designSession!.variations,
-      finalized: designSession!.finalized,
+      finalized,
       authored: designSession!.authored,
       rendered: designSession!.rendered,
       model: label,

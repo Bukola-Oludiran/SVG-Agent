@@ -1,0 +1,117 @@
+import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
+import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
+import { z } from 'zod'
+import type { ProjectStore } from '../project/store'
+import { bakeReach } from '../motion/ik'
+import { compileMotion } from '../motion/core'
+import { projects } from '../project/schema'
+import { editSchema, hash } from '../project/schema'
+
+const text = (data: unknown) => ({
+  content: [{ type: 'text' as const, text: JSON.stringify(data) }],
+})
+// Bind a server to one initialized directory. Tool inputs never select filesystem paths.
+export function projectServer(store: ProjectStore) {
+  const server = new McpServer({ name: 'svg-agent', version: '1.0.0' })
+  const revision = hash.optional()
+  server.registerTool(
+    'project.open',
+    {
+      description:
+        'Get the current revision, artwork IDs, fills and motion digests.',
+    },
+    async () => text(store.inspect()),
+  )
+  server.registerTool(
+    'scene.inspect',
+    { inputSchema: { revision } },
+    async (a) => text(store.inspect(a.revision)),
+  )
+  server.registerTool(
+    'scene.patch',
+    {
+      description:
+        'Stage a solid fill. Preview the returned revision before committing.',
+      inputSchema: editSchema.shape,
+    },
+    async (a) => text(await store.stage(a)),
+  )
+  server.registerTool(
+    'scene.preview',
+    { inputSchema: { revision, asset: z.string().optional() } },
+    async (a) => ({
+      content: [
+        {
+          type: 'image' as const,
+          mimeType: 'image/png',
+          data: Buffer.from(store.preview(a.asset, a.revision)).toString(
+            'base64',
+          ),
+        },
+      ],
+    }),
+  )
+  server.registerTool(
+    'revision.commit',
+    { inputSchema: { revision: hash } },
+    async (a) => text(store.commit(a.revision)),
+  )
+  for (const action of ['undo', 'redo'] as const) {
+    server.registerTool(
+      'revision.' + action,
+      { inputSchema: { revision: hash } },
+      async (a) => text(store.move(a.revision, action)),
+    )
+  }
+  server.registerTool(
+    'project.export',
+    { inputSchema: { revision } },
+    async (a) => text(store.export(a.revision)),
+  )
+  const selection = { revision, asset: z.string().default('main') }
+  server.registerTool(
+    'scene.measure',
+    {
+      inputSchema: {
+        ...selection,
+        target: z.string(),
+        width: z.number().int().min(16).max(2048).default(512),
+      },
+    },
+    async (a) => text(store.measure(a.target, a.asset, a.width, a.revision)),
+  )
+  const select = (r: string | undefined, key: string) => {
+    const all = projects(store.export(r))
+    if (!Object.hasOwn(all, key)) throw Error('Unknown asset ' + key)
+    return all[key]!
+  }
+  server.registerTool(
+    'motion.inspect',
+    {
+      description: 'Sample the current motion in seconds.',
+      inputSchema: { ...selection, time: z.number().min(0) },
+    },
+    async (a) =>
+      text(compileMotion(select(a.revision, a.asset).motion).sample(a.time)),
+  )
+  for (const command of ['solve', 'bake'] as const)
+    server.registerTool(
+      'motion.' + command,
+      {
+        description:
+          'Check a two-bone reach action or return a separate v1 project with the baked tracks.',
+        inputSchema: { ...selection, action: z.record(z.unknown()) },
+      },
+      async (a) => {
+        const result = bakeReach(
+          select(a.revision, a.asset),
+          command === 'solve' ? { ...a.action, required: false } : a.action,
+        )
+        return text(command === 'solve' ? result.report : result)
+      },
+    )
+  return server
+}
+export async function serve(store: ProjectStore) {
+  await projectServer(store).connect(new StdioServerTransport())
+}

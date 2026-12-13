@@ -37,6 +37,10 @@ function parseFlags(args: string[]): { positional: string[]; flags: Record<strin
 async function main() {
   const [cmd, ...rest] = process.argv.slice(2)
   const { positional, flags } = parseFlags(rest)
+  if (cmd === 'project') {
+    const {projectCommand} = await import('./src/tools/project-cli')
+    return projectCommand(positional,flags)
+  }
   const agent = new SvgAgent()
 
   if (cmd === 'generate') {
@@ -133,6 +137,8 @@ async function main() {
       },
     })
 
+    const draft = !result.finalized || result.budgetAborted || !result.rendered ||
+      (mode === 'illustration' && !result.compositionApproved)
     if (result.ir) {
       writeFileSync(resolve(outDir, 'ir.json'), JSON.stringify(result.ir, null, 2))
       writeFileSync(resolve(outDir, 'design.xml'), documentToXml(result.ir))
@@ -151,6 +157,7 @@ async function main() {
         authored: result.authored,
         rendered: result.rendered,
         finalized: result.finalized,
+        status: !result.svg ? 'empty' : draft ? 'draft' : 'finalized',
         compositionInspections: result.compositionInspections,
         compositionApproved: result.compositionApproved,
         usage: result.usage,
@@ -159,8 +166,9 @@ async function main() {
     )
     for (const v of result.variations ?? []) writeFileSync(resolve(outDir, `logo.${v.name}.svg`), v.svg)
 
-    console.error(`\n✓ agent (${result.model}) — authored×${result.authored}, rendered×${result.rendered}, finalized=${result.finalized}`)
+    console.error(`\n${draft ? "Draft" : "✓"} agent (${result.model}) — authored×${result.authored}, rendered×${result.rendered}, finalized=${result.finalized}`)
     console.error(`  wrote ${outDir}/ (logo.svg, design.xml, ir.json, art-style.json, run.json${result.variations?.length ? `, +${result.variations.length} variations` : ''})`)
+    if (draft) process.exitCode = 3
     return
   }
 
@@ -191,7 +199,7 @@ async function main() {
     return
   }
 
-  console.error('commands: agent (dedicated agent), generate (legacy pipeline), render (deterministic)')
+  console.error('commands: project (editable artwork), agent (dedicated agent), generate (legacy pipeline), render (deterministic)')
   process.exit(1)
 }
 

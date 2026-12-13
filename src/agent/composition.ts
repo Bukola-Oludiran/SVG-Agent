@@ -115,7 +115,9 @@ export interface CompositionVisualJudgment {
 }
 
 export interface SemanticCompositionReport {
+  /** Structural checks and supported geometric tests only. Viewer approval is separate. */
   acceptable: boolean
+  containment?: readonly { id: string; clearance: number | null }[]
   planSha256: string
   missingElementIds: readonly string[]
   missingRelationshipIds: readonly string[]
@@ -148,6 +150,27 @@ export function compositionPlanSha256(plan: CompositionPlan): string {
   return createHash('sha256').update(JSON.stringify(plan)).digest('hex')
 }
 
+// Only infer a circular boundary for an unambiguous two-child ring + dot.
+// More complex artwork still requires explicit visual judgment.
+function ringClearance(node: Shape, from: string, to: string): number | null {
+  if (node.kind !== 'group') return null
+  if (node.id !== from) {
+    for (const child of node.children) {
+      const result = ringClearance(child, from, to)
+      if (result !== null) return result
+    }
+    return null
+  }
+  if (node.children.length !== 2) return null
+  const ring = node.children.find(s => s.id !== to)
+  const dot = node.children.find(s => s.id === to)
+  if (ring?.kind !== 'circle' || dot?.kind !== 'circle' || ring.transform || dot.transform ||
+      ring.paint?.fill?.kind !== 'none' || !ring.paint.stroke || ring.paint.stroke.kind === 'none') return null
+  return ring.r - (ring.paint.strokeWidth ?? 0) / 2 - dot.r -
+    (dot.paint?.stroke && dot.paint.stroke.kind !== 'none' ? (dot.paint.strokeWidth ?? 0) / 2 : 0) -
+    Math.hypot(dot.center.x - ring.center.x, dot.center.y - ring.center.y)
+}
+
 export function inspectSemanticComposition(plan: CompositionPlan, doc: Document): SemanticCompositionReport {
   const ids = new Set<string>()
   const ancestorsById = new Map<string, ReadonlySet<string>>()
@@ -160,7 +183,11 @@ export function inspectSemanticComposition(plan: CompositionPlan, doc: Document)
     .filter((relationship) => relationship.type === 'contains' && ids.has(relationship.from) && ids.has(relationship.to))
     .filter((relationship) => !ancestorsById.get(relationship.to)?.has(relationship.from))
     .map((relationship) => relationship.id)
+  const containment = plan.relationships.filter(r => r.type === 'contains').map(r =>
+    ({ id: r.id, clearance: ringClearance(doc.root, r.from, r.to) }))
   const findings = [
+    ...containment.filter(r => r.clearance !== null && r.clearance < -1e-8)
+      .map(r => `Containment "${r.id}" crosses the visible rim by ${-r.clearance!} normalized units.`),
     ...(missingElementIds.length ? [`Planned semantic elements are absent from the IR: ${missingElementIds.join(', ')}.`] : []),
     ...(missingRelationshipIds.length ? [`Relationships cannot be judged because endpoints are absent: ${missingRelationshipIds.join(', ')}.`] : []),
     ...(structurallyUnboundRelationshipIds.length
@@ -169,6 +196,7 @@ export function inspectSemanticComposition(plan: CompositionPlan, doc: Document)
   ]
   return Object.freeze({
     acceptable: findings.length === 0,
+    containment,
     planSha256: compositionPlanSha256(plan),
     missingElementIds: Object.freeze(missingElementIds),
     missingRelationshipIds: Object.freeze(missingRelationshipIds),

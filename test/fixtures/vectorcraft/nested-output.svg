@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="320" height="160" viewBox="0 0 320 160">
+  <title>nested-input.svg</title>
+  <g id="body">
+    <g id="sleeve">
+      <path id="cuff" d="M108.411 68.145 L190.576 85.61 L185.586 109.085 L103.421 91.621 Z" fill="#135790"/>
+    </g>
+    <path id="alt" d="M100 50 L129.344 56.237 L126.849 67.975 Z" fill="#6319cd" opacity="0"/>
+  </g>
+</svg>

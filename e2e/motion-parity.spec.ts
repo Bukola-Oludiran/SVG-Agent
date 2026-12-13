@@ -13,6 +13,10 @@ for (const panel of [1, 2, 3, 4])
       body: JSON.stringify(result, null, 2),
       contentType: 'application/json',
     })
+    // Layout reads above do not guarantee a painted compositor frame in Chromium.
+    await page.evaluate(() => new Promise<void>((done) =>
+      requestAnimationFrame(() => requestAnimationFrame(() => done())),
+    ))
     await page.screenshot({ path: testInfo.outputPath(`panel-${panel}.png`) })
     expect(result.diagnostics).toEqual([])
     const worst = result.measurements

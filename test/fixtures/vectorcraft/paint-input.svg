@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="gold"><stop stop-color="#feca31"/><stop offset="1" stop-color="#ad5800"/></linearGradient>
+    <clipPath id="edge"><circle cx="128" cy="128" r="72"/></clipPath>
+  </defs>
+  <g id="badge" clip-path="url(#edge)"><rect id="plate" width="256" height="256" fill="url(#gold)"/></g>
+</svg>

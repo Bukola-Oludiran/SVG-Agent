@@ -23,6 +23,8 @@ Deliver a Motion Studio project retaining its original artwork, textures, rest g
 
 Return `project.json`, the rig/probe specifications, and evidence paths. The project opens directly in Motion Studio and plays through the standalone mesh player.
 
+For an arm that will use `project bake`, check `docs/VECTORCRAFT.md` in the checkout. Preserve named rest landmarks. A mesh reach needs an independent root chain. Use the SVG workflow for the supported mug grip. Do not silently drop a mesh attachment.
+
 ## Rigging decisions
 
 - Scopper bundle bone indices become stable IDs such as `tail:bone:0`. Inspect the import rather than reconstructing its bones from appearance.

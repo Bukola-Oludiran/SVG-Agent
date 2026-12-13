@@ -208,3 +208,56 @@ test('rig conversion retains SVG parent groups and accepts paint-only styles', a
   expect(asset.groups.map((g: any) => g.id)).toContain('character')
   expect(asset.parts.every((p: any) => p.parent === 'character')).toBe(true)
 })
+
+for(const fixture of ['nested','mirrored']) test(fixture+' paint survives rotation, random seeks and undo',async({page})=>{
+  const source=readFileSync(resolve('test/fixtures/vectorcraft/'+fixture+'-input.svg'),'utf8')
+  const studio={version:1,source:{kind:'svg',text:source},asset:{kind:'svg',source},motion:{
+    version:1,seed:1,previewDuration:2,presets:[],sequences:[],tracks:[{id:'wave',property:'rotation',target:'body',pivot:{kind:'root'},keys:[{time:0,value:-60},{time:2,value:60}]}]}}
+  await page.evaluate(async p=>{await (window as any).motionStudio.load(p)},studio)
+  const sample=()=>page.evaluate(()=>[1.5,0,1,.5,2].map(t=>{
+    ;(window as any).motionStudio.player.seek(t)
+    const box=document.querySelector('#stage #cuff')!.getBoundingClientRect()
+    return [box.x,box.y,box.width,box.height]
+  }))
+  const original=await sample()
+  await page.locator('#artwork summary').click()
+  const upload=async(value:string)=>page.locator('#art-input').setInputFiles({
+    name:'art.json',mimeType:'application/json',buffer:Buffer.from(value)})
+  await upload(JSON.stringify(studio).replaceAll('rotate(12)','rotate(14)'))
+  await expect(page.locator('#status')).toContainText('structure changed')
+  await upload(JSON.stringify(studio).replaceAll('#135790','#d65931'))
+  await expect(page.locator('#art-diff')).toContainText('cuff')
+  await page.locator('#art-apply').click()
+  await expect(page.locator("#status")).toContainText("Colors updated")
+  await expect(page.locator('#stage #cuff')).toHaveAttribute('fill','#d65931')
+  expect(await sample()).toEqual(original)
+  await page.locator('#undo').click()
+  await expect(page.locator('#stage #cuff')).toHaveAttribute('fill','#135790')
+})
+
+test('bakes a reach and keeps the mug attached during resize and reverse seeks',async({page})=>{
+  await page.locator('#open').setInputFiles(resolve('examples/pickup/cafe.svg'))
+  await expect(page.locator('#stage #hand')).toHaveCount(1)
+  await page.locator('#reach-panel summary').click()
+  await page.locator('#reach-input').setInputFiles(resolve('examples/pickup/action.json'))
+  await expect(page.locator('#reach-report')).toContainText('upper')
+  await page.locator('#reach-check').click()
+  await expect(page.locator('#reach-report')).toContainText('144 frames')
+  await page.locator('#reach-bake').click()
+  await expect(page.locator('#status')).toContainText('Reach baked')
+  for(const width of [1280,1040]){
+    await page.setViewportSize({width,height:800})
+    await page.evaluate(()=>new Promise<void>(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))))
+    const worst=await page.evaluate(()=>{
+      let maximum=0
+      const at=(id:string,x:number,y:number)=>new DOMPoint(x,y).matrixTransform(document.querySelector<SVGGraphicsElement>('#stage #'+id)!.getScreenCTM()!)
+      for(let f=119;f>=48;f-=.5){
+        ;(window as any).motionStudio.player.seek(f/24)
+        const hand=at('hand',876,350),mug=at('mug',843,478)
+        maximum=Math.max(maximum,Math.hypot(hand.x-mug.x,hand.y-mug.y))
+      }
+      return maximum
+    })
+    expect(worst).toBeLessThan(1)
+  }
+})
