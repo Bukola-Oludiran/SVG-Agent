@@ -1,0 +1,9 @@
+{
+  "id": "brace", "upper": "thigh", "lower": "shin", "fps": 24,
+  "chain": {"root":[660,200],"joint":[660,409],"tip":[660,618],"bend":1},
+  "keys": [
+    {"frame":0, "point":[630,540]},
+    {"frame":71, "point":[630,540]}
+  ],
+  "plants": [{"start":0, "end":72, "point":[630,540]}]
+}

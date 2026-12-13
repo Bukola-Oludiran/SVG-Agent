@@ -1,4 +1,5 @@
-import { XMLParser } from 'fast-xml-parser'
+import { IDENT, invert } from '../coords/mat'
+import { svgChainSpace, transformPoint, type Point } from './spaces'
 import { z } from 'zod'
 import {
   compileMotion,
@@ -44,13 +45,22 @@ export const actionSchema = z
       )
       .min(2)
       .max(2048),
+    plants: z
+      .array(z.object({ start: frame, end: frame, point }).strict())
+      .max(128)
+      .optional(),
     grip: z
-      .object({ target: id, start: frame, end: frame, handle: point })
+      .object({
+        target: id,
+        start: frame,
+        end: frame,
+        handle: point,
+        rotateWithWrist: z.boolean().optional(),
+      })
       .strict()
       .optional(),
   })
   .strict()
-type Point = [number, number]
 type Chain = z.infer<typeof chainSchema>
 export type ReachAction = z.input<typeof actionSchema>
 const rad = Math.PI / 180
@@ -99,10 +109,22 @@ export function solveTwoBone(input: Chain, goal: Point) {
 }
 
 // Bake in chronological order only once. Seeking a generated track never
-// depends on the previous seek. SVG inputs use nested, identity-axis groups
-// with document pixels matching the reference viewport. Mesh inputs use
-// normalized y-up rest space, converted to document pixels for solving.
-export function bakeReach(project: StudioProject, input: unknown) {
+// depends on the previous seek. Only bakeReach can publish tracks.
+// inspectReach also reports invalid contacts so the editor can show the miss.
+export interface ReachPose {
+  frame: number
+  root: Point
+  joint: Point
+  tip: Point
+  goal: Point
+  error: number
+  contact: 'grip' | 'plant' | null
+}
+function evaluateReach(
+  project: StudioProject,
+  input: unknown,
+  inspect: boolean,
+) {
   const a = actionSchema.parse(input)
   const { keys, chain, grip, fps } = a,
     asset = project.asset
@@ -115,6 +137,17 @@ export function bakeReach(project: StudioProject, input: unknown) {
   if (count / fps > 3600) throw Error('Action exceeds timeline limit')
   if (grip && (grip.end <= grip.start || grip.end > count))
     throw Error('Invalid grip interval')
+  const plants = [...(a.plants ?? [])].sort((x, y) => x.start - y.start)
+  for (const [i, p] of plants.entries()) {
+    if (p.end <= p.start || p.end > count)
+      throw Error('Invalid plant interval at frame ' + p.start)
+    if (i > 0 && plants[i - 1]!.end > p.start)
+      throw Error('Conflicting plants at frame ' + p.start)
+    if (grip && p.start < grip.end && grip.start < p.end)
+      throw Error(
+        'Plant conflicts with grip at frame ' + Math.max(p.start, grip.start),
+      )
+  }
   const current = compileMotion(project.motion)
   if (project.motion.steps)
     throw Error(
@@ -125,6 +158,9 @@ export function bakeReach(project: StudioProject, input: unknown) {
   for (const t of current.tracks)
     if (ids.has(t.target) && !['opacity', 'visible'].includes(t.property))
       throw Error('Action conflicts with ' + t.id)
+  for (const p of current.spec.presets)
+    if (p.verb === 'blink' && ids.has(p.target))
+      throw Error('Action conflicts with ' + p.id)
   if (asset.kind === 'mesh') {
     const part = asset.parts.find((p) => p.bones.some((b) => b.id === a.upper))
     const upper = part?.bones.find((b) => b.id === a.upper),
@@ -155,68 +191,17 @@ export function bakeReach(project: StudioProject, input: unknown) {
       )
     )
       throw Error('Moving mesh parent needs local target conversion')
-  } else {
-    const index = new Map<
-      string,
-      { parents: string[]; local: boolean; documentUnits: boolean }
-    >()
-    type Node = Record<string, any>
-    function visit(nodes: Node[], parents: string[], local: boolean) {
-      for (const node of nodes) {
-        const attrs = node[':@'] ?? {}
-        const id = attrs['@_id']
-        const valid =
-          local &&
-          !attrs['@_transform'] &&
-          !/transform\s*:/i.test(attrs['@_style'] ?? '')
-        if (id) {
-          if (index.has(id)) throw Error('Duplicate part ' + id)
-          index.set(id, {
-            parents,
-            local: valid,
-            documentUnits: attrs['@_data-motion-units'] === 'document',
-          })
-        }
-        for (const [key, value] of Object.entries(node))
-          if (key !== ':@' && Array.isArray(value))
-            visit(value, id ? [...parents, id] : parents, valid)
-      }
-    }
-    visit(
-      new XMLParser({
-        preserveOrder: true,
-        ignoreAttributes: false,
-        parseAttributeValue: false,
-        processEntities: false,
-      }).parse(asset.source),
-      [],
-      true,
-    )
-    for (const target of ids) {
-      const binding = index.get(target)
-      if (!binding) throw Error('Missing target ' + target)
-      if (!binding.local)
-        throw Error('Action needs untransformed SVG groups in document space')
-      if (
-        binding.parents.some((id) =>
-          current.tracks.some(
-            (t) =>
-              t.target === id && !['opacity', 'visible'].includes(t.property),
-          ),
-        )
-      )
-        throw Error('Animated parent needs local target conversion')
-      if (target === a.lower && !binding.parents.includes(a.upper))
-        throw Error('Lower group must be a child of upper group')
-      if (
-        grip &&
-        target === grip.target &&
-        (!binding.documentUnits || binding.parents.some((id) => ids.has(id)))
-      )
-        throw Error('Use an independent prop with data-motion-units="document"')
-      if (grip && binding.parents.includes(grip.target))
-        throw Error('The prop cannot own the arm')
-    }
+  }
+  const space =
+    asset.kind === 'svg'
+      ? svgChainSpace(asset, current, a.upper, a.lower, grip?.target)
+      : { rest: IDENT, at: () => IDENT }
+  const local = (v: Point) => transformPoint(invert(space.rest), v)
+  const localChain = {
+    ...chain,
+    root: local(chain.root),
+    joint: local(chain.joint),
+    tip: local(chain.tip),
   }
   const track = (
     target: string,
@@ -246,11 +231,26 @@ export function bakeReach(project: StudioProject, input: unknown) {
   )
   const x = grip && track(grip.target, 'x'),
     y = grip && track(grip.target, 'y')
+  const spin =
+    grip?.rotateWithWrist && track(grip.target, 'rotation', grip.handle)
   const keyList = (i: 0 | 1) =>
     keys.map((k) => ({ time: k.frame, value: k.point[i], ease: k.ease }))
   const xs = keyList(0),
     ys = keyList(1)
-  const failures: { frame: number; error: number }[] = []
+  const poses: ReachPose[] = []
+  type Miss = {
+    frame: number
+    error: number
+    reason: 'grip' | 'plant' | 'reach'
+    suggestion: string
+  }
+  const failures: Miss[] = []
+  let spinValue = 0,
+    previousAngle = 0,
+    plantIndex = 0,
+    maxPlantError = 0,
+    pickupError: number | undefined
+  const contactRequired = (f: Miss) => f.reason !== 'reach' || a.required
   let maxError = 0,
     pickup: Point | undefined,
     dx = 0,
@@ -267,41 +267,141 @@ export function bakeReach(project: StudioProject, input: unknown) {
   }
   for (let f = 0; f < count; f++) {
     const time = f / fps
-    const p = solveTwoBone(chain, [sampleKeys(xs, f), sampleKeys(ys, f)])
-    maxError = Math.max(maxError, p.error)
-    if (p.error > a.tolerance) failures.push({ frame: f, error: p.error })
+    while (plants[plantIndex] && plants[plantIndex]!.end <= f) plantIndex++
+    const pin = plants[plantIndex],
+      planted = pin && f >= pin.start
+    const held = grip && f >= grip.start && f < grip.end
+    const goal: Point = planted
+      ? pin.point
+      : [sampleKeys(xs, f), sampleKeys(ys, f)]
+    const parent = space.at(time)
+    const p = solveTwoBone(localChain, transformPoint(invert(parent), goal))
+    const tip = transformPoint(parent, p.tip),
+      joint = transformPoint(parent, p.joint)
+    const error = distance(goal, tip)
+    if (!Number.isFinite(error)) throw Error('Non-finite pose at frame ' + f)
+    if (
+      inspect ||
+      f === 0 ||
+      f === count - 1 ||
+      f === Math.floor(count / 2) ||
+      f === grip?.start ||
+      f === grip?.end ||
+      (error > a.tolerance && !failures.length)
+    )
+      poses.push({
+        frame: f,
+        root: transformPoint(parent, localChain.root),
+        joint,
+        tip,
+        goal,
+        error,
+        contact: planted ? 'plant' : held ? 'grip' : null,
+      })
+    maxError = Math.max(maxError, error)
+    if (planted) maxPlantError = Math.max(maxPlantError, error)
+    if (error > a.tolerance)
+      failures.push({
+        frame: f,
+        error,
+        reason: planted ? 'plant' : 'reach',
+        suggestion: planted
+          ? 'Move the body closer to the planted point or relax the joint limits.'
+          : 'Move the target closer or relax the joint limits.',
+      })
     append(upper, mesh ? -p.upper : p.upper, time, !!chain.upperLimits)
     append(lower, mesh ? -p.lower : p.lower, time, !!chain.lowerLimits)
     if (grip && x && y) {
       if (f === grip.start) {
-        pickup = p.tip
-        if (distance(pickup, grip.handle) > a.tolerance)
-          throw Error('Grip misses handle at frame ' + f)
+        pickup = tip
+        previousAngle = angle(joint, tip)
+        pickupError = distance(tip, grip.handle)
+        maxError = Math.max(maxError, pickupError)
+        if (pickupError > a.tolerance)
+          failures.push({
+            frame: f,
+            error: pickupError,
+            reason: 'grip',
+            suggestion:
+              'Place the target on the prop handle at the pickup frame.',
+          })
       }
       if (pickup && f < grip.end) {
-        dx = p.tip[0] - pickup[0]
-        dy = pickup[1] - p.tip[1]
+        dx = tip[0] - pickup[0]
+        dy = pickup[1] - tip[1]
+        const now = angle(joint, tip)
+        spinValue += wrap(now - previousAngle)
+        previousAngle = now
       }
+      if (spin) spin.keys.push({ time, value: spinValue })
       x.keys.push({ time, value: dx })
       y.keys.push({ time, value: dy })
     }
   }
-  if (a.required && failures.length)
+  const blocked = failures.find(contactRequired)
+  if (!inspect && blocked) {
+    const reason =
+      blocked.reason === 'grip'
+        ? 'Grip misses handle'
+        : blocked.reason === 'plant'
+          ? 'Unreachable plant'
+          : 'Unreachable target'
     throw Error(
-      'Unreachable target at frame ' +
-        failures[0]!.frame +
+      reason +
+        ' at frame ' +
+        blocked.frame +
         ' (error ' +
-        failures[0]!.error +
-        ' px)',
+        blocked.error +
+        ' px). ' +
+        blocked.suggestion,
     )
+  }
+  const report = {
+    frames: count,
+    maxError,
+    failures,
+    canBake: !blocked,
+    ...(plants.length ? { maxPlantError } : {}),
+    ...(grip ? { pickupError } : {}),
+    preview: poses.filter((p) =>
+      [
+        0,
+        count - 1,
+        Math.floor(count / 2),
+        grip?.start,
+        grip?.end,
+        failures[0]?.frame,
+      ].includes(p.frame),
+    ),
+  }
   const motion: MotionSpec = {
     ...project.motion,
     previewDuration: Math.max(project.motion.previewDuration, count / fps),
-    tracks: [...project.motion.tracks, upper, lower, ...(x && y ? [x, y] : [])],
+    tracks: [
+      ...project.motion.tracks,
+      upper,
+      lower,
+      ...(x && y ? [x, y] : []),
+      ...(spin ? [spin] : []),
+    ],
   }
   compileMotion(motion)
   return {
     project: { ...project, motion },
-    report: { frames: count, maxError, failures },
+    report,
+    poses,
   }
+}
+
+export function inspectReach(project: StudioProject, input: unknown) {
+  const {
+    report,
+    poses,
+    project: preview,
+  } = evaluateReach(project, input, true)
+  return { report, poses, previewMotion: preview.motion }
+}
+export function bakeReach(project: StudioProject, input: unknown) {
+  const { project: baked, report } = evaluateReach(project, input, false)
+  return { project: baked, report }
 }

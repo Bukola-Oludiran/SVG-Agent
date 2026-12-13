@@ -189,6 +189,8 @@ export interface MotionController {
   play(): void
   pause(): void
   seek(seconds: number): void
+  /** Temporarily audition other tracks. Omit the argument to restore the source. */
+  preview?(motion?: MotionSpec): void
   revert(): void
   destroy(): void
 }

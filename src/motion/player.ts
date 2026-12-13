@@ -11,7 +11,8 @@ export function controlMotion(
   input: unknown,
   options: MotionOptions = {},
 ): MotionController {
-  const compiled = compileMotion(input)
+  const source = compileMotion(input)
+  let compiled = source
   let time = 0,
     wanted = false,
     resting = true,
@@ -93,6 +94,11 @@ export function controlMotion(
     pause() {
       wanted = false
       stop()
+    },
+    preview(motion) {
+      if (dead) return
+      compiled = motion ? compileMotion(motion) : source
+      if (!resting && (!wanted || !reduced())) render()
     },
     seek(seconds) {
       if (dead) return

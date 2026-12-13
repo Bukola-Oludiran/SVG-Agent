@@ -63,7 +63,7 @@ export async function projectCommand(
         return out(store.master(flags.asset, flags.revision))
       case 'solve':
       case 'bake': {
-        const { bakeReach } = await import('../motion/ik')
+        const { bakeReach, inspectReach } = await import('../motion/ik')
         const { projects } = await import('../project/schema')
         const all = projects(store.export(flags.revision)),
           key = flags.asset ?? 'main'
@@ -71,11 +71,9 @@ export async function projectCommand(
         const action = JSON.parse(
           readFileSync(required(input, 'action JSON'), 'utf8'),
         )
-        const result = bakeReach(
-          all[key]!,
-          command === 'solve' ? { ...action, required: false } : action,
-        )
-        if (command === 'bake') out(JSON.stringify(result.project, null, 2))
+        if (command === 'solve') return inspectReach(all[key]!, action).report
+        const result = bakeReach(all[key]!, action)
+        out(JSON.stringify(result.project, null, 2))
         return result.report
       }
       case 'mcp': {

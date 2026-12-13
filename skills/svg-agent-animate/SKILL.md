@@ -9,6 +9,8 @@ Produce a replayable motion document and visual evidence using SVG-Agent's exist
 
 For a two-bone reach, keep the editable action and rest project together. See `docs/VECTORCRAFT.md` in the checkout and `examples/pickup/action.json`. Check `project solve` before using `project bake`. Inspect the actual rendered grip before and after pickup and release, including fractional seeks. Record any missing evidence.
 
+For moving SVG parents, planted feet and rotating props, read `docs/CONTACTS.md` in the checkout. Run `animate.sh rest.project.json - <new-output-directory> --action action.json`. Check `reach-report.json` for solver failures and `report.json` for rendered `contactChecks`. Preserve the unbaked project and the action with the output. Verify that the declared landmarks coincide with the artwork.
+
 ## Author, capture, inspect
 
 1. Inspect the source and discover real target IDs:

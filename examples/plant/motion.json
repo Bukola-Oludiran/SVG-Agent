@@ -1,0 +1,20 @@
+{
+  "version":1, "seed":1, "previewDuration":3, "presets":[], "sequences":[],
+  "tracks":[
+    {"id":"travel","target":"carriage","property":"x","keys":[
+      {"time":0,"value":0,"ease":"sine.inOut"},
+      {"time":1.5,"value":-170,"ease":"sine.inOut"},
+      {"time":3,"value":0}
+    ]},
+    {"id":"compress","target":"carriage","property":"y","keys":[
+      {"time":0,"value":0,"ease":"sine.inOut"},
+      {"time":1.5,"value":-92,"ease":"sine.inOut"},
+      {"time":3,"value":0}
+    ]},
+    {"id":"tilt","target":"carriage","property":"rotation","pivot":{"kind":"root"},"keys":[
+      {"time":0,"value":0,"ease":"sine.inOut"},
+      {"time":1.5,"value":-16,"ease":"sine.inOut"},
+      {"time":3,"value":0}
+    ]}
+  ]
+}

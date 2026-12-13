@@ -1,3 +1,4 @@
+import {createReachEditor} from './reach-editor'
 import { createMotion } from '../src/motion/player'
 import {
   compileMotion,
@@ -105,6 +106,7 @@ function stop() {
   $('play').textContent = 'Play'
 }
 function updateTime(t: number) {
+  reach.update(t)
   time = t
   input('scrub').value = String(t)
   $('time').textContent = `${t.toFixed(2)}s`
@@ -188,6 +190,7 @@ async function rebuild() {
     status(player.diagnostics.map((d) => d.message).join('\n') || 'Ready')
   } finally {
     unlock()
+    reach.refresh()
   }
 }
 function refresh() {
@@ -689,35 +692,21 @@ listen('art-apply','click',async()=>{
   status('Colors updated. Use Undo to restore the previous artwork.')
 })
 
-let action: import('../src/motion/ik').ReachAction | undefined
-listen('reach-input','change',async()=>{
-  const file=input('reach-input').files?.[0]
-  input('reach-input').value=''
-  if(!file)return
-  action=undefined
-  const {actionSchema}=await import('../src/motion/ik')
-  action=actionSchema.parse(JSON.parse(await file.text()))
-  select('reach-bend').value=String(action.chain.bend)
-  $('reach-report').textContent=action.upper+' → '+action.lower
+const reach=createReachEditor({
+  project:()=>project,
+  time:()=>time,
+  status,
+  save:(name,value)=>download(name,value),
+  seek:(seconds)=>{
+    stop()
+    input('rest-mode').checked=false
+    player?.seek(seconds)
+  },
+  preview:motion=>player?.preview?.(motion),
+  bake:motion=>edit(()=>{project!.motion=motion}),
 })
-for(const op of ['check','bake']){
-  listen('reach-'+op,'click',async()=>{
-    const {bakeReach}=await import('../src/motion/ik')
-    if(!project||!action)throw Error('Open a project and load an action first')
-    const spec={...action,chain:{...action.chain,bend:Number(select('reach-bend').value)}}
-    const result=bakeReach(project,op==='check'?{...spec,required:false}:spec)
-    const {frames,maxError,failures}=result.report
-    $('reach-report').textContent=frames+' frames · peak error '+maxError.toFixed(3)+' px'+
-      (failures.length?' · first miss at frame '+failures[0]!.frame:'')
-    if(op==='bake'){
-      await edit(()=>{project!.motion=result.project.motion})
-      status('Reach baked. Undo to adjust and bake again.')
-    }
-  })
-}
+
 async function openFile(file: File) {
-  action=undefined
-  $('reach-report').textContent=''
   clearCandidate()
   const text = await file.text()
   let next: StudioProject
@@ -762,6 +751,7 @@ async function openFile(file: File) {
   }
   compileMotion(next.motion)
   if (next.asset.kind === 'mesh') validateMesh(next.asset)
+  reach.clear()
   project = next
   selected = ''
   boneId = ''
@@ -1070,6 +1060,7 @@ Object.assign(window, {
     },
     openFile,
     async load(value: StudioProject) {
+      reach.clear()
       project = parseProject(value)
       time = 0
       await rebuild()

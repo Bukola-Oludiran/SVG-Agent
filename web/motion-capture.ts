@@ -381,6 +381,13 @@ Object.assign(window, {
   motionCapture: {
     load,
     seek,
+    async contacts(action: import('../src/motion/ik').ReachAction) {
+      if (!svg || !player) throw Error('Contact measurement requires an SVG project')
+      const {measureContacts} = await import('../src/motion/contact-evidence')
+      player.revert()
+      try {return measureContacts(svg,action,t=>player!.seek(t))}
+      finally {player.revert()}
+    },
     rest() {
       player!.revert()
       return measure(0, true)

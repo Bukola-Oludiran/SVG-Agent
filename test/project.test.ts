@@ -229,3 +229,33 @@ it('rejects corrupted revision bytes before publishing', async () => {
   expect(() => p.commit(staged.revision)).toThrow(/integrity/)
   expect(new ProjectStore(p.dir).inspect()).toEqual(first)
 })
+
+it('lets an MCP client inspect a failed grip without publishing the invalid bake', async () => {
+  const { Client } = await import('@modelcontextprotocol/sdk/client/index.js')
+  const { InMemoryTransport } =
+    await import('@modelcontextprotocol/sdk/inMemory.js')
+  const { projectServer } = await import('../src/tools/server')
+  const p = create()
+  const { revision } = p.init(readFileSync('examples/pickup/cafe.svg', 'utf8'))
+  const action = JSON.parse(readFileSync('examples/pickup/action.json', 'utf8'))
+  action.grip.start = 30
+  const server = projectServer(p)
+  const client = new Client({ name: 'reach-check', version: '1' })
+  const [a, b] = InMemoryTransport.createLinkedPair()
+  await Promise.all([server.connect(a), client.connect(b)])
+  try {
+    const call = (name: string) =>
+      client.callTool({ name, arguments: { action, revision } })
+    const result = await call('motion.solve')
+    const report = JSON.parse((result.content as { text: string }[])[0]!.text)
+    expect(report.canBake).toBe(false)
+    expect(report.failures[0]).toMatchObject({ frame: 30, reason: 'grip' })
+    expect((await call('motion.bake')).isError).toBe(true)
+    action.grip.start = 48
+    expect((await call('motion.bake')).isError).not.toBe(true)
+    expect(p.inspect().revision).toBe(revision)
+  } finally {
+    await client.close()
+    await server.close()
+  }
+})

@@ -18,7 +18,7 @@ async function main() {
     mode = args.shift()
   if (!['inspect', 'capture', 'rig'].includes(mode ?? ''))
     throw new Error(
-      'Usage: motion-agent.mts inspect <source> | capture <source> <motion.json|-> <outDir> | rig <source> <rig.json> <outDir> [--motion file] [--frames 12] [--duration 6] [--size 512] [--prefix p1__] [--joints file] [--exaggerate 1.5]',
+      'Usage: motion-agent.mts inspect <source> | capture <source> <motion.json|-> <outDir> | rig <source> <rig.json> <outDir> [--motion file] [--frames 12] [--duration 6] [--size 512] [--prefix p1__] [--joints file] [--exaggerate 1.5] [--action action.json]',
     )
   const input = args.shift()
   if (!input) throw new Error('Missing source path')
@@ -39,6 +39,7 @@ async function main() {
         '--joints',
         '--motion',
         '--exaggerate',
+        '--action',
       ].includes(key) ||
       value === undefined
     )
@@ -151,10 +152,33 @@ async function main() {
       undefined,
       { timeout: 30000 },
     )
-    const loaded = await page.evaluate(
+    let loaded = await page.evaluate(
       async (payload) => (window as any).motionCapture.load(payload),
       { source, kind, motion, rig, joints, idPrefix: flags['--prefix'] },
     )
+    let contactChecks: { ok: boolean }[] | undefined
+    if (flags['--action']) {
+      if (mode !== 'capture' || exaggerate !== undefined || flags['--prefix'])
+        throw Error('--action requires capture without --prefix or --exaggerate')
+      const { actionSchema, bakeReach, inspectReach } = await import('../src/motion/ik')
+      const raw = await readFile(resolve(flags['--action']), 'utf8')
+      hashes.action = hash(raw)
+      const action = actionSchema.parse(JSON.parse(raw))
+      const { report } = inspectReach(loaded.project, action)
+      await writeFile(join(outDir!, 'reach-report.json'), JSON.stringify(report, null, 2), {flag:'wx'})
+      if (!report.canBake) throw Error('Blocked contact. See reach-report.json for the frame and suggested repair.')
+      const {project} = bakeReach(loaded.project, action)
+      await writeFile(join(outDir!, 'action.json'), raw, {flag:'wx'})
+      await writeFile(join(outDir!, 'rest.project.json'), JSON.stringify(loaded.project,null,2), {flag:'wx'})
+      const previous = loaded.warnings
+      loaded = await page.evaluate(
+        async (payload) => (window as any).motionCapture.load(payload),
+        { source:JSON.stringify(project), kind:'json', joints },
+      )
+      loaded.warnings = [...new Set([...previous,...loaded.warnings])]
+      if (action.grip || action.plants?.length)
+        contactChecks = await page.evaluate(a => (window as any).motionCapture.contacts(a),action)
+    }
     if (mode === 'inspect') {
       console.log(
         JSON.stringify({
@@ -256,6 +280,7 @@ async function main() {
     const measurements = summarizeEvidence(rest, poses),
       deterministic = samePose(poses.at(-1)!, repeated)
     const ok =
+      (contactChecks?.every(c=>c.ok) ?? true) &&
       deterministic &&
       diagnostics.length === 0 &&
       errors.length === 0 &&
@@ -277,6 +302,7 @@ async function main() {
       motion: motionPath,
       metricScope: loaded.metricScope,
       ...(exaggerate !== undefined ? { exaggerate } : {}),
+      ...(contactChecks ? {contactChecks} : {}),
       ...measurements,
       principles,
       deterministic,

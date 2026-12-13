@@ -12,6 +12,10 @@ npm run film -- package pickup-demo/after.film.json pickup-player
 
 Open `pickup-player/film.html` to watch the two-shot film offline. To use VectorCraft, set `VECTORCRAFT_CLI` to its executable before generating the demo. Run `npm run studio` to load `pickup-demo/rest.project.json` and bake `examples/pickup/action.json`. See [the editing and animation guide](docs/VECTORCRAFT.md) for the CLI, MCP server, tests and limits.
 
+## Edit motion and check contacts
+
+[Edit a reach or plant a foot](docs/CONTACTS.md) in Motion Studio. Drag targets, preview the solution, correct a missed pickup and bake ordinary keyframes. The moving leg example checks a planted foot under a mirrored, moving parent. The capture helper measures contact from the rendered SVG.
+
 ## Logo generation
 
 ```

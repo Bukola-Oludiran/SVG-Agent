@@ -36,12 +36,48 @@
         <hr />
         <details id="reach-panel">
           <summary>Two-bone reach</summary>
-          <p>Load an action with shoulder, elbow and hand landmarks. Bake a copy into the timeline.</p>
+          <p>Drag the gold target to adjust the pose. The mint line shows the solution.</p>
           <label class="button">Load action<input id="reach-input" type="file" accept=".json" hidden /></label>
-          <label>Bend direction<select id="reach-bend"><option value="1">Positive</option><option value="-1">Negative</option></select></label>
-          <button id="reach-check">Check reach</button>
-          <button id="reach-bake">Bake keys</button>
-          <p id="reach-report"></p>
+          <div id="reach-tools" hidden>
+            <div class="reach-row">
+              <button id="reach-prev" aria-label="Previous target key">‹</button>
+              <label>Frame <input id="reach-frame" type="number" min="0" step="1" value="0" /></label>
+              <button id="reach-next" aria-label="Next target key">›</button>
+            </div>
+            <div id="reach-strip">
+              <div id="reach-bands"></div>
+              <input id="reach-time" type="range" min="0" step="1" value="0" aria-label="Action frame" />
+            </div>
+            <div id="reach-contact"></div>
+            <div class="reach-row">
+              <label>X <input type="number" id="reach-x" step="any" aria-label="Target X" /></label>
+              <label>Y <input type="number" id="reach-y" step="any" aria-label="Target Y" /></label>
+            </div>
+            <details id="reach-intervals" hidden>
+              <summary>Contact timing</summary>
+              <label>Contact<select id="reach-interval"></select></label>
+              <label>First frame<input id="reach-start" type="number" step="1" min="0" /></label>
+              <label>Last frame<input id="reach-end" type="number" step="1" min="0" /></label>
+              <button id="reach-apply-time">Apply timing</button>
+            </details>
+            <label>Bend<select id="reach-bend"><option value="1">Positive</option><option value="-1">Negative</option></select></label>
+            <details id="reach-limits">
+              <summary>Joint limits</summary>
+              <p>Min and max in degrees. Leave both blank for free rotation.</p>
+              <div class="reach-row">Upper <input id="upper-min" type="number" step="any" aria-label="Upper minimum" placeholder="Min" /><input id="upper-max" type="number" step="any" aria-label="Upper maximum" placeholder="Max" /></div>
+              <div class="reach-row">Lower <input id="lower-min" type="number" step="any" aria-label="Lower minimum" placeholder="Min" /><input id="lower-max" type="number" step="any" aria-label="Lower maximum" placeholder="Max" /></div>
+              <button id="reach-apply">Apply limits</button>
+            </details>
+            <label id="reach-rotate-row"><input id="reach-rotate" type="checkbox" /> Rotate prop with wrist</label>
+            <label><input id="reach-preview" type="checkbox" checked /> Preview motion</label>
+            <label><input id="reach-ghosts" type="checkbox" checked /> Rest and nearby poses</label>
+            <div class="reach-row"><button id="reach-back">Undo target</button><button id="reach-save">Save action</button></div>
+            <button id="reach-check">Check reach</button>
+            <button id="reach-bake">Bake keys</button>
+            <button id="reach-jump" hidden></button>
+          </div>
+          <button id="reach-save-baked" hidden>Save action</button>
+          <p id="reach-report" role="status"></p>
         </details>
         <hr />
         <h2>Mesh rigging</h2>
@@ -97,6 +133,7 @@
       <section id="stage-region">
         <div id="stage"></div>
         <svg id="overlay" aria-label="Rig and pivot controls"></svg>
+        <svg id="reach-overlay" aria-label="Reach target editor"></svg>
         <div id="empty">
           Open SVG, MoonXML, a Scopper bundle, or a studio project.
         </div>

@@ -72,7 +72,7 @@ project bake arm examples/pickup/action.json --out baked.project.json
 
 `chain.root`, `joint`, `tip`, key points and the grip handle use document pixels with positive Y down. The elbow bend is -1 or 1. Optional `upperLimits` and `lowerLimits` use degrees relative to the rest pose. Start at frame zero and use strictly increasing frames. A required reach fails above the configured tolerance, which defaults to 0.5 px. A check can report unreachable frames. A missed initial grip blocks the action. Keys bake at the specified fps, so check subframes separately.
 
-For SVG, nest the lower arm under the upper arm. Keep both chains and their ancestors in untransformed document space. Give the independent prop `data-motion-units="document"`. The prop translates during `[start,end)` and holds its last position after release. Mesh reaches require an independent root chain with matching landmarks. Mesh attachments, moving parents, prop rotation and simultaneous grips are outside this pilot.
+For SVG, nest the lower segment inside the upper segment. Apply transforms to an outer group. Use `data-motion-units="document"` for translated parents and for the independent prop. See [Edit a reach or plant a foot](CONTACTS.md) for moving parents, fixed contacts, optional prop rotation, interactive repairs and rendered measurements.
 
 ## Model Context Protocol
 

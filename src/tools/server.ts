@@ -2,7 +2,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod'
 import type { ProjectStore } from '../project/store'
-import { bakeReach } from '../motion/ik'
+import { bakeReach, inspectReach } from '../motion/ik'
 import { compileMotion } from '../motion/core'
 import { projects } from '../project/schema'
 import { editSchema, hash } from '../project/schema'
@@ -103,11 +103,12 @@ export function projectServer(store: ProjectStore) {
         inputSchema: { ...selection, action: z.record(z.unknown()) },
       },
       async (a) => {
-        const result = bakeReach(
-          select(a.revision, a.asset),
-          command === 'solve' ? { ...a.action, required: false } : a.action,
+        const project = select(a.revision, a.asset)
+        return text(
+          command === 'solve'
+            ? inspectReach(project, a.action).report
+            : bakeReach(project, a.action),
         )
-        return text(command === 'solve' ? result.report : result)
       },
     )
   return server
