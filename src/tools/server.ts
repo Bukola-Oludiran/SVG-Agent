@@ -1,3 +1,6 @@
+import { join } from 'node:path'
+import { AssetCatalog } from '../project/catalog'
+import { catalogAction, searchQuery } from '../project/schema'
 import {
   importReference,
   referenceSchema,
@@ -27,6 +30,17 @@ const text = (data: unknown) => ({
 export function projectServer(store: ProjectStore) {
   const server = new McpServer({ name: 'svg-agent', version: '1.0.0' })
   const revision = hash.optional()
+  const catalog = new AssetCatalog(join(store.dir, 'catalog'))
+  server.registerTool(
+    'catalog.search',
+    { description: 'Find approved versions and exact pins in this project catalog.', inputSchema: searchQuery.shape },
+    async (query) => text(catalog.search(query)),
+  )
+  server.registerTool(
+    'catalog.stage',
+    { description: 'Stage a placement, upgrade or detach. Inspect comparison and scene.preview before revision.commit.', inputSchema: { request: catalogAction } },
+    async ({request}) => text(store.stageAsset(request, catalog)),
+  )
   server.registerTool(
     'project.open',
     {

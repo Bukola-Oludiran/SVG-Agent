@@ -119,6 +119,7 @@ export function inspectSvg(svg: string) {
   for (const ref of refs)
     if (!byId.has(ref)) throw Error('Unresolved SVG reference ' + ref)
   return {
+    root,
     bindings,
     byId,
     serialize: () => new XMLSerializer().serializeToString(root),

@@ -1,0 +1,542 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 700" width="1640" height="700">
+  <defs>
+    <linearGradient id="sapphire" gradientUnits="objectBoundingBox" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#378D91" stop-opacity="1" />
+      <stop offset="0.3333" stop-color="#155168" stop-opacity="1" />
+      <stop offset="0.6667" stop-color="#11324F" stop-opacity="1" />
+      <stop offset="1" stop-color="#0E1B32" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient id="lapis" gradientUnits="objectBoundingBox" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#20536B" stop-opacity="1" />
+      <stop offset="0.5" stop-color="#123249" stop-opacity="1" />
+      <stop offset="1" stop-color="#0B182D" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient id="silk" gradientUnits="objectBoundingBox" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#FFF3C2" stop-opacity="1" />
+      <stop offset="0.5" stop-color="#EFB66C" stop-opacity="1" />
+      <stop offset="1" stop-color="#AB5750" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient id="bronze" gradientUnits="objectBoundingBox" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#FFF2AE" stop-opacity="1" />
+      <stop offset="0.3333" stop-color="#FFBC4D" stop-opacity="1" />
+      <stop offset="0.6667" stop-color="#CD5820" stop-opacity="1" />
+      <stop offset="1" stop-color="#92301F" stop-opacity="1" />
+    </linearGradient>
+  </defs>
+  <g transform="matrix(960 0 0 -960 865 265)">
+    <g data-motion-units="document" id="leviathan">
+      <g data-motion-units="document" id="peduncle">
+        <g data-motion-units="document" id="flukes">
+          <path d="M -0.552 0.004 C -0.573 0.063 -0.562 0.148 -0.458 0.233 C -0.453 0.155 -0.481 0.077 -0.529 0.006 Z" fill="#165464" stroke="#102538" stroke-width="0.0031" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M -0.546 0.023 C -0.511 0.078 -0.466 0.164 -0.458 0.233 C -0.451 0.145 -0.489 0.055 -0.546 0.023 Z" fill="#F6B556" />
+          <path d="M -0.522 0.02 C -0.611 0.061 -0.627 0.242 -0.866 0.246 C -0.778 0.193 -0.811 0.113 -0.692 0.061 C -0.625 0.027 -0.597 0.067 -0.522 -0.006 Z" fill="url(#sapphire)" stroke="#102538" stroke-width="0.0031" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M -0.534 0.018 C -0.632 0.077 -0.629 0.235 -0.866 0.246 C -0.673 0.263 -0.615 0.104 -0.534 0.018 Z" fill="#F6B556" />
+          <path d="M -0.812 0.215 C -0.748 0.182 -0.765 0.09 -0.612 0.053" fill="none" stroke="#60BCC0" stroke-width="0.0018" opacity="0.48" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M -0.795 0.213 C -0.725 0.182 -0.744 0.097 -0.612 0.058" fill="none" stroke="#60BCC0" stroke-width="0.0018" opacity="0.48" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M -0.777 0.21 C -0.702 0.182 -0.723 0.104 -0.612 0.064" fill="none" stroke="#60BCC0" stroke-width="0.0018" opacity="0.48" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M -0.759 0.208 C -0.679 0.182 -0.702 0.111 -0.612 0.069" fill="none" stroke="#60BCC0" stroke-width="0.0018" opacity="0.48" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M -0.742 0.206 C -0.656 0.182 -0.681 0.119 -0.612 0.074" fill="none" stroke="#60BCC0" stroke-width="0.0018" opacity="0.48" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M -0.724 0.204 C -0.633 0.182 -0.66 0.126 -0.612 0.079" fill="none" stroke="#60BCC0" stroke-width="0.0018" opacity="0.48" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M -0.814 0.196 C -0.732 0.059 -0.685 0.083 -0.621 0.049 C -0.773 0.064 -0.765 0.132 -0.814 0.196 Z" fill="#FFE4A2" />
+        </g>
+        <path d="M -0.195 0.061 C -0.349 0.01 -0.481 0.005 -0.565 0.052 C -0.557 -0.045 -0.373 -0.114 -0.221 -0.115 L -0.179 -0.056 Z" fill="url(#sapphire)" stroke="#102538" stroke-width="0.0031" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M -0.558 0.044 C -0.49 0.004 -0.383 0.02 -0.194 0.063 C -0.351 0.003 -0.525 0.001 -0.558 0.044 Z" fill="#277483" />
+        <path d="M -0.556 0.021 C -0.486 -0.048 -0.341 -0.065 -0.223 -0.089 L -0.227 -0.127 C -0.411 -0.109 -0.521 -0.037 -0.556 0.021 Z" fill="url(#silk)" />
+        <path d="M -0.502 -0.029 C -0.459 -0.052 -0.329 -0.079 -0.247 -0.094" fill="none" stroke="#9D624A" stroke-width="0.0015" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M -0.482 -0.042 C -0.439 -0.062 -0.329 -0.091 -0.247 -0.104" fill="none" stroke="#9D624A" stroke-width="0.0015" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M -0.462 -0.054 C -0.418 -0.073 -0.329 -0.102 -0.247 -0.115" fill="none" stroke="#9D624A" stroke-width="0.0015" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M -0.443 -0.067 C -0.397 -0.083 -0.329 -0.114 -0.247 -0.125" fill="none" stroke="#9D624A" stroke-width="0.0015" stroke-linecap="round" stroke-linejoin="round" />
+        <ellipse cx="-0.5302" cy="0.0083" rx="0.0025" ry="0.0025" fill="#7CD0BD" opacity="0.73" />
+        <ellipse cx="-0.5167" cy="0.0026" rx="0.0023" ry="0.0023" fill="#7CD0BD" opacity="0.73" />
+        <ellipse cx="-0.5031" cy="0.0043" rx="0.0013" ry="0.0013" fill="#7CD0BD" opacity="0.73" />
+        <ellipse cx="-0.4896" cy="0.0099" rx="0.0012" ry="0.0012" fill="#7CD0BD" opacity="0.73" />
+        <ellipse cx="-0.476" cy="0.0102" rx="0.0026" ry="0.0026" fill="#7CD0BD" opacity="0.73" />
+        <ellipse cx="-0.4625" cy="0.0038" rx="0.0029" ry="0.0029" fill="#7CD0BD" opacity="0.73" />
+        <ellipse cx="-0.449" cy="-0.0009" rx="0.002" ry="0.002" fill="#7CD0BD" opacity="0.73" />
+        <ellipse cx="-0.4354" cy="0.0019" rx="0.0029" ry="0.0029" fill="#7CD0BD" opacity="0.73" />
+        <ellipse cx="-0.4219" cy="0.0072" rx="0.0022" ry="0.0022" fill="#7CD0BD" opacity="0.73" />
+        <ellipse cx="-0.4083" cy="0.0062" rx="0.0024" ry="0.0024" fill="#7CD0BD" opacity="0.73" />
+        <ellipse cx="-0.3948" cy="-0.0006" rx="0.0014" ry="0.0014" fill="#7CD0BD" opacity="0.73" />
+        <ellipse cx="-0.3812" cy="-0.0043" rx="0.0016" ry="0.0016" fill="#7CD0BD" opacity="0.73" />
+        <ellipse cx="-0.3677" cy="-0.0004" rx="0.0011" ry="0.0011" fill="#7CD0BD" opacity="0.73" />
+        <ellipse cx="-0.3542" cy="0.0044" rx="0.0013" ry="0.0013" fill="#7CD0BD" opacity="0.73" />
+        <ellipse cx="-0.5417" cy="0.0292" rx="0.0198" ry="0.0198" fill="#102538" stroke="#F6B556" stroke-width="0.0021" stroke-linecap="round" stroke-linejoin="round" />
+        <ellipse cx="-0.5417" cy="0.0292" rx="0.0135" ry="0.0135" fill="#165464" stroke="#F6B556" stroke-width="0.0015" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M -0.542 0.04 L -0.54 0.031 L -0.534 0.029 L -0.54 0.027 L -0.542 0.019 L -0.543 0.027 L -0.55 0.029 L -0.543 0.031 Z" fill="#FFE4A2" />
+      </g>
+      <g data-motion-units="document" id="distantFin">
+        <path d="M 0.271 -0.149 C 0.277 -0.252 0.414 -0.361 0.436 -0.317 C 0.378 -0.31 0.44 -0.212 0.34 -0.135 Z" fill="#102538" stroke="#F6B556" stroke-width="0.0031" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 0.341 -0.194 C 0.36 -0.257 0.402 -0.32 0.427 -0.315" fill="none" stroke="#165464" stroke-width="0.0042" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <path d="M -0.281 0.033 C -0.211 0.049 -0.143 0.144 0.198 0.12 C 0.385 0.106 0.477 0.13 0.61 0.08 C 0.727 0.038 0.753 -0.058 0.658 -0.12 C 0.503 -0.253 0.131 -0.26 -0.1 -0.171 C -0.236 -0.124 -0.34 -0.101 -0.42 -0.052 C -0.305 -0.061 -0.3 0.024 -0.281 0.033 Z" fill="url(#sapphire)" stroke="#102538" stroke-width="0.0031" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.269 0.036 C -0.193 0.06 -0.099 0.164 0.254 0.111 C -0.128 0.11 -0.137 0.033 -0.269 0.036 Z" fill="#358890" />
+      <path d="M 0.115 0.107 C 0.391 0.107 0.519 0.125 0.61 0.08 C 0.683 0.052 0.702 0.007 0.707 -0.023 C 0.642 0.117 0.341 0.074 0.115 0.107 Z" fill="#60B8AE" opacity="0.63" />
+      <path d="M 0.158 0.122 C 0.344 0.113 0.477 0.13 0.61 0.082 C 0.688 0.054 0.71 0.004 0.714 -0.023 C 0.67 0.114 0.468 0.099 0.158 0.122 Z" fill="#FFF5BE" />
+      <path d="M -0.295 0.038 C -0.345 0.023 -0.376 -0.016 -0.4 -0.06 C -0.362 -0.08 -0.315 -0.101 -0.277 -0.112 C -0.252 -0.072 -0.217 -0.002 -0.191 0.064 Z" fill="#102538" stroke="#F6B556" stroke-width="0.0031" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.295 0.029 C -0.331 0.015 -0.364 -0.024 -0.386 -0.058 C -0.364 -0.07 -0.316 -0.093 -0.282 -0.1 C -0.27 -0.073 -0.219 0.014 -0.206 0.052 Z" fill="#165464" stroke="#F6B556" stroke-width="0.0021" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.282 0.026 Q -0.343 -0.023 -0.361 -0.067" fill="none" stroke="#53A5A4" stroke-width="0.0021" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.265 0.03 Q -0.316 -0.021 -0.336 -0.076" fill="none" stroke="#53A5A4" stroke-width="0.0021" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.247 0.034 Q -0.289 -0.019 -0.311 -0.085" fill="none" stroke="#53A5A4" stroke-width="0.0021" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.229 0.039 Q -0.261 -0.017 -0.286 -0.095" fill="none" stroke="#53A5A4" stroke-width="0.0021" stroke-linecap="round" stroke-linejoin="round" />
+      <ellipse cx="0.1711" cy="0.0367" rx="0.0007" ry="0.0006" fill="#77DBCC" opacity="0.255" />
+      <ellipse cx="0.1076" cy="0.0478" rx="0.001" ry="0.0007" fill="#77DBCC" opacity="0.216" />
+      <ellipse cx="0.0734" cy="-0.0181" rx="0.0028" ry="0.0026" fill="#77DBCC" opacity="0.511" />
+      <ellipse cx="-0.0959" cy="0.0257" rx="0.0033" ry="0.0016" fill="#77DBCC" opacity="0.258" />
+      <ellipse cx="0.2311" cy="0.0298" rx="0.0008" ry="0.0004" fill="#77DBCC" opacity="0.646" />
+      <ellipse cx="0.0651" cy="0.035" rx="0.0008" ry="0.0007" fill="#77DBCC" opacity="0.507" />
+      <ellipse cx="0.2715" cy="-0.0085" rx="0.0012" ry="0.001" fill="#77DBCC" opacity="0.693" />
+      <ellipse cx="0.3985" cy="0.0436" rx="0.0025" ry="0.0013" fill="#77DBCC" opacity="0.516" />
+      <ellipse cx="-0.2571" cy="0.0095" rx="0.0021" ry="0.0011" fill="#77DBCC" opacity="0.451" />
+      <ellipse cx="0.361" cy="0.0205" rx="0.002" ry="0.001" fill="#77DBCC" opacity="0.72" />
+      <ellipse cx="-0.0362" cy="-0.0079" rx="0.0029" ry="0.0015" fill="#77DBCC" opacity="0.248" />
+      <ellipse cx="0.4923" cy="0.0255" rx="0.0025" ry="0.0013" fill="#77DBCC" opacity="0.298" />
+      <ellipse cx="0.2947" cy="0.0375" rx="0.0024" ry="0.0017" fill="#77DBCC" opacity="0.144" />
+      <ellipse cx="0.488" cy="0.0472" rx="0.0011" ry="0.0009" fill="#77DBCC" opacity="0.29" />
+      <ellipse cx="0.1736" cy="-0.0104" rx="0.0018" ry="0.0019" fill="#77DBCC" opacity="0.211" />
+      <ellipse cx="0.3059" cy="-0.0347" rx="0.0029" ry="0.002" fill="#77DBCC" opacity="0.121" />
+      <ellipse cx="0.5864" cy="0.0379" rx="0.0012" ry="0.0008" fill="#77DBCC" opacity="0.156" />
+      <ellipse cx="0.1139" cy="0.0016" rx="0.0027" ry="0.002" fill="#77DBCC" opacity="0.516" />
+      <ellipse cx="0.1288" cy="-0.0236" rx="0.0016" ry="0.0017" fill="#77DBCC" opacity="0.578" />
+      <ellipse cx="0.076" cy="-0.0147" rx="0.0029" ry="0.0022" fill="#77DBCC" opacity="0.6" />
+      <ellipse cx="0.4493" cy="0.0213" rx="0.0028" ry="0.0026" fill="#77DBCC" opacity="0.219" />
+      <ellipse cx="0.1581" cy="0.0457" rx="0.0008" ry="0.0007" fill="#77DBCC" opacity="0.226" />
+      <ellipse cx="0.0573" cy="-0.01" rx="0.0015" ry="0.0008" fill="#77DBCC" opacity="0.184" />
+      <ellipse cx="0.2125" cy="0.0429" rx="0.0018" ry="0.002" fill="#77DBCC" opacity="0.289" />
+      <ellipse cx="0.1262" cy="-0.0215" rx="0.0011" ry="0.0011" fill="#77DBCC" opacity="0.415" />
+      <ellipse cx="0.3749" cy="0.033" rx="0.0024" ry="0.0019" fill="#77DBCC" opacity="0.547" />
+      <ellipse cx="-0.039" cy="0.0469" rx="0.0031" ry="0.0033" fill="#77DBCC" opacity="0.128" />
+      <ellipse cx="-0.0636" cy="-0.0304" rx="0.0007" ry="0.0007" fill="#77DBCC" opacity="0.382" />
+      <ellipse cx="0.1621" cy="0.0191" rx="0.0023" ry="0.002" fill="#77DBCC" opacity="0.298" />
+      <ellipse cx="0.1691" cy="-0.0017" rx="0.0007" ry="0.0006" fill="#77DBCC" opacity="0.158" />
+      <ellipse cx="-0.1758" cy="0.025" rx="0.0014" ry="0.0012" fill="#77DBCC" opacity="0.606" />
+      <ellipse cx="0.0872" cy="0.0035" rx="0.002" ry="0.0011" fill="#77DBCC" opacity="0.71" />
+      <ellipse cx="0.1891" cy="0.0162" rx="0.0026" ry="0.002" fill="#77DBCC" opacity="0.719" />
+      <ellipse cx="-0.2522" cy="0.0102" rx="0.003" ry="0.003" fill="#77DBCC" opacity="0.134" />
+      <ellipse cx="-0.027" cy="0.0174" rx="0.0021" ry="0.0014" fill="#77DBCC" opacity="0.361" />
+      <ellipse cx="0.4552" cy="0.0249" rx="0.0022" ry="0.0019" fill="#77DBCC" opacity="0.54" />
+      <ellipse cx="-0.05" cy="-0.0227" rx="0.0018" ry="0.0019" fill="#77DBCC" opacity="0.25" />
+      <ellipse cx="-0.0134" cy="0.0166" rx="0.0012" ry="0.0007" fill="#77DBCC" opacity="0.183" />
+      <ellipse cx="-0.1999" cy="0.0053" rx="0.0007" ry="0.0008" fill="#77DBCC" opacity="0.312" />
+      <ellipse cx="0.1522" cy="-0.0261" rx="0.0021" ry="0.0013" fill="#77DBCC" opacity="0.161" />
+      <ellipse cx="-0.0936" cy="0.0105" rx="0.0018" ry="0.0013" fill="#77DBCC" opacity="0.358" />
+      <ellipse cx="-0.2254" cy="0.0295" rx="0.0013" ry="0.0012" fill="#77DBCC" opacity="0.676" />
+      <ellipse cx="-0.0818" cy="0.0252" rx="0.0031" ry="0.0031" fill="#77DBCC" opacity="0.582" />
+      <ellipse cx="0.2554" cy="0.0012" rx="0.0018" ry="0.0012" fill="#77DBCC" opacity="0.383" />
+      <ellipse cx="0.0873" cy="0.0475" rx="0.0019" ry="0.0011" fill="#77DBCC" opacity="0.211" />
+      <ellipse cx="0.3667" cy="0.0487" rx="0.0014" ry="0.0009" fill="#77DBCC" opacity="0.454" />
+      <ellipse cx="0.0927" cy="-0.0111" rx="0.0008" ry="0.0009" fill="#77DBCC" opacity="0.129" />
+      <ellipse cx="0.2834" cy="-0.0239" rx="0.0022" ry="0.0015" fill="#77DBCC" opacity="0.199" />
+      <ellipse cx="-0.2308" cy="-0.0077" rx="0.0032" ry="0.0024" fill="#77DBCC" opacity="0.251" />
+      <ellipse cx="-0.1893" cy="0.0063" rx="0.0017" ry="0.0015" fill="#77DBCC" opacity="0.574" />
+      <ellipse cx="-0.0519" cy="-0.023" rx="0.0012" ry="0.001" fill="#77DBCC" opacity="0.346" />
+      <ellipse cx="-0.0072" cy="0.0321" rx="0.0021" ry="0.0016" fill="#77DBCC" opacity="0.39" />
+      <ellipse cx="0.1658" cy="-0.0187" rx="0.003" ry="0.0031" fill="#77DBCC" opacity="0.521" />
+      <ellipse cx="0.0887" cy="-0.0195" rx="0.001" ry="0.001" fill="#77DBCC" opacity="0.188" />
+      <ellipse cx="0.5124" cy="0.037" rx="0.0007" ry="0.0006" fill="#77DBCC" opacity="0.146" />
+      <ellipse cx="0.2562" cy="0" rx="0.0032" ry="0.0017" fill="#77DBCC" opacity="0.265" />
+      <ellipse cx="0.2969" cy="0.0084" rx="0.0013" ry="0.0006" fill="#77DBCC" opacity="0.606" />
+      <ellipse cx="-0.2479" cy="-0.005" rx="0.0019" ry="0.0013" fill="#77DBCC" opacity="0.24" />
+      <ellipse cx="-0.0065" cy="-0.0037" rx="0.0032" ry="0.0029" fill="#77DBCC" opacity="0.513" />
+      <ellipse cx="-0.138" cy="0.0032" rx="0.0017" ry="0.0011" fill="#77DBCC" opacity="0.377" />
+      <ellipse cx="-0.2601" cy="0.0178" rx="0.0009" ry="0.0009" fill="#77DBCC" opacity="0.383" />
+      <ellipse cx="0.3106" cy="-0.0085" rx="0.003" ry="0.0022" fill="#77DBCC" opacity="0.655" />
+      <ellipse cx="0.37" cy="0.0192" rx="0.0006" ry="0.0005" fill="#77DBCC" opacity="0.711" />
+      <ellipse cx="-0.229" cy="-0.0346" rx="0.0023" ry="0.0021" fill="#77DBCC" opacity="0.408" />
+      <ellipse cx="0.0745" cy="-0.0142" rx="0.0029" ry="0.0019" fill="#77DBCC" opacity="0.367" />
+      <ellipse cx="0.0466" cy="0.0292" rx="0.0024" ry="0.0015" fill="#77DBCC" opacity="0.203" />
+      <ellipse cx="0.0508" cy="0.043" rx="0.0031" ry="0.0016" fill="#77DBCC" opacity="0.663" />
+      <ellipse cx="-0.0149" cy="-0.0385" rx="0.0033" ry="0.0035" fill="#77DBCC" opacity="0.436" />
+      <ellipse cx="0.184" cy="0.0408" rx="0.0007" ry="0.0007" fill="#77DBCC" opacity="0.629" />
+      <ellipse cx="-0.0586" cy="0.0474" rx="0.0029" ry="0.0025" fill="#77DBCC" opacity="0.539" />
+      <ellipse cx="0.1931" cy="0.0326" rx="0.0029" ry="0.0019" fill="#77DBCC" opacity="0.528" />
+      <ellipse cx="0.6176" cy="0.0211" rx="0.0011" ry="0.001" fill="#77DBCC" opacity="0.46" />
+      <ellipse cx="0.2807" cy="0.0491" rx="0.0022" ry="0.0023" fill="#77DBCC" opacity="0.302" />
+      <ellipse cx="0.3495" cy="0.0371" rx="0.0013" ry="0.0013" fill="#77DBCC" opacity="0.5" />
+      <ellipse cx="-0.1138" cy="-0.0236" rx="0.0018" ry="0.0014" fill="#77DBCC" opacity="0.461" />
+      <ellipse cx="0.2352" cy="-0.0054" rx="0.0019" ry="0.0013" fill="#77DBCC" opacity="0.34" />
+      <ellipse cx="-0.0971" cy="0.0418" rx="0.0016" ry="0.0018" fill="#77DBCC" opacity="0.139" />
+      <ellipse cx="0.0072" cy="0.0488" rx="0.0031" ry="0.0024" fill="#77DBCC" opacity="0.148" />
+      <ellipse cx="-0.1633" cy="0.0198" rx="0.0023" ry="0.0026" fill="#77DBCC" opacity="0.544" />
+      <ellipse cx="0.3101" cy="0.047" rx="0.0017" ry="0.0013" fill="#77DBCC" opacity="0.658" />
+      <ellipse cx="0.0081" cy="0.0137" rx="0.0029" ry="0.0031" fill="#77DBCC" opacity="0.595" />
+      <ellipse cx="-0.1837" cy="0.0238" rx="0.0017" ry="0.0014" fill="#77DBCC" opacity="0.452" />
+      <ellipse cx="0.063" cy="0.0151" rx="0.0023" ry="0.0016" fill="#77DBCC" opacity="0.216" />
+      <ellipse cx="0.3324" cy="0.0249" rx="0.0024" ry="0.0014" fill="#77DBCC" opacity="0.681" />
+      <ellipse cx="-0.2403" cy="-0.0371" rx="0.0017" ry="0.0014" fill="#77DBCC" opacity="0.576" />
+      <ellipse cx="0.0055" cy="-0.0062" rx="0.0013" ry="0.0012" fill="#77DBCC" opacity="0.431" />
+      <ellipse cx="-0.0022" cy="0.0221" rx="0.0016" ry="0.0015" fill="#77DBCC" opacity="0.46" />
+      <ellipse cx="0.0487" cy="-0.0017" rx="0.0031" ry="0.0025" fill="#77DBCC" opacity="0.482" />
+      <ellipse cx="0.2589" cy="0.0278" rx="0.0031" ry="0.0015" fill="#77DBCC" opacity="0.173" />
+      <ellipse cx="0.2937" cy="-0.0163" rx="0.003" ry="0.0029" fill="#77DBCC" opacity="0.238" />
+      <ellipse cx="-0.2531" cy="0.0269" rx="0.0027" ry="0.0016" fill="#77DBCC" opacity="0.482" />
+      <ellipse cx="0.124" cy="-0.0076" rx="0.0017" ry="0.0016" fill="#77DBCC" opacity="0.184" />
+      <ellipse cx="-0.2497" cy="0.0293" rx="0.0016" ry="0.0013" fill="#77DBCC" opacity="0.708" />
+      <ellipse cx="0.2237" cy="0.029" rx="0.0011" ry="0.0011" fill="#77DBCC" opacity="0.689" />
+      <ellipse cx="0.2244" cy="-0.0171" rx="0.0007" ry="0.0004" fill="#77DBCC" opacity="0.225" />
+      <ellipse cx="0.1554" cy="0.0277" rx="0.002" ry="0.0021" fill="#77DBCC" opacity="0.41" />
+      <ellipse cx="-0.1862" cy="-0.0264" rx="0.0031" ry="0.0035" fill="#77DBCC" opacity="0.301" />
+      <ellipse cx="0.1145" cy="-0.0046" rx="0.0026" ry="0.0014" fill="#77DBCC" opacity="0.443" />
+      <ellipse cx="-0.2229" cy="0.0088" rx="0.0011" ry="0.0012" fill="#77DBCC" opacity="0.655" />
+      <ellipse cx="0.0607" cy="0.0061" rx="0.0015" ry="0.0016" fill="#77DBCC" opacity="0.309" />
+      <ellipse cx="0.2992" cy="0.0003" rx="0.0016" ry="0.0008" fill="#77DBCC" opacity="0.525" />
+      <ellipse cx="0.2085" cy="-0.0327" rx="0.0031" ry="0.0035" fill="#77DBCC" opacity="0.357" />
+      <ellipse cx="0.1572" cy="0.0092" rx="0.0011" ry="0.0009" fill="#77DBCC" opacity="0.395" />
+      <ellipse cx="-0.0936" cy="-0.0134" rx="0.0029" ry="0.0015" fill="#77DBCC" opacity="0.525" />
+      <ellipse cx="-0.268" cy="0.0486" rx="0.002" ry="0.0017" fill="#77DBCC" opacity="0.126" />
+      <ellipse cx="-0.2383" cy="-0.0077" rx="0.0021" ry="0.002" fill="#77DBCC" opacity="0.152" />
+      <ellipse cx="-0.0295" cy="0.0435" rx="0.0015" ry="0.0014" fill="#77DBCC" opacity="0.493" />
+      <ellipse cx="-0.2296" cy="0.0047" rx="0.0029" ry="0.0027" fill="#77DBCC" opacity="0.341" />
+      <ellipse cx="-0.2612" cy="-0.0064" rx="0.002" ry="0.0011" fill="#77DBCC" opacity="0.693" />
+      <ellipse cx="0.3096" cy="-0.0261" rx="0.0023" ry="0.0026" fill="#77DBCC" opacity="0.446" />
+      <ellipse cx="-0.1634" cy="-0.0043" rx="0.0027" ry="0.0013" fill="#77DBCC" opacity="0.224" />
+      <ellipse cx="-0.1616" cy="0.0459" rx="0.0008" ry="0.0005" fill="#77DBCC" opacity="0.655" />
+      <path d="M -0.24 -0.065 L -0.239 -0.069 L -0.237 -0.07 L -0.239 -0.07 L -0.24 -0.074 L -0.241 -0.07 L -0.243 -0.07 L -0.241 -0.069 Z" fill="#FFF5BE" />
+      <path d="M 0.293 -0.025 L 0.294 -0.028 L 0.296 -0.029 L 0.294 -0.029 L 0.293 -0.032 L 0.292 -0.029 L 0.29 -0.029 L 0.292 -0.028 Z" fill="#FFF5BE" />
+      <path d="M -0.223 -0.019 L -0.222 -0.024 L -0.219 -0.025 L -0.222 -0.026 L -0.223 -0.03 L -0.224 -0.026 L -0.227 -0.025 L -0.224 -0.024 Z" fill="#FFF5BE" />
+      <path d="M 0.032 -0.051 L 0.032 -0.055 L 0.035 -0.056 L 0.032 -0.056 L 0.032 -0.06 L 0.031 -0.056 L 0.028 -0.056 L 0.031 -0.055 Z" fill="#FFF5BE" />
+      <path d="M -0.144 -0.065 L -0.143 -0.069 L -0.14 -0.07 L -0.143 -0.07 L -0.144 -0.074 L -0.144 -0.07 L -0.147 -0.07 L -0.144 -0.069 Z" fill="#FFF5BE" />
+      <path d="M -0.02 -0.011 L -0.02 -0.014 L -0.017 -0.015 L -0.02 -0.016 L -0.02 -0.019 L -0.021 -0.016 L -0.024 -0.015 L -0.021 -0.014 Z" fill="#FFF5BE" />
+      <path d="M -0.194 -0.038 L -0.194 -0.042 L -0.191 -0.042 L -0.194 -0.043 L -0.194 -0.047 L -0.195 -0.043 L -0.198 -0.042 L -0.195 -0.042 Z" fill="#FFF5BE" />
+      <path d="M 0.291 0.016 L 0.292 0.011 L 0.296 0.01 L 0.292 0.009 L 0.291 0.004 L 0.29 0.009 L 0.287 0.01 L 0.29 0.011 Z" fill="#FFF5BE" />
+      <path d="M 0.277 -0.014 L 0.278 -0.018 L 0.28 -0.018 L 0.278 -0.019 L 0.277 -0.023 L 0.276 -0.019 L 0.274 -0.018 L 0.276 -0.018 Z" fill="#FFF5BE" />
+      <path d="M -0.103 -0.076 L -0.102 -0.079 L -0.099 -0.08 L -0.102 -0.081 L -0.103 -0.084 L -0.103 -0.081 L -0.106 -0.08 L -0.103 -0.079 Z" fill="#FFF5BE" />
+      <path d="M 0.212 -0.037 L 0.213 -0.04 L 0.215 -0.041 L 0.213 -0.041 L 0.212 -0.045 L 0.211 -0.041 L 0.209 -0.041 L 0.211 -0.04 Z" fill="#FFF5BE" />
+      <path d="M -0.11 -0.022 L -0.109 -0.026 L -0.106 -0.027 L -0.109 -0.028 L -0.11 -0.032 L -0.111 -0.028 L -0.114 -0.027 L -0.111 -0.026 Z" fill="#FFF5BE" />
+      <path d="M 0.153 -0.023 L 0.154 -0.026 L 0.156 -0.027 L 0.154 -0.028 L 0.153 -0.031 L 0.152 -0.028 L 0.15 -0.027 L 0.152 -0.026 Z" fill="#FFF5BE" />
+      <path d="M 0.313 -0.008 L 0.314 -0.012 L 0.317 -0.013 L 0.314 -0.014 L 0.313 -0.018 L 0.313 -0.014 L 0.31 -0.013 L 0.313 -0.012 Z" fill="#FFF5BE" />
+      <path d="M 0.048 -0.042 L 0.049 -0.047 L 0.052 -0.048 L 0.049 -0.049 L 0.048 -0.054 L 0.047 -0.049 L 0.043 -0.048 L 0.047 -0.047 Z" fill="#FFF5BE" />
+      <path d="M -0.238 -0.018 L -0.237 -0.02 L -0.235 -0.021 L -0.237 -0.021 L -0.238 -0.024 L -0.238 -0.021 L -0.24 -0.021 L -0.238 -0.02 Z" fill="#FFF5BE" />
+      <path d="M -0.255 -0.031 L -0.255 -0.033 L -0.253 -0.034 L -0.255 -0.034 L -0.255 -0.036 L -0.256 -0.034 L -0.257 -0.034 L -0.256 -0.033 Z" fill="#FFF5BE" />
+      <path d="M 0.314 -0.029 L 0.315 -0.033 L 0.319 -0.034 L 0.315 -0.035 L 0.314 -0.04 L 0.314 -0.035 L 0.31 -0.034 L 0.314 -0.033 Z" fill="#FFF5BE" />
+      <path d="M -0.136 -0.005 L -0.135 -0.01 L -0.131 -0.011 L -0.135 -0.012 L -0.136 -0.017 L -0.137 -0.012 L -0.141 -0.011 L -0.137 -0.01 Z" fill="#FFF5BE" />
+      <path d="M 0.327 -0.031 L 0.328 -0.036 L 0.331 -0.037 L 0.328 -0.038 L 0.327 -0.043 L 0.326 -0.038 L 0.322 -0.037 L 0.326 -0.036 Z" fill="#FFF5BE" />
+      <path d="M 0.184 -0.045 L 0.185 -0.047 L 0.186 -0.047 L 0.185 -0.048 L 0.184 -0.05 L 0.184 -0.048 L 0.182 -0.047 L 0.184 -0.047 Z" fill="#FFF5BE" />
+      <path d="M 0.311 0.013 L 0.311 0.011 L 0.313 0.01 L 0.311 0.01 L 0.311 0.007 L 0.31 0.01 L 0.308 0.01 L 0.31 0.011 Z" fill="#FFF5BE" />
+      <path d="M -0.086 -0.035 L -0.086 -0.037 L -0.084 -0.038 L -0.086 -0.038 L -0.086 -0.04 L -0.086 -0.038 L -0.088 -0.038 L -0.086 -0.037 Z" fill="#FFF5BE" />
+      <path d="M 0.009 -0.065 L 0.01 -0.069 L 0.012 -0.069 L 0.01 -0.07 L 0.009 -0.073 L 0.009 -0.07 L 0.006 -0.069 L 0.009 -0.069 Z" fill="#FFF5BE" />
+      <path d="M -0.071 -0.049 L -0.069 -0.054 L -0.066 -0.055 L -0.069 -0.056 L -0.071 -0.062 L -0.072 -0.056 L -0.075 -0.055 L -0.072 -0.054 Z" fill="#FFF5BE" />
+      <path d="M 0.092 0.015 L 0.092 0.011 L 0.095 0.01 L 0.092 0.01 L 0.092 0.006 L 0.091 0.01 L 0.088 0.01 L 0.091 0.011 Z" fill="#FFF5BE" />
+      <path d="M -0.047 -0.026 L -0.046 -0.029 L -0.044 -0.03 L -0.046 -0.031 L -0.047 -0.034 L -0.047 -0.031 L -0.049 -0.03 L -0.047 -0.029 Z" fill="#FFF5BE" />
+      <path d="M -0.256 -0.039 L -0.256 -0.042 L -0.254 -0.042 L -0.256 -0.043 L -0.256 -0.045 L -0.257 -0.043 L -0.258 -0.042 L -0.257 -0.042 Z" fill="#FFF5BE" />
+      <path d="M -0.141 0.018 L -0.14 0.014 L -0.137 0.013 L -0.14 0.012 L -0.141 0.008 L -0.142 0.012 L -0.145 0.013 L -0.142 0.014 Z" fill="#FFF5BE" />
+      <path d="M -0.166 0.005 L -0.165 0 L -0.162 -0.001 L -0.165 -0.002 L -0.166 -0.006 L -0.167 -0.002 L -0.17 -0.001 L -0.167 0 Z" fill="#FFF5BE" />
+      <path d="M 0.041 0.012 L 0.041 0.008 L 0.044 0.007 L 0.041 0.007 L 0.041 0.003 L 0.04 0.007 L 0.037 0.007 L 0.04 0.008 Z" fill="#FFF5BE" />
+      <path d="M 0.185 -0.051 L 0.185 -0.054 L 0.187 -0.055 L 0.185 -0.055 L 0.185 -0.058 L 0.184 -0.055 L 0.182 -0.055 L 0.184 -0.054 Z" fill="#FFF5BE" />
+      <ellipse cx="0.5573" cy="0.0594" rx="0.0063" ry="0.0031" fill="#6EBEB0" />
+      <ellipse cx="0.576" cy="0.0578" rx="0.0059" ry="0.0031" fill="#6EBEB0" />
+      <ellipse cx="0.5948" cy="0.0531" rx="0.0056" ry="0.0031" fill="#6EBEB0" />
+      <ellipse cx="0.6135" cy="0.0453" rx="0.0053" ry="0.0031" fill="#6EBEB0" />
+      <ellipse cx="0.6323" cy="0.0344" rx="0.0049" ry="0.0031" fill="#6EBEB0" />
+      <ellipse cx="0.651" cy="0.0203" rx="0.0046" ry="0.0031" fill="#6EBEB0" />
+      <path d="M -0.287 -0.104 C -0.089 -0.151 0.063 -0.105 0.264 -0.1 C 0.521 -0.082 0.647 -0.091 0.715 -0.021 C 0.729 -0.122 0.505 -0.269 0.098 -0.219 C -0.091 -0.204 -0.227 -0.13 -0.287 -0.104 Z" fill="url(#silk)" stroke="#102538" stroke-width="0.0031" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.219 -0.123 C -0.001 -0.167 0.581 -0.103 0.69 -0.061" fill="none" stroke="#935342" stroke-width="0.0018" opacity="0.74" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.185 -0.133 C 0.003 -0.172 0.566 -0.121 0.68 -0.069" fill="none" stroke="#935342" stroke-width="0.0018" opacity="0.74" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.152 -0.143 C 0.008 -0.177 0.55 -0.139 0.671 -0.078" fill="none" stroke="#935342" stroke-width="0.0018" opacity="0.74" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.118 -0.153 C 0.013 -0.182 0.534 -0.157 0.662 -0.087" fill="none" stroke="#935342" stroke-width="0.0018" opacity="0.74" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.085 -0.163 C 0.018 -0.187 0.519 -0.175 0.653 -0.095" fill="none" stroke="#935342" stroke-width="0.0018" opacity="0.74" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.051 -0.173 C 0.023 -0.192 0.503 -0.193 0.643 -0.104" fill="none" stroke="#935342" stroke-width="0.0018" opacity="0.74" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.018 -0.183 C 0.027 -0.197 0.488 -0.211 0.634 -0.113" fill="none" stroke="#935342" stroke-width="0.0018" opacity="0.74" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 0.015 -0.193 C 0.032 -0.202 0.472 -0.229 0.625 -0.121" fill="none" stroke="#935342" stroke-width="0.0018" opacity="0.74" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 0.049 -0.203 C 0.037 -0.207 0.456 -0.247 0.616 -0.13" fill="none" stroke="#935342" stroke-width="0.0018" opacity="0.74" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 0.172 -0.108 C 0.398 -0.076 0.632 -0.107 0.715 -0.021 C 0.65 -0.121 0.397 -0.089 0.172 -0.108 Z" fill="#FFF5BE" />
+      <path d="M 0.358 -0.084 C 0.524 -0.093 0.647 -0.069 0.713 -0.016 C 0.665 -0.083 0.521 -0.095 0.358 -0.084 Z" fill="#102538" />
+      <path d="M 0.294 -0.041 C 0.344 0.007 0.398 0.004 0.455 -0.031 C 0.418 -0.018 0.355 -0.09 0.294 -0.041 Z" fill="#0A1E32" />
+      <path d="M 0.3 -0.027 C 0.329 0.001 0.367 0.011 0.406 -0.009" fill="none" stroke="#59B9AE" stroke-width="0.0031" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 0.32 -0.055 C 0.36 -0.081 0.409 -0.065 0.432 -0.041" fill="none" stroke="#F6B556" stroke-width="0.0021" stroke-linecap="round" stroke-linejoin="round" />
+      <g data-motion-units="document" id="iris">
+        <ellipse cx="0.376" cy="-0.0354" rx="0.024" ry="0.024" fill="#102538" stroke="#F6B556" stroke-width="0.0029" stroke-linecap="round" stroke-linejoin="round" />
+        <ellipse cx="0.376" cy="-0.0354" rx="0.0177" ry="0.0177" fill="url(#bronze)" />
+        <ellipse cx="0.3792" cy="-0.0333" rx="0.0125" ry="0.0125" fill="#102033" />
+        <ellipse cx="0.3854" cy="-0.0271" rx="0.0052" ry="0.0052" fill="#FFF5BE" />
+        <ellipse cx="0.3719" cy="-0.0406" rx="0.0025" ry="0.0025" fill="#FFF5BE" />
+      </g>
+      <path d="M 0.453 -0.027 L 0.469 -0.02 L 0.456 -0.032 Z" fill="#F6B556" />
+      <path d="M 0.473 -0.023 L 0.489 -0.015 L 0.476 -0.028 Z" fill="#F6B556" />
+      <path d="M 0.493 -0.019 L 0.508 -0.009 L 0.496 -0.024 Z" fill="#F6B556" />
+      <path d="M 0.513 -0.015 L 0.528 -0.004 L 0.516 -0.02 Z" fill="#F6B556" />
+      <ellipse cx="0.4177" cy="-0.0479" rx="0.0027" ry="0.0027" fill="#FFF5BE" />
+      <ellipse cx="0.4406" cy="-0.0499" rx="0.0025" ry="0.0025" fill="#FFF5BE" />
+      <ellipse cx="0.4635" cy="-0.051" rx="0.0023" ry="0.0023" fill="#FFF5BE" />
+      <ellipse cx="0.4865" cy="-0.0506" rx="0.0021" ry="0.0021" fill="#FFF5BE" />
+      <ellipse cx="0.5094" cy="-0.049" rx="0.002" ry="0.002" fill="#FFF5BE" />
+      <ellipse cx="0.5323" cy="-0.0468" rx="0.0018" ry="0.0018" fill="#FFF5BE" />
+      <ellipse cx="0.5552" cy="-0.0452" rx="0.0016" ry="0.0016" fill="#FFF5BE" />
+      <path d="M -0.253 0.053 C -0.082 0.132 0.124 0.146 0.271 0.115 C 0.176 -0.022 0.015 -0.096 -0.074 -0.116 C -0.134 -0.097 -0.193 -0.028 -0.253 0.053 Z" fill="#102538" stroke="#F6B556" stroke-width="0.0042" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.237 0.052 C -0.107 0.103 0.053 0.144 0.25 0.114 C 0.148 -0.012 -0.005 -0.071 -0.073 -0.1 C -0.144 -0.065 -0.189 -0.01 -0.237 0.052 Z" fill="#982538" stroke="#FF712C" stroke-width="0.0031" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.21 0.049 C -0.083 0.091 0.049 0.119 0.207 0.1 C 0.12 0.01 0.014 -0.036 -0.069 -0.073 C -0.118 -0.051 -0.174 0.011 -0.21 0.049 Z" fill="#BC3640" stroke="#F6B556" stroke-width="0.0021" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.191 0.041 C -0.185 0.073 -0.142 0.073 -0.134 0.041" fill="none" stroke="#F6B556" stroke-width="0.0013" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.185 0.041 C -0.181 0.068 -0.145 0.068 -0.14 0.041" fill="none" stroke="#F6B556" stroke-width="0.0013" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.18 0.041 C -0.177 0.063 -0.148 0.063 -0.145 0.041" fill="none" stroke="#F6B556" stroke-width="0.0013" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.175 0.041 C -0.173 0.057 -0.151 0.057 -0.15 0.041" fill="none" stroke="#F6B556" stroke-width="0.0013" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.129 0.048 C -0.124 0.08 -0.08 0.08 -0.073 0.048" fill="none" stroke="#F6B556" stroke-width="0.0013" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.124 0.048 C -0.12 0.075 -0.083 0.075 -0.078 0.048" fill="none" stroke="#F6B556" stroke-width="0.0013" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.119 0.048 C -0.116 0.07 -0.086 0.07 -0.083 0.048" fill="none" stroke="#F6B556" stroke-width="0.0013" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.114 0.048 C -0.111 0.065 -0.09 0.065 -0.089 0.048" fill="none" stroke="#F6B556" stroke-width="0.0013" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.068 0.055 C -0.062 0.088 -0.019 0.088 -0.011 0.055" fill="none" stroke="#F6B556" stroke-width="0.0013" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.062 0.055 C -0.058 0.082 -0.022 0.082 -0.017 0.055" fill="none" stroke="#F6B556" stroke-width="0.0013" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.057 0.055 C -0.054 0.077 -0.025 0.077 -0.022 0.055" fill="none" stroke="#F6B556" stroke-width="0.0013" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.052 0.055 C -0.05 0.072 -0.028 0.072 -0.027 0.055" fill="none" stroke="#F6B556" stroke-width="0.0013" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.006 0.063 C -0.001 0.095 0.043 0.095 0.05 0.063" fill="none" stroke="#F6B556" stroke-width="0.0013" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.001 0.063 C 0.003 0.09 0.04 0.09 0.045 0.063" fill="none" stroke="#F6B556" stroke-width="0.0013" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 0.004 0.063 C 0.007 0.084 0.036 0.084 0.04 0.063" fill="none" stroke="#F6B556" stroke-width="0.0013" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 0.009 0.063 C 0.011 0.079 0.033 0.079 0.034 0.063" fill="none" stroke="#F6B556" stroke-width="0.0013" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 0.055 0.07 C 0.06 0.102 0.104 0.102 0.111 0.07" fill="none" stroke="#F6B556" stroke-width="0.0013" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 0.06 0.07 C 0.065 0.097 0.101 0.097 0.106 0.07" fill="none" stroke="#F6B556" stroke-width="0.0013" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 0.066 0.07 C 0.069 0.092 0.098 0.092 0.101 0.07" fill="none" stroke="#F6B556" stroke-width="0.0013" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 0.071 0.07 C 0.073 0.086 0.095 0.086 0.096 0.07" fill="none" stroke="#F6B556" stroke-width="0.0013" stroke-linecap="round" stroke-linejoin="round" />
+      <ellipse cx="-0.2365" cy="0.0521" rx="0.0025" ry="0.0025" fill="#FFF5BE" />
+      <ellipse cx="-0.0568" cy="-0.0883" rx="0.0025" ry="0.0025" fill="#FFF5BE" />
+      <ellipse cx="-0.2198" cy="0.0367" rx="0.0025" ry="0.0025" fill="#FFF5BE" />
+      <ellipse cx="-0.0245" cy="-0.0742" rx="0.0025" ry="0.0025" fill="#FFF5BE" />
+      <ellipse cx="-0.2032" cy="0.0213" rx="0.0025" ry="0.0025" fill="#FFF5BE" />
+      <ellipse cx="0.0078" cy="-0.0583" rx="0.0025" ry="0.0025" fill="#FFF5BE" />
+      <ellipse cx="-0.1867" cy="0.0058" rx="0.0025" ry="0.0025" fill="#FFF5BE" />
+      <ellipse cx="0.0401" cy="-0.0408" rx="0.0025" ry="0.0025" fill="#FFF5BE" />
+      <ellipse cx="-0.1703" cy="-0.0096" rx="0.0025" ry="0.0025" fill="#FFF5BE" />
+      <ellipse cx="0.0724" cy="-0.0217" rx="0.0025" ry="0.0025" fill="#FFF5BE" />
+      <ellipse cx="-0.1539" cy="-0.025" rx="0.0025" ry="0.0025" fill="#FFF5BE" />
+      <ellipse cx="0.1047" cy="-0.0008" rx="0.0025" ry="0.0025" fill="#FFF5BE" />
+      <ellipse cx="-0.1376" cy="-0.0404" rx="0.0025" ry="0.0025" fill="#FFF5BE" />
+      <ellipse cx="0.137" cy="0.0217" rx="0.0025" ry="0.0025" fill="#FFF5BE" />
+      <ellipse cx="-0.1213" cy="-0.0558" rx="0.0025" ry="0.0025" fill="#FFF5BE" />
+      <ellipse cx="0.1693" cy="0.0458" rx="0.0025" ry="0.0025" fill="#FFF5BE" />
+      <ellipse cx="-0.1051" cy="-0.0712" rx="0.0025" ry="0.0025" fill="#FFF5BE" />
+      <ellipse cx="0.2016" cy="0.0717" rx="0.0025" ry="0.0025" fill="#FFF5BE" />
+      <ellipse cx="-0.089" cy="-0.0867" rx="0.0025" ry="0.0025" fill="#FFF5BE" />
+      <ellipse cx="0.2339" cy="0.0992" rx="0.0025" ry="0.0025" fill="#FFF5BE" />
+      <ellipse cx="-0.0729" cy="-0.1021" rx="0.0025" ry="0.0025" fill="#FFF5BE" />
+      <ellipse cx="-0.2979" cy="-0.026" rx="0.0315" ry="0.0315" fill="#102538" stroke="#F6B556" stroke-width="0.0018" stroke-linecap="round" stroke-linejoin="round" />
+      <ellipse cx="-0.2979" cy="-0.026" rx="0.0285" ry="0.0285" fill="none" stroke="#F6B556" stroke-width="0.0008" stroke-linecap="round" stroke-linejoin="round" />
+      <ellipse cx="-0.2979" cy="-0.026" rx="0.0196" ry="0.0196" fill="none" stroke="#F6B556" stroke-width="0.0008" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.276 -0.023 L -0.271 -0.026 L -0.276 -0.029" fill="none" stroke="#F6B556" stroke-width="0.0006" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.294 -0.026 L -0.288 -0.023 L -0.28 -0.026 L -0.288 -0.029 Z" fill="#F6B556" />
+      <path d="M -0.277 -0.032 L -0.273 -0.036 L -0.279 -0.037" fill="none" stroke="#F6B556" stroke-width="0.0006" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.28 -0.039 L -0.279 -0.045 L -0.285 -0.043" fill="none" stroke="#F6B556" stroke-width="0.0006" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.295 -0.029 L -0.289 -0.031 L -0.285 -0.039 L -0.293 -0.035 Z" fill="#F6B556" />
+      <path d="M -0.287 -0.045 L -0.287 -0.051 L -0.292 -0.047" fill="none" stroke="#F6B556" stroke-width="0.0006" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.295 -0.048 L -0.298 -0.053 L -0.301 -0.048" fill="none" stroke="#F6B556" stroke-width="0.0006" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.298 -0.03 L -0.295 -0.036 L -0.298 -0.044 L -0.301 -0.036 Z" fill="#F6B556" />
+      <path d="M -0.304 -0.047 L -0.308 -0.051 L -0.309 -0.045" fill="none" stroke="#F6B556" stroke-width="0.0006" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.311 -0.043 L -0.317 -0.045 L -0.315 -0.039" fill="none" stroke="#F6B556" stroke-width="0.0006" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.3 -0.029 L -0.303 -0.035 L -0.311 -0.039 L -0.307 -0.031 Z" fill="#F6B556" />
+      <path d="M -0.317 -0.037 L -0.323 -0.036 L -0.319 -0.032" fill="none" stroke="#F6B556" stroke-width="0.0006" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.32 -0.029 L -0.325 -0.026 L -0.32 -0.023" fill="none" stroke="#F6B556" stroke-width="0.0006" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.301 -0.026 L -0.308 -0.029 L -0.316 -0.026 L -0.308 -0.023 Z" fill="#F6B556" />
+      <path d="M -0.319 -0.02 L -0.323 -0.016 L -0.317 -0.015" fill="none" stroke="#F6B556" stroke-width="0.0006" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.315 -0.013 L -0.317 -0.007 L -0.311 -0.009" fill="none" stroke="#F6B556" stroke-width="0.0006" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.3 -0.024 L -0.307 -0.021 L -0.311 -0.013 L -0.303 -0.017 Z" fill="#F6B556" />
+      <path d="M -0.309 -0.007 L -0.308 -0.001 L -0.304 -0.005" fill="none" stroke="#F6B556" stroke-width="0.0006" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.301 -0.004 L -0.298 0.001 L -0.295 -0.004" fill="none" stroke="#F6B556" stroke-width="0.0006" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.298 -0.022 L -0.301 -0.016 L -0.298 -0.008 L -0.295 -0.016 Z" fill="#F6B556" />
+      <path d="M -0.292 -0.005 L -0.287 -0.001 L -0.287 -0.007" fill="none" stroke="#F6B556" stroke-width="0.0006" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.285 -0.009 L -0.279 -0.007 L -0.28 -0.013" fill="none" stroke="#F6B556" stroke-width="0.0006" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.295 -0.024 L -0.293 -0.017 L -0.285 -0.013 L -0.289 -0.021 Z" fill="#F6B556" />
+      <path d="M -0.279 -0.015 L -0.273 -0.016 L -0.277 -0.02" fill="none" stroke="#F6B556" stroke-width="0.0006" stroke-linecap="round" stroke-linejoin="round" />
+      <ellipse cx="-0.2979" cy="-0.026" rx="0.0059" ry="0.0059" fill="#CE3823" stroke="#F6B556" stroke-width="0.0012" stroke-linecap="round" stroke-linejoin="round" />
+      <ellipse cx="-0.051" cy="0.0021" rx="0.0552" ry="0.0552" fill="#102538" stroke="#F6B556" stroke-width="0.0031" stroke-linecap="round" stroke-linejoin="round" />
+      <ellipse cx="-0.051" cy="0.0021" rx="0.05" ry="0.05" fill="none" stroke="#F6B556" stroke-width="0.0015" stroke-linecap="round" stroke-linejoin="round" />
+      <ellipse cx="-0.051" cy="0.0021" rx="0.0344" ry="0.0344" fill="none" stroke="#F6B556" stroke-width="0.0015" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.013 0.007 L -0.003 0.002 L -0.013 -0.003" fill="none" stroke="#F6B556" stroke-width="0.001" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.045 0.002 L -0.033 0.007 L -0.019 0.002 L -0.033 -0.003 Z" fill="#F6B556" />
+      <path d="M -0.014 -0.008 L -0.007 -0.016 L -0.018 -0.017" fill="none" stroke="#F6B556" stroke-width="0.001" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.02 -0.021 L -0.017 -0.032 L -0.028 -0.028" fill="none" stroke="#F6B556" stroke-width="0.001" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.047 -0.002 L -0.035 -0.007 L -0.028 -0.021 L -0.042 -0.014 Z" fill="#F6B556" />
+      <path d="M -0.032 -0.031 L -0.033 -0.042 L -0.041 -0.035" fill="none" stroke="#F6B556" stroke-width="0.001" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.046 -0.036 L -0.051 -0.046 L -0.056 -0.036" fill="none" stroke="#F6B556" stroke-width="0.001" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.051 -0.004 L -0.046 -0.016 L -0.051 -0.03 L -0.056 -0.016 Z" fill="#F6B556" />
+      <path d="M -0.061 -0.035 L -0.069 -0.042 L -0.07 -0.031" fill="none" stroke="#F6B556" stroke-width="0.001" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.075 -0.028 L -0.085 -0.032 L -0.082 -0.021" fill="none" stroke="#F6B556" stroke-width="0.001" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.055 -0.002 L -0.06 -0.014 L -0.074 -0.021 L -0.067 -0.007 Z" fill="#F6B556" />
+      <path d="M -0.084 -0.017 L -0.095 -0.016 L -0.088 -0.008" fill="none" stroke="#F6B556" stroke-width="0.001" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.089 -0.003 L -0.099 0.002 L -0.089 0.007" fill="none" stroke="#F6B556" stroke-width="0.001" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.057 0.002 L -0.069 -0.003 L -0.083 0.002 L -0.069 0.007 Z" fill="#F6B556" />
+      <path d="M -0.088 0.012 L -0.095 0.02 L -0.084 0.021" fill="none" stroke="#F6B556" stroke-width="0.001" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.082 0.026 L -0.085 0.036 L -0.075 0.033" fill="none" stroke="#F6B556" stroke-width="0.001" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.055 0.007 L -0.067 0.011 L -0.074 0.025 L -0.06 0.018 Z" fill="#F6B556" />
+      <path d="M -0.07 0.035 L -0.069 0.046 L -0.061 0.039" fill="none" stroke="#F6B556" stroke-width="0.001" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.056 0.04 L -0.051 0.05 L -0.046 0.04" fill="none" stroke="#F6B556" stroke-width="0.001" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.051 0.008 L -0.056 0.02 L -0.051 0.034 L -0.046 0.02 Z" fill="#F6B556" />
+      <path d="M -0.041 0.039 L -0.033 0.046 L -0.032 0.035" fill="none" stroke="#F6B556" stroke-width="0.001" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.028 0.033 L -0.017 0.036 L -0.02 0.026" fill="none" stroke="#F6B556" stroke-width="0.001" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.047 0.007 L -0.042 0.018 L -0.028 0.025 L -0.035 0.011 Z" fill="#F6B556" />
+      <path d="M -0.018 0.021 L -0.007 0.02 L -0.014 0.012" fill="none" stroke="#F6B556" stroke-width="0.001" stroke-linecap="round" stroke-linejoin="round" />
+      <ellipse cx="-0.051" cy="0.0021" rx="0.0104" ry="0.0104" fill="#CE3823" stroke="#F6B556" stroke-width="0.0021" stroke-linecap="round" stroke-linejoin="round" />
+      <ellipse cx="0.1063" cy="0.0552" rx="0.0199" ry="0.0199" fill="#102538" stroke="#F6B556" stroke-width="0.0011" stroke-linecap="round" stroke-linejoin="round" />
+      <ellipse cx="0.1063" cy="0.0552" rx="0.018" ry="0.018" fill="none" stroke="#F6B556" stroke-width="0.0005" stroke-linecap="round" stroke-linejoin="round" />
+      <ellipse cx="0.1063" cy="0.0552" rx="0.0124" ry="0.0124" fill="none" stroke="#F6B556" stroke-width="0.0005" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 0.12 0.057 L 0.124 0.055 L 0.12 0.053" fill="none" stroke="#F6B556" stroke-width="0.0004" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 0.109 0.055 L 0.113 0.057 L 0.118 0.055 L 0.113 0.053 Z" fill="#F6B556" />
+      <path d="M 0.12 0.052 L 0.122 0.049 L 0.118 0.048" fill="none" stroke="#F6B556" stroke-width="0.0004" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 0.117 0.047 L 0.118 0.043 L 0.115 0.044" fill="none" stroke="#F6B556" stroke-width="0.0004" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 0.108 0.054 L 0.112 0.052 L 0.114 0.047 L 0.11 0.049 Z" fill="#F6B556" />
+      <path d="M 0.113 0.043 L 0.113 0.039 L 0.11 0.042" fill="none" stroke="#F6B556" stroke-width="0.0004" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 0.108 0.041 L 0.106 0.038 L 0.104 0.041" fill="none" stroke="#F6B556" stroke-width="0.0004" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 0.106 0.053 L 0.108 0.049 L 0.106 0.044 L 0.104 0.049 Z" fill="#F6B556" />
+      <path d="M 0.103 0.042 L 0.1 0.039 L 0.099 0.043" fill="none" stroke="#F6B556" stroke-width="0.0004" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 0.098 0.044 L 0.094 0.043 L 0.095 0.047" fill="none" stroke="#F6B556" stroke-width="0.0004" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 0.105 0.054 L 0.103 0.049 L 0.098 0.047 L 0.1 0.052 Z" fill="#F6B556" />
+      <path d="M 0.094 0.048 L 0.09 0.049 L 0.093 0.052" fill="none" stroke="#F6B556" stroke-width="0.0004" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 0.092 0.053 L 0.089 0.055 L 0.092 0.057" fill="none" stroke="#F6B556" stroke-width="0.0004" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 0.104 0.055 L 0.1 0.053 L 0.095 0.055 L 0.1 0.057 Z" fill="#F6B556" />
+      <path d="M 0.093 0.059 L 0.09 0.062 L 0.094 0.062" fill="none" stroke="#F6B556" stroke-width="0.0004" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 0.095 0.064 L 0.094 0.067 L 0.098 0.066" fill="none" stroke="#F6B556" stroke-width="0.0004" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 0.105 0.057 L 0.1 0.059 L 0.098 0.063 L 0.103 0.061 Z" fill="#F6B556" />
+      <path d="M 0.099 0.067 L 0.1 0.071 L 0.103 0.069" fill="none" stroke="#F6B556" stroke-width="0.0004" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 0.104 0.069 L 0.106 0.072 L 0.108 0.069" fill="none" stroke="#F6B556" stroke-width="0.0004" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 0.106 0.057 L 0.104 0.062 L 0.106 0.067 L 0.108 0.062 Z" fill="#F6B556" />
+      <path d="M 0.11 0.069 L 0.113 0.071 L 0.113 0.067" fill="none" stroke="#F6B556" stroke-width="0.0004" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 0.115 0.066 L 0.118 0.067 L 0.117 0.064" fill="none" stroke="#F6B556" stroke-width="0.0004" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 0.108 0.057 L 0.11 0.061 L 0.114 0.063 L 0.112 0.059 Z" fill="#F6B556" />
+      <path d="M 0.118 0.062 L 0.122 0.062 L 0.12 0.059" fill="none" stroke="#F6B556" stroke-width="0.0004" stroke-linecap="round" stroke-linejoin="round" />
+      <ellipse cx="0.1063" cy="0.0552" rx="0.0038" ry="0.0038" fill="#CE3823" stroke="#F6B556" stroke-width="0.0008" stroke-linecap="round" stroke-linejoin="round" />
+      <ellipse cx="-0.1531" cy="0.0167" rx="0.0171" ry="0.0171" fill="#102538" stroke="#F6B556" stroke-width="0.001" stroke-linecap="round" stroke-linejoin="round" />
+      <ellipse cx="-0.1531" cy="0.0167" rx="0.0155" ry="0.0155" fill="none" stroke="#F6B556" stroke-width="0.0005" stroke-linecap="round" stroke-linejoin="round" />
+      <ellipse cx="-0.1531" cy="0.0167" rx="0.0107" ry="0.0107" fill="none" stroke="#F6B556" stroke-width="0.0005" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.141 0.018 L -0.138 0.017 L -0.141 0.015" fill="none" stroke="#F6B556" stroke-width="0.0003" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.151 0.017 L -0.148 0.018 L -0.143 0.017 L -0.148 0.015 Z" fill="#F6B556" />
+      <path d="M -0.142 0.014 L -0.139 0.011 L -0.143 0.011" fill="none" stroke="#F6B556" stroke-width="0.0003" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.144 0.009 L -0.143 0.006 L -0.146 0.007" fill="none" stroke="#F6B556" stroke-width="0.0003" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.152 0.015 L -0.148 0.014 L -0.146 0.01 L -0.15 0.012 Z" fill="#F6B556" />
+      <path d="M -0.147 0.006 L -0.147 0.003 L -0.15 0.005" fill="none" stroke="#F6B556" stroke-width="0.0003" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.152 0.005 L -0.153 0.002 L -0.155 0.005" fill="none" stroke="#F6B556" stroke-width="0.0003" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.153 0.015 L -0.152 0.011 L -0.153 0.007 L -0.155 0.011 Z" fill="#F6B556" />
+      <path d="M -0.156 0.005 L -0.159 0.003 L -0.159 0.006" fill="none" stroke="#F6B556" stroke-width="0.0003" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.16 0.007 L -0.164 0.006 L -0.163 0.009" fill="none" stroke="#F6B556" stroke-width="0.0003" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.154 0.015 L -0.156 0.012 L -0.16 0.01 L -0.158 0.014 Z" fill="#F6B556" />
+      <path d="M -0.163 0.011 L -0.167 0.011 L -0.165 0.014" fill="none" stroke="#F6B556" stroke-width="0.0003" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.165 0.015 L -0.168 0.017 L -0.165 0.018" fill="none" stroke="#F6B556" stroke-width="0.0003" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.155 0.017 L -0.159 0.015 L -0.163 0.017 L -0.159 0.018 Z" fill="#F6B556" />
+      <path d="M -0.165 0.02 L -0.167 0.022 L -0.163 0.023" fill="none" stroke="#F6B556" stroke-width="0.0003" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.163 0.024 L -0.164 0.027 L -0.16 0.026" fill="none" stroke="#F6B556" stroke-width="0.0003" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.154 0.018 L -0.158 0.02 L -0.16 0.024 L -0.156 0.022 Z" fill="#F6B556" />
+      <path d="M -0.159 0.027 L -0.159 0.03 L -0.156 0.028" fill="none" stroke="#F6B556" stroke-width="0.0003" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.155 0.029 L -0.153 0.032 L -0.152 0.029" fill="none" stroke="#F6B556" stroke-width="0.0003" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.153 0.019 L -0.155 0.022 L -0.153 0.027 L -0.152 0.022 Z" fill="#F6B556" />
+      <path d="M -0.15 0.028 L -0.147 0.03 L -0.147 0.027" fill="none" stroke="#F6B556" stroke-width="0.0003" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.146 0.026 L -0.143 0.027 L -0.144 0.024" fill="none" stroke="#F6B556" stroke-width="0.0003" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.152 0.018 L -0.15 0.022 L -0.146 0.024 L -0.148 0.02 Z" fill="#F6B556" />
+      <path d="M -0.143 0.023 L -0.139 0.022 L -0.142 0.02" fill="none" stroke="#F6B556" stroke-width="0.0003" stroke-linecap="round" stroke-linejoin="round" />
+      <ellipse cx="-0.1531" cy="0.0167" rx="0.0032" ry="0.0032" fill="#CE3823" stroke="#F6B556" stroke-width="0.0006" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.254 0.051 Q -0.168 -0.186 -0.082 -0.108" fill="none" stroke="#F6B556" stroke-width="0.0022" stroke-linecap="round" stroke-linejoin="round" />
+      <ellipse cx="-0.2542" cy="0.051" rx="0.0024" ry="0.0024" fill="#FFE4A2" />
+      <ellipse cx="-0.237" cy="0.0067" rx="0.004" ry="0.004" fill="#FFE4A2" />
+      <ellipse cx="-0.2198" cy="-0.0313" rx="0.0024" ry="0.0024" fill="#FFE4A2" />
+      <ellipse cx="-0.2026" cy="-0.0631" rx="0.004" ry="0.004" fill="#FFE4A2" />
+      <ellipse cx="-0.1854" cy="-0.0885" rx="0.0024" ry="0.0024" fill="#FFE4A2" />
+      <ellipse cx="-0.1682" cy="-0.1076" rx="0.004" ry="0.004" fill="#FFE4A2" />
+      <ellipse cx="-0.151" cy="-0.1203" rx="0.0024" ry="0.0024" fill="#FFE4A2" />
+      <ellipse cx="-0.1339" cy="-0.1268" rx="0.004" ry="0.004" fill="#FFE4A2" />
+      <ellipse cx="-0.1167" cy="-0.127" rx="0.0024" ry="0.0024" fill="#FFE4A2" />
+      <ellipse cx="-0.0995" cy="-0.1208" rx="0.004" ry="0.004" fill="#FFE4A2" />
+      <path d="M -0.066 -0.114 Q 0.032 -0.192 0.13 -0.017" fill="none" stroke="#F6B556" stroke-width="0.0022" stroke-linecap="round" stroke-linejoin="round" />
+      <ellipse cx="-0.0656" cy="-0.1135" rx="0.0024" ry="0.0024" fill="#FFE4A2" />
+      <ellipse cx="-0.046" cy="-0.1266" rx="0.004" ry="0.004" fill="#FFE4A2" />
+      <ellipse cx="-0.0265" cy="-0.1347" rx="0.0024" ry="0.0024" fill="#FFE4A2" />
+      <ellipse cx="-0.0069" cy="-0.1376" rx="0.004" ry="0.004" fill="#FFE4A2" />
+      <ellipse cx="0.0127" cy="-0.1355" rx="0.0024" ry="0.0024" fill="#FFE4A2" />
+      <ellipse cx="0.0323" cy="-0.1284" rx="0.004" ry="0.004" fill="#FFE4A2" />
+      <ellipse cx="0.0519" cy="-0.1162" rx="0.0024" ry="0.0024" fill="#FFE4A2" />
+      <ellipse cx="0.0715" cy="-0.0989" rx="0.004" ry="0.004" fill="#FFE4A2" />
+      <ellipse cx="0.091" cy="-0.0765" rx="0.0024" ry="0.0024" fill="#FFE4A2" />
+      <ellipse cx="0.1106" cy="-0.0491" rx="0.004" ry="0.004" fill="#FFE4A2" />
+      <path d="M 0.13 -0.017 Q 0.188 -0.095 0.246 0.093" fill="none" stroke="#F6B556" stroke-width="0.0022" stroke-linecap="round" stroke-linejoin="round" />
+      <ellipse cx="0.1302" cy="-0.0167" rx="0.0024" ry="0.0024" fill="#FFE4A2" />
+      <ellipse cx="0.1418" cy="-0.0296" rx="0.004" ry="0.004" fill="#FFE4A2" />
+      <ellipse cx="0.1533" cy="-0.0373" rx="0.0024" ry="0.0024" fill="#FFE4A2" />
+      <ellipse cx="0.1649" cy="-0.0396" rx="0.004" ry="0.004" fill="#FFE4A2" />
+      <ellipse cx="0.1765" cy="-0.0367" rx="0.0024" ry="0.0024" fill="#FFE4A2" />
+      <ellipse cx="0.188" cy="-0.0284" rx="0.004" ry="0.004" fill="#FFE4A2" />
+      <ellipse cx="0.1996" cy="-0.0148" rx="0.0024" ry="0.0024" fill="#FFE4A2" />
+      <ellipse cx="0.2111" cy="0.0041" rx="0.004" ry="0.004" fill="#FFE4A2" />
+      <ellipse cx="0.2227" cy="0.0283" rx="0.0024" ry="0.0024" fill="#FFE4A2" />
+      <ellipse cx="0.2343" cy="0.0579" rx="0.004" ry="0.004" fill="#FFE4A2" />
+      <g data-motion-units="document" id="pendant">
+        <path d="M -0.073 -0.111 L -0.073 -0.154" fill="none" stroke="#F6B556" stroke-width="0.0021" stroke-linecap="round" stroke-linejoin="round" />
+        <ellipse cx="-0.0729" cy="-0.1265" rx="0.0054" ry="0.0054" fill="#FF712C" stroke="#FFF5BE" stroke-width="0.0011" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M -0.073 -0.141 L -0.077 -0.148 L -0.086 -0.201 L -0.061 -0.198 L -0.069 -0.148 Z" fill="#CE3823" stroke="#F6B556" stroke-width="0.0011" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M -0.075 -0.153 L -0.079 -0.195" fill="none" stroke="#FF712C" stroke-width="0.0018" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M -0.073 -0.153 L -0.073 -0.195" fill="none" stroke="#FF712C" stroke-width="0.0018" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M -0.071 -0.153 L -0.066 -0.195" fill="none" stroke="#FF712C" stroke-width="0.0018" stroke-linecap="round" stroke-linejoin="round" />
+        <ellipse cx="-0.0729" cy="-0.1458" rx="0.0064" ry="0.0064" fill="url(#bronze)" />
+      </g>
+      <g data-motion-units="document" id="fringe">
+        <path d="M -0.254 0.051 L -0.254 0.014" fill="none" stroke="#F6B556" stroke-width="0.0019" stroke-linecap="round" stroke-linejoin="round" />
+        <ellipse cx="-0.2542" cy="0.0379" rx="0.0047" ry="0.0047" fill="#FF712C" stroke="#FFF5BE" stroke-width="0.0009" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M -0.254 0.025 L -0.258 0.019 L -0.265 -0.027 L -0.244 -0.025 L -0.25 0.019 Z" fill="#CE3823" stroke="#F6B556" stroke-width="0.0009" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M -0.256 0.014 L -0.26 -0.022" fill="none" stroke="#FF712C" stroke-width="0.0016" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M -0.254 0.014 L -0.254 -0.022" fill="none" stroke="#FF712C" stroke-width="0.0016" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M -0.252 0.014 L -0.249 -0.022" fill="none" stroke="#FF712C" stroke-width="0.0016" stroke-linecap="round" stroke-linejoin="round" />
+        <ellipse cx="-0.2542" cy="0.021" rx="0.0056" ry="0.0056" fill="url(#bronze)" />
+      </g>
+      <g data-motion-units="document" id="wing">
+        <path d="M 0.247 -0.068 C 0.199 -0.067 0.093 -0.122 0.044 -0.186 C -0.017 -0.262 -0.098 -0.323 -0.241 -0.337 C -0.143 -0.397 0.035 -0.35 0.143 -0.264 C 0.215 -0.207 0.278 -0.143 0.247 -0.068 Z" fill="url(#lapis)" stroke="#102538" stroke-width="0.0042" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M -0.243 -0.337 C -0.107 -0.395 0.052 -0.317 0.157 -0.231 C 0.224 -0.177 0.241 -0.127 0.247 -0.068 C 0.306 -0.181 0.001 -0.454 -0.243 -0.337 Z" fill="url(#silk)" />
+        <path d="M -0.224 -0.337 C 0.007 -0.319 0.044 -0.092 0.23 -0.071 C 0.1 -0.106 0.051 -0.328 -0.224 -0.337 Z" fill="#257880" />
+        <path d="M -0.132 -0.328 C 0.066 -0.272 0.049 -0.152 0.204 -0.097" fill="none" stroke="#62B7B2" stroke-width="0.0015" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M -0.108 -0.33 C 0.066 -0.295 0.077 -0.162 0.213 -0.101" fill="none" stroke="#62B7B2" stroke-width="0.0015" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M -0.084 -0.332 C 0.066 -0.318 0.105 -0.173 0.221 -0.105" fill="none" stroke="#62B7B2" stroke-width="0.0015" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M -0.06 -0.334 C 0.066 -0.341 0.133 -0.183 0.229 -0.109" fill="none" stroke="#62B7B2" stroke-width="0.0015" stroke-linecap="round" stroke-linejoin="round" />
+        <ellipse cx="0.1115" cy="-0.2019" rx="0.0014" ry="0.0014" fill="#FFE4A2" />
+        <ellipse cx="0.1756" cy="-0.1621" rx="0.0028" ry="0.0028" fill="#FFE4A2" />
+        <ellipse cx="0.1479" cy="-0.1758" rx="0.0014" ry="0.0014" fill="#FFE4A2" />
+        <ellipse cx="0.1503" cy="-0.1794" rx="0.0013" ry="0.0013" fill="#FFE4A2" />
+        <ellipse cx="0.0058" cy="-0.2916" rx="0.0021" ry="0.0021" fill="#FFE4A2" />
+        <ellipse cx="0.1133" cy="-0.2107" rx="0.0012" ry="0.0012" fill="#FFE4A2" />
+        <ellipse cx="0.2049" cy="-0.1307" rx="0.0027" ry="0.0027" fill="#FFE4A2" />
+        <ellipse cx="0.0104" cy="-0.2813" rx="0.0015" ry="0.0015" fill="#FFE4A2" />
+        <ellipse cx="0.1079" cy="-0.2153" rx="0.0018" ry="0.0018" fill="#FFE4A2" />
+        <ellipse cx="0.1605" cy="-0.1743" rx="0.002" ry="0.002" fill="#FFE4A2" />
+        <ellipse cx="0.1354" cy="-0.1985" rx="0.0025" ry="0.0025" fill="#FFE4A2" />
+        <ellipse cx="-0.028" cy="-0.3281" rx="0.0023" ry="0.0023" fill="#FFE4A2" />
+        <ellipse cx="0.1273" cy="-0.1976" rx="0.0031" ry="0.0031" fill="#FFE4A2" />
+        <ellipse cx="0.0546" cy="-0.2499" rx="0.0012" ry="0.0012" fill="#FFE4A2" />
+        <ellipse cx="-0.0289" cy="-0.3271" rx="0.0029" ry="0.0029" fill="#FFE4A2" />
+        <ellipse cx="0.0286" cy="-0.2675" rx="0.0013" ry="0.0013" fill="#FFE4A2" />
+        <ellipse cx="0.1023" cy="-0.2068" rx="0.0025" ry="0.0025" fill="#FFE4A2" />
+        <ellipse cx="0.1385" cy="-0.1874" rx="0.003" ry="0.003" fill="#FFE4A2" />
+        <ellipse cx="0.1177" cy="-0.2078" rx="0.002" ry="0.002" fill="#FFE4A2" />
+        <ellipse cx="0.0986" cy="-0.2105" rx="0.0024" ry="0.0024" fill="#FFE4A2" />
+        <ellipse cx="-0.0082" cy="-0.2996" rx="0.0012" ry="0.0012" fill="#FFE4A2" />
+        <ellipse cx="0.0876" cy="-0.2282" rx="0.0025" ry="0.0025" fill="#FFE4A2" />
+        <ellipse cx="-0.0147" cy="-0.3115" rx="0.0021" ry="0.0021" fill="#FFE4A2" />
+        <ellipse cx="0.1043" cy="-0.2075" rx="0.003" ry="0.003" fill="#FFE4A2" />
+        <ellipse cx="-0.0092" cy="-0.3005" rx="0.002" ry="0.002" fill="#FFE4A2" />
+        <ellipse cx="0.2101" cy="-0.1316" rx="0.0021" ry="0.0021" fill="#FFE4A2" />
+        <ellipse cx="-0.0107" cy="-0.2955" rx="0.0016" ry="0.0016" fill="#FFE4A2" />
+        <ellipse cx="0.1825" cy="-0.1605" rx="0.0024" ry="0.0024" fill="#FFE4A2" />
+        <ellipse cx="-0.0315" cy="-0.3138" rx="0.0011" ry="0.0011" fill="#FFE4A2" />
+        <ellipse cx="0.0126" cy="-0.2936" rx="0.0013" ry="0.0013" fill="#FFE4A2" />
+        <path d="M 0.127 -0.116 C 0.174 -0.129 0.195 -0.167 0.197 -0.215" fill="none" stroke="#F6B556" stroke-width="0.0042" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 0.138 -0.109 C 0.184 -0.123 0.205 -0.16 0.207 -0.205" fill="none" stroke="#F6B556" stroke-width="0.0021" stroke-linecap="round" stroke-linejoin="round" />
+        <ellipse cx="0.1719" cy="-0.15" rx="0.0232" ry="0.0232" fill="#102538" stroke="#F6B556" stroke-width="0.0013" stroke-linecap="round" stroke-linejoin="round" />
+        <ellipse cx="0.1719" cy="-0.15" rx="0.021" ry="0.021" fill="none" stroke="#F6B556" stroke-width="0.0006" stroke-linecap="round" stroke-linejoin="round" />
+        <ellipse cx="0.1719" cy="-0.15" rx="0.0144" ry="0.0144" fill="none" stroke="#F6B556" stroke-width="0.0006" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 0.188 -0.148 L 0.192 -0.15 L 0.188 -0.152" fill="none" stroke="#F6B556" stroke-width="0.0004" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 0.175 -0.15 L 0.179 -0.148 L 0.185 -0.15 L 0.179 -0.152 Z" fill="#F6B556" />
+        <path d="M 0.188 -0.154 L 0.19 -0.158 L 0.186 -0.158" fill="none" stroke="#F6B556" stroke-width="0.0004" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 0.185 -0.16 L 0.186 -0.164 L 0.182 -0.163" fill="none" stroke="#F6B556" stroke-width="0.0004" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 0.174 -0.152 L 0.179 -0.154 L 0.181 -0.16 L 0.176 -0.157 Z" fill="#F6B556" />
+        <path d="M 0.18 -0.164 L 0.18 -0.169 L 0.176 -0.166" fill="none" stroke="#F6B556" stroke-width="0.0004" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 0.174 -0.166 L 0.172 -0.17 L 0.17 -0.166" fill="none" stroke="#F6B556" stroke-width="0.0004" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 0.172 -0.153 L 0.174 -0.158 L 0.172 -0.164 L 0.17 -0.158 Z" fill="#F6B556" />
+        <path d="M 0.168 -0.166 L 0.164 -0.169 L 0.164 -0.164" fill="none" stroke="#F6B556" stroke-width="0.0004" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 0.162 -0.163 L 0.158 -0.164 L 0.159 -0.16" fill="none" stroke="#F6B556" stroke-width="0.0004" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 0.17 -0.152 L 0.168 -0.157 L 0.162 -0.16 L 0.165 -0.154 Z" fill="#F6B556" />
+        <path d="M 0.158 -0.158 L 0.153 -0.158 L 0.156 -0.154" fill="none" stroke="#F6B556" stroke-width="0.0004" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 0.156 -0.152 L 0.152 -0.15 L 0.156 -0.148" fill="none" stroke="#F6B556" stroke-width="0.0004" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 0.169 -0.15 L 0.164 -0.152 L 0.158 -0.15 L 0.164 -0.148 Z" fill="#F6B556" />
+        <path d="M 0.156 -0.146 L 0.153 -0.142 L 0.158 -0.142" fill="none" stroke="#F6B556" stroke-width="0.0004" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 0.159 -0.14 L 0.158 -0.136 L 0.162 -0.137" fill="none" stroke="#F6B556" stroke-width="0.0004" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 0.17 -0.148 L 0.165 -0.146 L 0.162 -0.14 L 0.168 -0.143 Z" fill="#F6B556" />
+        <path d="M 0.164 -0.136 L 0.164 -0.131 L 0.168 -0.134" fill="none" stroke="#F6B556" stroke-width="0.0004" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 0.17 -0.134 L 0.172 -0.13 L 0.174 -0.134" fill="none" stroke="#F6B556" stroke-width="0.0004" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 0.172 -0.147 L 0.17 -0.142 L 0.172 -0.136 L 0.174 -0.142 Z" fill="#F6B556" />
+        <path d="M 0.176 -0.134 L 0.18 -0.131 L 0.18 -0.136" fill="none" stroke="#F6B556" stroke-width="0.0004" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 0.182 -0.137 L 0.186 -0.136 L 0.185 -0.14" fill="none" stroke="#F6B556" stroke-width="0.0004" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 0.174 -0.148 L 0.176 -0.143 L 0.181 -0.14 L 0.179 -0.146 Z" fill="#F6B556" />
+        <path d="M 0.186 -0.142 L 0.19 -0.142 L 0.188 -0.146" fill="none" stroke="#F6B556" stroke-width="0.0004" stroke-linecap="round" stroke-linejoin="round" />
+        <ellipse cx="0.1719" cy="-0.15" rx="0.0044" ry="0.0044" fill="#CE3823" stroke="#F6B556" stroke-width="0.0009" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    </g>
+  </g>
+</svg>

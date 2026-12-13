@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 87 85" width="87" height="85">
+  <defs />
+  <g transform="matrix(960 0 0 -960 -98 302)">
+    <g data-motion-units="document" id="crane0">
+      <g data-motion-units="document" id="crane0wing1">
+        <path d="M 0.137 0.257 L 0.144 0.273 L 0.131 0.288 L 0.147 0.28 L 0.156 0.27 L 0.149 0.257 Z" fill="#E99657" />
+        <path d="M 0.144 0.272 L 0.131 0.288 L 0.148 0.28 L 0.15 0.277 L 0.148 0.272 Z" fill="#102538" />
+        <path d="M 0.145 0.269 L 0.137 0.273 L 0.148 0.272 Z" fill="#102538" />
+        <path d="M 0.145 0.271 L 0.136 0.276 L 0.148 0.274 Z" fill="#102538" />
+        <path d="M 0.145 0.273 L 0.135 0.28 L 0.148 0.276 Z" fill="#102538" />
+        <path d="M 0.145 0.274 L 0.134 0.283 L 0.148 0.277 Z" fill="#102538" />
+        <path d="M 0.138 0.257 L 0.145 0.271 L 0.15 0.266 L 0.147 0.257 Z" fill="#FCB875" />
+      </g>
+      <path d="M 0.14 0.256 L 0.121 0.255" fill="none" stroke="#102538" stroke-width="0.001" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 0.14 0.255 L 0.12 0.253" fill="none" stroke="#102538" stroke-width="0.0006" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 0.128 0.259 L 0.148 0.259 L 0.136 0.254 Z" fill="#102538" />
+      <ellipse cx="0.1443" cy="0.257" rx="0.0087" ry="0.0033" fill="#FFFBDB" stroke="#102538" stroke-width="0.0005" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 0.15 0.257 L 0.161 0.26 L 0.165 0.263" fill="none" stroke="#102538" stroke-width="0.0024" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 0.15 0.258 L 0.161 0.261 L 0.165 0.264" fill="none" stroke="#FFF7C9" stroke-width="0.0012" stroke-linecap="round" stroke-linejoin="round" />
+      <ellipse cx="0.1652" cy="0.2628" rx="0.0025" ry="0.002" fill="#102538" />
+      <ellipse cx="0.1652" cy="0.264" rx="0.0017" ry="0.001" fill="#CE3823" />
+      <path d="M 0.166 0.263 L 0.176 0.263 L 0.166 0.262 Z" fill="#102538" />
+      <ellipse cx="0.1658" cy="0.2628" rx="0.0005" ry="0.0005" fill="#FFE4A2" />
+      <g data-motion-units="document" id="crane0wing0">
+        <path d="M 0.137 0.257 L 0.134 0.273 L 0.122 0.288 L 0.138 0.28 L 0.147 0.27 L 0.149 0.257 Z" fill="#FFF6CD" />
+        <path d="M 0.134 0.272 L 0.122 0.288 L 0.138 0.28 L 0.141 0.277 L 0.138 0.272 Z" fill="#102538" />
+        <path d="M 0.136 0.269 L 0.128 0.273 L 0.139 0.272 Z" fill="#102538" />
+        <path d="M 0.136 0.271 L 0.127 0.276 L 0.139 0.274 Z" fill="#102538" />
+        <path d="M 0.136 0.273 L 0.126 0.28 L 0.139 0.276 Z" fill="#102538" />
+        <path d="M 0.136 0.274 L 0.124 0.283 L 0.139 0.277 Z" fill="#102538" />
+        <path d="M 0.138 0.257 L 0.136 0.271 L 0.14 0.266 L 0.147 0.257 Z" fill="#FCB875" />
+      </g>
+    </g>
+  </g>
+</svg>

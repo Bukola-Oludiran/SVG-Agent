@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { AssetCatalog } from '../project/catalog'
 import { ProjectStore } from '../project/store'
 
 export async function projectCommand(
@@ -14,7 +15,7 @@ export async function projectCommand(
   }
   if (!dir)
     throw Error(
-      'project <init|inspect|measure|paint|preview|commit|undo|redo|export|master|solve|bake|learn|reference|retarget|mcp> DIR [INPUT]',
+      'project <register|search|instance|pack|init|inspect|measure|paint|preview|commit|undo|redo|export|master|solve|bake|learn|reference|retarget|mcp> DIR [INPUT]',
     )
   const store = new ProjectStore(resolve(dir))
   const required = (v: string | undefined, name: string) => {
@@ -27,7 +28,19 @@ export async function projectCommand(
     return { path }
   }
   const run = async () => {
+    const catalog = new AssetCatalog(flags.catalog ?? resolve(dir, 'catalog'))
     switch (command) {
+      case 'register':
+        return catalog.register(JSON.parse(readFileSync(required(input, 'entry JSON'), 'utf8')))
+      case 'search':
+        return catalog.search({
+          role: flags.role, style: flags.style, kind: flags.kind,
+          tags: flags.tags?.split(','), controls: flags.controls?.split(','),
+        })
+      case 'instance':
+        return store.stageAsset(JSON.parse(readFileSync(required(input, 'action JSON'), 'utf8')), catalog)
+      case 'pack':
+        return store.pack(required(flags.out, '--out'),flags.revision)
       case 'init':
         return store.init(
           readFileSync(required(input, 'input SVG or project JSON'), 'utf8'),

@@ -1,3 +1,5 @@
+import { AssetCatalog, verifyPin } from './catalog'
+import { dependencies, reviseInstance } from './instances'
 import {
   closeSync,
   existsSync,
@@ -13,6 +15,8 @@ import { join } from 'node:path'
 import { randomUUID } from 'node:crypto'
 import { applyFill, digest, inspectSvg } from './exchange'
 import {
+  catalogAction,
+  type Reference,
   editSchema,
   hash,
   headSchema,
@@ -78,10 +82,20 @@ export class ProjectStore {
     if (digest(bytes) !== id) throw Error('Object integrity check failed')
     return bytes
   }
+  private pinned(ref: Reference) {
+    return verifyPin(JSON.parse(this.get(ref.hash, '.asset').toString()), ref)
+  }
   private snapshot(id: string) {
     const record = recordSchema.parse(
       JSON.parse(this.get(id, '.json').toString()),
     )
+    const checked = new Set<string>()
+    for (const link of record.links ?? [])
+      for (const ref of dependencies(link)) {
+        const key = JSON.stringify(ref)
+        if (!checked.has(key)) this.pinned(ref)
+        checked.add(key)
+      }
     return { ...record, data: parseData(record.data) }
   }
   private save(record: Snapshot) {
@@ -102,7 +116,7 @@ export class ProjectStore {
     return this.inspect()
   }
   inspect(id = this.head().current) {
-    const { data, edit, engine, masters, parent, comparison } =
+    const { data, edit, engine, masters, parent, comparison, links, action } =
       this.snapshot(id)
     const assets = Object.entries(projects(data)).map(([asset, p]) => ({
       asset,
@@ -114,7 +128,16 @@ export class ProjectStore {
           ? inspectSvg(p.asset.source).bindings
           : p.asset.parts.map((part) => ({ id: part.id, editable: false })),
     }))
-    return { revision: id, parent, engine, edit, assets, comparison }
+    return {
+      revision: id,
+      parent,
+      engine,
+      edit,
+      assets,
+      comparison,
+      links,
+      action,
+    }
   }
   export(id = this.head().current) {
     return this.snapshot(id).data
@@ -195,7 +218,15 @@ export class ProjectStore {
       throw Error('Changes outside the selected paint mask')
     asset.asset.source = next
     asset.source = { kind: 'svg', text: next }
+    for (const link of base.links ?? []) {
+      const prefix = link.instance + '--'
+      if (link.asset !== edit.asset || !edit.target.startsWith(prefix)) continue
+      const target = edit.target.slice(prefix.length)
+      link.overrides = link.overrides.filter((o) => o.target !== target)
+      link.overrides.push({ target, fill: edit.fill })
+    }
     const revision = this.save({
+      links: base.links,
       version: 1,
       parent: h.current,
       data: parseData(base.data),
@@ -208,9 +239,75 @@ export class ProjectStore {
     return this.inspect(revision)
   }
 
+  // Candidates use the same compare-and-swap, undo and retry log as paint edits.
+  stageAsset(
+    request: unknown,
+    catalog = new AssetCatalog(this.file('catalog')),
+  ) {
+    const action = catalogAction.parse(request)
+    const head = this.head()
+    const prior = head.requests.find((r) => r.id === action.requestId)
+    if (prior) {
+      if (prior.key !== digest(JSON.stringify(action)))
+        throw Error('Request ID reused with different parameters')
+      return this.inspect(prior.revision)
+    }
+    if (action.revision !== head.current) throw Error('Stale revision')
+    const base = this.snapshot(head.current)
+    const links = base.links ?? []
+    const load = (ref: Reference) => {
+      if (existsSync(this.file(ref.hash + '.asset'))) return this.pinned(ref)
+      const entry = catalog.get(ref)
+      this.put(JSON.stringify(entry), '.asset')
+      return entry
+    }
+    const comparison = reviseInstance(
+      base.data,
+      links,
+      action,
+      load,
+      base.masters,
+    )
+    const revision = this.save({
+      version: 1,
+      parent: head.current,
+      engine: 'catalog',
+      action,
+      links,
+      comparison,
+      data: parseData(base.data),
+      masters: base.masters,
+    })
+    return this.inspect(revision)
+  }
+
+  // Start a portable history at the selected snapshot. Include only reachable
+  // sources. Playback uses the ordinary project JSON without a catalog reader.
+  pack(dir: string, id = this.head().current) {
+    const base = this.snapshot(id)
+    const offline = new ProjectStore(dir)
+    mkdirSync(dir)
+    for (const link of base.links ?? [])
+      for (const ref of dependencies(link))
+        offline.put(this.get(ref.hash, '.asset'), '.asset')
+    for (const m of base.masters)
+      offline.put(this.get(m.sha, '.vectorcraft'), '.vectorcraft')
+    const current = offline.save({
+      version: 1,
+      parent: null,
+      engine: 'offline',
+      data: base.data,
+      links: base.links,
+      masters: base.masters,
+    })
+    write(offline.file('project.json'), JSON.stringify(base.data))
+    offline.publish({ version: 1, current, past: [], future: [], requests: [] })
+    return offline.inspect()
+  }
+
   commit(id: string) {
     const candidate = this.snapshot(id),
-      edit = candidate.edit
+      edit = candidate.edit ?? candidate.action
     if (!edit) throw Error('No staged change')
     const result = this.update((h) => {
       const prior = h.requests.find((r) => r.id === edit.requestId)

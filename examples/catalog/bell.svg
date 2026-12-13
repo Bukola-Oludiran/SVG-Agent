@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 62" width="62" height="62">
+  <defs>
+    <radialGradient id="light" gradientUnits="objectBoundingBox" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFFFCD" stop-opacity="1" />
+      <stop offset="0.5" stop-color="#FFA92A" stop-opacity="0.533" />
+      <stop offset="1" stop-color="#FF7620" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="bronze" gradientUnits="objectBoundingBox" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#FFF2AE" stop-opacity="1" />
+      <stop offset="0.3333" stop-color="#FFBC4D" stop-opacity="1" />
+      <stop offset="0.6667" stop-color="#CD5820" stop-opacity="1" />
+      <stop offset="1" stop-color="#92301F" stop-opacity="1" />
+    </linearGradient>
+  </defs>
+  <g transform="matrix(960 0 0 -960 23 362)">
+    <g data-motion-units="document" id="bonsho">
+      <ellipse cx="0.0083" cy="0.345" rx="0.0282" ry="0.0282" fill="url(#light)" opacity="0.45" />
+      <rect x="0.0069" y="0.3486" width="0.0029" height="0.0203" fill="#F6B556" />
+      <ellipse cx="0.0083" cy="0.3537" rx="0.0043" ry="0.0043" fill="url(#bronze)" />
+      <path d="M -0.005 0.334 C 0 0.337 -0.006 0.353 0.008 0.353 C 0.023 0.353 0.016 0.337 0.022 0.334 Z" fill="url(#bronze)" stroke="#102538" stroke-width="0.001" stroke-linecap="round" stroke-linejoin="round" />
+      <ellipse cx="0.0083" cy="0.3342" rx="0.0137" ry="0.0022" fill="#102538" stroke="#F6B556" stroke-width="0.0007" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.001 0.347 L 0.018 0.347" fill="none" stroke="#FFE4A2" stroke-width="0.0006" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.001 0.344 L 0.018 0.344" fill="none" stroke="#FFE4A2" stroke-width="0.0006" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -0.001 0.337 L 0.018 0.337" fill="none" stroke="#FFE4A2" stroke-width="0.0006" stroke-linecap="round" stroke-linejoin="round" />
+      <ellipse cx="0.0083" cy="0.3327" rx="0.0022" ry="0.0022" fill="#F6B556" />
+      <ellipse cx="0.0025" cy="0.3414" rx="0.0007" ry="0.0007" fill="#FFE4A2" />
+      <ellipse cx="0.0054" cy="0.3414" rx="0.0007" ry="0.0007" fill="#FFE4A2" />
+      <ellipse cx="0.0083" cy="0.3414" rx="0.0007" ry="0.0007" fill="#FFE4A2" />
+      <ellipse cx="0.0112" cy="0.3414" rx="0.0007" ry="0.0007" fill="#FFE4A2" />
+      <ellipse cx="0.0141" cy="0.3414" rx="0.0007" ry="0.0007" fill="#FFE4A2" />
+    </g>
+  </g>
+</svg>
