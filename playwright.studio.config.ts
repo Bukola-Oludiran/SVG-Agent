@@ -7,6 +7,7 @@ export default defineConfig({
     'path-studio.spec.ts',
     'swim.spec.ts',
     'secondary.spec.ts',
+    'dynamics.spec.ts',
   ],
   fullyParallel: false,
   use: { baseURL: 'http://localhost:5191', headless: true },

@@ -1,0 +1,201 @@
+{
+  "version": 1,
+  "solver": "pbd-1",
+  "duration": 8,
+  "seed": 38,
+  "gravity": [0, 420],
+  "warmup": 1.5,
+  "gusts": [
+    {
+      "start": 0.25,
+      "end": 3.5,
+      "force": [1100, -680]
+    },
+    {
+      "start": 3.25,
+      "end": 5.75,
+      "force": [600, -320]
+    }
+  ],
+  "chains": [
+    {
+      "family": "scarf",
+      "targets": [
+        "silk1",
+        "silk2",
+        "silk3",
+        "silk4",
+        "silk5",
+        "silk6",
+        "silk7"
+      ],
+      "rest": [
+        [605, 240],
+        [633, 236],
+        [661, 240],
+        [688, 250],
+        [714, 263],
+        [739, 278],
+        [760, 298],
+        [778, 320]
+      ],
+      "windage": 1.2,
+      "stiffness": 6.5,
+      "damping": 4.5,
+      "lag": 0.15,
+      "flutter": 1.45
+    },
+    {
+      "family": "ribbon",
+      "targets": ["tie1", "tie2", "tie3", "tie4", "tie5", "tie6"],
+      "rest": [
+        [605, 240],
+        [629, 244],
+        [653, 252],
+        [675, 262],
+        [696, 277],
+        [714, 295],
+        [729, 316]
+      ],
+      "windage": 1.15,
+      "stiffness": 4,
+      "damping": 4.8,
+      "lag": 0.3,
+      "flutter": 1.15
+    },
+    {
+      "family": "hair",
+      "targets": ["curl1", "curl2", "curl3", "curl4", "curl5"],
+      "rest": [
+        [600, 196],
+        [617, 201],
+        [634, 209],
+        [647, 222],
+        [657, 238],
+        [662, 255]
+      ],
+      "windage": 1.15,
+      "stiffness": 10,
+      "damping": 5
+    },
+    {
+      "family": "hair",
+      "targets": ["lock1", "lock2", "lock3", "lock4"],
+      "rest": [
+        [603, 199],
+        [619, 205],
+        [633, 214],
+        [646, 226],
+        [653, 242]
+      ],
+      "windage": 0.8,
+      "stiffness": 8,
+      "damping": 4.5,
+      "lag": 0.1
+    }
+  ],
+  "water": [
+    {
+      "targets": [
+        "wave0",
+        "wave1",
+        "wave2",
+        "wave3",
+        "wave4",
+        "wave5",
+        "wave6",
+        "wave7",
+        "wave8",
+        "wave9",
+        "wave10",
+        "wave11",
+        "wave12",
+        "wave13",
+        "wave14",
+        "wave15",
+        "wave16",
+        "wave17",
+        "wave18",
+        "wave19",
+        "wave20",
+        "wave21",
+        "wave22",
+        "wave23"
+      ],
+      "windage": 0.21,
+      "speed": 7,
+      "stiffness": 46,
+      "damping": 3.6,
+      "lag": 0.55,
+      "reflection": {
+        "swell": 0.85,
+        "phase": 0,
+        "spread": 0.85
+      }
+    },
+    {
+      "targets": [
+        "glint0",
+        "glint1",
+        "glint2",
+        "glint3",
+        "glint4",
+        "glint5",
+        "glint6",
+        "glint7",
+        "glint8",
+        "glint9",
+        "glint10",
+        "glint11",
+        "glint12",
+        "glint13",
+        "glint14",
+        "glint15",
+        "glint16",
+        "glint17",
+        "glint18"
+      ],
+      "windage": 0.16,
+      "speed": 7,
+      "stiffness": 46,
+      "damping": 3.6,
+      "lag": 0.5,
+      "reflection": {
+        "swell": 1.1,
+        "phase": 2.8,
+        "spread": 0.9
+      }
+    },
+    {
+      "targets": [
+        "lake0",
+        "lake1",
+        "lake2",
+        "lake3",
+        "lake4",
+        "lake5",
+        "lake6",
+        "lake7",
+        "lake8",
+        "lake9",
+        "lake10",
+        "lake11",
+        "lake12",
+        "lake13",
+        "lake14",
+        "lake15",
+        "lake16"
+      ],
+      "windage": 0.12,
+      "speed": 7,
+      "stiffness": 46,
+      "damping": 3.6,
+      "lag": 0.6,
+      "reflection": {
+        "swell": 0.72,
+        "phase": 1.4,
+        "spread": 0.045
+      }
+    }
+  ]
+}

@@ -407,3 +407,6 @@ export function compileSecondary(input: StudioProject, source: unknown) {
     },
   }
 }
+
+export { compileDynamics, reviseDynamics, type DynamicsBake } from './dynamics/bake'
+export { dynamicsSchema, type DynamicsRecipe } from './dynamics/recipe'

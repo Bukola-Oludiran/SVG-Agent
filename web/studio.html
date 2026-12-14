@@ -49,6 +49,30 @@
             <p id="secondary-result"></p>
           </div>
         </details>
+        <details id="dynamics" hidden>
+          <summary>Material dynamics</summary>
+          <label class="button">Load recipe<input type="file" id="dyn-file" accept=".json" hidden></label>
+          <div id="dyn-controls" hidden>
+            <div id="dyn-wind">
+              <label>Gust<select id="dyn-gust"></select></label>
+              <label>Right (+X)<input type="number" id="dyn-fx"></label>
+              <label>Down (+Y)<input type="number" id="dyn-fy"></label>
+              <canvas id="dyn-plot" width="180" height="70" aria-label="Wind acceleration over time"></canvas>
+              <div>Mint X · Gold Y · Gray prior</div>
+            </div>
+            <button id="dyn-bake">Bake dynamics</button>
+            <button id="dyn-compare" aria-pressed="false" hidden>Show previous bake</button>
+            <div id="dyn-pins">
+              <label>Strip<select id="dyn-chain"></select></label>
+              <button id="dyn-read">Read pin at playhead</button>
+              <label>Root X<input type="number" step="any" id="dyn-x"></label>
+              <label>Root Y<input type="number" step="any" id="dyn-y"></label>
+              <button id="dyn-pin">Set pin here and bake</button>
+            </div>
+            <button id="dyn-save">Save recipe</button>
+          </div>
+          <p id="dyn-message" role="status"></p>
+        </details>
         <details id="swim-panel" hidden>
           <summary>Swim along a spine</summary>
           <label class="button">Load swim plan<input type="file" id="swim-file" accept=".json" hidden></label>

@@ -1,3 +1,4 @@
+import { dynamicsPanel } from './dynamics'
 import { compileSecondary, secondarySchema, type SecondaryPlan } from '../src/motion/secondary'
 import { compileSwim, swimSchema, type SwimPlan } from '../src/motion/swim'
 import { compilePathRig, editSeam, seamControls } from '../src/motion/path-rig'
@@ -74,12 +75,23 @@ const option = (value: string, label = value) => {
 for (const name of easingNames) select('ease').append(option(name))
 let secondary: SecondaryPlan | undefined
 let swim: SwimPlan | undefined
-const snapshot = () => JSON.stringify({ project, swim, secondary })
+const dynamics = dynamicsPanel({
+  project: () => project,
+  time: () => time,
+  preview: motion => player?.preview?.(motion),
+  save: (name, value) => download(name, value),
+  apply: (next, plan) => edit(() => {
+    project = next
+    dynamics.set(plan)
+  }),
+})
+const snapshot = () => JSON.stringify({ project, swim, secondary, dynamics: dynamics.recipe })
 function restoreEdit(state: string) {
   const saved = JSON.parse(state)
   project = saved.project
   swim = saved.swim
   secondary = saved.secondary
+  dynamics.set(saved.dynamics, true)
 }
 function validate() {
   if (!project) return
@@ -278,6 +290,7 @@ function refresh() {
   input('scrub').max = String(project.motion.previewDuration)
   const rig = project.asset.kind === 'svg' ? project.asset.pathRig : undefined
   refreshSecondary()
+  dynamics.refresh()
   $('swim-panel').hidden = !rig
   $('swim-controls').hidden = !swim
   if (swim) {
@@ -872,6 +885,7 @@ async function openFile(file: File) {
   if (next.asset.kind === 'mesh') validateMesh(next.asset)
   reach.clear()
   secondary = undefined
+  dynamics.set(undefined, true)
   swim = undefined
   project = next
   selected = ''
@@ -1321,6 +1335,7 @@ Object.assign(window, {
       reach.clear()
       project = parseProject(value)
       secondary = undefined
+      dynamics.set(undefined, true)
       swim = undefined
       time = 0
       await rebuild()

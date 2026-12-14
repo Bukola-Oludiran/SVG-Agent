@@ -61,3 +61,7 @@ A scale track can declare `projection` with reason `wing-fold` or `foreshortenin
 The verifier checks all 336 frames in both directions. It compares hinge coordinates through the rendered parent and child matrices in a 1920 × 1440 viewport. It measures world tilt over the last six frames of the first shot. It saves the nearest crane at frames 223, 231, 239, 247 and 255. The verifier uses the study's specific group layout and dimensions. The projection measurement covers the authored scale ratio. It does not measure occluded pixels or simulate aerodynamics.
 
 The example retains advisory warnings for similar translations within the flock, similar rotations on nearby lanterns and a manually keyed eye blink. Inspect those separately from the hinge measurements.
+
+## Material dynamics
+
+See [Material dynamics](DYNAMICS.md) for pinned strips, strands, ripples, collisions and local rebakes. Keep using the follow and jitter presets for simpler parts.

@@ -1,3 +1,4 @@
+import { bindStrips } from './strip-player'
 import { bindPaths } from './path-player'
 import { controlMotion } from './player'
 import { compileMotion } from './core'
@@ -36,12 +37,14 @@ export function svgRenderer(
       el,
     ]),
   )
+  const strips = bindStrips(svg)
   const curves = asset.pathRig ? bindPaths(asset.pathRig, byId, diagnostics) : undefined
   const base = new Map<SVGGraphicsElement, DOMMatrix>(),
     parentScreen = new Map<SVGGraphicsElement, DOMMatrix>(),
     boxes = new Map<SVGGraphicsElement, DOMRect>(),
     opacity = new Map<SVGGraphicsElement, number>()
   const restore = () => {
+    strips.restore()
     curves?.restore()
     for (const [el, attrs] of saved)
       for (const [key, value] of Object.entries(attrs)) {
@@ -98,7 +101,9 @@ export function svgRenderer(
               view.y + ((1 - p.y) * view.height) / 2,
             )
           : new DOMPoint(p.x, p.y)
-      return pt.matrixTransform(svg.getScreenCTM()!).matrixTransform(coordinateReference()).matrixTransform(inverse)
+      // Both matrices must come from the same measurement. A camera pan or
+      // zoom between seeks changes the live screen CTM without firing resize.
+      return pt.matrixTransform(documentFrame).matrixTransform(inverse)
     }
     const reference = p.kind === 'box' && p.target ? byId.get(p.target) : el
     if (!reference)
@@ -133,6 +138,7 @@ export function svgRenderer(
         g.push(s)
         groups.set(s.target, g)
       }
+      strips.render(groups)
       for (const [target, group] of groups) {
         const el = byId.get(target)
         if (!el) {
