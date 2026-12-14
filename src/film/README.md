@@ -39,3 +39,7 @@ Run `npm test -- test/film.test.ts`, `npx playwright test e2e/film.spec.ts e2e/f
 ## Camera depth
 
 See [Camera depth and coverage](../../docs/DEPTH.md) to stage SVG groups, check overscan, and export standard Film v1 tracks.
+
+## Camera direction
+
+See [Direct a camera by subject](../../docs/CAMERA.md) to plan a reveal, pin frames and compare two camera moves offline.

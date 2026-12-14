@@ -13,8 +13,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const hash = (s: string | Buffer) => createHash('sha256').update(s).digest('hex');
 async function main() {
     const [mode, input, output, ...args] = process.argv.slice(2);
-    if (!mode || !input || !['depth', 'preview', 'validate', 'inspect', 'capture', 'render', 'package', 'hyperframes','hold','portable'].includes(mode))
-        throw Error('Usage: film-agent.mts depth <film.json> <new-output-dir> <plan.json> | preview <film.json> <new-output-dir> <requests.json> | hold <film.json> <new.json> <shot-id> <local-frame> <frames> | portable <film.json> <new.json> | validate|inspect <film.json> | capture|render|package <film.json> <new-output-dir> [--frames 0,191,192] | hyperframes <film.json> <new-output-dir> [--start 0]');
+    if (!mode || !input || !['camera', 'depth', 'preview', 'validate', 'inspect', 'capture', 'render', 'package', 'hyperframes','hold','portable'].includes(mode))
+        throw Error('Usage: film-agent.mts camera <film.json> <new-output-dir> <plan.json> | depth <film.json> <new-output-dir> <plan.json> | preview <film.json> <new-output-dir> <requests.json> | hold <film.json> <new.json> <shot-id> <local-frame> <frames> | portable <film.json> <new.json> | validate|inspect <film.json> | capture|render|package <film.json> <new-output-dir> [--frames 0,191,192] | hyperframes <film.json> <new-output-dir> [--start 0]');
     const source = await readFile(resolve(input), 'utf8'), film = parseFilm(JSON.parse(source)), count = totalFrames(film);
     if (mode === 'hold' || mode === 'portable') {
         if (!output) throw Error('Missing output JSON path');
@@ -29,6 +29,13 @@ async function main() {
     }
     if (!output)
         throw Error('Missing output directory');
+    if (mode === 'camera') {
+        if (!args[0]) throw Error('Supply a camera plan');
+        const { cameraPass } = await import('./camera/pass.mts');
+        const plan = JSON.parse(await readFile(resolve(args[0]), 'utf8'));
+        await cameraPass(film, plan, resolve(output));
+        return;
+    }
     if (mode === 'depth') {
         if (!args[0]) throw Error('Supply a depth plan');
         const {compileDepth} = await import('../src/film/depth');

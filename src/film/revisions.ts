@@ -1,3 +1,4 @@
+import { cameraSchema, solveCamera, type SubjectFrame } from './camera'
 import { compileMotion } from '../motion/core'
 import { parseFilm, shotMotion, evaluateFilm, type FilmProject } from './core'
 
@@ -132,4 +133,19 @@ export function continuityReport(input: FilmProject) {
     scope:
       'Sampled motion channels and declared contact, facing and gaze. Inspect the rendered cut for visual continuity.',
   }
+}
+
+/** Only replace the selected shot's camera. Keep intent outside Film v1. */
+export function directCamera(
+  input: unknown,
+  settings: unknown,
+  measurements: SubjectFrame[],
+) {
+  const film = parseFilm(input),
+    plan = cameraSchema.parse(settings)
+  const shot = film.shots.find((s) => s.id === plan.shot)
+  if (!shot) throw Error('Missing camera shot ' + plan.shot)
+  const { keys, report } = solveCamera(film, shot, plan, measurements)
+  shot.camera = keys
+  return { film: parseFilm(film), plan, report }
 }

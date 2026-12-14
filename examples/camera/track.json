@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "shot": "passage",
+  "description": "Stay wide and track the whale across the pass.",
+  "margin": 0.035,
+  "poses": [
+    {
+      "frame": 0,
+      "target": "leviathan",
+      "mode": "follow",
+      "scale": 1.06,
+      "lead": 0.02
+    }
+  ],
+  "windows": [
+    { "start": 0, "end": 383, "target": "leviathan", "rule": "inside" },
+    { "start": 0, "end": 383, "target": "temple", "rule": "inside" }
+  ]
+}

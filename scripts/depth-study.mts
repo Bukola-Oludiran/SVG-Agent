@@ -4,7 +4,9 @@ import { parseFilm } from '../src/film/core'
 import { compileDepth, depthSchema } from '../src/film/depth'
 import { inspectSvg } from '../src/project/artwork'
 import { sampleTrack } from '../src/motion/core'
-const [source, out] = process.argv.slice(2)
+const [source, out, mode] = process.argv.slice(2)
+const full = mode === '--full'
+if (mode && !full) throw Error('Unknown depth study mode')
 if (!source || !out)
   throw Error('Supply The Wandering Bell film.project.json and a new directory')
 const film = parseFilm(JSON.parse(readFileSync(source, 'utf8')))
@@ -73,9 +75,9 @@ film.id = 'passage'
 film.title = 'The High Pass'
 film.notes =
   'One tracking shot. The temple rises over the pines. The flock lifts from the roof. Two cranes cross close to the lens and leave the valley in view. No cuts. Use the original second half for the action.'
-const start = 192,
-  length = 192,
-  travel = 1100
+const start = full ? 0 : 192,
+  length = full ? 384 : 192,
+  travel = full ? 2200 : 1100
 film.shots = [
   {
     id: plan.shot,
@@ -136,6 +138,17 @@ project.motion.tracks = tracks.filter((t) => !removed.includes(t.id))
 project.asset.source = art.serialize()
 project.source = { kind: 'svg', text: project.asset.source }
 const result = compileDepth(film, plan)
+if (full) {
+  mkdirSync(out)
+  for (const [name, value] of Object.entries({
+    'film.project': result.film,
+    depth: plan,
+    coverage: result.report,
+    'source.film': film,
+  }))
+    writeFileSync(join(out, name + '.json'), JSON.stringify(value, null, 2))
+  process.exit(0)
+}
 const cropped = compileDepth(film, {
   ...plan,
   crop: { policy: 'center', width: 1440, height: 1080 },

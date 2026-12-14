@@ -83,6 +83,18 @@ export function parseFilm(input: unknown): FilmProject {
     }
     return { ...data, projects };
 }
+export type Camera = {x:number; y:number; scale:number}
+export function cameraAt(shot: FilmShot, localFrame:number): Camera {
+    const exact = shot.camera[localFrame];
+    if (exact?.frame === localFrame) return {x:exact.x, y:exact.y, scale:exact.scale};
+    const channel = (name: keyof Camera) => sampleKeys(shot.camera.map(k => ({ time: k.frame, value: k[name], ease: k.ease })), localFrame);
+    return { x: channel('x'), y: channel('y'), scale: channel('scale') };
+}
+/** Unproject the screen edges into y-down composition pixels. */
+export function cameraRect(view: Pick<FilmProject, 'width'|'height'>, camera: Camera) {
+    const width = view.width / camera.scale, height = view.height / camera.scale;
+    return {x: camera.x - width/2, y: camera.y - height/2, width, height};
+}
 export function evaluateFilm(film: FilmProject, inputFrame: number) {
     if (!Number.isFinite(inputFrame))
         throw Error('Frame must be finite');
@@ -91,12 +103,11 @@ export function evaluateFilm(film: FilmProject, inputFrame: number) {
     while (index < film.shots.length - 1 && frame >= start + film.shots[index]!.durationFrames)
         start += film.shots[index++]!.durationFrames;
     const shot = film.shots[index]!, localFrame = frame - start;
-    const channel = (name: 'x' | 'y' | 'scale') => sampleKeys(shot.camera.map(k => ({ time: k.frame, value: k[name], ease: k.ease })), localFrame);
     const visibility: Record<string, boolean> = {};
     for (const c of shot.visibility)
         if (c.frame <= localFrame)
             visibility[c.target] = c.visible;
-    return { frame, shotIndex: index, shotId: shot.id, projectId: shot.project, localFrame, motionTime: (localFrame + shot.motionStartFrame) / film.fps, camera: { x: channel('x'), y: channel('y'), scale: channel('scale') }, visibility };
+    return { frame, shotIndex: index, shotId: shot.id, projectId: shot.project, localFrame, motionTime: (localFrame + shot.motionStartFrame) / film.fps, camera: cameraAt(shot, localFrame), visibility };
 }
 /** Bake an evaluated anchor in y-down composition pixels into upward-positive motion offsets. */
 export function bakeAttachment(options: {

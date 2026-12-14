@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "shot": "passage",
+  "description": "Start on the bell. Follow the roofs to the eye. Reveal the whale by nine seconds.",
+  "margin": 0.04,
+  "poses": [
+    { "frame": 0, "mode": "locked", "target": "bonsho", "scale": 8.4 },
+    { "frame": 36, "mode": "push", "target": "bonsho", "scale": 9 },
+    {
+      "frame": 73,
+      "mode": "pullback",
+      "target": "lamp5253",
+      "scale": 4.7,
+      "lead": 0.12
+    },
+    {
+      "frame": 102,
+      "mode": "follow",
+      "target": "iris",
+      "scale": 4.6,
+      "lead": -0.07
+    },
+    {
+      "frame": 216,
+      "mode": "reveal",
+      "target": "leviathan",
+      "scale": 1.04,
+      "lead": 0.015
+    }
+  ],
+  "occluders": ["crane12"],
+  "windows": [
+    { "start": 0, "end": 47, "target": "saddle", "rule": "outside" },
+    { "start": 0, "end": 47, "target": "bonsho", "rule": "inside" },
+    { "start": 96, "end": 118, "target": "iris", "rule": "inside" },
+    {
+      "start": 216,
+      "end": 383,
+      "target": "temple",
+      "rule": "inside",
+      "allow": ["crane12"]
+    },
+    {
+      "start": 216,
+      "end": 383,
+      "target": "leviathan",
+      "rule": "inside",
+      "allow": ["crane12"]
+    }
+  ]
+}
