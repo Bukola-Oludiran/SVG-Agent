@@ -1,3 +1,4 @@
+import { modelSheetPanel } from './model-sheet'
 import { posePanel } from './inbetweens'
 import { dynamicsPanel } from './dynamics'
 import { compileSecondary, secondarySchema, type SecondaryPlan } from '../src/motion/secondary'
@@ -76,10 +77,36 @@ const option = (value: string, label = value) => {
 for (const name of easingNames) select('ease').append(option(name))
 let secondary: SecondaryPlan | undefined
 let swim: SwimPlan | undefined
+let modelDuration: number | undefined
+const modelSheet = modelSheetPanel({
+  project: () => project,
+  time: () => time,
+  preview: (motion, seconds) => {
+    stop()
+    input('rest-mode').checked = false
+    player?.preview?.(motion)
+    modelDuration = motion?.previewDuration
+    input('scrub').max = String(modelDuration ?? project!.motion.previewDuration)
+    player?.seek(seconds ?? Math.min(time, project!.motion.previewDuration))
+  },
+  save: (name, value) => download(name, value),
+  apply: next => edit(() => {
+    project = next
+    modelSheet.set({ ...modelSheet.state, applied: true })
+  }),
+})
+function previewMotion(motion?: StudioProject['motion']) {
+  if (modelDuration !== undefined) {
+    modelDuration = undefined
+    input('scrub').max = String(project!.motion.previewDuration)
+    modelSheet.refresh()
+  }
+  player?.preview?.(motion)
+}
 const dynamics = dynamicsPanel({
   project: () => project,
   time: () => time,
-  preview: motion => player?.preview?.(motion),
+  preview: previewMotion,
   save: (name, value) => download(name, value),
   apply: (next, plan) => edit(() => {
     project = next
@@ -90,7 +117,7 @@ let poseEnd: number | undefined
 const poses = posePanel({
   project: () => project,
   time: () => time,
-  preview: motion => player?.preview?.(motion),
+  preview: previewMotion,
   seek: seconds => {
     stop()
     input('rest-mode').checked = false
@@ -106,7 +133,7 @@ const poses = posePanel({
     poses.set({ ...poses.state, plan })
   }),
 })
-const snapshot = () => JSON.stringify({ project, swim, secondary, dynamics: dynamics.recipe, poses: poses.state })
+const snapshot = () => JSON.stringify({ project, swim, secondary, dynamics: dynamics.recipe, poses: poses.state, modelSheet: modelSheet.state })
 function restoreEdit(state: string) {
   const saved = JSON.parse(state)
   project = saved.project
@@ -114,6 +141,7 @@ function restoreEdit(state: string) {
   secondary = saved.secondary
   dynamics.set(saved.dynamics, true)
   poses.set(saved.poses)
+  modelSheet.set(saved.modelSheet)
 }
 function validate() {
   if (!project) return
@@ -169,7 +197,7 @@ function updateTime(t: number) {
     status(player.diagnostics.map((d) => d.message).join(' · '))
   input('scrub').value = String(t)
   $('time').textContent = `${t.toFixed(2)}s`
-  if (playing && project && t >= project.motion.previewDuration) {
+  if (playing && project && t >= (modelDuration ?? project.motion.previewDuration)) {
     player?.seek(0)
   }
   drawOverlay()
@@ -210,6 +238,7 @@ async function rebuild() {
   const unlock = lock()
   try {
     if (!project) return
+    modelDuration = undefined
     const token = ++generation
     stop()
     player?.destroy()
@@ -250,6 +279,7 @@ async function rebuild() {
   } finally {
     unlock()
     reach.refresh()
+    modelSheet.refresh()
   }
 }
 const handleFields = ['curve-x1', 'curve-y1', 'curve-x2', 'curve-y2']
@@ -316,7 +346,7 @@ listen('curve-update', 'click', () =>
 function refresh() {
   if (!project) return
   input('duration').value = String(project.motion.previewDuration)
-  input('scrub').max = String(project.motion.previewDuration)
+  input('scrub').max = String(modelDuration ?? project.motion.previewDuration)
   const rig = project.asset.kind === 'svg' ? project.asset.pathRig : undefined
   refreshSecondary()
   dynamics.refresh()
@@ -855,7 +885,7 @@ const reach=createReachEditor({
     input('rest-mode').checked=false
     player?.seek(seconds)
   },
-  preview:motion=>player?.preview?.(motion),
+  preview: previewMotion,
   bake:motion=>edit(()=>{project!.motion=motion}),
 })
 
@@ -917,6 +947,7 @@ async function openFile(file: File) {
   secondary = undefined
   dynamics.set(undefined, true)
   poses.set()
+  modelSheet.set()
   swim = undefined
   project = next
   selected = ''
@@ -1368,6 +1399,7 @@ Object.assign(window, {
       secondary = undefined
       dynamics.set(undefined, true)
       poses.set()
+      modelSheet.set()
       swim = undefined
       time = 0
       await rebuild()

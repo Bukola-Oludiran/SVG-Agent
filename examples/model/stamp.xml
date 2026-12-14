@@ -1,0 +1,21 @@
+<Document size="256">
+  <Palette>
+    <Color name="ink" hex="#221932"/><Color name="gold" hex="#FFBA38"/>
+    <Color name="coral" hex="#FF6D24"/><Color name="cream" hex="#FFF6D7"/>
+    <Color name="mint" hex="#54EDD0"/>
+  </Palette>
+  <Root>
+    <Group stroke="ink" strokeWidth=".085" strokeLinejoin="round">
+      <Circle center="0 0" r=".89" fill="gold"/>
+      <Circle center="0 0" r=".73" fill="ink" stroke="cream" strokeWidth=".025"/>
+      <Group rotate="14">
+        <Line a="-.92 .16" b="-.12 .16" stroke="mint" strokeLinecap="round" strokeWidth=".105"/>
+        <Line a="-.83 -.05" b="-.18 -.05" stroke="mint" strokeLinecap="round" strokeWidth=".098"/>
+        <Line a="-.65 -.26" b="-.24 -.26" stroke="mint" strokeLinecap="round" strokeWidth=".09"/>
+        <Rect center=".06 0" width="1" height=".64" rx=".075" fill="cream"/>
+        <Path fill="coral" strokeWidth=".055"><M to="-.41 .31"/><L to=".06 -.08"/><L to=".54 .31"/><Z/></Path>
+      </Group>
+      <Path fill="mint" strokeWidth=".05"><M to=".54 .85"/><Q c=".57 .59" to=".83 .56"/><Q c=".57 .53" to=".54 .27"/><Q c=".51 .53" to=".25 .56"/><Q c=".51 .59" to=".54 .85"/><Z/></Path>
+    </Group>
+  </Root>
+</Document>

@@ -9,6 +9,7 @@ export default defineConfig({
     'secondary.spec.ts',
     'dynamics.spec.ts',
     'inbetweens.spec.ts',
+    'model-sheet.spec.ts',
     'transitions.spec.ts',
     'storyboard.spec.ts',
   ],

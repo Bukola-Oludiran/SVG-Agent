@@ -371,3 +371,27 @@ aside:has(#dynamics[open]:not([hidden])) #tree { max-height: 105px; overflow: au
 #poses [aria-pressed=true] { color: #80e8c6; border-color: currentColor }
 #pose-report { overflow-wrap: anywhere; overflow: auto; max-height: 108px }
 aside:has(#poses[open]:not([hidden])) #tree { max-height: 105px; overflow: auto }
+
+#model-sheet { margin-bottom: 14px }
+#model-sheet summary { cursor: pointer; font-weight: 600; color: #80e8c6; margin-bottom: 10px }
+#model-sheet button { width: 100% }
+#model-sheet p { margin: 6px 0; line-height: 1.45; font-size: 12px; color: #bfcde2; overflow-wrap: anywhere }
+#model-sheet p:empty { display: none }
+#model-name, #model-bindings { white-space: pre-line }
+#model-sheet details summary { margin: 0; font-size: 12px; font-weight: 500 }
+#model-bindings { max-height: 132px; overflow: auto }
+#model-name::first-line { font-weight: 600; color: #e7eaf2 }
+#model-angles {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 4px;
+  align-items: center;
+  margin-top: 10px;
+}
+#model-angles button { margin: 0; font-size: 17px; padding: 4px; line-height: 1.4 }
+#model-angles [aria-pressed=true] { background: #193839; color: #80e8c6; border-color: currentColor }
+#model-count, #model-view { text-align: center; font-variant-numeric: tabular-nums }
+#model-count { grid-area: 2 / 2; font-weight: 600; color: #80e8c6 }
+#model-sheet #model-report[data-error] { color: #ffbf98 }
+#model-report { max-height: 110px; overflow: auto }
+#model-apply:enabled { background: #80e8c6; color: #122527; border-color: #80e8c6; font-weight: 600 }

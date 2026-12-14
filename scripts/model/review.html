@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:">
+<title>Mira • Orbital Post • Character model sheet</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#241e3b;--teal:#007975;--cream:#fff3d9;--copper:#f76c28;--paper:#fffaec;--edge:#d8c9b2;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--code:ui-monospace,"SF Mono",monospace}
+body{background:#1e1933;color:var(--ink);font:15px var(--sans);margin:0;padding:clamp(8px,2.4vw,36px);min-height:100vh}
+main{background:var(--cream);border-radius:16px;margin:0 auto;overflow:hidden;max-width:1280px}
+header,footer,.bar,.row,button,.meta{display:flex;align-items:center}
+header,footer,.bar,.row{justify-content:space-between}
+header{gap:14px;padding:15px 28px;border-bottom:1px solid var(--edge)}
+.logo{height:63px;width:63px}
+.logo svg{height:100%;width:100%}
+.meta{gap:14px}
+.title{font-size:clamp(20px,2.6vw,32px);font-weight:850;letter-spacing:-.055em}
+small,output,.number,.index{font:600 11px/1.35 var(--code);letter-spacing:.1em}
+small,.number,.index{text-transform:uppercase}
+small{color:var(--teal)}
+.rule{margin-left:auto;text-align:right}
+.stripe{height:6px;margin-top:8px;border-radius:2px;background:repeating-linear-gradient(125deg,var(--ink) 0 11px,transparent 11px 16px,var(--copper) 16px 27px,transparent 27px 32px)}
+.split{display:grid;grid-template-columns:37% 63%}
+.stage{background:#81dece;position:relative;overflow:hidden;isolation:isolate;border-right:1px solid var(--edge)}
+.stage::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#f3f7d4 0 36%,#f3f7d480 36.2% 37%,transparent 37.2%),linear-gradient(#ffffff35 1px,transparent 1px) center /34px 34px,linear-gradient(90deg,#ffffff35 1px,transparent 1px) center /34px 34px;z-index:-1}
+.stamp{position:absolute;left:20px;top:18px;display:flex;flex-direction:column;gap:1px}
+.stamp b{font:bold 27px var(--code)}
+#actor,#overlay{position:absolute;inset:1% 0 8%;width:100%;height:91%;margin:auto}
+#actor svg{width:100%;height:100%;display:block}
+#overlay{pointer-events:none}
+#toggle{position:absolute;right:15px;bottom:15px}
+#heading{position:absolute;bottom:22px;left:20px;font-weight:750}
+.panel{padding:20px 25px 16px;min-width:0}
+h1{font-size:clamp(42px,5.4vw,75px);font-weight:900;letter-spacing:-.075em;line-height:1;margin:0 0 6px}
+.name{gap:10px;display:flex;align-items:center}
+.role{font-size:clamp(14px,1.55vw,21px);font-weight:550;letter-spacing:-.025em}
+.swatches{display:flex;gap:4px}
+.swatches i{width:clamp(14px,2.3vw,31px);aspect-ratio:1;border-radius:50%;border:1px solid #261d3420}
+.index{color:#63546b}
+#views{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+button,select{font:600 13px var(--sans);border:1px solid #22193229;padding:10px 14px;border-radius:7px;cursor:pointer;color:inherit;background:var(--paper);transition:background .12s}
+button:hover,select:hover{background:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--copper);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+#views button{flex-direction:column;position:relative;overflow:hidden;border-radius:8px;padding:0 0 10px;gap:4px;min-width:0}
+#views button:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 49%,#906b3916 49%,#906b3916 50%,transparent 50%) 0 0/100% 22%;pointer-events:none}
+#views button[aria-current=true]{box-shadow:inset 0 0 0 2px var(--teal);background:#dbf5df}
+#views button:hover{box-shadow:inset 0 0 0 2px var(--copper)}
+#views img{width:84%;aspect-ratio:2/3;position:relative;display:block;margin:6px auto 0}
+#views .index{position:absolute;top:8px;left:9px;font-size:10px}
+#views button b{font-size:clamp(10px,1.04vw,14px)}
+.bar{gap:13px;padding:18px 24px;background:var(--paper);border-top:1px solid var(--edge)}
+#play,#toggle[aria-pressed=true],#save{background:var(--ink);color:white;border-color:transparent}
+#play{min-width:96px;justify-content:center;background:var(--copper);color:var(--ink);font-weight:800}
+#play::before{content:"▶";margin-right:6px;font:11px Arial}
+#play[aria-pressed=true]::before{content:"Ⅱ"}
+input{accent-color:var(--teal);cursor:pointer;min-width:35px;flex:1}
+#time{white-space:nowrap}
+#frame{display:flex;align-items:center;gap:7px}
+#frame button{padding:8px 12px}
+#rig{flex-wrap:wrap;justify-content:flex-start}
+#rig select{min-width:125px}
+#rig output{min-width:50px}
+#rig[hidden]{display:none}
+#message{margin:0;line-height:1.4;color:#665e69;font-size:13px}
+footer{padding:12px 24px 14px;border-top:1px solid var(--edge);gap:10px}
+#save{white-space:nowrap}
+aside{display:none}
+body.print{background:var(--cream);padding:0}
+.print .stage,.print footer,.print .bar,.print .rule,.print .panel>.row{display:none}
+.print .split{display:block}
+.print header{border:0;padding:29px 45px 0}
+.print main{border-radius:0;max-width:1800px}
+.print aside{display:block;margin-left:auto}
+.print .panel{padding:0 44px 22px}
+.print .logo{width:84px;height:84px}
+.print .title{font-weight:850;font-size:49px}
+.print #views{grid-template-columns:repeat(8,1fr);border-block:1px solid var(--edge);gap:0;margin:26px 0 20px}
+.print #views button{border-radius:0;border:none;box-shadow:none;background:none;padding:7px 0 22px;gap:9px}
+.print #views button:before{background:linear-gradient(#a1855f45 0 1px,transparent 1px) 0 7%/100% 16.8%;bottom:58px;top:18px}
+.print #views img{width:120%}
+.print #views button b{font-size:18px}
+.print #views .index{font-size:13px;top:11px;left:7px}
+.print .swatches i{width:36px}
+.print .swatches{gap:8px}
+.print .printline{display:flex;align-items:center;justify-content:space-between}
+.print .printline small{font-size:14px}
+.print .printline .stripe{width:260px;margin:0}
+.printline{display:none}
+@media(max-width:860px){.panel{padding:15px}#views{gap:6px}#views .index{top:4px;left:5px;font-size:8px}#views img{width:96%}.bar{gap:7px;padding:14px}.stamp{left:12px;top:9px}.stamp b{font-size:18px}#toggle{right:8px;bottom:8px}#heading{left:10px;bottom:18px;font-size:13px}header{padding:12px 16px}}
+@media(max-width:700px){.split{display:flex;flex-direction:column}.stage{height:clamp(320px,52dvh,540px);border:0}.logo{width:42px;height:42px}.rule{display:none}header{gap:5px}.bar{flex-wrap:wrap;padding:12px 10px;gap:6px}#play{min-width:73px;padding:10px 8px}#frame{gap:2px}#frame button{padding:8px}#time{font-size:10px;letter-spacing:.02em}.panel{padding:12px}#views{margin-top:10px;gap:4px}#views img{width:100%}#views button{padding-bottom:6px}#views button b{font-size:10px}#views .index{font-size:7px}.stamp b{font-size:21px}footer{align-items:flex-start;flex-direction:column;padding:12px}#rig input{min-width:90px}#message{font-size:12px}#save{width:100%;justify-content:center}small{font-size:9px}}
+</style></head>
+<body>
+<main>
+<header><div class="meta"><div class="logo">__STAMP__</div><div><small id="brand">SVG-Agent &nbsp; / &nbsp; Character sheet</small><div class="title">Orbital Post</div></div></div>
+<div class="rule"><small>Courier division &nbsp; · &nbsp; No. 01</small><div class="stripe"></div></div>
+<aside id="palette"></aside>
+</header>
+<div class="split">
+<section class="stage">
+<div class="stamp"><span class="number">VIEW</span><b id="position">01</b></div>
+<div id="actor"></div>
+<svg id="overlay" viewBox="0 0 400 600" aria-hidden="true"></svg>
+<span id="heading"></span><button id="toggle" aria-pressed="false">Show rig</button>
+</section>
+<section class="panel">
+<div class="row"><div><h1>Mira</h1><span class="role">Interplanetary courier</span></div><div class="swatches" id="swatches"></div></div>
+<div id="views" aria-label="Choose a character view"></div>
+<div class="printline"><small>8 views &nbsp; / &nbsp; 12 joints &nbsp; / &nbsp; 3 attachment points</small><div class="stripe"></div><small>Orbital Post &nbsp; • &nbsp; 01</small></div>
+</section></div>
+<div class="bar">
+<button id="play" aria-pressed="false">Play</button>
+<div id="frame"><button aria-label="Previous frame" id="prev">‹</button><button aria-label="Next frame" id="next">›</button></div>
+<input id="slider" type="range" aria-label="Frame" min="0" max="167" value="0">
+<output id="time"></output></div>
+<div class="bar" id="rig" hidden>
+<label for="joint">Joint</label><select id="joint"></select>
+<input type="range" id="angle" aria-label="Joint angle" min="-150" max="150" step=".5">
+<output id="degrees"></output>
+<button id="set">Set key</button><button id="undo" disabled>Undo</button><button id="plan">Save plan</button></div>
+<footer><p id="message">Select a view or step through the turn with the arrow keys. Show the rig to edit poses.</p><button id="save">Save Studio project ↓</button></footer>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>__SCRIPT__</script>
+</body></html>

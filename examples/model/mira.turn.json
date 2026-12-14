@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "model": "mira",
+  "costume": "courier",
+  "fps": 24,
+  "frames": 168,
+  "cues": [
+    {"frame":0,"view":"front"},
+    {"frame":18,"view":"front-right"},
+    {"frame":34,"view":"right"},
+    {"frame":46,"view":"back-right"},
+    {"frame":56,"view":"back"},
+    {"frame":74,"view":"back-left"},
+    {"frame":84,"view":"left"},
+    {"frame":96,"view":"front-left"},
+    {"frame":112,"view":"front"}
+  ],
+  "channels": [
+    {"joint":"head","keys":[
+      {"frame":0,"degrees":0,"ease":"sine.inOut"},
+      {"frame":13,"degrees":-5,"ease":"sine.in"},
+      {"frame":23,"degrees":3,"ease":"sine.out"},
+      {"frame":38,"degrees":0,"ease":"sine.inOut"},
+      {"frame":68,"degrees":-2,"ease":"sine.inOut"},
+      {"frame":89,"degrees":2,"ease":"sine.inOut"},
+      {"frame":112,"degrees":0,"ease":"sine.inOut"},
+      {"frame":120,"degrees":3,"ease":"sine.inOut"},
+      {"frame":132,"degrees":-8,"ease":"sine.inOut"},
+      {"frame":147,"degrees":-5,"ease":"sine.inOut"},
+      {"frame":161,"degrees":1,"ease":"sine.inOut"},
+      {"frame":167,"degrees":0}
+    ]},
+    {"joint":"armR","keys":[
+      {"frame":0,"degrees":0,"ease":"sine.inOut"},
+      {"frame":19,"degrees":4,"ease":"sine.inOut"},
+      {"frame":42,"degrees":-4,"ease":"sine.inOut"},
+      {"frame":67,"degrees":0,"ease":"sine.inOut"},
+      {"frame":100,"degrees":-4,"ease":"sine.inOut"},
+      {"frame":119,"degrees":0,"ease":"sine.inOut"},
+      {"frame":132,"degrees":5,"ease":"sine.inOut"},
+      {"frame":162,"degrees":0}
+    ]},
+    {"joint":"armL","keys":[
+      {"frame":0,"degrees":0,"ease":"sine.inOut"},
+      {"frame":18,"degrees":-5,"ease":"sine.inOut"},
+      {"frame":36,"degrees":3,"ease":"sine.inOut"},
+      {"frame":56,"degrees":2,"ease":"sine.inOut"},
+      {"frame":80,"degrees":-4,"ease":"sine.inOut"},
+      {"frame":107,"degrees":0,"ease":"sine.inOut"},
+      {"frame":117,"degrees":4,"ease":"power2.out"},
+      {"frame":128,"degrees":-52,"ease":"sine.inOut"},
+      {"frame":140,"degrees":-46,"ease":"sine.inOut"},
+      {"frame":147,"degrees":-48,"ease":"sine.inOut"},
+      {"frame":160,"degrees":3,"ease":"sine.out"},
+      {"frame":167,"degrees":0}
+    ]},
+    {"joint":"forearmL","keys":[
+      {"frame":0,"degrees":0,"ease":"sine.inOut"},
+      {"frame":45,"degrees":-4,"ease":"sine.inOut"},
+      {"frame":83,"degrees":4,"ease":"sine.inOut"},
+      {"frame":112,"degrees":0,"ease":"sine.inOut"},
+      {"frame":120,"degrees":5,"ease":"sine.inOut"},
+      {"frame":129,"degrees":-116,"ease":"sine.inOut"},
+      {"frame":135,"degrees":-85,"ease":"sine.inOut"},
+      {"frame":141,"degrees":-114,"ease":"sine.inOut"},
+      {"frame":147,"degrees":-88,"ease":"sine.inOut"},
+      {"frame":151,"degrees":-95,"ease":"sine.inOut"},
+      {"frame":162,"degrees":3,"ease":"sine.inOut"},
+      {"frame":167,"degrees":0}
+    ]},
+    {"joint":"handL","keys":[
+      {"frame":0,"degrees":0,"ease":"hold"},
+      {"frame":123,"degrees":0,"ease":"sine.inOut"},
+      {"frame":130,"degrees":-11,"ease":"sine.inOut"},
+      {"frame":136,"degrees":9,"ease":"sine.inOut"},
+      {"frame":142,"degrees":-15,"ease":"sine.inOut"},
+      {"frame":148,"degrees":8,"ease":"sine.inOut"},
+      {"frame":162,"degrees":0}
+    ]}
+  ]
+}
