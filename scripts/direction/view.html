@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; media-src data:">
+<title>SVG-Agent · Film review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#11151d;color:#edf3ff;font:16px/1.5 system-ui,sans-serif}main{max-width:1320px;padding:28px 4vw 72px;margin:auto}
+header,.line,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{border-bottom:1px solid #323844;padding-bottom:16px}header strong{letter-spacing:.14em;font-size:13px}
+#state,button:enabled{color:#0f2427;background:#8fe5ca}#state{padding:5px 12px;border-radius:4px;font:600 12px system-ui}
+h1{font:normal clamp(28px,3.2vw,45px)/1.16 Georgia,serif;letter-spacing:-.02em;max-width:950px;margin:32px 0 18px}
+p{margin:5px 0;color:#acbbd3}b{font-weight:550;color:white}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 16px}
+button{font:inherit;font-size:14px;border:1px solid #44516a;border-radius:6px;padding:9px 14px;cursor:pointer}
+nav button:enabled{background:#1c2535;color:#dfebff}nav button[aria-pressed=true]:enabled{border-color:#8fe5ca;color:#8fe5ca;background:#193333}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}article{min-width:0}img{width:100%;display:block;border-radius:7px;background:#090d14}small{display:block;font:13px/1.6 ui-monospace,monospace;color:#a7bdd6;margin:8px 0}
+footer,details{padding-top:18px;margin-top:24px;border-top:1px solid #323844}summary{cursor:pointer;color:#bfcde1}
+audio{width:100%;margin-top:10px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}h1{font-size:26px}main{padding:18px}}
+</style>
+<main><header><strong>SVG-AGENT &nbsp; / &nbsp; FILM REVIEW</strong><span id="state"></span></header>
+<h1></h1><div id="summary"></div><nav aria-label="Review frames"></nav><div class="grid"></div>
+<footer><p id="message"></p><button hidden id="accept" disabled>Approve this preview</button></footer>
+<details><summary>Revision, operations and checksums</summary><pre></pre></details></main>
+<script type="application/json" id="data">__PACKET__</script>
+<script>
+const $=s=>document.querySelector(s)
+const {report,images,receipt,sound}=JSON.parse($('#data').textContent)
+const {plan,checks,evidence,metrics}=report
+const item=(parent,tag,value='')=>{const el=document.createElement(tag);el.textContent=value;parent.append(el);return el}
+const msg=t=>$('#message').textContent=t
+const summary=t=>item($('#summary'),'p',t)
+const card=(title,src,wav)=>{
+ const panel=item($('.grid'),'article')
+ item(panel,'small',title)
+ const image=item(panel,'img')
+ image.src=src;image.alt=title
+ if(wav){const a=item(panel,'audio');a.controls=true;a.src=wav}
+}
+$('pre').textContent=JSON.stringify(report,null,2)
+$('h1').textContent=report.question||metrics.request.instruction
+$('#state').textContent=report.status==='clarify'?'Selection needed':receipt?'Preview only':'Undo verified'
+if(!plan){
+ summary(metrics.request.instruction)
+ report.choices.forEach((c,i)=>card(c.label+'  ·  '+c.id+'  ·  frame '+c.frame,images[i]))
+ msg('Set choice to the selected ID. For multiple questions, use an array of IDs in answer order. No revision has been staged.')
+}else{
+ const same=k=>checks.before[k]===checks.after[k]
+ const ranges=plan.ranges.map(r=>r.shot+'  ·  '+r.start+'–'+r.end)
+ const describe=a=>({
+ weather:'Continue '+a.rule+' across the cut'+(a.fade?' and fade over '+a.fade+' frames':''),
+ paint:a.target+' fill → '+a.fill,visibility:(a.visible?'Show ':'Hide ')+a.target,
+ motion:'Hold '+a.target+' for '+a.frames+' frames',sound:a.clip+(a.gain===null?' muted':' gain → '+a.gain),
+ camera:a.axis==='x'?'Camera x offset '+a.value:'Camera zoom × '+a.value
+ })[a.kind]
+ summary([...plan.actions.map(describe),...ranges].join('   /   '))
+ summary([same('camera')?checks.before.cameraKeys+' camera keys unchanged':'Camera edited',same('audio')?'Audio hash unchanged':'Audio edited','All fields outside this edit verified'].join('   ·   '))
+ const tabs=evidence.map(({frame},i)=>{
+ const b=item($('nav'),'button','Frame '+frame)
+ b.onclick=()=>{
+ tabs.forEach(t=>t.setAttribute('aria-pressed',String(t===b)))
+ $('.grid').replaceChildren()
+ card('01   /   Original',images[i][0],sound?.[0])
+ card('02   /   Proposed',images[i][1],sound?.[1])
+ };return b
+ })
+ tabs[Math.max(0,evidence.findIndex(e=>e.before!==e.after))].click()
+ msg('Checking the preview files…')
+ async function verify(){
+ for(const [i,pair] of images.entries())for(const [j,url] of pair.entries()){
+ const bytes=Uint8Array.from(atob(url.split(',')[1]),c=>c.charCodeAt(0))
+ const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('')
+ if(hash!==evidence[i][j?'after':'before'])throw Error('Preview mismatch')
+ }
+ if(!receipt){msg('Test copy restored in one undo. Original and corrected frames are shown for review.');return}
+ const b=$('#accept')
+ b.hidden=false;b.disabled=false
+ msg('Approval downloads a receipt. The project stays unchanged until you apply it.')
+ b.onclick=()=>{
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(receipt)],{type:'application/json'}))
+ link.download='approval.json';link.click()
+ setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+ }
+ }
+ verify().catch(()=>msg('Could not verify the preview. Approval is unavailable.'))
+}
+</script></html>

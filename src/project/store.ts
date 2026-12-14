@@ -1,3 +1,5 @@
+import { approvalSchema, directionProfile, directionRequest, engine, planDirection, summarizeFilm } from '../agent/film-direction'
+import { type CaptureFilm, compileDirection, hashValue } from './direction'
 import { actingRequest, compilePerformance, MissingArt, poses, expressions } from '../characters/performance'
 import { continuityRequest } from '../film/continuity/schema'
 import { inspectSequence } from '../film/continuity/inspect'
@@ -559,6 +561,125 @@ export class ProjectStore {
     if (!this.snapshot(id).actingEdit) throw Error('Expected an acting preview')
     const { revision, parent } = this.commit(id)
     return { revision, undo: parent, current: this.head().current }
+  }
+
+  directionScene(profile: unknown) {
+    const revision = this.head().current,
+      base = this.snapshot(revision)
+    if (!('shots' in base.data)) throw Error('Expected a film')
+    return summarizeFilm(base.data, revision, profile, base.sequence)
+  }
+
+  async previewDirection(
+    input: unknown,
+    params: unknown,
+    capture: CaptureFilm,
+  ) {
+    const start = performance.now()
+    const request = directionRequest.parse(params),
+      profile = directionProfile.parse(input)
+    const head = this.head(),
+      prior = head.requests.find((r) => r.id === request.requestId)
+    const key = hashValue({ request, profile: hashValue(profile) })
+    if (prior) {
+      if (prior.key !== key) throw Error('Request ID already committed')
+      return {
+        status: 'duplicate' as const,
+        revision: prior.revision,
+        current: head.current,
+      }
+    }
+    if (request.revision !== head.current) throw Error('Stale revision')
+    const base = this.snapshot(head.current)
+    if (!('shots' in base.data)) throw Error('Expected a film')
+    const scene = summarizeFilm(base.data, head.current, profile, base.sequence)
+    const plan = planDirection(scene, request.instruction, request.choice)
+    const metrics = () => ({
+      model: engine,
+      request,
+      profile: hashValue(profile),
+      tokens: { input: 0, output: 0 },
+      costUSD: 0,
+      latencyMs: performance.now() - start,
+      retries: request.corrections.length,
+    })
+    if (plan.status === 'clarify') {
+      const images = await capture(base.data, plan.choices)
+      return { ...plan, images, metrics: metrics() }
+    }
+    if (plan.status !== 'ready') return { ...plan, metrics: metrics() }
+    const result = compileDirection(
+      base.data,
+      plan,
+      base,
+      base.sequence ?? profile.sequence,
+    )
+    const samples = plan.frames.map((frame) => ({ frame }))
+    const before = await capture(base.data, samples)
+    const after = await capture(result.film, samples)
+    if (this.head().current !== head.current) throw Error('Stale revision')
+    const evidence = plan.frames.map((frame, i) => ({
+      frame,
+      before: this.put(before[i]!, '.png'),
+      after: this.put(after[i]!, '.png'),
+    }))
+    const comparison = { plan, checks: result.checks, metrics: metrics() }
+    const preview = this.save({
+      version: 1,
+      parent: head.current,
+      data: result.film,
+      masters: base.masters,
+      links: base.links,
+      acting: base.acting,
+      sequence: result.sequence,
+      engine,
+      comparison,
+      direction: { request, profile: hashValue(profile), evidence },
+    })
+    return {
+      status: 'ready' as const,
+      preview,
+      ...comparison,
+      evidence,
+      before,
+      after,
+      approval: digest(engine + '/' + preview),
+    }
+  }
+
+  approveDirection(input: unknown) {
+    const { preview, approval } = approvalSchema.parse(input)
+    if (approval !== digest(engine + '/' + preview))
+      throw Error('Approval does not match preview')
+    const candidate = this.snapshot(preview),
+      record = candidate.direction
+    if (!record || candidate.engine !== engine)
+      throw Error('Expected a direction preview')
+    const { request, profile } = record
+    return this.update((h) => {
+      const prior = h.requests.find((r) => r.id === request.requestId)
+      if (prior) {
+        if (prior.revision !== preview)
+          throw Error('Request ID already committed')
+        return { revision: preview, current: h.current, duplicate: true }
+      }
+      if (h.current !== candidate.parent || h.current !== request.revision)
+        throw Error('Stale revision')
+      for (const m of candidate.masters) this.get(m.sha, '.vectorcraft')
+      for (const pair of record.evidence) {
+        this.get(pair.before, '.png')
+        this.get(pair.after, '.png')
+      }
+      h.past.push(h.current)
+      h.future = []
+      h.current = preview
+      h.requests.push({
+        id: request.requestId,
+        key: hashValue({ request, profile }),
+        revision: preview,
+      })
+      return { revision: preview, current: h.current, duplicate: false }
+    })
   }
 
   commit(id: string) {

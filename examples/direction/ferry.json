@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "film": "ferry",
+  "targets": [
+    {
+      "id": "boat",
+      "label": "Ferry",
+      "noun": "boat"
+    }
+  ],
+  "sequence": {
+    "version": 1,
+    "filmId": "ferry",
+    "handles": [
+      {
+        "outgoing": "wide",
+        "incoming": "close",
+        "camera": "hold",
+        "before": 10,
+        "after": 10
+      }
+    ],
+    "rules": [
+      {
+        "id": "lake-air",
+        "domain": "particles",
+        "shots": [
+          "wide",
+          "close"
+        ],
+        "policy": "continue",
+        "clock": "sequence",
+        "source": {
+          "shot": "wide",
+          "field": "particles"
+        },
+        "fade": {
+          "anchor": "filmEnd",
+          "durationFrames": 12
+        }
+      },
+      {
+        "id": "boat-drift",
+        "domain": "motion",
+        "shots": [
+          "wide",
+          "close"
+        ],
+        "policy": "continue",
+        "entity": "boat",
+        "property": "x"
+      }
+    ]
+  }
+}

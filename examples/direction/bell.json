@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "film": "bell-ii",
+  "sequence": {
+    "version": 1,
+    "filmId": "bell-ii",
+    "handles": [
+      {
+        "outgoing": "moonwake",
+        "incoming": "echo",
+        "before": 24,
+        "after": 24,
+        "camera": "hold"
+      }
+    ],
+    "rules": [
+      {
+        "id": "moonlight",
+        "domain": "lighting",
+        "shots": [
+          "crossing",
+          "moonwake"
+        ],
+        "policy": "change",
+        "at": {
+          "shot": "moonwake",
+          "frame": 0
+        },
+        "from": "amber",
+        "to": "indigo",
+        "reason": "The cloud covers the change to moonlight."
+      },
+      {
+        "id": "night-air",
+        "domain": "particles",
+        "shots": [
+          "moonwake",
+          "echo"
+        ],
+        "policy": "continue",
+        "source": {
+          "field": "particles",
+          "shot": "moonwake"
+        },
+        "clock": "sequence",
+        "fade": {
+          "anchor": "filmEnd",
+          "durationFrames": 42
+        }
+      },
+      {
+        "id": "bell-phase",
+        "domain": "motion",
+        "shots": [
+          "moonwake",
+          "echo"
+        ],
+        "policy": "continue",
+        "entity": "bonsho",
+        "property": "rotation",
+        "tolerance": 0.001
+      }
+    ]
+  },
+  "targets": [
+    {
+      "id": "ember",
+      "label": "Ember",
+      "noun": "crane"
+    },
+    {
+      "id": "pearl",
+      "label": "Pearl",
+      "noun": "crane"
+    }
+  ],
+  "sounds": [
+    {
+      "id": "Score",
+      "label": "Score",
+      "noun": "music"
+    },
+    {
+      "id": "Wind",
+      "label": "Wind",
+      "noun": "wind"
+    },
+    {
+      "id": "Bell",
+      "label": "Bell",
+      "noun": "bell"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { directionRecord } from '../agent/film-direction'
 import { actingRequest, actingSheet } from '../characters/performance'
 import { continuityRequest, sequenceSchema } from '../film/continuity/schema'
 import { secondarySchema } from '../motion/secondary'
@@ -160,6 +161,7 @@ export const recordSchema = z
     continuity: continuityRequest.optional(),
     acting: actingSheet.optional(),
     actingEdit: actingRequest.optional(),
+    direction: directionRecord.optional(),
     engine: z.string(),
     preview: hash.optional(),
     comparison: z.record(z.unknown()).optional(),
