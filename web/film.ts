@@ -1,3 +1,4 @@
+import { continuityControls } from './continuity';
 import { soundControls } from './sound';
 import { depthControls } from './depth';
 import { continuityReport,holdAction,portableFilm } from '../src/film/revisions';
@@ -46,7 +47,7 @@ function showCuts(film:FilmProject,selected?:string){
 }
 const sound = soundControls(() => player, pause, async film => {
     const time = player?.time ?? 0;
-    await load(film);
+    await load(film, undefined, false, false, true);
     await player?.seek(time);
 }, showError);
 const depth = depthControls(() => project, async film => {
@@ -54,7 +55,11 @@ const depth = depthControls(() => project, async film => {
     await load(film, undefined, true);
     await player?.seek(time);
 }, download);
-async function load(input: unknown,selected?:string,projecting=false) {
+const sequences = continuityControls(() => project, async (film, frame) => {
+    await load(film, undefined, false, true);
+    await player?.seek(frame / film.fps);
+}, download, pause);
+async function load(input: unknown,selected?:string,projecting=false,continuity=false,remixing=false) {
     const next=parseFilm(input);
     if (!projecting) depth.reset();
     if(!selected)history.length=0;
@@ -84,6 +89,7 @@ async function load(input: unknown,selected?:string,projecting=false) {
     }
     player = created;
     sound.show(project);
+    if (!continuity) sequences.reset(project, !!selected || projecting || remixing);
     const hasParticles = project.shots.some(s => s.particles);
     const omitted = [hasParticles && 'particles', project.audio && 'audio'].filter(Boolean).join(' or ');
     const suffix = omitted ? ' without ' + omitted : '';
@@ -96,7 +102,7 @@ async function load(input: unknown,selected?:string,projecting=false) {
     for (const shot of project.shots) {
         const button = document.createElement('button'), time = start / project.fps;
         button.textContent = `${time.toFixed(0)}s · ${shot.id}`;
-        button.onclick = () => { pause(); void player?.seek(time).catch(showError); };
+        button.onclick = () => { pause(); sequences.select(shot.id); void player?.seek(time).catch(showError); };
         markers.append(button);
         start += shot.durationFrames;
     }
@@ -172,4 +178,6 @@ if (embedded)
             await depth.apply(JSON.parse(plan.textContent!));
             (el('planes') as HTMLDetailsElement).open = true;
         }
+        const sequence = document.getElementById('sequence-plan');
+        if (sequence) sequences.open(JSON.parse(sequence.textContent!));
     }).catch(showError);

@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "id": "ferry",
+  "title": "Last ferry",
+  "width": 320,
+  "height": 180,
+  "fps": 24,
+  "background": "#26334c",
+  "projects": {
+    "lake": {
+      "version": 1,
+      "source": {
+        "kind": "svg",
+        "text": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect id=\"sky\" width=\"320\" height=\"180\" fill=\"#26334c\"/><circle cx=\"203\" cy=\"66\" r=\"28\" fill=\"#ffdfb0\"/><path d=\"M0 92L46 71L159 130L270 91L320 105V180H0Z\" fill=\"#0d1d32\"/><path id=\"boat\" d=\"M96 143H151L138 151H105Z\" fill=\"#f4b85c\"/></svg>"
+      },
+      "asset": {
+        "kind": "svg",
+        "source": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect id=\"sky\" width=\"320\" height=\"180\" fill=\"#26334c\"/><circle cx=\"203\" cy=\"66\" r=\"28\" fill=\"#ffdfb0\"/><path d=\"M0 92L46 71L159 130L270 91L320 105V180H0Z\" fill=\"#0d1d32\"/><path id=\"boat\" d=\"M96 143H151L138 151H105Z\" fill=\"#f4b85c\"/></svg>"
+      },
+      "motion": {
+        "version": 1,
+        "tracks": [
+          {
+            "id": "drift",
+            "target": "boat",
+            "property": "x",
+            "keys": [
+              {
+                "time": 0,
+                "value": 0
+              },
+              {
+                "time": 5,
+                "value": 60
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "shots": [
+    {
+      "id": "wide",
+      "project": "lake",
+      "durationFrames": 48,
+      "camera": [
+        {
+          "frame": 0,
+          "x": 160,
+          "y": 90,
+          "scale": 1
+        },
+        {
+          "frame": 47,
+          "x": 164,
+          "y": 91,
+          "scale": 1.05,
+          "ease": "sine.inOut"
+        }
+      ],
+      "particles": {
+        "version": 1,
+        "emitters": [
+          {
+            "id": "fog",
+            "kind": "mist",
+            "seed": 7,
+            "count": 14,
+            "birth": [
+              -90,
+              48
+            ],
+            "lifetime": 90,
+            "origin": [
+              160,
+              98
+            ],
+            "spread": [
+              364,
+              46
+            ],
+            "velocity": [
+              2,
+              0
+            ],
+            "wind": [
+              8,
+              0
+            ],
+            "depth": 0.7,
+            "size": [
+              19,
+              42
+            ],
+            "opacity": 0.22,
+            "color": "#dae4ed"
+          },
+          {
+            "id": "flakes",
+            "kind": "spark",
+            "seed": 8,
+            "count": 68,
+            "birth": [
+              -90,
+              48
+            ],
+            "lifetime": 90,
+            "origin": [
+              160,
+              40
+            ],
+            "spread": [
+              364,
+              205
+            ],
+            "velocity": [
+              2,
+              19
+            ],
+            "wind": [
+              8,
+              0
+            ],
+            "depth": 0.7,
+            "size": [
+              1,
+              2
+            ],
+            "opacity": 0.85,
+            "color": "#ffffff"
+          }
+        ]
+      }
+    },
+    {
+      "id": "close",
+      "project": "lake",
+      "durationFrames": 48,
+      "motionStartFrame": 48,
+      "camera": [
+        {
+          "frame": 0,
+          "x": 163,
+          "y": 102,
+          "scale": 1.45
+        },
+        {
+          "frame": 47,
+          "x": 175,
+          "y": 109,
+          "scale": 1.6
+        }
+      ]
+    }
+  ]
+}

@@ -20,6 +20,22 @@ button:disabled{opacity:.5;cursor:default}
 #planes input[type=number]{width:88px}
 #planes p{font-size:13px;margin:8px 0}
 #apply-depth{background:#275a4f;color:white}
+#continuity{margin:18px 0;padding:15px 18px;background:#f6f0e4;border:1px solid #d6c7b1;border-radius:10px}
+#continuity summary{cursor:pointer;font-weight:600}
+#continuity .controls{gap:10px;margin:12px 0}
+#continuity select,#continuity input:not([type=file]){font:inherit;padding:7px;background:#fffaf2;color:inherit;border:1px solid #baaa93;border-radius:5px;max-width:100%}
+#continuity input[type=number]{width:78px}
+#continuity input[type=range]{flex:1;accent-color:#275a4f}
+#continuity p{white-space:pre-line;margin:9px 0}
+#continuity pre{overflow:auto;max-height:260px;font-size:12px}
+#continuity button,#continuity .file{font-size:14px;padding:7px 12px}
+#seq-apply,#seq-fix{color:#fff;background:#275a4f}
+#seq-views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#seq-views figure{margin:0}#seq-views figcaption{font-size:13px;padding:6px 0}
+#seq-views figure>div{background:#242331;overflow:hidden;border-radius:5px}
+#seq-message{color:#275a4f;font-weight:600}
+#continuity [hidden]{display:none}
+@media(max-width:700px){#seq-views{grid-template-columns:1fr}}
 </style></head><body><main>
 <div class="eyebrow">SVG-Agent / Film Studio</div><h1 id="title">A film from editable drawings</h1><div class="controls"><label class="file">Open film <input id="open" type="file" accept=".json"></label><button id="save">Download film</button><button id="shot">Download current shot</button></div><div id="stage"></div><div class="controls"><button id="play">Play</button><button id="rest">Start</button><label for="seek">Timeline</label><input id="seek" type="range" min="0" max="24" value="0" step="0.0416666667"><output id="clock">0.00 s</output></div>
 <section id="sound" hidden aria-label="Soundtrack">
@@ -66,4 +82,36 @@ button:disabled{opacity:.5;cursor:default}
 <p>A hold delays only the selected action. The shot length stays fixed, so the last frames of that action drop out. Enter zero to remove a hold.</p>
 <ul id="cut-list"></ul>
 <div class="controls"><button id="save-cuts">Download cut report</button><button id="portable">Download compatible film</button></div>
+</details>
+<details id="continuity" hidden>
+<summary>Scene continuity</summary>
+<div class="controls">
+<label>Cut <select id="seq-cut"></select></label>
+<label class="file">Open sequence <input id="seq-open" type="file" accept=".json"></label>
+<button id="seq-save">Save sequence</button>
+<button id="seq-report">Save check report</button>
+</div>
+<p id="seq-status"></p>
+<div class="controls">
+<label>Rule <select id="seq-rule"></select></label>
+<button id="seq-fix">Preview correction</button>
+<label>Move cut by <input id="seq-delta" type="number" min="-240" max="240" step="1" value="6"> frames</label>
+<button id="seq-move">Preview move</button>
+</div>
+<div class="controls">
+<label>Reason <input id="seq-reason" placeholder="Reason for reset" maxlength="500"></label>
+<button id="seq-reset">Declare reset</button>
+<button id="seq-review">Keep for review</button>
+</div>
+<div id="seq-comparison" hidden>
+<div id="seq-views">
+<figure><div id="seq-last"></div><figcaption id="seq-left"></figcaption></figure>
+<figure><div id="seq-before"></div><figcaption>Current film</figcaption></figure>
+<figure><div id="seq-after"></div><figcaption>Proposed film</figcaption></figure>
+</div>
+<div class="controls"><output id="seq-frame"></output><input id="seq-scrub" aria-label="Comparison frame" type="range" step="1"><label><input id="seq-lock" type="checkbox" checked> Lock incoming camera</label></div>
+<details><summary>Shots, cues and evidence</summary><pre id="seq-impact"></pre></details>
+</div>
+<p id="seq-message" role="status"></p>
+<div class="controls"><button id="seq-apply" disabled>Apply preview</button><button id="seq-undo" disabled>Undo continuity edit</button></div>
 </details><footer>Deterministic SVG and mesh animation · Explicit scrubbing remains available with reduced motion.</footer></main><script type="module" src="./film.ts"></script></body></html>

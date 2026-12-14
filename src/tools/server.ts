@@ -1,3 +1,4 @@
+import { continuityRequest, sequenceSchema } from '../film/continuity/schema'
 import { join } from 'node:path'
 import { AssetCatalog } from '../project/catalog'
 import { catalogAction, searchQuery } from '../project/schema'
@@ -233,6 +234,30 @@ export function projectServer(store: ProjectStore) {
       }
       return { content }
     },
+  )
+  server.registerTool(
+    'film.continuity.inspect',
+    {
+      description: 'Check cut rules on a film revision. Omit sequence to use saved intent.',
+      inputSchema: { revision, sequence: sequenceSchema.optional() },
+    },
+    async (a) => text(store.inspectContinuity(a.sequence, a.revision)),
+  )
+  server.registerTool(
+    'film.continuity.preview',
+    {
+      description: 'Stage a weather repair, reset or handled cut move. Review the impact before applying.',
+      inputSchema: { request: continuityRequest },
+    },
+    async ({ request }) => text(store.stageContinuity(request)),
+  )
+  server.registerTool(
+    'film.continuity.apply',
+    {
+      description: 'Publish an approved continuity preview by revision hash.',
+      inputSchema: { revision: hash },
+    },
+    async ({ revision }) => text(store.applyContinuity(revision)),
   )
   server.registerTool(
     'film.inspect',

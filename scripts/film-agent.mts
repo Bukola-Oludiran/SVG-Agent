@@ -16,6 +16,10 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const hash = (s: string | Buffer) => createHash('sha256').update(s).digest('hex');
 async function main() {
     const [mode, input, output, ...args] = process.argv.slice(2);
+    if (mode?.startsWith('continuity-')) {
+        const {command} = await import('./continuity/cli.mts');
+        return command(mode,input,output,args);
+    }
     if (!mode || !input || !['review','review-undo','sound','align','particles', 'light', 'camera', 'depth', 'preview', 'validate', 'inspect', 'capture', 'render', 'package', 'hyperframes','hold','portable'].includes(mode))
         throw Error('Usage: film-agent.mts review <film.json> <new-output-dir> <review.json> [--repair <finding-id|first>] | review-undo <repaired.json> <new.json> <undo.json> | sound <film.json> <new-output-dir> <recipe.json> | align <film.json> <new.json> <shot-id> <hold-frame> <action-frame> <cue-id> | particles <film.json> <new-output-dir> <recipe.json> <shot-id> | light <film.json> <new-output-dir> <lighting.json> | camera <film.json> <new-output-dir> <plan.json> | depth <film.json> <new-output-dir> <plan.json> | preview <film.json> <new-output-dir> <requests.json> | hold <film.json> <new.json> <shot-id> <local-frame> <frames> | portable <film.json> <new.json> | validate|inspect <film.json> | capture|render|package <film.json> <new-output-dir> [--frames 0,191,192] | hyperframes <film.json> <new-output-dir> [--start 0]');
     const source = await readFile(resolve(input), 'utf8'), film = parseFilm(JSON.parse(source)), count = totalFrames(film);
@@ -132,6 +136,13 @@ async function main() {
         const result = await build({ entryPoints: [join(root, 'web/film.ts')], bundle: true, format: 'iife', platform: 'browser', target: 'es2022', minify: true, write: false, legalComments: 'eof' });
         await writeFile(join(out, 'player.js'), result.outputFiles[0]!.contents);
         let template = await readFile(join(root, 'web/film.html'), 'utf8');
+        if (args[0] === '--sequence') {
+            if (!args[1]) throw Error('Expected a sequence file');
+            const {resolveSequence} = await import('../src/film/continuity/schema');
+            const {sequence} = resolveSequence(film, JSON.parse(await readFile(resolve(args[1]), 'utf8')));
+            template = template.replace('</main>', () => '</main><script id="sequence-plan" type="application/json">'+JSON.stringify(sequence).replaceAll('<', '\\u003c')+'</script>');
+            await writeFile(join(out,'sequence.json'), JSON.stringify(sequence));
+        }
         if (args[0] === '--depth') {
             if (!args[1]) throw Error('Expected a depth plan');
             const {compileDepth} = await import('../src/film/depth');
@@ -193,7 +204,8 @@ async function main() {
     };
     const manifest: any = { version: 1, sound, id: film.id, sourceSha256: hash(source), width: film.width, height: film.height, fps: film.fps, totalFrames: count, frames: [], diagnostics: [], visualReview: 'pending', node: process.version, renderer:'chromium', stages };
     try {
-    const server = await createServer({ configFile: join(root, 'web/studio.vite.config.ts'), logLevel: 'silent', server: { host: '127.0.0.1', port: 0, open: false } });
+    // Keep the capture page fixed even when an editor writes into the checkout.
+    const server = await createServer({ configFile: join(root, 'web/studio.vite.config.ts'), logLevel: 'silent', server: { host: '127.0.0.1', port: 0, open: false, hmr: false, watch: null } });
     let browser: Awaited<ReturnType<typeof chromium.launch>> | undefined;
     try {
         await server.listen();

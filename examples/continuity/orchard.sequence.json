@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "filmId": "orchard",
+  "handles": [
+    {
+      "outgoing": "kite",
+      "incoming": "hill",
+      "before": 12,
+      "after": 12,
+      "camera": "hold"
+    }
+  ],
+  "rules": [
+    {
+      "id": "blossom",
+      "domain": "particles",
+      "shots": [
+        "orchard",
+        "kite",
+        "hill"
+      ],
+      "policy": "continue",
+      "clock": "sequence",
+      "source": {
+        "shot": "orchard",
+        "field": "particles"
+      }
+    },
+    {
+      "id": "kite-arc",
+      "domain": "motion",
+      "shots": [
+        "orchard",
+        "kite",
+        "hill"
+      ],
+      "policy": "continue",
+      "entity": "kite",
+      "property": "x"
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "version": 1,
+  "id": "orchard",
+  "title": "Kite at dawn",
+  "width": 480,
+  "height": 270,
+  "fps": 24,
+  "background": "#ad606b",
+  "projects": {
+    "sunrise": {
+      "version": 1,
+      "source": {
+        "kind": "svg",
+        "text": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 270\"><defs><linearGradient id=\"dawn\" x2=\"0\" y2=\"1\"><stop stop-color=\"#a65c72\"/><stop offset=\"1\" stop-color=\"#ffdb9b\"/></linearGradient></defs><rect width=\"480\" height=\"270\" fill=\"url(#dawn)\"/><circle cx=\"294\" cy=\"115\" r=\"57\" fill=\"#ffeeae\"/><path d=\"M0 142Q68 101 124 155T248 159Q372 101 480 168V270H0Z\" fill=\"#bb6462\"/><path d=\"M0 184Q153 129 290 183T480 144V270H0Z\" fill=\"#843f58\"/><path d=\"M0 235Q172 185 320 227T480 213V270H0Z\" fill=\"#442741\"/><g id=\"tree\" fill=\"#42223b\"><path d=\"M39 246Q98 181 80 72L0 40V0H30L93 62L119 1L125 13L110 72L180 46L215 0H232L191 62L110 98Q139 154 92 246ZM95 142L176 101L235 94L185 116L99 168Z\"/><path d=\"M0 120Q40 145 87 148L74 166L0 139Z\"/></g><g fill=\"#cb4d59\"><circle cx=\"23\" cy=\"19\" r=\"70\"/><circle cx=\"117\" cy=\"13\" r=\"56\"/><circle cx=\"202\" cy=\"16\" r=\"40\"/><circle cx=\"237\" cy=\"14\" r=\"38\"/><circle cx=\"210\" cy=\"93\" r=\"18\"/><circle cx=\"173\" cy=\"95\" r=\"22\"/></g><path id=\"kite\" d=\"M314 104L332 88L351 108L329 135Z\" fill=\"#702441\"/><path d=\"M413 258Q430 221 480 213V270H382Z\" fill=\"#331f39\"/></svg>"
+      },
+      "asset": {
+        "kind": "svg",
+        "source": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 270\"><defs><linearGradient id=\"dawn\" x2=\"0\" y2=\"1\"><stop stop-color=\"#a65c72\"/><stop offset=\"1\" stop-color=\"#ffdb9b\"/></linearGradient></defs><rect width=\"480\" height=\"270\" fill=\"url(#dawn)\"/><circle cx=\"294\" cy=\"115\" r=\"57\" fill=\"#ffeeae\"/><path d=\"M0 142Q68 101 124 155T248 159Q372 101 480 168V270H0Z\" fill=\"#bb6462\"/><path d=\"M0 184Q153 129 290 183T480 144V270H0Z\" fill=\"#843f58\"/><path d=\"M0 235Q172 185 320 227T480 213V270H0Z\" fill=\"#442741\"/><g id=\"tree\" fill=\"#42223b\"><path d=\"M39 246Q98 181 80 72L0 40V0H30L93 62L119 1L125 13L110 72L180 46L215 0H232L191 62L110 98Q139 154 92 246ZM95 142L176 101L235 94L185 116L99 168Z\"/><path d=\"M0 120Q40 145 87 148L74 166L0 139Z\"/></g><g fill=\"#cb4d59\"><circle cx=\"23\" cy=\"19\" r=\"70\"/><circle cx=\"117\" cy=\"13\" r=\"56\"/><circle cx=\"202\" cy=\"16\" r=\"40\"/><circle cx=\"237\" cy=\"14\" r=\"38\"/><circle cx=\"210\" cy=\"93\" r=\"18\"/><circle cx=\"173\" cy=\"95\" r=\"22\"/></g><path id=\"kite\" d=\"M314 104L332 88L351 108L329 135Z\" fill=\"#702441\"/><path d=\"M413 258Q430 221 480 213V270H382Z\" fill=\"#331f39\"/></svg>"
+      },
+      "motion": {
+        "version": 1,
+        "tracks": [
+          {
+            "id": "glide",
+            "target": "kite",
+            "property": "x",
+            "keys": [
+              {
+                "time": 0,
+                "value": 0
+              },
+              {
+                "time": 6,
+                "value": 44
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "shots": [
+    {
+      "id": "orchard",
+      "project": "sunrise",
+      "durationFrames": 48,
+      "motionStartFrame": 0,
+      "camera": [
+        {
+          "frame": 0,
+          "x": 240,
+          "y": 135,
+          "scale": 1
+        }
+      ],
+      "particles": {
+        "version": 1,
+        "frameOffset": 0,
+        "emitters": [
+          {
+            "id": "leaves",
+            "kind": "petal",
+            "seed": 220,
+            "count": 86,
+            "birth": [
+              -119,
+              144
+            ],
+            "lifetime": 119,
+            "origin": [
+              113,
+              12
+            ],
+            "spread": [
+              451,
+              204
+            ],
+            "velocity": [
+              36,
+              44
+            ],
+            "wind": [
+              14,
+              0
+            ],
+            "depth": 0.83,
+            "size": [
+              3,
+              9
+            ],
+            "opacity": 0.85,
+            "color": "#ffc6ab"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kite",
+      "project": "sunrise",
+      "durationFrames": 48,
+      "motionStartFrame": 48,
+      "camera": [
+        {
+          "frame": 0,
+          "x": 300,
+          "y": 117,
+          "scale": 1.6
+        }
+      ],
+      "particles": {
+        "version": 1,
+        "frameOffset": 48,
+        "emitters": [
+          {
+            "id": "leaves",
+            "kind": "petal",
+            "seed": 221,
+            "count": 86,
+            "birth": [
+              -119,
+              144
+            ],
+            "lifetime": 119,
+            "origin": [
+              113,
+              12
+            ],
+            "spread": [
+              451,
+              204
+            ],
+            "velocity": [
+              36,
+              44
+            ],
+            "wind": [
+              14,
+              0
+            ],
+            "depth": 0.83,
+            "size": [
+              3,
+              9
+            ],
+            "opacity": 0.85,
+            "color": "#ffc6ab"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hill",
+      "project": "sunrise",
+      "durationFrames": 48,
+      "motionStartFrame": 96,
+      "camera": [
+        {
+          "frame": 0,
+          "x": 261,
+          "y": 142,
+          "scale": 1.15
+        }
+      ],
+      "particles": {
+        "version": 1,
+        "frameOffset": 96,
+        "emitters": [
+          {
+            "id": "leaves",
+            "kind": "petal",
+            "seed": 220,
+            "count": 86,
+            "birth": [
+              -119,
+              144
+            ],
+            "lifetime": 119,
+            "origin": [
+              113,
+              12
+            ],
+            "spread": [
+              451,
+              204
+            ],
+            "velocity": [
+              36,
+              44
+            ],
+            "wind": [
+              14,
+              0
+            ],
+            "depth": 0.83,
+            "size": [
+              3,
+              9
+            ],
+            "opacity": 0.85,
+            "color": "#ffc6ab"
+          }
+        ]
+      }
+    }
+  ]
+}

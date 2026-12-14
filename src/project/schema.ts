@@ -1,3 +1,4 @@
+import { continuityRequest, sequenceSchema } from '../film/continuity/schema'
 import { secondarySchema } from '../motion/secondary'
 import { swimMode, swimSchema } from '../motion/swim'
 import { operationSchema } from './revision'
@@ -154,6 +155,8 @@ export const recordSchema = z
     action: catalogAction.optional(),
     swim: swimRequest.optional(),
     secondary: secondaryRequest.optional(),
+    sequence: sequenceSchema.optional(),
+    continuity: continuityRequest.optional(),
     engine: z.string(),
     preview: hash.optional(),
     comparison: z.record(z.unknown()).optional(),

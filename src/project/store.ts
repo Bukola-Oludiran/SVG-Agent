@@ -1,3 +1,6 @@
+import { continuityRequest } from '../film/continuity/schema'
+import { inspectSequence } from '../film/continuity/inspect'
+import { previewSequence } from '../film/continuity/compile'
 import { compileSecondary } from '../motion/secondary'
 import { compileSwim } from '../motion/swim'
 import { applyOperation, eligible, targets } from './revision'
@@ -265,6 +268,7 @@ export class ProjectStore {
         : { engine: 'secondary', secondary: request }),
       links: base.links,
       masters: base.masters,
+      sequence: base.sequence,
       data: parseData(base.data),
       comparison: { ...report, asset: request.asset, undo: head.current },
     })
@@ -375,6 +379,7 @@ export class ProjectStore {
       links: base.links,
       version: 1,
       parent: h.current,
+      sequence: base.sequence,
       data: parseData(base.data),
       masters,
       edit,
@@ -421,6 +426,7 @@ export class ProjectStore {
       action,
       links,
       comparison,
+      sequence: base.sequence,
       data: parseData(base.data),
       masters: base.masters,
     })
@@ -442,13 +448,63 @@ export class ProjectStore {
       version: 1,
       parent: null,
       engine: 'offline',
+      sequence: base.sequence,
       data: base.data,
       links: base.links,
       masters: base.masters,
     })
     write(offline.file('project.json'), JSON.stringify(base.data))
+    if (base.sequence)
+      write(offline.file('sequence.json'), JSON.stringify(base.sequence))
     offline.publish({ version: 1, current, past: [], future: [], requests: [] })
     return offline.inspect()
+  }
+
+  sequence(id = this.head().current) {
+    return this.snapshot(id).sequence
+  }
+
+  inspectContinuity(input?: unknown, revision = this.head().current) {
+    const { data, sequence } = this.snapshot(revision)
+    if (!('shots' in data)) throw Error('Expected a film')
+    const intent = input ?? sequence ?? { version: 1, filmId: data.id, rules: [] }
+    return { revision, ...inspectSequence(data, intent) }
+  }
+
+  stageContinuity(input: unknown) {
+    const request = continuityRequest.parse(input)
+    const head = this.head()
+    const prior = head.requests.find((r) => r.id === request.requestId)
+    if (prior) {
+      if (prior.key !== digest(JSON.stringify(request)))
+        throw Error('Request ID already committed')
+      const saved = this.snapshot(prior.revision)
+      return { revision: prior.revision, impact: saved.comparison, undo: saved.parent }
+    }
+    if (head.current !== request.revision) throw Error('Stale revision')
+    const base = this.snapshot(head.current)
+    if (!('shots' in base.data)) throw Error('Expected a film')
+    const sequence = request.sequence ?? base.sequence
+    if (!sequence) throw Error('Supply a sequence for the first preview')
+    const result = previewSequence(base.data, sequence, request.edit)
+    const revision = this.save({
+      version: 1,
+      parent: head.current,
+      engine: 'continuity',
+      masters: base.masters,
+      links: base.links,
+      sequence: result.sequence,
+      continuity: request,
+      data: result.film,
+      comparison: result.impact,
+    })
+    return { revision, impact: result.impact, undo: head.current }
+  }
+
+  applyContinuity(id: string) {
+    if (!this.snapshot(id).continuity) throw Error('Expected a continuity preview')
+    const { revision, parent } = this.commit(id)
+    return { revision, undo: parent, current: this.head().current }
   }
 
   commit(id: string) {
@@ -457,7 +513,8 @@ export class ProjectStore {
         candidate.edit ??
         candidate.action ??
         candidate.swim ??
-        candidate.secondary
+        candidate.secondary ??
+        candidate.continuity
     if (!edit) throw Error('No staged change')
     const result = this.update((h) => {
       const prior = h.requests.find((r) => r.id === edit.requestId)
