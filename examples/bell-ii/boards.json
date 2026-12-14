@@ -1,0 +1,68 @@
+[
+  [
+    "resonance",
+    0,
+    "The bronze bell catches the light. A wind gust starts the pendulum. Pull back along the gilded eaves. Cut right on the answering wingbeat.",
+    [
+      [0, 968, 227, 20],
+      [2.1, 968, 227, 20],
+      [5.5, 974, 221, 10],
+      [8, 999, 233, 6]
+    ]
+  ],
+  [
+    "departure",
+    8,
+    "Follow the red crown from the roof into the sun. A hanging lantern passes in front. Cut down to the eye that follows the bird.",
+    [
+      [0, 1040, 253, 7.4],
+      [1.4, 1094, 209, 7],
+      [4, 1230, 163, 5.3],
+      [7, 1400, 248, 4.5],
+      [10, 1510, 288, 4]
+    ]
+  ],
+  [
+    "awakening",
+    18,
+    "The eye answers. Pull back through the fin stroke until the full saddle and tail read. Cut closer on the next rise.",
+    [
+      [0, 1295, 578, 7.4],
+      [2, 1298, 577, 7.8],
+      [4, 1234, 548, 4.8],
+      [8, 983, 537, 1.31],
+      [12, 960, 540, 1.04]
+    ]
+  ],
+  [
+    "crossing",
+    30,
+    "A second traveler overtakes the temple. The pair climbs to the right. A cloud covers the lens. Cut inside the cloud.",
+    [
+      [0, 915, 518, 1.32],
+      [4.5, 988, 486, 1.33],
+      [9, 1155, 432, 1.47],
+      [13, 1104, 509, 1.22]
+    ]
+  ],
+  [
+    "moonwake",
+    43,
+    "The cloud lifts. Moonlight picks out the same embroidery. One crane passes close. Cut wide as the smaller bird draws away.",
+    [
+      [0, 1104, 509, 1.22],
+      [3, 1140, 493, 1.48],
+      [6.8, 1096, 490, 1.33],
+      [11, 977, 538, 1.08]
+    ]
+  ],
+  [
+    "echo",
+    54,
+    "One last bell over the valley. Let the lights recede into the distance. End on the ringing tail.",
+    [
+      [0, 960, 540, 1.015],
+      [6, 960, 540, 1]
+    ]
+  ]
+]

@@ -52,6 +52,40 @@ describe('film atmosphere', () => {
       expect(at(f).report.active).toBe(500)
     }
   })
+  it('continues the same generations across cuts and fades in shot time', () => {
+    const offset = 264
+    const next = particleSchema.parse({
+      ...plan,
+      frameOffset: offset,
+      fadeOut: [102, 143],
+    })
+    for (const quality of ['final', 'preview', 'reduced'] as const) {
+      for (const f of [102, 0, 1, 73, 0]) {
+        expect(sampleParticles(next, view, camera, f, quality)).toEqual(
+          sampleParticles(plan, view, camera, f + offset, quality),
+        )
+      }
+    }
+    const frame = 119
+    const reference = at(frame + offset).particles
+    const faded = sampleParticles(next, view, camera, frame).particles
+    expect(faded.length).toBeGreaterThan(0)
+    expect(faded.map((p) => p.id)).toEqual(reference.map((p) => p.id))
+    const factor = (1 + Math.cos((Math.PI * (frame - 102)) / 41)) / 2
+    faded.forEach((p, i) =>
+      expect(p.opacity).toBeCloseTo(reference[i]!.opacity * factor, 10),
+    )
+    expect(sampleParticles(next, view, camera, 143).report.visible).toBe(0)
+    expect(sampleParticles(next, view, camera, 144).particles).toEqual([])
+    for (const patch of [
+      { frameOffset: -1 },
+      { frameOffset: 1.5 },
+      { fadeOut: [-1, 2] },
+      { fadeOut: [3, 3] },
+      { fadeOut: [5, 2] },
+    ])
+      expect(() => particleSchema.parse({ ...plan, ...patch })).toThrow()
+  })
   it('keeps preview particles exactly on final trajectories', () => {
     const full = at(65)
     const draft = sampleParticles(plan, view, camera, 65, 'preview')

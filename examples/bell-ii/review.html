@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Screening room</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #101729;
+      color: #f1e8d2;
+      font: 16px/1.5 system-ui;
+    }
+    main {
+      max-width: 900px;
+      margin: auto;
+      padding: 22px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #364865;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font:
+        clamp(23px, 4vw, 37px) Georgia,
+        serif;
+      margin: 12px 0;
+    }
+    strong {
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      color: #eab66f;
+    }
+    video {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: #080c15;
+      border-radius: 6px;
+    }
+    input,
+    textarea,
+    select,
+    button {
+      font: inherit;
+      padding: 10px;
+      border: 1px solid #62718e;
+      border-radius: 5px;
+      background: #1c2841;
+      color: #fff;
+      max-width: 100%;
+    }
+    textarea,
+    input,
+    select {
+      display: block;
+      width: 100%;
+      margin-top: 5px;
+    }
+    button {
+      background: #f1b75e;
+      color: #14213a;
+      font-weight: 650;
+      cursor: pointer;
+      border: none;
+    }
+    button:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+    label {
+      display: block;
+      margin: 12px 0;
+    }
+    p {
+      color: #c4d2e7;
+    }
+    fieldset {
+      border: 0;
+      margin: 0;
+      padding: 0;
+    }
+    small {
+      color: #aec0db;
+    }
+    #progress {
+      font-size: 14px;
+    }
+  </style>
+  <main>
+    <header>
+      <h1>Screening room</h1>
+      <strong id="progress"></strong>
+    </header>
+    <section id="screen">
+      <video controls playsinline preload="metadata" id="movie"></video>
+      <form id="first">
+        <p>
+          Watch once at normal speed. Describe the action in your own words.
+          Include the moment you understood the scene, if you can.
+        </p>
+        <label
+          >What did you see?<textarea
+            name="action"
+            rows="3"
+            required
+            minlength="3"
+          ></textarea>
+        </label>
+        <button disabled id="record">Watch to the end to continue</button>
+      </form>
+      <form id="second" hidden>
+        <p>
+          Your first impression is saved for this session. Replay the clip to
+          check the details.
+        </p>
+        <label
+          >When did you first recognize what carried the temple? Enter seconds
+          or leave this blank if you never did.<input
+            name="reveal"
+            type="number"
+            min="0"
+            step="0.01"
+        /></label>
+        <label
+          >Did you understand the action?<select name="clear" required>
+            <option value="">Choose one</option>
+            <option>Yes</option>
+            <option>Partly</option>
+            <option>No</option>
+          </select></label
+        >
+        <label
+          >Did you notice any visual or sound defects? Include times if
+          possible.<textarea name="defects" required></textarea>
+        </label>
+        <label
+          >Would you approve this cut for release?<select
+            name="approved"
+            required
+          >
+            <option value="">Choose one</option>
+            <option>Yes</option>
+            <option>No</option>
+          </select></label
+        >
+        <button>Save response</button>
+      </form>
+    </section>
+    <section id="done" hidden>
+      <h2>Screening complete</h2>
+      <p>
+        Download the response file and return it to the coordinator. The player
+        sends no data.
+      </p>
+      <button id="download">Download response</button>
+    </section>
+    <p id="message" role="status"></p>
+    <small
+      >This page works offline. Keep it open until you download your response.
+      Please omit personal information.</small
+    >
+  </main>
+  <script>
+    const el = (id) => document.getElementById(id)
+    const movie = el('movie'),
+      first = el('first'),
+      second = el('second'),
+      record = el('record')
+    const token = Array.from(crypto.getRandomValues(new Uint8Array(16)), (x) =>
+      x.toString(16).padStart(2, '0'),
+    ).join('')
+    const order =
+      location.hash === '#pair'
+        ? parseInt(token[0], 16) % 2
+          ? ['a', 'b']
+          : ['b', 'a']
+        : ['c']
+    let actions = [],
+      answers = []
+    function show() {
+      const key = order[actions.length]
+      el('progress').textContent =
+        'CLIP ' + (actions.length + 1) + ' / ' + order.length
+      first.reset()
+      second.reset()
+      first.hidden = false
+      second.hidden = true
+      record.disabled = true
+      record.textContent = 'Watch to the end to continue'
+      movie.src = key + '.mp4'
+      el('message').textContent = ''
+      window.scrollTo(0, 0)
+    }
+    movie.onerror = () =>
+      (el('message').textContent =
+        'The clip could not open. Extract the whole folder and open this page in a browser that plays H.264.')
+    movie.onended = () => {
+      if (first.hidden) return
+      record.disabled = false
+      record.textContent = 'Record first impression'
+    }
+    first.onsubmit = (e) => {
+      e.preventDefault()
+      if (record.disabled) return
+      const action = first.elements.action.value.trim()
+      if (!action) return
+      actions.push(action)
+      if (actions.length < order.length) return show()
+      details()
+    }
+    function details() {
+      first.hidden = true
+      second.hidden = false
+      second.reset()
+      el('progress').textContent =
+        'REVIEW ' + (answers.length + 1) + ' / ' + order.length
+      movie.src = order[answers.length] + '.mp4'
+      second.elements.reveal.max = order.length === 1 ? '60' : '16'
+      movie.currentTime = 0
+    }
+    second.onsubmit = (e) => {
+      e.preventDefault()
+      const values = Object.fromEntries(new FormData(second))
+      movie.pause()
+      answers.push({
+        clip: order[answers.length],
+        action: actions[answers.length],
+        ...values,
+        reveal: values.reveal === '' ? null : Number(values.reveal),
+      })
+      if (answers.length < order.length) return details()
+      el('screen').hidden = true
+      el('done').hidden = false
+      el('progress').textContent = 'COMPLETE'
+    }
+    el('download').onclick = () => {
+      const a = document.createElement('a')
+      a.href = URL.createObjectURL(
+        new Blob([JSON.stringify({ version: 1, token, answers }, null, 2)], {
+          type: 'application/json',
+        }),
+      )
+      a.download = 'response-' + token + '.json'
+      a.click()
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000)
+    }
+    show()
+  </script>
+</html>

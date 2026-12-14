@@ -1,0 +1,1212 @@
+{
+  "layers": [
+    {
+      "id": "pendant-rotation",
+      "target": "pendant",
+      "property": "rotation",
+      "keys": [
+        {
+          "time": 0,
+          "value": -32,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.76208,
+          "value": -11,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 3.52415,
+          "value": -32,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "x": 890,
+        "y": 1067,
+        "space": "document"
+      },
+      "repeat": true
+    },
+    {
+      "id": "fringe-rotation",
+      "target": "fringe",
+      "property": "rotation",
+      "keys": [
+        {
+          "time": 0,
+          "value": -32,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.44091,
+          "value": -11,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.88182,
+          "value": -32,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "x": 716,
+        "y": 911,
+        "space": "document"
+      },
+      "repeat": true
+    },
+    {
+      "id": "lamp4818-rotation",
+      "target": "lamp4818",
+      "property": "rotation",
+      "keys": [
+        {
+          "time": 0,
+          "value": -25,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 0.91859,
+          "value": 4,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.83717,
+          "value": -25,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "x": 779.6,
+        "y": 840.24,
+        "space": "document"
+      },
+      "repeat": true
+    },
+    {
+      "id": "lamp4830-rotation",
+      "target": "lamp4830",
+      "property": "rotation",
+      "keys": [
+        {
+          "time": 0,
+          "value": -25,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 0.85042,
+          "value": 4,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.70083,
+          "value": -25,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "x": 880.4,
+        "y": 840.24,
+        "space": "document"
+      },
+      "repeat": true
+    },
+    {
+      "id": "lamp4959-rotation",
+      "target": "lamp4959",
+      "property": "rotation",
+      "keys": [
+        {
+          "time": 0,
+          "value": -25,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.10401,
+          "value": 4,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.20803,
+          "value": -25,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "x": 785.5976,
+        "y": 803.18844,
+        "space": "document"
+      },
+      "repeat": true
+    },
+    {
+      "id": "lamp4971-rotation",
+      "target": "lamp4971",
+      "property": "rotation",
+      "keys": [
+        {
+          "time": 0,
+          "value": -25,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 0.91197,
+          "value": 4,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.82394,
+          "value": -25,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "x": 874.4024,
+        "y": 803.18844,
+        "space": "document"
+      },
+      "repeat": true
+    },
+    {
+      "id": "lamp5112-rotation",
+      "target": "lamp5112",
+      "property": "rotation",
+      "keys": [
+        {
+          "time": 0,
+          "value": -25,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.19904,
+          "value": 4,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.39808,
+          "value": -25,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "x": 1055,
+        "y": 805.2,
+        "space": "document"
+      },
+      "repeat": true
+    },
+    {
+      "id": "lamp5124-rotation",
+      "target": "lamp5124",
+      "property": "rotation",
+      "keys": [
+        {
+          "time": 0,
+          "value": -25,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.09371,
+          "value": 4,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.18742,
+          "value": -25,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "x": 1159,
+        "y": 805.2,
+        "space": "document"
+      },
+      "repeat": true
+    },
+    {
+      "id": "lamp5253-rotation",
+      "target": "lamp5253",
+      "property": "rotation",
+      "keys": [
+        {
+          "time": 0,
+          "value": -25,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 0.96226,
+          "value": 4,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.92452,
+          "value": -25,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "x": 1061.188,
+        "y": 766.9721999999999,
+        "space": "document"
+      },
+      "repeat": true
+    },
+    {
+      "id": "lamp5265-rotation",
+      "target": "lamp5265",
+      "property": "rotation",
+      "keys": [
+        {
+          "time": 0,
+          "value": -25,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.20869,
+          "value": 4,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.41738,
+          "value": -25,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "x": 1152.812,
+        "y": 766.9721999999999,
+        "space": "document"
+      },
+      "repeat": true
+    },
+    {
+      "id": "lamp5529-rotation",
+      "target": "lamp5529",
+      "property": "rotation",
+      "keys": [
+        {
+          "time": 0,
+          "value": -25,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 0.90694,
+          "value": 4,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.81388,
+          "value": -25,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "x": 881.6,
+        "y": 774.8399999999999,
+        "space": "document"
+      },
+      "repeat": true
+    },
+    {
+      "id": "lamp5541-rotation",
+      "target": "lamp5541",
+      "property": "rotation",
+      "keys": [
+        {
+          "time": 0,
+          "value": -25,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.0034,
+          "value": 4,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.00679,
+          "value": -25,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "x": 1054.4,
+        "y": 774.8399999999999,
+        "space": "document"
+      },
+      "repeat": true
+    },
+    {
+      "id": "lamp5670-rotation",
+      "target": "lamp5670",
+      "property": "rotation",
+      "keys": [
+        {
+          "time": 0,
+          "value": -25,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.1009,
+          "value": 4,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.20181,
+          "value": -25,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "x": 891.8815999999999,
+        "y": 711.32304,
+        "space": "document"
+      },
+      "repeat": true
+    },
+    {
+      "id": "lamp5682-rotation",
+      "target": "lamp5682",
+      "property": "rotation",
+      "keys": [
+        {
+          "time": 0,
+          "value": -25,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 0.85239,
+          "value": 4,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.70477,
+          "value": -25,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "x": 1044.1184,
+        "y": 711.32304,
+        "space": "document"
+      },
+      "repeat": true
+    },
+    {
+      "id": "lamp5811-rotation",
+      "target": "lamp5811",
+      "property": "rotation",
+      "keys": [
+        {
+          "time": 0,
+          "value": -25,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 0.98857,
+          "value": 4,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.97714,
+          "value": -25,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "x": 902.1632,
+        "y": 656.1598799999999,
+        "space": "document"
+      },
+      "repeat": true
+    },
+    {
+      "id": "lamp5823-rotation",
+      "target": "lamp5823",
+      "property": "rotation",
+      "keys": [
+        {
+          "time": 0,
+          "value": -25,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.13366,
+          "value": 4,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.26732,
+          "value": -25,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "x": 1033.8368,
+        "y": 656.1598799999999,
+        "space": "document"
+      },
+      "repeat": true
+    },
+    {
+      "id": "lamp5945-rotation",
+      "target": "lamp5945",
+      "property": "rotation",
+      "keys": [
+        {
+          "time": 0,
+          "value": -25,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.22764,
+          "value": 4,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.45529,
+          "value": -25,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "x": 912.4448,
+        "y": 609.35052,
+        "space": "document"
+      },
+      "repeat": true
+    },
+    {
+      "id": "lamp5957-rotation",
+      "target": "lamp5957",
+      "property": "rotation",
+      "keys": [
+        {
+          "time": 0,
+          "value": -25,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.18964,
+          "value": 4,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.37928,
+          "value": -25,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "x": 1023.5552,
+        "y": 609.35052,
+        "space": "document"
+      },
+      "repeat": true
+    },
+    {
+      "id": "banner-scaleY",
+      "target": "banner",
+      "property": "scaleY",
+      "keys": [
+        {
+          "time": 0,
+          "value": 0.52,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 0.9,
+          "value": 1.51,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.8,
+          "value": 0.52,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "x": 968,
+        "y": 547.54536,
+        "space": "document"
+      },
+      "repeat": true
+    },
+    {
+      "id": "rope831a1-rotation",
+      "target": "rope831a1",
+      "property": "rotation",
+      "keys": [
+        {
+          "time": 0,
+          "value": -25,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 0.95557,
+          "value": 4,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.91114,
+          "value": -25,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "x": 854.1666666666666,
+        "y": 829.1666666666667,
+        "space": "document"
+      },
+      "repeat": true
+    },
+    {
+      "id": "rope831a2-rotation",
+      "target": "rope831a2",
+      "property": "rotation",
+      "keys": [
+        {
+          "time": 0,
+          "value": -25,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.09032,
+          "value": 4,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.18064,
+          "value": -25,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "x": 877.3333333333334,
+        "y": 838.3333333333333,
+        "space": "document"
+      },
+      "repeat": true
+    },
+    {
+      "id": "rope831a3-rotation",
+      "target": "rope831a3",
+      "property": "rotation",
+      "keys": [
+        {
+          "time": 0,
+          "value": -25,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 0.84995,
+          "value": 4,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.6999,
+          "value": -25,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "x": 900.5,
+        "y": 840.5,
+        "space": "document"
+      },
+      "repeat": true
+    },
+    {
+      "id": "rope831a4-rotation",
+      "target": "rope831a4",
+      "property": "rotation",
+      "keys": [
+        {
+          "time": 0,
+          "value": -25,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.02492,
+          "value": 4,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.04985,
+          "value": -25,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "x": 923.6666666666666,
+        "y": 835.6666666666667,
+        "space": "document"
+      },
+      "repeat": true
+    },
+    {
+      "id": "rope831a5-rotation",
+      "target": "rope831a5",
+      "property": "rotation",
+      "keys": [
+        {
+          "time": 0,
+          "value": -25,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 0.9487,
+          "value": 4,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.8974,
+          "value": -25,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "x": 946.8333333333334,
+        "y": 823.8333333333334,
+        "space": "document"
+      },
+      "repeat": true
+    },
+    {
+      "id": "rope973a1-rotation",
+      "target": "rope973a1",
+      "property": "rotation",
+      "keys": [
+        {
+          "time": 0,
+          "value": -25,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.23108,
+          "value": 4,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.46215,
+          "value": -25,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "x": 995,
+        "y": 799.1666666666667,
+        "space": "document"
+      },
+      "repeat": true
+    },
+    {
+      "id": "rope973a2-rotation",
+      "target": "rope973a2",
+      "property": "rotation",
+      "keys": [
+        {
+          "time": 0,
+          "value": -25,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 0.8831,
+          "value": 4,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.76619,
+          "value": -25,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "x": 1017,
+        "y": 808.3333333333333,
+        "space": "document"
+      },
+      "repeat": true
+    },
+    {
+      "id": "rope973a3-rotation",
+      "target": "rope973a3",
+      "property": "rotation",
+      "keys": [
+        {
+          "time": 0,
+          "value": -25,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.18908,
+          "value": 4,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.37816,
+          "value": -25,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "x": 1039,
+        "y": 810.5,
+        "space": "document"
+      },
+      "repeat": true
+    },
+    {
+      "id": "rope973a4-rotation",
+      "target": "rope973a4",
+      "property": "rotation",
+      "keys": [
+        {
+          "time": 0,
+          "value": -25,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 0.91061,
+          "value": 4,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.82121,
+          "value": -25,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "x": 1061,
+        "y": 805.6666666666667,
+        "space": "document"
+      },
+      "repeat": true
+    },
+    {
+      "id": "rope973a5-rotation",
+      "target": "rope973a5",
+      "property": "rotation",
+      "keys": [
+        {
+          "time": 0,
+          "value": -25,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.13856,
+          "value": 4,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.27713,
+          "value": -25,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "x": 1083,
+        "y": 793.8333333333334,
+        "space": "document"
+      },
+      "repeat": true
+    },
+    {
+      "id": "rope1105a1-rotation",
+      "target": "rope1105a1",
+      "property": "rotation",
+      "keys": [
+        {
+          "time": 0,
+          "value": -25,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 0.96754,
+          "value": 4,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.93509,
+          "value": -25,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "x": 1121.3333333333333,
+        "y": 820.1666666666667,
+        "space": "document"
+      },
+      "repeat": true
+    },
+    {
+      "id": "rope1105a2-rotation",
+      "target": "rope1105a2",
+      "property": "rotation",
+      "keys": [
+        {
+          "time": 0,
+          "value": -25,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.19369,
+          "value": 4,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.38739,
+          "value": -25,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "x": 1137.6666666666667,
+        "y": 829.3333333333333,
+        "space": "document"
+      },
+      "repeat": true
+    },
+    {
+      "id": "rope1105a3-rotation",
+      "target": "rope1105a3",
+      "property": "rotation",
+      "keys": [
+        {
+          "time": 0,
+          "value": -25,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.1327,
+          "value": 4,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.2654,
+          "value": -25,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "x": 1154,
+        "y": 831.5,
+        "space": "document"
+      },
+      "repeat": true
+    },
+    {
+      "id": "rope1105a4-rotation",
+      "target": "rope1105a4",
+      "property": "rotation",
+      "keys": [
+        {
+          "time": 0,
+          "value": -25,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.13704,
+          "value": 4,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.27408,
+          "value": -25,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "x": 1170.3333333333333,
+        "y": 826.6666666666667,
+        "space": "document"
+      },
+      "repeat": true
+    },
+    {
+      "id": "rope1105a5-rotation",
+      "target": "rope1105a5",
+      "property": "rotation",
+      "keys": [
+        {
+          "time": 0,
+          "value": -25,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.25001,
+          "value": 4,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.50002,
+          "value": -25,
+          "ease": "sine.inOut"
+        }
+      ],
+      "pivot": {
+        "kind": "point",
+        "x": 1186.6666666666667,
+        "y": 814.8333333333334,
+        "space": "document"
+      },
+      "repeat": true
+    },
+    {
+      "target": "plane-skyPlate",
+      "travel": -68.75
+    },
+    {
+      "target": "plane-sun",
+      "travel": -104.76190476190476
+    },
+    {
+      "target": "plane-highMist",
+      "travel": -275
+    },
+    {
+      "target": "plane-ridge0",
+      "travel": -343.75
+    },
+    {
+      "target": "plane-ridge1",
+      "travel": -676.9230769230769
+    },
+    {
+      "target": "plane-ridge2",
+      "travel": -1009.1743119266055
+    },
+    {
+      "target": "plane-cloudbank",
+      "travel": -1333.3333333333333
+    },
+    {
+      "target": "plane-pass",
+      "travel": -2037.0370370370367
+    },
+    {
+      "target": "plane-surf",
+      "travel": -2444.4444444444443
+    },
+    {
+      "target": "plane-lowMist",
+      "travel": -3333.3333333333335
+    },
+    {
+      "target": "plane-cliffs",
+      "travel": -4400
+    }
+  ],
+  "particles": {
+    "version": 1,
+    "density": 1,
+    "previewDensity": 0.3,
+    "maxActive": 500,
+    "emitters": [
+      {
+        "id": "valley",
+        "kind": "mist",
+        "seed": 167,
+        "count": 16,
+        "birth": [
+          -340,
+          384
+        ],
+        "lifetime": 340,
+        "origin": [
+          725,
+          820
+        ],
+        "spread": [
+          2230,
+          405
+        ],
+        "velocity": [
+          16,
+          -1
+        ],
+        "wind": [
+          14,
+          -2
+        ],
+        "depth": 0.1,
+        "size": [
+          95,
+          300
+        ],
+        "color": "#9CDCFF",
+        "opacity": 0.16
+      },
+      {
+        "id": "constellation",
+        "kind": "spark",
+        "seed": 19,
+        "count": 190,
+        "birth": [
+          -190,
+          384
+        ],
+        "lifetime": 190,
+        "origin": [
+          854,
+          620
+        ],
+        "spread": [
+          2250,
+          1320
+        ],
+        "velocity": [
+          8,
+          -19
+        ],
+        "wind": [
+          15,
+          -2
+        ],
+        "depth": 0.018,
+        "size": [
+          1.2,
+          3.9
+        ],
+        "color": "#9BEFFF",
+        "opacity": 0.66
+      },
+      {
+        "id": "lanterns",
+        "kind": "spark",
+        "seed": 789,
+        "count": 184,
+        "birth": [
+          -160,
+          384
+        ],
+        "lifetime": 160,
+        "origin": [
+          820,
+          965
+        ],
+        "spread": [
+          2070,
+          1130
+        ],
+        "velocity": [
+          7,
+          -74
+        ],
+        "wind": [
+          27,
+          0
+        ],
+        "depth": 0.032,
+        "size": [
+          1.4,
+          5.2
+        ],
+        "color": "#FFB74C",
+        "opacity": 0.96
+      },
+      {
+        "id": "silk",
+        "kind": "petal",
+        "seed": 3754,
+        "count": 76,
+        "birth": [
+          -240,
+          384
+        ],
+        "lifetime": 240,
+        "origin": [
+          635,
+          38
+        ],
+        "spread": [
+          2300,
+          490
+        ],
+        "velocity": [
+          25,
+          123
+        ],
+        "wind": [
+          45,
+          -4
+        ],
+        "depth": 0.048,
+        "size": [
+          4.5,
+          10
+        ],
+        "color": "#FF927F",
+        "opacity": 0.86
+      },
+      {
+        "id": "blossom",
+        "kind": "petal",
+        "seed": 8831,
+        "count": 34,
+        "birth": [
+          -193,
+          384
+        ],
+        "lifetime": 193,
+        "origin": [
+          545,
+          54
+        ],
+        "spread": [
+          2280,
+          365
+        ],
+        "velocity": [
+          50,
+          148
+        ],
+        "wind": [
+          48,
+          10
+        ],
+        "depth": 0.082,
+        "size": [
+          8,
+          16
+        ],
+        "color": "#FFD2AE",
+        "opacity": 0.95
+      }
+    ]
+  }
+}

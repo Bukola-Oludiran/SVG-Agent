@@ -31,6 +31,12 @@ const emitter = z
 export const particleSchema = z
   .object({
     version: z.literal(1),
+    // Age the same emitters across cuts without changing the artwork clock.
+    frameOffset: frame.nonnegative().optional(),
+    fadeOut: z
+      .tuple([frame.nonnegative(), frame.nonnegative()])
+      .refine(([start, end]) => start < end, 'Invalid particle fade interval')
+      .optional(),
     density: fraction.default(1),
     previewDensity: fraction.default(0.35),
     maxActive: z
@@ -127,6 +133,16 @@ export function sampleParticles(
 ) {
   if (!Number.isSafeInteger(localFrame) || localFrame < 0)
     throw Error('Invalid particle frame')
+  const particleFrame = localFrame + (plan.frameOffset ?? 0)
+  if (!Number.isSafeInteger(particleFrame))
+    throw Error('Invalid particle frame')
+  // The dissolve belongs to the outgoing shot. The simulation keeps advancing.
+  let opacity = 1
+  if (plan.fadeOut) {
+    const [start, end] = plan.fadeOut
+    const t = Math.min(1, Math.max(0, (localFrame - start) / (end - start)))
+    opacity = (1 + Math.cos(Math.PI * t)) / 2
+  }
   const report = allocation(plan, quality)
   const particles: Particle[] = []
   let active = 0
@@ -137,7 +153,8 @@ export function sampleParticles(
     .sort((a, b) => a.e.depth - b.e.depth)
   for (const { e, count } of layers) {
     const [start, end] = e.birth
-    if (!count || localFrame < start || localFrame >= end + e.lifetime) continue
+    if (!count || particleFrame < start || particleFrame >= end + e.lifetime)
+      continue
     const scale = 1 + e.depth * (camera.scale - 1)
     const cx = halfX + e.depth * (camera.x - halfX),
       cy = halfY + e.depth * (camera.y - halfY)
@@ -145,14 +162,14 @@ export function sampleParticles(
       const first =
         start +
         Math.floor(random(e.seed, i, 0, 0) * Math.min(e.lifetime, end - start))
-      if (localFrame < first) continue
-      const generation = Math.floor((localFrame - first) / e.lifetime)
+      if (particleFrame < first) continue
+      const generation = Math.floor((particleFrame - first) / e.lifetime)
       const born = first + generation * e.lifetime
       if (born >= end) continue
       active++
       const rand = (lane: number) => random(e.seed, i, generation, lane)
-      const age = (localFrame - born) / view.fps,
-        progress = (localFrame - born) / e.lifetime
+      const age = (particleFrame - born) / view.fps,
+        progress = (particleFrame - born) / e.lifetime
       const size = (e.size[0] + rand(1) * (e.size[1] - e.size[0])) * scale
       const phase = rand(2) * Math.PI * 2,
         speed = 0.76 + 0.48 * rand(3)
@@ -179,6 +196,7 @@ export function sampleParticles(
       const extent =
         size * (e.kind === 'spark' ? 4 : e.kind === 'mist' ? 2.5 : 1.5)
       if (
+        opacity === 0 ||
         x + extent < 0 ||
         y + extent < 0 ||
         x - extent > view.width ||
@@ -187,7 +205,7 @@ export function sampleParticles(
         continue
       const fade = Math.min(
         1,
-        ((localFrame - born + 0.5) / e.lifetime) * 6,
+        ((particleFrame - born + 0.5) / e.lifetime) * 6,
         (1 - progress) * 5,
       )
       const turn = phase + age * speed * 3
@@ -201,6 +219,7 @@ export function sampleParticles(
         angle: phase + age * (rand(6) - 0.5) * 3,
         turn,
         opacity:
+          opacity *
           e.opacity *
           fade *
           (e.kind === 'spark' ? 0.72 + 0.28 * Math.sin(turn) : 1),

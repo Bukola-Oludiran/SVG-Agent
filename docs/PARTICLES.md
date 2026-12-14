@@ -16,13 +16,19 @@ The last argument of the first command selects a shot by ID. The command replace
 
 Open `player/film.html` offline. At frame 96, switch **Particles** between Full, Preview and Off. The whale's eye should stay in position. These settings affect the view only. Save the film to keep the recipe. To change the final result, edit the recipe and run the first command again with a new output directory.
 
+## Carry weather across a cut
+
+Use the same seeds, emitter settings and density on both shots. The optional plan field `frameOffset` advances the simulation by that many frames at the start of the shot. Its default is zero. Keep each birth interval on the shared clock. Set its end to cover the full sequence. Extending a very short birth interval can change its initial distribution, so set the same intervals up front.
+
+For example, after 264 frames, set `"frameOffset": 264` on the next shot. Its frame zero now samples particle frame 264 through the new camera. The optional plan field `"fadeOut": [102, 143]` uses local shot frames. It keeps full opacity through frame 102 and eases the whole layer to zero at frame 143. Reduced motion still suppresses the layer. Older players with strict schemas need an updated player bundle for these fields.
+
 ## Emitter settings
 
 | Field | Meaning |
 | --- | --- |
 | id, kind, seed | Unique emitter name, spark, mist or petal, and an unsigned 32-bit integer seed. Use different seeds for independent paths. |
 | count | Maximum number of concurrent slots in this emitter before density and budget limits. |
-| birth | First permitted birth frame and exclusive end frame, relative to the shot. A negative start fills the scene before frame zero. |
+| birth | First permitted birth frame and exclusive end frame, on the particle clock. A negative start fills the scene before frame zero. |
 | lifetime | Positive whole number of frames. The first birth in each slot has a seeded offset. It repeats every lifetime while births are permitted. A particle can survive the end of the birth range. |
 | origin, spread | Center and full width and height of the birth rectangle in composition pixels. X increases right. Y increases down. |
 | velocity, wind | Base velocity and shared drift in pixels per second. Velocity has seeded variation. Wind adds the same offset to all paths in the emitter. |

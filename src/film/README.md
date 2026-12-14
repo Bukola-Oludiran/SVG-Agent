@@ -59,3 +59,7 @@ See [Soundtracks and cues](../../docs/AUDIO.md) for local WAV input, Web Audio p
 ## Mechanical review
 
 See [Review and repair an SVG shot](../../docs/REVIEW.md) for explicit constraints, frame evidence, protected regions, reversible key edits and blind review packets.
+
+## Six-shot production
+
+[Build and check The Wandering Bell II](../../docs/BELL-II.md) from the two lighting passes, shot boards and synthesized stems. The guide covers the separate blind review.
