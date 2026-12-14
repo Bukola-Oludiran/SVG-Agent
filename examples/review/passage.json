@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "shot": "passage",
+  "checks": [
+    {
+      "id": "bell-swing",
+      "kind": "timing",
+      "target": "bonsho",
+      "track": "bonsho-rotation",
+      "peak": "max",
+      "frame": 16,
+      "range": [0, 34],
+      "threshold": 1
+    },
+    {
+      "id": "bell-safe",
+      "kind": "clipping",
+      "target": "bonsho",
+      "range": [0, 20],
+      "threshold": 1
+    },
+    {
+      "id": "eye-safe",
+      "kind": "clipping",
+      "target": "iris",
+      "range": [96, 118],
+      "threshold": 1
+    }
+  ],
+  "protect": ["iris"],
+  "regions": [[0, 950, 100, 90]],
+  "lockedFrames": [0, 48, 96, 216, 383],
+  "reviewFrames": [0, 73, 96, 216, 300]
+}

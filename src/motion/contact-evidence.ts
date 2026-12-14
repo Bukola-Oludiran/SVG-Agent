@@ -1,5 +1,14 @@
 import type { ReachAction } from './ik'
 
+export function contactGap(
+  actual: { x: number; y: number },
+  target: { x: number; y: number },
+) {
+  const gap = Math.hypot(actual.x - target.x, actual.y - target.y)
+  if (!Number.isFinite(gap)) throw Error('Invalid contact measurement')
+  return gap
+}
+
 // Call at rest. Use the browser's composed SVG transforms, independent of the
 // solver's parent matrices. All errors below are measured in document pixels.
 export function measureContacts(
@@ -49,9 +58,7 @@ export function measureContacts(
         r.kind === 'plant'
           ? new DOMPoint(...r.point)
           : documentPoint(prop!, handle!)
-      const gap = Math.hypot(actual.x - target.x, actual.y - target.y)
-      if (!Number.isFinite(gap))
-        throw Error('Invalid contact measurement at frame ' + frame)
+      const gap = contactGap(actual, target)
       if (gap > maxGap) {
         maxGap = gap
         worstFrame = frame

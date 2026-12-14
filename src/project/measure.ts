@@ -1,3 +1,4 @@
+import { comparePixels } from './pixel-guard'
 import { renderIsolated } from '../raster/isolated'
 import { digest, inspectSvg, isolateArtwork } from './exchange'
 
@@ -136,18 +137,10 @@ export function compareSelection(
   for (const image of [mask, added, revised])
     if (image.width !== original.width || image.height !== original.height)
       throw Error('Preview dimensions changed')
-  let protectedChanges = 0,
-    changedPixels = 0
-  for (let i = 0; i < original.pixels.length; i += 4) {
-    if (
-      ![0, 1, 2, 3].some(
-        (k) => original.pixels[i + k] !== revised.pixels[i + k],
-      )
-    )
-      continue
-    changedPixels++
-    if (!mask.pixels[i + 3] && !added.pixels[i + 3]) protectedChanges++
-  }
+  const { protectedChanges, changedPixels } = comparePixels(
+    original.pixels, revised.pixels,
+    (i) => !mask.pixels[i + 3] && !added.pixels[i + 3],
+  )
   return {
     width,
     height: original.height,

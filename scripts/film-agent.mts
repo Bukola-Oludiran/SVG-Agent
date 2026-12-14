@@ -16,9 +16,23 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const hash = (s: string | Buffer) => createHash('sha256').update(s).digest('hex');
 async function main() {
     const [mode, input, output, ...args] = process.argv.slice(2);
-    if (!mode || !input || !['sound','align','particles', 'light', 'camera', 'depth', 'preview', 'validate', 'inspect', 'capture', 'render', 'package', 'hyperframes','hold','portable'].includes(mode))
-        throw Error('Usage: film-agent.mts sound <film.json> <new-output-dir> <recipe.json> | align <film.json> <new.json> <shot-id> <hold-frame> <action-frame> <cue-id> | particles <film.json> <new-output-dir> <recipe.json> <shot-id> | light <film.json> <new-output-dir> <lighting.json> | camera <film.json> <new-output-dir> <plan.json> | depth <film.json> <new-output-dir> <plan.json> | preview <film.json> <new-output-dir> <requests.json> | hold <film.json> <new.json> <shot-id> <local-frame> <frames> | portable <film.json> <new.json> | validate|inspect <film.json> | capture|render|package <film.json> <new-output-dir> [--frames 0,191,192] | hyperframes <film.json> <new-output-dir> [--start 0]');
+    if (!mode || !input || !['review','review-undo','sound','align','particles', 'light', 'camera', 'depth', 'preview', 'validate', 'inspect', 'capture', 'render', 'package', 'hyperframes','hold','portable'].includes(mode))
+        throw Error('Usage: film-agent.mts review <film.json> <new-output-dir> <review.json> [--repair <finding-id|first>] | review-undo <repaired.json> <new.json> <undo.json> | sound <film.json> <new-output-dir> <recipe.json> | align <film.json> <new.json> <shot-id> <hold-frame> <action-frame> <cue-id> | particles <film.json> <new-output-dir> <recipe.json> <shot-id> | light <film.json> <new-output-dir> <lighting.json> | camera <film.json> <new-output-dir> <plan.json> | depth <film.json> <new-output-dir> <plan.json> | preview <film.json> <new-output-dir> <requests.json> | hold <film.json> <new.json> <shot-id> <local-frame> <frames> | portable <film.json> <new.json> | validate|inspect <film.json> | capture|render|package <film.json> <new-output-dir> [--frames 0,191,192] | hyperframes <film.json> <new-output-dir> [--start 0]');
     const source = await readFile(resolve(input), 'utf8'), film = parseFilm(JSON.parse(source)), count = totalFrames(film);
+    if (mode === 'review' || mode === 'review-undo') {
+        if (!args[0] || !output) throw Error('Supply an output and a review plan or undo record');
+        const {reviewCommand, undoReview} = await import('./review/run.mts');
+        const settings = JSON.parse(await readFile(resolve(args[0]), 'utf8'));
+        if (mode === 'review-undo') {
+            await writeFile(resolve(output), JSON.stringify(undoReview(film, settings)), {flag:'wx'});
+        } else {
+            if (args.length !== 1 && !(args.length === 3 && args[1] === '--repair')) throw Error('Specify --repair followed by a finding ID or first');
+            await reviewCommand(film, settings, resolve(output), args[2]);
+            const {writeViewer} = await import('./review/view.mts');
+            await writeViewer(resolve(output));
+        }
+        return;
+    }
     if (mode === 'sound') {
         if (!output || !args[0]) throw Error('Supply an output directory and sound recipe');
         const next=await attachSound(film,resolve(args[0]));

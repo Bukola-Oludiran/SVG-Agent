@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SVG-Agent · Motion review</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f6f3ec;
+        color: #203536;
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1220px;
+        margin: auto;
+        padding: 36px 4vw;
+      }
+      header,
+      .line,
+      nav,
+      .bar {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      header {
+        border-bottom: 1px solid #cdcfc3;
+        padding-bottom: 20px;
+      }
+      h1 {
+        font:
+          normal clamp(32px, 4vw, 52px)/1.15 Georgia,
+          serif;
+        margin: 6px 0;
+      }
+      small,
+      b {
+        font-size: 11px;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: #536764;
+      }
+      #stats {
+        font-variant-numeric: tabular-nums;
+        color: #536764;
+      }
+      nav {
+        margin: 20px 0;
+      }
+      button,
+      select {
+        border-radius: 7px;
+        padding: 9px 14px;
+        border: 1px solid #c9cec5;
+        background: #fffef9;
+        color: inherit;
+        font: inherit;
+        max-width: 100%;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:hover {
+        border-color: #087069;
+      }
+      button:disabled {
+        opacity: 0.42;
+      }
+      select {
+        flex: 1;
+        min-width: 120px;
+      }
+      #viewer {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(265px, 29%);
+        gap: 22px;
+        align-items: start;
+      }
+      #stage {
+        position: relative;
+        background: #10223b;
+        overflow: hidden;
+        border-radius: 12px;
+        touch-action: pan-y;
+      }
+      img {
+        display: block;
+        width: 100%;
+        pointer-events: none;
+        user-select: none;
+      }
+      #after {
+        position: absolute;
+        inset: 0;
+      }
+      #divider {
+        position: absolute;
+        width: 2px;
+        background: #fff;
+        top: 0;
+        bottom: 0;
+      }
+      #divider:after {
+        content: '↔';
+        background: #fff;
+        color: #183236;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        position: absolute;
+        left: -14px;
+        top: 48%;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 1px 9px #0004;
+      }
+      .bar {
+        margin-top: 14px;
+      }
+      input {
+        flex: 1;
+        accent-color: #14665d;
+        min-width: 50px;
+      }
+      aside {
+        padding: 20px;
+        background: #fffef9;
+        border: 1px solid #dfded3;
+        border-radius: 12px;
+        overflow-wrap: anywhere;
+      }
+      h2 {
+        font:
+          normal 28px/1.2 Georgia,
+          serif;
+        margin: 10px 0;
+      }
+      #state {
+        color: #965424;
+      }
+      #state.ok {
+        color: #08655c;
+      }
+      #metric {
+        font-size: 25px;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.04em;
+      }
+      #checks,
+      #details,
+      p {
+        margin: 10px 0;
+      }
+      #checks,
+      #details {
+        font-size: 14px;
+        border-top: 1px solid #dddcd2;
+        padding-top: 10px;
+        white-space: pre-line;
+      }
+      footer {
+        color: #546765;
+        border-top: 1px solid #cfd2c9;
+        margin-top: 28px;
+        padding-top: 15px;
+        font-size: 13px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 780px) {
+        #viewer {
+          grid-template-columns: 1fr;
+        }
+        main {
+          padding-top: 22px;
+        }
+        button {
+          padding: 8px;
+        }
+        nav {
+          gap: 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <small>SVG-Agent / Motion review</small>
+          <h1 id="title">Shot inspection</h1>
+        </div>
+        <div id="stats"></div>
+      </header>
+      <nav>
+        <button id="prev" aria-label="Previous finding">←</button
+        ><select id="list" aria-label="Finding"></select
+        ><button id="next" aria-label="Next finding">→</button>
+      </nav>
+      <section id="viewer">
+        <div>
+          <div id="stage">
+            <img id="before" alt="Original frame" /><img
+              id="after"
+              alt="Trial repair"
+            /><span id="divider"></span>
+          </div>
+          <div class="bar" id="bar">
+            <button id="left">Original</button
+            ><input
+              id="wipe"
+              type="range"
+              aria-label="Comparison divider"
+              min="0"
+              max="100"
+            /><button id="right">Repair</button>
+          </div>
+          <p id="caption"></p>
+        </div>
+        <aside>
+          <b id="state"></b>
+          <h2 id="part"></h2>
+          <div id="metric"></div>
+          <div id="limit"></div>
+          <p id="reason"></p>
+          <div id="checks"></div>
+          <div id="details"></div>
+        </aside>
+      </section>
+      <footer>
+        Mechanical checks cover the declared targets and time windows. Human
+        review of the action and reveal is pending.
+      </footer>
+    </main>
+    <script id="data" type="application/json">
+      <!--data-->
+    </script>
+    <script>
+      const el = (id) => document.getElementById(id),
+        set = (id, v) => (el(id).textContent = v)
+      const { cards, count, approved, score } = JSON.parse(
+        el('data').textContent,
+      )
+      const num = (x) => Number(x.toFixed(4)),
+        list = el('list')
+      set('title', score ? 'Mechanical trial' : 'Shot inspection')
+      set(
+        'stats',
+        score
+          ? score.found +
+              ' / ' +
+              score.faults +
+              ' faults found · ' +
+              score.falseAlarms +
+              ' / ' +
+              score.controls +
+              ' false alarms · ' +
+              approved +
+              ' repaired'
+          : count +
+              ' frames checked · ' +
+              cards.length +
+              (cards.length === 1 ? ' finding · ' : ' findings · ') +
+              approved +
+              ' repaired',
+      )
+      cards.forEach((c, i) =>
+        list.add(
+          new Option(
+            i +
+              1 +
+              ' / ' +
+              cards.length +
+              '   ·   ' +
+              c.kind +
+              '   ·   ' +
+              c.targets[0] +
+              '   ·   frame ' +
+              c.worstFrame,
+            i,
+          ),
+        ),
+      )
+      function move(value) {
+        const v = Math.max(0, Math.min(100, value))
+        el('wipe').value = v
+        el('after').style.clipPath = 'inset(0 0 0 ' + v + '%)'
+        el('divider').style.left = v + '%'
+        el('divider').hidden =
+          !cards[list.selectedIndex].after || v === 0 || v === 100
+      }
+      function show(i) {
+        list.selectedIndex = i
+        const c = cards[i],
+          r = c.result
+        el('prev').disabled = i === 0
+        el('next').disabled = i === cards.length - 1
+        el('before').src = c.before
+        el('bar').hidden = el('after').hidden = !c.after
+        if (c.after) el('after').src = c.after
+        move(50)
+        set(
+          'caption',
+          c.shot +
+            ' · shot frame ' +
+            c.worstFrame +
+            ' · film frame ' +
+            (c.offset + c.worstFrame) +
+            (r ? ' · Drag to compare the same frame.' : ''),
+        )
+        set(
+          'state',
+          r
+            ? r.accepted
+              ? 'Repair verified'
+              : 'Repair rejected'
+            : 'Manual review',
+        )
+        el('state').className = r?.accepted ? 'ok' : ''
+        set('part', c.targets.join(' / '))
+        const unit = c.unit === 'px' ? ' px' : ' frames'
+        set(
+          'metric',
+          num(c.measured) + (r ? ' → ' + num(r.measured) : '') + unit,
+        )
+        set(
+          'limit',
+          'Threshold ' +
+            num(c.threshold) +
+            (c.unit === 'frame' && c.threshold === 1 ? ' frame' : unit),
+        )
+        set('reason', c.proposal.reason)
+        set(
+          'checks',
+          r
+            ? [
+                r.frames.length + ' frames compared',
+                r.protected + ' protected pixels changed',
+                'Undo ' + (r.undo ? 'verified' : 'failed'),
+                'Locked frames ' + (r.locks.join(', ') || 'none'),
+                ...r.reasons,
+              ].join('\n')
+            : 'No trial revision saved.',
+        )
+        set(
+          'details',
+          [
+            c.id,
+            c.caseId,
+            ...c.proposal.edits.map(
+              (e) =>
+                e.track +
+                ' · ' +
+                e.field +
+                ' ' +
+                num(e.before) +
+                ' → ' +
+                num(e.after) +
+                (e.field === 'time' ? ' s' : ''),
+            ),
+          ]
+            .filter(Boolean)
+            .join('\n'),
+        )
+      }
+      if (cards.length) show(0)
+      else {
+        document.querySelector('nav').hidden = el('viewer').hidden = true
+        set('title', 'No mechanical findings')
+      }
+      list.onchange = () => show(list.selectedIndex)
+      el('prev').onclick = () => show(list.selectedIndex - 1)
+      el('next').onclick = () => show(list.selectedIndex + 1)
+      el('left').onclick = () => move(100)
+      el('right').onclick = () => move(0)
+      el('wipe').oninput = (e) => move(+e.target.value)
+      const stage = el('stage')
+      function drag(e) {
+        if (!cards[list.selectedIndex]?.after) return
+        const box = stage.getBoundingClientRect()
+        move((100 * (e.clientX - box.left)) / box.width)
+      }
+      stage.onpointerdown = (e) => {
+        stage.setPointerCapture(e.pointerId)
+        drag(e)
+      }
+      stage.onpointermove = (e) => {
+        if (stage.hasPointerCapture(e.pointerId)) drag(e)
+      }
+    </script>
+  </body>
+</html>

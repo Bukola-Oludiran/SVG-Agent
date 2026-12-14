@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "shot": "toast",
+  "checks": [
+    {
+      "kind": "attachment",
+      "id": "hold-cup",
+      "target": "mug",
+      "anchor": "lower",
+      "point": [843, 478],
+      "anchorPoint": [876, 350],
+      "threshold": 1,
+      "range": [0, 66]
+    },
+    {
+      "kind": "separation",
+      "id": "elbow",
+      "target": "lower",
+      "anchor": "upper",
+      "point": [678, 350],
+      "anchorPoint": [678, 350],
+      "threshold": 1
+    }
+  ],
+  "lockedFrames": [0, 24, 30, 66, 83],
+  "reviewFrames": [0, 24, 65]
+}

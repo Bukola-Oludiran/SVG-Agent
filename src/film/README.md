@@ -55,3 +55,7 @@ See [Add particles to an SVG film](../../docs/PARTICLES.md) for seeded sparks, m
 ## Synchronized audio
 
 See [Soundtracks and cues](../../docs/AUDIO.md) for local WAV input, Web Audio playback, performance timing, offline packaging, and AAC export.
+
+## Mechanical review
+
+See [Review and repair an SVG shot](../../docs/REVIEW.md) for explicit constraints, frame evidence, protected regions, reversible key edits and blind review packets.
