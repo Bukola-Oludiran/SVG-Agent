@@ -113,6 +113,7 @@ test('Woven strip and reflections survive reverse seeks and Studio reload', asyn
   await expect(
     page.locator('#stage [data-strip-profile]').first(),
   ).toBeAttached()
+  await page.waitForFunction(() => !!(window as any).motionStudio?.player)
   const pose = (time: number) =>
     page.evaluate((t) => {
       const player = (window as any).motionStudio.player
@@ -143,5 +144,6 @@ test('Woven strip and reflections survive reverse seeks and Studio reload', asyn
   await expect(
     page.locator('#stage [data-strip-profile]').first(),
   ).toBeAttached()
+  await page.waitForFunction(() => !!(window as any).motionStudio?.player)
   expect(await pose(2.25)).toEqual(peak)
 })

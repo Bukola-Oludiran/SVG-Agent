@@ -8,6 +8,7 @@ export default defineConfig({
     'swim.spec.ts',
     'secondary.spec.ts',
     'dynamics.spec.ts',
+    'inbetweens.spec.ts',
   ],
   fullyParallel: false,
   use: { baseURL: 'http://localhost:5191', headless: true },

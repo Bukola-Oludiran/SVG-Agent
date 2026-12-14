@@ -1,0 +1,411 @@
+{
+  "version": 1,
+  "id": "flight",
+  "character": {
+    "version": 1,
+    "id": "cinder",
+    "facing": "right",
+    "limbs": {
+      "left": {
+        "upper": "leftA",
+        "lower": "leftB",
+        "chain": {
+          "root": [
+            367,
+            303
+          ],
+          "joint": [
+            400,
+            367
+          ],
+          "tip": [
+            333,
+            420
+          ],
+          "bend": 1
+        },
+        "hands": {}
+      },
+      "right": {
+        "upper": "rightA",
+        "lower": "rightB",
+        "chain": {
+          "root": [
+            413,
+            303
+          ],
+          "joint": [
+            462,
+            362
+          ],
+          "tip": [
+            451,
+            420
+          ],
+          "bend": 1
+        },
+        "hands": {}
+      },
+      "rear": {
+        "upper": "rearA",
+        "lower": "rearB",
+        "chain": {
+          "root": [
+            348,
+            232
+          ],
+          "joint": [
+            300,
+            288
+          ],
+          "tip": [
+            242,
+            321
+          ],
+          "bend": 1
+        },
+        "hands": {}
+      },
+      "grip": {
+        "upper": "gripA",
+        "lower": "gripB",
+        "chain": {
+          "root": [
+            422,
+            232
+          ],
+          "joint": [
+            452,
+            316
+          ],
+          "tip": [
+            535,
+            300
+          ],
+          "bend": -1
+        },
+        "hands": {}
+      }
+    },
+    "props": {}
+  },
+  "body": "pilot",
+  "pivot": [
+    390,
+    290
+  ],
+  "fps": 24,
+  "spacing": "smooth",
+  "keys": [
+    {
+      "frame": 0,
+      "kind": "story",
+      "offset": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "goals": {
+        "grip": [
+          517,
+          232
+        ],
+        "rear": [
+          292,
+          250
+        ],
+        "left": [
+          333,
+          420
+        ],
+        "right": [
+          451,
+          420
+        ]
+      },
+      "arc": [
+        0,
+        4
+      ]
+    },
+    {
+      "frame": 18,
+      "kind": "breakdown",
+      "offset": [
+        -7,
+        13
+      ],
+      "angle": -7,
+      "goals": {
+        "grip": [
+          510,
+          245
+        ],
+        "rear": [
+          285,
+          263
+        ],
+        "left": [
+          326,
+          433
+        ],
+        "right": [
+          444,
+          433
+        ]
+      },
+      "arc": [
+        0,
+        -7
+      ]
+    },
+    {
+      "frame": 40,
+      "kind": "story",
+      "offset": [
+        -26,
+        -38
+      ],
+      "angle": -12,
+      "goals": {
+        "grip": [
+          491,
+          194
+        ],
+        "rear": [
+          266,
+          212
+        ],
+        "left": [
+          307,
+          382
+        ],
+        "right": [
+          425,
+          382
+        ]
+      },
+      "arc": [
+        0,
+        4
+      ]
+    },
+    {
+      "frame": 62,
+      "kind": "breakdown",
+      "offset": [
+        0,
+        -57
+      ],
+      "angle": 0,
+      "goals": {
+        "grip": [
+          517,
+          175
+        ],
+        "rear": [
+          292,
+          193
+        ],
+        "left": [
+          333,
+          363
+        ],
+        "right": [
+          451,
+          363
+        ]
+      },
+      "arc": [
+        0,
+        -7
+      ]
+    },
+    {
+      "frame": 86,
+      "kind": "story",
+      "offset": [
+        45,
+        -27
+      ],
+      "angle": 9,
+      "goals": {
+        "grip": [
+          562,
+          205
+        ],
+        "rear": [
+          337,
+          223
+        ],
+        "left": [
+          378,
+          393
+        ],
+        "right": [
+          496,
+          393
+        ]
+      },
+      "arc": [
+        0,
+        4
+      ]
+    },
+    {
+      "frame": 112,
+      "kind": "breakdown",
+      "offset": [
+        17,
+        12
+      ],
+      "angle": 4,
+      "goals": {
+        "grip": [
+          534,
+          244
+        ],
+        "rear": [
+          309,
+          262
+        ],
+        "left": [
+          350,
+          432
+        ],
+        "right": [
+          468,
+          432
+        ]
+      },
+      "arc": [
+        0,
+        -7
+      ]
+    },
+    {
+      "frame": 144,
+      "kind": "story",
+      "offset": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "goals": {
+        "grip": [
+          517,
+          232
+        ],
+        "rear": [
+          292,
+          250
+        ],
+        "left": [
+          333,
+          420
+        ],
+        "right": [
+          451,
+          420
+        ]
+      },
+      "arc": [
+        0,
+        4
+      ]
+    }
+  ],
+  "contacts": [],
+  "guides": [],
+  "swaps": [
+    {
+      "targets": [
+        "lookSide",
+        "lookAhead"
+      ],
+      "keys": [
+        {
+          "frame": 0,
+          "target": "lookSide"
+        },
+        {
+          "frame": 104,
+          "target": "lookAhead"
+        },
+        {
+          "frame": 129,
+          "target": "lookSide"
+        }
+      ]
+    }
+  ],
+  "secondary": {
+    "bindings": [
+      {
+        "target": "tail0",
+        "point": [
+          344,
+          207
+        ]
+      }
+    ],
+    "recipe": {
+      "version": 1,
+      "solver": "pbd-1",
+      "seed": 39,
+      "duration": 6,
+      "gravity": [
+        0,
+        340
+      ],
+      "warmup": 1,
+      "gusts": [
+        {
+          "start": 0,
+          "end": 6,
+          "force": [
+            -780,
+            -250
+          ]
+        }
+      ],
+      "chains": [
+        {
+          "family": "ribbon",
+          "targets": [
+            "tail0",
+            "tail1",
+            "tail2",
+            "tail3"
+          ],
+          "rest": [
+            [
+              344,
+              207
+            ],
+            [
+              328,
+              222
+            ],
+            [
+              312,
+              237
+            ],
+            [
+              296,
+              252
+            ],
+            [
+              280,
+              267
+            ]
+          ],
+          "windage": 1,
+          "stiffness": 9,
+          "damping": 4,
+          "flutter": 1
+        }
+      ]
+    }
+  }
+}

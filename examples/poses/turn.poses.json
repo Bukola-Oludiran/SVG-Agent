@@ -1,0 +1,363 @@
+{
+  "version": 1,
+  "id": "turn",
+  "character": {
+    "version": 1,
+    "id": "cinder",
+    "facing": "left",
+    "limbs": {
+      "left": {
+        "upper": "leftA",
+        "lower": "leftB",
+        "chain": {
+          "root": [
+            433,
+            303
+          ],
+          "joint": [
+            400,
+            367
+          ],
+          "tip": [
+            467,
+            420
+          ],
+          "bend": 1
+        },
+        "hands": {}
+      },
+      "right": {
+        "upper": "rightA",
+        "lower": "rightB",
+        "chain": {
+          "root": [
+            387,
+            303
+          ],
+          "joint": [
+            338,
+            362
+          ],
+          "tip": [
+            349,
+            420
+          ],
+          "bend": 1
+        },
+        "hands": {}
+      },
+      "rear": {
+        "upper": "rearA",
+        "lower": "rearB",
+        "chain": {
+          "root": [
+            452,
+            232
+          ],
+          "joint": [
+            500,
+            288
+          ],
+          "tip": [
+            558,
+            321
+          ],
+          "bend": 1
+        },
+        "hands": {}
+      },
+      "grip": {
+        "upper": "gripA",
+        "lower": "gripB",
+        "chain": {
+          "root": [
+            378,
+            232
+          ],
+          "joint": [
+            348,
+            316
+          ],
+          "tip": [
+            265,
+            300
+          ],
+          "bend": -1
+        },
+        "hands": {}
+      }
+    },
+    "props": {}
+  },
+  "body": "pilot",
+  "pivot": [
+    410,
+    290
+  ],
+  "fps": 24,
+  "spacing": "smooth",
+  "keys": [
+    {
+      "frame": 0,
+      "kind": "story",
+      "offset": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "goals": {
+        "grip": [
+          313,
+          322
+        ],
+        "rear": [
+          508,
+          310
+        ],
+        "left": [
+          467,
+          420
+        ],
+        "right": [
+          349,
+          420
+        ]
+      },
+      "arc": [
+        0,
+        4
+      ]
+    },
+    {
+      "frame": 18,
+      "kind": "breakdown",
+      "offset": [
+        -5,
+        8
+      ],
+      "angle": -6,
+      "goals": {
+        "grip": [
+          308,
+          291.76403541322713
+        ],
+        "rear": [
+          503,
+          318
+        ],
+        "left": [
+          467,
+          420
+        ],
+        "right": [
+          349,
+          420
+        ]
+      },
+      "arc": [
+        0,
+        -7
+      ]
+    },
+    {
+      "frame": 40,
+      "kind": "story",
+      "offset": [
+        -18,
+        2
+      ],
+      "angle": -13,
+      "goals": {
+        "grip": [
+          295,
+          279.3516222366825
+        ],
+        "rear": [
+          490,
+          312
+        ],
+        "left": [
+          467,
+          420
+        ],
+        "right": [
+          349,
+          420
+        ]
+      },
+      "arc": [
+        0,
+        4
+      ]
+    },
+    {
+      "frame": 62,
+      "kind": "breakdown",
+      "offset": [
+        -13,
+        12
+      ],
+      "angle": -2,
+      "goals": {
+        "grip": [
+          300,
+          332.9245977395599
+        ],
+        "rear": [
+          495,
+          322
+        ],
+        "left": [
+          467,
+          420
+        ],
+        "right": [
+          349,
+          420
+        ]
+      },
+      "arc": [
+        0,
+        -7
+      ]
+    },
+    {
+      "frame": 86,
+      "kind": "story",
+      "offset": [
+        16,
+        -3
+      ],
+      "angle": 13,
+      "goals": {
+        "grip": [
+          329,
+          288.0714990871674
+        ],
+        "rear": [
+          524,
+          307
+        ],
+        "left": [
+          467,
+          420
+        ],
+        "right": [
+          349,
+          420
+        ]
+      },
+      "arc": [
+        0,
+        4
+      ]
+    },
+    {
+      "frame": 112,
+      "kind": "breakdown",
+      "offset": [
+        12,
+        6
+      ],
+      "angle": 5,
+      "goals": {
+        "grip": [
+          325,
+          278.3450687149358
+        ],
+        "rear": [
+          520,
+          316
+        ],
+        "left": [
+          467,
+          420
+        ],
+        "right": [
+          349,
+          420
+        ]
+      },
+      "arc": [
+        0,
+        -7
+      ]
+    },
+    {
+      "frame": 144,
+      "kind": "story",
+      "offset": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "goals": {
+        "grip": [
+          313,
+          317.7840568857773
+        ],
+        "rear": [
+          508,
+          310
+        ],
+        "left": [
+          467,
+          420
+        ],
+        "right": [
+          349,
+          420
+        ]
+      },
+      "arc": [
+        0,
+        4
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "limb": "left",
+      "kind": "foot",
+      "start": 0,
+      "end": 144,
+      "point": [
+        467,
+        420
+      ]
+    },
+    {
+      "limb": "right",
+      "kind": "foot",
+      "start": 0,
+      "end": 144,
+      "point": [
+        349,
+        420
+      ]
+    }
+  ],
+  "guides": [],
+  "swaps": [
+    {
+      "targets": [
+        "lookSide",
+        "lookAhead"
+      ],
+      "keys": [
+        {
+          "frame": 0,
+          "target": "lookSide"
+        },
+        {
+          "frame": 40,
+          "target": "lookAhead"
+        },
+        {
+          "frame": 86,
+          "target": "lookSide"
+        }
+      ]
+    }
+  ]
+}

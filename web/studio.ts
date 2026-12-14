@@ -1,3 +1,4 @@
+import { posePanel } from './inbetweens'
 import { dynamicsPanel } from './dynamics'
 import { compileSecondary, secondarySchema, type SecondaryPlan } from '../src/motion/secondary'
 import { compileSwim, swimSchema, type SwimPlan } from '../src/motion/swim'
@@ -85,13 +86,34 @@ const dynamics = dynamicsPanel({
     dynamics.set(plan)
   }),
 })
-const snapshot = () => JSON.stringify({ project, swim, secondary, dynamics: dynamics.recipe })
+let poseEnd: number | undefined
+const poses = posePanel({
+  project: () => project,
+  time: () => time,
+  preview: motion => player?.preview?.(motion),
+  seek: seconds => {
+    stop()
+    input('rest-mode').checked = false
+    player?.seek(seconds)
+  },
+  play: until => {
+    poseEnd = until
+    $('play').click()
+  },
+  save: (name, value) => download(name, value),
+  apply: (next, plan) => edit(() => {
+    project = next
+    poses.set({ ...poses.state, plan })
+  }),
+})
+const snapshot = () => JSON.stringify({ project, swim, secondary, dynamics: dynamics.recipe, poses: poses.state })
 function restoreEdit(state: string) {
   const saved = JSON.parse(state)
   project = saved.project
   swim = saved.swim
   secondary = saved.secondary
   dynamics.set(saved.dynamics, true)
+  poses.set(saved.poses)
 }
 function validate() {
   if (!project) return
@@ -125,11 +147,18 @@ function activePreset() {
   return project?.motion.presets.find((t) => t.id === trackId)
 }
 function stop() {
+  poseEnd = undefined
   playing = false
   player?.pause()
   $('play').textContent = 'Play'
 }
 function updateTime(t: number) {
+  if (playing && poseEnd !== undefined && t >= poseEnd) {
+    const end = poseEnd
+    stop()
+    player?.seek(end)
+    return
+  }
   reach.update(t)
   time = t
   if (
@@ -291,6 +320,7 @@ function refresh() {
   const rig = project.asset.kind === 'svg' ? project.asset.pathRig : undefined
   refreshSecondary()
   dynamics.refresh()
+  poses.refresh()
   $('swim-panel').hidden = !rig
   $('swim-controls').hidden = !swim
   if (swim) {
@@ -886,6 +916,7 @@ async function openFile(file: File) {
   reach.clear()
   secondary = undefined
   dynamics.set(undefined, true)
+  poses.set()
   swim = undefined
   project = next
   selected = ''
@@ -1336,6 +1367,7 @@ Object.assign(window, {
       project = parseProject(value)
       secondary = undefined
       dynamics.set(undefined, true)
+      poses.set()
       swim = undefined
       time = 0
       await rebuild()

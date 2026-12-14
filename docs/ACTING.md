@@ -161,3 +161,7 @@ node --import tsx scripts/acting/score.mts clips/private.json coded-1.json coded
 ```
 
 The scorer checks clip hashes and rejects missing or duplicate responses. It requires at least three complete ballots and a strict majority for at least 10 of the 12 clips. It preserves disagreement. No human ballots accompanied this implementation.
+
+## Inbetweening
+
+See [Pose intervals and contact repair](INBETWEENS.md) for story poses, timing comparisons, foot plants and hand contacts in Motion Studio.

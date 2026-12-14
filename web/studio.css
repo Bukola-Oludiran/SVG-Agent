@@ -364,3 +364,10 @@ aside:has(#secondary-panel[open]:not([hidden])) #tree { max-height: 112px; overf
 #dynamics button { width: 100%; margin: 5px 0 }
 #dyn-message { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 100px; overflow: auto }
 aside:has(#dynamics[open]:not([hidden])) #tree { max-height: 105px; overflow: auto }
+
+#poses summary { cursor: pointer; color: #80e8c6; font-weight: 600; margin-bottom: 12px }
+#poses :is(input,select) { max-width: 105px }
+#poses button { margin: 4px 0; padding: 6px }
+#poses [aria-pressed=true] { color: #80e8c6; border-color: currentColor }
+#pose-report { overflow-wrap: anywhere; overflow: auto; max-height: 108px }
+aside:has(#poses[open]:not([hidden])) #tree { max-height: 105px; overflow: auto }

@@ -1,0 +1,383 @@
+{
+  "version": 1,
+  "id": "walk",
+  "character": {
+    "version": 1,
+    "id": "cinder",
+    "facing": "right",
+    "limbs": {
+      "left": {
+        "upper": "leftA",
+        "lower": "leftB",
+        "chain": {
+          "root": [
+            367,
+            303
+          ],
+          "joint": [
+            400,
+            367
+          ],
+          "tip": [
+            333,
+            420
+          ],
+          "bend": 1
+        },
+        "hands": {}
+      },
+      "right": {
+        "upper": "rightA",
+        "lower": "rightB",
+        "chain": {
+          "root": [
+            413,
+            303
+          ],
+          "joint": [
+            462,
+            362
+          ],
+          "tip": [
+            451,
+            420
+          ],
+          "bend": 1
+        },
+        "hands": {}
+      },
+      "rear": {
+        "upper": "rearA",
+        "lower": "rearB",
+        "chain": {
+          "root": [
+            348,
+            232
+          ],
+          "joint": [
+            300,
+            288
+          ],
+          "tip": [
+            242,
+            321
+          ],
+          "bend": 1
+        },
+        "hands": {}
+      },
+      "grip": {
+        "upper": "gripA",
+        "lower": "gripB",
+        "chain": {
+          "root": [
+            422,
+            232
+          ],
+          "joint": [
+            452,
+            316
+          ],
+          "tip": [
+            535,
+            300
+          ],
+          "bend": -1
+        },
+        "hands": {}
+      }
+    },
+    "props": {}
+  },
+  "body": "pilot",
+  "pivot": [
+    390,
+    290
+  ],
+  "fps": 24,
+  "spacing": "smooth",
+  "keys": [
+    {
+      "frame": 0,
+      "kind": "story",
+      "offset": [
+        -75,
+        0
+      ],
+      "angle": 0,
+      "goals": {
+        "grip": [
+          412,
+          295
+        ],
+        "rear": [
+          217,
+          310
+        ],
+        "left": [
+          260,
+          420
+        ],
+        "right": [
+          375,
+          420
+        ]
+      },
+      "arc": [
+        0,
+        4
+      ]
+    },
+    {
+      "frame": 18,
+      "kind": "breakdown",
+      "offset": [
+        -54,
+        8
+      ],
+      "angle": 3,
+      "goals": {
+        "grip": [
+          433,
+          330.92985962491355
+        ],
+        "rear": [
+          238,
+          297.05260528131487
+        ],
+        "left": [
+          260,
+          420
+        ],
+        "right": [
+          375,
+          420
+        ]
+      },
+      "arc": [
+        0,
+        -7
+      ]
+    },
+    {
+      "frame": 40,
+      "kind": "story",
+      "offset": [
+        -25,
+        -4
+      ],
+      "angle": -2,
+      "goals": {
+        "grip": [
+          462,
+          294.9513602256763
+        ],
+        "rear": [
+          267,
+          303.0364798307428
+        ],
+        "left": [
+          309,
+          379
+        ],
+        "right": [
+          375,
+          420
+        ]
+      },
+      "arc": [
+        0,
+        4
+      ]
+    },
+    {
+      "frame": 62,
+      "kind": "breakdown",
+      "offset": [
+        0,
+        7
+      ],
+      "angle": 4,
+      "goals": {
+        "grip": [
+          487,
+          274.6291567053773
+        ],
+        "rear": [
+          292,
+          337.528132470967
+        ],
+        "left": [
+          350,
+          420
+        ],
+        "right": [
+          375,
+          420
+        ]
+      },
+      "arc": [
+        0,
+        -7
+      ]
+    },
+    {
+      "frame": 86,
+      "kind": "story",
+      "offset": [
+        25,
+        -4
+      ],
+      "angle": -2,
+      "goals": {
+        "grip": [
+          512,
+          283.1763660504301
+        ],
+        "rear": [
+          317,
+          311.8677254621774
+        ],
+        "left": [
+          350,
+          420
+        ],
+        "right": [
+          450,
+          380
+        ]
+      },
+      "arc": [
+        0,
+        4
+      ]
+    },
+    {
+      "frame": 112,
+      "kind": "breakdown",
+      "offset": [
+        50,
+        7
+      ],
+      "angle": 3,
+      "goals": {
+        "grip": [
+          537,
+          328.2639993496927
+        ],
+        "rear": [
+          342,
+          297.3020004877305
+        ],
+        "left": [
+          350,
+          420
+        ],
+        "right": [
+          505,
+          420
+        ]
+      },
+      "arc": [
+        0,
+        -7
+      ]
+    },
+    {
+      "frame": 144,
+      "kind": "story",
+      "offset": [
+        75,
+        0
+      ],
+      "angle": 0,
+      "goals": {
+        "grip": [
+          562,
+          306.5393175867692
+        ],
+        "rear": [
+          367,
+          301.3455118099231
+        ],
+        "left": [
+          420,
+          420
+        ],
+        "right": [
+          505,
+          420
+        ]
+      },
+      "arc": [
+        0,
+        4
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "limb": "left",
+      "kind": "foot",
+      "start": 0,
+      "end": 18,
+      "point": [
+        260,
+        420
+      ]
+    },
+    {
+      "limb": "right",
+      "kind": "foot",
+      "start": 0,
+      "end": 62,
+      "point": [
+        375,
+        420
+      ]
+    },
+    {
+      "limb": "left",
+      "kind": "foot",
+      "start": 62,
+      "end": 112,
+      "point": [
+        350,
+        420
+      ]
+    },
+    {
+      "limb": "right",
+      "kind": "foot",
+      "start": 112,
+      "end": 144,
+      "point": [
+        505,
+        420
+      ]
+    }
+  ],
+  "guides": [],
+  "swaps": [
+    {
+      "targets": [
+        "lookSide",
+        "lookAhead"
+      ],
+      "keys": [
+        {
+          "frame": 0,
+          "target": "lookSide"
+        },
+        {
+          "frame": 104,
+          "target": "lookAhead"
+        },
+        {
+          "frame": 129,
+          "target": "lookSide"
+        }
+      ]
+    }
+  ]
+}

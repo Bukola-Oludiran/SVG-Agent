@@ -49,6 +49,32 @@
             <p id="secondary-result"></p>
           </div>
         </details>
+        <details id="poses" hidden>
+          <summary>Inbetweening</summary>
+          <label class="button">Load pose plan<input id="pose-file" type="file" accept=".json" hidden></label>
+          <div id="pose-controls" hidden>
+            <label>Spacing A<select id="pose-a"></select></label>
+            <label>Spacing B<select id="pose-b"></select></label>
+            <button id="pose-view-a">Preview A</button>
+            <button id="pose-view-b">Preview B</button>
+            <label>First frame<input id="pose-from" type="number" min="0"></label>
+            <label>Last frame<input id="pose-to" type="number" min="0"></label>
+            <label>Preview on twos<input type="checkbox" id="pose-twos"></label>
+            <button id="pose-play">Play at 1×</button>
+            <button id="pose-step">Step frame</button>
+            <div id="pose-breakdown">
+              <label>Breakdown<select id="pose-key"></select></label>
+              <label>New frame<input id="pose-frame" type="number"></label>
+              <label>Body X<input id="pose-x" type="number" step="any"></label>
+              <label>Body Y<input id="pose-y" type="number" step="any"></label>
+              <button id="pose-move">Preview breakdown</button>
+            </div>
+            <button id="pose-accept">Accept range</button>
+            <button id="pose-original">Restore original plan</button>
+            <button id="pose-save">Save pose plan</button>
+          </div>
+          <p id="pose-report" role="status"></p>
+        </details>
         <details id="dynamics" hidden>
           <summary>Material dynamics</summary>
           <label class="button">Load recipe<input type="file" id="dyn-file" accept=".json" hidden></label>
