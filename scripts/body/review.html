@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-__HASH__'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>Orbital Post · Handoff studio</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#231d3a;--deep:#141128;--mint:#85ead1;--butter:#ffdb79;--paper:#fff5dd;--coral:#ff9070;--pine:#076a60;--type:ui-monospace,"SF Mono",Consolas,monospace;
+font:15px/1.42 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;background:var(--ink);color:var(--paper)}
+body{margin:0;min-height:100svh;padding:clamp(14px,3vw,36px) clamp(14px,4vw,60px);
+background:radial-gradient(circle,#fff4d816 .9px,transparent 1.1px) center / 28px 28px}
+main{max-width:1240px;margin:0 auto}
+header,footer,.brand,.actions,.rail,.top,.row{display:flex;align-items:center;gap:12px}
+header,footer,.top{justify-content:space-between}
+header{margin-bottom:20px}
+.brand{font-weight:900;font-style:italic;font-size:clamp(21px,2.7vw,32px);letter-spacing:-.03em}
+.brand svg{width:1.85em;color:var(--butter)}
+.actions{gap:8px}
+button,input,select{font:inherit;color:inherit;min-width:0}
+button{cursor:pointer;font-weight:700;border:1px solid transparent;border-radius:9px;padding:9px 14px;background:var(--ink);color:var(--paper);font-size:14px}
+button:hover:not(:disabled){filter:brightness(1.14);box-shadow:inset 0 0 0 1px currentColor}
+button:disabled{cursor:default;opacity:.45}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+aside :focus-visible{outline-color:var(--pine)!important}
+header button,footer button,.rail button{border-color:#fff5dd60;background:transparent}
+#project,#apply{background:var(--mint);color:var(--ink)}
+small,#time{font:700 11px/1.4 var(--type);text-transform:uppercase;letter-spacing:.08em}
+small{color:var(--mint)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,25vw,354px);gap:22px;align-items:start}
+.left{min-width:0}.screen{border-radius:18px;overflow:hidden;background:var(--deep)}
+#picture{position:relative;aspect-ratio:16/9;background:var(--deep)}
+#stage,#stage svg,#overlay{width:100%;height:100%;display:block;position:absolute;inset:0}
+#overlay{pointer-events:none}.socket{position:absolute;transform:translate(-50%,-50%);width:clamp(9px,1.05vw,16px);aspect-ratio:1;border:2px solid var(--deep);box-shadow:0 0 0 1.7px currentColor;border-radius:50%;color:var(--paper);background:currentColor}.socket[data-contact="plant"]{color:var(--mint)}.socket[data-contact="grip"]{color:var(--butter)}
+.socket::after{content:attr(data-name);position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);background:var(--deep);padding:1px 5px;font:700 clamp(8px,1vw,11px) var(--type);border-radius:4px}
+.rail{padding:12px 15px;gap:8px}.rail button{font-size:15px;height:38px;padding:0;width:34px}
+#play{width:86px;border:0;background:var(--butter);color:var(--deep)}
+.timeline{min-width:20px;flex:1;position:relative}
+.marks{height:4px;position:absolute;bottom:0;left:8px;right:8px;pointer-events:none}
+#shared{position:absolute;height:100%;background:var(--coral);border-radius:3px}
+#marker{position:absolute;height:8px;top:-2px;width:2px;background:var(--paper);transform:translateX(-50%);box-shadow:0 0 0 1px var(--deep)}
+#seek{width:100%;margin:0;display:block;height:32px;background:transparent;accent-color:var(--butter);cursor:pointer}
+#time{white-space:nowrap;font-size:12px}.tools{display:flex;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.tools button{border:1px solid #fff5dd50;background:transparent;font-size:13px;padding:7px 11px}
+.tools [aria-pressed=true]{background:var(--mint);color:var(--deep)}#loop{margin-left:auto}#both{color:var(--coral)}
+.top{display:flex;align-items:center;gap:8px;justify-content:space-between}
+#owner{font-weight:750;font-size:15px;color:var(--butter)}
+#owner[data-joint=true]{color:var(--coral)}
+#readout{margin-top:22px}.contacts{margin-top:9px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.person{border-top:1px solid #fff5dd4d;padding:8px 0}
+.person h3{margin:0 0 8px;font-size:16px}
+.row{gap:8px;justify-content:space-between;min-width:0;padding-right:10px;margin-bottom:4px;font-size:13px;color:#ded8eb}
+.row b{color:#d9d3e0;font-size:12px;background:#fff5dd12;border-radius:5px;padding:1px 8px}
+.row [data-contact="plant"]{color:var(--mint);background:#85ead119}
+.row [data-contact="grip"]{color:var(--butter);background:#ffdb7919}
+.row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+aside{color:var(--ink);background:var(--paper);border-radius:18px;padding:22px;min-width:0}
+aside small{color:var(--pine)}
+h1{font-size:27px;line-height:1.15;margin:8px 0 15px;letter-spacing:-.04em}
+label{display:block;font-size:13px;font-weight:750;margin-bottom:14px}
+input[type=number],select{display:block;width:100%;padding:8px 9px;font-size:14px;font-weight:600;border:1px solid #231d3a55;border-radius:8px;background:#fffdf8;margin-top:4px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hint{font-size:13px;color:#604e53;margin:-5px 0 16px}
+#status{border-radius:10px;background:#d1f0d6;color:#174d41;padding:12px;font-size:13px;margin:12px 0 15px;overflow-wrap:anywhere}
+#status[data-dirty]{background:#ffe599;color:#483029}#status[data-error]{background:#ffd1bb;color:#752e2a}
+#reset,#apply{flex:1;white-space:nowrap;padding:10px 8px}#apply{background:var(--ink);color:var(--paper)}
+#reset{background:transparent;color:var(--ink);border-color:#231d3a55}
+footer{font-size:12px;color:#c5bdd1;margin-top:16px}
+@media(max-width:920px){.grid{grid-template-columns:minmax(0,1fr) 268px;gap:14px}aside{padding:16px}.tools button{font-size:12px}}
+@media(max-width:800px){.grid{display:flex;flex-direction:column}main{max-width:680px;margin:auto}.left,aside{width:100%}.left{display:contents}.screen{order:0;width:100%}.tools{order:1;width:100%;margin:0}aside{order:2}#readout{order:3;width:100%;margin-top:6px}.extra{display:none}header{margin-bottom:14px}.brand{gap:5px}}
+@media(max-width:480px){body{padding:12px 10px}.actions{gap:5px}.actions button,.tools button{font-size:12px;padding:7px}.tools{gap:5px}#loop{margin-left:0}.brand{font-size:18px}.brand svg{width:1.55em}.rail{gap:6px;padding:9px 7px}#play{width:53px;font-size:13px}.rail button{height:32px;width:27px}#time{letter-spacing:0;font-size:11px}.row{font-size:11px}.row b{font-size:11px;padding:1px 4px}small{font-size:10px}#owner{font-size:13px}footer{font-size:11px}}
+</style></head>
+<body><main>
+<header>
+  <div class="brand">
+    <svg aria-hidden="true" viewBox="0 0 78 48" fill="none">
+      <g transform="rotate(-19 38 24)">
+        <circle cx="38" cy="24" r="20" fill="currentColor"/>
+        <ellipse cx="38" cy="24" rx="35" ry="7.5" stroke="#231d3a" stroke-width="6"/>
+        <ellipse cx="38" cy="24" rx="35" ry="7.5" stroke="currentColor" stroke-width="3"/>
+        <path d="M19 24a19 19 0 0 1 38 0" fill="currentColor"/>
+        <path d="M28 16H48V28H28Z" fill="#231d3a"/>
+        <path d="M27 16 38 23 49 16" stroke="currentColor" stroke-width="2"/>
+      </g>
+      <path d="M65 0q0 7 7 7-7 0-7 7 0-7-7-7 7 0 7-7M10 12q0 5 5 5-5 0-5 5 0-5-5-5 5 0 5-5" fill="#85ead1"/>
+    </svg>
+    Orbital Post
+  </div>
+  <div class="actions">
+    <button id="save" aria-label="Save plan"><span class="extra">Save </span>Plan</button>
+    <button id="project" aria-label="Save project"><span class="extra">Save </span>Project</button>
+  </div>
+</header>
+<div class="grid">
+  <div class="left">
+    <section class="screen" aria-label="Motion preview">
+      <div id="picture">
+        <div id="stage"></div>
+        <div id="overlay" aria-hidden="true" hidden></div>
+      </div>
+      <div class="rail">
+        <button id="play">Play</button>
+        <button id="prev" aria-label="Previous frame">‹</button>
+        <div class="timeline">
+          <input type="range" id="seek" min="0" step="1" value="0" aria-label="Frame">
+          <div class="marks" aria-hidden="true"><span id="shared"></span><span id="marker"></span></div>
+        </div>
+        <button id="next" aria-label="Next frame">›</button>
+        <span id="time"></span>
+      </div>
+    </section>
+    <div class="tools">
+      <button id="jump" title="Go to the verified handoff frame">Handoff</button>
+      <button id="both" title="Go to the start of the shared grip">Shared grip</button>
+      <button id="loop" aria-pressed="true">Loop</button>
+      <button id="sockets" aria-pressed="false">Sockets</button>
+    </div>
+    <section id="readout">
+      <div class="top"><small>Live contacts</small><span id="owner"></span></div>
+      <div id="crew" class="contacts"></div>
+    </section>
+  </div>
+  <aside>
+    <small>Body motion &nbsp; / &nbsp; Shot 01</small>
+    <h1>Parcel handoff</h1>
+    <label>Handoff frame
+      <input id="handoff" type="number" step="1" required aria-describedby="interval">
+    </label>
+    <div class="hint" id="interval"></div>
+    <label>Parcel keyframe
+      <select id="key"></select>
+    </label>
+    <div class="pair">
+      <label>X position<input type="number" id="x" step="any" min="-1000000" max="1000000" required></label>
+      <label>Y position<input type="number" id="y" step="any" min="-1000000" max="1000000" required></label>
+    </div>
+    <div class="hint">Move the parcel in stage units. X increases to the right and Y increases down.</div>
+    <div role="status" id="status"></div>
+    <div class="actions">
+      <button id="apply">Preview</button>
+      <button id="reset">Reset</button>
+    </div>
+  </aside>
+</div>
+<footer>
+  <span>SVG-Agent &nbsp; / &nbsp; Silent preview</span>
+  <span id="stats"></span>
+</footer>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>__SCRIPT__</script>
+</body>
+</html>

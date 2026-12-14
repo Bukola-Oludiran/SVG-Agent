@@ -10,7 +10,7 @@ In *Return Policy*, George carries a planet to the counter, sets it down and sta
 
 **The next test** is one uninterrupted shot. A courier turns toward a customer mid-sentence, stands, steps around a counter and passes over a parcel. The camera moves. The customer changes their mind. Can an artist revise that last reaction without rebuilding the exchange?
 
-M46 provides a model sheet for Mira, the courier. [M47](FACIAL-ACTING.md) adds facial controls. [M48](DIALOGUE.md) adds dialogue editing and an offline audition. M49–M54 extend these tools. **M55 updates and verifies all four SVG-Agent skills before production starts on M56**, the original five-minute pilot. The remaining milestones describe planned work and acceptance tests.
+M46 provides a model sheet for Mira, the courier. [M47](FACIAL-ACTING.md) adds facial controls. [M48](DIALOGUE.md) adds dialogue editing and an offline audition. [M49](FULL-BODY.md) adds full-body actions, measured contacts and a handoff editor. The [reference map](BODY-REFERENCES.md) identifies production tools and design sources. M50–M54 extend these tools. **M55 updates and verifies all four SVG-Agent skills before production starts on M56**, the original five-minute pilot. The remaining milestones describe planned work and acceptance tests.
 
 ### Delivery order
 
@@ -62,6 +62,8 @@ Store each take with its speaker, words, source, usage terms and timing. Convert
 ## Acting in motion
 
 ### M49 · Full-body movement and hand animation
+
+See [The Handoff](FULL-BODY.md) for the editable scene, command examples and browser checks.
 
 Build reusable sit, stand, step, reach and release actions. Connect hands and feet to moving targets through named sockets. Record who controls an object before, during and after a transfer. Give each visible hand a suitable open, gripping or releasing drawing.
 

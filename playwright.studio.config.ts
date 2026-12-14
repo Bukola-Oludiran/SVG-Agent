@@ -12,6 +12,7 @@ export default defineConfig({
     'model-sheet.spec.ts',
     'face-panel.spec.ts',
     'dialogue.spec.ts',
+    'body.spec.ts',
     'transitions.spec.ts',
     'storyboard.spec.ts',
   ],
