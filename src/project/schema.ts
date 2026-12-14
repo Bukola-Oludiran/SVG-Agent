@@ -1,3 +1,4 @@
+import { secondarySchema } from '../motion/secondary'
 import { swimMode, swimSchema } from '../motion/swim'
 import { operationSchema } from './revision'
 import { z } from 'zod'
@@ -26,6 +27,10 @@ export const editSchema = paintChange.extend({
 export const swimRequest = editSchema
   .pick({ asset: true, revision: true, requestId: true })
   .extend({ plan: swimSchema, mode: swimMode })
+  .strict()
+export const secondaryRequest = swimRequest
+  .omit({ mode: true })
+  .extend({ plan: secondarySchema })
   .strict()
 export const revisionSchema = editSchema
   .omit({ target: true, fill: true })
@@ -148,6 +153,7 @@ export const recordSchema = z
     links: z.array(catalogLink).optional(),
     action: catalogAction.optional(),
     swim: swimRequest.optional(),
+    secondary: secondaryRequest.optional(),
     engine: z.string(),
     preview: hash.optional(),
     comparison: z.record(z.unknown()).optional(),

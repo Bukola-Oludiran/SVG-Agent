@@ -21,7 +21,7 @@ import {
 import { holdAction, continuityReport } from '../film/revisions'
 import { compileMotion } from '../motion/core'
 import { projects } from '../project/schema'
-import { editSchema, hash, revisionSchema, swimRequest } from '../project/schema'
+import { editSchema, hash, revisionSchema, swimRequest, secondaryRequest } from '../project/schema'
 
 const text = (data: unknown) => ({
   content: [{ type: 'text' as const, text: JSON.stringify(data) }],
@@ -58,6 +58,11 @@ export function projectServer(store: ProjectStore) {
     'scene.capabilities',
     { description: 'Inspect eligible targets, limits and backend availability for scene.revise.', inputSchema: { revision, asset: z.string().optional() } },
     async a => text(await store.editOptions(a.asset, a.revision)),
+  )
+  server.registerTool(
+    'motion.secondary',
+    { description: 'Stage editable swing or articulated wing tracks from a secondary plan. Inspect warnings and preview motion before revision.commit.', inputSchema: secondaryRequest.shape },
+    async a => text(store.stageSecondary(a)),
   )
   server.registerTool(
     'motion.swim',

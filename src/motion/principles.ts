@@ -45,6 +45,7 @@ export interface VolumeFinding {
   /** 'preserved': both axes, area held; 'single-axis': one axis scales so the area changes. */
   kind: 'preserved' | 'single-axis' | 'both-axes'
   maxAreaChange: number
+  projection?: {reason:string; inRange:boolean}
 }
 export interface TwinFinding {
   property: Property
@@ -148,6 +149,21 @@ export function analyzePrinciples(
   const compiled = compileMotion(spec)
   const count = Math.max(2, Math.ceil(duration * SAMPLE_RATE))
   const times = Array.from({ length: count + 1 }, (_, i) => (duration * i) / count)
+  const limits: string[] = []
+  for (const track of compiled.tracks) {
+    const bound = track.angleLimit
+    if (
+      bound !== undefined &&
+      (track.keys.some((k) => Math.abs(k.value) > bound + 1e-7) ||
+        times.some(
+          (t) =>
+            Math.abs(sampleTrack(track, t, spec.steps) ?? 0) > bound + 1e-7,
+        ))
+    )
+      limits.push(
+        track.target + ' exceeds the ' + bound + ' degree angle limit',
+      )
+  }
   const scale = new Map<string, { x?: number[]; y?: number[] }>()
   for (const time of times)
     for (const s of compiled.sample(time)) {
@@ -171,8 +187,34 @@ export function analyzePrinciples(
         maxAreaChange,
         Math.abs((x?.[i] ?? 1) * (y?.[i] ?? 1) - 1),
       )
-    if (maxAreaChange < 0.005 && !preserved.has(target)) continue
+    const axes = compiled.tracks.filter(
+      (t) =>
+        t.target === target &&
+        (t.property === 'scaleX' || t.property === 'scaleY'),
+    )
+    // A label on one axis must never excuse an unrelated scale animation.
+    const axis = axes.length === 1 ? axes[0] : undefined
+    const mark = axis?.projection
+    const values = x ?? y ?? []
+    const projection =
+      mark && axis
+        ? {
+            reason: mark.reason,
+            inRange: [...values, ...axis.keys.map((k) => k.value)].every(
+              (v) => v >= mark.min - 1e-7 && v <= mark.max + 1e-7,
+            ),
+          }
+        : undefined
+    if (projection && !projection.inRange)
+      limits.push(
+        target +
+          ' outside the declared ' +
+          projection.reason +
+          ' projection range',
+      )
+    if (maxAreaChange < 0.005 && !preserved.has(target) && !projection) continue
     volume.push({
+      ...(projection?{projection}:{}),
       target,
       kind: preserved.has(target) ? 'preserved' : x && y ? 'both-axes' : 'single-axis',
       maxAreaChange,
@@ -216,9 +258,10 @@ export function analyzePrinciples(
     }
   const holds = findHolds(spec, compiled.tracks, times)
   const warnings = [
+    ...limits,
     ...holds.map(holdWarning).filter((w): w is string => w !== undefined),
     ...volume
-      .filter((v) => v.kind !== 'preserved' && v.maxAreaChange > 0.03)
+      .filter((v) => !v.projection && v.kind !== 'preserved' && v.maxAreaChange > 0.03)
       .map(
         (v) =>
           `${v.target}: area changes ${(v.maxAreaChange * 100).toFixed(1)}% — fine for breathing or inflation; use squash/preserveVolume for squash & stretch`,

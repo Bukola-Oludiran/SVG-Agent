@@ -1,3 +1,4 @@
+import { compileSecondary } from '../motion/secondary'
 import { compileSwim } from '../motion/swim'
 import { applyOperation, eligible, targets } from './revision'
 import { AssetCatalog, verifyPin } from './catalog'
@@ -22,6 +23,7 @@ import {
   editSchema,
   revisionSchema,
   swimRequest,
+  secondaryRequest,
   hash,
   headSchema,
   importData,
@@ -135,6 +137,7 @@ export class ProjectStore {
       links,
       action,
       swim,
+      secondary,
     } = this.snapshot(id)
     const assets = Object.entries(projects(data)).map(([asset, p]) => ({
       asset,
@@ -156,6 +159,7 @@ export class ProjectStore {
       links,
       action,
       swim,
+      secondary,
     }
   }
   export(id = this.head().current) {
@@ -225,33 +229,44 @@ export class ProjectStore {
     return { asset, revision, linked, cli, operations }
   }
   stageSwim(input: unknown) {
-    const swim = swimRequest.parse(input)
+    return this.stageMotion(swimRequest.parse(input))
+  }
+  stageSecondary(input: unknown) {
+    return this.stageMotion(secondaryRequest.parse(input))
+  }
+  private stageMotion(
+    request:
+      | ReturnType<typeof swimRequest.parse>
+      | ReturnType<typeof secondaryRequest.parse>,
+  ) {
     const head = this.head()
-    const previous = head.requests.find((r) => r.id === swim.requestId)
+    const previous = head.requests.find((r) => r.id === request.requestId)
     if (previous) {
-      if (previous.key !== digest(JSON.stringify(swim)))
+      if (previous.key !== digest(JSON.stringify(request)))
         throw Error('Request ID reused with different parameters')
       return this.inspect(previous.revision)
     }
-    if (head.current !== swim.revision) throw Error('Stale revision')
+    if (head.current !== request.revision) throw Error('Stale revision')
     const base = this.snapshot(head.current)
     const assets = projects(base.data)
-    if (!Object.hasOwn(assets, swim.asset)) throw Error('Missing swim asset')
-    const { project, report } = compileSwim(
-      assets[swim.asset]!,
-      swim.plan,
-      swim.mode,
-    )
-    assets[swim.asset]!.motion = project.motion
+    if (!Object.hasOwn(assets, request.asset))
+      throw Error('Missing motion asset')
+    const asset = assets[request.asset]!
+    const { project, report } =
+      'mode' in request
+        ? compileSwim(asset, request.plan, request.mode)
+        : compileSecondary(asset, request.plan)
+    asset.motion = project.motion
     const revision = this.save({
       version: 1,
       parent: head.current,
-      engine: 'swim',
-      swim,
+      ...('mode' in request
+        ? { engine: 'swim', swim: request }
+        : { engine: 'secondary', secondary: request }),
       links: base.links,
       masters: base.masters,
       data: parseData(base.data),
-      comparison: { ...report, asset: swim.asset, undo: head.current },
+      comparison: { ...report, asset: request.asset, undo: head.current },
     })
     return this.inspect(revision)
   }
@@ -438,7 +453,11 @@ export class ProjectStore {
 
   commit(id: string) {
     const candidate = this.snapshot(id),
-      edit = candidate.edit ?? candidate.action ?? candidate.swim
+      edit =
+        candidate.edit ??
+        candidate.action ??
+        candidate.swim ??
+        candidate.secondary
     if (!edit) throw Error('No staged change')
     const result = this.update((h) => {
       const prior = h.requests.find((r) => r.id === edit.requestId)

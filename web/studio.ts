@@ -1,3 +1,4 @@
+import { compileSecondary, secondarySchema, type SecondaryPlan } from '../src/motion/secondary'
 import { compileSwim, swimSchema, type SwimPlan } from '../src/motion/swim'
 import { compilePathRig, editSeam, seamControls } from '../src/motion/path-rig'
 import { pathRestSvg } from '../src/motion/path-export'
@@ -71,12 +72,14 @@ const option = (value: string, label = value) => {
   return o
 }
 for (const name of easingNames) select('ease').append(option(name))
+let secondary: SecondaryPlan | undefined
 let swim: SwimPlan | undefined
-const snapshot = () => JSON.stringify({ project, swim })
+const snapshot = () => JSON.stringify({ project, swim, secondary })
 function restoreEdit(state: string) {
   const saved = JSON.parse(state)
   project = saved.project
   swim = saved.swim
+  secondary = saved.secondary
 }
 function validate() {
   if (!project) return
@@ -274,6 +277,7 @@ function refresh() {
   input('duration').value = String(project.motion.previewDuration)
   input('scrub').max = String(project.motion.previewDuration)
   const rig = project.asset.kind === 'svg' ? project.asset.pathRig : undefined
+  refreshSecondary()
   $('swim-panel').hidden = !rig
   $('swim-controls').hidden = !swim
   if (swim) {
@@ -867,6 +871,7 @@ async function openFile(file: File) {
   compileMotion(next.motion)
   if (next.asset.kind === 'mesh') validateMesh(next.asset)
   reach.clear()
+  secondary = undefined
   swim = undefined
   project = next
   selected = ''
@@ -893,6 +898,91 @@ const download = (name: string, value: unknown) => {
   a.download = name
   a.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+const phases = ['downstroke', 'recovery', 'glide'] as const
+function loadSecondary(value: unknown) {
+  if (project?.asset.kind !== 'svg') throw Error('Open an SVG project first')
+  const next = secondarySchema.parse(value)
+  compileSecondary(project, next)
+  secondary = next
+  $<HTMLDetailsElement>('secondary-panel').open = true
+  refreshSecondary()
+}
+function swingFields() {
+  const part = secondary?.swings.find(
+    (p) => p.target === select('swing-target').value,
+  )
+  if (!part) return
+  input('swing-damping').value = String(part.damping)
+  input('swing-limit').value = String(part.limit)
+}
+function refreshSecondary() {
+  $('secondary-panel').hidden = project?.asset.kind !== 'svg'
+  $('secondary-controls').hidden = !secondary
+  $('secondary-result').textContent = ''
+  if (!secondary) return
+  $('wind-settings').hidden = !secondary.swings.length
+  $('flight-settings').hidden = !secondary.flight
+  const target = select('swing-target'),
+    old = target.value
+  target.replaceChildren(...secondary.swings.map((s) => option(s.target)))
+  if (secondary.swings.some((s) => s.target === old)) target.value = old
+  swingFields()
+  input('wind-gust').value = String(secondary.wind.gust)
+  input('wind-gravity').value = String(secondary.gravity.degrees)
+  if (secondary.flight)
+    for (const field of phases)
+      input('flight-' + field).value = String(secondary.flight[field])
+}
+listen('swing-target', 'change', swingFields)
+listen('secondary-file', 'change', async () => {
+  const file = input('secondary-file').files?.[0]
+  input('secondary-file').value = ''
+  if (file) loadSecondary(JSON.parse(await file.text()))
+})
+listen('secondary-save', 'click', () =>
+  download('motion.secondary.json', secondary),
+)
+for (const button of ['secondary-bake', 'wind-reverse', 'swing-override']) {
+  listen(button, 'click', async () => {
+    let message = ''
+    await edit(() => {
+      const plan = structuredClone(secondary!)
+      if (plan.flight)
+        for (const field of phases)
+          plan.flight[field] = number('flight-' + field)
+      plan.wind.gust = number('wind-gust')
+      plan.gravity.degrees = number('wind-gravity')
+      const part = plan.swings.find(
+        (s) => s.target === select('swing-target').value,
+      )
+      if (part) {
+        part.limit = number('swing-limit')
+        part.damping = number('swing-damping')
+        if (button === 'swing-override') {
+          part.overrides = part.overrides.filter((o) => o.time !== time)
+          part.overrides.push({
+            time,
+            angle: number('swing-angle'),
+            radius: 0.25,
+          })
+        }
+      }
+      if (button === 'wind-reverse')
+        for (const k of plan.wind.keys) k.value = -k.value
+      const result = compileSecondary(project!, plan)
+      project = result.project
+      secondary = plan
+      message =
+        result.report.targets.length +
+        ' tracks · ' +
+        result.report.warnings.length +
+        ' advisories'
+      if (result.report.warnings.length)
+        message += ' · ' + result.report.warnings.join(' · ')
+    })
+    $('secondary-result').textContent = message
+  })
 }
 const hasSwim = () =>
   project?.motion.tracks.some(
@@ -1219,6 +1309,7 @@ listen('demo', 'click', () =>
 Object.assign(window, {
   motionStudio: {
     loadSwim,
+    loadSecondary,
     get project() {
       return project
     },
@@ -1229,6 +1320,7 @@ Object.assign(window, {
     async load(value: StudioProject) {
       reach.clear()
       project = parseProject(value)
+      secondary = undefined
       swim = undefined
       time = 0
       await rebuild()

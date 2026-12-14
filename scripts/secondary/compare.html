@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The Lantern Wind · Motion study</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: #0a1823;
+        color: #f8f0d8;
+        font: 15px/1.4 system-ui;
+        margin: 0;
+      }
+      main {
+        max-width: 1480px;
+        padding: clamp(12px, 3vw, 42px);
+        margin: auto;
+      }
+      h1 {
+        font: normal clamp(30px, 4vw, 56px)/1 Georgia;
+        margin: 6px 0 12px;
+      }
+      p {
+        margin: 5px 0 18px;
+        color: #b4c8ce;
+      }
+      small {
+        color: #f3bd69;
+        letter-spacing: 0.2em;
+        font-weight: 650;
+      }
+      section,
+      nav,
+      .bar,
+      figcaption {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin: 20px 0 10px;
+      }
+      figure {
+        margin: 0;
+        min-width: 0;
+        border: 1px solid #3e5562;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #132632;
+      }
+      figcaption {
+        justify-content: space-between;
+        padding: 10px 15px;
+        font-weight: 600;
+      }
+      span,
+      output {
+        font-size: 13px;
+        color: #9bdad7;
+        font-variant-numeric: tabular-nums;
+      }
+      .stage {
+        width: 100%;
+        aspect-ratio: 4/3;
+        overflow: hidden;
+      }
+      button,
+      select,
+      .control {
+        font: inherit;
+        background: #1a303f;
+        color: #f8f0d8;
+        border: 1px solid #45606f;
+        border-radius: 9px;
+        padding: 9px 13px;
+      }
+      button,
+      select {
+        cursor: pointer;
+      }
+      button:hover {
+        border-color: #fac56a;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: auto;
+      }
+      #play {
+        background: #ffd183;
+        color: #14212d;
+        font-weight: 700;
+        min-width: 86px;
+      }
+      .bar {
+        padding: 8px 0 20px;
+      }
+      .bar input {
+        flex: 1;
+        min-width: 110px;
+      }
+      input {
+        accent-color: #ffbd61;
+        vertical-align: middle;
+      }
+      footer {
+        border-top: 1px solid #324a58;
+        padding-top: 14px;
+      }
+      @media (max-width: 720px) {
+        section {
+          grid-template-columns: 1fr;
+        }
+        main {
+          padding: 12px;
+        }
+        button,
+        select,
+        .control {
+          font-size: 13px;
+          padding: 7px;
+        }
+        nav {
+          gap: 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <small>SVG-AGENT &nbsp; / &nbsp; MOTION STUDY 03</small>
+      <h1>The Lantern Wind</h1>
+      <p>
+        Compare the two tails on one clock. Look at the gold stripe as the whale
+        climbs, then zoom in to inspect the lanterns.
+      </p>
+      <nav>
+        <label class="control"
+          >Stroke
+          <input
+            id="stroke"
+            type="range"
+            min="2"
+            max="10"
+            step=".5"
+            value="6"
+          />
+          <output id="angle">6°</output></label
+        >
+        <button id="wind">Reverse wind</button
+        ><button id="adjust">Correct tail at 1.5 s</button
+        ><button id="undo" disabled>Undo</button>
+        <select id="view" aria-label="Compare">
+          <option value="full">Full view</option>
+          <option value="tail">Tail detail</option>
+          <option value="lantern">Lantern detail</option>
+          <option value="koi">Transfer to koi</option>
+        </select>
+      </nav>
+      <section>
+        <figure>
+          <div class="stage" id="before"></div>
+          <figcaption id="left">
+            Original tail <span>Rigid joints</span>
+          </figcaption>
+        </figure>
+        <figure>
+          <div class="stage" id="after"></div>
+          <figcaption id="right">
+            Revised tail <span>Weighted curves</span>
+          </figcaption>
+        </figure>
+      </section>
+      <div class="bar">
+        <button id="play">Play</button
+        ><input
+          type="range"
+          aria-label="Time"
+          id="time"
+          min="0"
+          max="6"
+          step=".001"
+          value="1.5"
+        /><output id="clock"></output>
+      </div>
+      <footer>
+        <nav>
+          <button id="project">Save revised project</button
+          ><button id="plans">Save swim plan</button
+          ><button id="save-wind">Save wind plan</button
+          ><span id="status" role="status"></span>
+        </nav>
+        <p id="note"></p>
+      </footer>
+    </main>
+    <script id="data" type="application/json"></script>
+    <script id="code"></script>
+  </body>
+</html>

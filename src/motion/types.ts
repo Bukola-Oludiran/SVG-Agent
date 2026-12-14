@@ -20,6 +20,13 @@ export interface Keyframe {
   ease?: string
 }
 export interface PropertyTrack {
+  /** Positive area ratios for an intentionally foreshortened surface. */
+  projection?: {
+    reason: 'wing-fold' | 'foreshortening'
+    min: number
+    max: number
+  }
+  angleLimit?: number
   id: string
   target: string
   property: Property

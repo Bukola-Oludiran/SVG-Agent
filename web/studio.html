@@ -25,6 +25,30 @@
         <h2>Parts & bones</h2>
         <div id="tree"></div>
         <hr />
+        <details id="secondary-panel" hidden>
+          <summary>Wind and wings</summary>
+          <label class="button">Load motion plan<input type="file" id="secondary-file" accept=".json" hidden></label>
+          <div id="secondary-controls" hidden>
+            <div id="wind-settings">
+              <label>Gust strength<input type="number" min="0" max="1" step=".05" id="wind-gust"></label>
+              <label>Gravity (°)<input type="number" step="1" id="wind-gravity"></label>
+              <button id="wind-reverse">Reverse wind</button>
+              <label>Part<select id="swing-target"></select></label>
+              <label>Damping<input type="number" step=".05" id="swing-damping"></label>
+              <label>Limit (°)<input type="number" step="1" id="swing-limit"></label>
+              <label>Angle (°)<input type="number" step="1" value="10" id="swing-angle"></label>
+              <button id="swing-override">Set angle at playhead</button>
+            </div>
+            <div id="flight-settings">
+              <label>Downstroke (s)<input type="number" id="flight-downstroke" step=".01"></label>
+              <label>Recovery (s)<input type="number" id="flight-recovery" step=".01"></label>
+              <label>Glide (s)<input type="number" id="flight-glide" step=".01"></label>
+            </div>
+            <button id="secondary-bake">Apply motion</button>
+            <button id="secondary-save">Save motion plan</button>
+            <p id="secondary-result"></p>
+          </div>
+        </details>
         <details id="swim-panel" hidden>
           <summary>Swim along a spine</summary>
           <label class="button">Load swim plan<input type="file" id="swim-file" accept=".json" hidden></label>

@@ -1,0 +1,11 @@
+{
+ "downstroke":0.64, "recovery":0.65, "glide":0.52,
+ "poses":{
+  "up":{"shoulder":82,"elbow":-34,"tip":8,"fold":1},
+  "cross":{"shoulder":-6,"elbow":9,"tip":23,"fold":0.26},
+  "down":{"shoulder":-63,"elbow":13,"tip":18,"fold":0.9},
+  "folded":{"shoulder":32,"elbow":-74,"tip":9,"fold":0.44},
+  "glide":{"shoulder":34,"elbow":-15,"tip":-7,"fold":0.78}
+ },
+ "wings":[]
+}

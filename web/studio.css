@@ -352,3 +352,9 @@ aside:has(#curve-panel:not([hidden])) #tree {
 #swim-panel button { width: 100% }
 #swim-help { font-size: 12px; color: #b1c5d8 }
 aside:has(#swim-panel[open]:not([hidden])) #tree { max-height: 135px; overflow: auto }
+#secondary-panel { margin-bottom: 12px }
+#secondary-panel summary { cursor: pointer; font-weight: 600; color: #80e8c6 }
+#secondary-panel input[type=number] { width: 82px }
+#secondary-panel button { width: 100% }
+#secondary-result { overflow: auto; max-height: 100px; color: #b1c5d8; font-size: 12px }
+aside:has(#secondary-panel[open]:not([hidden])) #tree { max-height: 112px; overflow: auto }

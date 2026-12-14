@@ -136,6 +136,16 @@ export const motionSchema = z
             target: id,
             property,
             keys,
+            projection: z
+              .object({
+                reason: z.enum(['wing-fold', 'foreshortening']),
+                min: n.positive(),
+                max: n.positive(),
+              })
+              .strict()
+              .refine((p) => p.min <= p.max, 'Reversed projection bounds')
+              .optional(),
+            angleLimit: n.positive().max(360).optional(),
             timeEase: ease.optional(),
             pivot: pivotSchema.optional(),
             delay: n.optional(),
@@ -310,6 +320,18 @@ export function validateMesh(input: unknown): MeshAsset {
 }
 export function parseMotion(input: unknown): MotionSpec {
   const spec = motionSchema.parse(input) as MotionSpec
+  for (const t of spec.tracks) {
+    if (
+      t.projection &&
+      (!['scaleX', 'scaleY'].includes(t.property) || t.preserveVolume)
+    )
+      throw Error('Projection requires an independent scale track ' + t.id)
+    if (
+      t.angleLimit !== undefined &&
+      !['angle', 'rotation'].includes(t.property)
+    )
+      throw Error('Angle limit requires a rotation or bone angle ' + t.id)
+  }
   const ids = [...spec.presets, ...spec.tracks, ...spec.sequences].map(
     (t) => t.id,
   )
