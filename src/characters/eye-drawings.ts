@@ -122,6 +122,15 @@ function sampler(keys: Keyframe[]) {
     return next ? sampleKeys([key, next], time) : key.value
   }
 }
+// Both acting compilers use the same closure threshold and tie-breaking.
+export function eyePoseIndex({ poses, closeAt }: EyeDrawings, value: number) {
+  if (value >= closeAt) return poses.length - 1
+  for (let i = 1; i < poses.length; i++) {
+    if (value <= (poses[i - 1]!.closure + poses[i]!.closure) / 2) return i - 1
+  }
+  return poses.length - 1
+}
+
 export function drawingKeys(
   sheet: EyeTimeline,
   events: ReturnType<typeof blinkPlan>['active'],
@@ -138,7 +147,7 @@ export function drawingKeys(
     throw Error('Expected a bounded eye timeline starting at frame zero')
   const upper = sampler(closureKeys(sheet, events, side, 'upper'))
   const lower = sampler(closureKeys(sheet, events, side, 'lower'))
-  const { poses, upperWeight, closeAt } = rig
+  const { poses, upperWeight } = rig
   const channels = poses.map((p) => ({
     target: p.target,
     keys: [] as Keyframe[],
@@ -147,14 +156,7 @@ export function drawingKeys(
   let last = -1
   for (let frame = 0; frame < length; frame++) {
     const value = upper(frame) * upperWeight + lower(frame) * (1 - upperWeight)
-    let pick = poses.length - 1
-    if (value < closeAt) {
-      pick = 0
-      for (let i = 1; i < poses.length; i++) {
-        if (value <= (poses[i - 1]!.closure + poses[i]!.closure) / 2) break
-        pick = i
-      }
-    }
+    const pick = eyePoseIndex(rig, value)
     if (last !== pick) changes.push({ frame, target: poses[pick]!.target })
     for (let i = 0; i < channels.length; i++) {
       if (

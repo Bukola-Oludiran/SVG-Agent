@@ -10,6 +10,7 @@ export default defineConfig({
     'dynamics.spec.ts',
     'inbetweens.spec.ts',
     'model-sheet.spec.ts',
+    'face-panel.spec.ts',
     'transitions.spec.ts',
     'storyboard.spec.ts',
   ],

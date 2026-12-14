@@ -1,0 +1,86 @@
+{
+  "text": "You brought it back?",
+  "fps": 24,
+  "frames": 96,
+  "speech": [
+    {"frame":0,"shape":"rest"},
+    {"frame":24,"shape":"round"},
+    {"frame":30,"shape":"seal"},
+    {"frame":32,"shape":"round"},
+    {"frame":34,"shape":"open"},
+    {"frame":40,"shape":"teeth"},
+    {"frame":42,"shape":"open"},
+    {"frame":45,"shape":"teeth"},
+    {"frame":48,"shape":"seal"},
+    {"frame":51,"shape":"open"},
+    {"frame":58,"shape":"teeth"},
+    {"frame":60,"shape":"rest"}
+  ],
+  "readings": {
+    "suspicion": {
+      "keys":[
+        {"frame":0,"expression":"neutral","strength":1,"controls":{"gazeX":0.6}},
+        {"frame":6,"expression":"neutral","strength":1,"controls":{"gazeX":-0.8,"browL":0.3}},
+        {"frame":11,"expression":"suspicion","strength":0.5,"controls":{"lidL":1,"lidR":1}},
+        {"frame":14,"expression":"suspicion","strength":0.7},
+        {"frame":21,"expression":"suspicion","strength":1.15},
+        {"frame":27,"expression":"suspicion","strength":1,"controls":{"jaw":0.33}},
+        {"frame":30,"expression":"suspicion","strength":1,"controls":{"jaw":0}},
+        {"frame":36,"expression":"suspicion","strength":1.15,"controls":{"jaw":0.49}},
+        {"frame":41,"expression":"suspicion","strength":1.02,"controls":{"gazeX":0.2,"jaw":0.1}},
+        {"frame":44,"expression":"suspicion","strength":0.9,"controls":{"gazeX":-0.47,"jaw":0.26}},
+        {"frame":48,"expression":"suspicion","strength":1,"controls":{"jaw":0,"gazeX":-0.6}},
+        {"frame":54,"expression":"suspicion","strength":1.12,"controls":{"jaw":0.52,"gazeX":-0.8}},
+        {"frame":61,"expression":"suspicion","strength":1.24,"controls":{"gazeX":-0.8}},
+        {"frame":69,"expression":"suspicion","strength":1.1,"controls":{"gazeX":-0.8}},
+        {"frame":74,"expression":"suspicion","strength":1.15},
+        {"frame":88,"expression":"suspicion","strength":1.26},
+        {"frame":95,"expression":"suspicion","strength":1.17}
+      ]
+    },
+    "relief": {
+      "keys":[
+        {"frame":0,"expression":"neutral","strength":1,"controls":{"gazeX":0.6,"tiltL":0.5,"tiltR":0.5}},
+        {"frame":7,"expression":"neutral","strength":1,"controls":{"gazeX":-0.75,"browL":0.8,"browR":0.75}},
+        {"frame":13,"expression":"relief","strength":0.48,"controls":{"gazeY":-0.25}},
+        {"frame":17,"expression":"relief","strength":1,"controls":{"lidL":1,"lidR":1}},
+        {"frame":20,"expression":"relief","strength":1.1,"controls":{"lidL":1,"lidR":1}},
+        {"frame":25,"expression":"relief","strength":0.75,"controls":{"jaw":0.33,"stretch":0.12}},
+        {"frame":30,"expression":"relief","strength":0.9,"controls":{"jaw":0}},
+        {"frame":36,"expression":"relief","strength":0.86,"controls":{"jaw":0.48}},
+        {"frame":40,"expression":"relief","strength":0.92,"controls":{"jaw":0.16}},
+        {"frame":43,"expression":"relief","strength":0.8,"controls":{"jaw":0.34}},
+        {"frame":48,"expression":"relief","strength":0.87,"controls":{"jaw":0}},
+        {"frame":54,"expression":"relief","strength":0.92,"controls":{"jaw":0.6,"browL":0.5,"browR":0.4}},
+        {"frame":61,"expression":"relief","strength":1.13},
+        {"frame":68,"expression":"relief","strength":1.25,"controls":{"lidL":1,"lidR":1}},
+        {"frame":73,"expression":"relief","strength":1,"controls":{"lidL":1,"lidR":1}},
+        {"frame":80,"expression":"relief","strength":0.85},
+        {"frame":95,"expression":"relief","strength":1.07}
+      ]
+    },
+    "disbelief": {
+      "keys":[
+        {"frame":0,"expression":"neutral","strength":1,"controls":{"gazeX":0.6}},
+        {"frame":7,"expression":"neutral","strength":1,"controls":{"gazeX":-0.75}},
+        {"frame":10,"expression":"neutral","strength":1,"controls":{"lidL":1,"lidR":1}},
+        {"frame":12,"expression":"neutral","strength":1,"controls":{"lidL":1,"lidR":1}},
+        {"frame":15,"expression":"disbelief","strength":1.24},
+        {"frame":21,"expression":"disbelief","strength":1.1},
+        {"frame":25,"expression":"disbelief","strength":1,"controls":{"jaw":0.54}},
+        {"frame":30,"expression":"disbelief","strength":1,"controls":{"jaw":0}},
+        {"frame":35,"expression":"disbelief","strength":1.2},
+        {"frame":40,"expression":"disbelief","strength":1,"controls":{"jaw":0.17}},
+        {"frame":43,"expression":"disbelief","strength":0.85,"controls":{"jaw":0.43}},
+        {"frame":48,"expression":"disbelief","strength":0.83,"controls":{"jaw":0}},
+        {"frame":54,"expression":"disbelief","strength":1.26,"controls":{"gazeY":-0.21}},
+        {"frame":60,"expression":"disbelief","strength":1.08,"controls":{"gazeY":-0.27,"jaw":0.63}},
+        {"frame":67,"expression":"disbelief","strength":1.14,"controls":{"gazeY":-0.3}},
+        {"frame":74,"expression":"disbelief","strength":0.92,"controls":{"gazeY":-0.3}},
+        {"frame":78,"expression":"disbelief","strength":1.1,"controls":{"lidL":1,"lidR":1}},
+        {"frame":81,"expression":"disbelief","strength":1.13},
+        {"frame":95,"expression":"disbelief","strength":1.18}
+      ]
+    }
+  }
+}

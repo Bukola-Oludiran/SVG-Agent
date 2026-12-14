@@ -1,3 +1,4 @@
+import { facePanel } from './face-panel'
 import { modelSheetPanel } from './model-sheet'
 import { posePanel } from './inbetweens'
 import { dynamicsPanel } from './dynamics'
@@ -77,29 +78,46 @@ const option = (value: string, label = value) => {
 for (const name of easingNames) select('ease').append(option(name))
 let secondary: SecondaryPlan | undefined
 let swim: SwimPlan | undefined
-let modelDuration: number | undefined
+let actorDuration: number | undefined
+// Character panels share the player. A new preview invalidates the other
+// panel's Apply button, even when it shows the same moment of the take.
+function actorPreview(origin: 'model' | 'face', motion?: StudioProject['motion'], seconds?: number) {
+  if (origin === 'model') face.refresh()
+  else modelSheet.refresh()
+  stop()
+  input('rest-mode').checked = false
+  player?.preview?.(motion)
+  actorDuration = motion?.previewDuration
+  input('scrub').max = String(actorDuration ?? project!.motion.previewDuration)
+  player?.seek(seconds ?? Math.min(time, project!.motion.previewDuration))
+}
 const modelSheet = modelSheetPanel({
   project: () => project,
   time: () => time,
-  preview: (motion, seconds) => {
-    stop()
-    input('rest-mode').checked = false
-    player?.preview?.(motion)
-    modelDuration = motion?.previewDuration
-    input('scrub').max = String(modelDuration ?? project!.motion.previewDuration)
-    player?.seek(seconds ?? Math.min(time, project!.motion.previewDuration))
-  },
+  preview: (motion, seconds) => actorPreview('model', motion, seconds),
   save: (name, value) => download(name, value),
   apply: next => edit(() => {
     project = next
     modelSheet.set({ ...modelSheet.state, applied: true })
+    face.set()
+  }),
+})
+const face = facePanel({
+  project: () => project,
+  time: () => time,
+  preview: (motion, seconds) => actorPreview('face', motion, seconds),
+  save: (name, value) => download(name, value),
+  apply: next => edit(() => {
+    project = next
+    face.set({ ...face.state, applied: true })
   }),
 })
 function previewMotion(motion?: StudioProject['motion']) {
-  if (modelDuration !== undefined) {
-    modelDuration = undefined
+  if (actorDuration !== undefined) {
+    actorDuration = undefined
     input('scrub').max = String(project!.motion.previewDuration)
     modelSheet.refresh()
+    face.refresh()
   }
   player?.preview?.(motion)
 }
@@ -133,7 +151,7 @@ const poses = posePanel({
     poses.set({ ...poses.state, plan })
   }),
 })
-const snapshot = () => JSON.stringify({ project, swim, secondary, dynamics: dynamics.recipe, poses: poses.state, modelSheet: modelSheet.state })
+const snapshot = () => JSON.stringify({ project, swim, secondary, dynamics: dynamics.recipe, poses: poses.state, modelSheet: modelSheet.state, face: face.state })
 function restoreEdit(state: string) {
   const saved = JSON.parse(state)
   project = saved.project
@@ -142,6 +160,7 @@ function restoreEdit(state: string) {
   dynamics.set(saved.dynamics, true)
   poses.set(saved.poses)
   modelSheet.set(saved.modelSheet)
+  face.set(saved.face)
 }
 function validate() {
   if (!project) return
@@ -197,7 +216,7 @@ function updateTime(t: number) {
     status(player.diagnostics.map((d) => d.message).join(' · '))
   input('scrub').value = String(t)
   $('time').textContent = `${t.toFixed(2)}s`
-  if (playing && project && t >= (modelDuration ?? project.motion.previewDuration)) {
+  if (playing && project && t >= (actorDuration ?? project.motion.previewDuration)) {
     player?.seek(0)
   }
   drawOverlay()
@@ -238,7 +257,7 @@ async function rebuild() {
   const unlock = lock()
   try {
     if (!project) return
-    modelDuration = undefined
+    actorDuration = undefined
     const token = ++generation
     stop()
     player?.destroy()
@@ -280,6 +299,7 @@ async function rebuild() {
     unlock()
     reach.refresh()
     modelSheet.refresh()
+    face.refresh()
   }
 }
 const handleFields = ['curve-x1', 'curve-y1', 'curve-x2', 'curve-y2']
@@ -346,7 +366,7 @@ listen('curve-update', 'click', () =>
 function refresh() {
   if (!project) return
   input('duration').value = String(project.motion.previewDuration)
-  input('scrub').max = String(modelDuration ?? project.motion.previewDuration)
+  input('scrub').max = String(actorDuration ?? project.motion.previewDuration)
   const rig = project.asset.kind === 'svg' ? project.asset.pathRig : undefined
   refreshSecondary()
   dynamics.refresh()
@@ -917,6 +937,7 @@ async function openFile(file: File) {
       if (!project) throw new Error('Open artwork before motion.json')
       await edit(() => {
         project!.motion = parseMotion(json)
+        face.set()
       })
       return
     }
@@ -948,6 +969,7 @@ async function openFile(file: File) {
   dynamics.set(undefined, true)
   poses.set()
   modelSheet.set()
+  face.set()
   swim = undefined
   project = next
   selected = ''
@@ -1400,6 +1422,7 @@ Object.assign(window, {
       dynamics.set(undefined, true)
       poses.set()
       modelSheet.set()
+      face.set()
       swim = undefined
       time = 0
       await rebuild()

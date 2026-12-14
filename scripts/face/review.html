@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Orbital Post · Blind review</title>
+<style>
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+:root {
+  --ink:#231d3a;--butter:#ffdb79;--cream:#fff5dd;--mint:#85ead1;--pine:#087265;
+  --type:ui-monospace,"SF Mono",Consolas,monospace;
+  font:16px/1.42 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);background:var(--ink)
+}
+body {
+  margin:0;min-height:100svh;display:grid;place-items:center;padding:26px clamp(12px,4vw,60px);
+  background:radial-gradient(circle,#fff4d819 .9px,transparent 1.1px) center / 28px 28px
+}
+main {width:min(100%,1000px);min-width:0}
+header,footer,.row,.brand,.player,.primary,button {display:flex;align-items:center}
+header,footer,.row {justify-content:space-between}
+header {margin-bottom:22px;color:var(--cream)}
+.brand {gap:12px;font-size:clamp(23px,3.1vw,34px);font-weight:900;font-style:italic;letter-spacing:-.032em}
+.brand svg {width:1.9em;color:var(--butter)}
+small,#time,#mode {font:700 12px/1.4 var(--type);letter-spacing:.1em;text-transform:uppercase}
+#mode {color:var(--mint);text-align:right}
+.stripes {height:5px;margin-top:7px;background:repeating-linear-gradient(120deg,var(--butter) 0 11px,transparent 11px 16px,var(--mint) 16px 27px,transparent 27px 32px)}
+.paper {
+  border-radius:22px;display:grid;grid-template-columns:51% minmax(0,1fr);
+  padding:12px;overflow:hidden;background:var(--cream);box-shadow:0 24px 55px #120c284d
+}
+#screen {
+  border-radius:14px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;
+  min-height:clamp(430px,51vw,535px);min-width:0;background:var(--ink);align-self:start;width:100%
+}
+.art {
+  position:relative;overflow:hidden;isolation:isolate;
+  background:radial-gradient(circle at 50% 52%,#eff5ca 0 50%,#e3f5c488 50.3% 51%,transparent 51.4%),linear-gradient(152deg,#53c9bf,#a5e8bf)
+}
+.space,#portrait,#portrait svg {position:absolute;inset:0;width:100%;height:100%}
+#portrait svg {overflow:visible}
+#status:empty {display:none}
+#status {
+  position:absolute;bottom:12px;left:12px;background:var(--ink);color:var(--cream);
+  padding:6px 10px;font-size:11px;letter-spacing:.05em;border-radius:6px
+}
+.player {padding:13px 18px;gap:16px;color:var(--cream)}
+button,input,textarea {font:inherit;color:inherit}
+button {cursor:pointer;border:none;background:none;padding:0;justify-content:center;font-weight:700}
+button:focus-visible,input:focus-visible,textarea:focus {outline:3px solid #09786e;outline-offset:3px}
+.player :focus-visible {outline-color:var(--cream)}
+#play {color:var(--ink);gap:8px;padding:0 12px;background:var(--butter);height:42px;border-radius:8px;min-width:104px;font-size:15px}
+#play:hover {background:#ffe9aa}
+[data-state="Pause"] .triangle,#play:not([data-state="Pause"]) .bars {display:none}
+#time {white-space:nowrap;letter-spacing:0;font-size:12px}
+#seek {margin:0;flex:1;min-width:0;width:0;height:40px;appearance:none;cursor:pointer;background:linear-gradient(to right,var(--mint) var(--progress),#655f77 var(--progress)) left center / 100% 4px no-repeat}
+#seek::-webkit-slider-thumb {appearance:none;width:15px;height:15px;border-radius:50%;background:var(--mint)}
+#seek::-moz-range-thumb {width:15px;height:15px;border:0;border-radius:50%;background:var(--mint)}
+section {padding:clamp(20px,3.8vw,48px);padding-right:clamp(12px,3vw,36px);align-self:center}
+.row {color:var(--pine)}
+#meter {width:96px;height:6px;background:linear-gradient(to right,var(--pine) var(--done),#cfc9b9 var(--done));mask:repeating-linear-gradient(90deg,black 0 28px,transparent 28px 32px)}
+h1,h2 {margin:.38em 0 .24em;letter-spacing:-.034em;font-size:clamp(34px,3.9vw,45px);line-height:1.06;font-weight:800;text-wrap:balance}
+p {margin:0;color:#574e61;text-wrap:pretty}
+label {display:block;font-size:14px;font-weight:700;margin:26px 0 8px}
+textarea {
+  display:block;background:#fffdf6;border:1.5px solid #a89f98;border-radius:9px;
+  width:100%;height:96px;padding:14px;resize:vertical
+}
+textarea::placeholder {color:#756f7b}
+.primary {
+  gap:12px;border-radius:9px;background:var(--ink);color:var(--cream);
+  min-height:50px;margin-top:16px;width:100%
+}
+.primary svg {color:var(--butter);width:21px}
+.primary:hover:not(:disabled) {background:#443765}
+.primary:disabled {background:#dfd9ca;color:#61586b;cursor:default}
+.primary:disabled svg {color:inherit}
+#skip {margin:14px auto -10px;min-height:40px;color:var(--pine);font-size:14px}
+#skip:hover {text-decoration:underline}
+#results {padding-block:26px}
+#heading {font-size:clamp(29px,3vw,38px);outline:0}
+#results>small {color:var(--pine)}
+#line {font-size:21px;font-weight:600;letter-spacing:-.02em;margin:4px 0 14px}
+#list {margin-top:15px}
+#list button {
+  width:100%;gap:12px;justify-content:space-between;text-align:left;
+  padding:12px 14px;background:#fffdf4;border:1.5px solid #d0c8b9;border-radius:9px;margin-top:8px
+}
+#list button:hover {background:#eff4dc}
+#list button[aria-current=true] {background:#cff6dc;border-color:var(--pine)}
+#list small,#list svg {color:var(--pine);flex:none}
+#list button>span {flex:1;min-width:0}
+#list b {display:block;text-transform:capitalize}
+#list span span {display:block;font-size:14px;color:#544f5c;overflow-wrap:anywhere;white-space:pre-wrap;font-weight:450}
+footer {color:#d2ccdf;gap:12px;font-size:13px;margin:18px 5px 0}
+footer small {font-size:11px}
+@media(max-width:800px) {
+  .player {padding:11px;gap:11px}
+  #play {min-width:90px;font-size:14px;gap:6px}
+  #screen {min-height:425px}
+  section {padding:20px}
+  h1 {font-size:31px}
+}
+@media(max-width:690px) {
+  body {padding:12px;align-items:start}
+  main {max-width:490px}
+  header {margin:2px 2px 12px}
+  #mode {font-size:10px}
+  .stripes {height:4px;margin-top:4px}
+  .paper {grid-template-columns:minmax(0,1fr);padding:8px;border-radius:17px}
+  #screen {min-height:0;grid-template-rows:clamp(212px,37svh,385px) auto;border-radius:11px}
+  .player {padding:8px 12px}
+  section,#results {padding:19px 14px 12px}
+  h1 {margin:9px 0 7px}
+  label {margin:14px 0 5px}
+  p {font-size:15px}
+  textarea {height:72px;padding:10px}
+  .primary {min-height:46px;margin-top:12px}
+  #skip {margin-top:5px}
+  footer {margin-top:13px;font-size:12px}
+  footer small {font-size:10px}
+}
+@media(max-width:365px) {
+  #time {font-size:10px}
+  .brand {font-size:20px;gap:6px}
+  h1 {font-size:27px}
+  #mode {font-size:9px}
+  footer small {display:none}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand">
+    <svg aria-hidden="true" viewBox="0 0 78 48" fill="none">
+      <g transform="rotate(-19 38 24)">
+        <circle cx="38" cy="24" r="20" fill="currentColor"/>
+        <ellipse cx="38" cy="24" rx="35" ry="7.5" stroke="#231d3a" stroke-width="6"/>
+        <ellipse cx="38" cy="24" rx="35" ry="7.5" stroke="currentColor" stroke-width="3"/>
+        <path d="M19 24a19 19 0 0 1 38 0" fill="currentColor"/>
+        <path d="M28 16H48V28H28Z" fill="#231d3a"/>
+        <path d="M27 16 38 23 49 16" stroke="currentColor" stroke-width="2"/>
+      </g>
+      <path d="M65 0q0 7 7 7-7 0-7 7 0-7-7-7 7 0 7-7M10 12q0 5 5 5-5 0-5 5 0-5-5-5 5 0 5-5" fill="#85ead1"/>
+    </svg>
+    Orbital Post
+  </div>
+  <div><div id="mode">Blind review</div><div class="stripes"></div></div>
+</header>
+<div class="paper">
+  <div id="screen">
+    <div class="art">
+      <svg class="space" viewBox="0 0 480 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none">
+        <g transform="rotate(-25 240 225)" stroke="#fff7da" stroke-width="1.5">
+          <ellipse cx="240" cy="225" rx="344" ry="135" stroke-dasharray="5 8"/>
+          <ellipse cx="240" cy="225" rx="320" ry="112" opacity=".6"/>
+        </g>
+        <path fill="#fff7da" d="M67 65q1 21 18 22-17 1-18 22-1-21-18-22 17-1 18-22M417 271q1 18 16 19-15 1-16 19-1-18-16-19 15-1 16-19M41 305q0 12 10 12-10 0-10 12 0-12-10-12 10 0 10-12M364 25q0 11 10 11-10 0-10 11 0-11-10-11 10 0 10-11"/>
+        <circle cx="418" cy="104" r="8" fill="#ffdb79"/>
+        <circle cx="70" cy="244" r="5" fill="#ffdb79"/>
+      </svg>
+      <div id="portrait" role="img" aria-label="Silent animated portrait"></div>
+      <small id="status"></small>
+    </div>
+    <div class="player">
+      <button id="play">
+        <svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true">
+          <path class="triangle" d="M1 1 13 8 1 15Z"/><path class="bars" d="M1 1H5V15H1ZM9 1H13V15H9Z"/>
+        </svg>
+        <span id="action">Play</span>
+      </button>
+      <input type="range" id="seek" min="0" value="0" step="1" aria-label="Seek within take">
+      <div id="time"></div>
+    </div>
+  </div>
+  <section id="question">
+    <div class="row"><small id="number" aria-live="polite"></small><div id="meter"></div></div>
+    <h1>What do you see?</h1>
+    <p>Watch the silent clip. What is the character feeling?</p>
+    <label for="note">Your impression</label>
+    <textarea id="note" maxlength="500" placeholder="Use your own words…" autocomplete="off" spellcheck="false"></textarea>
+    <button id="next" class="primary" disabled>
+      <span>Next take</span>
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12H20M13 5 20 12 13 19"/></svg>
+    </button>
+    <button id="skip">Skip to labels</button>
+  </section>
+  <section id="results" hidden>
+    <small>One line · Three readings</small>
+    <h2 id="heading" tabindex="-1"></h2>
+    <p id="line"></p>
+    <p>Compare your notes with the intended feelings. Select a take to replay it.</p>
+    <div id="list"></div>
+    <button id="download" class="primary">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3V15M6 9 12 15 18 9M4 15V20H20V15"/></svg>
+      Download notes (JSON)
+    </button>
+  </section>
+</div>
+<footer><span>Offline · Notes stay in this tab.</span><small>SVG-Agent</small></footer>
+</main>
+<template id="replay">
+  <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/>
+  </svg>
+</template>
+<script id="data" type="application/json">__DATA__</script>
+<script>__SCRIPT__</script>
+</body>
+</html>

@@ -52,6 +52,38 @@
           </div>
           <p id="model-report" role="status"></p>
         </details>
+        <details id="face-panel" hidden>
+          <summary>Facial acting</summary>
+          <p id="face-info">Open a turn project with facial artwork.</p>
+          <div id="face-tools">
+            <button id="face-open">Load face rig</button>
+            <input id="face-rig" type="file" aria-label="Face rig JSON" accept=".json" hidden />
+            <button id="face-load" hidden>Load facial take</button>
+            <input id="face-take" type="file" aria-label="Facial take JSON" accept=".json" hidden />
+            <div id="face-editor" hidden>
+              <label>Key<select id="face-key"></select></label>
+              <label>Expression<select id="face-expression"></select></label>
+              <label>Strength<input id="face-strength" type="number" min="0" max="2" step=".05" /></label>
+              <details>
+                <summary>Fine controls</summary>
+                <p>Leave a field blank to use the expression. Left and right belong to the character.</p>
+                <div id="face-controls"></div>
+              </details>
+              <details>
+                <summary>One-frame mouth</summary>
+                <label>Frame<input id="face-frame" type="number" min="0" step="1" /></label>
+                <button id="face-now">Use playhead</button>
+                <label>Drawing<select id="face-drawing"></select></label>
+                <p id="face-edits"></p>
+              </details>
+              <button id="face-preview">Preview take</button>
+              <button id="face-cancel" hidden>Cancel preview</button>
+              <button id="face-apply" disabled>Apply take</button>
+            </div>
+          </div>
+          <button id="face-save" hidden>Save facial take</button>
+          <p id="face-report" role="status"></p>
+        </details>
         <h2>Parts & bones</h2>
         <div id="tree"></div>
         <hr />

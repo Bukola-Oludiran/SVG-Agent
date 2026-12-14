@@ -128,7 +128,17 @@ function cheek(x: number, y: number, w: number) {
   )
 }
 
-function head(k: number, mirror: number) {
+// The facial rig can replace the face without duplicating Mira's silhouette,
+// hair, costume, or near/far limb assignments. The static sheet needs no rig.
+type FaceArtist = (
+  projection: number,
+  mirror: number,
+  skin: string,
+) => {
+  features: string
+  foreground: string
+}
+function head(k: number, mirror: number, artist?: FaceArtist) {
   const px = [0, -22, -34, -22, 0][k]!
   const curlBase =
     shape(
@@ -207,8 +217,7 @@ function head(k: number, mirror: number) {
     'M-36 141 Q-66 124 -52 90 C-41 69 3 50 45 73 Q67 74 63 98 Q60 105 56 109 L51 96 Q42 98 38 89 Q26 108 10 96 Q-7 114 -22 104 Q-19 123 -36 141',
     'M-31 150 Q-62 115 -35 84 Q2 48 50 77 Q74 84 64 105 Q59 109 55 98 Q42 107 33 92 Q28 112 12 106 Q21 122 5 137Q-1 147 -31 150',
   ][k]!
-  return (
-    base +
+  const skin =
     shape(skull, face) +
     at(
       k === 0 ? -49 : k === 1 ? -36 : -14,
@@ -222,8 +231,11 @@ function head(k: number, mirror: number) {
         )
       : k === 1
         ? path('M-36 141 Q-2 178 31 177Q7 188 -27 162Z', shadow)
-        : path('M-14 141 Q11 173 43 178Q23 178 -11 157Z', shadow)) +
-    features +
+        : path('M-14 141 Q11 173 43 178Q23 178 -11 157Z', shadow))
+  const faceArt = artist?.(k, mirror, skin)
+  return (
+    base +
+    (faceArt?.features ?? skin + features) +
     shape(bangs, hair, 3) +
     at(
       [0, 6, 10][k]!,
@@ -233,6 +245,7 @@ function head(k: number, mirror: number) {
         sheen,
       ) + line('M-29 82Q-24 78 -17 79 M3 74Q12 71 17 76', rim, 3),
     ) +
+    (faceArt?.foreground ?? '') +
     (k === 0 ? ear(53, 144, -1, mirror < 0) : '') +
     ear([-53, -40, -10][k]!, 143, 1, mirror > 0)
   )
@@ -501,7 +514,7 @@ function legArt(dx: number, lean: number, k: number, near: boolean) {
   return { thigh, calf }
 }
 
-export function drawView(name: string): View {
+export function drawView(name: string, artist?: FaceArtist): View {
   const index = [
     'front',
     'front-right',
@@ -539,7 +552,12 @@ export function drawView(name: string): View {
       `<g id="${target}" data-motion-units="document">${art}</g>`
   }
   const body = joint('body', undefined, 0, 307)
-  const skull = joint('head', 'body', [0, 3, 7, 3, 0][k]!, 174)(head(k, mirror))
+  const skull = joint(
+    'head',
+    'body',
+    [0, 3, 7, 3, 0][k]!,
+    174,
+  )(head(k, mirror, artist))
   sockets.push({
     name: 'crown',
     joint: 'head',

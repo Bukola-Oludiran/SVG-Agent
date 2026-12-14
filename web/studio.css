@@ -395,3 +395,17 @@ aside:has(#poses[open]:not([hidden])) #tree { max-height: 105px; overflow: auto 
 #model-sheet #model-report[data-error] { color: #ffbf98 }
 #model-report { max-height: 110px; overflow: auto }
 #model-apply:enabled { background: #80e8c6; color: #122527; border-color: #80e8c6; font-weight: 600 }
+
+#face-panel { margin-bottom: 14px }
+#face-panel summary { cursor: pointer; font-weight: 600; color: #80e8c6; margin-bottom: 10px }
+#face-panel button { width: 100% }
+#face-panel p { margin: 6px 0; line-height: 1.45; font-size: 12px; color: #bfcde2; overflow-wrap: anywhere }
+#face-panel p:empty { display: none }
+#face-panel details { margin: 12px 0 }
+#face-panel details summary { margin: 0; font-size: 12px; font-weight: 500 }
+#face-panel select { width: 106px }
+#face-panel input[type=number] { width: 83px; font-variant-numeric: tabular-nums }
+#face-panel #face-report[data-error] { color: #ffbf98 }
+#face-report { max-height: 110px; overflow: auto }
+#face-panel #face-edits { max-height: 62px; overflow: auto }
+#face-apply:enabled { background: #80e8c6; color: #122527; border-color: #80e8c6; font-weight: 600 }

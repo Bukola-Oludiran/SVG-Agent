@@ -37,7 +37,7 @@ async function main() {
         return command(mode,input,output,args);
     }
     if (!mode || !input || !['review','review-undo','sound','align','particles', 'light', 'camera', 'depth', 'preview', 'validate', 'inspect', 'capture', 'render', 'package', 'hyperframes','hold','portable'].includes(mode))
-        throw Error('Usage: film-agent.mts review <film.json> <new-output-dir> <review.json> [--repair <finding-id|first>] | review-undo <repaired.json> <new.json> <undo.json> | sound <film.json> <new-output-dir> <recipe.json> | align <film.json> <new.json> <shot-id> <hold-frame> <action-frame> <cue-id> | particles <film.json> <new-output-dir> <recipe.json> <shot-id> | light <film.json> <new-output-dir> <lighting.json> | camera <film.json> <new-output-dir> <plan.json> | depth <film.json> <new-output-dir> <plan.json> | preview <film.json> <new-output-dir> <requests.json> | hold <film.json> <new.json> <shot-id> <local-frame> <frames> | portable <film.json> <new.json> | validate|inspect <film.json> | capture|render|package <film.json> <new-output-dir> [--frames 0,191,192] | hyperframes <film.json> <new-output-dir> [--start 0]');
+        throw Error('Usage: film-agent.mts review <film.json> <new-output-dir> <review.json> [--repair <finding-id|first>] | review-undo <repaired.json> <new.json> <undo.json> | sound <film.json> <new-output-dir> <recipe.json> | align <film.json> <new.json> <shot-id> <hold-frame> <action-frame> <cue-id> | particles <film.json> <new-output-dir> <recipe.json> <shot-id> | light <film.json> <new-output-dir> <lighting.json> | camera <film.json> <new-output-dir> <plan.json> | depth <film.json> <new-output-dir> <plan.json> | preview <film.json> <new-output-dir> <requests.json> | hold <film.json> <new.json> <shot-id> <local-frame> <frames> | portable <film.json> <new.json> | validate|inspect <film.json> | capture|render|package <film.json> <new-output-dir> [--frames 0,191,192] [--fresh-svg] [--verify-all] | hyperframes <film.json> <new-output-dir> [--start 0]');
     const source = await readFile(resolve(input), 'utf8'), film = parseFilm(JSON.parse(source)), count = totalFrames(film);
     if (mode === 'review' || mode === 'review-undo') {
         if (!args[0] || !output) throw Error('Supply an output and a review plan or undo record');
@@ -204,11 +204,14 @@ async function main() {
         console.log(JSON.stringify({ ok: true, bundle: join(out, 'svg-agent-film.js'), snippet: join(out, 'snippet.html'), clip: { id, start, duration } }));
         return;
     }
+    const freshSvg = args.includes('--fresh-svg');
+    const verifyAll = args.includes('--verify-all');
+    const frameArgs = args.filter(a => a !== '--fresh-svg' && a !== '--verify-all');
     let frames: number[] = [];
     if (mode === 'render')
         frames = Array.from({ length: count }, (_, i) => i);
-    else if (args[0] === '--frames' && args[1])
-        frames = args[1].split(',').map(Number);
+    else if (frameArgs[0] === '--frames' && frameArgs[1])
+        frames = frameArgs[1].split(',').map(Number);
     else {
         let start = 0;
         for (const shot of film.shots) {
@@ -246,6 +249,21 @@ async function main() {
         await page.waitForFunction(() => !!(window as any).filmCapture);
         await page.addStyleTag({ content: `body{margin:0}main{padding:0;margin:0;max-width:none}main>*:not(#stage){display:none!important}#stage{width:${film.width}px;height:${film.height}px;aspect-ratio:auto;border:0;box-shadow:none}` });
         await page.evaluate(f => (window as any).filmCapture.load(f), {...film, audio:undefined});
+        if (freshSvg) manifest.freshSvg = true;
+        if (verifyAll) manifest.verifyAll = true;
+        const snapshot = async () => {
+            // A reused SVG paint record can round edges differently on a reverse
+            // seek. Reattach the same roots in place, preserving pose and order.
+            if (freshSvg) await page.evaluate(() => {
+                for (const svg of document.querySelectorAll('#stage svg')) {
+                    if (svg.parentElement?.closest('svg')) continue;
+                    const parent = svg.parentNode!, sibling = svg.nextSibling;
+                    svg.remove();
+                    parent.insertBefore(svg, sibling);
+                }
+            });
+            return page.locator('#stage').screenshot();
+        };
         advance('capture');
         for (const frame of frames) {
             const begin = performance.now();
@@ -254,7 +272,7 @@ async function main() {
                 await capture.seek(t);
                 return capture.player.particleStats;
             }, frame / film.fps);
-            const bytes = await page.locator('#stage').screenshot();
+            const bytes = await snapshot();
             const name = `frame-${String(frame).padStart(6, '0')}.png`;
             await writeFile(join(out, name), bytes);
             manifest.frames.push({ frame, file: name, sha256: hash(bytes), captureMs: Math.round(performance.now()-begin), shot: evaluateFilm(film, frame).shotId, particles });
@@ -265,13 +283,13 @@ async function main() {
         // Retain the midpoint check and sample up to 12 poses back to front.
         manifest.recheckedFrames = [];
         manifest.deterministic = true;
-        const checks = Math.min(12, frames.length);
+        const checks = verifyAll ? frames.length : Math.min(12, frames.length);
         const indices = Array.from({length:checks}, (_,i) => Math.round(i*(frames.length-1)/Math.max(1,checks-1)));
         if (checks === 12) indices[6] = Math.floor(frames.length/2);
         for (const i of indices.reverse()) {
             const pose = manifest.frames[i];
             await page.evaluate(t => (window as any).filmCapture.seek(t), pose.frame / film.fps);
-            const same = hash(await page.locator('#stage').screenshot()) === pose.sha256;
+            const same = hash(await snapshot()) === pose.sha256;
             manifest.recheckedFrames.push({frame: pose.frame, same});
             if (!same) manifest.deterministic = false;
         }

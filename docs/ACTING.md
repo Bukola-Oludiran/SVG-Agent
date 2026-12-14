@@ -2,7 +2,7 @@
 
 Milestone 37 compiles a versioned acting sheet into editable Motion v1 tracks inside Film v1. The player uses the same film in Studio, offline playback and export. All 12 study clips are silent. A technical pass leaves the creative decision pending until independent viewers describe the actions.
 
-For a full-body character with separate joint pivots for each angle, see [Character model sheets](MODEL-SHEETS.md) and the [Phase 4 roadmap](PHASE-4.md).
+For a full-body character with separate joint pivots for each angle, see [Character model sheets](MODEL-SHEETS.md) and the [Phase 4 roadmap](PHASE-4.md). Use [Facial acting](FACIAL-ACTING.md) to edit expressions across those angles.
 
 ## Try Lantern Vale
 
