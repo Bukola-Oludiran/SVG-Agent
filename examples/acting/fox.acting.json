@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "compiler": 1,
+  "compiler": 2,
   "profile": {
     "version": 1,
     "id": "fox",
@@ -63,6 +63,20 @@
       "lids": [
         "lid0",
         "lid1"
+      ],
+      "eyelids": [
+        {
+          "upper": "upper0",
+          "lower": "lower0",
+          "upperTravel": 47,
+          "lowerTravel": 27
+        },
+        {
+          "upper": "upper1",
+          "lower": "lower1",
+          "upperTravel": 47,
+          "lowerTravel": 27
+        }
       ],
       "brows": [
         "brow0",

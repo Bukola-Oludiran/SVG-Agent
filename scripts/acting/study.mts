@@ -123,7 +123,7 @@ const actions = {
   ],
   wake: [
     beat(0, 'rest', 'neutral', 'low', 'front'),
-    beat(16, 'hesitation', 'sleepy', 'low', 'front', { transition: 16 }),
+    beat(16, 'hesitation', 'tired', 'low', 'front', { transition: 16 }),
     beat(33, 'sleep', 'sleepy', 'low', 'front', { transition: 17 }),
     beat(51, 'sleep', 'sleepy', 'low', 'front', {
       transition: 18,
@@ -251,7 +251,7 @@ for (const kind of designs) {
     })
     const sheet = {
       version: 1,
-      compiler: 1,
+      compiler: 3,
       profile,
       filmId: name,
       beats,
@@ -261,7 +261,18 @@ for (const kind of designs) {
         { id: 'low', x: 0.13, y: -1 },
       ],
       shots: shots.map((s) => s.id),
-      blinks: action === 'wake' ? [80, 101, 134] : [8, 20, 43, 91, 132],
+      blinks:
+        action === 'wake'
+          ? [80, 101, 134]
+          : [
+              8,
+              20,
+              43,
+              action === 'wave'
+                ? { frame: 91, eye: 'right', holdFrames: 4, openFrames: 5 }
+                : 91,
+              132,
+            ],
     }
     const blocked = compilePerformance(base, { ...sheet, blocking: true })
     const take = compilePerformance(base, sheet)

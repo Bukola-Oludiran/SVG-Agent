@@ -51,8 +51,10 @@ it('leads with the eyes, delays the head and shoulders, protects recognition and
   const at = (f: number, t: string, p: string) =>
     motion.sample(f / 24).find((s) => s.target === t && s.property === p)!.value
   expect(at(20, 'pupil0', 'x')).toBeGreaterThan(0)
-  expect(at(20, 'lid0', 'scaleY')).toBe(1)
-  expect(at(8, 'lid0', 'scaleY')).toBeCloseTo(0.06)
+  expect(at(20, 'upper0', 'y')).toBeCloseTo(0)
+  expect(at(8, 'upper0', 'y')).toBe(
+    -sheet().profile.controls.eyelids![0].upperTravel,
+  )
   expect(at(20, 'head', 'rotation')).toBeCloseTo(at(12, 'head', 'rotation'))
   expect(at(24, 'head', 'rotation')).not.toBe(at(20, 'head', 'rotation'))
   expect(at(24, 'shoulders', 'rotation')).not.toBe(

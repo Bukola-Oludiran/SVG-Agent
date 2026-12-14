@@ -1,3 +1,16 @@
+import {
+  drawingKeys,
+  drawingTargets,
+  eyeDrawings,
+  validateEyeDrawings,
+} from './eye-drawings'
+import {
+  blinkEvent,
+  blinkPlan,
+  lidRig,
+  lidOverride,
+  panelKeys,
+} from './eyelids'
 import { z } from 'zod'
 import { compileMotion, sampleKeys } from '../motion/core'
 import type { PropertyTrack, Keyframe } from '../motion/types'
@@ -30,6 +43,8 @@ const controls = z
     pupils: pair(id),
     gazeRadius: pair(distance),
     lids: pair(id),
+    eyelids: pair(lidRig).optional(),
+    eyeDrawings: pair(eyeDrawings).optional(),
     brows: pair(id),
     browLift: distance,
     jaw: id,
@@ -137,6 +152,8 @@ export const expressions = {
   doubt: { brow: -0.32, lid: 0.66, jaw: 0, mouth: 'frown' },
   joy: { brow: 0.58, lid: 0.86, jaw: 0.22, mouth: 'smile' },
   alarm: { brow: 0.83, lid: 1, jaw: 1, mouth: 'open' },
+  tired: { brow: -0.5, lid: 1, jaw: 0.12, mouth: 'rest' },
+  sad: { brow: 0.22, lid: 1, jaw: 0, mouth: 'frown' },
   sleepy: { brow: -0.25, lid: 0.09, jaw: 0.1, mouth: 'rest' },
 } as const
 const pose = z.enum([
@@ -157,6 +174,8 @@ const expression = z.enum([
   'joy',
   'alarm',
   'sleepy',
+  'tired',
+  'sad',
 ])
 export const actingBeat = z
   .object({
@@ -180,6 +199,7 @@ export const actingBeat = z
         left: signed.optional(),
         right: signed.optional(),
         mouth: mouth.optional(),
+        eyes: lidOverride.optional(),
       })
       .strict()
       .optional(),
@@ -187,14 +207,14 @@ export const actingBeat = z
   .strict()
 const receipt = z
   .object({
-    tracks: z.array(id).max(64),
+    tracks: z.array(id).max(224),
     digest: z.string().regex(/^[\da-f]{64}$/),
   })
   .strict()
 export const actingSheet = z
   .object({
     version: z.literal(1),
-    compiler: z.literal(1),
+    compiler: z.union([z.literal(1), z.literal(2), z.literal(3)]),
     filmId: id,
     profile: performanceProfile,
     shots: z.array(id).min(1).max(256),
@@ -203,7 +223,10 @@ export const actingSheet = z
       .min(1)
       .max(128),
     beats: z.array(actingBeat).min(2).max(256),
-    blinks: z.array(frame).max(256).default([]),
+    blinks: z
+      .array(z.union([frame, blinkEvent]))
+      .max(256)
+      .default([]),
     protect: frame.max(48).default(4),
     blocking: z.boolean().default(false),
     bake: receipt.optional(),
@@ -242,8 +265,9 @@ function validateArt(source: string, sheet: ActingSheet) {
     c.head.target,
     c.face,
     c.jaw,
-    ...c.pupils,
+    ...(c.eyeDrawings?.flatMap(drawingTargets) ?? c.pupils),
     ...c.lids,
+    ...(c.eyelids?.flatMap((e) => [e.upper, e.lower]) ?? []),
     ...c.brows,
     ...c.views.map((v) => v.target),
     ...c.mouths.map((v) => v.target),
@@ -269,7 +293,37 @@ function validateArt(source: string, sheet: ActingSheet) {
   inside(c.face, c.head.target)
   for (const part of c.views) inside(part.target, c.head.target)
   for (const part of [...c.brows, ...c.lids, c.jaw]) inside(part, c.face)
-  for (const i of [0, 1] as const) inside(c.pupils[i], c.lids[i])
+  for (const i of [0, 1] as const) {
+    if (c.eyeDrawings) {
+      const rig = c.eyeDrawings[i]
+      if (c.pupils[i] !== rig.poses[0]!.pupil)
+        throw Error('Detached pupil binding for ' + c.lids[i])
+      validateEyeDrawings(byId, c.lids[i], rig)
+    } else inside(c.pupils[i], c.lids[i])
+  }
+  if (c.eyelids)
+    for (const i of [0, 1] as const) {
+      const { upper, lower } = c.eyelids[i]
+      inside(upper, c.lids[i])
+      inside(lower, c.lids[i])
+      const mask = byId.get(upper)!.parentNode as
+        import('@xmldom/xmldom').Element | null
+      const ref = mask
+        ?.getAttribute('clip-path')
+        ?.match(/^url\(#([^)]+)\)$/)?.[1]
+      if (
+        !mask ||
+        mask !== byId.get(lower)!.parentNode ||
+        mask.localName !== 'g' ||
+        !ref ||
+        byId.get(ref)?.localName !== 'clipPath' ||
+        mask.parentNode !== byId.get(c.lids[i]) ||
+        byId.get(c.pupils[i])!.parentNode !== byId.get(c.lids[i])
+      )
+        throw Error(
+          'Use a stationary clip group for both lids beside the pupil',
+        )
+    }
   for (const m of c.mouths) inside(m.target, c.jaw)
   return groups
 }
@@ -323,6 +377,23 @@ export function compilePerformance(
     targets.map((t) => t.id),
     'gaze target',
   )
+  if (sheet.compiler === 3 && !c.eyeDrawings)
+    throw new MissingArt(['eye drawings'])
+  if (
+    (c.eyeDrawings && sheet.compiler !== 3) ||
+    (sheet.compiler === 3 && c.eyelids)
+  )
+    throw Error('Eye drawing stacks require compiler 3 without moving panels')
+  if (sheet.compiler === 2 && !c.eyelids)
+    throw new MissingArt(['upper and lower eyelid controls'])
+  if (
+    sheet.compiler === 1 &&
+    (c.eyelids ||
+      beats.some(
+        (b) => b.override?.eyes || ['sad', 'tired'].includes(b.expression),
+      ))
+  )
+    throw Error('Eyelid controls and extended expressions require compiler 2')
   const groups = validateArt(project.asset.source, sheet)
   if (shots.some((s) => s.visibility.some((v) => groups.includes(v.target))))
     throw Error('Conflicting visibility cue')
@@ -333,24 +404,16 @@ export function compilePerformance(
     if ((i === 0 && (b.frame || end)) || end >= (beats[i + 1]?.frame ?? length))
       throw Error('Invalid timing or overlapping delays at ' + b.id)
   }
-  const suppressed: number[] = []
-  unique(sheet.blinks.map(String), 'blink')
-  const blinks = sheet.blinks
-    .filter((f) => {
-      if (f < 2 || f + 2 >= length) throw Error('Blink outside take')
-      if (
-        !beats.some(
-          (b) => b.recognition && Math.abs(b.frame - f) <= sheet.protect + 2,
-        )
-      )
-        return true
-      suppressed.push(f)
-      return false
-    })
-    .sort((a, b) => a - b)
-  if (blinks.some((f, i) => i > 0 && f - blinks[i - 1]! < 5))
-    throw Error('Overlapping blinks')
+  if (sheet.compiler === 1) unique(sheet.blinks.map(String), 'blink')
+  const { blinks, suppressed, active, events } = blinkPlan(sheet, length)
   const tracks: PropertyTrack[] = []
+  const pupils = c.eyeDrawings
+    ? c.eyeDrawings.flatMap((eye) =>
+        eye.poses.flatMap((p) => (p.pupil ? [p.pupil] : [])),
+      )
+    : c.pupils
+  const gazeControls = new Set(pupils)
+  const eyeChanges: ReturnType<typeof drawingKeys>['changes'][] = []
   type Delay = 'headDelay' | 'shoulderDelay'
   type Joint = z.infer<typeof joint>
   function channel(
@@ -367,7 +430,7 @@ export function compilePerformance(
       const span =
         property === 'visible' || sheet.blocking
           ? 0
-          : Math.min(b.transition, c.pupils.includes(target) ? 3 : 240)
+          : Math.min(b.transition, gazeControls.has(target) ? 3 : 240)
       // The eyes start first. A delayed part never anticipates the previous beat.
       const from = Math.max(
         arrival - span,
@@ -397,6 +460,14 @@ export function compilePerformance(
         })
       keys.splice(0, keys.length, ...baked)
     }
+    emit(target, property, keys, pivot)
+  }
+  function emit(
+    target: string,
+    property: PropertyTrack['property'],
+    keys: Keyframe[],
+    pivot?: Joint,
+  ) {
     const id = 'act.' + tracks.length + '.' + property
     tracks.push({
       id,
@@ -443,11 +514,27 @@ export function compilePerformance(
     (b) => c.views.find((v) => v.name === b.view)!.shift,
     'headDelay',
   )
-  for (const pupil of c.pupils) {
+  for (const pupil of pupils) {
     channel(pupil, 'x', (b) => names.get(b.gaze)!.x * c.gazeRadius[0])
     channel(pupil, 'y', (b) => names.get(b.gaze)!.y * c.gazeRadius[1])
   }
-  for (const lid of c.lids) channel(lid, 'scaleY', (b) => face(b).lid)
+  if (c.eyeDrawings) {
+    for (const side of [0, 1] as const) {
+      const { channels, changes } = drawingKeys(
+        sheet,
+        active,
+        side,
+        length,
+        c.eyeDrawings[side],
+      )
+      for (const { target, keys } of channels) emit(target, 'visible', keys)
+      eyeChanges.push(changes)
+    }
+  } else if (c.eyelids) {
+    for (const i of [0, 1] as const)
+      for (const panel of ['upper', 'lower'] as const)
+        emit(c.eyelids[i][panel], 'y', panelKeys(sheet, active, i, panel))
+  } else for (const lid of c.lids) channel(lid, 'scaleY', (b) => face(b).lid)
   for (const brow of c.brows)
     channel(brow, 'y', (b) => face(b).brow * c.browLift)
   channel(c.jaw, 'y', (b) => -face(b).jaw * c.jawDrop)
@@ -469,8 +556,23 @@ export function compilePerformance(
   )
     throw Error('Generated tracks changed. Resolve the manual edit first.')
   motion.tracks = motion.tracks.filter((t) => !previous.includes(t))
+  const external = compileMotion(motion).tracks
+  if (c.eyelids || c.eyeDrawings) {
+    const panels =
+      c.eyeDrawings?.flatMap(drawingTargets) ??
+      c.eyelids!.flatMap((e) => [e.upper, e.lower])
+    if (
+      [...external, ...motion.presets].some(
+        (t) =>
+          panels.includes(t.target) ||
+          c.lids.includes(t.target) ||
+          c.pupils.includes(t.target),
+      )
+    )
+      throw Error('Conflicting eye motion')
+  }
   if (
-    compileMotion(motion).tracks.some(
+    external.some(
       (t) =>
         groups.includes(t.target) &&
         (t.property === 'opacity' || t.property === 'visible'),
@@ -496,16 +598,20 @@ export function compilePerformance(
   sheet.bake = { tracks: ids, digest: fingerprint(generated) }
   const compiled = compileMotion(baked)
   const at = (f: number) => compiled.sample((first + f) / input.fps)
-  const visibility = [c.mouths, c.views]
+  const visibility = [
+    c.mouths,
+    c.views,
+    ...(c.eyeDrawings?.map((e) => e.poses) ?? []),
+  ]
   for (let f = 0; f < length; f++) {
     const samples = at(f)
+    const visible = new Set(
+      samples
+        .filter((s) => s.property === 'visible' && s.value === 1)
+        .map((s) => s.target),
+    )
     for (const set of visibility) {
-      const active = set.filter((v) =>
-        samples.some(
-          (s) =>
-            s.target === v.target && s.property === 'visible' && s.value === 1,
-        ),
-      )
+      const active = set.filter((v) => visible.has(v.target))
       if (active.length !== 1) throw Error('Invalid replacement at ' + f)
     }
   }
@@ -556,6 +662,8 @@ export function compilePerformance(
     verifiedFrames: length,
     suppressed,
     blinks,
+    blinkEvents: events,
+    ...(eyeChanges.length ? { eyeChanges } : {}),
     cuts,
     channels: generated.map((t) => ({
       id: t.id,

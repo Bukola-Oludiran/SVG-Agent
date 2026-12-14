@@ -43,12 +43,20 @@ button:disabled{opacity:.5;cursor:default}
 #act-strip{display:flex;gap:6px;overflow-x:auto;margin-bottom:16px;padding-bottom:6px}
 #act-strip button{flex:1;padding:8px 12px;text-align:left;line-height:1.5;font-size:14px;white-space:pre}
 #act-strip button[aria-pressed=true],#act-apply{background:#275a4f;color:white}
-#act-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:24px}
+#act-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}
 #act-images{position:relative;background:#241f3e;overflow:hidden;border-radius:8px;aspect-ratio:16/9}
 #act-images>div{position:absolute;inset:0}
 #act-ghost{opacity:.31;pointer-events:none}
 #act-fields{display:grid;grid-template-columns:1fr 1fr;gap:11px;font-size:14px}
 #act-fields select,#act-fields input{display:block;margin-top:4px;padding:7px 8px;border:1px solid #c3b49c;border-radius:6px;font:inherit;color:inherit;background:#fffdf8;width:100%}
+#act-eyes{margin-top:12px;border-top:1px solid #d6c7b1;padding-top:10px;font-size:14px}
+#act-eyes .lids{display:grid;grid-template-columns:1fr 1fr;gap:5px 18px}
+#act-eyes .lids input{display:block;width:100%;margin:4px 0}
+#act-eyes output{float:right;font-variant-numeric:tabular-nums;color:#275a4f}
+#act-timing{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:8px}
+#act-timing input,#act-events select{display:block;font:inherit;border:1px solid #c3b49c;background:#fffdf8;border-radius:6px;padding:6px;color:inherit;width:100%}
+#act-events .controls select{width:auto}
+#act-scrub{flex:1;min-width:60px}
 #acting input{accent-color:#275a4f}
 #act-note{font-size:14px;margin:6px 0;color:#30594c;white-space:pre-wrap}
 @media(max-width:780px){#act-grid{grid-template-columns:1fr}}
@@ -94,7 +102,20 @@ button:disabled{opacity:.5;cursor:default}
 <div id="act-grid">
 <div>
 <div id="act-images"><div id="act-pose"></div><div id="act-ghost" hidden></div></div>
+<div id="act-timeline" class="controls" hidden><label for="act-scrub">Preview frame</label><input id="act-scrub" type="range" min="0" step="1" disabled><output id="act-time" for="act-scrub"></output></div>
+<small id="act-drawings" hidden></small>
 <div class="controls"><label><input type="checkbox" id="act-onion"> Previous pose overlay</label><label><input type="checkbox" id="act-block"> Stepped poses</label></div>
+<div id="act-events" hidden>
+<div class="controls"><label for="act-blink"><strong>Blinks and winks</strong></label><select id="act-blink"></select><button id="act-add">Add</button><button id="act-remove">Remove</button></div>
+<div id="act-timing">
+<label>Eye<select id="act-eye"><option value="both">Both</option><option value="left">Left</option><option value="right">Right</option></select></label>
+<label>Closed at<input id="act-closed" type="number" min="0"></label>
+<label>Close<input id="act-close" type="number" min="1" max="120"></label>
+<label>Hold<input id="act-hold" type="number" min="1" max="120"></label>
+<label>Open<input id="act-reopen" type="number" min="1" max="120"></label>
+</div>
+<div class="controls"><button id="act-see">Preview blink</button><small>Times in frames · Left and right as seen on screen</small></div>
+</div>
 </div>
 <div>
 <div id="act-fields">
@@ -108,6 +129,14 @@ button:disabled{opacity:.5;cursor:default}
 <label>Shoulder delay<input id="act-arms" type="number" min="0" max="48"></label>
 </div>
 <div class="controls"><label><input id="act-protect" type="checkbox"> Suppress blinks around this beat</label></div>
+<div id="act-eyes" hidden>
+<div class="controls"><strong>Eyelid closure</strong><button id="act-lid-reset">Use expression</button></div>
+<div class="lids"><label>Left upper <output id="act-left-upper-out"></output><input type="range" id="act-left-upper" min="0" max="100" step="1"></label>
+<label>Right upper <output id="act-right-upper-out"></output><input type="range" id="act-right-upper" min="0" max="100" step="1"></label>
+<label>Left lower <output id="act-left-lower-out"></output><input type="range" id="act-left-lower" min="0" max="100" step="1"></label>
+<label>Right lower <output id="act-right-lower-out"></output><input type="range" id="act-right-lower" min="0" max="100" step="1"></label>
+</div>
+</div>
 <div class="controls"><button id="act-preview">Preview pose</button><button id="act-apply" disabled>Apply take</button><button id="act-undo" disabled>Undo</button></div>
 </div></div></div>
 <p id="act-note" role="status">Open a matching acting sheet to direct this film.</p>

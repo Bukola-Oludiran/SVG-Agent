@@ -1,3 +1,4 @@
+import { drawEye } from '../../src/characters/draw-eye'
 // Original layered SVG drawings. Profile pivots are in the document viewBox.
 const ink = '#281f3e',
   cream = '#fff0ce',
@@ -205,26 +206,14 @@ export function drawing(kind: (typeof designs)[number]) {
         : '')
     )
   }
+  const sockets = [-1, 1].map((s, i) =>
+    drawEye({ id: 'lid' + i, x: s * gap, y: 0, rx: eye, ry: eye + 3, ink }),
+  )
   const eyes = pair((s, i) => {
     const cx = s * gap
     return (
-      group(
-        'lid' + i,
-        oval(
-          cx,
-          0,
-          eye,
-          eye + 3,
-          '#fffaf1',
-          `stroke="${ink}" stroke-width="3"`,
-        ) +
-          group(
-            'pupil' + i,
-            oval(cx, 0, eye * 0.61, eye * 0.78, ink) +
-              oval(cx - 4, -6, 5, 5, '#fff') +
-              oval(cx + 5, 5, 2.4, 2.4, '#8ce6e8'),
-          ),
-      ) + group('brow' + i, line(`M${cx - 13} ${-eye - 10}q12 -9 26 0`, ink, 5))
+      sockets[i]!.svg +
+      group('brow' + i, line(`M${cx - 13} ${-eye - 10}q12 -9 26 0`, ink, 5))
     )
   })
   const lips = [
@@ -299,9 +288,10 @@ export function drawing(kind: (typeof designs)[number]) {
     hands: [joint('hand0', -armX, armY, 141), joint('hand1', armX, armY, 141)],
     head: joint('head', 0, h * 0.68, 25),
     face: 'features',
-    pupils: ['pupil0', 'pupil1'],
+    pupils: sockets.map((s) => s.pupil),
     gazeRadius: [eye * 0.29, eye * 0.22],
     lids: ['lid0', 'lid1'],
+    eyeDrawings: sockets.map((s) => s.rig),
     brows: ['brow0', 'brow1'],
     browLift: 9,
     jaw: 'jaw',

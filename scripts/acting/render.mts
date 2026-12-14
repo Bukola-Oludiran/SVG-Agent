@@ -14,8 +14,17 @@ if (!dir || !out || !['block', 'final'].includes(mode!))
   )
 mkdirSync(out)
 const read = (p: string) => JSON.parse(readFileSync(join(dir, p), 'utf8'))
-const cases: { name: string; kind: string; action: string }[] =
-  read('cases.json')
+const cases: {
+  name: string
+  kind: string
+  action: string
+  blinkEvents?: {
+    frame: number
+    last: number
+    eye: string
+    suppressed: boolean
+  }[]
+}[] = read('cases.json')
 const bundle = await build({
   entryPoints: ['src/film/player.ts'],
   bundle: true,
@@ -54,7 +63,7 @@ try {
       'base64',
     )
   const report = []
-  for (const { name, kind, action } of cases) {
+  for (const { name, kind, action, blinkEvents } of cases) {
     const film: FilmProject = read(
       name + (mode === 'block' ? '.blocking.json' : '.film.json'),
     )
@@ -70,13 +79,23 @@ try {
     const frames = join(out, code)
     mkdirSync(frames)
     const hashes: string[] = []
+    const drawings = film.projects.scene!.motion.tracks.some((t) =>
+      t.target.startsWith('lid0-pose-'),
+    )
+    const lids =
+      drawings ||
+      film.projects.scene!.motion.tracks.some((t) => t.target === 'upper0')
+    const closed = action === 'wake' ? 33 : 8
+    const open = action === 'wake' ? 80 : 20
+    const occlusionChecks: { frame: number; eye: number; covered: boolean }[] =
+      []
     let maxRadius = 0
     const selection =
       mode === 'block'
         ? [0, 24, 52, 64, 83, 97, 110, 140]
         : Array.from({ length: 144 }, (_, i) => i)
     for (const frame of selection) {
-      const radius = await page.evaluate(async (f) => {
+      const measurements = await page.evaluate(async (f) => {
         await window.take.seek(f / 24)
         if (window.take.diagnostics.length)
           throw Error(JSON.stringify(window.take.diagnostics))
@@ -91,32 +110,110 @@ try {
               .length !== 1
           )
             throw Error('Non-exclusive ' + prefix)
-        return Math.max(
-          ...[0, 1].map((i) => {
-            const eye = svg.querySelector<SVGEllipseElement>(
-              '#lid' + i + ' > ellipse',
-            )!
-            const iris = svg.querySelector<SVGEllipseElement>(
-              '#pupil' + i + ' > ellipse',
-            )!
-            const center = new DOMPoint(
-              iris.cx.baseVal.value,
-              iris.cy.baseVal.value,
+        return [0, 1].map((i) => {
+          const socket = svg.querySelector('#lid' + i)!
+          const stack = Array.from(
+            socket.querySelectorAll('[id^="lid' + i + '-pose-"]'),
+          )
+          const shown = stack.filter(
+            (e) => Number(getComputedStyle(e).opacity) > 0,
+          )
+          if (stack.length && shown.length !== 1)
+            throw Error('Expected one eye drawing at ' + f)
+          const active = shown[0]
+          if (active && !active.querySelector('[id^="lid' + i + '-inside-"]')) {
+            if (
+              active !== stack.at(-1) ||
+              active.querySelector('g,ellipse,circle')
             )
-              .matrixTransform(iris.getScreenCTM()!)
-              .matrixTransform(eye.getScreenCTM()!.inverse())
-            return Math.hypot(
+              throw Error('Invalid closed drawing at ' + f)
+            return { closed: true, radius: 0 }
+          }
+          const eye = (active ?? socket).querySelector<SVGEllipseElement>(
+            active
+              ? '[id^="lid' + i + '-inside-"] > ellipse'
+              : ':scope > ellipse',
+          )!
+          const iris = (active ?? socket).querySelector<SVGEllipseElement>(
+            active
+              ? '[id^="lid' + i + '-pupil-"] > ellipse'
+              : '#pupil' + i + ' > ellipse',
+          )!
+          if (active || svg.querySelector('#upper' + i)) {
+            const face = svg
+              .querySelector<SVGGElement>('#features')!
+              .getScreenCTM()!
+              .inverse()
+            for (const shape of [eye, iris]) {
+              const m = face.multiply(shape.getScreenCTM()!)
+              if (
+                Math.max(
+                  Math.abs(m.a - 1),
+                  Math.abs(m.d - 1),
+                  Math.abs(m.b),
+                  Math.abs(m.c),
+                ) > 1e-5
+              )
+                throw Error('Distorted eye at frame ' + f)
+            }
+          }
+          const center = new DOMPoint(
+            iris.cx.baseVal.value,
+            iris.cy.baseVal.value,
+          )
+            .matrixTransform(iris.getScreenCTM()!)
+            .matrixTransform(eye.getScreenCTM()!.inverse())
+          return {
+            closed: false,
+            radius: Math.hypot(
               (center.x - eye.cx.baseVal.value) / eye.rx.baseVal.value,
               (center.y - eye.cy.baseVal.value) / eye.ry.baseVal.value,
-            )
-          }),
-        )
+            ),
+          }
+        })
       }, frame)
+      const radius = Math.max(...measurements.map((v) => v.radius))
       if (!Number.isFinite(radius) || radius > 0.42)
         throw Error(name + ' detached pupil ' + frame + ' ' + radius)
       maxRadius = Math.max(radius, maxRadius)
       const data = await capture()
       hashes[frame] = hash(data)
+      const held =
+        blinkEvents?.filter(
+          (e) => !e.suppressed && e.frame <= frame && frame <= e.last,
+        ) ?? []
+      if (
+        lids &&
+        ((drawings && held.length > 0) ||
+          measurements.some((m) => m.closed) ||
+          frame === closed ||
+          frame === open ||
+          (action === 'wave' && frame === 91))
+      ) {
+        // Compare the entire eye interior, including the white and all glints.
+        for (const i of [0, 1]) {
+          const hidden = await page.addStyleTag({
+            content:
+              (drawings ? '[id^="lid' + i + '-inside-"]' : '#pupil' + i) +
+              '{opacity:0!important}',
+          })
+          const covered = hash(await capture()) === hashes[frame]
+          await hidden.evaluate((el) => (el as HTMLStyleElement).remove())
+          const expected = held.length
+            ? held.some(
+                (e) => e.eye === 'both' || e.eye === (i ? 'right' : 'left'),
+              )
+            : frame === closed ||
+              (action === 'wave' && frame === 91
+                ? i === 1
+                : drawings && frame !== open && measurements[i]!.closed)
+          if (covered !== expected)
+            throw Error(
+              'Unexpected eye coverage ' + name + ' ' + frame + ' ' + i,
+            )
+          occlusionChecks.push({ frame, eye: i, covered })
+        }
+      }
       writeFileSync(join(frames, String(frame).padStart(3, '0') + '.png'), data)
     }
     for (const frame of [140, 64, 0]) {
@@ -157,6 +254,7 @@ try {
       action,
       hashes,
       maxRadius,
+      occlusionChecks,
       video,
       renderer: browser.version(),
       frames: selection.length,
