@@ -17,6 +17,7 @@ const performanceSchema = z.object({
 }).strict();
 const shot = z.object({ particles: particleSchema.optional(), performance: performanceSchema.optional(), id: z.string().min(1), project: z.string().min(1), durationFrames: frame.positive(), motionStartFrame: frame.default(0), camera: z.array(cameraKey).min(1), visibility: z.array(cue).default([]), notes: z.string().default('') }).strict();
 const schema = z.object({ audio: audioSchema.optional(), version: z.literal(1), id: z.string().min(1), title: z.string(), width: z.number().int().positive().max(8192), height: z.number().int().positive().max(8192), fps: z.number().int().positive().max(120), background: z.string().regex(/^#[\da-fA-F]{6}$/), projects: z.record(z.unknown()), shots: z.array(shot).min(1), notes: z.string().default('') }).strict();
+export { shot as filmShotSchema };
 export type FilmShot = z.infer<typeof shot>;
 export type FilmProject = Omit<z.infer<typeof schema>, 'projects'> & {
     projects: Record<string, StudioProject>;

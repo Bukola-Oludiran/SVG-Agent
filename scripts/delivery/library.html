@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>SVG-Agent · Scene library</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e8edf4;background:#111826;font:15px/1.5 system-ui}main{max-width:1260px;margin:auto;padding:30px 4vw}
+header,section,footer{display:flex;align-items:center;gap:16px;flex-wrap:wrap}header,footer{justify-content:space-between;border-bottom:1px solid #303c52;padding-bottom:17px}
+header{letter-spacing:.13em;font-weight:600;font-size:12px}h1{font:normal clamp(29px,3.3vw,46px) Georgia;margin:28px 0 8px}
+p,small,code,summary{color:#a5b6cf}code{letter-spacing:0}section{margin:25px 0 16px;align-items:end}
+label{display:grid;gap:6px;color:#b7c8e0;font-size:13px}button,input,select{font:inherit;color:inherit;background:#1c293f;border:1px solid #495d79;padding:10px 12px;border-radius:7px;cursor:pointer}
+input[type=color]{width:76px;height:42px;padding:2px}#save{background:#83e2cc;color:#062d30;font-weight:600;margin-left:auto}button:disabled{opacity:.4;cursor:default}
+#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:15px;margin:22px 0}
+article{overflow:hidden;background:#1b2639;border-radius:9px;border:1px solid #34445e}article.yes{border-color:#78dcc8}img{display:block;width:100%}
+article div{padding:10px 14px}.yes b,#impact{color:#83e2cc}b{font-size:12px;float:right;color:#aebdd4}small{display:block;font:12px/1.7 ui-monospace,monospace}
+footer{border-top:1px solid #34445e;border-bottom:0;padding:17px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere}summary{cursor:pointer}
+</style>
+<main>
+<header>SVG-AGENT &nbsp; / &nbsp; SCENE LIBRARY <code id="version"></code></header>
+<h1></h1><p id="intro"></p>
+<section>
+<label>Scope<select id="scope"><option value="shared">Shared scene</option><option value="local">Single shot</option></select></label>
+<label>Location or shot<select id="item"></select></label>
+<label id="except">Keep current revision<select id="omit"></select></label>
+<label>Paint slot<select id="slot"></select></label>
+<label>New fill<input id="fill" type="color" value="#32a591"></label>
+<button id="save">Save edit request</button>
+</section>
+<div id="impact" role="status"></div><div id="grid"></div>
+<footer><span>Source artwork preview · Select a card to toggle the original.</span>
+<small>Changes stay local until you build a new revision.</small></footer>
+<details><summary>Asset pins, dependencies and stem licenses</summary><pre></pre></details>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const q=s=>document.querySelector(s)
+const {title,revision,library,scenes,art,stems,chunks}=JSON.parse(q('#data').textContent)
+q('h1').textContent=title
+q('#version').textContent='REV  '+revision.slice(0,12)
+q('#intro').textContent=[scenes.length+' scenes',library.length+' shots',chunks.length+' chunks',stems.length+' audio stems'].join('    ·    ')
+q('pre').textContent=JSON.stringify({revision,scenes,library,chunks,stems},null,2)
+const scope=q('#scope'),item=q('#item'),omit=q('#omit'),slot=q('#slot'),fill=q('#fill')
+const options=(select,list)=>select.replaceChildren(...list.map(([v,l])=>new Option(l,v)))
+options(omit,[['','No exclusions'],...Array.from(new Set(library.map(s=>s.reel)),id=>[id,id])])
+const data=svg=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
+const change=(source,target,color)=>{
+ const dom=new DOMParser().parseFromString(source,'image/svg+xml')
+ const el=dom.getElementById(target)
+ if(!el||!color)return source
+ el.setAttribute('fill',color)
+ return new XMLSerializer().serializeToString(dom)
+}
+let request
+function preview(){
+ const shared=scope.value==='shared',target=slot.value
+ const exclude=omit.value?[omit.value]:[]
+ request={revision,scope:scope.value,target,fill:fill.value,...(shared?{scene:item.value,exclude}:{shot:item.value})}
+ const affected=[]
+ q('#grid').replaceChildren()
+ for(const s of library){
+ const asset=art[s.pin.hash]
+ let original=asset.source
+ for(const p of s.overrides)original=change(original,p.target,p.fill)
+ let reason=shared?(s.scene!==item.value?'Other scene':s.pinned?'Pinned':exclude.includes(s.reel)?'Excluded':s.overrides.some(o=>o.target===target)?'Local override':''):(s.shot!==item.value?'Unchanged':'')
+ if(!target)reason='No paint slot'
+ const next=reason?original:change(original,target,fill.value)
+ if(!reason&&next===original)reason='Same fill'
+ if(!reason)affected.push(s.shot)
+ const card=document.createElement('article')
+ if(!reason)card.className='yes'
+ const img=new Image()
+ img.alt=s.shot+' in '+s.scene;img.src=data(next)
+ card.tabIndex=0;card.role='button'
+ let show=false
+ card.onclick=()=>{show=!show;img.src=data(show?original:next)}
+ card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card.click()}}
+ const info=document.createElement('div'),state=document.createElement('b'),pin=document.createElement('small')
+ state.textContent=reason||'Will change'
+ pin.textContent=s.scene+'  v'+s.pin.version+'  /  '+s.pin.hash.slice(0,8)
+ info.append(state,s.reel+' · '+s.shot,pin);card.append(img,info);q('#grid').append(card)
+ }
+ const count=chunks.filter(c=>c.shots.some(id=>affected.includes(id))).length
+ q('#impact').textContent=[affected.length+' affected shot'+(affected.length===1?'':'s'),count+' chunk'+(count===1?'':'s')+' to rebuild',(chunks.length-count)+' independent chunk'+(chunks.length-count===1?'':'s')].join('   /   ')
+ q('#save').disabled=!affected.length
+}
+function slots(){
+ const hash=scope.value==='shared'?scenes.find(s=>s.id===item.value).pin.hash:library.find(s=>s.shot===item.value).pin.hash
+ options(slot,art[hash].palette.map(p=>[p.target,p.slot]));preview()
+}
+function choose(){
+ const shared=scope.value==='shared'
+ q('#except').style.display=shared?'grid':'none'
+ options(item,shared?scenes.map(s=>[s.id,s.id]):library.map(s=>[s.shot,s.shot+' · '+s.scene]))
+ slots()
+}
+scope.onchange=choose;item.onchange=slots;slot.onchange=omit.onchange=fill.oninput=preview;choose()
+q('#save').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(request,null,2)],{type:'application/json'}))
+ a.download='edit.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+</script></html>

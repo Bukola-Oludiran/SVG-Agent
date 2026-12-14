@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src 'self' file:">
+<title>SVG-Agent · Offline film</title>
+<style>
+body{margin:0;background:#111826;color:#f8eee3;font:16px system-ui}main{max-width:1080px;margin:3vh auto;padding:0 4vw}header,footer{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+h1{font:32px Georgia}a,output{color:#9fdcca;font-size:14px}#stage{width:100%;overflow:hidden;position:relative}button{border:0;font:inherit;background:#acebd9;padding:10px 22px;border-radius:6px;cursor:pointer;color:#112534}input{flex:auto;min-width:140px;accent-color:#9fdcca}footer{margin-top:18px}p{color:#91a6be}
+</style>
+<main><header><h1></h1><a href="library.html">Scene library ↗</a></header><div id="stage"></div>
+<footer><button disabled>Play</button><input aria-label="Frame" type="range" min="0" value="0" step="1"><output>Loading</output></footer><p role="status"></p></main>
+<script type="application/json" id="data">__DATA__</script>
+<script>__BUNDLE__</script>
+<script>
+(async()=>{
+ const {film,transitions,length,mix}=JSON.parse(document.querySelector('#data').textContent)
+ const q=s=>document.querySelector(s),stage=q('#stage'),button=q('button'),slider=q('input')
+ q('h1').textContent=film.title
+ stage.style.aspectRatio=film.width+'/'+film.height
+ const player=await delivery.createFilm(stage,film,{transitions,particleQuality:'final',respectReducedMotion:false,observeVisibility:false})
+ if(player.transitionFallback||player.diagnostics.length)throw Error('Cannot reproduce the approved transition program.')
+ slider.max=length-1
+ const sound=mix?new Audio('mix.wav'):null
+ let frame=0,playing=false,ticket=0,origin=0
+ const fail=message=>{stop();button.disabled=true;q('p').textContent=message}
+ if(sound){
+ sound.onerror=()=>fail('Missing or invalid mix.wav. Restore the complete package.')
+ sound.onended=()=>{stop();show(length-1)}
+ }
+ function stop(){
+ playing=false;button.textContent='Play';sound?.pause();cancelAnimationFrame(ticket)
+ }
+ async function show(n){
+ frame=Math.min(length-1,n)
+ slider.value=frame
+ await player.seek(frame/film.fps)
+ q('output').textContent='Frame '+frame+' / '+(length-1)
+ }
+ async function tick(){
+ if(!playing)return
+ const now=sound?sound.currentTime:(performance.now()-origin)/1000
+ const next=Math.floor(now*film.fps)
+ if(next!==frame)await show(next)
+ if(next>=length)stop()
+ else if(playing)ticket=requestAnimationFrame(tick)
+ }
+ button.onclick=async()=>{
+ if(playing){stop();return}
+ if(frame===length-1)await show(0)
+ playing=true;button.textContent='Pause'
+ if(sound){
+ sound.currentTime=frame/film.fps
+ try{await sound.play()}catch{fail('Could not play mix.wav. Check the package.');return}
+ }
+ origin=performance.now()-frame*1000/film.fps;tick()
+ }
+ slider.oninput=()=>{stop();show(Number(slider.value))}
+ document.onvisibilitychange=()=>{if(document.hidden)stop()}
+ await show(0)
+ q('p').textContent=film.shots.length+' shots   ·   '+film.fps+' fps   ·   '+(mix?'Stereo mix':'Silent')
+ button.disabled=false
+})().catch(e=>document.querySelector('p').textContent=e.message)
+</script></html>
