@@ -8,27 +8,42 @@ import { createServer } from 'vite';
 import { chromium } from '@playwright/test';
 import { build } from 'esbuild';
 import {holdAction,continuityReport,portableFilm} from '../src/film/revisions';
+import { particleReport, particleSchema } from '../src/film/particles';
 import { parseFilm, evaluateFilm, totalFrames } from '../src/film/core';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const hash = (s: string | Buffer) => createHash('sha256').update(s).digest('hex');
 async function main() {
     const [mode, input, output, ...args] = process.argv.slice(2);
-    if (!mode || !input || !['light', 'camera', 'depth', 'preview', 'validate', 'inspect', 'capture', 'render', 'package', 'hyperframes','hold','portable'].includes(mode))
-        throw Error('Usage: film-agent.mts light <film.json> <new-output-dir> <lighting.json> | camera <film.json> <new-output-dir> <plan.json> | depth <film.json> <new-output-dir> <plan.json> | preview <film.json> <new-output-dir> <requests.json> | hold <film.json> <new.json> <shot-id> <local-frame> <frames> | portable <film.json> <new.json> | validate|inspect <film.json> | capture|render|package <film.json> <new-output-dir> [--frames 0,191,192] | hyperframes <film.json> <new-output-dir> [--start 0]');
+    if (!mode || !input || !['particles', 'light', 'camera', 'depth', 'preview', 'validate', 'inspect', 'capture', 'render', 'package', 'hyperframes','hold','portable'].includes(mode))
+        throw Error('Usage: film-agent.mts particles <film.json> <new-output-dir> <recipe.json> <shot-id> | light <film.json> <new-output-dir> <lighting.json> | camera <film.json> <new-output-dir> <plan.json> | depth <film.json> <new-output-dir> <plan.json> | preview <film.json> <new-output-dir> <requests.json> | hold <film.json> <new.json> <shot-id> <local-frame> <frames> | portable <film.json> <new.json> | validate|inspect <film.json> | capture|render|package <film.json> <new-output-dir> [--frames 0,191,192] | hyperframes <film.json> <new-output-dir> [--start 0]');
     const source = await readFile(resolve(input), 'utf8'), film = parseFilm(JSON.parse(source)), count = totalFrames(film);
     if (mode === 'hold' || mode === 'portable') {
         if (!output) throw Error('Missing output JSON path');
+        if (mode === 'portable' && film.shots.some(s => s.particles))
+            console.warn('Compatible Film v1 omits decorative particles. Keep the original project.');
         const result=mode==='hold' ? holdAction(film,args[0]??'',Number(args[1]),Number(args[2])) : portableFilm(film);
         await writeFile(resolve(output),JSON.stringify(result,null,2),{flag:'wx'});
         console.log(JSON.stringify({ok:true,output}));
         return;
     }
     if (mode === 'validate' || mode === 'inspect') {
-        console.log(JSON.stringify({ ok: true, id: film.id, totalFrames: count, duration: count / film.fps, ...(mode==='inspect'?{continuity:continuityReport(film)}:{}), shots: film.shots.map((s, i) => ({ id: s.id, start: film.shots.slice(0, i).reduce((n, s) => n + s.durationFrames, 0), frames: s.durationFrames, project: s.project })) }));
+        console.log(JSON.stringify({ ok: true, id: film.id, totalFrames: count, duration: count / film.fps, ...(mode==='inspect'?{continuity:continuityReport(film)}:{}), shots: film.shots.map((s, i) => ({ id: s.id, start: film.shots.slice(0, i).reduce((n, s) => n + s.durationFrames, 0), frames: s.durationFrames, project: s.project, ...(s.particles && {particles:particleReport(s.particles)}) })) }));
         return;
     }
     if (!output)
         throw Error('Missing output directory');
+    if (mode === 'particles') {
+        const shot = film.shots.find(s => s.id === args[1]);
+        if (!args[0] || !shot) throw Error('Supply a particle recipe and an existing shot ID');
+        const recipe = particleSchema.parse(JSON.parse(await readFile(resolve(args[0]), 'utf8')));
+        shot.particles = recipe;
+        const report = { shot: shot.id, preview: particleReport(recipe, 'preview'), final: particleReport(recipe) };
+        await mkdir(resolve(output));
+        for (const [name, data] of Object.entries({'film.project': film, particles: recipe, report}))
+            await writeFile(join(output, name + '.json'), JSON.stringify(data, null, 2), {flag:'wx'});
+        console.log(JSON.stringify(report));
+        return;
+    }
     if (mode === 'light') {
         if (!args[0]) throw Error('Supply a lighting recipe');
         const { lightingPass } = await import('./lighting/pass.mts');
@@ -153,7 +168,7 @@ async function main() {
         // A cropped repaint can change antialiasing after a large seek. Rasterize complete tiles.
         browser = await chromium.launch({ headless: true, args: ['--disable-partial-raster'] });
         manifest.chromium = browser.version();
-        const page = await browser.newPage({ viewport: { width: film.width, height: film.height }, deviceScaleFactor: 1 });
+        const page = await browser.newPage({ viewport: { width: film.width, height: film.height }, deviceScaleFactor: 1, reducedMotion: 'no-preference' });
         const errors: string[] = [];
         page.on('pageerror', e => errors.push(e.message));
         await page.goto(`http://127.0.0.1:${address.port}/film.html`);
@@ -163,11 +178,15 @@ async function main() {
         advance('capture');
         for (const frame of frames) {
             const begin = performance.now();
-            await page.evaluate(t => (window as any).filmCapture.seek(t), frame / film.fps);
+            const particles = await page.evaluate(async t => {
+                const capture = (window as any).filmCapture;
+                await capture.seek(t);
+                return capture.player.particleStats;
+            }, frame / film.fps);
             const bytes = await page.locator('#stage').screenshot();
             const name = `frame-${String(frame).padStart(6, '0')}.png`;
             await writeFile(join(out, name), bytes);
-            manifest.frames.push({ frame, file: name, sha256: hash(bytes), captureMs: Math.round(performance.now()-begin), shot: evaluateFilm(film, frame).shotId });
+            manifest.frames.push({ frame, file: name, sha256: hash(bytes), captureMs: Math.round(performance.now()-begin), shot: evaluateFilm(film, frame).shotId, particles });
             if (mode === 'render' && frame % 96 === 0)
                 process.stderr.write(`Rendered ${frame}/${count}\n`);
         }

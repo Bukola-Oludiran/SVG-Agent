@@ -1,3 +1,4 @@
+import { particleReport } from './particles'
 import { chromium, type Browser, type Page } from '@playwright/test'
 import { build } from 'esbuild'
 import { fileURLToPath } from 'node:url'
@@ -94,7 +95,7 @@ export class FilmPreviewSession {
       disabled: this.disabled,
     }
   }
-  private async page(film: Frame['film']) {
+  private async page(film: Frame['film'], preview = true) {
     const page = await this.browser.newPage({
       viewport: { width: this.width, height: this.height },
       deviceScaleFactor: 1,
@@ -106,7 +107,10 @@ export class FilmPreviewSession {
         '<body style="margin:0"><div id="stage" style="width:100vw;height:100vh"></div></body>',
       )
       await page.addScriptTag({ content: this.bundle })
-      await page.evaluate((f) => window.svgPreview.mount(f), film)
+      await page.evaluate(
+        ({ film, preview }) => window.svgPreview.mount(film, preview),
+        { film, preview },
+      )
       return page
     } catch (e) {
       await page.close()
@@ -131,8 +135,8 @@ export class FilmPreviewSession {
     this.cache.set(key, Buffer.from(bytes))
     this.byteCount += bytes.length
   }
-  private async clean(next: Frame) {
-    const page = await this.page(next.film)
+  private async clean(next: Frame, preview = true) {
+    const page = await this.page(next.film, preview)
     try {
       await page.evaluate(
         (seconds) => window.svgPreview.present({ seconds, ids: null }),
@@ -172,16 +176,22 @@ export class FilmPreviewSession {
           next.key,
         ]),
       )
+      const plan = next.film.shots[next.state.shotIndex]!.particles
+      const quality = mode === 'final' ? 'final' : 'preview'
       const finish = (bytes: Buffer, source: string) => ({
         bytes,
         source,
+        ...(plan && { particles: particleReport(plan, quality) }),
         frame,
         sha256: digest(bytes),
         ms: performance.now() - start,
         ...this.stats,
       })
       if (mode === 'final' || !next.art || this.disabled)
-        return { ...finish(await this.clean(next), 'clean'), bounds: null }
+        return {
+          ...finish(await this.clean(next, mode !== 'final'), 'clean'),
+          bounds: null,
+        }
       const cached = this.cache.get(key)
       let bytes: Buffer
       let bounds: Awaited<ReturnType<typeof PreviewBrowser.present>> = null

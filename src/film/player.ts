@@ -1,3 +1,5 @@
+import { sampleParticles, type ParticleQuality } from './particles';
+import { particleLayer } from './particle-layer';
 import { compileMotion } from '../motion/core';
 import { svgRenderer } from '../motion/svg-player';
 import { sanitizeSvg } from '../motion/svg-import';
@@ -8,13 +10,16 @@ export interface PreviewPose {
     samples: Sample[];
 }
 export interface FilmOptions {
+    particleQuality?: ParticleQuality;
     respectReducedMotion?: boolean;
     observeVisibility?: boolean;
-    onTime?: (seconds: number, shotId: string) => void;
+    onTime?: (seconds: number, shotId: string, particles?: FilmController['particleStats']) => void;
 }
 export interface FilmController {
+    readonly particleStats?: ReturnType<typeof sampleParticles>['report'];
     readonly time: number;
     readonly diagnostics: Diagnostic[];
+    setParticleQuality(quality: ParticleQuality): Promise<void>;
     play(): void;
     pause(): void;
     seek(seconds: number, preview?: PreviewPose): Promise<void>;
@@ -67,6 +72,22 @@ export async function createFilm(container: HTMLElement, input: unknown, options
     const cache = new Map<number, Mounted>();
     const media = matchMedia('(prefers-reduced-motion: reduce)');
     const reduced = () => options.respectReducedMotion !== false && media.matches;
+    let quality = options.particleQuality ?? 'final';
+    let paint: ReturnType<typeof particleLayer> | undefined;
+    let particleStats: FilmController['particleStats'];
+    function atmosphere(state: ReturnType<typeof evaluateFilm>, camera: PreviewPose['camera']) {
+        const plan = film.shots[state.shotIndex]!.particles;
+        if (!plan) {
+            particleStats = undefined;
+            paint?.([]);
+            return;
+        }
+        const result = sampleParticles(plan, film, camera, state.localFrame,
+            reduced() ? 'reduced' : quality);
+        particleStats = result.report;
+        if (result.particles.length) paint ??= particleLayer(composition, film.width, film.height);
+        paint?.(result.particles);
+    }
     const fit = () => { const scale = Math.min(container.clientWidth / film.width, container.clientHeight / film.height); composition.style.transform = `translate(${(container.clientWidth - film.width * scale) / 2}px,${(container.clientHeight - film.height * scale) / 2}px) scale(${scale})`; };
     fit();
     const resize = new ResizeObserver(fit);
@@ -134,6 +155,7 @@ export async function createFilm(container: HTMLElement, input: unknown, options
             if (!diagnostics.some(x => x.code === d.code && x.target === d.target && x.message === d.message))
                 diagnostics.push(d);
         const c = preview?.camera ?? state.camera;
+        atmosphere(state, c);
         m.node.style.transform = `translate(${film.width / 2}px,${film.height / 2}px) scale(${c.scale}) translate(${-c.x}px,${-c.y}px)`;
         // The active shot inherits visibility: an explicit 'visible' would escape a hidden host
         // (a HyperFrames clip outside its time window) and show through.
@@ -141,7 +163,7 @@ export async function createFilm(container: HTMLElement, input: unknown, options
             other.node.style.visibility = other === m ? '' : 'hidden';
         active = state.shotIndex;
         time = t;
-        options.onTime?.(time, state.shotId);
+        options.onTime?.(time, state.shotId, particleStats);
         for (const key of cache.keys())
             if (key !== active && key !== active + 1)
                 remove(key);
@@ -193,8 +215,12 @@ export async function createFilm(container: HTMLElement, input: unknown, options
     function resume() { if (!dead && wanted && visible && !document.hidden && !reduced() && !raf)
         raf = requestAnimationFrame(now => void tick(now)); }
     const visibility = () => { stop(); resume(); };
-    const onReduced = () => { stop(); if (reduced())
-        wanted = false; resume(); };
+    const onReduced = () => {
+        stop();
+        if (reduced()) wanted = false;
+        if (particleStats) void seek(time).catch(report);
+        resume();
+    };
     media.addEventListener('change', onReduced);
     document.addEventListener('visibilitychange', visibility);
     const observer = options.observeVisibility === false ? undefined : new IntersectionObserver(entries => { visible = entries[0]?.isIntersecting ?? true; visibility(); });
@@ -209,6 +235,9 @@ export async function createFilm(container: HTMLElement, input: unknown, options
         destroy();
         throw e;
     }
-    return { get time() { return time; }, get diagnostics() { return diagnostics; }, play() { if (dead || reduced())
+    return { setParticleQuality(next) {
+            quality = next;
+            return seek(time);
+        }, get particleStats() { return particleStats; }, get time() { return time; }, get diagnostics() { return diagnostics; }, play() { if (dead || reduced())
             return; wanted = true; resume(); }, pause() { wanted = false; stop(); }, seek, revert() { wanted = false; stop(); return seek(0); }, destroy };
 }

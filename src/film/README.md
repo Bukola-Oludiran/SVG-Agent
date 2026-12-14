@@ -47,3 +47,7 @@ See [Direct a camera by subject](../../docs/CAMERA.md) to plan a reveal, pin fra
 ## Illustration lighting
 
 See [Relight an SVG film](../../docs/LIGHTING.md) to change materials and time of day, protect selected paints and verify export compatibility.
+
+## Particles and atmosphere
+
+See [Add particles to an SVG film](../../docs/PARTICLES.md) for seeded sparks, mist and petals, preview settings and frame budgets.

@@ -10,6 +10,12 @@ let player: FilmController | undefined, project: FilmProject | undefined, playin
 const showError = (error: unknown) => { el('status').textContent = String(error); };
 function download(name: string, data: unknown) { const url = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' })), a = document.createElement('a'); a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
 function pause() { player?.pause(); playing = false; el('play').textContent = 'Play'; }
+const quality = el('particle-quality') as HTMLSelectElement;
+quality.onchange = () => {
+    const value = quality.value;
+    if (value === 'final' || value === 'preview' || value === 'reduced')
+        void player?.setParticleQuality(value).catch(showError);
+};
 const history:FilmProject[]=[];
 const shotSelect=el('timing-shot') as HTMLSelectElement;
 const startInput=el('timing-start') as HTMLInputElement;
@@ -55,13 +61,25 @@ async function load(input: unknown,selected?:string,projecting=false) {
     slider.max = String(totalFrames(project) / project.fps);
     slider.step = String(1 / project.fps);
     stage.style.aspectRatio = `${project.width}/${project.height}`;
-    const created = await createFilm(stage, project, { onTime(t, shot) { slider.value = String(t); const state = evaluateFilm(project!, t * project!.fps + 1e-7); el('clock').textContent = `${t.toFixed(2)} s · ${shot} +${(state.localFrame / project!.fps).toFixed(2)} s`; if (t >= Number(slider.max))
+    quality.value = 'final';
+    const created = await createFilm(stage, project, { onTime(t, shot, stats) {
+        const badge = el('particles');
+        el('atmosphere').hidden = !stats;
+        quality.disabled = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        badge.textContent = stats ? [stats.visible + ' visible', stats.limit + '/' + stats.requested + ' particle slots', ...stats.reasons.map(reason => ({
+            'active-cap': 'budget reached', 'preview-density': 'preview density',
+            'reduced-motion': quality.disabled ? 'reduced motion' : 'turned off',
+        }[reason] ?? reason))].join(' · ') : '';
+        slider.value = String(t); const state = evaluateFilm(project!, t * project!.fps + 1e-7); el('clock').textContent = `${t.toFixed(2)} s · ${shot} +${(state.localFrame / project!.fps).toFixed(2)} s`; if (t >= Number(slider.max))
             pause(); } });
     if (ticket !== loadSerial) {
         created.destroy();
         return;
     }
     player = created;
+    const hasParticles = project.shots.some(s => s.particles);
+    el('portable').textContent = hasParticles ? 'Download compatible film without particles' : 'Download compatible film';
+    el('shot').textContent = hasParticles ? 'Download current shot without particles' : 'Download current shot';
     showCuts(project,selected);
     const markers = el('markers');
     markers.replaceChildren();

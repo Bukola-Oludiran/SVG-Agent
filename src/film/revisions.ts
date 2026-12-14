@@ -39,6 +39,7 @@ export function portableFilm(input: FilmProject) {
       shot.project = key
     }
     delete shot.performance
+    delete shot.particles
   }
   return parseFilm(film)
 }

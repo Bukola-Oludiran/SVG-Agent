@@ -10,10 +10,11 @@ const current = () =>
     (s) => getComputedStyle(s).visibility === 'visible',
   )
 
-export async function mount(film: FilmProject) {
+export async function mount(film: FilmProject, particlePreview = false) {
   player?.destroy()
   undoPaint = undefined
   player = await createFilm(stage, film, {
+    particleQuality: particlePreview ? 'preview' : 'final',
     observeVisibility: false,
     respectReducedMotion: false,
   })

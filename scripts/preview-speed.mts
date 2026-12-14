@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { particleSchema } from '../src/film/particles'
+import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { FilmPreviewSession } from '../src/film/preview'
 import { type PreviewEdit } from '../src/compile/preview'
@@ -99,6 +100,11 @@ const additionalPaint: {
 for (const name of ['lantern', 'bell', 'grid']) {
   const data = fixture(name)
   const shot = data.shots[0]!
+  // Keep retained and clean renders at identical density for the M22 comparison.
+  if (process.argv[3]) {
+    shot.particles = particleSchema.parse(JSON.parse(readFileSync(process.argv[3], 'utf8')))
+    shot.particles.previewDensity = 1
+  }
   const frame = 66
   const key = shot.camera.findIndex((c) => c.frame === frame)
   const camera = shot.camera[key]!
