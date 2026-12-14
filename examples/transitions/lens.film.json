@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "id": "lens",
+  "title": "Lens study",
+  "width": 320,
+  "height": 180,
+  "fps": 24,
+  "background": "#000000",
+  "projects": {
+    "red": {
+      "version": 1,
+      "source": {
+        "kind": "svg",
+        "text": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect fill=\"#ff0000\" width=\"320\" height=\"180\" fill-opacity=\".5\"/><circle id=\"sun\" r=\"8\" cx=\"30\" cy=\"25\" fill=\"white\"/></svg>"
+      },
+      "asset": {
+        "kind": "svg",
+        "source": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect fill=\"#ff0000\" width=\"320\" height=\"180\" fill-opacity=\".5\"/><circle id=\"sun\" r=\"8\" cx=\"30\" cy=\"25\" fill=\"white\"/></svg>"
+      },
+      "motion": {
+        "version": 1,
+        "seed": 1,
+        "previewDuration": 3,
+        "presets": [],
+        "tracks": [
+          {
+            "id": "rise",
+            "target": "sun",
+            "property": "x",
+            "keys": [
+              {
+                "time": 0,
+                "value": 0
+              },
+              {
+                "time": 3,
+                "value": 225
+              }
+            ]
+          }
+        ],
+        "sequences": []
+      }
+    },
+    "blue": {
+      "version": 1,
+      "source": {
+        "kind": "svg",
+        "text": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect fill=\"#0000ff\" width=\"320\" height=\"180\" fill-opacity=\".5\"/><circle id=\"sun\" r=\"8\" cx=\"30\" cy=\"25\" fill=\"white\"/></svg>"
+      },
+      "asset": {
+        "kind": "svg",
+        "source": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect fill=\"#0000ff\" width=\"320\" height=\"180\" fill-opacity=\".5\"/><circle id=\"sun\" r=\"8\" cx=\"30\" cy=\"25\" fill=\"white\"/></svg>"
+      },
+      "motion": {
+        "version": 1,
+        "seed": 1,
+        "previewDuration": 3,
+        "presets": [],
+        "tracks": [
+          {
+            "id": "rise",
+            "target": "sun",
+            "property": "x",
+            "keys": [
+              {
+                "time": 0,
+                "value": 0
+              },
+              {
+                "time": 3,
+                "value": 225
+              }
+            ]
+          }
+        ],
+        "sequences": []
+      }
+    }
+  },
+  "shots": [
+    {
+      "project": "red",
+      "id": "red",
+      "durationFrames": 48,
+      "motionStartFrame": 0,
+      "camera": [
+        {
+          "frame": 0,
+          "x": 160,
+          "y": 90,
+          "scale": 1
+        }
+      ]
+    },
+    {
+      "project": "blue",
+      "id": "blue",
+      "durationFrames": 48,
+      "motionStartFrame": 6,
+      "camera": [
+        {
+          "frame": 0,
+          "x": 160,
+          "y": 90,
+          "scale": 1
+        }
+      ]
+    }
+  ]
+}

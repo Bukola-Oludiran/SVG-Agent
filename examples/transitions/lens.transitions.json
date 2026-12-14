@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "compiler": "two-shot-1",
+  "film": "lens",
+  "transitions": [
+    {
+      "outgoing": "red",
+      "incoming": "blue",
+      "kind": "mask",
+      "timing": "fixed",
+      "frames": 12,
+      "handles": {
+        "tail": 6,
+        "head": 6
+      },
+      "ease": "linear",
+      "weather": "cut",
+      "ownership": "midpoint",
+      "audio": {
+        "mode": "carry"
+      },
+      "protectedCues": [],
+      "fallback": "reject",
+      "mask": {
+        "from": [
+          -1,
+          0
+        ],
+        "to": [
+          1,
+          0
+        ],
+        "contours": [
+          [
+            [
+              -2,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              -2,
+              1
+            ]
+          ],
+          [
+            [
+              0.4,
+              0.4
+            ],
+            [
+              0.6,
+              0.4
+            ],
+            [
+              0.6,
+              0.6
+            ],
+            [
+              0.4,
+              0.6
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

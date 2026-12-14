@@ -92,11 +92,34 @@ function unique(items: { id: string }[], kind: string) {
 // One integer sample clock for browser playback, mixdown and FFmpeg.
 export const frameSample = (f: number, rate: number, fps: number) =>
   Math.round((f * rate) / fps)
-export function schedule(clock: Clock, audio: FilmAudio) {
+export type MixTiming = {
+  length: number
+  starts: number[]
+  ends: number[]
+  fades: { in: string; out: string; start: number; end: number }[]
+}
+export function schedule(clock: Clock, audio: FilmAudio, timing?: MixTiming) {
   unique(audio.sources, 'source')
   unique(audio.clips, 'clip')
   unique(audio.cues, 'cue')
-  const { length, cues } = resolveCues(clock, audio)
+  const original = resolveCues(clock, audio)
+  const length = timing?.length ?? original.length
+  const cues = !timing
+    ? original.cues
+    : original.cues.map((c) => {
+        const i = clock.shots.findIndex((s) => s.id === c.shot)
+        const delta =
+          i < 0
+            ? 0
+            : timing.starts[i]! -
+              clock.shots
+                .slice(0, i)
+                .reduce((sum, s) => sum + s.durationFrames, 0)
+        const frame = c.frame + delta
+        if (frame < 0 || frame >= length)
+          throw Error('Cue outside edited film: ' + c.id)
+        return { ...c, frame }
+      })
   const sample = (f: number) => frameSample(f, audio.sampleRate, clock.fps)
   const samples = sample(length)
   if (samples > audio.sampleRate * 600)
@@ -112,7 +135,13 @@ export function schedule(clock: Clock, audio: FilmAudio) {
     const startFrame = anchor.frame + c.offsetFrames
     if (startFrame < 0 || startFrame >= length)
       throw Error('Clip outside timeline: ' + c.id)
-    const cut = c.stopAtCut ? cuts.find((f) => f > startFrame)! : length
+    const owner = clock.shots.findIndex((s) => s.id === anchor.shot)
+    const cut = !c.stopAtCut
+      ? length
+      : timing && owner >= 0
+        ? timing.ends[owner]!
+        : (timing?.ends ?? cuts).find((f) => f > startFrame)!
+    if (cut <= startFrame) throw Error('Clip starts after its shot: ' + c.id)
     return {
       ...c,
       hash: source.hash,
@@ -171,8 +200,12 @@ export function pcm16(bytes: Uint8Array, rate: number) {
   throw Error('Missing PCM samples')
 }
 
-export function prepareSound(clock: Clock, audio: FilmAudio) {
-  const plan = schedule(clock, audio)
+export function prepareSound(
+  clock: Clock,
+  audio: FilmAudio,
+  timing?: MixTiming,
+) {
+  const plan = schedule(clock, audio, timing)
   const files = new Map<string, ReturnType<typeof pcm16>>()
   let total = 0
   for (const asset of audio.media) {
@@ -208,21 +241,30 @@ export function prepareSound(clock: Clock, audio: FilmAudio) {
   return { ...plan, voices }
 }
 
-export function mixSound(clock: Clock, audio: FilmAudio) {
-  const { samples, voices, cues } = prepareSound(clock, audio)
+export function mixSound(clock: Clock, audio: FilmAudio, timing?: MixTiming) {
+  const { samples, voices, cues } = prepareSound(clock, audio, timing)
   const left = new Float32Array(samples),
     right = new Float32Array(samples)
   for (const c of voices) {
     if (c.mute || !c.gain) continue
     const l = (c.gain * Math.min(1, 1 - c.pan)) / 32768,
       r = (c.gain * Math.min(1, 1 + c.pan)) / 32768
+    const fades = timing?.fades.filter((f) => f.in === c.id || f.out === c.id)
     for (let i = 0; i < c.count; i++) {
-      const a = Math.min(
+      let a = Math.min(
         1,
         c.attack ? i / c.attack : 1,
         c.release ? (c.count - i - 1) / c.release : 1,
       )
       const p = c.start + i
+      if (fades)
+        for (const fade of fades) {
+          const t = Math.min(
+            1,
+            Math.max(0, (p - fade.start) / (fade.end - fade.start - 1)),
+          )
+          a *= c.id === fade.in ? t : 1 - t
+        }
       left[p] = left[p]! + c.input.read(c.trim + i, 0) * l * a
       right[p] = right[p]! + c.input.read(c.trim + i, 1) * r * a
     }

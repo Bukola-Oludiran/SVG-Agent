@@ -1,9 +1,13 @@
-import { mixSound, type FilmAudio } from './audio'
+import { mixSound, type FilmAudio, type MixTiming } from './audio'
 import type { FilmProject } from './core'
 
 // Only an explicit user gesture can unlock sound. All other consumers,
 // including the frame grabber and HyperFrames, can seek without audio devices.
-export function audioPlayer(film: FilmProject, audio: FilmAudio) {
+export function audioPlayer(
+  film: FilmProject,
+  audio: FilmAudio,
+  timing?: MixTiming,
+) {
   let context: AudioContext | undefined, buffer: AudioBuffer | undefined
   let source: AudioBufferSourceNode | undefined
   let offset = 0,
@@ -25,7 +29,7 @@ export function audioPlayer(film: FilmProject, audio: FilmAudio) {
     await ctx.resume()
     if (current !== request) return
     if (!buffer) {
-      const { left, right } = mixSound(film, audio)
+      const { left, right } = mixSound(film, audio, timing)
       buffer = ctx.createBuffer(2, left.length, audio.sampleRate)
       buffer.getChannelData(0).set(left)
       buffer.getChannelData(1).set(right)

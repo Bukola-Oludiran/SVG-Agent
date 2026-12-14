@@ -1,3 +1,4 @@
+import { compileTransitions, evaluateTransition, maskPath } from './transitions/plan';
 import { audioPlayer } from './audio-player';
 import { sampleParticles, type ParticleQuality } from './particles';
 import { particleLayer } from './particle-layer';
@@ -11,12 +12,17 @@ export interface PreviewPose {
     samples: Sample[];
 }
 export interface FilmOptions {
+    transitions?: unknown;
+    transitionMode?: 'effect' | 'cut';
+    maxScenes?: 1 | 2;
     particleQuality?: ParticleQuality;
     respectReducedMotion?: boolean;
     observeVisibility?: boolean;
     onTime?: (seconds: number, shotId: string, particles?: FilmController['particleStats']) => void;
 }
 export interface FilmController {
+    readonly transitionFallback?: boolean;
+    readonly mountedScenes: number;
     readonly particleStats?: ReturnType<typeof sampleParticles>['report'];
     readonly time: number;
     readonly diagnostics: Diagnostic[];
@@ -58,19 +64,27 @@ function scopeDefinitions(svg: SVGSVGElement, prefix: string) {
 }
 export async function createFilm(container: HTMLElement, input: unknown, options: FilmOptions = {}): Promise<FilmController> {
     const scope = 'film-' + ++sequence + '-';
-    const film = parseFilm(input), duration = totalFrames(film) / film.fps;
+    const program = options.transitions === undefined ? undefined : compileTransitions(input, options.transitions);
+    const film = program?.film ?? parseFilm(input), duration = (program?.length ?? totalFrames(film)) / film.fps;
+    const unsupported = program?.windows.filter(w => w.frames && (options.maxScenes === 1 ||
+        (w.mask && !CSS.supports('clip-path', 'path(evenodd, "M0 0L1 0L1 1Z")')))) ?? [];
+    const fallback = unsupported.length > 0 && options.transitionMode !== 'cut';
+    if (fallback && program!.windows.some(w => w.frames && w.fallback !== 'reviewed-cut'))
+        throw Error('Effect unsupported. Review a hard cut or request a baked video.');
+    const hard = fallback || options.transitionMode === 'cut';
     const viewport = document.createElement('div'), composition = document.createElement('div');
     viewport.style.cssText = 'position:relative;width:100%;height:100%;overflow:hidden';
     composition.style.cssText = `position:absolute;width:${film.width}px;height:${film.height}px;transform-origin:0 0;background:${film.background}`;
     viewport.append(composition);
     container.append(viewport);
     let dead = false, time = 0, wanted = false, visible = true, raf = 0, previous: number | undefined, serial = 0, queue = Promise.resolve(), active = -1;
-    const sound = film.audio && audioPlayer(film, film.audio);
+    const sound = film.audio && audioPlayer(film, film.audio, program?.timing);
     let rate = 1, seeking = false;
     const diagnostics: Diagnostic[] = [];
     type Mounted = {
         index: number;
         node: HTMLDivElement;
+        plate: HTMLDivElement;
         renderer: PoseRenderer;
         compiled: ReturnType<typeof compileMotion>;
     };
@@ -81,7 +95,7 @@ export async function createFilm(container: HTMLElement, input: unknown, options
     let paint: ReturnType<typeof particleLayer> | undefined;
     let particleStats: FilmController['particleStats'];
     function atmosphere(state: ReturnType<typeof evaluateFilm>, camera: PreviewPose['camera']) {
-        const plan = film.shots[state.shotIndex]!.particles;
+        const plan = program ? program.layers[state.shotIndex] : film.shots[state.shotIndex]!.particles;
         if (!plan) {
             particleStats = undefined;
             paint?.([]);
@@ -92,6 +106,7 @@ export async function createFilm(container: HTMLElement, input: unknown, options
         particleStats = result.report;
         if (result.particles.length) paint ??= particleLayer(composition, film.width, film.height);
         paint?.(result.particles);
+        if (program && paint) composition.querySelector<HTMLCanvasElement>(':scope > canvas')!.style.zIndex = '2';
     }
     const fit = () => { const scale = Math.min(container.clientWidth / film.width, container.clientHeight / film.height); composition.style.transform = `translate(${(container.clientWidth - film.width * scale) / 2}px,${(container.clientHeight - film.height * scale) / 2}px) scale(${scale})`; };
     fit();
@@ -99,7 +114,7 @@ export async function createFilm(container: HTMLElement, input: unknown, options
     resize.observe(container);
     const remove = (index: number) => { const m = cache.get(index); if (m) {
         m.renderer.destroy();
-        m.node.remove();
+        m.plate.remove();
         cache.delete(index);
     } };
     async function mount(index: number): Promise<Mounted> {
@@ -112,7 +127,15 @@ export async function createFilm(container: HTMLElement, input: unknown, options
                 remove(key);
         const node = document.createElement('div');
         node.style.cssText = `position:absolute;width:${film.width}px;height:${film.height}px;visibility:hidden;transform-origin:0 0`;
-        composition.append(node);
+        const plate = program ? document.createElement('div') : node;
+        if (program) {
+            // Each source is flattened onto the opaque film background before
+            // source-over compositing. Camera transforms stay inside the plate.
+            plate.style.cssText = `position:absolute;inset:0;isolation:isolate;overflow:hidden;visibility:hidden;background:${film.background}`;
+            plate.dataset.shot = film.shots[index]!.id;
+            plate.append(node);
+        }
+        composition.append(plate);
         const p = film.projects[film.shots[index]!.project]!;
         let renderer: PoseRenderer;
         try {
@@ -134,23 +157,17 @@ export async function createFilm(container: HTMLElement, input: unknown, options
                 renderer.destroy();
                 throw Error('Film destroyed');
             }
-            const mounted = { index, node, renderer, compiled: compileMotion(shotMotion(p.motion, film.shots[index]!, film.fps)) };
+            const mounted = { index, node, plate, renderer, compiled: compileMotion(shotMotion(p.motion, film.shots[index]!, film.fps)) };
             cache.set(index, mounted);
             return mounted;
         }
         catch (e) {
-            node.remove();
+            plate.remove();
             throw e;
         }
     }
     function report(error: unknown) { diagnostics.push({ code: 'film-render', message: String(error) }); }
-    async function present(seconds: number, ticket: number, preview?: PreviewPose) {
-        if (dead || ticket !== serial)
-            return;
-        const t = Math.max(0, Math.min(duration, seconds)), state = evaluateFilm(film, Math.floor(t * film.fps + 1e-7));
-        const m = await mount(state.shotIndex);
-        if (dead || ticket !== serial)
-            return;
+    function renderBranch(m: Mounted, state: ReturnType<typeof evaluateFilm>, preview?: PreviewPose) {
         const samples = preview ? [...preview.samples] : m.compiled.sample(state.motionTime);
         for (const [target, v] of Object.entries(state.visibility))
             samples.push({ target, property: 'opacity', value: v ? 1 : 0 });
@@ -160,8 +177,48 @@ export async function createFilm(container: HTMLElement, input: unknown, options
             if (!diagnostics.some(x => x.code === d.code && x.target === d.target && x.message === d.message))
                 diagnostics.push(d);
         const c = preview?.camera ?? state.camera;
-        atmosphere(state, c);
+        if (!program) atmosphere(state, c);
         m.node.style.transform = `translate(${film.width / 2}px,${film.height / 2}px) scale(${c.scale}) translate(${-c.x}px,${-c.y}px)`;
+    }
+    async function present(seconds: number, ticket: number, preview?: PreviewPose) {
+        if (dead || ticket !== serial)
+            return;
+        const t = Math.max(0, Math.min(duration, seconds));
+        const frame = Math.floor(t * film.fps + 1e-7);
+        if (program) {
+            if (preview) throw Error('Use a single-shot preview to override a pose');
+            const state = evaluateTransition(program, frame, hard);
+            const { branches, window, mix, weather } = state;
+            for (const key of cache.keys())
+                if (!branches.some(b => b.shotIndex === key)) remove(key);
+            const layers: Mounted[] = [];
+            for (const branch of branches) {
+                const m = await mount(branch.shotIndex);
+                if (dead || ticket !== serial) return;
+                layers.push(m);
+            }
+            for (const [i, m] of layers.entries()) {
+                renderBranch(m, branches[i]!);
+                const reveal = i === 1 && !!window?.mask;
+                m.plate.style.zIndex = String(i);
+                m.plate.style.opacity = String(i && !reveal ? mix : 1);
+                m.plate.style.clipPath = reveal && mix > 0 && mix < 1
+                    ? `path(evenodd, "${maskPath(window!.mask!, mix, film.width, film.height)}")` : 'none';
+                m.plate.style.visibility = i && mix === 0 ? 'hidden' : '';
+                m.node.style.visibility = '';
+            }
+            // One weather pass and one simulation clock, even for a dissolve.
+            atmosphere({ ...branches[0]!, shotIndex: weather.index, localFrame: weather.frame }, weather.camera);
+            active = branches.at(-1)!.shotIndex;
+            time = t;
+            options.onTime?.(time, state.owner, particleStats);
+            return;
+        }
+        const state = evaluateFilm(film, frame);
+        const m = await mount(state.shotIndex);
+        if (dead || ticket !== serial)
+            return;
+        renderBranch(m, state, preview);
         // The active shot inherits visibility: an explicit 'visible' would escape a hidden host
         // (a HyperFrames clip outside its time window) and show through.
         for (const other of cache.values())
@@ -189,7 +246,7 @@ export async function createFilm(container: HTMLElement, input: unknown, options
             if (ticket === serial) { seeking = false; wanted = false; }
         });
         // Queue bounded preloading. Never let its failure hide a successful current frame.
-        void task.then(() => { if (!dead && ticket === serial && active + 1 < film.shots.length) {
+        void task.then(() => { if (!program && !dead && ticket === serial && active + 1 < film.shots.length) {
             queue = queue.catch(() => { }).then(async () => { if (!dead && ticket === serial)
                 await mount(active + 1); }).catch(report);
         } }).catch(() => { });
@@ -215,7 +272,7 @@ export async function createFilm(container: HTMLElement, input: unknown, options
             report(e);
             wanted = false;
         }
-        if (!dead && active + 1 < film.shots.length && !cache.has(active + 1)) {
+        if (!program && !dead && active + 1 < film.shots.length && !cache.has(active + 1)) {
             const preload = active + 1;
             queue = queue.catch(() => { }).then(async () => { if (!dead && active + 1 === preload)
                 await mount(preload); }).catch(report);
@@ -251,6 +308,8 @@ export async function createFilm(container: HTMLElement, input: unknown, options
         throw e;
     }
     return {
+        get mountedScenes() { return cache.size; },
+        transitionFallback: fallback,
         async enableAudio(enabled) {
             if (dead) throw Error('Film destroyed');
             if (!sound) return;

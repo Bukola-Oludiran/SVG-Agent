@@ -9,6 +9,7 @@ export default defineConfig({
     'secondary.spec.ts',
     'dynamics.spec.ts',
     'inbetweens.spec.ts',
+    'transitions.spec.ts',
   ],
   fullyParallel: false,
   use: { baseURL: 'http://localhost:5191', headless: true },

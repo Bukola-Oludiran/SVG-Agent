@@ -1,3 +1,4 @@
+import { transitionStudio } from './transitions';
 import { actingControls } from './acting';
 import { continuityControls } from './continuity';
 import { soundControls } from './sound';
@@ -64,21 +65,8 @@ const acting = actingControls(() => project, sequences.current, async (film, fra
     await load(film, undefined, false, false, false, true);
     await player?.seek(frame / film.fps);
 }, download, pause);
-async function load(input: unknown,selected?:string,projecting=false,continuity=false,remixing=false,performing=false) {
-    const next=parseFilm(input);
-    if (!projecting) depth.reset();
-    if(!selected)history.length=0;
-    const ticket = ++loadSerial;
-    pause();
-    player?.destroy();
-    player = undefined;
-    project = next;
-    el('title').textContent = project.title;
-    slider.max = String(totalFrames(project) / project.fps);
-    slider.step = String(1 / project.fps);
-    stage.style.aspectRatio = `${project.width}/${project.height}`;
-    quality.value = 'final';
-    const created = await createFilm(stage, project, { onTime(t, shot, stats) {
+function mountPlayer(project: FilmProject) {
+    return createFilm(stage, project, { onTime(t, shot, stats) {
         const badge = el('particles');
         el('atmosphere').hidden = !stats;
         quality.disabled = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -88,6 +76,53 @@ async function load(input: unknown,selected?:string,projecting=false,continuity=
         }[reason] ?? reason))].join(' · ') : '';
         slider.value = String(t); const state = evaluateFilm(project!, t * project!.fps + 1e-7); el('clock').textContent = `${t.toFixed(2)} s · ${shot} +${(state.localFrame / project!.fps).toFixed(2)} s`; if (t >= Number(slider.max))
             pause(); } });
+}
+let savedPlan: unknown;
+el('transitions').onclick = () => {
+    if (!player || !project) return;
+    if (project.shots.length < 2) return showError('Transitions need two shots');
+    const film = project, time = player.time;
+    pause();
+    player.destroy();
+    player = undefined;
+    const dialog = document.createElement('dialog'), host = document.createElement('div'), close = document.createElement('button');
+    dialog.style.cssText = 'width:96vw;background:#101923;color:white;border:1px solid #405160;border-radius:12px';
+    close.textContent = 'Return to film';
+    close.onclick = () => dialog.close();
+    dialog.append(close, host);
+    document.body.append(dialog);
+    dialog.showModal();
+    const editor = transitionStudio(host,film,savedPlan);
+    dialog.onclose = () => {
+        savedPlan = editor.plan;
+        editor.destroy();
+        dialog.remove();
+        if (project !== film) return;
+        void mountPlayer(film).then(async current => {
+            if (project !== film) return current.destroy();
+            player = current;
+            sound.show(film);
+            await current.setParticleQuality(quality.value as Parameters<FilmController['setParticleQuality']>[0]);
+            await current.seek(time);
+        }).catch(showError);
+    };
+};
+async function load(input: unknown,selected?:string,projecting=false,continuity=false,remixing=false,performing=false) {
+    const next=parseFilm(input);
+    if (!projecting) depth.reset();
+    if(!selected)history.length=0;
+    const ticket = ++loadSerial;
+    pause();
+    player?.destroy();
+    player = undefined;
+    savedPlan = undefined;
+    project = next;
+    el('title').textContent = project.title;
+    slider.max = String(totalFrames(project) / project.fps);
+    slider.step = String(1 / project.fps);
+    stage.style.aspectRatio = `${project.width}/${project.height}`;
+    quality.value = 'final';
+    const created = await mountPlayer(project);
     if (ticket !== loadSerial) {
         created.destroy();
         return;
