@@ -20,6 +20,7 @@ export function continuityControls(
   publish: (film: FilmProject, frame: number) => Promise<void>,
   download: (name: string, value: unknown) => void,
   pause: () => void,
+  verifyCut?: (film: FilmProject) => void,
 ) {
   const get = (name: string) => document.getElementById('seq-' + name)!
   const button = (name: string) => get(name) as HTMLButtonElement
@@ -192,6 +193,7 @@ export function continuityControls(
       if (kind === 'reset' && !input('reason').value.trim())
         throw Error('Enter a reason for this reset.')
       const result = previewSequence(base, intent, edit)
+      if (edit.operation === 'moveCut') verifyCut?.(result.film)
       const frame = result.impact.cuts[cut.selectedIndex]!.frame
       pending = { film: result.film, sequence: result.sequence, frame, base }
       scrub.min = String(Math.max(0, Math.min(frame, c.frame) - 6))
@@ -306,5 +308,5 @@ export function continuityControls(
   button('apply').onclick = () => void apply(false).catch(message)
   button('undo').onclick = () => void apply(true).catch(message)
   scrub.oninput = lock.onchange = () => void compare().catch(message)
-  return { reset, select, open }
+  return { reset, select, open, current: () => sequence }
 }

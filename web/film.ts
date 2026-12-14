@@ -1,3 +1,4 @@
+import { actingControls } from './acting';
 import { continuityControls } from './continuity';
 import { soundControls } from './sound';
 import { depthControls } from './depth';
@@ -58,8 +59,12 @@ const depth = depthControls(() => project, async film => {
 const sequences = continuityControls(() => project, async (film, frame) => {
     await load(film, undefined, false, true);
     await player?.seek(frame / film.fps);
+}, download, pause, (film): void => acting.verifyCut(film));
+const acting = actingControls(() => project, sequences.current, async (film, frame) => {
+    await load(film, undefined, false, false, false, true);
+    await player?.seek(frame / film.fps);
 }, download, pause);
-async function load(input: unknown,selected?:string,projecting=false,continuity=false,remixing=false) {
+async function load(input: unknown,selected?:string,projecting=false,continuity=false,remixing=false,performing=false) {
     const next=parseFilm(input);
     if (!projecting) depth.reset();
     if(!selected)history.length=0;
@@ -89,7 +94,8 @@ async function load(input: unknown,selected?:string,projecting=false,continuity=
     }
     player = created;
     sound.show(project);
-    if (!continuity) sequences.reset(project, !!selected || projecting || remixing);
+    if (!continuity) sequences.reset(project, !!selected || projecting || remixing || performing);
+    if (!performing) acting.reset(continuity || remixing);
     const hasParticles = project.shots.some(s => s.particles);
     const omitted = [hasParticles && 'particles', project.audio && 'audio'].filter(Boolean).join(' or ');
     const suffix = omitted ? ' without ' + omitted : '';
@@ -180,4 +186,6 @@ if (embedded)
         }
         const sequence = document.getElementById('sequence-plan');
         if (sequence) sequences.open(JSON.parse(sequence.textContent!));
+        const beats = document.getElementById('acting-sheet');
+        if (beats) acting.open(JSON.parse(beats.textContent!), true);
     }).catch(showError);

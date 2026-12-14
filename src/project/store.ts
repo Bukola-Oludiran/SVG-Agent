@@ -1,3 +1,4 @@
+import { actingRequest, compilePerformance, MissingArt, poses, expressions } from '../characters/performance'
 import { continuityRequest } from '../film/continuity/schema'
 import { inspectSequence } from '../film/continuity/inspect'
 import { previewSequence } from '../film/continuity/compile'
@@ -269,6 +270,7 @@ export class ProjectStore {
       links: base.links,
       masters: base.masters,
       sequence: base.sequence,
+      acting: base.acting,
       data: parseData(base.data),
       comparison: { ...report, asset: request.asset, undo: head.current },
     })
@@ -380,6 +382,7 @@ export class ProjectStore {
       version: 1,
       parent: h.current,
       sequence: base.sequence,
+      acting: base.acting,
       data: parseData(base.data),
       masters,
       edit,
@@ -427,6 +430,7 @@ export class ProjectStore {
       links,
       comparison,
       sequence: base.sequence,
+      acting: base.acting,
       data: parseData(base.data),
       masters: base.masters,
     })
@@ -449,11 +453,14 @@ export class ProjectStore {
       parent: null,
       engine: 'offline',
       sequence: base.sequence,
+      acting: base.acting,
       data: base.data,
       links: base.links,
       masters: base.masters,
     })
     write(offline.file('project.json'), JSON.stringify(base.data))
+    if (base.acting)
+      write(offline.file('acting.json'), JSON.stringify(base.acting))
     if (base.sequence)
       write(offline.file('sequence.json'), JSON.stringify(base.sequence))
     offline.publish({ version: 1, current, past: [], future: [], requests: [] })
@@ -487,6 +494,8 @@ export class ProjectStore {
     const sequence = request.sequence ?? base.sequence
     if (!sequence) throw Error('Supply a sequence for the first preview')
     const result = previewSequence(base.data, sequence, request.edit)
+    if (base.acting && request.edit.operation === 'moveCut')
+      compilePerformance(result.film, base.acting, result.sequence)
     const revision = this.save({
       version: 1,
       parent: head.current,
@@ -494,6 +503,7 @@ export class ProjectStore {
       masters: base.masters,
       links: base.links,
       sequence: result.sequence,
+      acting: base.acting,
       continuity: request,
       data: result.film,
       comparison: result.impact,
@@ -507,6 +517,50 @@ export class ProjectStore {
     return { revision, undo: parent, current: this.head().current }
   }
 
+  inspectActing(id = this.head().current) {
+    const { data, acting } = this.snapshot(id)
+    if (!('shots' in data)) throw Error('Expected a film')
+    return {
+      revision: id, filmId: data.id, sheet: acting,
+      poses: Object.keys(poses), expressions: Object.keys(expressions),
+      shots: data.shots.map(s => ({ id: s.id, project: s.project, durationFrames: s.durationFrames })),
+    }
+  }
+
+  stageActing(input: unknown) {
+    const request = actingRequest.parse(input)
+    const head = this.head()
+    const prior = head.requests.find(r => r.id === request.requestId)
+    if (prior) {
+      if (prior.key !== digest(JSON.stringify(request))) throw Error('Request ID already committed')
+      const saved = this.snapshot(prior.revision)
+      return { revision: prior.revision, impact: saved.comparison, undo: saved.parent }
+    }
+    if (head.current !== request.revision) throw Error('Stale revision')
+    const base = this.snapshot(head.current)
+    if (!('shots' in base.data)) throw Error('Expected a film')
+    if (base.acting && JSON.stringify(base.acting.bake) !== JSON.stringify(request.sheet.bake))
+      throw Error('Load the acting sheet from the current revision')
+    try {
+      const result = compilePerformance(base.data, request.sheet, base.sequence)
+      const revision = this.save({
+        version: 1, parent: head.current, engine: 'acting',
+        masters: base.masters, links: base.links, sequence: base.sequence,
+        data: result.film, acting: result.sheet, actingEdit: request, comparison: result.impact,
+      })
+      return { revision, impact: result.impact, undo: head.current }
+    } catch (e) {
+      if (e instanceof MissingArt) return { missingArt: e.requests, revision: null }
+      throw e
+    }
+  }
+
+  applyActing(id: string) {
+    if (!this.snapshot(id).actingEdit) throw Error('Expected an acting preview')
+    const { revision, parent } = this.commit(id)
+    return { revision, undo: parent, current: this.head().current }
+  }
+
   commit(id: string) {
     const candidate = this.snapshot(id),
       edit =
@@ -514,7 +568,8 @@ export class ProjectStore {
         candidate.action ??
         candidate.swim ??
         candidate.secondary ??
-        candidate.continuity
+        candidate.continuity ??
+        candidate.actingEdit
     if (!edit) throw Error('No staged change')
     const result = this.update((h) => {
       const prior = h.requests.find((r) => r.id === edit.requestId)

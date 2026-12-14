@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lantern Vale · Silent screening</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#15172b;color:#fff6dd;font:16px/1.45 system-ui}main{max-width:900px;margin:auto;padding:26px 24px}header,section{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+h1{font:normal 38px/1.15 Georgia,serif;margin:6px 0}small{color:#fad097;text-transform:uppercase;letter-spacing:.15em;font-size:11px}#count{color:#f4c579;font-variant-numeric:tabular-nums}video{display:block;width:100%;aspect-ratio:16/9;background:#0c1022;border-radius:10px;margin:18px 0}p{color:#c6c3d7;margin:.6em 0}button,textarea,select{font:inherit;padding:10px 16px;border:none;border-radius:7px}button{background:#ffcf85;color:#201c35;cursor:pointer;font-weight:600}button:disabled{opacity:.45;cursor:default}#mark{background:#393958;color:#fff6dd}label{display:block;margin:14px 0}textarea,select{display:block;width:100%;background:#242644;border:1px solid #515270;color:white;margin:6px 0}form{border-top:1px solid #43455d;margin-top:20px}input{accent-color:#e7a55c}[hidden]{display:none!important}
+</style>
+<main><header><div><small>Silent screening</small><h1>Lantern Vale</h1></div><span id="count"></span></header>
+<div id="study"><p>Watch each clip once. Press the recognition button when you understand the action. If you are unsure, let the clip finish.</p>
+<video muted playsinline disablepictureinpicture></video>
+<section><button id="play">Play clip</button><button id="mark" disabled>I understand the action</button></section>
+<p id="status" role="status"></p>
+<form hidden><label>What did the character do? What changed?<textarea id="answer" maxlength="1200" rows="3" required></textarea></label>
+<label>Did anything look broken or distract you?<textarea id="defects" maxlength="800" rows="2"></textarea></label>
+<label>Would you accept this performance?<select id="accept" required><option value="">Select one</option><option>Yes</option><option>No</option><option>Unsure</option></select></label>
+<button>Save response and continue</button></form></div>
+<div id="done" hidden><h2>Thank you</h2><p>Download the anonymous response file. Return it to the person who invited you. This page sends no data.</p><button id="save">Download responses</button></div>
+</main>
+<script type="application/json" id="data">STUDY_DATA</script>
+<script>
+const el=id=>document.getElementById(id)
+const clips=JSON.parse(el('data').textContent)
+for(let i=clips.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[clips[i],clips[j]]=[clips[j],clips[i]]}
+const film=document.querySelector('video'),form=document.querySelector('form')
+const responses=[],viewer=Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('')
+let recognition=null
+function next(){
+ if(responses.length===clips.length){el('study').hidden=true;el('done').hidden=false;el('count').textContent='Complete';return}
+ const clip=clips[responses.length]
+ el('count').textContent='Clip '+(responses.length+1)+' of '+clips.length
+ film.src='data:video/mp4;base64,'+clip.bytes
+ el('play').disabled=false;el('mark').disabled=true;recognition=null;form.reset();form.hidden=true
+ el('status').textContent='The clip lasts six seconds. Its first frame is visible before playback.'
+}
+el('play').onclick=async()=>{
+ el('play').disabled=true
+ try{await film.play();el('mark').disabled=false;el('status').textContent=''}catch(e){el('play').disabled=false;el('status').textContent=String(e)}
+}
+el('mark').onclick=()=>{recognition=film.currentTime;el('mark').disabled=true;el('status').textContent='Recognition time recorded.'}
+film.onended=()=>{el('mark').disabled=true;form.hidden=false;el('answer').focus()}
+form.onsubmit=e=>{
+ e.preventDefault()
+ if(!film.ended||!el('answer').value.trim())return
+ const {code,video}=clips[responses.length]
+ responses.push({code,video,recognition,description:el('answer').value.trim(),defects:el('defects').value,approval:el('accept').value})
+ next();window.scrollTo(0,0)
+}
+el('save').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,viewer,responses},null,2)],{type:'application/json'}))
+ a.download='screening-'+viewer+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+next()
+</script></html>

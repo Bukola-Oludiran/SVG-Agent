@@ -36,6 +36,22 @@ button:disabled{opacity:.5;cursor:default}
 #seq-message{color:#275a4f;font-weight:600}
 #continuity [hidden]{display:none}
 @media(max-width:700px){#seq-views{grid-template-columns:1fr}}
+#acting{margin:18px 0;padding:16px 18px;background:#faf5eb;border:1px solid #d6c7b1;border-radius:10px}
+#acting summary{cursor:pointer;font-weight:600}
+#acting [hidden]{display:none}
+#acting .controls{margin:12px 0;gap:9px}
+#act-strip{display:flex;gap:6px;overflow-x:auto;margin-bottom:16px;padding-bottom:6px}
+#act-strip button{flex:1;padding:8px 12px;text-align:left;line-height:1.5;font-size:14px;white-space:pre}
+#act-strip button[aria-pressed=true],#act-apply{background:#275a4f;color:white}
+#act-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:24px}
+#act-images{position:relative;background:#241f3e;overflow:hidden;border-radius:8px;aspect-ratio:16/9}
+#act-images>div{position:absolute;inset:0}
+#act-ghost{opacity:.31;pointer-events:none}
+#act-fields{display:grid;grid-template-columns:1fr 1fr;gap:11px;font-size:14px}
+#act-fields select,#act-fields input{display:block;margin-top:4px;padding:7px 8px;border:1px solid #c3b49c;border-radius:6px;font:inherit;color:inherit;background:#fffdf8;width:100%}
+#acting input{accent-color:#275a4f}
+#act-note{font-size:14px;margin:6px 0;color:#30594c;white-space:pre-wrap}
+@media(max-width:780px){#act-grid{grid-template-columns:1fr}}
 </style></head><body><main>
 <div class="eyebrow">SVG-Agent / Film Studio</div><h1 id="title">A film from editable drawings</h1><div class="controls"><label class="file">Open film <input id="open" type="file" accept=".json"></label><button id="save">Download film</button><button id="shot">Download current shot</button></div><div id="stage"></div><div class="controls"><button id="play">Play</button><button id="rest">Start</button><label for="seek">Timeline</label><input id="seek" type="range" min="0" max="24" value="0" step="0.0416666667"><output id="clock">0.00 s</output></div>
 <section id="sound" hidden aria-label="Soundtrack">
@@ -68,6 +84,33 @@ button:disabled{opacity:.5;cursor:default}
 <div class="controls"><button id="save-source">Save source film</button><button id="save-depth">Save depth plan</button><button id="save-coverage">Download coverage report</button></div>
 </div>
 <p id="coverage" role="status">Load a plan for the original film. Saved films contain baked tracks.</p>
+</details>
+<details id="acting" hidden>
+<summary>Character acting</summary>
+<div class="controls"><label class="file">Open acting sheet <input id="act-open" type="file" accept=".json"></label>
+<button id="act-save" disabled>Save acting sheet</button><span id="act-name"></span></div>
+<div id="act-editor" hidden>
+<nav aria-label="Pose strip" id="act-strip"></nav>
+<div id="act-grid">
+<div>
+<div id="act-images"><div id="act-pose"></div><div id="act-ghost" hidden></div></div>
+<div class="controls"><label><input type="checkbox" id="act-onion"> Previous pose overlay</label><label><input type="checkbox" id="act-block"> Stepped poses</label></div>
+</div>
+<div>
+<div id="act-fields">
+<label>Pose<select id="act-body"></select></label>
+<label>Expression<select id="act-face"></select></label>
+<label>Gaze target<select id="act-gaze"></select></label>
+<label>Head view<select id="act-view"></select></label>
+<label>Arrival frame<input id="act-frame" type="number" min="0"></label>
+<label>Move over (frames)<input id="act-span" type="number" min="0" max="240"></label>
+<label>Head delay<input id="act-head" type="number" min="0" max="48"></label>
+<label>Shoulder delay<input id="act-arms" type="number" min="0" max="48"></label>
+</div>
+<div class="controls"><label><input id="act-protect" type="checkbox"> Suppress blinks around this beat</label></div>
+<div class="controls"><button id="act-preview">Preview pose</button><button id="act-apply" disabled>Apply take</button><button id="act-undo" disabled>Undo</button></div>
+</div></div></div>
+<p id="act-note" role="status">Open a matching acting sheet to direct this film.</p>
 </details>
 <details id="direction" hidden>
 <summary>Shot timing and continuity</summary>

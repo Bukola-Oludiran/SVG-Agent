@@ -1,0 +1,257 @@
+{
+  "version": 1,
+  "compiler": 1,
+  "profile": {
+    "version": 1,
+    "id": "fox",
+    "project": "scene",
+    "costume": "fox-coat",
+    "controls": {
+      "body": {
+        "target": "traveler",
+        "pivot": [
+          310,
+          361
+        ],
+        "degrees": 17,
+        "travel": 390,
+        "lift": 37
+      },
+      "shoulders": {
+        "target": "shoulders",
+        "pivot": [
+          310,
+          339
+        ],
+        "degrees": 16
+      },
+      "hands": [
+        {
+          "target": "hand0",
+          "pivot": [
+            259,
+            348
+          ],
+          "degrees": 141
+        },
+        {
+          "target": "hand1",
+          "pivot": [
+            361,
+            348
+          ],
+          "degrees": 141
+        }
+      ],
+      "head": {
+        "target": "head",
+        "pivot": [
+          310,
+          300.76
+        ],
+        "degrees": 25
+      },
+      "face": "features",
+      "pupils": [
+        "pupil0",
+        "pupil1"
+      ],
+      "gazeRadius": [
+        7.249999999999999,
+        5.5
+      ],
+      "lids": [
+        "lid0",
+        "lid1"
+      ],
+      "brows": [
+        "brow0",
+        "brow1"
+      ],
+      "browLift": 9,
+      "jaw": "jaw",
+      "jawDrop": 6,
+      "mouths": [
+        {
+          "name": "rest",
+          "target": "lip-rest"
+        },
+        {
+          "name": "open",
+          "target": "lip-open"
+        },
+        {
+          "name": "smile",
+          "target": "lip-smile"
+        },
+        {
+          "name": "frown",
+          "target": "lip-frown"
+        }
+      ],
+      "views": [
+        {
+          "name": "left",
+          "target": "mask-left",
+          "shift": -15
+        },
+        {
+          "name": "front",
+          "target": "mask-front",
+          "shift": 0
+        },
+        {
+          "name": "right",
+          "target": "mask-right",
+          "shift": 15
+        }
+      ]
+    }
+  },
+  "filmId": "fox-follow",
+  "beats": [
+    {
+      "id": "beat-0",
+      "frame": 0,
+      "pose": "rest",
+      "expression": "neutral",
+      "gaze": "trail",
+      "view": "left"
+    },
+    {
+      "id": "beat-12",
+      "frame": 12,
+      "pose": "recovery",
+      "expression": "neutral",
+      "gaze": "trail",
+      "view": "left",
+      "transition": 12,
+      "override": {
+        "lift": 0.22
+      }
+    },
+    {
+      "id": "beat-20",
+      "frame": 20,
+      "pose": "attention",
+      "expression": "alert",
+      "gaze": "bell",
+      "view": "right",
+      "recognition": true,
+      "headDelay": 4,
+      "shoulderDelay": 7,
+      "transition": 4
+    },
+    {
+      "id": "beat-38",
+      "frame": 38,
+      "pose": "pursuit",
+      "expression": "alert",
+      "gaze": "bell",
+      "view": "right",
+      "x": 0.08,
+      "transition": 10
+    },
+    {
+      "id": "beat-51",
+      "frame": 51,
+      "pose": "hesitation",
+      "expression": "doubt",
+      "gaze": "trail",
+      "view": "front",
+      "x": 0.05,
+      "headDelay": 3,
+      "shoulderDelay": 6,
+      "transition": 8
+    },
+    {
+      "id": "beat-72",
+      "frame": 72,
+      "pose": "attention",
+      "expression": "doubt",
+      "gaze": "bell",
+      "view": "right",
+      "x": 0.03,
+      "transition": 5,
+      "headDelay": 3,
+      "shoulderDelay": 6
+    },
+    {
+      "id": "beat-85",
+      "frame": 85,
+      "pose": "preparation",
+      "expression": "joy",
+      "gaze": "bell",
+      "view": "right",
+      "x": -0.02,
+      "transition": 9
+    },
+    {
+      "id": "beat-103",
+      "frame": 103,
+      "pose": "pursuit",
+      "expression": "joy",
+      "gaze": "bell",
+      "view": "right",
+      "x": 0.36,
+      "transition": 18,
+      "override": {
+        "lift": 0.8
+      }
+    },
+    {
+      "id": "beat-123",
+      "frame": 123,
+      "pose": "pursuit",
+      "expression": "joy",
+      "gaze": "bell",
+      "view": "right",
+      "x": 0.75,
+      "transition": 20,
+      "override": {
+        "lift": -0.1
+      }
+    },
+    {
+      "id": "beat-143",
+      "frame": 143,
+      "pose": "recovery",
+      "expression": "joy",
+      "gaze": "bell",
+      "view": "right",
+      "x": 0.99,
+      "transition": 20,
+      "override": {
+        "lift": 0.48
+      }
+    }
+  ],
+  "targets": [
+    {
+      "id": "bell",
+      "x": 1,
+      "y": 0.52
+    },
+    {
+      "id": "trail",
+      "x": -1,
+      "y": -0.18
+    },
+    {
+      "id": "low",
+      "x": 0.13,
+      "y": -1
+    }
+  ],
+  "shots": [
+    "opening",
+    "wide"
+  ],
+  "blinks": [
+    8,
+    20,
+    43,
+    91,
+    132
+  ]
+}

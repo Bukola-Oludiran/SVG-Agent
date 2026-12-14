@@ -1,3 +1,4 @@
+import { actingRequest } from '../characters/performance'
 import { continuityRequest, sequenceSchema } from '../film/continuity/schema'
 import { join } from 'node:path'
 import { AssetCatalog } from '../project/catalog'
@@ -234,6 +235,24 @@ export function projectServer(store: ProjectStore) {
       }
       return { content }
     },
+  )
+  server.registerTool(
+    'film.acting.inspect',
+    { description: 'Read shots, pose names, expressions and the editable acting sheet.', inputSchema: { revision } },
+    async a => text(store.inspectActing(a.revision)),
+  )
+  server.registerTool(
+    'film.acting.preview',
+    {
+      description: 'Stage the sheet with pose, expression, gaze and timing edits. Inspect frames with film.preview. If art is missing, no revision is staged.',
+      inputSchema: { request: actingRequest },
+    },
+    async a => text(store.stageActing(a.request)),
+  )
+  server.registerTool(
+    'film.acting.apply',
+    { description: 'Publish the reviewed acting revision.', inputSchema: { revision: hash } },
+    async a => text(store.applyActing(a.revision)),
   )
   server.registerTool(
     'film.continuity.inspect',

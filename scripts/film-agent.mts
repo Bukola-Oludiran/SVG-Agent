@@ -16,6 +16,10 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const hash = (s: string | Buffer) => createHash('sha256').update(s).digest('hex');
 async function main() {
     const [mode, input, output, ...args] = process.argv.slice(2);
+    if (mode === 'acting' || mode?.startsWith('acting-')) {
+        const {command} = await import('./acting/cli.mts');
+        return command(mode,input,output,args);
+    }
     if (mode?.startsWith('continuity-')) {
         const {command} = await import('./continuity/cli.mts');
         return command(mode,input,output,args);
@@ -136,6 +140,14 @@ async function main() {
         const result = await build({ entryPoints: [join(root, 'web/film.ts')], bundle: true, format: 'iife', platform: 'browser', target: 'es2022', minify: true, write: false, legalComments: 'eof' });
         await writeFile(join(out, 'player.js'), result.outputFiles[0]!.contents);
         let template = await readFile(join(root, 'web/film.html'), 'utf8');
+        if (args[0] === '--acting') {
+            if (!args[1]) throw Error('Expected an acting sheet');
+            const {compilePerformance} = await import('../src/characters/performance');
+            const result = compilePerformance(film,JSON.parse(await readFile(resolve(args[1]), 'utf8')));
+            if (JSON.stringify(film)!==JSON.stringify(result.film)) throw Error('Compile the acting sheet first');
+            template = template.replace('</main>', () => '</main><script id="acting-sheet" type="application/json">'+JSON.stringify(result.sheet).replaceAll('<', '\\u003c')+'</script>');
+            await writeFile(join(out,'acting.json'), JSON.stringify(result.sheet));
+        }
         if (args[0] === '--sequence') {
             if (!args[1]) throw Error('Expected a sequence file');
             const {resolveSequence} = await import('../src/film/continuity/schema');

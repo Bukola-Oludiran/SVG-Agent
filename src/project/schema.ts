@@ -1,3 +1,4 @@
+import { actingRequest, actingSheet } from '../characters/performance'
 import { continuityRequest, sequenceSchema } from '../film/continuity/schema'
 import { secondarySchema } from '../motion/secondary'
 import { swimMode, swimSchema } from '../motion/swim'
@@ -157,6 +158,8 @@ export const recordSchema = z
     secondary: secondaryRequest.optional(),
     sequence: sequenceSchema.optional(),
     continuity: continuityRequest.optional(),
+    acting: actingSheet.optional(),
+    actingEdit: actingRequest.optional(),
     engine: z.string(),
     preview: hash.optional(),
     comparison: z.record(z.unknown()).optional(),
