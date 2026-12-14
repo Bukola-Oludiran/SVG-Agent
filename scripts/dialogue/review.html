@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-__HASH__'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>Orbital Post · Dialogue room</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#231d3a;--deep:#141128;--mint:#85ead1;--butter:#ffdb79;--paper:#fff5dd;--coral:#ff9070;--pine:#076a60;--type:ui-monospace,"SF Mono",Consolas,monospace;
+font:15px/1.42 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;background:var(--ink);color:var(--paper)}
+body{margin:0;min-height:100svh;padding:clamp(14px,3vw,36px) clamp(14px,4vw,60px);
+background:radial-gradient(circle,#fff4d816 .9px,transparent 1.1px) center / 28px 28px}
+main{max-width:1240px;margin:0 auto}
+header,footer,.bar,.brand,.actions,.rail,.top,.row,.strip{display:flex;align-items:center;gap:12px}
+header,footer,.top{justify-content:space-between}
+header{margin-bottom:20px}
+.brand{font-weight:900;font-style:italic;font-size:clamp(21px,2.7vw,32px);letter-spacing:-.03em}
+.brand svg{width:1.85em;color:var(--butter)}
+.actions{gap:8px}
+button,input,select,textarea{font:inherit;color:inherit;min-width:0}
+button{cursor:pointer;font-weight:700;border:1px solid transparent;border-radius:9px;padding:9px 14px;background:var(--ink);color:var(--paper);font-size:14px}
+button:hover:not(:disabled){filter:brightness(1.14);box-shadow:inset 0 0 0 1px currentColor}
+button:disabled{cursor:default;opacity:.45}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+aside :focus-visible{outline-color:var(--pine)!important}
+header button,footer button,.rail button{border-color:#fff5dd60;background:transparent}
+#save,#apply{background:var(--mint);color:var(--ink)}
+small,.caps,#time,.num,th{font:700 11px/1.4 var(--type);text-transform:uppercase;letter-spacing:.08em}
+small{color:var(--mint)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(325px,31vw,392px);gap:22px;align-items:start}
+.left{position:sticky;top:14px;min-width:0}
+.screen{border-radius:18px;background:var(--deep);overflow:hidden;border:1px solid #fff5dd21;box-shadow:0 20px 44px #0d092733}
+#picture{position:relative;isolation:isolate;aspect-ratio:16/9;container-type:inline-size}
+#stage{position:absolute;inset:0}
+#sub{position:absolute;bottom:5%;left:5%;width:90%;text-align:center;pointer-events:none;
+font-size:clamp(13px,3cqw,34px);font-weight:650;line-height:1.43}
+#sub span{background:#141128e8;color:#fff;padding:.12em .38em;border-radius:.25em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#sub span:empty{display:none}
+.rail{padding:12px 15px;gap:11px}
+#play{display:flex;align-items:center;justify-content:center;gap:7px;color:var(--ink);background:var(--butter);min-width:92px;padding:9px 12px}
+#play svg{width:11px;height:12px;fill:currentColor}
+#play[data-running] #triangle,#play:not([data-running]) #bars{display:none}
+#seek{flex:1;margin:0;cursor:pointer;accent-color:var(--mint);min-width:0;width:0}
+#time{white-space:nowrap;letter-spacing:0}
+#captions{padding:5px 8px;font:700 13px var(--type)}
+#captions[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}
+#timing{margin-top:20px;padding:0 4px}
+#timing .top{margin-bottom:9px}
+#timing h2{margin:0;font-size:18px;letter-spacing:-.03em}
+#length{color:var(--mint)}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+th{color:#c7bddf;font-weight:500;letter-spacing:.04em}
+td,th{padding:7px 8px 7px 0;border-top:1px solid #fff5dd21;vertical-align:top}
+td{font-size:14px}
+td:not(:first-child){font-family:var(--type);font-size:13px}
+td:first-child{font-weight:700;overflow-wrap:anywhere;max-width:125px}
+.delta{color:var(--butter);white-space:nowrap}
+aside{background:var(--paper);color:var(--ink);padding:20px 22px 16px;border-radius:18px;min-width:0}
+h1{font-size:25px;letter-spacing:-.04em;line-height:1.08;margin:5px 0 2px;font-weight:850}
+aside .caps{color:var(--pine)}
+.stripes{width:70px;height:6px;background:repeating-linear-gradient(120deg,#ef704c 0 10px,transparent 10px 14px,#0a9287 14px 24px,transparent 24px 28px)}
+label,summary{display:block;cursor:pointer;font-size:13px;font-weight:700}
+summary{display:list-item}
+details{padding:11px 0;border-top:1px solid #231d3a2f}
+details[open] summary{margin-bottom:10px}
+input:not([type=range]),select,textarea{display:block;border:1px solid #231d3a48;font-size:14px;border-radius:7px;width:100%;padding:7px 8px;background:#fffdf6;margin-top:4px;font-weight:500;min-height:37px}
+input[type=file]{padding:6px 0!important;font-size:12px!important}
+.row{margin:13px 0 0;align-items:end;gap:9px}
+.row label{flex:1;min-width:0}
+.row button{padding:8px 10px;font-size:13px}
+.row .narrow{flex:0 0 95px}
+#quote{font-size:18px;font-weight:650;line-height:1.32;letter-spacing:-.02em;margin:13px 0 6px;overflow-wrap:anywhere}
+.hint,#report{font-size:12px;line-height:1.4}
+.hint{color:#5d5364;margin:6px 0 10px;overflow-wrap:anywhere}
+#report{margin:10px 0 0;color:var(--pine);font-weight:600;overflow-wrap:anywhere}
+#report[data-error]{color:#a82916}
+.strip{display:flex;gap:5px;overflow-x:auto;padding:5px 3px 9px;scrollbar-width:thin}
+.strip button{flex:none;padding:5px 8px;background:#e8dfcd;color:var(--ink);font-size:12px}
+.strip button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.strip .num{display:block;letter-spacing:0}
+aside .bar{gap:7px;margin-top:6px}
+aside .bar button{flex:1;padding:10px 4px}
+#undo,#remove,#reset{background:transparent;color:var(--ink);border-color:#231d3a50}
+#remove{padding-inline:8px}
+#undo{flex:.7}
+#reset{font-size:12px;padding:5px 8px}
+#apply{border-color:#076a6077}
+footer{margin-top:20px;gap:10px;flex-wrap:wrap}
+footer .hint{color:#cac1d9;margin:0}
+footer button{padding:7px 12px;font-size:13px}
+@media(max-width:950px){.grid{gap:15px}.rail{gap:8px;padding:10px}aside{padding:18px}#play{min-width:82px;padding:8px}}
+@media(max-width:800px){
+main{max-width:660px}.grid{display:flex;flex-direction:column}.left{position:static;width:100%}aside{width:100%}
+header{margin-bottom:12px}.brand{gap:6px}.actions{gap:5px}.actions button{padding:7px 9px;font-size:12px}
+#timing{margin-top:14px}#timing h2{font-size:16px}#timing th{font-size:10px}#timing td{font-size:12px}
+#timing td,#timing th{padding:6px 4px 6px 0}
+}
+@media(max-width:490px){
+body{padding:12px 10px}.brand{font-size:18px}.brand svg{width:1.5em}.extra{display:none}
+.rail{padding:9px 8px;gap:7px}#play{min-width:30px;height:33px}#play span{display:none}#time{font-size:10px}#captions{font-size:11px;padding:4px}
+#timing .top{flex-wrap:wrap;gap:3px}.delta{display:block}aside{padding:15px}
+#mouth .row{gap:6px}#mouth .row button{padding-inline:6px}#mouth select{padding-inline:3px}footer{justify-content:center}#quote{font-size:16px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand">
+    <svg aria-hidden="true" viewBox="0 0 78 48" fill="none">
+      <g transform="rotate(-19 38 24)">
+        <circle cx="38" cy="24" r="20" fill="currentColor"/>
+        <ellipse cx="38" cy="24" rx="35" ry="7.5" stroke="#231d3a" stroke-width="6"/>
+        <ellipse cx="38" cy="24" rx="35" ry="7.5" stroke="currentColor" stroke-width="3"/>
+        <path d="M19 24a19 19 0 0 1 38 0" fill="currentColor"/>
+        <path d="M28 16H48V28H28Z" fill="#231d3a"/>
+        <path d="M27 16 38 23 49 16" stroke="currentColor" stroke-width="2"/>
+      </g>
+      <path d="M65 0q0 7 7 7-7 0-7 7 0-7-7-7 7 0 7-7M10 12q0 5 5 5-5 0-5 5 0-5-5-5 5 0 5-5" fill="#85ead1"/>
+    </svg>
+    Orbital Post
+  </div>
+  <div class="actions">
+    <button id="open">Open<span class="extra"> session</span></button>
+    <input id="upload" type="file" accept=".json,application/json" hidden aria-label="Dialogue session">
+    <button id="save">Save<span class="extra"> session</span></button>
+  </div>
+</header>
+<div class="grid">
+  <div class="left">
+    <section class="screen" aria-label="Film preview">
+      <div id="picture">
+        <div id="stage"></div>
+        <div id="sub"><span id="subtitle"></span></div>
+      </div>
+      <div class="rail">
+        <button id="play" disabled aria-label="Play">
+          <svg viewBox="0 0 12 14" aria-hidden="true">
+            <path id="triangle" d="M0 0L12 7 0 14Z"/>
+            <path id="bars" d="M0 0H4V14H0ZM7 0H11V14H7Z"/>
+          </svg>
+          <span>Play</span>
+        </button>
+        <input id="seek" aria-label="Film frame" type="range" min="0" value="0" disabled>
+        <div id="time">0 / 0</div>
+        <button id="captions" aria-label="Captions" title="Captions" aria-pressed="true">CC</button>
+      </div>
+    </section>
+    <section id="timing">
+      <div class="top"><h2>Timing in frames</h2><small id="length"></small></div>
+      <div class="scroll">
+        <table aria-label="Dialogue timing">
+          <thead><tr><th>Voice</th><th>Caption</th><th>Reaction</th><th>Pause</th><th>Cut</th></tr></thead>
+          <tbody id="timeline"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <aside>
+    <div class="top"><div class="caps" id="mode">Dialogue room</div><div class="stripes"></div></div>
+    <div class="top"><h1>Direct a line</h1><button id="reset" hidden>Discard</button></div>
+    <div class="row">
+      <label>Line<select id="line"></select></label>
+      <label>Take<select id="take"></select></label>
+    </div>
+    <p id="quote"></p>
+    <div class="top">
+      <div><div id="duration" class="caps"></div><div class="hint" id="method"></div></div>
+      <label class="narrow">Pause (frames)<input id="pause" type="number" min="0" step="1" style="width:100px"></label>
+    </div>
+    <details id="mouth" open>
+      <summary>Mouth cues</summary>
+      <div class="strip" id="strip" aria-label="Select a mouth cue"></div>
+      <div class="row">
+        <label>Frame<input aria-label="Local mouth frame" id="frame" type="number" min="0" step="1"></label>
+        <label>Shape<select id="shape"></select></label>
+        <button id="set">Set</button>
+        <button id="remove">Remove</button>
+      </div>
+      <div class="hint">Frames start at 0 for each take. Set a new frame to add a cue.</div>
+    </details>
+    <details>
+      <summary>Recording and usage</summary>
+      <div class="hint" id="source"></div>
+      <div class="hint" id="terms"></div>
+      <div class="hint">Import a 48 kHz, 16-bit mono or stereo WAV. The volume guides the first mouth cues.</div>
+      <label>Recording<input type="file" id="wav" accept=".wav,audio/wav"></label>
+      <label>Words<input id="words" maxlength="1024"></label>
+      <label>Source<input id="origin" maxlength="1024"></label>
+      <label>Usage terms<textarea id="usage" rows="2" maxlength="4096"></textarea></label>
+      <button id="import">Import take</button>
+    </details>
+    <div class="bar">
+      <button id="preview">Preview</button>
+      <button id="apply" disabled>Apply</button>
+      <button id="undo" disabled>Undo</button>
+    </div>
+    <div id="report" role="status" aria-live="polite">Loading the film…</div>
+  </aside>
+</div>
+<footer>
+  <div class="hint">Offline editor · Save your session to keep applied edits.</div>
+  <div class="actions"><button id="film">Export film</button><button id="srt">Export SRT</button></div>
+</footer>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>__SCRIPT__</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+[
+  {
+    "name": "dry",
+    "seed": 48,
+    "text": "Then why are we whispering?",
+    "speaker": "Ryan",
+    "language": "english",
+    "instruct": "Speak in a calm, dry, matter-of-fact voice. Ask a genuine question.",
+    "temperature": 0.7,
+    "max_tokens": 80,
+    "wall": 5.551,
+    "sampleRate": 24000,
+    "samples": 42240,
+    "duration": 1.76,
+    "peak": 0.3571271300315857,
+    "levelDb": -26.839,
+    "sha256": "45a255c03c75d81d35a3e439f11a9f5290f26e02eeaa15dfae5afe0735f5b4f5"
+  },
+  {
+    "name": "whisper",
+    "seed": 48,
+    "text": "Then why are we whispering?",
+    "speaker": "Ryan",
+    "language": "english",
+    "instruct": "Whisper quietly with curious disbelief, as if trying not to wake someone.",
+    "temperature": 0.7,
+    "max_tokens": 80,
+    "wall": 2.566,
+    "sampleRate": 24000,
+    "samples": 65280,
+    "duration": 2.72,
+    "peak": 0.40973520278930664,
+    "levelDb": -27.737,
+    "sha256": "a82c465d0b1c1d4dd3275761638fbb89fe65adcac8a70efe54f740ce746269cf"
+  }
+]

@@ -1,0 +1,93 @@
+{
+  "metadata": {
+    "soundFile": "qwen-whisper-48.wav",
+    "duration": 2.72
+  },
+  "mouthCues": [
+    {
+      "start": 0.0,
+      "end": 0.09,
+      "value": "X"
+    },
+    {
+      "start": 0.09,
+      "end": 0.14,
+      "value": "B"
+    },
+    {
+      "start": 0.14,
+      "end": 0.58,
+      "value": "C"
+    },
+    {
+      "start": 0.58,
+      "end": 0.66,
+      "value": "F"
+    },
+    {
+      "start": 0.66,
+      "end": 0.91,
+      "value": "D"
+    },
+    {
+      "start": 0.91,
+      "end": 0.98,
+      "value": "C"
+    },
+    {
+      "start": 0.98,
+      "end": 1.26,
+      "value": "B"
+    },
+    {
+      "start": 1.26,
+      "end": 1.41,
+      "value": "D"
+    },
+    {
+      "start": 1.41,
+      "end": 1.55,
+      "value": "B"
+    },
+    {
+      "start": 1.55,
+      "end": 1.62,
+      "value": "F"
+    },
+    {
+      "start": 1.62,
+      "end": 1.76,
+      "value": "B"
+    },
+    {
+      "start": 1.76,
+      "end": 1.9,
+      "value": "F"
+    },
+    {
+      "start": 1.9,
+      "end": 2.04,
+      "value": "B"
+    },
+    {
+      "start": 2.04,
+      "end": 2.12,
+      "value": "A"
+    },
+    {
+      "start": 2.12,
+      "end": 2.42,
+      "value": "E"
+    },
+    {
+      "start": 2.42,
+      "end": 2.63,
+      "value": "B"
+    },
+    {
+      "start": 2.63,
+      "end": 2.72,
+      "value": "X"
+    }
+  ]
+}

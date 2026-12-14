@@ -16,6 +16,10 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const hash = (s: string | Buffer) => createHash('sha256').update(s).digest('hex');
 async function main() {
     const [mode, input, output, ...args] = process.argv.slice(2);
+    if (mode === 'dialogue') {
+        const { command } = await import('./dialogue/cli.mts');
+        return command(process.argv.slice(3));
+    }
     if (mode?.startsWith('delivery-')) {
         const {command} = await import('./delivery/cli.mts');
         return command(mode,input,output,args);

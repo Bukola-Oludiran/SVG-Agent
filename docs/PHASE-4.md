@@ -10,7 +10,7 @@ In *Return Policy*, George carries a planet to the counter, sets it down and sta
 
 **The next test** is one uninterrupted shot. A courier turns toward a customer mid-sentence, stands, steps around a counter and passes over a parcel. The camera moves. The customer changes their mind. Can an artist revise that last reaction without rebuilding the exchange?
 
-M46 starts the implementation with a model sheet for Mira, the courier. M47–M54 extend the tools. **M55 updates and verifies all four SVG-Agent skills before production starts on M56**, the original five-minute pilot. The remaining milestones describe planned work and acceptance tests.
+M46 provides a model sheet for Mira, the courier. [M47](FACIAL-ACTING.md) adds facial controls. [M48](DIALOGUE.md) adds dialogue editing and an offline audition. M49–M54 extend these tools. **M55 updates and verifies all four SVG-Agent skills before production starts on M56**, the original five-minute pilot. The remaining milestones describe planned work and acceptance tests.
 
 ### Delivery order
 
@@ -52,6 +52,8 @@ Separate gaze, lids, brows, cheeks, jaw and mouth. Set limits for each view. All
 **Acceptance test.** Play the same line silently with suspicion, relief and disbelief. Ask viewers to describe the change. Check that no eye interior remains visible during a full blink and that the far eye stays hidden in profile.
 
 ### M48 · Dialogue and voice direction
+
+See [Just a Box](DIALOGUE.md) and the [voice auditions](DIALOGUE-AUDITIONS.md).
 
 Store each take with its speaker, words, source, usage terms and timing. Convert Kokoro timing or imported voice recordings into editable mouth cues. Map the cues to the current angle and expression. Audition Rhubarb for recorded dialogue and Qwen3-TTS for expressive takes. Keep manual timing available.
 

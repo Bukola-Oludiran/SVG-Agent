@@ -435,7 +435,14 @@ export type FaceSample = {
   override: boolean
   shape: Shape
 }
-function performance(take: FaceTake) {
+function performance(take: FaceTake, jawFollow: number) {
+  const drop: Record<Shape, number> = {
+    rest: 0,
+    seal: 0,
+    teeth: 0.12,
+    round: 0.38,
+    open: 0.72,
+  }
   const keys = take.keys.map((k) => ({ ...k, pose: readKey(k) }))
   const edits = new Map(take.edits.map((d) => [d.frame, d.drawing]))
   const poses: Omit<FaceSample, 'view'>[] = []
@@ -467,7 +474,9 @@ function performance(take: FaceTake) {
             ? 'gasp'
             : 'open'
     if (shape === 'teeth' || shape === 'round') drawing = shape
-    // The jaw channel is independent of the selected mouth drawing.
+    // A voice can add a jaw accent within the remaining signed-off travel.
+    // Artists still control the underlying pose and each one-frame drawing.
+    values.jaw += (1 - values.jaw) * jawFollow * drop[shape]
     poses.push({
       frame,
       values,
@@ -485,7 +494,9 @@ export function bakeFace(
   base: StudioProject,
   rigInput: unknown,
   takeInput: unknown,
+  jawFollow = 0,
 ) {
+  unit.parse(jawFollow)
   const take = parseFaceTake(takeInput)
   const { rig, exposures, steps } = inspectFaceRig(base, rigInput)
   if (take.model !== rig.model || take.costume !== rig.costume)
@@ -495,7 +506,7 @@ export function bakeFace(
   const poses: FaceSample[] = []
   const pointPivot = ([x, y]: [number, number]) =>
     ({ kind: 'point', space: 'document', x, y }) as const
-  for (const p of performance(take)) {
+  for (const p of performance(take, jawFollow)) {
     const time = p.frame / take.fps
     const active = rig.views.filter(
       (v) => (sampleTrack(exposures.get(v.target)!, time, steps) ?? 0) >= 0.5,

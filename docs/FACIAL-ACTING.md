@@ -67,4 +67,4 @@ Use `parseFaceRig`, `inspectFaceRig`, `parseFaceTake` and `bakeFace` from [the f
 
 `lidL`, `lidR` and `jaw` range from 0 to 1. A lid at 1 is closed. All other controls range from −1 to 1. Positive `gazeX` moves right on the screen. Positive `gazeY`, `browL`, `browR`, `cheekL` and `cheekR` move up. Positive `tiltL` and `tiltR` raise the inner brow. Positive `stretch` widens the mouth. The jaw moves independently of speech. Changing a drawing leaves the jaw curve intact.
 
-The [Phase 4 roadmap](PHASE-4.md) assigns audio alignment to M48 and continuous turns to M50.
+Use [Dialogue and voice direction](DIALOGUE.md) to link voice takes to these poses. The [Phase 4 roadmap](PHASE-4.md) assigns continuous turns to M50.

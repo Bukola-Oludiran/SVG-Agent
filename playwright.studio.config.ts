@@ -11,6 +11,7 @@ export default defineConfig({
     'inbetweens.spec.ts',
     'model-sheet.spec.ts',
     'face-panel.spec.ts',
+    'dialogue.spec.ts',
     'transitions.spec.ts',
     'storyboard.spec.ts',
   ],
