@@ -1,0 +1,22 @@
+[
+ ["watch",0,9,"A red tower pulses beyond a cliff. Nori watches from the left."],
+ ["outage",9,16,"Push toward the lens. Two short flickers, then darkness."],
+ ["resolve",16,25,"Eyes turn from the tower to a small flame. Nori lifts it and nods."],
+ ["causeway",25,36,"Follow the first steps across the long arches. Wind pulls the scarf west."],
+ ["tide",36,43,"Track the boots above the swirling tide. A wave breaks."],
+ ["break",43,55,"Pull back to reveal a missing span. The courier stops and looks up."],
+ ["arrival",55,63,"A white owl descends into the updraft over the breach."],
+ ["offer",63,69,"Nori raises the lantern. Vesper reaches down."],
+ ["grip",69,77,"Close on the brass ring. Both hold it. The paw opens. The claw lifts."],
+ ["lift",77,85,"The owl gains height. The courier turns toward the lower path."],
+ ["squall",85,96,"A wall of rain crosses the bridge and swallows the route."],
+ ["lost",96,104,"Nori braces in silhouette. The light is gone."],
+ ["call",104,112,"A small glow returns through the mist. Vesper descends."],
+ ["guide",112,120,"Light runs across the low stepping stones. The pair move together."],
+ ["return",120,133,"Return to the same bridge in the blue hour. Both move toward the tower."],
+ ["ascent",133,145,"Climb the switchback beneath the tower. The eastern sky warms."],
+ ["threshold",145,155,"Approach the empty beacon cup. The owl hovers in the wind."],
+ ["kindle",155,163,"The flame settles into the cradle. A moment of darkness, then light."],
+ ["answer",163,171,"A beam crosses the water. Three small boats light up one by one."],
+ ["home",171,180,"The friends exchange a look. Hold the harbor, then fade with the music."]
+]

@@ -3,7 +3,16 @@ import { mkdirSync, readFileSync, statSync } from 'node:fs'
 import { digest } from '../../src/project/exchange'
 import { atomic, readJson } from '../../src/film/delivery/package'
 import { fingerprint, type Delivery } from '../../src/film/delivery/plan'
-import type { Renderer } from './render.mts'
+export interface CheckpointRenderer {
+  engine: string
+  environment: Record<string, string>
+  memory(): { hostPeak: number; browserPeak: number }
+  mount(): Promise<{
+    seek(frame: number): Promise<void>
+    capture(frame: number): Promise<Buffer>
+    close(): Promise<void>
+  }>
+}
 
 export type Frame = { frame: number; hash: string; file: string; size: number }
 export function frameBytes(cache: string, f: Frame) {
@@ -21,7 +30,7 @@ export function validateFrames(frames: Frame[], length: number) {
 export async function resume(
   d: Delivery,
   cache: string,
-  r: Renderer,
+  r: CheckpointRenderer,
   options: {
     stopAfter?: number
     workers?: number

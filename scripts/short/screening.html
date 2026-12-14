@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; media-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
+  />
+  <title>First viewing</title>
+  <style>
+    body {
+      margin: auto;
+      background: #101925;
+      color: #faf2df;
+      max-width: 920px;
+      padding: 28px;
+      font: 16px/1.55 system-ui;
+    }
+    header,
+    section {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    header {
+      border-bottom: 1px solid #394756;
+      padding-bottom: 14px;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+    }
+    h1,
+    h2 {
+      font: normal 36px Georgia;
+      margin: 24px 0 8px;
+    }
+    video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: black;
+      margin: 17px 0;
+    }
+    p,
+    small,
+    output {
+      color: #b7c9d5;
+    }
+    button,
+    select,
+    textarea {
+      font: inherit;
+      border-radius: 6px;
+      padding: 10px 14px;
+    }
+    button {
+      background: #ffc67c;
+      color: #112032;
+      border: 0;
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.5;
+    }
+    textarea,
+    select {
+      background: #1c2c40;
+      color: #fff;
+      border: 1px solid #496077;
+      display: block;
+      margin: 9px 0 22px;
+    }
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+    }
+    button + button {
+      background: #b6d9de;
+    }
+    article {
+      margin: 20px 0;
+    }
+    label {
+      display: block;
+    }
+  </style>
+  <header>ANONYMOUS SCREENING <span>03 MIN</span></header>
+  <h1>First viewing</h1>
+  <p>
+    Watch once with sound at normal speed. When you recognize something
+    important, press M or select “Mark this moment”. You can describe your marks
+    afterward. If a moment is unclear, leave it unmarked.
+  </p>
+  <video controls preload="metadata" playsinline src="screening.mp4"></video>
+  <section>
+    <button id="mark">Mark this moment</button><output>No marks yet</output
+    ><button id="respond">Record impressions</button>
+  </section>
+  <form hidden>
+    <h2>Your impressions</h2>
+    <p>
+      Respond in your own words before discussing the film. Please omit names
+      and identifying details. A blank field records a missing answer. Only the
+      downloaded file contains your notes.
+    </p>
+    <label
+      >What did you see happen? What did you think the characters wanted?
+      <textarea id="action" rows="4" maxlength="4000"></textarea>
+    </label>
+    <article></article>
+    <label
+      >Where, if anywhere, did you lose track of the action? Include any visual
+      or sound defects you noticed.
+      <textarea id="issues" rows="3" maxlength="4000"></textarea>
+    </label>
+    <label
+      >Would you approve this cut for screening?
+      <select id="approval">
+        <option value="">No answer</option>
+        <option>Yes</option>
+        <option>With changes</option>
+        <option>No</option>
+        <option>Unsure</option>
+      </select></label
+    >
+    <button>Download anonymous response</button>
+    <p id="result"></p>
+  </form>
+  <script>
+    const video = document.querySelector('video'),
+      form = document.querySelector('form'),
+      marks = []
+    const get = (id) => document.getElementById(id)
+    const time = (s) => Math.floor(s / 60) + 'm ' + (s % 60).toFixed(2) + 's'
+    let ended = false,
+      normal = true,
+      seeks = 0
+    video.onratechange = () => {
+      if (video.playbackRate !== 1) normal = false
+    }
+    video.onseeking = () => seeks++
+    video.onended = () => {
+      ended = true
+      respond()
+    }
+    video.onerror = () =>
+      (document.querySelector('output').textContent =
+        'Keep this page next to screening.mp4 and open it in a browser with MP4 support.')
+    function mark() {
+      if (!form.hidden || video.paused || marks.length >= 60) return
+      const at = Number(video.currentTime.toFixed(3))
+      marks.push(at)
+      document.querySelector('output').textContent =
+        marks.length + ' marked · Last at ' + time(at)
+    }
+    function respond() {
+      if (!form.hidden) return
+      video.pause()
+      form.hidden = false
+      get('mark').disabled = true
+      get('respond').disabled = true
+      marks.forEach((s) => {
+        const l = document.createElement('label'),
+          a = document.createElement('textarea')
+        l.textContent = time(s) + ' — What did you recognize?'
+        a.rows = 2
+        a.maxLength = 1000
+        l.append(a)
+        document.querySelector('article').append(l)
+      })
+      form.scrollIntoView()
+    }
+    get('mark').onclick = mark
+    get('respond').onclick = respond
+    document.addEventListener('keydown', (e) => {
+      if (e.key.toLowerCase() === 'm' && !e.repeat) mark()
+    })
+    form.onsubmit = (e) => {
+      e.preventDefault()
+      const data = {
+        version: 1,
+        cut: '__HASH__',
+        ended,
+        normal,
+        seeks,
+        action: get('action').value.trim() || null,
+        marks: marks.map((seconds, i) => ({
+          seconds,
+          meaning:
+            document.querySelectorAll('article textarea')[i].value.trim() ||
+            null,
+        })),
+        issues: get('issues').value.trim() || null,
+        approval: get('approval').value || null,
+      }
+      const link = document.createElement('a')
+      link.download = 'impressions.json'
+      link.href = URL.createObjectURL(
+        new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }),
+      )
+      link.click()
+      setTimeout(() => URL.revokeObjectURL(link.href), 2000)
+      get('result').textContent =
+        'Response prepared. Return only impressions.json to the organizer. This page sends nothing.'
+    }
+  </script>
+</html>
