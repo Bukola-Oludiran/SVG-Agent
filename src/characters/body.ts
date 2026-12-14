@@ -816,3 +816,10 @@ export function bakeBody(
   compileMotion(project.motion)
   return { report, sample, project }
 }
+
+// Spatial shots share the M49 timing, support and ownership contracts.
+export {
+  sample as sampleBodyKeys,
+  validate as validateBodySchedule,
+  footGoal as sampleBodyFoot,
+}

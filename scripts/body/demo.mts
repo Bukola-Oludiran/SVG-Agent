@@ -23,11 +23,12 @@ import { accents, shadows } from './acting.mts'
 
 const fps = 24,
   frames = 216
-function character(
+export function character(
   id: 'mira' | 'sol',
   origin: Point,
   facing: 1 | -1,
   scale: number,
+  drawHead: (ink: string) => string = (ink) => ink,
 ) {
   const art = actor(id)
   const model: BodyRig['actors'][number] = {
@@ -113,7 +114,7 @@ function character(
     layer(model.pelvis, art.pelvis) +
     leg(true) +
     layer(model.torso, art.torso) +
-    layer(model.head, art.head, 0, -101) +
+    layer(model.head, drawHead(art.head), 0, -101) +
     near.arm
   return { model, body, glove: near.glove }
 }
@@ -124,7 +125,7 @@ const pose = (frame: number, x: number, y: number, angle = 0) => ({
   angle,
   ease: 'sine.inOut' as const,
 })
-function planExample() {
+export function planExample() {
   const rise = stand({
     start: 14,
     end: 48,

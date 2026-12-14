@@ -952,3 +952,24 @@ export function actor(who: 'mira' | 'sol') {
     farRelax: glove(client, 'relax', true),
   }
 }
+
+// Use the same MoonXML path helpers, palette and wrist pivot for the
+// additional views in the spatial handoff.
+export {
+  compile,
+  g,
+  oval,
+  join,
+  line,
+  arc,
+  curve,
+  path,
+  stroke,
+  close,
+  ink,
+  navy,
+  pearl,
+  wine,
+  pink,
+  glove,
+}

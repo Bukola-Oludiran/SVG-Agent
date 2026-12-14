@@ -9,6 +9,8 @@ export type Property =
   | 'angle'
   /** Absolute on/off (>= 0.5 shows), stepped. Reveals parts authored hidden (opacity 0) at rest. */
   | 'visible'
+  /** Stepped SVG root group order. Higher values paint in front. */
+  | 'paintOrder'
 export type Pivot =
   | { kind: 'box'; x: number; y: number; target?: string }
   | { kind: 'joint'; target: string }

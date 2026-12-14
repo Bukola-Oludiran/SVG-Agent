@@ -9,6 +9,40 @@ import type {
   Sample,
   SvgAsset,
 } from './types'
+// Only participating direct children trade places. Keep definitions, comments,
+// whitespace and unrelated art in their original slots, even across reverse seeks.
+function bindPaintOrder(svg: SVGSVGElement, byId: Map<string, SVGGraphicsElement>) {
+  const rest = Array.from(svg.childNodes)
+  let current = rest
+  const apply = (next: ChildNode[]) => {
+    // Walk backwards. Each moved node can be inserted before its final neighbour.
+    for (let i = next.length - 1; i >= 0; --i)
+      if (current[i] !== next[i]) svg.insertBefore(next[i]!, next[i+1] ?? null)
+    current = next
+  }
+  const restore = () => { if (current !== rest) apply(rest) }
+  return {
+    restore,
+    render(samples: Sample[]) {
+      if (!samples.length) return restore()
+      const values = new Map<ChildNode, number>()
+      for (const { target, value } of samples) {
+        const el = byId.get(target)
+        if (!el || el.localName !== 'g' || el.parentNode !== svg)
+          throw Error('Expected top-level SVG group for paintOrder on ' + target)
+        if (values.has(el) || !Number.isFinite(value))
+          throw Error('Invalid or duplicate paintOrder on ' + target)
+        values.set(el,value)
+      }
+      // Stable sort starts from rest order, independent of the previous frame.
+      const ordered = rest.filter(el => values.has(el))
+        .sort((a,b) => values.get(a)! - values.get(b)!)
+      let cursor = 0
+      apply(rest.map(el => values.has(el) ? ordered[cursor++]! : el))
+    },
+  }
+}
+
 export function svgRenderer(
   svg: SVGSVGElement,
   asset: SvgAsset,
@@ -43,7 +77,8 @@ export function svgRenderer(
     parentScreen = new Map<SVGGraphicsElement, DOMMatrix>(),
     boxes = new Map<SVGGraphicsElement, DOMRect>(),
     opacity = new Map<SVGGraphicsElement, number>()
-  const restore = () => {
+  const order = bindPaintOrder(svg, byId)
+  const restoreArt = () => {
     strips.restore()
     curves?.restore()
     for (const [el, attrs] of saved)
@@ -51,6 +86,10 @@ export function svgRenderer(
         if (value === null) el.removeAttribute(key)
         else el.setAttribute(key, value)
       }
+  }
+  const restore = () => {
+    restoreArt()
+    order.restore()
   }
   const coordinateReference = () => {
     const v = options.referenceViewport, box = svg.viewBox.baseVal
@@ -131,13 +170,19 @@ export function svgRenderer(
     resize: measure,
     destroy: restore,
     render(samples) {
-      restore()
+      restoreArt()
       const groups = new Map<string, Sample[]>()
+      const ordered: Sample[] = []
       for (const s of curves?.render(samples) ?? samples) {
+        if (s.property === 'paintOrder') {
+          ordered.push(s)
+          continue
+        }
         const g = groups.get(s.target) ?? []
         g.push(s)
         groups.set(s.target, g)
       }
+      order.render(ordered)
       strips.render(groups)
       for (const [target, group] of groups) {
         const el = byId.get(target)

@@ -10,6 +10,11 @@ import type {
   PoseRenderer,
   Sample,
 } from './types'
+function rejectPaintOrder(samples: {property: string}[]) {
+  if (samples.some((s) => s.property === 'paintOrder'))
+    throw Error('paintOrder requires SVG groups')
+}
+
 async function decode(
   part: MeshPart,
 ): Promise<HTMLImageElement | HTMLCanvasElement> {
@@ -77,7 +82,7 @@ export async function meshRenderer(
     })
     return {
       diagnostics,
-      render() {},
+      render: rejectPaintOrder,
       restore() {},
       destroy() {
         poster.remove()
@@ -136,6 +141,7 @@ export async function meshRenderer(
   }
   resize()
   const render = (samples: Sample[]) => {
+    rejectPaintOrder(samples)
     for (const s of samples)
       if (!targets.has(s.target) && !reported.has(s.target)) {
         reported.add(s.target)
@@ -301,7 +307,7 @@ export async function createMeshMotion(
   spec: unknown,
   options: MotionOptions = {},
 ) {
-  compileMotion(spec)
+  rejectPaintOrder(compileMotion(spec).tracks)
   return controlMotion(
     container,
     await meshRenderer(container, asset),

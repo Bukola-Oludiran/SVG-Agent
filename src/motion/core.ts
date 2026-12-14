@@ -184,8 +184,8 @@ export function sampleTrack(
 ): number | undefined {
   const local = trackTime(t, time, docSteps)
   if (local === undefined) return undefined
-  if (t.property === 'visible') {
-    // On/off never interpolates: the latest key at or before this time wins.
+  if (t.property === 'visible' || t.property === 'paintOrder') {
+    // The latest exposure or paint order key wins without interpolation.
     let v = t.keys[0]!.value
     for (const k of t.keys) if (k.time <= local + 1e-9) v = k.value
     return v

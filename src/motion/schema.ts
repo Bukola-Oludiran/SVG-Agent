@@ -1,6 +1,7 @@
 import { compileMotion } from './core'
 import { compilePathRig, pathRigSchema } from './path-rig'
 import { z } from 'zod'
+import { inspectSvg } from '../project/artwork'
 import type { MotionSpec, StudioProject, MeshAsset } from './types'
 const n = z.number().finite()
 const id = z.string().min(1)
@@ -28,6 +29,7 @@ const property = z.enum([
   'opacity',
   'angle',
   'visible',
+  'paintOrder',
 ])
 export const easingNames = [
   'linear',
@@ -115,6 +117,11 @@ export const motionSchema = z
                 code: 'custom',
                 message: `Follow preset ${p.id} needs a source channel`,
               })
+            if (p.property === 'paintOrder' || p.source?.some((s) => s.property === 'paintOrder'))
+              ctx.addIssue({
+                code: 'custom',
+                message: 'Use a track for paintOrder. Presets cannot read or write it.',
+              })
             if (p.property === 'visible')
               ctx.addIssue({
                 code: 'custom',
@@ -169,6 +176,10 @@ export const motionSchema = z
                     targets: z.array(id).min(1),
                     values: z
                       .record(property, n)
+                      .refine(
+                        (v) => !('paintOrder' in v),
+                        'Use a track for paintOrder outside sequences',
+                      )
                       .refine(
                         (v) => !('visible' in v),
                         'Sequences cannot drive visible; key it on a track',
@@ -321,6 +332,8 @@ export function validateMesh(input: unknown): MeshAsset {
 export function parseMotion(input: unknown): MotionSpec {
   const spec = motionSchema.parse(input) as MotionSpec
   for (const t of spec.tracks) {
+    if (t.property === 'paintOrder' && (t.pivot || t.preserveVolume))
+      throw Error('A paintOrder track cannot drive a transform ' + t.id)
     if (
       t.projection &&
       (!['scaleX', 'scaleY'].includes(t.property) || t.preserveVolume)
@@ -365,6 +378,16 @@ export function parseProject(input: unknown): StudioProject {
     .strict()
     .parse(input) as StudioProject
   p.motion = parseMotion(p.motion)
+  const order = p.motion.tracks.filter((t) => t.property === 'paintOrder')
+  if (order.length) {
+    if (p.asset.kind !== 'svg') throw Error('paintOrder requires SVG groups')
+    const { root, byId } = inspectSvg(p.asset.source)
+    for (const { target } of order) {
+      const el = byId.get(target)
+      if (el?.localName !== 'g' || el.parentNode !== root)
+        throw Error('Expected top-level SVG group for paintOrder on ' + target)
+    }
+  }
   if (p.asset.kind === 'mesh') p.asset = validateMesh(p.asset)
   if (p.asset.kind === 'svg' && p.asset.pathRig) {
     const rig = compilePathRig(p.asset.pathRig).rig

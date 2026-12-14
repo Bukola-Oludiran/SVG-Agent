@@ -310,7 +310,7 @@ function tram() {
     ),
   )
 }
-function city() {
+function cityRows() {
   // Three staggered layers of towers. Keep the silhouette below both faces.
   function row(y: number, n: number, color: string, light: string) {
     return repeat(n, (i) => {
@@ -343,19 +343,21 @@ function city() {
       s,
     )
   }
-  return (
-    row(311, 39, '#cf859f', '#ffc6a0') +
-    spire(285, 204, 0.95) +
-    spire(769, 184, 1.1) +
-    spire(448, 222, 0.67) +
-    row(334, 28, '#966893', '#edb197') +
-    rect(59, 278, 850, 7, '#645386') +
-    repeat(12, (i) => rect(68 + i * 75, 284, 5, 69, '#645386')) +
-    tram() +
-    row(362, 34, '#5e5988', '#e3ae9d')
-  )
+  return {
+    distant: row(311, 39, '#cf859f', '#ffc6a0'),
+    towers:
+      spire(285, 204, 0.95) +
+      spire(769, 184, 1.1) +
+      spire(448, 222, 0.67) +
+      row(334, 28, '#966893', '#edb197'),
+    rail:
+      rect(59, 278, 850, 7, '#645386') +
+      repeat(12, (i) => rect(68 + i * 75, 284, 5, 69, '#645386')) +
+      tram(),
+    near: row(362, 34, '#5e5988', '#e3ae9d'),
+  }
 }
-function view() {
+function starscape(overscan = 0) {
   const stars = repeat(67, (i) =>
     dot(
       70 + ((103 * i) % 790),
@@ -365,36 +367,51 @@ function view() {
     ),
   )
   return (
-    rect(0, 0, 960, 363, 'url(set-dusk)') +
+    rect(-overscan, 0, 960 + 2 * overscan, 363, 'url(set-dusk)') +
     stars +
     part('set-star-a', star(300, 76, 7)) +
     part('set-star-b', star(725, 45, 8)) +
     star(157, 89, 4) +
     star(827, 180, 6) +
     star(96, 153, 7) +
-    star(690, 103, 5) +
-    aurelia() +
-    fade(
-      0.36,
-      repeat(9, (i) =>
-        at(
-          70 + ((207 * i) % 780),
-          169 + ((67 * i) % 83),
-          path(
-            m(-80, 1) + q(-20, -7, 15, -3) + q(61, -2, 107, 1) + '<Z/>',
-            paper,
-          ),
+    star(690, 103, 5)
+  )
+}
+function clouds() {
+  return fade(
+    0.36,
+    repeat(9, (i) =>
+      at(
+        70 + ((207 * i) % 780),
+        169 + ((67 * i) % 83),
+        path(
+          m(-80, 1) + q(-20, -7, 15, -3) + q(61, -2, 107, 1) + '<Z/>',
+          paper,
         ),
       ),
-    ) +
+    ),
+  )
+}
+function glare() {
+  return fade(
+    0.07,
+    poly('77 0,176 0,73 239', ice) +
+      poly('718 0,774 0,610 354,549 354', ice) +
+      poly('787 0,804 0,642 354,623 354', ice),
+  )
+}
+function view() {
+  const { distant, towers, rail, near } = cityRows()
+  return (
+    starscape() +
+    aurelia() +
+    clouds() +
     shuttle() +
-    city() +
-    fade(
-      0.07,
-      poly('77 0,176 0,73 239', ice) +
-        poly('718 0,774 0,610 354,549 354', ice) +
-        poly('787 0,804 0,642 354,623 354', ice),
-    )
+    distant +
+    towers +
+    rail +
+    near +
+    glare()
   )
 }
 function pylon() {
@@ -492,14 +509,38 @@ function floor() {
     )
   )
 }
+const defs = {
+  sky: gradient('set-dusk', '#292654', '#8874bc', '#ffad93', '#ffc991'),
+  planet: gradient('set-orb', '#ffe1a2', '#ff9e6c', '#dd6085'),
+  deck: gradient('set-floor', '#779dba', '#547fa2', '#24375e'),
+  mask: '<ClipPath id="set-planet">' + dot(0, 0, 77, paper) + '</ClipPath>',
+}
 export function room() {
   return layer(
     view() + frame() + floor(),
-    gradient('set-dusk', '#292654', '#8874bc', '#ffad93', '#ffc991') +
-      gradient('set-orb', '#ffe1a2', '#ff9e6c', '#dd6085') +
-      gradient('set-floor', '#779dba', '#547fa2', '#24375e') +
-      '<ClipPath id="set-planet">' +
-      dot(0, 0, 77, paper) +
-      '</ClipPath>',
+    defs.sky + defs.planet + defs.deck + defs.mask,
   )
+}
+
+// Reuse the same MoonXML drawings on separate depth planes in the spatial shot.
+export const stationArt = {
+  layer,
+  defs,
+  starscape,
+  aurelia,
+  clouds,
+  shuttle,
+  cityRows,
+  glare,
+  frame,
+  stool,
+  rect,
+  line,
+  poly,
+  repeat,
+  fade,
+  at,
+  arc,
+  m,
+  q,
 }

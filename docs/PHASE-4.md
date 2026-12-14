@@ -10,7 +10,7 @@ In *Return Policy*, George carries a planet to the counter, sets it down and sta
 
 **The next test** is one uninterrupted shot. A courier turns toward a customer mid-sentence, stands, steps around a counter and passes over a parcel. The camera moves. The customer changes their mind. Can an artist revise that last reaction without rebuilding the exchange?
 
-M46 provides a model sheet for Mira, the courier. [M47](FACIAL-ACTING.md) adds facial controls. [M48](DIALOGUE.md) adds dialogue editing and an offline audition. [M49](FULL-BODY.md) adds full-body actions, measured contacts and a handoff editor. The [reference map](BODY-REFERENCES.md) identifies production tools and design sources. M50–M54 extend these tools. **M55 updates and verifies all four SVG-Agent skills before production starts on M56**, the original five-minute pilot. The remaining milestones describe planned work and acceptance tests.
+M46 provides a model sheet for Mira, the courier. [M47](FACIAL-ACTING.md) adds facial controls. [M48](DIALOGUE.md) adds dialogue editing and an offline audition. [M49](FULL-BODY.md) adds full-body actions, measured contacts and a handoff editor. [M49.1](SPATIAL.md) adds perspective, depth-aware contact and inward grips. The [reference map](BODY-REFERENCES.md) identifies production tools and design sources. M50–M54 extend these tools. **M55 updates and verifies all four SVG-Agent skills before production starts on M56**, the original five-minute pilot. The remaining milestones describe planned work and acceptance tests.
 
 ### Delivery order
 
@@ -20,9 +20,10 @@ M46 provides a model sheet for Mira, the courier. [M47](FACIAL-ACTING.md) adds f
 | M47 · Facial acting | M46 | Keep a skeptical expression through a change of view. |
 | M48 · Dialogue | M47 | Replace a line without disrupting the listener. |
 | M49 · Full-body acting | M46 | Stand up, plant a foot and transfer a parcel. |
-| M50 · Turns and overlap | M47–M49 | Turn while speaking without exposing hidden features. |
+| M49.1 · Perspective and grips | M49 | Walk toward the lens and pass a turning parcel without losing contact. |
+| M50 · Turns and overlap | M47–M49.1 | Turn while speaking without exposing hidden features. |
 | M51 · Inbetweens | M50 | Change the timing of a fast action and keep the key poses. |
-| M52 · Blender integration | M49 | Follow a 3D handle with an editable SVG hand. |
+| M52 · Blender integration | M49.1 | Follow a 3D handle with an editable SVG hand. |
 | M53 · Hybrid scenes | M50–M52 | Move the camera through the uninterrupted exchange. |
 | M54 · Recurring cast and sets | M48, M53 | Reuse the cast and location in a second scene. |
 | M55 · Skills and rehearsal | M46–M54 | Produce and revise a new scene using the updated skills. |
@@ -68,6 +69,14 @@ See [The Handoff](FULL-BODY.md) for the editable scene, command examples and bro
 Build reusable sit, stand, step, reach and release actions. Connect hands and feet to moving targets through named sockets. Record who controls an object before, during and after a transfer. Give each visible hand a suitable open, gripping or releasing drawing.
 
 **Acceptance test.** Show the entire body during a rise from a chair. Pass the parcel between characters of different heights. Measure planted feet and grip positions on every contact frame. Insert an unreachable target and require a report that identifies the failing frame. Review the fingers at full size.
+
+### M49.1 · Perspective, ground contact and grips
+
+See [The Handoff in perspective](SPATIAL.md) for the stage editor and the [camera guide](PROJECTION.md) for lens conventions and independent calibration.
+
+Use one camera for the set, floor, bodies and parcel. Solve reaches in three dimensions before projection. Give each handle an inward direction, an approach and a rule for which fingers pass behind the object. Bake the result to editable SVG tracks.
+
+**Acceptance test.** Replay the same exchange while the courier steps toward the lens and the camera moves in. Compare both cuts at the same frame. Check every planted foot, grip, wrist seam and drawing change in both directions. Measure hand size at equal magnification. Reject a depth-only miss. Check the lens against Blender on an independent calibration shot.
 
 ### M50 · Turns and changing visibility
 

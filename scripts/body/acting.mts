@@ -4,11 +4,11 @@ import type { PropertyTrack } from '../../src/motion/core'
 type Beats = [number, number][]
 const shadowId = (actor: string, socket = '') =>
   actor + '-shadow' + (socket ? '-' + socket : '')
-export function shadows(plan: BodyPlan) {
+export function shadows(plan: BodyPlan, centerY = 467) {
   return plan.actors
     .map((a) => {
       const cast = (id: string, r: number, h: number) =>
-        `<g id="${id}" data-motion-units="document"><ellipse cx="0" cy="467" rx="${r}" ry="${h}" fill="#161337" fill-opacity=".38"/></g>`
+        `<g id="${id}" data-motion-units="document"><ellipse cx="0" cy="${centerY}" rx="${r}" ry="${h}" fill="#161337" fill-opacity=".38"/></g>`
       return (
         cast(shadowId(a.id), 64, 8) +
         a.feet.map((f) => cast(shadowId(a.id, f.socket), 26, 4)).join('')
