@@ -15,7 +15,7 @@ controller.destroy()
 
 The container needs nonzero dimensions. Playback starts paused, stops at the endpoint, suspends hidden/offscreen time, and honors reduced motion. Explicit seek remains available. `revert()` pauses at the first film frame. The core has no DOM or Pixi dependency; the player lazy-loads Pixi only for mesh projects.
 
-Film v1 embeds ordinary Studio projects in a `projects` registry. Shots contain `id`, `project`, `durationFrames`, `motionStartFrame`, camera keys, visibility cues, and notes. Film dimensions and integer fps define a fixed composition. Camera keys are y-down composition centers and positive scale, starting at frame zero. Their optional easing applies to the outgoing segment. Shots abut; the film endpoint holds the last frame. No audio or transitions in v1.
+Film v1 embeds ordinary Studio projects in a `projects` registry. Shots contain `id`, `project`, `durationFrames`, `motionStartFrame`, camera keys, visibility cues, and notes. Film dimensions and integer fps define a fixed composition. Camera keys are y-down composition centers and positive scale, starting at frame zero. Their optional easing applies to the outgoing segment. Shots abut; the film endpoint holds the last frame. The optional audio extension adds a soundtrack. Cuts have no transition frames.
 
 Visibility targets need frame-zero state, ordered cues, and no competing opacity track. The renderer applies visibility after motion. Film motion amplitudes are resolved in the fixed viewport before camera/display scaling; ordinary motion consumers retain existing screen-pixel behavior. `MotionOptions.referenceViewport` supplies this coordinate reference to the SVG renderer. Rig-generated textures preserve 2x detail but crop transparent margins; optional `texture.rect` carries placement for static WebGL fallback. Existing full-document textures still work.
 
@@ -30,7 +30,7 @@ npm run film -- render film.project.json /tmp/render-new
 npm run film -- hyperframes film.project.json /tmp/hf-new --start 2
 ```
 
-Output directories must be new. Packaging embeds all project data and bundles the browser player: open `film.html` with `player.js` beside it, including from file://. Capture defaults to first/middle/last shot frames. Render drives exact frame seeks and writes a PNG sequence plus silent H.264 MP4 (CRF18/yuv420p). Chromium, FFmpeg, and ffprobe must already be installed. Encoding metadata and input/frame hashes are recorded in `manifest.json`; missing FFmpeg leaves PNGs but fails MP4 completion. Runtime diagnostics and static WebGL fallback fail capture/export. Deterministic raster hashes are scoped to the same browser environment; encoded video is lossy.
+Output directories must be new. Packaging embeds all project data and bundles the browser player: open `film.html` with `player.js` beside it, including from file://. Capture defaults to first/middle/last shot frames. Render drives exact frame seeks and writes a PNG sequence plus an H.264 MP4 (CRF18/yuv420p). Films with audio include a stereo AAC track. Chromium, FFmpeg, and ffprobe must already be installed. Encoding metadata and input/frame hashes are recorded in `manifest.json`; missing FFmpeg leaves PNGs but fails MP4 completion. Runtime diagnostics and static WebGL fallback fail capture/export. Deterministic raster hashes are scoped to the same browser environment; encoded video is lossy.
 
 `npm run film -- hyperframes film.project.json /tmp/hf-new --start 2` bundles `src/film/hyperframes.ts` as `svg-agent-film.js` (global `SVGAgentFilm`) and writes `snippet.html`, a HyperFrames clip with the film inlined. `mountHyperFramesFilm(container, film, { start })` listens for HyperFrames' `hf-seek` event, renders film time `max(0, time − start)`, and passes that render to `detail.waitUntil` so HyperFrames captures after it. Playback, reduced-motion and off-screen pausing are disabled: HyperFrames seeks every frame. The listener is registered synchronously so no early seek is lost, and the container must already have a size.
 
@@ -51,3 +51,7 @@ See [Relight an SVG film](../../docs/LIGHTING.md) to change materials and time o
 ## Particles and atmosphere
 
 See [Add particles to an SVG film](../../docs/PARTICLES.md) for seeded sparks, mist and petals, preview settings and frame budgets.
+
+## Synchronized audio
+
+See [Soundtracks and cues](../../docs/AUDIO.md) for local WAV input, Web Audio playback, performance timing, offline packaging, and AAC export.

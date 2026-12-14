@@ -7,17 +7,36 @@ import { spawnSync } from 'node:child_process';
 import { createServer } from 'vite';
 import { chromium } from '@playwright/test';
 import { build } from 'esbuild';
-import {holdAction,continuityReport,portableFilm} from '../src/film/revisions';
+import {attachSound,writeSound} from './film-audio.mts';
+import {resolveCues} from '../src/film/audio';
+import {alignAction,holdAction,continuityReport,portableFilm} from '../src/film/revisions';
 import { particleReport, particleSchema } from '../src/film/particles';
 import { parseFilm, evaluateFilm, totalFrames } from '../src/film/core';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const hash = (s: string | Buffer) => createHash('sha256').update(s).digest('hex');
 async function main() {
     const [mode, input, output, ...args] = process.argv.slice(2);
-    if (!mode || !input || !['particles', 'light', 'camera', 'depth', 'preview', 'validate', 'inspect', 'capture', 'render', 'package', 'hyperframes','hold','portable'].includes(mode))
-        throw Error('Usage: film-agent.mts particles <film.json> <new-output-dir> <recipe.json> <shot-id> | light <film.json> <new-output-dir> <lighting.json> | camera <film.json> <new-output-dir> <plan.json> | depth <film.json> <new-output-dir> <plan.json> | preview <film.json> <new-output-dir> <requests.json> | hold <film.json> <new.json> <shot-id> <local-frame> <frames> | portable <film.json> <new.json> | validate|inspect <film.json> | capture|render|package <film.json> <new-output-dir> [--frames 0,191,192] | hyperframes <film.json> <new-output-dir> [--start 0]');
+    if (!mode || !input || !['sound','align','particles', 'light', 'camera', 'depth', 'preview', 'validate', 'inspect', 'capture', 'render', 'package', 'hyperframes','hold','portable'].includes(mode))
+        throw Error('Usage: film-agent.mts sound <film.json> <new-output-dir> <recipe.json> | align <film.json> <new.json> <shot-id> <hold-frame> <action-frame> <cue-id> | particles <film.json> <new-output-dir> <recipe.json> <shot-id> | light <film.json> <new-output-dir> <lighting.json> | camera <film.json> <new-output-dir> <plan.json> | depth <film.json> <new-output-dir> <plan.json> | preview <film.json> <new-output-dir> <requests.json> | hold <film.json> <new.json> <shot-id> <local-frame> <frames> | portable <film.json> <new.json> | validate|inspect <film.json> | capture|render|package <film.json> <new-output-dir> [--frames 0,191,192] | hyperframes <film.json> <new-output-dir> [--start 0]');
     const source = await readFile(resolve(input), 'utf8'), film = parseFilm(JSON.parse(source)), count = totalFrames(film);
+    if (mode === 'sound') {
+        if (!output || !args[0]) throw Error('Supply an output directory and sound recipe');
+        const next=await attachSound(film,resolve(args[0]));
+        await mkdir(resolve(output));
+        const report=await writeSound(next,resolve(output));
+        await writeFile(join(output,'film.project.json'),JSON.stringify(next),{flag:'wx'});
+        console.log(JSON.stringify({output,...report}));
+        return;
+    }
+    if (mode === 'align') {
+        if (!output || args.length !== 4) throw Error('Supply a shot, hold frame, action frame and cue');
+        const next=alignAction(film,args[0]!,Number(args[1]),Number(args[2]),args[3]!);
+        await writeFile(resolve(output),JSON.stringify(next),{flag:'wx'});
+        console.log(JSON.stringify({output,...resolveCues(next,next.audio!)}));
+        return;
+    }
     if (mode === 'hold' || mode === 'portable') {
+        if (mode==='portable' && film.audio) console.warn('Compatible Film v1 omits audio. Keep the original project.');
         if (!output) throw Error('Missing output JSON path');
         if (mode === 'portable' && film.shots.some(s => s.particles))
             console.warn('Compatible Film v1 omits decorative particles. Keep the original project.');
@@ -27,7 +46,7 @@ async function main() {
         return;
     }
     if (mode === 'validate' || mode === 'inspect') {
-        console.log(JSON.stringify({ ok: true, id: film.id, totalFrames: count, duration: count / film.fps, ...(mode==='inspect'?{continuity:continuityReport(film)}:{}), shots: film.shots.map((s, i) => ({ id: s.id, start: film.shots.slice(0, i).reduce((n, s) => n + s.durationFrames, 0), frames: s.durationFrames, project: s.project, ...(s.particles && {particles:particleReport(s.particles)}) })) }));
+        console.log(JSON.stringify({ ok: true, id: film.id, totalFrames: count, duration: count / film.fps, ...(film.audio && {sound:resolveCues(film,film.audio)}), ...(mode==='inspect'?{continuity:continuityReport(film)}:{}), shots: film.shots.map((s, i) => ({ id: s.id, start: film.shots.slice(0, i).reduce((n, s) => n + s.durationFrames, 0), frames: s.durationFrames, project: s.project, ...(s.particles && {particles:particleReport(s.particles)}) })) }));
         return;
     }
     if (!output)
@@ -79,6 +98,8 @@ async function main() {
     }
     await mkdir(out, { recursive: true });
     await writeFile(join(out, 'film.project.json'), JSON.stringify(film));
+    const sound = film.audio && ['render','package','hyperframes'].includes(mode) ? await writeSound(film,out) : undefined;
+    if (mode==='hyperframes' && sound) console.warn('HyperFrames controls the picture clock. Add mix.wav on its audio timeline at the same start.');
     if (mode === 'preview') {
         if (!args[0]) throw Error('Expected a preview request file');
         const {previewFrames} = await import('../src/film/preview');
@@ -156,7 +177,7 @@ async function main() {
         started = now;
         stage = next;
     };
-    const manifest: any = { version: 1, id: film.id, sourceSha256: hash(source), width: film.width, height: film.height, fps: film.fps, totalFrames: count, frames: [], diagnostics: [], visualReview: 'pending', node: process.version, renderer:'chromium', stages };
+    const manifest: any = { version: 1, sound, id: film.id, sourceSha256: hash(source), width: film.width, height: film.height, fps: film.fps, totalFrames: count, frames: [], diagnostics: [], visualReview: 'pending', node: process.version, renderer:'chromium', stages };
     try {
     const server = await createServer({ configFile: join(root, 'web/studio.vite.config.ts'), logLevel: 'silent', server: { host: '127.0.0.1', port: 0, open: false } });
     let browser: Awaited<ReturnType<typeof chromium.launch>> | undefined;
@@ -174,7 +195,7 @@ async function main() {
         await page.goto(`http://127.0.0.1:${address.port}/film.html`);
         await page.waitForFunction(() => !!(window as any).filmCapture);
         await page.addStyleTag({ content: `body{margin:0}main{padding:0;margin:0;max-width:none}main>*:not(#stage){display:none!important}#stage{width:${film.width}px;height:${film.height}px;aspect-ratio:auto;border:0;box-shadow:none}` });
-        await page.evaluate(f => (window as any).filmCapture.load(f), film);
+        await page.evaluate(f => (window as any).filmCapture.load(f), {...film, audio:undefined});
         advance('capture');
         for (const frame of frames) {
             const begin = performance.now();
@@ -235,7 +256,7 @@ async function main() {
             await writeFile(join(out, 'manifest.json'), JSON.stringify(manifest, null, 2));
             throw Error('PNG sequence complete; FFmpeg missing, MP4 incomplete');
         }
-        const ffargs = ['-v', 'error', '-framerate', String(film.fps), '-i', join(out, 'frame-%06d.png'), '-frames:v', String(count), '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', join(out, `${film.id}.mp4`)];
+        const ffargs = ['-v', 'error', '-framerate', String(film.fps), '-i', join(out, 'frame-%06d.png'), ...(sound ? ['-i',join(out,'mix.wav'),'-map','0:v:0','-map','1:a:0','-c:a','aac','-b:a','256k'] : ['-frames:v',String(count),'-an']), '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', join(out, `${film.id}.mp4`)];
         manifest.encoderArgs = ffargs;
         const encoded = spawnSync('ffmpeg', ffargs, { encoding: 'utf8' });
         if (encoded.status !== 0)
@@ -247,7 +268,13 @@ async function main() {
             throw Error('ffprobe failed');
         manifest.video = JSON.parse(probe.stdout);
         const stream = manifest.video.streams[0];
-        if (manifest.video.streams.length !== 1 || stream.width !== film.width || stream.height !== film.height || Number(stream.nb_read_frames) !== count || stream.avg_frame_rate !== `${film.fps}/1` || Math.abs(Number(manifest.video.format.duration) - count / film.fps) > .001)
+        if (sound) {
+            const a = manifest.video.streams[1];
+            if (a?.codec_name !== 'aac' || Number(a.sample_rate)!==sound.sampleRate || a.channels!==2 ||
+                !(Math.abs(Number(a.duration)-count/film.fps) <= 1/film.fps) || Math.abs(Number(a.start_time)) > 1/film.fps)
+                throw Error('Encoded soundtrack acceptance failed');
+        }
+        if (manifest.video.streams.length !== (sound ? 2 : 1) || stream.width !== film.width || stream.height !== film.height || Number(stream.nb_read_frames) !== count || stream.avg_frame_rate !== `${film.fps}/1` || Math.abs(Number(manifest.video.format.duration) - count / film.fps) > .001)
             throw Error('Encoded video acceptance failed');
         const qualityArgs = ['-i', join(out, `${film.id}.mp4`), '-framerate', String(film.fps), '-i', join(out, 'frame-%06d.png'), '-lavfi', '[0:v]format=yuv420p[a];[1:v]format=yuv420p[b];[a][b]psnr', '-f', 'null', '-'];
         const quality = spawnSync('ffmpeg', qualityArgs, { encoding: 'utf8' }), match = quality.stderr.match(/average:([\d.]+|inf)/);

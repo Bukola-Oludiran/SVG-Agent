@@ -1,3 +1,4 @@
+import { resolveCues } from './audio'
 import { cameraSchema, solveCamera, type SubjectFrame } from './camera'
 import { compileMotion } from '../motion/core'
 import { parseFilm, shotMotion, evaluateFilm, type FilmProject } from './core'
@@ -27,6 +28,7 @@ export function holdAction(
 // Resolve linked shot timing for players that understand only original Film v1.
 export function portableFilm(input: FilmProject) {
   const film = parseFilm(input)
+  delete film.audio
   for (const shot of film.shots) {
     if (shot.performance?.hold) {
       const p = film.projects[shot.project]!
@@ -149,4 +151,35 @@ export function directCamera(
   const { keys, report } = solveCamera(film, shot, plan, measurements)
   shot.camera = keys
   return { film: parseFilm(film), plan, report }
+}
+
+// The event is a shot-local frame on the original, unheld action.
+export function alignAction(
+  input: FilmProject,
+  shotId: string,
+  holdFrame: number,
+  eventFrame: number,
+  cueId: string,
+) {
+  const film = parseFilm(input),
+    audio = film.audio
+  const i = film.shots.findIndex((s) => s.id === shotId)
+  if (!audio || i < 0) throw Error('Need a soundtrack and a shot')
+  const cue = audio.cues.find((c) => c.id === cueId)
+  if (!cue || cue.followAction) throw Error('Choose a fixed cue for alignment')
+  const start = film.shots
+    .slice(0, i)
+    .reduce((sum, s) => sum + s.durationFrames, 0)
+  const target =
+    resolveCues(film, audio).cues.find((c) => c.id === cueId)!.frame - start
+  if (
+    !Number.isSafeInteger(eventFrame) ||
+    eventFrame <= holdFrame ||
+    target < eventFrame ||
+    target >= film.shots[i]!.durationFrames
+  )
+    throw Error(
+      'Choose an event after the hold and a cue at or after the event in the same shot',
+    )
+  return holdAction(film, shotId, holdFrame, target - eventFrame)
 }

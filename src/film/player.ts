@@ -1,3 +1,4 @@
+import { audioPlayer } from './audio-player';
 import { sampleParticles, type ParticleQuality } from './particles';
 import { particleLayer } from './particle-layer';
 import { compileMotion } from '../motion/core';
@@ -20,6 +21,8 @@ export interface FilmController {
     readonly time: number;
     readonly diagnostics: Diagnostic[];
     setParticleQuality(quality: ParticleQuality): Promise<void>;
+    enableAudio(enabled: boolean): Promise<void>;
+    setPlaybackRate(rate: number): void;
     play(): void;
     pause(): void;
     seek(seconds: number, preview?: PreviewPose): Promise<void>;
@@ -62,6 +65,8 @@ export async function createFilm(container: HTMLElement, input: unknown, options
     viewport.append(composition);
     container.append(viewport);
     let dead = false, time = 0, wanted = false, visible = true, raf = 0, previous: number | undefined, serial = 0, queue = Promise.resolve(), active = -1;
+    const sound = film.audio && audioPlayer(film, film.audio);
+    let rate = 1, seeking = false;
     const diagnostics: Diagnostic[] = [];
     type Mounted = {
         index: number;
@@ -174,9 +179,15 @@ export async function createFilm(container: HTMLElement, input: unknown, options
         if (!Number.isFinite(seconds))
             return Promise.reject(Error('Time must be finite'));
         const ticket = ++serial;
-        previous = undefined;
+        stop();
+        seeking = true;
         const task = queue.catch(() => { }).then(() => present(seconds, ticket, preview));
         queue = task;
+        void task.then(() => {
+            if (ticket === serial) { seeking = false; resume(); }
+        }, () => {
+            if (ticket === serial) { seeking = false; wanted = false; }
+        });
         // Queue bounded preloading. Never let its failure hide a successful current frame.
         void task.then(() => { if (!dead && ticket === serial && active + 1 < film.shots.length) {
             queue = queue.catch(() => { }).then(async () => { if (!dead && ticket === serial)
@@ -184,20 +195,21 @@ export async function createFilm(container: HTMLElement, input: unknown, options
         } }).catch(() => { });
         return task;
     }
-    const stop = () => { cancelAnimationFrame(raf); raf = 0; previous = undefined; };
+    const stop = () => { sound?.stop(); cancelAnimationFrame(raf); raf = 0; previous = undefined; };
     async function tick(now: number) {
         raf = 0;
-        if (dead || !wanted || !visible || document.hidden || reduced()) {
-            previous = undefined;
+        if (dead || seeking || !wanted || !visible || document.hidden || reduced()) {
+            stop();
             return;
         }
-        const next = Math.min(duration, time + (previous === undefined ? 0 : (now - previous) / 1000));
+        const next = Math.min(duration, sound?.time ?? (time + (previous === undefined ? 0 : rate * (now - previous) / 1000)));
         previous = now;
         try {
             const ticket = ++serial;
             const task = queue.catch(() => { }).then(() => present(next, ticket));
             queue = task;
             await task;
+            if (ticket !== serial) return;
         }
         catch (e) {
             report(e);
@@ -208,12 +220,15 @@ export async function createFilm(container: HTMLElement, input: unknown, options
             queue = queue.catch(() => { }).then(async () => { if (!dead && active + 1 === preload)
                 await mount(preload); }).catch(report);
         }
-        if (next >= duration)
-            wanted = false;
+        if (next >= duration) wanted = false;
+        if (!wanted) sound?.stop();
         resume();
     }
-    function resume() { if (!dead && wanted && visible && !document.hidden && !reduced() && !raf)
-        raf = requestAnimationFrame(now => void tick(now)); }
+    function resume() {
+        if (dead || seeking || !wanted || !visible || document.hidden || reduced()) return;
+        sound?.start(time, rate);
+        if (!raf) raf = requestAnimationFrame(now => void tick(now));
+    }
     const visibility = () => { stop(); resume(); };
     const onReduced = () => {
         stop();
@@ -226,7 +241,7 @@ export async function createFilm(container: HTMLElement, input: unknown, options
     const observer = options.observeVisibility === false ? undefined : new IntersectionObserver(entries => { visible = entries[0]?.isIntersecting ?? true; visibility(); });
     observer?.observe(container);
     function destroy() { if (dead)
-        return; dead = true; wanted = false; ++serial; stop(); resize.disconnect(); observer?.disconnect(); media.removeEventListener('change', onReduced); document.removeEventListener('visibilitychange', visibility); for (const key of cache.keys())
+        return; dead = true; wanted = false; ++serial; stop(); sound?.destroy(); resize.disconnect(); observer?.disconnect(); media.removeEventListener('change', onReduced); document.removeEventListener('visibilitychange', visibility); for (const key of cache.keys())
         remove(key); viewport.remove(); }
     try {
         await seek(0);
@@ -235,7 +250,20 @@ export async function createFilm(container: HTMLElement, input: unknown, options
         destroy();
         throw e;
     }
-    return { setParticleQuality(next) {
+    return {
+        async enableAudio(enabled) {
+            if (dead) throw Error('Film destroyed');
+            if (!sound) return;
+            await sound.enable(enabled);
+            resume();
+        },
+        setPlaybackRate(value) {
+            if (!Number.isFinite(value) || value < 0.25 || value > 4) throw Error('Playback rate must be 0.25 to 4');
+            stop();
+            rate = value;
+            resume();
+        },
+        setParticleQuality(next) {
             quality = next;
             return seek(time);
         }, get particleStats() { return particleStats; }, get time() { return time; }, get diagnostics() { return diagnostics; }, play() { if (dead || reduced())

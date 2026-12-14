@@ -1,3 +1,4 @@
+import { soundControls } from './sound';
 import { depthControls } from './depth';
 import { continuityReport,holdAction,portableFilm } from '../src/film/revisions';
 import { createFilm } from '../src/film/player';
@@ -43,6 +44,11 @@ function showCuts(film:FilmProject,selected?:string){
         return item;
     }));
 }
+const sound = soundControls(() => player, pause, async film => {
+    const time = player?.time ?? 0;
+    await load(film);
+    await player?.seek(time);
+}, showError);
 const depth = depthControls(() => project, async film => {
     const time = player?.time ?? 0;
     await load(film, undefined, true);
@@ -77,9 +83,12 @@ async function load(input: unknown,selected?:string,projecting=false) {
         return;
     }
     player = created;
+    sound.show(project);
     const hasParticles = project.shots.some(s => s.particles);
-    el('portable').textContent = hasParticles ? 'Download compatible film without particles' : 'Download compatible film';
-    el('shot').textContent = hasParticles ? 'Download current shot without particles' : 'Download current shot';
+    const omitted = [hasParticles && 'particles', project.audio && 'audio'].filter(Boolean).join(' or ');
+    const suffix = omitted ? ' without ' + omitted : '';
+    el('portable').textContent = 'Download compatible film' + suffix;
+    el('shot').textContent = 'Download current shot' + suffix;
     showCuts(project,selected);
     const markers = el('markers');
     markers.replaceChildren();
@@ -123,7 +132,13 @@ else if (player) {
     }
     playing = true;
     el('play').textContent = 'Pause';
-    player.play();
+    if (project?.audio) {
+        const active = player;
+        const restart = active.time >= Number(slider.max) ? active.seek(0) : Promise.resolve();
+        void Promise.all([sound.unlock(), restart]).then(() => {
+            if (playing && active === player) active.play();
+        }).catch(showError);
+    } else player.play();
 } };
 slider.oninput = () => { pause(); void player?.seek(Number(slider.value)).catch(showError); };
 el('rest').onclick = () => { pause(); void player?.revert().catch(showError); };

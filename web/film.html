@@ -1,5 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Motion Studio · Film</title><style>
 *{box-sizing:border-box}body{margin:0;background:#eae3d7;color:#392d26;font:15px/1.5 system-ui,sans-serif}main{max-width:1360px;padding:28px;margin:auto}h1{font:normal 36px Georgia;margin:4px 0 16px}.eyebrow{text-transform:uppercase;letter-spacing:.2em;font-size:11px}#stage{width:100%;aspect-ratio:16/9;background:#faf4e7;border:1px solid #cec0ab;box-shadow:0 15px 50px #392d2610}.controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:18px 0}button,.file{font:inherit;border:1px solid #a89980;border-radius:7px;background:#faf4e7;padding:8px 16px;color:inherit;cursor:pointer}#play{background:#392d26;color:#faf4e7}#seek{flex:1;min-width:140px;accent-color:#83633b}#markers{display:flex;gap:10px}#markers button{flex:1;text-align:left;font-size:12px}#status,footer{font-size:12px;color:#6b5a49}#clock{font-variant-numeric:tabular-nums}input[type=file]{max-width:280px}
+#sound{margin:12px 0 18px;border:1px solid #d6c7b1;border-radius:10px;padding:12px 16px;background:#f6f0e4}
+#sound .controls{margin:0;gap:10px}#sound summary{cursor:pointer;font-weight:600}#sound details{margin-top:9px}
+#sound select,#cues button{font:inherit;font-size:13px;background:#fffaf2;border:1px solid #cbbfae;border-radius:6px;padding:6px;color:inherit}
+#cues{display:flex;flex-wrap:wrap;gap:5px}#cues button:hover,#cues button:focus{background:#275a4f;color:white}
+.stem{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}.stem strong{min-width:9em}.stem input{vertical-align:middle;accent-color:#275a4f}.stem output{font-variant-numeric:tabular-nums;min-width:3em}
 #atmosphere{font-size:14px;margin:10px 0 16px}#particle-quality{font:inherit;padding:5px 8px;margin:0 12px 0 5px;border:1px solid #a89980;border-radius:6px;background:#faf4e7;color:inherit}
 #direction{margin:18px 0;padding:14px 18px;background:#f6f0e4;border:1px solid #d6c7b1;border-radius:10px}
 #direction summary{cursor:pointer;font-weight:600}
@@ -17,6 +22,13 @@ button:disabled{opacity:.5;cursor:default}
 #apply-depth{background:#275a4f;color:white}
 </style></head><body><main>
 <div class="eyebrow">SVG-Agent / Film Studio</div><h1 id="title">A film from editable drawings</h1><div class="controls"><label class="file">Open film <input id="open" type="file" accept=".json"></label><button id="save">Download film</button><button id="shot">Download current shot</button></div><div id="stage"></div><div class="controls"><button id="play">Play</button><button id="rest">Start</button><label for="seek">Timeline</label><input id="seek" type="range" min="0" max="24" value="0" step="0.0416666667"><output id="clock">0.00 s</output></div>
+<section id="sound" hidden aria-label="Soundtrack">
+<div class="controls"><label><input id="mute" type="checkbox"> Mute playback</label>
+<label>Speed <select id="rate"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+<nav id="cues" aria-label="Jump to cue"></nav></div>
+<details><summary>Mix soundtrack</summary>
+<form id="mix"><div id="tracks"></div><button type="submit">Apply mix</button> Resume with Play. Download film saves the applied mix.</form>
+</details></section>
 <div id="atmosphere" hidden>
 <label>Particles <select id="particle-quality">
 <option value="final">Full</option>

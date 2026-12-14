@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "sampleRate": 48000,
+  "sources": [
+    {
+      "id": "music",
+      "file": "score.wav",
+      "terms": "Original Wandering Bell score and whale call. For editing and rendering this project. No third-party samples."
+    },
+    {
+      "id": "bell",
+      "file": "bell.wav",
+      "terms": "Original synthesized bell for The Wandering Bell. For editing and rendering this project."
+    },
+    {
+      "id": "wind",
+      "file": "wind.wav",
+      "terms": "Original synthesized air and wind for The Wandering Bell. For editing and rendering this project."
+    }
+  ],
+  "cues": [
+    { "id": "Overture", "frame": 0 },
+    { "id": "First bell", "shot": "passage", "frame": 8 },
+    { "id": "Eye closes", "shot": "passage", "frame": 102 },
+    { "id": "Reveal", "shot": "passage", "frame": 181 },
+    { "id": "Cranes", "frame": 276 },
+    { "id": "Last bell", "shot": "passage", "frame": 333 }
+  ],
+  "clips": [
+    { "id": "Music", "source": "music", "cue": "Overture" },
+    { "id": "Wind", "source": "wind", "cue": "Overture" },
+    {
+      "id": "Bell",
+      "source": "bell",
+      "cue": "First bell",
+      "offsetFrames": -1,
+      "trimStart": 7
+    }
+  ]
+}
