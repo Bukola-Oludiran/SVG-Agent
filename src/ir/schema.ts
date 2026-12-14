@@ -1,3 +1,4 @@
+import { surfaces } from './lighting'
 import { sceneryParameters } from './scenery'
 import { validateScenery } from '../components/scenery'
 // Runtime validation for the authoring IR + the JSON Schema handed to Claude's
@@ -48,7 +49,7 @@ const Transform = z.object({
 })
 
 // ── Illustration ("Picasso") material/light layer (optional, inert in logo IR) ──
-const MaterialPreset = z.enum(['matte-plastic', 'brushed-metal', 'glossy-screen', 'matte-paper', 'rubber', 'glass'])
+const MaterialPreset = z.enum(['matte-plastic', 'brushed-metal', 'glossy-screen', 'matte-paper', 'rubber', 'glass', ...surfaces])
 const Jitter = z.object({
   rotationDeg: z.number().optional(),
   offset: z.number().optional(),

@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "project": "valley",
+  "axis": "up",
+  "light": {
+    "angleDeg": 64,
+    "elevation": 24,
+    "intensity": 0.94,
+    "color": "#8FF7FF"
+  },
+  "ambient": {
+    "shadow": "#080C27",
+    "mid": "#27507B",
+    "highlight": "#B8DEFF",
+    "haze": "#5085C4",
+    "density": 0.32
+  },
+  "amount": 1,
+  "emission": 1,
+  "rim": 1,
+  "detail": "full",
+  "locked": ["iris"],
+  "lockedColors": ["#FFF7C9"],
+  "palette": {
+    "#FFF5BE": "#C0F6FF",
+    "#FFE4A2": "#82CDE8",
+    "#EC965F": "#415AA3",
+    "#FFCD78": "#86CAE8",
+    "#DB7660": "#293976",
+    "#B76359": "#283D80",
+    "#FB9554": "#4F91CD",
+    "#965263": "#1D2358",
+    "#343953": "#101D47",
+    "#58425A": "#243470",
+    "#C96444": "#4E84B3",
+    "#FFCC79": "#4278AE",
+    "#FFF2B5": "#9EDCFF",
+    "#303C51": "#10153B",
+    "#5E5363": "#1C3360",
+    "#C87852": "#60ADC1",
+    "#102538": "#080F2C",
+    "#102033": "#04071D",
+    "#653B42": "#101530",
+    "#AC4A35": "#184561",
+    "#F39050": "#264685",
+    "#FFE294": "#63BDD8",
+    "#FFB861": "#345A99",
+    "#FFDC89": "#7DDBED",
+    "#C25542": "#16245A",
+    "#FFB054": "#416BB0",
+    "#F6B556": "#FFA35B",
+    "#FF712C": "#FF8837",
+    "#CE3823": "#D44539",
+    "#57868A": "#33669B",
+    "#77DBCC": "#5BEDFF",
+    "#165464": "#103263",
+    "#257880": "#24568C",
+    "#7CD0BD": "#7EE4FF",
+    "#935342": "#79507B",
+    "#60BCC0": "#4CA9CF",
+    "#6EBEB0": "#5AAAE5",
+    "#9D624A": "#8A5692",
+    "#53A5A4": "#2F7CAD",
+    "#62B7B2": "#459DD0",
+    "#277483": "#17689F",
+    "#358890": "#2495CA",
+    "#60B8AE": "#4DE1F6",
+    "#0A1E32": "#080927",
+    "#59B9AE": "#6AD6E6",
+    "#982538": "#54174B",
+    "#BC3640": "#992555",
+    "#703332": "#9D493C",
+    "#FCB875": "#79BDEB",
+    "#E99657": "#4583CE",
+    "#FFFBDB": "#F7F8FF",
+    "#FFF6CD": "#CAF9FF"
+  },
+  "gradients": {
+    "sky": {
+      "colors": [
+        "#060B2B",
+        "#141E55",
+        "#293F8E",
+        "#507CC0",
+        "#886BBD",
+        "#A74F92"
+      ]
+    },
+    "day": {
+      "colors": ["#F7FEFF", "#D3FAFF", "#91DDFF"]
+    },
+    "aureole": {
+      "colors": ["#CFEEFF", "#59D5FF", "#3377FB"]
+    },
+    "light": {
+      "colors": ["#FFFBC2", "#FF9A2B", "#FF441F"],
+      "glow": true
+    },
+    "sapphire": {
+      "role": "lacquer",
+      "base": "#154986"
+    },
+    "lapis": {
+      "role": "lacquer",
+      "base": "#153265"
+    },
+    "silk": {
+      "role": "fabric",
+      "base": "#695889",
+      "highlight": "#FFC7AE"
+    },
+    "bronze": {
+      "role": "gold",
+      "base": "#FFA83A",
+      "highlight": "#FFF5C3"
+    },
+    "tile": {
+      "role": "lacquer",
+      "base": "#132D51"
+    },
+    "veil0": {
+      "colors": ["#111548", "#384E89", "#557AB6"]
+    },
+    "veil1": {
+      "colors": ["#1C285E", "#334875", "#49739F"]
+    },
+    "veil2": {
+      "colors": ["#181F59", "#2E538F", "#508BC2"]
+    },
+    "haze": {
+      "colors": ["#121853", "#1D467D", "#4486AE"]
+    },
+    "fog": {
+      "colors": ["#182369", "#132058", "#151A44"]
+    }
+  },
+  "overrides": [
+    {
+      "target": "highMist",
+      "depth": 8,
+      "surface": {
+        "role": "mist",
+        "base": "#73BBE0"
+      }
+    },
+    {
+      "target": "ridge0",
+      "depth": 6.4
+    },
+    {
+      "target": "ridge1",
+      "depth": 3.25
+    },
+    {
+      "target": "ridge2",
+      "depth": 2.18
+    },
+    {
+      "target": "cloudbank",
+      "depth": 1.65
+    },
+    {
+      "target": "pass",
+      "depth": 1.08
+    },
+    {
+      "target": "temple",
+      "palette": {
+        "#FFE4A2": "#FFE883",
+        "#FF712C": "#FFBD42",
+        "#CE3823": "#B52939",
+        "#F6B556": "#FF883F",
+        "#FFF5BE": "#FFE594"
+      }
+    },
+    {
+      "target": "bonsho",
+      "angleDeg": 123,
+      "palette": {
+        "#FFE4A2": "#FFFFB6",
+        "#F6B556": "#FFCD55"
+      }
+    },
+    {
+      "target": "embers",
+      "palette": {
+        "#FFF5BE": "#B1F6FF"
+      }
+    },
+    {
+      "target": "sun",
+      "palette": {
+        "#FFF5BE": "#90EFFF"
+      }
+    }
+  ]
+}

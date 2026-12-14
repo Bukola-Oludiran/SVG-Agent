@@ -1,3 +1,4 @@
+import { surfaces, surfaceGradient, type Surface } from '../ir/lighting'
 import { expandScenery } from '../components/scenery'
 // Authoring IR → resolved SVG element tree.
 //
@@ -1118,6 +1119,7 @@ interface MaterialCtx {
   light: Required<GlobalLight>
   elevation: number
   baseColor: string
+  solid?: string
 }
 
 interface MaterialOutput {
@@ -1217,7 +1219,15 @@ interface MaterialIds {
   cast: string
 }
 
+const illustrationSurface = (role: Surface, base: string): MaterialRow => (ctx, ids) => ({
+  fillDef: surfaceGradient(ids.fill, role, ctx.solid ?? base, ctx.light),
+})
+
 const MATERIAL_TABLE: Record<MaterialPreset, MaterialRow> = {
+  gold: illustrationSurface('gold', '#E4A541'),
+  lacquer: illustrationSurface('lacquer', '#9C2534'),
+  fabric: illustrationSurface('fabric', '#A7405D'),
+  mist: illustrationSurface('mist', '#A0B5CF'),
   // Soft top-lit linear. The gradient runs bbox `from {0.5,0}→{0.5,1}`; the outer
   // npMatrix y-flip propagates into objectBoundingBox space (invariant 6), so bbox
   // fraction 1 renders at the canvas TOP. The bright stop is therefore at offset 1
@@ -1368,13 +1378,16 @@ export function applyMaterials(doc: Document, _warnings: string[]): Materialized
       light,
       elevation: shape.elevation ?? 0,
       baseColor: baseColorOf(shape.paint),
+      solid: shape.paint?.fill?.kind === 'hex' && /^#(?:[a-f0-9]{3}|[a-f0-9]{6})$/i.test(shape.paint.fill.value) ? shape.paint.fill.value : undefined,
     }
     const out = MATERIAL_TABLE[shape.material](ctx, ids)
 
     const paint: Paint = { ...shape.paint }
 
-    // Merge fill: only if the shape has no explicit fill.
-    if (out.fillDef && paint.fill == null) {
+    // The four illustration surfaces shade an authored solid base. Keep
+    // explicit paint servers, transparent fills and legacy materials intact.
+    const tint = ctx.solid && surfaces.some(role => role === shape.material)
+    if (out.fillDef && (paint.fill == null || tint)) {
       addDef(out.fillDef)
       paint.fill = { kind: 'url', id: out.fillDef.id }
     }

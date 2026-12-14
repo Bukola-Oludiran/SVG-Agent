@@ -72,6 +72,7 @@ export type PathCmd =
 // and inert in logo IR (every resolver pass is a no-op when unset).
 
 export type MaterialPreset =
+  | import('./lighting').Surface
   | 'matte-plastic'
   | 'brushed-metal'
   | 'glossy-screen'

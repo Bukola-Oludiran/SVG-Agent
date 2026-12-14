@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lighting Studio · SVG-Agent</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #f4efdf;
+        --muted: #aab6c8;
+        --line: #343d50;
+        --navy: #151c2b;
+        --mint: #93e1d3;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #0e1420;
+        font:
+          14px/1.5 system-ui,
+          sans-serif;
+        color: var(--ink);
+      }
+      main {
+        max-width: 1660px;
+        padding: 26px clamp(16px, 3vw, 44px);
+        margin: auto;
+      }
+      header,
+      .row,
+      nav,
+      .pair {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      header,
+      .pair {
+        justify-content: space-between;
+      }
+      small {
+        color: var(--mint);
+        font-weight: 600;
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      h1 {
+        font:
+          normal clamp(28px, 3vw, 41px) Georgia,
+          serif;
+        margin: 5px 0 0;
+        letter-spacing: -0.02em;
+      }
+      section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 292px;
+        gap: 24px;
+        margin-top: 23px;
+      }
+      button,
+      select,
+      .file {
+        border: 1px solid #40495f;
+        border-radius: 7px;
+        padding: 8px 13px;
+        background: #1b2536;
+        color: var(--ink);
+        cursor: pointer;
+        font: inherit;
+      }
+      button:hover,
+      .file:hover,
+      select:hover {
+        border-color: var(--mint);
+      }
+      :focus-visible {
+        outline: 2px solid #ffbb61;
+        outline-offset: 3px;
+      }
+      button.primary {
+        background: var(--mint);
+        color: #132a2a;
+        border-color: transparent;
+        font-weight: 600;
+      }
+      button:disabled {
+        opacity: 0.48;
+        cursor: wait;
+      }
+      #monitor {
+        position: relative;
+        background: #060914;
+        isolation: isolate;
+        overflow: hidden;
+        border-radius: 11px;
+        --split: 50%;
+      }
+      .view,
+      .wipe {
+        position: absolute;
+        inset: 0;
+      }
+      #relit {
+        clip-path: inset(0 0 0 var(--split));
+      }
+      #divider {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: var(--split);
+        width: 1px;
+        background: #fff;
+        box-shadow: 0 0 5px #111;
+        pointer-events: none;
+      }
+      #divider:before {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        transform: translate(-50%, -50%);
+        content: '◂  ▸';
+        font-size: 14px;
+        color: #fff;
+        background: #15223ad9;
+        border: 1px solid #fff;
+        border-radius: 24px;
+        line-height: 33px;
+        text-align: center;
+        width: 34px;
+      }
+      .wipe {
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        margin: 0;
+        cursor: ew-resize;
+      }
+      #monitor:focus-within {
+        outline: 2px solid var(--mint);
+      }
+      #transport {
+        margin: 16px 0;
+      }
+      .row input {
+        flex: 1;
+        min-width: 90px;
+      }
+      #clock,
+      output {
+        font-variant-numeric: tabular-nums;
+      }
+      input[type='range'] {
+        accent-color: var(--mint);
+        cursor: pointer;
+      }
+      aside {
+        background: var(--navy);
+        padding: 18px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+      }
+      aside label {
+        display: block;
+        margin-top: 13px;
+        color: #dce2ed;
+      }
+      aside input[type='range'] {
+        width: 100%;
+        display: block;
+        margin: 6px 0;
+      }
+      aside output {
+        color: var(--mint);
+      }
+      aside select {
+        width: 100%;
+        margin-top: 6px;
+      }
+      #buttons {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 9px;
+        margin-top: 20px;
+      }
+      #palette {
+        display: flex;
+        gap: 3px;
+        margin-top: 12px;
+        border-radius: 5px;
+        overflow: hidden;
+      }
+      #palette span {
+        flex: 1;
+        height: 23px;
+      }
+      #status,
+      .hint,
+      p {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      #status {
+        padding: 12px 0;
+        border-top: 1px solid var(--line);
+        margin-top: 16px;
+      }
+      #status.warn {
+        color: #ffb89a;
+      }
+      #views button {
+        font-size: 13px;
+        padding: 6px 12px;
+        background: transparent;
+      }
+      #views button[aria-pressed='true'] {
+        background: #2d414b;
+        border-color: var(--mint);
+        color: var(--mint);
+      }
+      #seek {
+        width: 100%;
+      }
+      #play {
+        min-width: 73px;
+      }
+      #open {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px;
+      }
+      .file:focus-within {
+        outline: 2px solid var(--mint);
+      }
+      @media (max-width: 940px) {
+        section {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        main {
+          padding-top: 15px;
+        }
+        aside {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 10px 20px;
+        }
+        #swatch,
+        #buttons {
+          grid-column: 1/-1;
+        }
+        aside label {
+          margin: 0;
+        }
+      }
+      @media (max-width: 480px) {
+        button,
+        .file {
+          font-size: 12px;
+          padding: 7px 9px;
+        }
+        #clock {
+          width: 100%;
+          font-size: 12px;
+        }
+        aside {
+          padding: 12px;
+        }
+        aside select {
+          padding: 5px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <small>SVG-Agent &nbsp; / &nbsp; Lighting Studio</small>
+          <h1 id="title">Lighting preview</h1>
+        </div>
+        <nav>
+          <label class="file"
+            >Open recipe<input type="file" id="open" accept=".json" /></label
+          ><button id="recipe">Save recipe</button
+          ><button id="save">Save film</button>
+        </nav>
+      </header>
+      <section>
+        <div>
+          <div id="monitor">
+            <div class="view" id="original"></div>
+            <div class="view" id="relit"></div>
+            <div id="divider"></div>
+            <input
+              id="wipe"
+              class="wipe"
+              type="range"
+              aria-label="Compare original and relit artwork"
+              min="0"
+              max="100"
+              value="50"
+            />
+          </div>
+          <div class="row" id="transport">
+            <button id="play" class="primary">Play</button
+            ><button id="start">Start</button>
+            <input
+              id="seek"
+              type="range"
+              aria-label="Frame"
+              min="0"
+              value="0"
+            /><output id="clock"></output>
+          </div>
+          <div class="pair">
+            <div class="row" id="views">
+              <button data-value="100">Original</button
+              ><button data-value="50">Compare</button
+              ><button data-value="0">Relit</button>
+            </div>
+            <button id="report">Save checks</button>
+          </div>
+          <p>
+            Drag across the drawing to compare the same frame under both lights.
+          </p>
+          <div id="status" role="status">Preparing the two views…</div>
+        </div>
+        <aside>
+          <div id="swatch">
+            <small>Scene light</small>
+            <div id="palette"></div>
+          </div>
+          <div id="settings" style="display: contents"></div>
+          <label
+            >Surface detail<select id="detail">
+              <option value="full">Directional gradients</option>
+              <option value="flat">Flat materials</option>
+            </select></label
+          >
+          <div id="buttons">
+            <button class="primary" id="apply">Apply light</button
+            ><button id="undo">Undo</button>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <!--data-->
+  </body>
+</html>

@@ -43,3 +43,7 @@ See [Camera depth and coverage](../../docs/DEPTH.md) to stage SVG groups, check 
 ## Camera direction
 
 See [Direct a camera by subject](../../docs/CAMERA.md) to plan a reveal, pin frames and compare two camera moves offline.
+
+## Illustration lighting
+
+See [Relight an SVG film](../../docs/LIGHTING.md) to change materials and time of day, protect selected paints and verify export compatibility.
