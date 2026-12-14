@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SVG-Agent · Visual review</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#101921;color:#e9eff3;font:15px/1.45 system-ui;max-width:1540px;padding:24px;color-scheme:dark}
+header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:16px}h1,h2,p{margin:0}h1{font-size:22px}h2{font-size:15px}button,select,input,a{background:#243543;color:inherit;border:1px solid #405764;border-radius:7px;padding:9px;font:inherit;cursor:pointer}
+article{display:grid;grid-template-columns:280px minmax(0,1fr);gap:16px}
+aside,.note{padding:15px;background:#192732;border-radius:10px;overflow-wrap:anywhere}
+aside button{display:block;width:100%;text-align:left;margin:10px 0}
+span,small{display:block;color:#afc5d2}strong,#state{color:#ffd18c}
+button:hover,[aria-current=true]{border-color:#ffd18c}
+[aria-current=true]{background:#364049}
+#panes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-block:12px}
+img{width:100%;display:block;background:#07101a;border-radius:5px}
+figure{margin:0}figcaption{font-size:13px;color:#cbdde7;margin-bottom:5px}
+#strip{display:flex;overflow:auto;gap:6px;padding-block:14px}#strip button{min-width:105px;max-width:144px;padding:4px;font-size:13px}
+.note{margin-top:10px}input{width:95px}nav{margin-top:10px}
+#detail{font:13px/1.6 ui-monospace,monospace}
+@media(max-width:850px){body{padding:10px}article{grid-template-columns:1fr}aside{max-height:220px;overflow:auto}#panes{grid-template-columns:1fr}}
+</style>
+<header><h1 id="title"></h1><div id="state"></div></header>
+<article><aside><h2>Review queue</h2><div id="queue"></div><small id="status"></small></aside>
+<section><div class="row"><button id="prev">Previous sample</button><button id="next">Next sample</button><select id="jump" aria-label="Inspect a cut or action"></select><strong id="clock"></strong></div>
+<div id="panes"></div>
+<div class="note"><h2 id="issue"></h2><p id="suggest"></p><span id="detail"></span></div>
+<div id="strip"></div>
+<nav><label>Request frame <input type="number" min="0" id="more"></label><button id="download">Save extended plan</button><a href="review.json">Measurements</a></nav>
+<small>Use the saved plan with the original source film. Frame ranges exclude the end. Open an image for full resolution.</small>
+</section></article>
+<script id="data" type="application/json">REVIEW_DATA</script>
+<script>
+const {report:r,plan:p}=JSON.parse(document.getElementById('data').textContent)
+const get=id=>document.getElementById(id)
+const {frames,findings,cuts,extrema}=r.before
+let current=0,focus
+get('title').textContent=p.film+' / Visual review'
+const patch=r.repair
+get('state').textContent=patch.accepted?'Candidate verified · undo checked':patch.reasons.length?'Rejected · '+patch.reasons.join(', '):'Read-only review'
+get('status').textContent=frames.length+' samples · '+cuts.length+' cuts · '+r.before.waived.length+' documented exceptions'
+function button(parent,text,fn){
+ const b=document.createElement('button');b.textContent=text;b.onclick=fn;get(parent).append(b);return b
+}
+function image(title,path){
+ if(!path)return
+ const figure=document.createElement('figure'),cap=document.createElement('figcaption'),img=new Image()
+ cap.textContent=title;img.src=path;img.alt=title;img.style.cursor='zoom-in';img.onclick=()=>window.open(path,'_blank','noopener')
+ figure.append(cap,img);get('panes').append(figure)
+}
+function show(i,finding){
+ current=Math.max(0,Math.min(frames.length-1,i))
+ const f=frames[current]
+ focus=finding||findings.find(x=>f>=x.range[0]&&f<x.range[1])
+ get('clock').textContent='Frame '+f+' / '+(r.before.length-1)
+ get('more').value=f
+ get('panes').replaceChildren()
+ image('Original · '+f,r.before.images[f])
+ if(r.after)image((patch.accepted?'Verified change':'Rejected trial')+' · '+f,r.after.images[f])
+ else if(current)image('Previous sample · '+frames[current-1],r.before.images[frames[current-1]])
+ const rows=r.before.readings.filter(m=>m.frame===f)
+ const row=rows.find(m=>m.rule===focus?.rule)||rows.find(m=>m.isolated)||rows[0]
+ if(row?.isolated){
+  const edited=r.after?.readings.find(m=>m.frame===f&&m.rule===row.rule)
+  image('Isolated original · '+row.rule,row.isolated)
+  if(edited?.isolated)image('Isolated change · '+row.rule,edited.isolated)
+  else image('Without target · '+row.rule,row.without)
+ }
+ get('issue').textContent=focus?focus.category+' · '+focus.rule+' / '+focus.target:'Sampled evidence'
+ get('suggest').textContent=focus?.suggestion||'Check the neighboring poses and the reason for the cut.'
+ get('detail').textContent=focus?'Confidence '+focus.confidence+' · severity '+focus.severity+(focus.value!==undefined?' · measured '+focus.value.toFixed(4)+' · threshold '+focus.threshold:''):''
+ Array.from(get('queue').children).forEach((b,j)=>b.setAttribute('aria-current',String(focus===findings[j])))
+ const strip=get('strip');strip.replaceChildren()
+ for(let j=Math.max(0,current-4);j<Math.min(frames.length,current+5);j++){
+ const n=frames[j],b=button('strip',(cuts.includes(n)?'Cut · ':'')+n,()=>show(j))
+ const img=new Image();img.src=r.before.images[n];img.alt='Frame '+n;b.prepend(img);b.setAttribute('aria-current',String(j===current))
+ }
+}
+for(const finding of findings){
+ const b=button('queue',finding.rule+' · '+finding.severity,()=>show(frames.indexOf(finding.frame),finding))
+ const info=document.createElement('small');info.textContent=finding.category+' / ['+finding.range.join(', ')+')';b.append(info)
+}
+const jump=get('jump');jump.add(new Option('Cuts and extremes',''))
+for(const f of cuts)jump.add(new Option('Cut · '+f,f))
+for(const e of extrema)for(const side of ['low','high'])jump.add(new Option(e.target+' · '+side+' '+e[side],e[side]))
+jump.onchange=()=>{if(jump.value!=='')show(frames.indexOf(Number(jump.value)))}
+get('prev').onclick=()=>show(current-1);get('next').onclick=()=>show(current+1)
+get('more').max=r.before.length-1
+get('download').onclick=()=>{
+ const field=get('more');if(!field.checkValidity()||!field.value)return
+ const extraFrames=[...new Set([...p.extraFrames,field.valueAsNumber])]
+ if(extraFrames.length>512){alert('Split the request into smaller plans.');return}
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({...p,extraFrames},null,2)],{type:'application/json'}))
+ a.download='extended-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+show(findings.length?frames.indexOf(findings[0].frame):0,findings[0])
+</script></html>

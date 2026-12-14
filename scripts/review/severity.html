@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Signal · Independent review</title>
+<style>
+body{max-width:800px;margin:24px auto;padding:0 15px;background:#111b24;color:#edf2f5;font:16px/1.4 system-ui;color-scheme:dark}h1{font-size:22px}
+header,nav{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+button,input,label{color:inherit;background:#233544;border:1px solid #455766;padding:10px;border-radius:6px;cursor:pointer;font:inherit}button:hover,[aria-pressed=true]{color:#121b24;background:#ffd48e}
+#stage{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;margin:12px 0;background:#090e14}#step{width:100%;margin:5px 0 14px;padding:0;accent-color:#ffce84}
+#rate button{flex:1}small{display:block;margin:12px 0;color:#c1d1dd}strong{color:#ffd48e}#resume{display:none}
+</style><header><h1>Signal / Clip review</h1><strong id="progress"></strong></header>
+<p>Keep the eyes readable in the second shot. Mist should continue. The star should first appear after the cut. A new location and palette are intentional. <strong id="shutter"></strong></p>
+<img alt="Clip under review" id="stage"><nav><button id="back">Previous</button><button id="play">Replay</button><output id="frame"></output><button id="next">Next</button></nav>
+<input id="step" aria-label="Frame" type="range" min="0" max="11" step="1">
+<nav id="rate"></nav>
+<small>Clear means the shot works as directed. Minor means a small distraction. Major means a visible problem with the intended action. Critical means the intended action becomes unreadable. Rate the worst issue once per clip.</small>
+<nav><input aria-label="Reviewer code" id="code" placeholder="Reviewer code" maxlength="80"><label>Resume file<input id="resume" type="file" accept=".json"></label><button id="save">Save progress</button></nav>
+<small id="status">Use the code assigned by the coordinator. Work independently. Save progress before closing. Nothing is sent automatically.</small>
+<script id="data" type="application/json">PACKET_DATA</script><script>
+const {run,clips}=JSON.parse(document.getElementById('data').textContent)
+let ratings={},index=0,timer
+const el=id=>document.getElementById(id)
+const grades=['clear','minor','major','critical']
+function display(f){
+ el('stage').src=clips[index].paths[f];el('step').value=f;el('frame').textContent='Frame '+f+' / 11'
+}
+function play(){
+ clearInterval(timer);display(0)
+ let n=0;timer=setInterval(()=>{display(++n%12);if(n===35)clearInterval(timer)},1000/12)
+}
+function update(){
+ const done=Object.keys(ratings).length
+ el('progress').textContent='Clip '+(index+1)+' of '+clips.length+' · '+done+' rated'
+ el('save').textContent=done===clips.length?'Export ratings':'Save progress'
+ el('shutter').textContent=clips[index].shutter?'One dark shutter frame is planned at frame 2.':'No blackout is planned.'
+ Array.from(el('rate').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(ratings[clips[index].id]===grades[i])))
+}
+function move(next){
+ index=Math.max(0,Math.min(clips.length-1,next));update()
+ clearInterval(timer)
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)display(0);else play()
+}
+for(const grade of grades){
+ const b=document.createElement('button');b.textContent=grade[0].toUpperCase()+grade.slice(1)
+ b.onclick=()=>{ratings[clips[index].id]=grade;move(index+1)}
+ el('rate').append(b)
+}
+el('play').onclick=play;el('next').onclick=()=>move(index+1);el('back').onclick=()=>move(index-1)
+el('step').oninput=e=>{clearInterval(timer);display(Number(e.target.value))}
+el('save').onclick=()=>{
+ const reviewer=el('code').value.trim()
+ if(!reviewer){el('status').textContent='Enter your assigned reviewer code.';return}
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({run,reviewer,ratings})],{type:'application/json'}))
+ a.download='ratings.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+el('resume').onchange=async e=>{
+ try{
+ const data=JSON.parse(await e.target.files[0].text())
+ if(data.run!==run||!Object.entries(data.ratings).every(([k,v])=>clips.some(c=>c.id===k)&&grades.includes(v)))throw Error('Different review')
+ ratings=data.ratings;el('code').value=data.reviewer;move(clips.findIndex(c=>!ratings[c.id]))
+ }catch{el('status').textContent='Use a progress file from this review.'}
+}
+move(0)
+</script></html>

@@ -66,3 +66,5 @@ node --import tsx scripts/review/score.mts trial results
 Open `results/review.html` to compare the 40 injected faults. Read `results/score.json` for all 80 cases. The scorer checks frozen hashes, fault locations, locked frames, protected pixels, undo and a fresh scan of each accepted repair. The trial requires at least 36 detections, at most 4 false alarms and at least one verified repair. Repair coverage counts accepted repairs divided by all injected faults.
 
 Each category has 10 faults and 10 controls. The cases vary one articulated fish rig and include occlusion and foreshortening. These results apply to the declared checks on that rig. Test other designs before estimating performance on a new film.
+
+For shot pairs, isolated layers, protected pixels and sequence repairs, see [Visual review](VISUAL-REVIEW.md).

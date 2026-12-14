@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "compiler": "visual-1",
+  "film": "ferry",
+  "checks": [
+    {
+      "id": "crossing-air",
+      "kind": "weather",
+      "target": "particles",
+      "range": [47, 50],
+      "severity": "major"
+    },
+    {
+      "id": "read-boat",
+      "kind": "visible",
+      "target": "boat",
+      "range": [47, 50],
+      "severity": "major"
+    },
+    {
+      "id": "jump",
+      "kind": "jump",
+      "target": "frame",
+      "range": [47, 50],
+      "severity": "minor"
+    }
+  ],
+  "intent": [
+    {
+      "kind": "camera",
+      "range": [48, 49],
+      "checks": ["jump"],
+      "reason": "The director cuts closer to follow the boat."
+    }
+  ],
+  "prompts": [
+    {
+      "range": [47, 50],
+      "target": "boat",
+      "question": "Can you still follow the crossing after the cut?"
+    }
+  ],
+  "lockedFrames": [0, 47],
+  "extremes": [{ "shot": "wide", "target": "boat", "property": "x" }],
+  "repair": { "route": "weather", "rule": "lake-air", "check": "crossing-air" },
+  "sequence": {
+    "version": 1,
+    "filmId": "ferry",
+    "handles": [
+      {
+        "outgoing": "wide",
+        "incoming": "close",
+        "camera": "hold",
+        "before": 10,
+        "after": 10
+      }
+    ],
+    "rules": [
+      {
+        "id": "lake-air",
+        "domain": "particles",
+        "shots": ["wide", "close"],
+        "policy": "continue",
+        "clock": "sequence",
+        "source": {
+          "shot": "wide",
+          "field": "particles"
+        },
+        "fade": {
+          "anchor": "filmEnd",
+          "durationFrames": 12
+        }
+      },
+      {
+        "id": "boat-drift",
+        "domain": "motion",
+        "shots": ["wide", "close"],
+        "policy": "continue",
+        "entity": "boat",
+        "property": "x"
+      }
+    ]
+  }
+}

@@ -16,6 +16,10 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const hash = (s: string | Buffer) => createHash('sha256').update(s).digest('hex');
 async function main() {
     const [mode, input, output, ...args] = process.argv.slice(2);
+    if (mode === 'visual-review' || mode === 'visual-undo') {
+        const { visualCommand } = await import('./review/visual-cli.mts');
+        return visualCommand(mode, input, output, args[0]);
+    }
     if (mode === 'acting' || mode?.startsWith('acting-')) {
         const {command} = await import('./acting/cli.mts');
         return command(mode,input,output,args);

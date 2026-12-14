@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "compiler": "visual-1",
+  "film": "bell-ii",
+  "checks": [
+    {
+      "id": "night-mist",
+      "kind": "weather",
+      "target": "particles",
+      "range": [1295, 1299],
+      "severity": "major"
+    },
+    {
+      "id": "brightness",
+      "kind": "exposure",
+      "target": "frame",
+      "range": [1030, 1035],
+      "severity": "critical"
+    },
+    {
+      "id": "sky-change",
+      "kind": "jump",
+      "target": "frame",
+      "range": [1031, 1034],
+      "severity": "minor"
+    }
+  ],
+  "intent": [
+    {
+      "kind": "palette",
+      "range": [1032, 1033],
+      "checks": ["sky-change"],
+      "reason": "Moonlight replaces the warm palette inside a cloud."
+    }
+  ],
+  "prompts": [
+    {
+      "target": "carrier",
+      "range": [1032, 1035],
+      "question": "Does the cloud hide the lighting change without losing the direction of travel?"
+    }
+  ],
+  "extremes": [
+    { "shot": "resonance", "target": "bonsho", "property": "rotation" }
+  ],
+  "lockedFrames": [24, 1032, 1295],
+  "extraFrames": [468, 472, 1056, 1320],
+  "repair": { "route": "weather", "rule": "night-air", "check": "night-mist" },
+  "sequence": {
+    "version": 1,
+    "filmId": "bell-ii",
+    "handles": [
+      {
+        "outgoing": "moonwake",
+        "incoming": "echo",
+        "before": 24,
+        "after": 24,
+        "camera": "hold"
+      }
+    ],
+    "rules": [
+      {
+        "id": "moonlight",
+        "domain": "lighting",
+        "shots": ["crossing", "moonwake"],
+        "policy": "change",
+        "at": { "shot": "moonwake", "frame": 0 },
+        "from": "amber",
+        "to": "indigo",
+        "reason": "The cloud covers the change to moonlight."
+      },
+      {
+        "id": "night-air",
+        "domain": "particles",
+        "shots": ["moonwake", "echo"],
+        "policy": "continue",
+        "source": { "field": "particles", "shot": "moonwake" },
+        "clock": "sequence",
+        "fade": { "anchor": "filmEnd", "durationFrames": 42 }
+      },
+      {
+        "id": "bell-phase",
+        "domain": "motion",
+        "shots": ["moonwake", "echo"],
+        "policy": "continue",
+        "entity": "bonsho",
+        "property": "rotation",
+        "tolerance": 0.001
+      }
+    ]
+  }
+}

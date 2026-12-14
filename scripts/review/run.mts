@@ -187,6 +187,7 @@ export async function openReview() {
         settings: unknown,
         out: string,
         select?: string,
+        proposalOnly = false,
       ) {
         const film = parseFilm(input),
           plan = reviewSchema.parse(settings),
@@ -292,12 +293,14 @@ export async function openReview() {
               remaining: remaining.map((f) => f.id),
             })
             if (decision.accepted) {
-              await save('undo.json', log)
-              await writeFile(
-                join(out, 'repaired.film.json'),
-                JSON.stringify(next),
-                { flag: 'wx' },
-              )
+              if (!proposalOnly) {
+                await save('undo.json', log)
+                await writeFile(
+                  join(out, 'repaired.film.json'),
+                  JSON.stringify(next),
+                  { flag: 'wx' },
+                )
+              }
               accepted = true
               break
             }

@@ -473,3 +473,10 @@ export function findings(
     }
   })
 }
+
+import { visualBase } from './visual-review'
+export const visualReviewSchema = visualBase.extend({
+  mechanical: reviewSchema.optional(),
+})
+export type VisualReview = z.infer<typeof visualReviewSchema>
+export { classify, scheduleReview, regressionReasons } from './visual-review'
