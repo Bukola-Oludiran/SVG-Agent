@@ -1,3 +1,4 @@
+import { depthControls } from './depth';
 import { continuityReport,holdAction,portableFilm } from '../src/film/revisions';
 import { createFilm } from '../src/film/player';
 import type { FilmController } from '../src/film/player';
@@ -36,8 +37,14 @@ function showCuts(film:FilmProject,selected?:string){
         return item;
     }));
 }
-async function load(input: unknown,selected?:string) {
+const depth = depthControls(() => project, async film => {
+    const time = player?.time ?? 0;
+    await load(film, undefined, true);
+    await player?.seek(time);
+}, download);
+async function load(input: unknown,selected?:string,projecting=false) {
     const next=parseFilm(input);
+    if (!projecting) depth.reset();
     if(!selected)history.length=0;
     const ticket = ++loadSerial;
     pause();
@@ -126,4 +133,10 @@ const api = { load, async seek(seconds: number) { if (!player)
 }).filmCapture = api;
 const embedded = el('film-project');
 if (embedded)
-    void load(JSON.parse(embedded.textContent!)).catch(showError);
+    void load(JSON.parse(embedded.textContent!)).then(async () => {
+        const plan = document.getElementById('depth-plan');
+        if (plan) {
+            await depth.apply(JSON.parse(plan.textContent!));
+            (el('planes') as HTMLDetailsElement).open = true;
+        }
+    }).catch(showError);

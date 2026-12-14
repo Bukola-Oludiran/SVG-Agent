@@ -35,3 +35,7 @@ Output directories must be new. Packaging embeds all project data and bundles th
 `npm run film -- hyperframes film.project.json /tmp/hf-new --start 2` bundles `src/film/hyperframes.ts` as `svg-agent-film.js` (global `SVGAgentFilm`) and writes `snippet.html`, a HyperFrames clip with the film inlined. `mountHyperFramesFilm(container, film, { start })` listens for HyperFrames' `hf-seek` event, renders film time `max(0, time − start)`, and passes that render to `detail.waitUntil` so HyperFrames captures after it. Playback, reduced-motion and off-screen pausing are disabled: HyperFrames seeks every frame. The listener is registered synchronously so no early seek is lost, and the container must already have a size.
 
 Run `npm test -- test/film.test.ts`, `npx playwright test e2e/film.spec.ts e2e/film-hyperframes.spec.ts`, and the existing motion/Studio checks after shared-renderer changes. Visual review remains necessary for story readability, prop handoffs, pose changes, and foot contacts.
+
+## Camera depth
+
+See [Camera depth and coverage](../../docs/DEPTH.md) to stage SVG groups, check overscan, and export standard Film v1 tracks.

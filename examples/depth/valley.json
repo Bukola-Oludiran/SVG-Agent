@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "shot": "passage",
+  "referenceDepth": 1,
+  "layers": [
+    {
+      "target": "skyPlate",
+      "depth": 32,
+      "overscan": { "x": -192, "y": 0, "width": 2304, "height": 1080 }
+    },
+    { "target": "sun", "depth": 21, "motion": "local" },
+    { "target": "highMist", "depth": 8 },
+    { "target": "ridge0", "depth": 6.4, "haze": 0.14 },
+    { "target": "ridge1", "depth": 3.25, "haze": 0.08 },
+    { "target": "ridge2", "depth": 2.18, "haze": 0.04 },
+    { "target": "cloudbank", "depth": 1.65 },
+    { "target": "pass", "depth": 1.08 },
+    { "target": "carrier", "depth": 1, "motion": "local" },
+    { "target": "flock", "depth": 0.99, "motion": "local" },
+    { "target": "surf", "depth": 0.9 },
+    { "target": "lowMist", "depth": 0.66 },
+    { "target": "cliffs", "depth": 0.5 },
+    { "target": "embers", "depth": 0.48, "motion": "local" },
+    { "target": "nearCranes", "depth": 0.42, "motion": "local" }
+  ]
+}

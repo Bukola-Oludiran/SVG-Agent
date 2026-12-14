@@ -13,8 +13,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const hash = (s: string | Buffer) => createHash('sha256').update(s).digest('hex');
 async function main() {
     const [mode, input, output, ...args] = process.argv.slice(2);
-    if (!mode || !input || !['preview', 'validate', 'inspect', 'capture', 'render', 'package', 'hyperframes','hold','portable'].includes(mode))
-        throw Error('Usage: film-agent.mts preview <film.json> <new-output-dir> <requests.json> | hold <film.json> <new.json> <shot-id> <local-frame> <frames> | portable <film.json> <new.json> | validate|inspect <film.json> | capture|render|package <film.json> <new-output-dir> [--frames 0,191,192] | hyperframes <film.json> <new-output-dir> [--start 0]');
+    if (!mode || !input || !['depth', 'preview', 'validate', 'inspect', 'capture', 'render', 'package', 'hyperframes','hold','portable'].includes(mode))
+        throw Error('Usage: film-agent.mts depth <film.json> <new-output-dir> <plan.json> | preview <film.json> <new-output-dir> <requests.json> | hold <film.json> <new.json> <shot-id> <local-frame> <frames> | portable <film.json> <new.json> | validate|inspect <film.json> | capture|render|package <film.json> <new-output-dir> [--frames 0,191,192] | hyperframes <film.json> <new-output-dir> [--start 0]');
     const source = await readFile(resolve(input), 'utf8'), film = parseFilm(JSON.parse(source)), count = totalFrames(film);
     if (mode === 'hold' || mode === 'portable') {
         if (!output) throw Error('Missing output JSON path');
@@ -29,6 +29,17 @@ async function main() {
     }
     if (!output)
         throw Error('Missing output directory');
+    if (mode === 'depth') {
+        if (!args[0]) throw Error('Supply a depth plan');
+        const {compileDepth} = await import('../src/film/depth');
+        const result = compileDepth(film, JSON.parse(await readFile(resolve(args[0]), 'utf8')));
+        await mkdir(resolve(output));
+        for (const [name, data] of Object.entries({'film.project': result.film, depth: result.plan, coverage: result.report}))
+            await writeFile(join(output, name + '.json'), JSON.stringify(data, null, 2), {flag:'wx'});
+        const {coverage, gaps, checked} = result.report;
+        console.log(JSON.stringify({output, coverage, checked, warnings:gaps.length, firstGap:gaps[0]}));
+        return;
+    }
     const out = resolve(output);
     try {
         await access(out);
@@ -57,8 +68,14 @@ async function main() {
     if (mode === 'package') {
         const result = await build({ entryPoints: [join(root, 'web/film.ts')], bundle: true, format: 'iife', platform: 'browser', target: 'es2022', minify: true, write: false, legalComments: 'eof' });
         await writeFile(join(out, 'player.js'), result.outputFiles[0]!.contents);
-        const template = await readFile(join(root, 'web/film.html'), 'utf8');
-        await writeFile(join(out, 'film.html'), template.replace('<script type="module" src="./film.ts"></script>', `<script id="film-project" type="application/json">${JSON.stringify(film).replaceAll('<', '\\u003c')}</script><script src="player.js"></script>`));
+        let template = await readFile(join(root, 'web/film.html'), 'utf8');
+        if (args[0] === '--depth') {
+            if (!args[1]) throw Error('Expected a depth plan');
+            const {compileDepth} = await import('../src/film/depth');
+            const {plan} = compileDepth(film, JSON.parse(await readFile(resolve(args[1]), 'utf8')));
+            template = template.replace('</main>', () => '</main><script id="depth-plan" type="application/json">'+JSON.stringify(plan).replaceAll('<', '\\u003c')+'</script>');
+        }
+        await writeFile(join(out, 'film.html'), template.replace('<script type="module" src="./film.ts"></script>', () => `<script id="film-project" type="application/json">${JSON.stringify(film).replaceAll('<', '\\u003c')}</script><script src="player.js"></script>`));
         console.log(JSON.stringify({ ok: true, html: join(out, 'film.html') }));
         return;
     }
