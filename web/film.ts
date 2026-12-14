@@ -1,3 +1,4 @@
+import { storyboardStudio } from './storyboard';
 import { transitionStudio } from './transitions';
 import { actingControls } from './acting';
 import { continuityControls } from './continuity';
@@ -78,9 +79,19 @@ function mountPlayer(project: FilmProject) {
             pause(); } });
 }
 let savedPlan: unknown;
-el('transitions').onclick = () => {
+el('transitions').onclick = () => void editorDialog();
+const boardOpen = el('board-open') as HTMLInputElement;
+boardOpen.onchange = async () => {
+    const file = boardOpen.files?.[0];
+    boardOpen.value = '';
+    if (!file) return;
+    if (!project || !player) return showError('Open the source film first');
+    try { await editorDialog(JSON.parse(await file.text())); }
+    catch (e) { showError(e); }
+};
+async function editorDialog(board?:unknown) {
     if (!player || !project) return;
-    if (project.shots.length < 2) return showError('Transitions need two shots');
+    if (board === undefined && project.shots.length < 2) return showError('Transitions need two shots');
     const film = project, time = player.time;
     pause();
     player.destroy();
@@ -92,10 +103,10 @@ el('transitions').onclick = () => {
     dialog.append(close, host);
     document.body.append(dialog);
     dialog.showModal();
-    const editor = transitionStudio(host,film,savedPlan);
+    let editor: {destroy(): void} | undefined;
     dialog.onclose = () => {
-        savedPlan = editor.plan;
-        editor.destroy();
+        if (editor && 'plan' in editor) savedPlan = editor.plan;
+        editor?.destroy();
         dialog.remove();
         if (project !== film) return;
         void mountPlayer(film).then(async current => {
@@ -106,7 +117,14 @@ el('transitions').onclick = () => {
             await current.seek(time);
         }).catch(showError);
     };
-};
+    try {
+        editor = board === undefined ? transitionStudio(host,film,savedPlan) : await storyboardStudio(host,film,board);
+        if (!dialog.open) editor.destroy();
+    } catch (error) {
+        dialog.close();
+        showError(error);
+    }
+}
 async function load(input: unknown,selected?:string,projecting=false,continuity=false,remixing=false,performing=false) {
     const next=parseFilm(input);
     if (!projecting) depth.reset();

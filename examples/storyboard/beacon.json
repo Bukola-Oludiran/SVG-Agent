@@ -1,0 +1,15 @@
+{
+  "id": "beacon",
+  "title": "The keeper's signal",
+  "brief": "Wide shot of the keeper and the switch. Push in as the keeper reaches the handle; hold through contact. Medium shot as the keeper looks up.",
+  "source": "../poses/reach.project.json",
+  "width": 800,
+  "height": 500,
+  "fps": 24,
+  "project": "light",
+  "cast": ["pilot"],
+  "environment": "Signal tower",
+  "totalFrames": 144,
+  "requirements": [{ "kind": "prop", "id": "handle" }],
+  "recipe": { "kind": "poses", "file": "../poses/reach.poses.json" }
+}

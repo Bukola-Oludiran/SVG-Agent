@@ -10,6 +10,7 @@ export default defineConfig({
     'dynamics.spec.ts',
     'inbetweens.spec.ts',
     'transitions.spec.ts',
+    'storyboard.spec.ts',
   ],
   fullyParallel: false,
   use: { baseURL: 'http://localhost:5191', headless: true },

@@ -1,0 +1,15 @@
+{
+  "id": "reed",
+  "title": "A ripple reaches the shore",
+  "brief": "Wide view of a traveler at the water's edge; the scarf catches the wind. Medium shot right as the silk lifts over the pond. Pull back as the last ripples move toward the reeds.",
+  "source": "../dynamics/lake.svg",
+  "width": 960,
+  "height": 540,
+  "fps": 24,
+  "project": "pond",
+  "cast": ["silk1", "cranes"],
+  "environment": "Mirror Lake",
+  "totalFrames": 192,
+  "transition": { "kind": "dissolve", "frames": 12 },
+  "recipe": { "kind": "dynamics", "file": "../dynamics/lake.dynamics.json" }
+}

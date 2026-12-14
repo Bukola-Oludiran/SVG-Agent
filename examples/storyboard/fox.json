@@ -1,0 +1,18 @@
+{
+  "id": "fox-follow",
+  "title": "A sound among the lanterns",
+  "brief": "Medium shot left as the fox hears a bell; pause for the glance. Pull back to a wide shot; let the traveler decide to follow.",
+  "source": "../acting/fox.film.json",
+  "project": "scene",
+  "cast": ["traveler"],
+  "environment": "Lantern Vale",
+  "totalFrames": 144,
+  "ids": ["opening", "wide"],
+  "durations": [64, 80],
+  "requirements": [
+    { "kind": "prop", "id": "bell" },
+    { "kind": "hand", "id": "hand0" },
+    { "kind": "turn", "id": "mask-left" }
+  ],
+  "recipe": { "kind": "acting", "file": "../acting/fox.acting.json" }
+}
