@@ -1,3 +1,4 @@
+import { perspectiveCommand } from './perspective-review'
 import { shadeCommand } from './shade-review'
 import { contourCommand } from './contour-review'
 import { brushSheetCommand } from './brush-sheet'
@@ -47,6 +48,7 @@ export function proof(svg: string, mode: Mode) {
 
 export function illustrationCommand(args: string[], flags: Record<string, string>) {
   const [action, file] = args
+  if (action === 'perspective' && file) return perspectiveCommand(file, flags)
   if (action === 'shade' && file) return shadeCommand(file, flags)
   if (action === 'edit' && file && (flags.recipe || flags.preview || flags.undo))
     return contourCommand(file, flags)

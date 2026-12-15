@@ -429,3 +429,61 @@ Place the mesh inside `Root` or a group. Use 2–8 increasing X coordinates and 
 The compiler uses one subdivision count for all neighbors. It fills each curved band with an ordinary linear gradient. The next band covers the previous one. This prevents gaps at fractional pixels. `tolerance` sets a model error limit in 8-bit channel units. The estimate includes stop rounding and the largest vertical color change across half a band. Rasterization can add error. Each mesh defaults to 96 strips and permits at most 192. A drawing can use up to 32 meshes and a shared subdivision budget of 512 strips and 3,072 stops. If the requested accuracy exceeds the budget, the compiler emits one linear gradient using `fallback` or the lower-left and upper-right colors. The drawing keeps its mesh for later edits. The report gives the reason.
 
 The optional renderer check needs Playwright Chromium. It samples the curved surface independently at 4,096 pixels, averages four reference samples per output pixel, then checks Chromium and resvg at 2,048 pixels. It excludes two pixels along the exterior and checks internal seams separately. It fails on interior alpha loss, a mean channel error above 1.5, a 99th percentile above 4 or seam error above 7. These limits apply to this fixture. The check does not claim equivalent accuracy for every drawing.
+
+## M76 · Perspective guides
+
+[Beacon](../examples/illustration/phase-6/beacon.xml) uses one glove, one dial and three M49.1 shot lenses. Run this from the repository root with a fresh output directory.
+
+```sh
+node --import tsx cli.ts illustration perspective examples/illustration/phase-6/beacon.xml --out out/m76
+```
+
+1. Open `out/m76/index.html`. Toggle the guides. Inspect the palm width, thumb contact and hidden fingertips in each view.
+2. Check `report.json` for the original point, snapped world point, projected pixel, drawing coordinates, depth, lens, warnings and render cost. Yellow marks the wrist reference and the inward direction. Green connects knuckles to tips. Pink connects the palm and thumb.
+3. Edit a copy of `source.xml`. Adjust the lens or placement. Use `--view quarter` to inspect only that camera. Supply `--revision HASH` to require a specific input SHA-256. A stale revision fails before writing.
+4. Keep the selected `*-baked.xml` for ordinary path edits. Keep the original source to change the lens later. The clean SVG and PNG use the shot crop. Construction lines go only to `*-guides.svg`. Changing `--width` affects the PNG review size. Measurements use the source resolution.
+
+### Coordinates and snapping
+
+```xml
+<Document size="1920">
+  <Perspective height="1080" ground="2" step="1" extent="8">
+    <View id="front" position="0 0 -10" yaw="0" pitch="0" roll="0"
+          focal="1000" principal="960 540" near=".1"/>
+    <Direction axis="1 0 0"/>
+    <Direction axis="0 0 1"/>
+    <Point id="tip" at="2 1 .25" snap="plane" origin="0 0 0" direction="0 0 1"/>
+    <EllipseGuide id="rim" center="0 0 0" u="2 0 0" v="0 2 0"/>
+    <Plane target="card" origin="0 0 0"/>
+    <Pin target="edge" index="1" point="tip"/>
+  </Perspective>
+  <Root>
+    <Group id="card">
+      <Path id="edge" fill="none" stroke="#10244a" strokeWidth=".07">
+        <M to="-1 1"/><L to="1 -1"/>
+      </Path>
+    </Group>
+  </Root>
+</Document>
+```
+
+- The world axes point right, down and away from the camera at zero rotation. Lens angles use degrees. Focal length and principal point use pixels. The ground grid lies at world Y = `ground`. Directions parallel to the image use a heading instead of a distant intersection. Guide segments clip against the near plane and viewport. An off-screen horizon can disappear.
+- Supply one to three directions and up to 12 views. Set `active` on `Perspective` to select a view for regular drawing compilation. The first view is the default. The native square canvas includes vertical overscan. The shot uses its centered crop. For width W and height H, a pixel (x,y) maps to ((2x−W)/W, (H−2y)/W). The example maps the snapped point to (1160,640). The baked coordinates have positive Y up.
+- A `Point` preserves `at`. Use `snap="axis"` for the closest point on a line, `plane` for orthogonal projection onto a plane, or `surface` for the wall of a circular cylinder. Give all three an origin and direction. For a plane the direction is its normal. A cylinder also needs a positive radius. Points on its axis lack a unique snap.
+- An `EllipseGuide` uses two independent radius vectors in world space. `Grip` links the near and far rim IDs to a wrist, palm, two palm edges, paired knuckles and tips, and a thumb. Set `width` in world units, `across` along the wrist and `inward` toward the object. The scale check compares the two physical palm landmarks to the requested width with a 15% tolerance. Projected pixel widths can differ by view. A tip counts as behind when its camera ray intersects the front disk first. This check cannot infer the artist's paint order.
+
+### Bake and correct
+
+A `Plane` names a root layer. A local drawing point (x,y) becomes `origin + x × right + y × up`. Defaults are `1 0 0` and `0 -1 0`. Nested static transforms are applied first. A layer without a plane stays in drawing space. Use `hide` on a view to omit a named layer or choose an alternative silhouette. Use `order` to list every visible root ID once, back to front. By default the drawing keeps the authored order.
+
+A `Pin` moves one path endpoint to a projected point and shifts its adjacent cubic handles. The zero-based index includes move commands. An unresolved pin or a projected path crossing the near plane stops the bake. A guide point behind the plane has a null projection and a warning. For a new topology, check the indices against the new revision.
+
+The bake supports ordinary paths, lines, circles, ellipses and polygons on static planes. Expand brushes and animated poses first. Keep clips, masks, constraints, auto-fit and root transforms out of the projection step. Anchors project directly. Curves use projected control points and stroke widths use layer scale. These are approximations for steep angles. The scene uses artist-directed overlap and a fixed sky. It has no automatic hidden-surface removal.
+
+TypeScript callers can use `snapPoint`, `vanishing`, `projectGuides` and `bakePerspective`. The latter returns a new document and the guide report. The optional Blender cross-check reads only the report. Run it with a new output filename.
+
+```sh
+blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python scripts/blender/perspective.py -- out/m76/report.json out/m76/blender.json
+```
+
+The check compares every visible point with Blender's camera projection at the authored resolution. It fails above one pixel. It does not test artwork curvature or hand anatomy.

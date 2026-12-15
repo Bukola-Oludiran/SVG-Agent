@@ -295,6 +295,22 @@ export function documentToXml(doc: Document): string {
   if (doc.fit) rootAttrs.fit = num(doc.fit.margin)
   w.open('Document', rootAttrs)
 
+  if (doc.perspective) {
+    const { views, points, planes, pins, grip, directions, ellipses, ...fields } = doc.perspective
+    const attrs = (obj: object) => Object.fromEntries(Object.entries(obj)
+      .filter(([,v]) => v != null && (!Array.isArray(v) || v.length))
+      .map(([k,v]) => [k,Array.isArray(v) ? v.join(' ') : String(v)]))
+    w.open('Perspective', attrs(fields))
+    for (const v of views) w.leaf('View',attrs(v))
+    for (const axis of directions) w.leaf('Direction',{ axis: axis.join(' ') })
+    for (const pt of points) w.leaf('Point',attrs(pt))
+    for (const e of ellipses) w.leaf('EllipseGuide',attrs(e))
+    for (const l of planes) w.leaf('Plane',attrs(l))
+    for (const b of pins) w.leaf('Pin',attrs(b))
+    if (grip) w.leaf('Grip',attrs(grip))
+    w.close('Perspective')
+  }
+
   if(doc.brushes?.length){
     w.open('Brushes',{})
     for(const brush of doc.brushes)w.leaf('InkBrush',Object.fromEntries(Object.entries(brush).filter(([,v])=>v!=null)
@@ -891,6 +907,36 @@ function parseDocument(node: PoNode): unknown {
   }
   if (at.seed != null) doc.imperfection = { seed: Number(at.seed) }
   if (at.fit != null) doc.fit = { margin: Number(at.fit) }
+
+  const rigs = kids.filter(n => tagOf(n) === 'Perspective')
+  if (rigs.length > 1) throw new XmlError('Use one Perspective per drawing')
+  if (rigs[0]) {
+    const fields = (n: PoNode) => Object.fromEntries(Object.entries(attrsOf(n)).map(([k,v]) => {
+      const values = v.trim().split(/[ ,]+/)
+      if (!v.trim()) throw new XmlError('Empty perspective attribute ' + k)
+      if (['axis','position','principal','at','origin','direction','center','u','v','right','up','across','inward'].includes(k))
+        return [k,values.map(Number)]
+      if (['knuckles','tips','edges','order','hide'].includes(k)) return [k,values]
+      if (['height','ground','step','extent','yaw','pitch','roll','near','focal','width','radius','index'].includes(k)
+        && !(k === 'near' && tagOf(n) === 'Grip')) return [k,Number(v)]
+      return [k,v]
+    }))
+    const rig = fields(rigs[0])
+    const lists = new Map(Object.entries({ View:'views', Direction:'directions', Point:'points',
+      EllipseGuide:'ellipses', Plane:'planes', Pin:'pins' }))
+    for (const n of childrenOf(rigs[0])) {
+      const tag = tagOf(n), key = lists.get(tag)
+      if (childrenOf(n).length) throw new XmlError('Unexpected child in ' + tag)
+      if (tag === 'Grip' && !rig.grip) rig.grip = fields(n)
+      else if (key) {
+        const item = fields(n)
+        if (tag === 'Direction' && Object.keys(item).length !== 1) throw new XmlError('Expected Direction axis')
+        const items = (rig[key] ??= []) as unknown[]
+        items.push(tag === 'Direction' ? item.axis : item)
+      } else throw new XmlError('Unexpected perspective element ' + tag)
+    }
+    doc.perspective = rig
+  }
 
   const libraries=kids.filter(n=>tagOf(n)==='Brushes')
   if(libraries.length>1)throw new XmlError('Use one Brushes library')

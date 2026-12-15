@@ -1,3 +1,4 @@
+import { bakePerspective } from './bake'
 import { IDENT, mul, type Mat } from '../coords/mat'
 import { matrix } from './cast'
 import { expandShading, localLight } from './shading'
@@ -112,6 +113,11 @@ function construct(id: string, r: Design, joints?: Record<string, Landmark>): Dr
   return feature(id, r)
 }
 export function buildDesign(doc: Document, warnings: string[] = []) {
+  if (doc.perspective) {
+    const baked = bakePerspective(doc)
+    warnings.push(...baked.report.warnings)
+    return expandDesign(baked.doc, false, warnings)
+  }
   return expandDesign(doc, false, warnings)
 }
 function expandDesign(

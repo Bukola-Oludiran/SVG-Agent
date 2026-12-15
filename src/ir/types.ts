@@ -605,6 +605,7 @@ export type Constraint =
 export type Palette = Record<string, Color>
 
 export interface Document {
+  perspective?: import('../illustration/perspective').Perspective
   /** Square viewBox edge in pixels (e.g. 512). */
   size: number
   background?: Color

@@ -1,0 +1,1375 @@
+<Document size="1920" background="#10122d">
+  <Perspective height="1080" ground="420" step="240" extent="10">
+    <View position="0 0 -1820" yaw="0" pitch="0" roll="0" focal="1820" principal="960 540" near="40" id="front" />
+    <View position="-1015.2519425463491 -126.95678221430805 -1505.172903225956" yaw="34" pitch="4" roll="0" focal="1820" principal="960 540" near="40" id="quarter" />
+    <View position="358.07885799309173 882.3535088483335 -1551.0099344882988" yaw="-13" pitch="-29" roll="0" focal="1820" principal="960 540" near="40" id="low" />
+    <Direction axis="1 0 0" />
+    <Direction axis="0 1 0" />
+    <Direction axis="0 0 1" />
+    <Point id="wrist" at="-480 292 -123" />
+    <Point id="palm" at="-283 25 -89" />
+    <Point id="knuckle1" at="-118 -231 -50" />
+    <Point id="knuckle2" at="-201 -188 -50" />
+    <Point id="knuckle3" at="-318 -134 -50" />
+    <Point id="knuckle4" at="-397 -47 -51" />
+    <Point id="edgeA" at="-446 -47 -89" />
+    <Point id="edgeB" at="-139 125 -89" />
+    <Point id="tip1" at="121 -250 132" />
+    <Point id="tip2" at="42 -208 132" />
+    <Point id="tip3" at="0 -158 132" />
+    <Point id="tip4" at="-46 -85 132" />
+    <Point id="thumb" at="-55 8 -98" />
+    <Point id="pivot" at="150 -35 0" />
+    <Point id="contact" at="-129 -223 0" snap="surface" origin="150 -35 0" direction="0 0 1" radius="339" />
+    <Point id="axis" at="140 -38 110" snap="axis" origin="150 -35 0" direction="0 0 1" />
+    <Point id="tip" at="-47.370000000000005 -42.73000000000002 -89" snap="plane" origin="0 0 -98" direction="0 0 1" />
+    <EllipseGuide id="near-rim" center="150 -35 0" u="339 0 0" v="0 339 0" />
+    <EllipseGuide id="far-rim" center="150 -35 120" u="337 0 0" v="0 337 0" />
+    <Plane target="hooked-tips" origin="0 0 132" right="1 0 0" up="0 -1 0" />
+    <Plane target="flange6" origin="0 0 120" right="1 0 0" up="0 -1 0" />
+    <Plane target="flange5" origin="0 0 100" right="1 0 0" up="0 -1 0" />
+    <Plane target="flange4" origin="0 0 80" right="1 0 0" up="0 -1 0" />
+    <Plane target="flange3" origin="0 0 60" right="1 0 0" up="0 -1 0" />
+    <Plane target="flange2" origin="0 0 40" right="1 0 0" up="0 -1 0" />
+    <Plane target="flange1" origin="0 0 20" right="1 0 0" up="0 -1 0" />
+    <Plane target="instrument" origin="0 0 0" right="1 0 0" up="0 -1 0" />
+    <Plane target="wrist" origin="0 0 -95" right="1 0 0" up="0 -1 0" />
+    <Plane target="fingers" origin="0 0 -36" right="1 0 0" up="0 -1 0" />
+    <Plane target="glove" origin="0 0 -89" right="1 0 0" up="0 -1 0" />
+    <Plane target="thumb-layer" origin="0 0 -98" right="1 0 0" up="0 -1 0" />
+    <Plane target="binding" origin="0 0 -152" right="1 0 0" up="0 -1 0" />
+    <Pin target="thumb" index="3" point="tip" />
+    <Grip wrist="wrist" palm="palm" across="0.87 0.49 0" width="352" edges="edgeA edgeB" inward="1 -0.14 0.35" near="near-rim" far="far-rim" knuckles="knuckle1 knuckle2 knuckle3 knuckle4" tips="tip1 tip2 tip3 tip4" thumb="thumb" />
+  </Perspective>
+  <Defs>
+    <LinearGradient id="dusk" from="0 0" to="0 1">
+      <Stop offset="0" color="#272151" />
+      <Stop offset="0.166667" color="#995163" />
+      <Stop offset="0.333333" color="#ff9a59" />
+      <Stop offset="0.5" color="#fdac55" />
+      <Stop offset="0.666667" color="#277994" />
+      <Stop offset="0.833333" color="#152350" />
+      <Stop offset="1" color="#0d1036" />
+    </LinearGradient>
+    <LinearGradient id="bronze" from="0 0" to="1 0.39">
+      <Stop offset="0" color="#77243a" />
+      <Stop offset="0.125" color="#eb4a18" />
+      <Stop offset="0.25" color="#ffa229" />
+      <Stop offset="0.375" color="#ffff99" />
+      <Stop offset="0.5" color="#f98619" />
+      <Stop offset="0.625" color="#8e212e" />
+      <Stop offset="0.75" color="#fd9432" />
+      <Stop offset="0.875" color="#ffd963" />
+      <Stop offset="1" color="#ffffbd" />
+    </LinearGradient>
+    <LinearGradient id="glass" from="0 0" to="0.2 1">
+      <Stop offset="0" color="#124968" />
+      <Stop offset="0.333333" color="#142f5c" />
+      <Stop offset="0.666667" color="#191336" />
+      <Stop offset="1" color="#0b122f" />
+    </LinearGradient>
+    <LinearGradient id="hide" from="0 0" to="0 1">
+      <Stop offset="0" color="#211738" />
+      <Stop offset="0.25" color="#152457" />
+      <Stop offset="0.5" color="#215d84" />
+      <Stop offset="0.75" color="#209893" />
+      <Stop offset="1" color="#55dcbb" />
+    </LinearGradient>
+    <LinearGradient id="padding" from="0 0" to="0.3 1">
+      <Stop offset="0" color="#132452" />
+      <Stop offset="0.333333" color="#153e66" />
+      <Stop offset="0.666667" color="#1b748c" />
+      <Stop offset="1" color="#18b2a7" />
+    </LinearGradient>
+    <LinearGradient id="canvas" from="0 0" to="0.85 0.72">
+      <Stop offset="0" color="#100e2c" />
+      <Stop offset="0.25" color="#271852" />
+      <Stop offset="0.5" color="#373274" />
+      <Stop offset="0.75" color="#226a96" />
+      <Stop offset="1" color="#16b2ae" />
+    </LinearGradient>
+    <LinearGradient id="stripe" from="0 0" to="0.15 1">
+      <Stop offset="0" color="#ac2441" />
+      <Stop offset="0.333333" color="#f34823" />
+      <Stop offset="0.666667" color="#ff9f20" />
+      <Stop offset="1" color="#ffe456" />
+    </LinearGradient>
+  </Defs>
+  <Root>
+    <Group id="sky">
+      <Path fill="url(dusk)">
+        <M to="-1.104167 0.645833" />
+        <L to="1.09375 0.645833" />
+        <L to="1.09375 -0.6875" />
+        <L to="-1.104167 -0.6875" />
+        <Z />
+      </Path>
+      <Circle center="0.589583 0.058333" r="0.272917" fill="#ffb846" />
+      <Circle center="0.589583 0.058333" r="0.2875" fill="none" stroke="#ffdc88" strokeWidth="0.002083" strokeLinecap="round" strokeLinejoin="round" />
+      <Circle center="0.589583 0.058333" r="0.327083" fill="none" stroke="#ff9167" strokeWidth="0.001354" strokeLinecap="round" strokeLinejoin="round" />
+      <Path fill="#ffde83">
+        <M to="0.31875 0.097917" />
+        <Q c="0.608333 0.092708" to="0.854167 0.115625" />
+        <L to="0.8625 0.048958" />
+        <L to="0.317708 0.036458" />
+        <Z />
+      </Path>
+      <Path fill="#ffd474">
+        <M to="0.353125 0.191667" />
+        <Q c="0.68125 0.172917" to="0.796875 0.235417" />
+        <L to="0.8125 0.210417" />
+        <L to="0.327083 0.128125" />
+        <Z />
+      </Path>
+      <Circle center="-0.988083 0.507146" r="0.000833" fill="#71ffed" />
+      <Circle center="-0.9345 0.321865" r="0.001416" fill="#ffffd6" />
+      <Circle center="0.601906 0.222385" r="0.003818" fill="#71ffed" />
+      <Circle center="-0.397417 0.095948" r="0.000855" fill="#ffffd6" />
+      <Circle center="-0.27074 0.391698" r="0.001656" fill="#71ffed" />
+      <Circle center="-0.796302 0.151375" r="0.002869" fill="#ffffd6" />
+      <Circle center="0.558625 0.083875" r="0.001769" fill="#71ffed" />
+      <Circle center="0.268073 0.445885" r="0.000833" fill="#ffffd6" />
+      <Circle center="0.86601 0.014396" r="0.004367" fill="#71ffed" />
+      <Circle center="0.264656 0.244771" r="0.001339" fill="#ffffd6" />
+      <Circle center="0.508302 0.544438" r="0.001879" fill="#71ffed" />
+      <Circle center="-0.75901 0.475094" r="0.002266" fill="#ffffd6" />
+      <Circle center="-0.124104 0.215583" r="0.000837" fill="#71ffed" />
+      <Circle center="-0.954542 0.012302" r="0.001845" fill="#ffffd6" />
+      <Circle center="0.889125 0.394781" r="0.002413" fill="#71ffed" />
+      <Circle center="-0.372083 0.190385" r="0.000851" fill="#ffffd6" />
+      <Circle center="0.064573 0.502281" r="0.000865" fill="#71ffed" />
+      <Circle center="0.10775 0.040042" r="0.00084" fill="#ffffd6" />
+      <Circle center="-0.198698 0.169427" r="0.000846" fill="#71ffed" />
+      <Circle center="-0.767135 0.061562" r="0.000834" fill="#ffffd6" />
+      <Circle center="-0.11799 0.042479" r="0.003274" fill="#71ffed" />
+      <Circle center="0.568135 0.101708" r="0.003476" fill="#ffffd6" />
+      <Circle center="0.071938 0.536146" r="0.000848" fill="#71ffed" />
+      <Circle center="-0.753906 0.541469" r="0.000879" fill="#ffffd6" />
+      <Circle center="0.7185 0.333344" r="0.000835" fill="#71ffed" />
+      <Circle center="-0.113458 0.515167" r="0.000834" fill="#ffffd6" />
+      <Circle center="0.024708 0.493125" r="0.004139" fill="#71ffed" />
+      <Circle center="-0.193896 0.520917" r="0.003456" fill="#ffffd6" />
+      <Circle center="0.472135 0.516927" r="0.000852" fill="#71ffed" />
+      <Circle center="-0.922937 0.238177" r="0.00084" fill="#ffffd6" />
+      <Circle center="-0.077396 0.501271" r="0.000834" fill="#71ffed" />
+      <Circle center="0.202573 0.100167" r="0.002309" fill="#ffffd6" />
+      <Circle center="0.186938 0.347406" r="0.003893" fill="#71ffed" />
+      <Circle center="-0.769396 0.072073" r="0.000834" fill="#ffffd6" />
+      <Circle center="0.137229 0.171969" r="0.004305" fill="#71ffed" />
+      <Circle center="-0.941375 0.214271" r="0.000835" fill="#ffffd6" />
+      <Circle center="0.432656 0.372927" r="0.000833" fill="#71ffed" />
+      <Circle center="-0.098583 0.541354" r="0.002802" fill="#ffffd6" />
+      <Circle center="0.020625 0.125167" r="0.001267" fill="#71ffed" />
+      <Circle center="0.807802 0.068781" r="0.000849" fill="#ffffd6" />
+      <Circle center="-0.512708 0.031625" r="0.000857" fill="#71ffed" />
+      <Circle center="-0.445656 0.31249" r="0.000837" fill="#ffffd6" />
+      <Circle center="0.479687 0.246646" r="0.001553" fill="#71ffed" />
+      <Circle center="0.295177 0.010479" r="0.000842" fill="#ffffd6" />
+      <Circle center="-0.190042 0.28399" r="0.001336" fill="#71ffed" />
+      <Circle center="-0.882042 0.39526" r="0.000854" fill="#ffffd6" />
+      <Circle center="0.698042 0.295802" r="0.000833" fill="#71ffed" />
+      <Circle center="-0.867771 0.437062" r="0.001978" fill="#ffffd6" />
+      <Circle center="-0.409646 0.523052" r="0.003577" fill="#71ffed" />
+      <Circle center="0.775792 0.083187" r="0.002082" fill="#ffffd6" />
+      <Circle center="-0.745531 0.345313" r="0.003399" fill="#71ffed" />
+      <Circle center="-0.969542 0.038573" r="0.00302" fill="#ffffd6" />
+      <Circle center="-0.144094 0.22899" r="0.000833" fill="#71ffed" />
+      <Circle center="-0.722896 0.227063" r="0.001214" fill="#ffffd6" />
+      <Circle center="-0.463833 0.190667" r="0.001299" fill="#71ffed" />
+      <Circle center="-0.652938 0.250833" r="0.000833" fill="#ffffd6" />
+      <Circle center="-0.925125 0.425458" r="0.002652" fill="#71ffed" />
+      <Circle center="0.956823 0.482927" r="0.000965" fill="#ffffd6" />
+      <Circle center="-0.84125 0.549802" r="0.001248" fill="#71ffed" />
+      <Circle center="0.636458 0.021698" r="0.001047" fill="#ffffd6" />
+      <Circle center="0.97575 0.451844" r="0.001342" fill="#71ffed" />
+      <Circle center="-0.991563 0.064167" r="0.0024" fill="#ffffd6" />
+      <Circle center="-0.660417 0.181812" r="0.000887" fill="#71ffed" />
+      <Circle center="-0.771333 0.214344" r="0.000833" fill="#ffffd6" />
+      <Circle center="0.799271 0.471802" r="0.000839" fill="#71ffed" />
+      <Circle center="0.536854 0.015594" r="0.001095" fill="#ffffd6" />
+      <Circle center="-0.33925 0.234167" r="0.00087" fill="#71ffed" />
+      <Circle center="-0.241479 0.442302" r="0.000868" fill="#ffffd6" />
+      <Circle center="0.632437 0.468854" r="0.004306" fill="#71ffed" />
+      <Circle center="-0.030437 0.16874" r="0.000833" fill="#ffffd6" />
+      <Circle center="0.762729 0.525781" r="0.002976" fill="#71ffed" />
+      <Circle center="-0.324031 0.281104" r="0.001332" fill="#ffffd6" />
+      <Circle center="-0.303667 0.190677" r="0.000981" fill="#71ffed" />
+      <Circle center="0.058635 0.413615" r="0.001098" fill="#ffffd6" />
+      <Circle center="0.177198 0.224333" r="0.003455" fill="#71ffed" />
+      <Circle center="-0.82851 0.505208" r="0.000833" fill="#ffffd6" />
+      <Circle center="0.722323 0.254219" r="0.00372" fill="#71ffed" />
+      <Circle center="-0.391573 0.040969" r="0.003607" fill="#ffffd6" />
+      <Circle center="0.428802 0.062938" r="0.000833" fill="#71ffed" />
+      <Circle center="-0.152344 0.412135" r="0.001527" fill="#ffffd6" />
+      <Circle center="0.649271 0.214052" r="0.002306" fill="#71ffed" />
+      <Circle center="0.721177 0.07375" r="0.004098" fill="#ffffd6" />
+      <Circle center="-0.344448 0.06949" r="0.002381" fill="#71ffed" />
+      <Circle center="-0.91474 0.3125" r="0.001584" fill="#ffffd6" />
+      <Circle center="0.041771 0.285396" r="0.00323" fill="#71ffed" />
+      <Circle center="0.7755 0.35375" r="0.003379" fill="#ffffd6" />
+      <Circle center="-0.591417 0.277885" r="0.001047" fill="#71ffed" />
+      <Circle center="0.2935 0.037115" r="0.00084" fill="#ffffd6" />
+      <Circle center="-0.184615 0.50499" r="0.001967" fill="#71ffed" />
+      <Circle center="0.018229 0.183073" r="0.003234" fill="#ffffd6" />
+      <Circle center="0.18701 0.517344" r="0.001628" fill="#71ffed" />
+      <Circle center="0.744833 0.153635" r="0.000835" fill="#ffffd6" />
+      <Circle center="-0.610219 0.274635" r="0.001053" fill="#71ffed" />
+      <Circle center="0.44126 0.226146" r="0.001358" fill="#ffffd6" />
+      <Circle center="0.955885 0.428656" r="0.001871" fill="#71ffed" />
+      <Circle center="0.623115 0.097531" r="0.004397" fill="#ffffd6" />
+      <Circle center="-0.262615 0.227958" r="0.00091" fill="#71ffed" />
+      <Circle center="-0.933146 0.10976" r="0.001762" fill="#ffffd6" />
+      <Circle center="0.537969 0.371458" r="0.004174" fill="#71ffed" />
+      <Circle center="-0.960052 0.19726" r="0.002527" fill="#ffffd6" />
+      <Circle center="0.681562 0.017229" r="0.001078" fill="#71ffed" />
+      <Circle center="-0.919677 0.037281" r="0.000846" fill="#ffffd6" />
+      <Circle center="0.50575 0.236792" r="0.00124" fill="#71ffed" />
+      <Circle center="-0.26099 0.387865" r="0.000911" fill="#ffffd6" />
+      <Circle center="0.053073 0.308781" r="0.003043" fill="#71ffed" />
+      <Path fill="none" stroke="#68bbbd" strokeWidth="0.000972" strokeLinecap="round" strokeLinejoin="round">
+        <M to="1.147781 -0.018062" />
+        <L to="1.355833 0.002771" />
+      </Path>
+      <Path fill="none" stroke="#ffdb96" strokeWidth="0.003183" strokeLinecap="round" strokeLinejoin="round">
+        <M to="0.318406 -0.043625" />
+        <L to="0.540208 -0.022792" />
+      </Path>
+      <Path fill="none" stroke="#68bbbd" strokeWidth="0.001537" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-0.0445 -0.106333" />
+        <L to="0.20725 -0.0855" />
+      </Path>
+      <Path fill="none" stroke="#ffdb96" strokeWidth="0.003568" strokeLinecap="round" strokeLinejoin="round">
+        <M to="0.14174 0.385365" />
+        <L to="0.551948 0.406198" />
+      </Path>
+      <Path fill="none" stroke="#68bbbd" strokeWidth="0.001036" strokeLinecap="round" strokeLinejoin="round">
+        <M to="0.585302 0.504" />
+        <L to="0.738542 0.524833" />
+      </Path>
+      <Path fill="none" stroke="#ffdb96" strokeWidth="0.002578" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-0.871073 0.19551" />
+        <L to="-0.650135 0.216344" />
+      </Path>
+      <Path fill="none" stroke="#68bbbd" strokeWidth="0.002759" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-0.64076 0.408302" />
+        <L to="-0.503604 0.429135" />
+      </Path>
+      <Path fill="none" stroke="#ffdb96" strokeWidth="0.003824" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-0.070167 0.221042" />
+        <L to="0.218583 0.241875" />
+      </Path>
+      <Path fill="none" stroke="#68bbbd" strokeWidth="0.002053" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-0.086677 0.083646" />
+        <L to="0.188615 0.104479" />
+      </Path>
+      <Path fill="none" stroke="#ffdb96" strokeWidth="0.00362" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-0.503792 0.024323" />
+        <L to="-0.171958 0.045156" />
+      </Path>
+      <Path fill="none" stroke="#68bbbd" strokeWidth="0.002849" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-0.121438 -0.07726" />
+        <L to="0.058177 -0.056427" />
+      </Path>
+      <Path fill="none" stroke="#ffdb96" strokeWidth="0.002013" strokeLinecap="round" strokeLinejoin="round">
+        <M to="0.861948 0.528198" />
+        <L to="1.176625 0.549031" />
+      </Path>
+      <Path fill="#2d5276">
+        <M to="-1.020833 0" />
+        <L to="-0.84375 0.067708" />
+        <L to="-0.771875 0.026042" />
+        <L to="-0.49375 0.258333" />
+        <L to="-0.296875 0.039583" />
+        <L to="0.434375 0.017708" />
+        <L to="0.604167 0.08125" />
+        <L to="0.689583 0.039583" />
+        <L to="0.863542 0.190625" />
+        <L to="1.03125 0.047917" />
+        <L to="1.03125 -0.6875" />
+        <L to="-1.020833 -0.6875" />
+        <Z />
+      </Path>
+      <Path fill="#fee7ad">
+        <M to="-0.808333 -0.0125" />
+        <L to="-0.49375 0.258333" />
+        <L to="-0.3625 0.111458" />
+        <L to="-0.484375 0.189583" />
+        <L to="-0.533333 0.103125" />
+        <L to="-0.530208 0.146875" />
+        <L to="-0.6 0.071875" />
+        <L to="-0.5875 0.123958" />
+        <Z />
+      </Path>
+      <Path fill="#fff1ac">
+        <M to="0.645833 0" />
+        <L to="0.863542 0.190625" />
+        <L to="1.03125 0.047917" />
+        <L to="0.886458 0.122917" />
+        <L to="0.851042 0.080208" />
+        <L to="0.84375 0.129167" />
+        <L to="0.780208 0.035417" />
+        <L to="0.792708 0.094792" />
+        <Z />
+      </Path>
+      <Path fill="#1b2451">
+        <M to="-1.083333 0.083333" />
+        <L to="-0.7625 -0.138542" />
+        <L to="-0.457292 0.057292" />
+        <L to="0.40625 -0.147917" />
+        <L to="0.608333 0.020833" />
+        <L to="0.721875 -0.023958" />
+        <L to="0.886458 0.084375" />
+        <L to="1.135417 -0.097917" />
+        <L to="1.135417 -0.791667" />
+        <L to="-1.083333 -0.791667" />
+        <Z />
+      </Path>
+      <Path fill="#152042">
+        <M to="-1.083333 0.008333" />
+        <L to="-0.566667 -0.341667" />
+        <L to="0.34375 -0.239583" />
+        <L to="1.072917 -0.035417" />
+        <L to="1.135417 -0.6875" />
+        <L to="-1.083333 -0.6875" />
+        <Z />
+      </Path>
+      <Path fill="none" stroke="#29365e" strokeWidth="0.00305" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-0.441729 -0.380188" />
+        <L to="0.033656 -0.338521" />
+      </Path>
+      <Path fill="none" stroke="#275273" strokeWidth="0.002147" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-0.61176 -0.460375" />
+        <L to="-0.522177 -0.418708" />
+      </Path>
+      <Path fill="none" stroke="#29365e" strokeWidth="0.004399" strokeLinecap="round" strokeLinejoin="round">
+        <M to="0.804187 -0.486521" />
+        <L to="0.986437 -0.444854" />
+      </Path>
+      <Path fill="none" stroke="#275273" strokeWidth="0.002216" strokeLinecap="round" strokeLinejoin="round">
+        <M to="1.192187 -0.404073" />
+        <L to="1.318469 -0.362406" />
+      </Path>
+      <Path fill="none" stroke="#29365e" strokeWidth="0.002758" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-1.053979 -0.352417" />
+        <L to="-0.674594 -0.31075" />
+      </Path>
+      <Path fill="none" stroke="#275273" strokeWidth="0.00203" strokeLinecap="round" strokeLinejoin="round">
+        <M to="0.474969 -0.201646" />
+        <L to="0.600437 -0.159979" />
+      </Path>
+      <Path fill="none" stroke="#29365e" strokeWidth="0.002759" strokeLinecap="round" strokeLinejoin="round">
+        <M to="0.779708 -0.117021" />
+        <L to="1.236438 -0.075354" />
+      </Path>
+      <Path fill="none" stroke="#275273" strokeWidth="0.004483" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-0.643219 -0.124969" />
+        <L to="-0.620792 -0.083302" />
+      </Path>
+      <Path fill="none" stroke="#29365e" strokeWidth="0.001047" strokeLinecap="round" strokeLinejoin="round">
+        <M to="0.169563 -0.517021" />
+        <L to="0.48499 -0.475354" />
+      </Path>
+      <Path fill="none" stroke="#275273" strokeWidth="0.001215" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-0.593688 -0.359656" />
+        <L to="-0.30224 -0.31799" />
+      </Path>
+      <Path fill="none" stroke="#29365e" strokeWidth="0.002291" strokeLinecap="round" strokeLinejoin="round">
+        <M to="0.721385 -0.542312" />
+        <L to="1.21325 -0.500646" />
+      </Path>
+      <Path fill="none" stroke="#275273" strokeWidth="0.001202" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-1.121333 -0.12674" />
+        <L to="-1.051813 -0.085073" />
+      </Path>
+      <Path fill="none" stroke="#29365e" strokeWidth="0.002896" strokeLinecap="round" strokeLinejoin="round">
+        <M to="1.194156 -0.297198" />
+        <L to="1.694885 -0.255531" />
+      </Path>
+      <Path fill="none" stroke="#275273" strokeWidth="0.005077" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-1.016177 -0.45476" />
+        <L to="-0.597323 -0.413094" />
+      </Path>
+      <Path fill="none" stroke="#29365e" strokeWidth="0.00358" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-1.096042 -0.327385" />
+        <L to="-0.616771 -0.285719" />
+      </Path>
+      <Path fill="none" stroke="#275273" strokeWidth="0.002654" strokeLinecap="round" strokeLinejoin="round">
+        <M to="0.526927 -0.468" />
+        <L to="0.850969 -0.426333" />
+      </Path>
+      <Path fill="none" stroke="#29365e" strokeWidth="0.003906" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-0.141833 -0.260448" />
+        <L to="0.059292 -0.218781" />
+      </Path>
+      <Path fill="none" stroke="#275273" strokeWidth="0.001116" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-1.11925 -0.447229" />
+        <L to="-0.712375 -0.405562" />
+      </Path>
+      <Path fill="none" stroke="#29365e" strokeWidth="0.002456" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-0.551063 -0.35551" />
+        <L to="-0.376146 -0.313844" />
+      </Path>
+      <Path fill="none" stroke="#275273" strokeWidth="0.00249" strokeLinecap="round" strokeLinejoin="round">
+        <M to="0.320188 -0.306052" />
+        <L to="0.83675 -0.264385" />
+      </Path>
+      <Path fill="none" stroke="#29365e" strokeWidth="0.001991" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-0.939865 -0.105333" />
+        <L to="-0.552552 -0.063667" />
+      </Path>
+      <Path fill="none" stroke="#275273" strokeWidth="0.002498" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-0.511323 -0.246646" />
+        <L to="-0.296573 -0.204979" />
+      </Path>
+      <Path fill="none" stroke="#29365e" strokeWidth="0.001107" strokeLinecap="round" strokeLinejoin="round">
+        <M to="0.823135 -0.441719" />
+        <L to="1.156417 -0.400052" />
+      </Path>
+      <Path fill="none" stroke="#275273" strokeWidth="0.001499" strokeLinecap="round" strokeLinejoin="round">
+        <M to="0.728437 -0.273969" />
+        <L to="0.953698 -0.232302" />
+      </Path>
+      <Path fill="none" stroke="#29365e" strokeWidth="0.002345" strokeLinecap="round" strokeLinejoin="round">
+        <M to="1.026125 -0.442469" />
+        <L to="1.104313 -0.400802" />
+      </Path>
+      <Path fill="none" stroke="#275273" strokeWidth="0.00462" strokeLinecap="round" strokeLinejoin="round">
+        <M to="0.810885 -0.47174" />
+        <L to="1.141615 -0.430073" />
+      </Path>
+      <Path fill="none" stroke="#29365e" strokeWidth="0.003029" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-0.103438 -0.432583" />
+        <L to="0.171135 -0.390917" />
+      </Path>
+      <Path fill="none" stroke="#275273" strokeWidth="0.00486" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-0.583271 -0.38875" />
+        <L to="-0.514302 -0.347083" />
+      </Path>
+      <Path fill="none" stroke="#29365e" strokeWidth="0.001552" strokeLinecap="round" strokeLinejoin="round">
+        <M to="0.457365 -0.472646" />
+        <L to="0.78599 -0.430979" />
+      </Path>
+      <Path fill="none" stroke="#275273" strokeWidth="0.004027" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-0.330896 -0.108354" />
+        <L to="-0.03274 -0.066687" />
+      </Path>
+      <Path fill="none" stroke="#29365e" strokeWidth="0.003299" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-0.820833 -0.125083" />
+        <L to="-0.395219 -0.083417" />
+      </Path>
+      <Path fill="none" stroke="#275273" strokeWidth="0.002274" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-0.295031 -0.426875" />
+        <L to="-0.041896 -0.385208" />
+      </Path>
+      <Path fill="none" stroke="#29365e" strokeWidth="0.004157" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-0.744687 -0.228406" />
+        <L to="-0.264417 -0.18674" />
+      </Path>
+      <Path fill="none" stroke="#275273" strokeWidth="0.003912" strokeLinecap="round" strokeLinejoin="round">
+        <M to="0.441917 -0.304792" />
+        <L to="0.525333 -0.263125" />
+      </Path>
+      <Path fill="none" stroke="#29365e" strokeWidth="0.003898" strokeLinecap="round" strokeLinejoin="round">
+        <M to="0.368906 -0.187781" />
+        <L to="0.417708 -0.146115" />
+      </Path>
+      <Path fill="none" stroke="#275273" strokeWidth="0.00217" strokeLinecap="round" strokeLinejoin="round">
+        <M to="0.833573 -0.553031" />
+        <L to="0.981135 -0.511365" />
+      </Path>
+      <Path fill="#ffffd6">
+        <M to="-0.734375 0.358333" />
+        <Q c="-0.715625 0.360417" to="-0.715625 0.386458" />
+        <Q c="-0.713542 0.358333" to="-0.696875 0.358333" />
+        <Q c="-0.715625 0.35625" to="-0.715625 0.330208" />
+        <Q c="-0.716667 0.358333" to="-0.734375 0.358333" />
+        <Z />
+      </Path>
+      <Path fill="#71ffed">
+        <M to="0.7875 0.36875" />
+        <Q c="0.802083 0.370833" to="0.802083 0.390625" />
+        <Q c="0.804167 0.36875" to="0.816667 0.36875" />
+        <Q c="0.802083 0.366667" to="0.802083 0.346875" />
+        <Q c="0.801042 0.36875" to="0.7875 0.36875" />
+        <Z />
+      </Path>
+      <Path fill="#ffffd6">
+        <M to="-0.66875 0.278125" />
+        <Q c="-0.661458 0.280208" to="-0.661458 0.289063" />
+        <Q c="-0.659375 0.278125" to="-0.654167 0.278125" />
+        <Q c="-0.661458 0.276042" to="-0.661458 0.267188" />
+        <Q c="-0.6625 0.278125" to="-0.66875 0.278125" />
+        <Z />
+      </Path>
+    </Group>
+    <Group id="hooked-tips">
+      <Path fill="url(padding)" stroke="#10122d" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-302 57" />
+        <C c1="-250 165" c2="-70 182" to="-25 119" />
+        <C c1="9 65" c2="-61 38" to="-91 63" />
+        <L to="-188 49" />
+        <L to="-256 -17" />
+        <Z />
+      </Path>
+      <Path fill="url(padding)" stroke="#10122d" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-240 140" />
+        <C c1="-188 248" c2="-24 255" to="21 192" />
+        <C c1="55 138" c2="-15 111" to="-45 136" />
+        <L to="-126 132" />
+        <L to="-194 66" />
+        <Z />
+      </Path>
+      <Path fill="url(padding)" stroke="#10122d" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-178 203" />
+        <C c1="-126 311" c2="18 305" to="63 242" />
+        <C c1="97 188" c2="27 161" to="-3 186" />
+        <L to="-64 195" />
+        <L to="-132 129" />
+        <Z />
+      </Path>
+      <Path fill="url(padding)" stroke="#10122d" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-80 293" />
+        <C c1="-28 401" c2="97 347" to="142 284" />
+        <C c1="176 230" c2="106 203" to="76 228" />
+        <L to="34 285" />
+        <L to="-34 219" />
+        <Z />
+      </Path>
+    </Group>
+    <Group id="flange6">
+      <Circle center="150 35" r="337" fill="url(bronze)" stroke="#10122d" strokeWidth="18" strokeLinecap="round" strokeLinejoin="round" />
+    </Group>
+    <Group id="flange5">
+      <Circle center="150 35" r="337" fill="#7b2333" stroke="#10122d" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+    </Group>
+    <Group id="flange4">
+      <Circle center="150 35" r="337" fill="#ae472a" stroke="#10122d" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+    </Group>
+    <Group id="flange3">
+      <Circle center="150 35" r="337" fill="#7b2333" stroke="#10122d" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+    </Group>
+    <Group id="flange2">
+      <Circle center="150 35" r="337" fill="#ae472a" stroke="#10122d" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+    </Group>
+    <Group id="flange1">
+      <Circle center="150 35" r="337" fill="#ffb634" stroke="#10122d" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+    </Group>
+    <Group id="instrument">
+      <Circle center="150 35" r="339" fill="url(bronze)" stroke="#10122d" strokeWidth="15" strokeLinecap="round" strokeLinejoin="round" />
+      <Circle center="150 35" r="323" fill="none" stroke="#b84824" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+      <Circle center="150 35" r="315" fill="none" stroke="#ffffd6" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <Circle center="150 35" r="293" fill="#171639" stroke="#10122d" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+      <Circle center="150 35" r="282" fill="#a33a23" stroke="#ffb634" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <Circle center="150 35" r="272" fill="url(glass)" stroke="#10122d" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
+      <Circle center="150 35" r="251" fill="none" stroke="#15788b" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <Path fill="none" stroke="#ffffd6" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round">
+        <M to="403 35" />
+        <L to="374 35" />
+      </Path>
+      <Circle center="457 35" r="6" fill="#10122d" stroke="#fff08d" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="402.04 12.95" />
+        <L to="394.07 13.65" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="399.16 -8.93" />
+        <L to="391.28 -7.54" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="394.38 -30.48" />
+        <L to="386.65 -28.41" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="387.74 -51.53" />
+        <L to="380.22 -48.79" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="379.3 -71.92" />
+        <L to="372.05 -68.54" />
+      </Path>
+      <Path fill="none" stroke="#ffffd6" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round">
+        <M to="369.1 -91.5" />
+        <L to="343.99 -77" />
+      </Path>
+      <Circle center="415.87 -118.5" r="6" fill="#10122d" stroke="#fff08d" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="357.25 -110.11" />
+        <L to="350.69 -105.53" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="343.81 -127.63" />
+        <L to="337.68 -122.48" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="328.9 -143.9" />
+        <L to="323.24 -138.24" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="312.63 -158.81" />
+        <L to="307.48 -152.68" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="295.11 -172.25" />
+        <L to="290.53 -165.69" />
+      </Path>
+      <Path fill="none" stroke="#ffffd6" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round">
+        <M to="276.5 -184.1" />
+        <L to="262 -158.99" />
+      </Path>
+      <Circle center="303.5 -230.87" r="6" fill="#10122d" stroke="#fff08d" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="256.92 -194.3" />
+        <L to="253.54 -187.05" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="236.53 -202.74" />
+        <L to="233.79 -195.22" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="215.48 -209.38" />
+        <L to="213.41 -201.65" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="193.93 -214.16" />
+        <L to="192.54 -206.28" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="172.05 -217.04" />
+        <L to="171.35 -209.07" />
+      </Path>
+      <Path fill="none" stroke="#ffffd6" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round">
+        <M to="150 -218" />
+        <L to="150 -189" />
+      </Path>
+      <Circle center="150 -272" r="6" fill="#10122d" stroke="#fff08d" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="127.95 -217.04" />
+        <L to="128.65 -209.07" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="106.07 -214.16" />
+        <L to="107.46 -206.28" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="84.52 -209.38" />
+        <L to="86.59 -201.65" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="63.47 -202.74" />
+        <L to="66.21 -195.22" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="43.08 -194.3" />
+        <L to="46.46 -187.05" />
+      </Path>
+      <Path fill="none" stroke="#ffffd6" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round">
+        <M to="23.5 -184.1" />
+        <L to="38 -158.99" />
+      </Path>
+      <Circle center="-3.5 -230.87" r="6" fill="#10122d" stroke="#fff08d" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="4.89 -172.25" />
+        <L to="9.47 -165.69" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-12.63 -158.81" />
+        <L to="-7.48 -152.68" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-28.9 -143.9" />
+        <L to="-23.24 -138.24" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-43.81 -127.63" />
+        <L to="-37.68 -122.48" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-57.25 -110.11" />
+        <L to="-50.69 -105.53" />
+      </Path>
+      <Path fill="none" stroke="#ffffd6" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-69.1 -91.5" />
+        <L to="-43.99 -77" />
+      </Path>
+      <Circle center="-115.87 -118.5" r="6" fill="#10122d" stroke="#fff08d" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-79.3 -71.92" />
+        <L to="-72.05 -68.54" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-87.74 -51.53" />
+        <L to="-80.22 -48.79" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-94.38 -30.48" />
+        <L to="-86.65 -28.41" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-99.16 -8.93" />
+        <L to="-91.28 -7.54" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-102.04 12.95" />
+        <L to="-94.07 13.65" />
+      </Path>
+      <Path fill="none" stroke="#ffffd6" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-103 35" />
+        <L to="-74 35" />
+      </Path>
+      <Circle center="-157 35" r="6" fill="#10122d" stroke="#fff08d" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-102.04 57.05" />
+        <L to="-94.07 56.35" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-99.16 78.93" />
+        <L to="-91.28 77.54" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-94.38 100.48" />
+        <L to="-86.65 98.41" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-87.74 121.53" />
+        <L to="-80.22 118.79" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-79.3 141.92" />
+        <L to="-72.05 138.54" />
+      </Path>
+      <Path fill="none" stroke="#ffffd6" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-69.1 161.5" />
+        <L to="-43.99 147" />
+      </Path>
+      <Circle center="-115.87 188.5" r="6" fill="#10122d" stroke="#fff08d" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-57.25 180.11" />
+        <L to="-50.69 175.53" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-43.81 197.63" />
+        <L to="-37.68 192.48" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-28.9 213.9" />
+        <L to="-23.24 208.24" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-12.63 228.81" />
+        <L to="-7.48 222.68" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="4.89 242.25" />
+        <L to="9.47 235.69" />
+      </Path>
+      <Path fill="none" stroke="#ffffd6" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round">
+        <M to="23.5 254.1" />
+        <L to="38 228.99" />
+      </Path>
+      <Circle center="-3.5 300.87" r="6" fill="#10122d" stroke="#fff08d" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="43.08 264.3" />
+        <L to="46.46 257.05" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="63.47 272.74" />
+        <L to="66.21 265.22" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="84.52 279.38" />
+        <L to="86.59 271.65" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="106.07 284.16" />
+        <L to="107.46 276.28" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="127.95 287.04" />
+        <L to="128.65 279.07" />
+      </Path>
+      <Path fill="none" stroke="#ffffd6" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round">
+        <M to="150 288" />
+        <L to="150 259" />
+      </Path>
+      <Circle center="150 342" r="6" fill="#10122d" stroke="#fff08d" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="172.05 287.04" />
+        <L to="171.35 279.07" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="193.93 284.16" />
+        <L to="192.54 276.28" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="215.48 279.38" />
+        <L to="213.41 271.65" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="236.53 272.74" />
+        <L to="233.79 265.22" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="256.92 264.3" />
+        <L to="253.54 257.05" />
+      </Path>
+      <Path fill="none" stroke="#ffffd6" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round">
+        <M to="276.5 254.1" />
+        <L to="262 228.99" />
+      </Path>
+      <Circle center="303.5 300.87" r="6" fill="#10122d" stroke="#fff08d" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="295.11 242.25" />
+        <L to="290.53 235.69" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="312.63 228.81" />
+        <L to="307.48 222.68" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="328.9 213.9" />
+        <L to="323.24 208.24" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="343.81 197.63" />
+        <L to="337.68 192.48" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="357.25 180.11" />
+        <L to="350.69 175.53" />
+      </Path>
+      <Path fill="none" stroke="#ffffd6" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round">
+        <M to="369.1 161.5" />
+        <L to="343.99 147" />
+      </Path>
+      <Circle center="415.87 188.5" r="6" fill="#10122d" stroke="#fff08d" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="379.3 141.92" />
+        <L to="372.05 138.54" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="387.74 121.53" />
+        <L to="380.22 118.79" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="394.38 100.48" />
+        <L to="386.65 98.41" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="399.16 78.93" />
+        <L to="391.28 77.54" />
+      </Path>
+      <Path fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <M to="402.04 57.05" />
+        <L to="394.07 56.35" />
+      </Path>
+      <Circle center="150 35" r="201" fill="none" stroke="#308498" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <Circle center="150 35" r="172" fill="none" stroke="#25798c" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <Circle center="150 35" r="139" fill="none" stroke="#ffb634" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <Path fill="#38bfba">
+        <M to="152.79 66.88" />
+        <L to="359 35" />
+        <L to="152.79 3.12" />
+        <L to="150 35" />
+        <Z />
+      </Path>
+      <Path fill="#71ffed">
+        <M to="152.79 66.88" />
+        <L to="359 35" />
+        <L to="150 35" />
+        <Z />
+      </Path>
+      <Path fill="#1d5980">
+        <M to="174.51 55.57" />
+        <L to="258.89 -73.89" />
+        <L to="129.43 10.49" />
+        <L to="150 35" />
+        <Z />
+      </Path>
+      <Path fill="#318c96">
+        <M to="174.51 55.57" />
+        <L to="258.89 -73.89" />
+        <L to="150 35" />
+        <Z />
+      </Path>
+      <Path fill="#38bfba">
+        <M to="181.88 32.21" />
+        <L to="150 -174" />
+        <L to="118.12 32.21" />
+        <L to="150 35" />
+        <Z />
+      </Path>
+      <Path fill="#71ffed">
+        <M to="181.88 32.21" />
+        <L to="150 -174" />
+        <L to="150 35" />
+        <Z />
+      </Path>
+      <Path fill="#1d5980">
+        <M to="170.57 10.49" />
+        <L to="41.11 -73.89" />
+        <L to="125.49 55.57" />
+        <L to="150 35" />
+        <Z />
+      </Path>
+      <Path fill="#318c96">
+        <M to="170.57 10.49" />
+        <L to="41.11 -73.89" />
+        <L to="150 35" />
+        <Z />
+      </Path>
+      <Path fill="#38bfba">
+        <M to="147.21 3.12" />
+        <L to="-59 35" />
+        <L to="147.21 66.88" />
+        <L to="150 35" />
+        <Z />
+      </Path>
+      <Path fill="#71ffed">
+        <M to="147.21 3.12" />
+        <L to="-59 35" />
+        <L to="150 35" />
+        <Z />
+      </Path>
+      <Path fill="#1d5980">
+        <M to="125.49 14.43" />
+        <L to="41.11 143.89" />
+        <L to="170.57 59.51" />
+        <L to="150 35" />
+        <Z />
+      </Path>
+      <Path fill="#318c96">
+        <M to="125.49 14.43" />
+        <L to="41.11 143.89" />
+        <L to="150 35" />
+        <Z />
+      </Path>
+      <Path fill="#38bfba">
+        <M to="118.12 37.79" />
+        <L to="150 244" />
+        <L to="181.88 37.79" />
+        <L to="150 35" />
+        <Z />
+      </Path>
+      <Path fill="#71ffed">
+        <M to="118.12 37.79" />
+        <L to="150 244" />
+        <L to="150 35" />
+        <Z />
+      </Path>
+      <Path fill="#1d5980">
+        <M to="129.43 59.51" />
+        <L to="258.89 143.89" />
+        <L to="174.51 14.43" />
+        <L to="150 35" />
+        <Z />
+      </Path>
+      <Path fill="#318c96">
+        <M to="129.43 59.51" />
+        <L to="258.89 143.89" />
+        <L to="150 35" />
+        <Z />
+      </Path>
+      <Circle center="317.49 35" r="2.005953" fill="#ffffd6" />
+      <Circle center="5.11 -100.11" r="1.666158" fill="#ffffd6" />
+      <Circle center="158.85 161.6" r="2.422665" fill="#ffffd6" />
+      <Circle center="259.24 -99.91" r="2.646029" fill="#ffffd6" />
+      <Circle center="-27.93 60.01" r="2.876491" fill="#ffffd6" />
+      <Circle center="258.4 110.9" r="3.297806" fill="#ffffd6" />
+      <Circle center="106.14 -171.33" r="1.664823" fill="#ffffd6" />
+      <Circle center="101.59 115.57" r="2.398999" fill="#ffffd6" />
+      <Circle center="334.46 -17.89" r="3.426892" fill="#ffffd6" />
+      <Circle center="-7.16 -45.08" r="3.402352" fill="#ffffd6" />
+      <Circle center="198.76 168.98" r="2.205258" fill="#ffffd6" />
+      <Circle center="218.76 -126.99" r="2.029472" fill="#ffffd6" />
+      <Circle center="18.64 93.48" r="2.475086" fill="#ffffd6" />
+      <Circle center="244.47 67.53" r="2.003602" fill="#ffffd6" />
+      <Circle center="110.83 -38.67" r="2.550187" fill="#ffffd6" />
+      <Circle center="119.5 148.82" r="2.586193" fill="#ffffd6" />
+      <Circle center="323.97 -73.71" r="3.450383" fill="#ffffd6" />
+      <Circle center="64.66 18.41" r="2.378738" fill="#ffffd6" />
+      <Circle center="239.53 158.23" r="2.661304" fill="#ffffd6" />
+      <Path fill="#ff6430" stroke="#10122d" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round">
+        <M to="271 244.58" />
+        <L to="191.57 11" />
+        <L to="56.5 -126.95" />
+        <L to="108.43 59" />
+        <Z />
+      </Path>
+      <Path fill="#ffffc2">
+        <M to="271 244.58" />
+        <L to="191.57 11" />
+        <L to="150 35" />
+        <Z />
+      </Path>
+      <Path fill="#9b2840">
+        <M to="56.5 -126.95" />
+        <L to="191.57 11" />
+        <L to="150 35" />
+        <Z />
+      </Path>
+      <Circle center="150 35" r="46" fill="url(bronze)" stroke="#10122d" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
+      <Circle center="150 35" r="26" fill="#10122d" />
+      <Circle center="150 35" r="17" fill="#71ffed" />
+      <Circle center="146 40" r="8" fill="#ffffd6" />
+      <Path fill="none" stroke="#fff488" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round">
+        <M to="48 349" />
+        <C c1="191 398" c2="357 330" to="428 212" />
+      </Path>
+      <Path fill="none" stroke="#ffffd6" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+        <M to="414 197" />
+        <C c1="478 104" c2="456 -40" to="416 -104" />
+      </Path>
+      <Path fill="#ffffd6">
+        <M to="330 287" />
+        <Q c="363 289" to="363 336.5" />
+        <Q c="365 287" to="396 287" />
+        <Q c="363 285" to="363 237.5" />
+        <Q c="362 287" to="330 287" />
+        <Z />
+      </Path>
+      <Path fill="#ffffd6">
+        <M to="423 206" />
+        <Q c="434 208" to="434 222.5" />
+        <Q c="436 206" to="445 206" />
+        <Q c="434 204" to="434 189.5" />
+        <Q c="433 206" to="423 206" />
+        <Z />
+      </Path>
+    </Group>
+    <Group id="wrist">
+      <Path fill="url(canvas)" stroke="#10122d" strokeWidth="17" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-1085 -690" />
+        <L to="-582 -214" />
+        <L to="-468 -108" />
+        <L to="-323 -314" />
+        <L to="-541 -690" />
+        <Z />
+      </Path>
+      <Path fill="#113760">
+        <M to="-949 -670" />
+        <L to="-502 -164" />
+        <L to="-306 -376" />
+        <L to="-572 -630" />
+        <Z />
+      </Path>
+      <Path fill="#2f92ac">
+        <M to="-945 -667" />
+        <L to="-611 -271" />
+        <L to="-522 -241" />
+        <L to="-677 -412" />
+        <Z />
+      </Path>
+      <Path fill="url(stripe)" stroke="#10122d" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-842 -626" />
+        <L to="-554 -359" />
+        <L to="-453 -479" />
+        <L to="-650 -680" />
+        <Z />
+      </Path>
+      <Path fill="none" stroke="#ffffd6" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-793 -600" />
+        <L to="-522 -357" />
+      </Path>
+    </Group>
+    <Group id="fingers">
+      <Path id="little" fill="url(hide)" stroke="#10122d" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-449 -65" />
+        <C c1="-482 35" c2="-439 119" to="-391 144" />
+        <C c1="-317 215" c2="-212 223" to="-184 184" />
+        <C c1="-165 167" c2="-171 149" to="-163 119" />
+        <C c1="-181 77" c2="-265 76" to="-285 68" />
+        <L to="-344 3" />
+        <L to="-374 -114" />
+        <Z />
+      </Path>
+      <Path fill="none" stroke="#8bffdb" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-417 112" />
+        <C c1="-397 152" c2="-205 221" to="-193 187" />
+      </Path>
+      <Path fill="#133055">
+        <M to="-405 126" />
+        <C c1="-355 143" c2="-278 96" to="-292 67" />
+        <L to="-346 3" />
+        <C c1="-361 56" c2="-353 135" to="-405 126" />
+        <Z />
+      </Path>
+      <Path fill="none" stroke="#10122d" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-421 93" />
+        <C c1="-374 123" c2="-330 33" to="-346 12" />
+      </Path>
+      <Path fill="none" stroke="#66dcc3" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-419 83" />
+        <C c1="-373 111" c2="-341 31" to="-349 11" />
+      </Path>
+      <Path id="ring" fill="url(hide)" stroke="#10122d" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-403 41" />
+        <C c1="-436 141" c2="-381 243" to="-333 268" />
+        <C c1="-272 310" c2="-156 317" to="-128 278" />
+        <C c1="-109 261" c2="-117 239" to="-109 209" />
+        <C c1="-127 167" c2="-202 177" to="-222 169" />
+        <L to="-291 88" />
+        <L to="-328 -8" />
+        <Z />
+      </Path>
+      <Path fill="none" stroke="#8bffdb" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-359 236" />
+        <C c1="-339 276" c2="-149 315" to="-137 281" />
+      </Path>
+      <Path fill="#133055">
+        <M to="-347 250" />
+        <C c1="-297 267" c2="-215 197" to="-229 168" />
+        <L to="-293 88" />
+        <C c1="-308 141" c2="-295 259" to="-347 250" />
+        <Z />
+      </Path>
+      <Path fill="none" stroke="#10122d" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-363 217" />
+        <C c1="-316 247" c2="-277 118" to="-293 97" />
+      </Path>
+      <Path fill="none" stroke="#66dcc3" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-361 207" />
+        <C c1="-315 235" c2="-288 116" to="-296 96" />
+      </Path>
+      <Path id="middle" fill="url(hide)" stroke="#10122d" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-310 119" />
+        <C c1="-343 219" c2="-275 303" to="-227 328" />
+        <C c1="-204 385" c2="-71 386" to="-43 347" />
+        <C c1="-24 330" c2="-29 301" to="-21 271" />
+        <C c1="-39 229" c2="-104 243" to="-124 235" />
+        <L to="-188 137" />
+        <L to="-235 70" />
+        <Z />
+      </Path>
+      <Path fill="none" stroke="#8bffdb" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-253 296" />
+        <C c1="-233 336" c2="-64 384" to="-52 350" />
+      </Path>
+      <Path fill="#133055">
+        <M to="-241 310" />
+        <C c1="-191 327" c2="-117 263" to="-131 234" />
+        <L to="-190 137" />
+        <C c1="-205 190" c2="-189 319" to="-241 310" />
+        <Z />
+      </Path>
+      <Path fill="none" stroke="#10122d" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-257 277" />
+        <C c1="-210 307" c2="-174 167" to="-190 146" />
+      </Path>
+      <Path fill="none" stroke="#66dcc3" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-255 267" />
+        <C c1="-209 295" c2="-185 165" to="-193 145" />
+      </Path>
+      <Path id="index" fill="url(hide)" stroke="#10122d" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-206 159" />
+        <C c1="-239 259" c2="-199 352" to="-151 377" />
+        <C c1="-78 432" c2="34 440" to="62 401" />
+        <C c1="81 384" c2="88 357" to="96 327" />
+        <C c1="78 285" c2="22 311" to="2 303" />
+        <L to="-63 197" />
+        <L to="-131 110" />
+        <Z />
+      </Path>
+      <Path fill="none" stroke="#8bffdb" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-177 345" />
+        <C c1="-157 385" c2="41 438" to="53 404" />
+      </Path>
+      <Path fill="#133055">
+        <M to="-165 359" />
+        <C c1="-115 376" c2="9 331" to="-5 302" />
+        <L to="-65 197" />
+        <C c1="-80 250" c2="-113 368" to="-165 359" />
+        <Z />
+      </Path>
+      <Path fill="none" stroke="#10122d" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-181 326" />
+        <C c1="-134 356" c2="-49 227" to="-65 206" />
+      </Path>
+      <Path fill="none" stroke="#66dcc3" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-179 316" />
+        <C c1="-133 344" c2="-60 225" to="-68 205" />
+      </Path>
+    </Group>
+    <Group id="glove">
+      <Path id="palm" fill="url(padding)">
+        <M to="-613 -230" />
+        <C c1="-500 -109" c2="-483 -44" to="-450 57" />
+        <C c1="-380 99" c2="-278 200" to="-194 239" />
+        <C c1="-108 284" c2="-73 242" to="-101 170" />
+        <C c1="-128 136" c2="-123 93" to="-127 63" />
+        <C c1="-158 -17" c2="-99 -78" to="-162 -166" />
+        <C c1="-219 -262" c2="-313 -272" to="-377 -415" />
+        <Z />
+      </Path>
+      <Path fill="none" stroke="#10122d" strokeWidth="14" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-613 -230" />
+        <C c1="-500 -109" c2="-483 -44" to="-450 57" />
+      </Path>
+      <Path fill="none" stroke="#10122d" strokeWidth="14" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-97 187" />
+        <C c1="-139 111" c2="-99 -78" to="-162 -166" />
+        <C c1="-219 -262" c2="-313 -272" to="-377 -415" />
+      </Path>
+      <Path fill="url(hide)">
+        <M to="-609 -220" />
+        <C c1="-490 -98" c2="-484 27" to="-421 63" />
+        <C c1="-306 141" c2="-253 210" to="-173 224" />
+        <C c1="-139 235" c2="-111 236" to="-103 198" />
+        <C c1="-124 119" c2="-210 -30" to="-199 -102" />
+        <C c1="-222 -198" c2="-336 -222" to="-431 -335" />
+        <Z />
+      </Path>
+      <Path fill="#151b41">
+        <M to="-599 -239" />
+        <C c1="-471 -162" c2="-449 -49" to="-361 5" />
+        <C c1="-255 70" c2="-254 -90" to="-160 40" />
+        <C c1="-141 -112" c2="-174 -197" to="-296 -251" />
+        <L to="-393 -358" />
+        <Z />
+      </Path>
+      <Path fill="url(canvas)" stroke="#10122d" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-494 -177" />
+        <C c1="-408 -89" c2="-395 -26" to="-347 -18" />
+        <C c1="-303 -4" c2="-227 -26" to="-168 27" />
+        <C c1="-181 -107" c2="-240 -176" to="-289 -268" />
+        <Z />
+      </Path>
+      <Path fill="none" stroke="#7bf7d4" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-582 -209" />
+        <C c1="-451 -67" c2="-484 24" to="-411 69" />
+      </Path>
+      <Path fill="none" stroke="#193156" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-404 68" />
+        <C c1="-359 47" c2="-391 -29" to="-428 -66" />
+      </Path>
+      <Path fill="none" stroke="#63c8b0" strokeWidth="3" strokeDasharray="9 9" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-412 64" />
+        <C c1="-373 43" c2="-396 -5" to="-434 -58" />
+      </Path>
+      <Path fill="none" stroke="#193156" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-316 147" />
+        <C c1="-271 126" c2="-303 50" to="-340 13" />
+      </Path>
+      <Path fill="none" stroke="#63c8b0" strokeWidth="3" strokeDasharray="9 9" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-324 143" />
+        <C c1="-285 122" c2="-308 74" to="-346 21" />
+      </Path>
+      <Path fill="none" stroke="#193156" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-216 202" />
+        <C c1="-171 181" c2="-203 105" to="-240 68" />
+      </Path>
+      <Path fill="none" stroke="#63c8b0" strokeWidth="3" strokeDasharray="9 9" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-224 198" />
+        <C c1="-185 177" c2="-208 129" to="-246 76" />
+      </Path>
+      <Path fill="url(stripe)" stroke="#10122d" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-453 -117" />
+        <C c1="-382 -21" c2="-357 23" to="-270 4" />
+        <C c1="-215 -4" c2="-190 31" to="-161 58" />
+        <C c1="-192 -50" c2="-254 -60" to="-316 -57" />
+        <C c1="-355 -56" c2="-384 -97" to="-405 -153" />
+        <Z />
+      </Path>
+      <Path fill="none" stroke="#fff6ad" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-443 -113" />
+        <C c1="-347 47" c2="-311 -23" to="-233 -5" />
+      </Path>
+      <Path fill="#173752">
+        <M to="-395 -104" />
+        <C c1="-345 -43" c2="-254 -114" to="-206 -58" />
+        <C c1="-276 -168" c2="-367 -72" to="-395 -104" />
+        <Z />
+      </Path>
+    </Group>
+    <Group id="thumb-layer">
+      <Path id="thumb" fill="url(hide)" stroke="#10122d" strokeWidth="15" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-310.48 -229.04" />
+        <C c1="-255.94 -207.09" c2="-251.52 -94.84" to="-208.77 -70.36" />
+        <C c1="-175.61 -50.95" c2="-146.13 -64.46" to="-124.02 -31.54" />
+        <C c1="-101.17 7.28" c2="-90.11 62.99" to="-47.37 42.73" />
+        <C c1="2.01 19.94" c2="-38.52 -57.7" to="-69.48 -103.28" />
+        <C c1="-97.48 -146.32" c2="-135.81 -154.76" to="-158.65 -195.28" />
+        <C c1="-202.14 -261.95" c2="-280.26 -251.82" to="-365.75 -345.51" />
+        <Z />
+      </Path>
+      <Path fill="#171f49">
+        <M to="-323.01 -283.9" />
+        <C c1="-244.15 -209.62" c2="-227.2 -176.71" to="-182.24 -160.67" />
+        <C c1="-121.8 -136.2" c2="-56.21 -64.46" to="-32.63 22.48" />
+        <C c1="-20.84 -25.63" c2="-53.26 -96.53" to="-98.96 -130.29" />
+        <C c1="-163.08 -182.62" c2="-166.76 -213.84" to="-213.19 -235.79" />
+        <Z />
+      </Path>
+      <Path fill="#287784">
+        <M to="-128.44 -37.45" />
+        <C c1="-100.43 -13.82" c2="-91.59 60.46" to="-50.32 38.51" />
+        <C c1="-28.21 27.54" c2="-45.89 -29.85" to="-74.64 -61.08" />
+        <C c1="-89.38 -54.33" c2="-101.91 -27.32" to="-128.44 -37.45" />
+        <Z />
+      </Path>
+      <Path fill="none" stroke="#0f284c" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-127.7 -44.2" />
+        <C c1="-113.7 -23.94" c2="-79.8 -43.36" to="-70.21 -70.36" />
+      </Path>
+      <Path fill="none" stroke="#6ecaba" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-125.49 -55.17" />
+        <C c1="-115.17 -36.6" c2="-84.22 -53.48" to="-78.32 -75.43" />
+      </Path>
+      <Path fill="none" stroke="#71ffed" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-219.83 -93.15" />
+        <C c1="-174.87 -42.51" c2="-138.02 -102.44" to="-96.75 3.91" />
+        <C c1="-82.01 46.11" c2="-58.42 47.8" to="-47.37 33.45" />
+      </Path>
+      <Path fill="none" stroke="#192248" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-226.46 -135.35" />
+        <C c1="-205.82 -110.88" c2="-171.92 -126.07" to="-167.5 -159.83" />
+      </Path>
+      <Path fill="#319492">
+        <M to="-254.46 -198.65" />
+        <C c1="-201.4 -109.19" c2="-218.35 -170.8" to="-134.33 -100.75" />
+        <C c1="-172.66 -162.36" c2="-211.72 -176.71" to="-254.46 -198.65" />
+        <Z />
+      </Path>
+    </Group>
+    <Group id="binding">
+      <Path fill="url(canvas)" stroke="#10122d" strokeWidth="17" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-713 -243" />
+        <L to="-591 -111" />
+        <C c1="-525 -95" c2="-254 -263" to="-242 -367" />
+        <L to="-366 -509" />
+        <C c1="-435 -401" c2="-574 -299" to="-713 -243" />
+        <Z />
+      </Path>
+      <Path fill="url(stripe)" stroke="#10122d" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-673 -207" />
+        <L to="-635 -167" />
+        <C c1="-547 -177" c2="-328 -347" to="-293 -422" />
+        <L to="-329 -466" />
+        <C c1="-391 -369" c2="-577 -235" to="-673 -207" />
+        <Z />
+      </Path>
+      <Path fill="none" stroke="#ffffd6" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-625 -165" />
+        <C c1="-524 -195" c2="-333 -352" to="-301 -410" />
+      </Path>
+      <Path fill="none" stroke="#49d2ce" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-594 -118" />
+        <C c1="-468 -131" c2="-274 -305" to="-255 -360" />
+      </Path>
+      <Path fill="none" stroke="#4d94a8" strokeWidth="5" strokeDasharray="10 9" strokeLinecap="round" strokeLinejoin="round">
+        <M to="-662 -240" />
+        <C c1="-514 -308" c2="-377 -416" to="-354 -463" />
+      </Path>
+      <Circle center="-495 -287" r="51" fill="#10122d" />
+      <Circle center="-495 -287" r="41" fill="url(bronze)" />
+      <Circle center="-495 -287" r="27" fill="#10122d" />
+      <Path fill="#71ffed">
+        <M to="-511 -287" />
+        <Q c="-495 -285" to="-495 -263" />
+        <Q c="-493 -287" to="-479 -287" />
+        <Q c="-495 -289" to="-495 -311" />
+        <Q c="-496 -287" to="-511 -287" />
+        <Z />
+      </Path>
+    </Group>
+  </Root>
+</Document>

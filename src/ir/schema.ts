@@ -1,3 +1,4 @@
+import { perspectiveSchema } from '../illustration/perspective'
 import { shadePass } from '../illustration/shading'
 import { gradientMesh } from '../illustration/mesh'
 import { designSchema } from '../illustration/design'
@@ -376,6 +377,7 @@ const GroupSchema = z.object({
 })
 
 export const DocumentSchema = z.object({
+  perspective: perspectiveSchema.optional(),
   brushes: z.array(inkProfile).max(128).optional(),
   size: z.number().int().positive(),
   background: Color.optional(),
