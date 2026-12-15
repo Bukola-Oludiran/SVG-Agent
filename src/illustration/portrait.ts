@@ -19,6 +19,7 @@ import {
 import { eye, mouth, brow, nose, ear, cheek } from './features'
 import { surface } from './surface'
 import { hair } from './hair'
+import { castShadow } from './cast'
 import { accessory } from './accessory'
 import type { Group, Shape } from '../ir/types'
 
@@ -45,6 +46,7 @@ export const portrait = z
     accent: accessory.shape.accent,
     key: surface.shape.key.default([-0.54, 0.46, 1]),
     hairstyle: z.enum(['sweep', 'bob', 'bare']).default('sweep'),
+    cast: z.enum(['drawn', 'auto', 'off']).default('drawn'),
     earcup: z.enum(['left', 'right', 'off']).default('off'),
     pin: z.enum(['star', 'orbit', 'bolt', 'off']).default('off'),
     wind: pair.default([0, 0]),
@@ -238,7 +240,21 @@ export function drawPortrait(id: string, r: z.infer<typeof portrait>): Drawing {
       ],
       name('face-boundary'),
     )
-    parts.push(cast)
+    if (r.cast === 'drawn') parts.push(cast)
+    if (r.cast === 'auto') {
+      const layer = group(name('cast'), [])
+      const casters = ['sweep', 'fringe', 'under', 'side', 'curl', 'parting'].map(name)
+      if (r.earcup !== 'off') casters.push(name('audio-center-cushion'))
+      layer.design = castShadow.parse({
+        type: 'CastShadow',
+        caster: casters.join(' '),
+        receiver: name('face'),
+        separation: 0.14,
+        tint: r.shade,
+        strength: 0.89,
+      })
+      parts.push(layer)
+    }
     lock(
       'under',
       [part, 0.985, -0.184, 0.72, -0.738, 0.541, -0.735, 0.072],

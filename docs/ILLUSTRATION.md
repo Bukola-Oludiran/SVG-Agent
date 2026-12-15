@@ -165,3 +165,18 @@ node --import tsx cli.ts illustration animate examples/illustration/portrait.xml
 - Give each track an authored component ID and one property. Use increasing keys with `time`, `value` and optional outgoing `ease`. Outside its keys a track holds the nearest value. Use up to 30 seconds and 1–60 fps.
 - Portrait supports `turn` from −48 to 48 degrees and `pitch` from −18 to 18 degrees. Positive values look right and up. Rotations change socket widths and landmark heights by depth. The earcup, fringe and pin follow the pose. Check the far eye near the limit of this three-quarter view.
 - Key `gazeX`, `gazeY`, `openness`, `mouthOpen`, `smile` and `browTilt` independently. Set `poses="1" mouthPoses="1"` for continuous expressions or keep the banks for stepped changes. Use `tick` for HairLock or Portrait dynamics and `lightX`, `lightY`, `lightZ` for component key directions.
+
+## M69 · Cast shadows between components
+
+[The breeze study](../examples/illustration/breeze.xml) uses `cast="auto"` on the Portrait. Its front hair locks and earcup project onto the face. Use `drawn` (default) for the original painted fringe shadow or `off` to remove it.
+
+```xml
+<CastShadow id="chin" caster="nova-face" receiver="collar"
+            separation=".079" tint="#401352" strength=".4"/>
+```
+
+Use a Surface or Garment ID as the receiver. Choose one to sixteen space-separated caster IDs. A Surface or Garment supplies its base path. A HairLock supplies each clump. You can also name individual closed paths, circles, ellipses or polygons, including generated accessory parts. Use the full silhouette of each named shape. Source clips, masks and stroke widths do not change the projected outline.
+
+The receiver's `key` determines the light direction. Set its third component above .01. `separation` is the depth gap in receiver units. In the receiver frame the offset is `−separation × (keyX, keyY) / keyZ`. Grouped shapes share one opacity. The compiler inserts the editable shadow into the receiver's paint clip. Place the visible caster above the receiver in drawing order. Apply transforms to the objects, not the CastShadow declaration. Read the caster IDs and local offset from controls.json.
+
+These are hard-edged projections onto a plane. They follow rebuilt geometry, including turns and cloth. No global depth buffer or automatic discovery of occluders is involved.

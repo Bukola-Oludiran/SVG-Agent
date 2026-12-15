@@ -1,3 +1,4 @@
+import { castShadow, castShadows } from './cast'
 import { portrait, drawPortrait } from './portrait'
 import { accessory, drawAccessory } from './accessory'
 import { garment, drawGarment } from './garment'
@@ -24,6 +25,7 @@ export const designSchema = z.discriminatedUnion('type', [
   garment,
   accessory,
   portrait,
+  castShadow,
 ])
 export type Design = z.infer<typeof designSchema>
 const fields = new Set(['id', 'translate', 'rotate', 'scale', 'clip', 'opacity', 'mask'])
@@ -57,6 +59,9 @@ const words = new Set([
   'preset',
   'emblem',
   'pin',
+  'caster',
+  'receiver',
+  'cast',
   'earcup',
   'hairstyle',
   'boom',
@@ -86,6 +91,7 @@ export function parseDesign(tag: string, attrs: Record<string, string>) {
   return designSchema.parse(params)
 }
 function construct(id: string, r: Design, joints?: Record<string, Landmark>): Drawing {
+  if (r.type === 'CastShadow') return { parts: [] }
   if (r.type === 'Portrait') return drawPortrait(id, r)
   if (r.type === 'Accessory') return drawAccessory(id, r)
   if (r.type === 'Garment') return drawGarment(id, r, joints)
@@ -99,6 +105,8 @@ export function buildDesign(doc: Document) {
   const controls: Record<string, unknown> = Object.create(null)
   const defs: Def[] = []
   const ids = new Set<string>()
+  const recipes = new Map<string, Design>()
+  let shadows = false
   let active = false,
     duplicate: string | undefined,
     remaining = 24000
@@ -136,7 +144,14 @@ export function buildDesign(doc: Document) {
       if (!s.id || !/^[a-zA-Z][\w-]{0,54}$/.test(s.id) || s.children.length || s.scenery)
         throw Error('Give each design an identifier and no child shapes')
       const { design, ...rest } = s
-      const drawing = construct(s.id, designSchema.parse(design), joints)
+      const parsed = designSchema.parse(design)
+      recipes.set(s.id, parsed)
+      if (parsed.type === 'CastShadow') {
+        if (s.transform || s.clip || s.mask || s.paint?.opacity != null)
+          throw Error('Apply transforms to the caster or receiver, and strength to CastShadow')
+        shadows = true
+      }
+      const drawing = construct(s.id, parsed, joints)
       if (drawing.controls) controls[s.id] = drawing.controls
       for (const def of drawing.defs ?? []) {
         reserve(def.id)
@@ -157,6 +172,7 @@ export function buildDesign(doc: Document) {
   }
   if (active) throw Error('A design belongs in Root, outside Defs')
   const root = { ...doc.root, children: childrenOf(doc.root.children) }
+  if (shadows) castShadows(root.children, recipes, controls, reserve)
   if (active && duplicate) throw Error('Duplicate illustration ID ' + duplicate)
   return { doc: active ? { ...doc, root, defs: [...(doc.defs ?? []), ...defs] } : doc, controls }
 }
