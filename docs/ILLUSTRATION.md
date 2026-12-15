@@ -84,3 +84,15 @@ Build [the hair study](../examples/illustration/hair.xml) with the same command.
 Set rootColor, tipColor, shadow, ink, light, highlight (distance along the flow), gloss, strands and flyaways. Keep seed fixed to preserve the strand pattern. Inspect tight bends at large widths for overlaps.
 
 Set wind to a two-component acceleration in local units per second squared. Tick selects a deterministic instant at 120 Hz, from 0 to 1200. A one-second gust excites the existing M38 solver. Rebuild with different ticks to sample motion. The renderer draws the whole lock along the displaced spine, including its shadows and reflections. The controls file reports local roots, tips, centerline and solver errors. These sampled drawings do not require mesh textures.
+
+## M62 · Anatomy and perspective
+
+Build [the mannequin](../examples/illustration/anatomy.xml) to inspect projected mass, silhouette and landmarks. Set mode to construction, skeleton, volumes or hidden. All four return the same 19 named joints in controls.json. Coordinates are local to the Anatomy group before its outer SVG transform. World coordinates use head units, with Y up and Z away. Each joint also has a projected point, camera depth and apparent size per head unit.
+
+Choose height in drawing units and heads for the figure's head count. Shoulder span, hip width and camera distance use head units. Build controls muscle thickness. Angles use degrees. Yaw rotates the whole figure, twist turns the upper body, lean tilts the spine and headTurn changes the face direction. The camera keeps nominal height fixed when distance changes.
+
+- Left and right always mean the character's sides. At zero yaw the character faces the viewer.
+- Arm values give outward spread, forward pitch, elbow bend and elbow swivel. Swivel zero bends toward the viewer. Positive swivel bends outward.
+- Leg values give outward stance, forward lift and knee bend. Foot placement follows the leg.
+
+Volumes sort by mean camera depth. Check intersections manually for crossed limbs. These construction guides preserve bone lengths and do not enforce a planted foot.
