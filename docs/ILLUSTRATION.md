@@ -716,3 +716,53 @@ Use `examples/illustration/phase-6/relay.ts` and `src/characters/drawing-interva
 ### Evidence
 
 The trial checks every authored key, forward and reverse seeks, the closed blink on frames 12–14, the reopened eyes on 17 and the absent far eye from frame 35. The glove pivot stays at (1060, 475) on the brass rim. The editor uses frame stepping to preserve the reviewed drawings at fractional playback times. Review the full turn and the adjacent frames around the profile change before accepting a take.
+
+## M81 · Visual correction
+
+Use a film, a review plan and the existing Chromium player to test a specific drawing or weather change. The source film stays intact. An accepted repair changes a motion key value or recompiles an approved particle rule. An unmeasured artistic decision stays open for review.
+
+### Run the regression reel
+
+Use fresh output paths from the repository root. The trial needs the project dependencies and Playwright Chromium. It uses the existing off-screen line from `examples/series/night0.wav` and makes no network requests.
+
+```sh
+node --import tsx scripts/correction-trial.mts watch
+node --import tsx scripts/correction-report.mts watch
+```
+
+Open `watch/index.html` locally. Choose a defect and compare the crops, full-frame thumbnails, contribution masks, grayscale, highlights and motion. To include a video, pass a matching 24 fps before-and-after MP4 as the second argument to the report command. The HTML embeds the images and optional movie. Frame numbers start at zero. The masks and motion comparisons come from lossless captures.
+
+The trial writes three separate input films. `source.film.json` has the seeded faults, `clean.film.json` has the approved state and `intentional.film.json` has deliberate changes. Each defect has one clean and one intentional control. The latter uses a named exception and a reason for each affected interval. The repair function only receives the faulty film and its plan. The trial compares the saved result against the clean film after the repair.
+
+### What the checks measure
+
+| Case | Frames, end excluded | Measurement |
+| --- | --- | --- |
+| Empty clip | [4, 7) | Removing the badge changes no pixels inside the crop |
+| Doubled eyelid | [12, 15) | The open eye still contributes pixels during closure |
+| Shrinking palm | [18, 22) | Two glove landmarks move closer than the approved minimum |
+| Torso seam | [24, 27) | The collar landmark jumps between consecutive frames |
+| Sliding highlight | [29, 33) | The reflection moves away from the radio anchor |
+| Lost contact | [35, 39) | The glove origin separates from the top of the dial |
+| Missing snow | [40, 62) | The closer night shot loses both snow emitters while haze remains |
+
+The motion plate shows the absolute difference from the preceding frame, amplified three times. At a shot start it uses the following frame. The silhouette shows the visible contribution of the named layer. The weather mask includes all particle layers. The separate particle check uses the emitter ID, projected particles and the sequence continuity rule. Depth orders particles relative to each other.
+
+### Review an existing film
+
+```sh
+node --import tsx scripts/correct-film.mts review watch/source.film.json watch/corrections.json review
+node --import tsx scripts/correct-film.mts apply watch/source.film.json review/recipe.json replay
+node --import tsx scripts/correct-film.mts undo replay/result.film.json review/recipe.json restored
+```
+
+Use `examples/illustration/phase-6/correction.ts` for a complete plan and `src/film/correction.ts` for the version 1 schema. The review command writes the input, accepted film, failed attempts, report and reversible recipe. It exits with a nonzero status if a measured defect needs further review. A stale recipe or a mismatched output hash stops replay.
+
+- Give each target a unique check ID, project, shot, source ID and the fingerprint of the shot's camera keys. Use film-global frame ranges within one shot. Use pixel rectangles `[x, y, width, height]` for crops and guards. Store landmark coordinates in local SVG space.
+- Set the detector and maximum permitted error. The empty and snow checks return 1 on failure. Eye leakage uses a changed-pixel count. Contact, slide and jump use screen pixels. Shrink uses width deficit after camera zoom compensation.
+- Use `protectedIds` to protect motion targets and indexed descendants. Guard rectangles protect pixels inside a crop. All pixels outside the crop are protected. Removing the target from both renders also checks the underlying image.
+- For a motion repair, supply the source track, key index and one or two approved candidate values in `fix`. Omit `fix` for measurement only. A weather repair requires a continuing particle rule in `sequence`. Keep the first emitter recipe and sequence clock stable. Name any dependent shots explicitly.
+- Each proposal runs on a copy. The incremental frame plan compares evaluated channels across the film. Verification includes the affected interval, adjacent frames and dependent weather shots. A change outside scope, incomplete evidence, a new or worse failure, a protected pixel change or an unresolved target prevents acceptance. Failed proposals stay separate. The trial rejects its first palm correction because the glove is still too narrow.
+- `review.json` records the evidence and remaining findings. `recipe.json` binds each edit to its input and output revisions. `comparison.json` records camera crops, renderer, timing, false alarms and before-and-after continuity findings. The trial checks forward replay, undo, the audio schedule and every restored frame against a fresh clean render.
+
+These checks require authored IDs, landmarks and limits. An occluded drawing can look empty. A camera move can trigger a jump. A clean result covers the declared cases and views only. Review artistic intent before accepting a new film.

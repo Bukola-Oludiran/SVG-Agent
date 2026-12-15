@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Still on watch · Correction review</title>
+<style>
+*{box-sizing:border-box}
+body{--teal:#8dead2;--sub:#b4c3d4;background:#0c1521;color:#f2f5fa;font:15px/1.45 system-ui,sans-serif;margin:0 auto;padding:26px clamp(14px,4vw,64px);max-width:1540px}
+header,nav,.legend,.line,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.line{justify-content:space-between}
+header{font-size:12px;letter-spacing:2px;color:var(--sub);text-transform:uppercase}
+header strong{color:var(--teal)}
+h1{font-size:clamp(30px,4vw,54px);line-height:1.14;letter-spacing:-1.7px;margin:26px 0 10px}h2{font-size:24px;margin:0;letter-spacing:-.6px}
+p{margin:6px 0;color:var(--sub)}.metrics{display:flex;gap:34px;color:var(--sub);font-size:13px}
+.metrics b{font-size:26px;display:block;color:#eef3ff;line-height:1.15}
+nav{gap:7px;margin:24px 0 18px}button{border:1px solid #37485e;border-radius:7px;color:#e4ebf3;background:#192637;cursor:pointer;font:inherit;font-weight:550;padding:9px 13px}
+button:hover{border-color:var(--teal)}button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#112837}
+section{border:1px solid #304154;border-radius:15px;background:#142131;padding:clamp(12px,2vw,26px)}
+.modes{margin:12px 0}.modes button{font-size:13px;padding:6px 10px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+figure{margin:0;background:#09111c;border-radius:10px;overflow:hidden}figcaption{font-size:13px;font-weight:650;background:#1d3044;color:#ffb293;padding:9px 13px}figure+figure figcaption{color:var(--teal)}
+img{width:100%;max-height: clamp(210px,32vw,445px);object-fit:contain;display:block}
+small,#frame{font:13px ui-monospace,monospace;color:var(--teal)}
+#scope{max-width:92ch;font-size:14px}#source{color:var(--sub)}
+.legend{margin-top:17px;justify-content:space-between}#note{font-size:13px}
+video{width:100%;display:block;margin:14px 0;border-radius:8px}#movie{margin:28px 0}
+footer{font-size:13px;color:var(--sub);border-top:1px solid #314153;padding-top:16px;margin-top:22px}
+[hidden]{display:none}
+@media(max-width:660px){body{font-size:14px}.pair{gap:6px}figcaption{padding:6px}.metrics{gap:15px}.metrics b{font-size:20px}header{font-size:10px}.line{gap:10px}button{font-size:13px;padding:7px}.legend{gap:4px}}
+</style>
+<header><strong>SVG-Agent　 /　 M81</strong><span>Visual correction　 ·　 Trial 01</span></header>
+<div class="line"><h1>Still on watch</h1><div class="metrics"><span><b id="fixes"></b>Repairs</span><span><b id="alarms"></b>False alarms</span><span><b id="protected"></b>Protected pixels changed</span></div></div>
+<nav id="cases" aria-label="Defect"></nav>
+<section>
+<div class="line"><h2 id="title"></h2><small id="frame"></small></div>
+<p id="effect"></p>
+<nav id="modes" class="modes" aria-label="View"></nav>
+<div class="pair"><figure><figcaption>Before</figcaption><img id="before" alt="Seeded defect"></figure><figure><figcaption>Repaired</figcaption><img id="after" alt="Verified correction"></figure></div>
+<p id="note"></p>
+<div class="legend"><small id="source"></small><small id="attempts"></small></div>
+<p id="scope"></p>
+</section>
+<div id="movie" hidden>
+<h2>Full sequence</h2><p>Play both takes at 24 fps. Listen for the radio call across the cut.</p>
+<video id="video" controls playsinline preload="metadata"></video>
+<div class="line"><button id="back">Previous frame</button><small id="count"></small><button id="next">Next frame</button></div></div>
+<footer><span>These checks cover the seven seeded cases and their controls. Artistic review remains open.</span><span id="version"></span></footer>
+<script>
+const report=/*DATA*/
+const $=id=>document.getElementById(id)
+const names={empty:'Empty clip',eyelid:'Doubled eyelid',palm:'Shrinking palm',torso:'Torso seam',highlight:'Sliding highlight',contact:'Lost contact',snow:'Missing snow'}
+const modes={color:'Crop',thumbnail:'Full frame',silhouette:'Silhouette',grayscale:'Grayscale',highlight:'Highlights',motion:'Motion'}
+const notes={color:'Matching camera and crop. These are lossless frames.',thumbnail:'Both thumbnails show the complete camera view.',silhouette:'White marks show which pixels the named layer contributes. The snow view includes the haze.',grayscale:'Brightness after compositing and clipping.',highlight:'Bright values above 182 on a scale of 255.',motion:'Change from the neighboring frame, amplified three times. A held fault can appear dark.'}
+let active=report.comparisons.find(x=>x.id==='snow')||report.comparisons[0],mode='color'
+function fill(id,value){$(id).textContent=value}
+function choose(id,key,text,run){
+ const b=document.createElement('button')
+ b.dataset.key=key;b.textContent=text;b.onclick=()=>{run();render()};$(id).append(b)
+}
+for(const row of report.comparisons)choose('cases',row.id,names[row.id],()=>{active=row})
+for(const [key,label] of Object.entries(modes))choose('modes',key,label,()=>mode=key)
+function render(){
+ for(const btn of document.querySelectorAll('nav button'))btn.setAttribute('aria-pressed',String(btn.dataset.key===(btn.parentNode.id==='cases'?active.id:mode)))
+ fill('frame','Frame '+active.frame+' / '+(report.frames-1)+' · '+active.shot)
+ fill('title',names[active.id]);fill('source',active.source+'  ·  Frames '+active.range[0]+'–'+(active.range[1]-1))
+ fill('attempts',active.attempts===1?'Accepted on first attempt':'Accepted on second attempt')
+ fill('effect',active.reason);fill('scope',active.scope);fill('note',notes[mode])
+ for(const item of active.pair)$(item.name).src=item.files[mode]
+}
+fill('fixes',report.accepted+' / '+report.detected)
+fill('alarms',report.falseAlarms+' / '+report.controls);fill('protected',report.protectedChanges)
+fill('version','Chromium '+report.renderer.chromium)
+const v=$('video')
+if(report.movie){
+ $('movie').hidden=false;v.src=report.movie
+ const index=()=>Math.min(report.frames-1,Math.floor(v.currentTime*report.fps+1e-5))
+ const seek=f=>{v.pause();v.currentTime=(Math.max(0,Math.min(report.frames-1,f))+.1)/report.fps}
+ $('back').onclick=()=>seek(index()-1);$('next').onclick=()=>seek(index()+1)
+ v.ontimeupdate=()=>fill('count','Frame '+index()+' / '+(report.frames-1))
+ v.onloadedmetadata=()=>seek(active.frame)
+}
+render()
+</script></html>
