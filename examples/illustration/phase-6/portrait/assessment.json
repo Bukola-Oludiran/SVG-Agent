@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "pair": "bb09ded1713b6e4c3cda61e932edd80fcd00f2095c7958c7e5029e51f32f9480",
+  "reviewer": "Codex",
+  "kind": "model",
+  "decisions": [
+    {
+      "id": "composition",
+      "verdict": "meets",
+      "evidence": "At 112 px the pale face sits between red bangs and a turquoise scarf. Its diagonal leads to the gold compass and back to the smile. Solar Tide uses the orange cuff and ponytail to make a similar return.",
+      "edit": "Preserve the dark strip under the jaw and keep the left scarf tip clear of the ear.",
+      "control": ""
+    },
+    {
+      "id": "face",
+      "verdict": "meets",
+      "evidence": "The warm left cheek descends in one curve to the short bright chin. The burgundy shadow separates it from the neck even at the tight collar. Both portraits retain a distinct turn under the jaw.",
+      "edit": "Keep the jaw independent from the collar. Test larger rotations before using this rig in profile.",
+      "control": ""
+    },
+    {
+      "id": "eyes",
+      "verdict": "meets",
+      "evidence": "The thick top lash cuts the near iris. A dark pupil stays readable above the turquoise crescent and yellow reflection. The raised brow, lower lid and open mouth agree. Solar Tide has a more complex gold reflection.",
+      "edit": "Keep highlights inside the eye opening on partial closure.",
+      "control": ""
+    },
+    {
+      "id": "hair",
+      "verdict": "meets",
+      "evidence": "A red upper ribbon passes above the dark side lock and the hooked lower tail. The sky cuts between the tips. Solar Tide has more internal turns. The segmented crown glint here reads as a band at high zoom, but the root and separate sweeps remain clear.",
+      "edit": "M73. Keep continuous pressure for the crown if the broken texture competes with the main sweep.",
+      "control": ""
+    },
+    {
+      "id": "clothing",
+      "verdict": "meets",
+      "evidence": "The gold shoulder band drops under the round sleeve, then climbs toward the chest. The scarf passes behind the collar jewel and the free tails separate. The raised cuff turns under the palm. Solar Tide shows more shoulder above the trim.",
+      "edit": "Keep the shoulder pin and collar as distinct tension points.",
+      "control": ""
+    },
+    {
+      "id": "line",
+      "verdict": "meets",
+      "evidence": "The cheek lock tapers to a fine strand beside the mouth. The brow thins toward the nose while a dark lid covers the iris. The trailing inner line stays lighter than the large overlap, as in Solar Tide.",
+      "edit": "Check the free strand against the mouth at maximum turn.",
+      "control": ""
+    },
+    {
+      "id": "light",
+      "verdict": "meets",
+      "evidence": "The compass has a broad translucent diagonal on glass, thin bright edges on brass and a dark contact where the thumb overlaps it. The hand and cheek have softer transitions. The earcup in Solar Tide has a comparably distinct hard rim.",
+      "edit": "Keep the rim glint separate from the needle and palm.",
+      "control": ""
+    },
+    {
+      "id": "gesture",
+      "verdict": "meets",
+      "evidence": "The index sits on top of the small loop. The thumb braces the front rim while three fingers curl around the other side. The bent wrist leads to the compass. The object is presented to the viewer. The exact gaze is less specific than the grip.",
+      "edit": "Direct the gaze down into the turn. Keep the grip and dial fixed while the needle swings.",
+      "control": ""
+    }
+  ]
+}

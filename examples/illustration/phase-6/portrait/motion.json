@@ -1,0 +1,798 @@
+{
+  "version": 1,
+  "seed": 83,
+  "tracks": [
+    {
+      "id": "turn",
+      "target": "head",
+      "property": "rotation",
+      "pivot": {
+        "kind": "point",
+        "x": 529,
+        "y": 460,
+        "space": "document"
+      },
+      "keys": [
+        {
+          "time": 0,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 0.5416666666666666,
+          "value": -1.6,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.4166666666666667,
+          "value": 5.8,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.7916666666666667,
+          "value": 4.1,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.5,
+          "value": 4.6,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 3.4166666666666665,
+          "value": -1.3,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 4,
+          "value": 0,
+          "ease": "sine.inOut"
+        }
+      ]
+    },
+    {
+      "id": "yaw",
+      "target": "features",
+      "property": "x",
+      "keys": [
+        {
+          "time": 0,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 0.5416666666666666,
+          "value": -4,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.4166666666666667,
+          "value": 16,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.75,
+          "value": 13,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.5,
+          "value": 15,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 3.4166666666666665,
+          "value": -1,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 4,
+          "value": 0,
+          "ease": "sine.inOut"
+        }
+      ]
+    },
+    {
+      "id": "tip",
+      "target": "features",
+      "property": "y",
+      "keys": [
+        {
+          "time": 0,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 0.5416666666666666,
+          "value": 2,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.4166666666666667,
+          "value": -7,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.8333333333333333,
+          "value": -4,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.5,
+          "value": -5,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 3.4166666666666665,
+          "value": 1,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 4,
+          "value": 0,
+          "ease": "sine.inOut"
+        }
+      ]
+    },
+    {
+      "id": "turn-plane",
+      "target": "features",
+      "property": "scaleX",
+      "pivot": {
+        "kind": "point",
+        "x": 554,
+        "y": 342,
+        "space": "document"
+      },
+      "keys": [
+        {
+          "time": 0,
+          "value": 1,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 0.5416666666666666,
+          "value": 1.01,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.4166666666666667,
+          "value": 0.941,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.5,
+          "value": 0.95,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 3.4166666666666665,
+          "value": 1.008,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 4,
+          "value": 1,
+          "ease": "sine.inOut"
+        }
+      ]
+    },
+    {
+      "id": "far-plane",
+      "target": "far",
+      "property": "scaleX",
+      "pivot": {
+        "kind": "point",
+        "x": 660,
+        "y": 348,
+        "space": "document"
+      },
+      "keys": [
+        {
+          "time": 0,
+          "value": 1,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 0.5416666666666666,
+          "value": 1.01,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.4166666666666667,
+          "value": 0.87,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.5,
+          "value": 0.9,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 3.5,
+          "value": 1,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 4,
+          "value": 1,
+          "ease": "sine.inOut"
+        }
+      ]
+    },
+    {
+      "id": "near-seek",
+      "target": "near-gaze",
+      "property": "x",
+      "keys": [
+        {
+          "time": 0,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 0.4166666666666667,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 0.625,
+          "value": 8,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.25,
+          "value": 6,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.5833333333333335,
+          "value": 6,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.8333333333333335,
+          "value": -3,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 3.4166666666666665,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 4,
+          "value": 0,
+          "ease": "sine.inOut"
+        }
+      ]
+    },
+    {
+      "id": "near-drop",
+      "target": "near-gaze",
+      "property": "y",
+      "keys": [
+        {
+          "time": 0,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 0.4166666666666667,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 0.625,
+          "value": -7,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.25,
+          "value": -6,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.5833333333333335,
+          "value": -6,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.8333333333333335,
+          "value": 2,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 3.4166666666666665,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 4,
+          "value": 0,
+          "ease": "sine.inOut"
+        }
+      ]
+    },
+    {
+      "id": "far-seek",
+      "target": "far-gaze",
+      "property": "x",
+      "keys": [
+        {
+          "time": 0,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 0.4166666666666667,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 0.625,
+          "value": 8,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.25,
+          "value": 6,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.5833333333333335,
+          "value": 6,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.8333333333333335,
+          "value": -3,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 3.4166666666666665,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 4,
+          "value": 0,
+          "ease": "sine.inOut"
+        }
+      ]
+    },
+    {
+      "id": "far-drop",
+      "target": "far-gaze",
+      "property": "y",
+      "keys": [
+        {
+          "time": 0,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 0.4166666666666667,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 0.625,
+          "value": -7,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.25,
+          "value": -6,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.5833333333333335,
+          "value": -6,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.8333333333333335,
+          "value": 2,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 3.4166666666666665,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 4,
+          "value": 0,
+          "ease": "sine.inOut"
+        }
+      ]
+    },
+    {
+      "id": "ear",
+      "target": "pendant",
+      "property": "rotation",
+      "pivot": {
+        "kind": "point",
+        "x": 350,
+        "y": 402,
+        "space": "document"
+      },
+      "keys": [
+        {
+          "time": 0,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 0.75,
+          "value": 4,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.3333333333333333,
+          "value": -10,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.875,
+          "value": 4,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.4166666666666665,
+          "value": -6,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.9166666666666665,
+          "value": -2,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 3.4166666666666665,
+          "value": 6,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 4,
+          "value": 0,
+          "ease": "sine.inOut"
+        }
+      ]
+    },
+    {
+      "id": "catch",
+      "target": "tress",
+      "property": "rotation",
+      "pivot": {
+        "kind": "point",
+        "x": 500,
+        "y": 190,
+        "space": "document"
+      },
+      "keys": [
+        {
+          "time": 0,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 0.7083333333333334,
+          "value": 3,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.125,
+          "value": -1,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.7083333333333333,
+          "value": 5,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.4166666666666665,
+          "value": 2,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 3.2083333333333335,
+          "value": -2,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 4,
+          "value": 0,
+          "ease": "sine.inOut"
+        }
+      ]
+    },
+    {
+      "id": "hair",
+      "target": "wake",
+      "property": "rotation",
+      "pivot": {
+        "kind": "point",
+        "x": 432,
+        "y": 236,
+        "space": "document"
+      },
+      "keys": [
+        {
+          "time": 0,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 0.6666666666666666,
+          "value": 3,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.5833333333333333,
+          "value": -2,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.6666666666666665,
+          "value": 2,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 3.625,
+          "value": -1,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 4,
+          "value": 0,
+          "ease": "sine.inOut"
+        }
+      ]
+    },
+    {
+      "id": "gust",
+      "target": "streamer",
+      "property": "rotation",
+      "pivot": {
+        "kind": "point",
+        "x": 528,
+        "y": 694,
+        "space": "document"
+      },
+      "keys": [
+        {
+          "time": 0,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 0.875,
+          "value": -3,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.5833333333333333,
+          "value": 6,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.2083333333333335,
+          "value": 2,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.875,
+          "value": 5,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 3.5833333333333335,
+          "value": -2,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 4,
+          "value": 0,
+          "ease": "sine.inOut"
+        }
+      ]
+    },
+    {
+      "id": "fabric",
+      "target": "streamer",
+      "property": "scaleY",
+      "pivot": {
+        "kind": "point",
+        "x": 528,
+        "y": 694,
+        "space": "document"
+      },
+      "keys": [
+        {
+          "time": 0,
+          "value": 1,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 0.5416666666666666,
+          "value": 1.04,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.1666666666666667,
+          "value": 0.92,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.0416666666666665,
+          "value": 1.08,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.9166666666666665,
+          "value": 0.96,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 3.5833333333333335,
+          "value": 1.04,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 4,
+          "value": 1,
+          "ease": "sine.inOut"
+        }
+      ]
+    },
+    {
+      "id": "find-north",
+      "target": "needle",
+      "property": "rotation",
+      "pivot": {
+        "kind": "point",
+        "x": 775,
+        "y": 656,
+        "space": "document"
+      },
+      "keys": [
+        {
+          "time": 0,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 0.4583333333333333,
+          "value": 4,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.1666666666666667,
+          "value": -46,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.5833333333333333,
+          "value": -21,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.0416666666666665,
+          "value": -33,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.625,
+          "value": -28,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 3.3333333333333335,
+          "value": 3,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 4,
+          "value": 0,
+          "ease": "sine.inOut"
+        }
+      ]
+    },
+    {
+      "id": "reach",
+      "target": "streamer",
+      "property": "scaleX",
+      "pivot": {
+        "kind": "point",
+        "space": "document",
+        "x": 528,
+        "y": 694
+      },
+      "keys": [
+        {
+          "time": 0,
+          "value": 1,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 0.5833333333333334,
+          "value": 1.05,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.3333333333333333,
+          "value": 1.13,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.875,
+          "value": 1.09,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.75,
+          "value": 1.12,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 3.4583333333333335,
+          "value": 1.02,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 4,
+          "value": 1,
+          "ease": "sine.inOut"
+        }
+      ]
+    },
+    {
+      "id": "nod",
+      "target": "head",
+      "property": "y",
+      "pivot": {
+        "kind": "point",
+        "space": "document",
+        "x": 529,
+        "y": 460
+      },
+      "keys": [
+        {
+          "time": 0,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 0.625,
+          "value": -3,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.375,
+          "value": -9,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 2.4166666666666665,
+          "value": -7,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 3.3333333333333335,
+          "value": -1,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 4,
+          "value": 0,
+          "ease": "sine.inOut"
+        }
+      ]
+    }
+  ],
+  "presets": [],
+  "sequences": []
+}

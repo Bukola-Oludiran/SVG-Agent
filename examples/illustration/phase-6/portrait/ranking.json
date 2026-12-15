@@ -1,0 +1,47 @@
+{
+  "pair": "8e3a4df642b0d11f4cb58d4e935b08831f7b0b9166e43ba7e725dfd1957ab724",
+  "kind": "model",
+  "reviewer": "Codex",
+  "decisions": [
+    {
+      "id": "composition",
+      "choice": "tie",
+      "evidence": "The face, turquoise scarf and compass form the same triangle at 112 px. Neither finish moves the focal point."
+    },
+    {
+      "id": "face",
+      "choice": "tie",
+      "evidence": "Both cheeks narrow into the bright lip of the chin above the same dark red neck shadow."
+    },
+    {
+      "id": "eyes",
+      "choice": "tie",
+      "evidence": "The iris reflections, covered upper arc and lifted brow read the same. The small lash variation does not change the expression."
+    },
+    {
+      "id": "hair",
+      "choice": "A",
+      "evidence": "The continuous warm stroke on A turns with the crown. B has a row of short, almost evenly spaced marks that interrupts that turn."
+    },
+    {
+      "id": "clothing",
+      "choice": "tie",
+      "evidence": "The gold stripe wraps the shoulder in both. B breaks the reflection into flecks and A makes a smoother edge. The fold reads equally well."
+    },
+    {
+      "id": "line",
+      "choice": "B",
+      "evidence": "The interior stroke along the hanging lock and the short sweep above the eye have a stronger middle on B. Their tips stay fine next to the heavy outer edge."
+    },
+    {
+      "id": "light",
+      "choice": "tie",
+      "evidence": "A has a polished streak on the compass. B suggests a brushed rim. The broad glass reflection and the soft gradient on the thumb distinguish both materials equally well."
+    },
+    {
+      "id": "gesture",
+      "choice": "tie",
+      "evidence": "The index rests on the loop and the thumb crosses the near rim. Neither finish obscures the hand or the compass needle."
+    }
+  ]
+}

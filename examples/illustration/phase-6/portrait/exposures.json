@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "fps": 24,
+  "frames": 96,
+  "layers": [
+    {
+      "id": "near-lids",
+      "drawings": [
+        "near-open",
+        "near-half",
+        "near-closed"
+      ],
+      "ranges": [
+        {
+          "start": 0,
+          "end": 17,
+          "drawing": "near-open"
+        },
+        {
+          "start": 17,
+          "end": 18,
+          "drawing": "near-half"
+        },
+        {
+          "start": 18,
+          "end": 20,
+          "drawing": "near-closed"
+        },
+        {
+          "start": 20,
+          "end": 21,
+          "drawing": "near-half"
+        },
+        {
+          "start": 21,
+          "end": 96,
+          "drawing": "near-open"
+        }
+      ]
+    },
+    {
+      "id": "far-lids",
+      "drawings": [
+        "far-open",
+        "far-half",
+        "far-closed"
+      ],
+      "ranges": [
+        {
+          "start": 0,
+          "end": 17,
+          "drawing": "far-open"
+        },
+        {
+          "start": 17,
+          "end": 18,
+          "drawing": "far-half"
+        },
+        {
+          "start": 18,
+          "end": 20,
+          "drawing": "far-closed"
+        },
+        {
+          "start": 20,
+          "end": 21,
+          "drawing": "far-half"
+        },
+        {
+          "start": 21,
+          "end": 96,
+          "drawing": "far-open"
+        }
+      ]
+    }
+  ]
+}

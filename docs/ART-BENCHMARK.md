@@ -66,3 +66,7 @@ node --import tsx cli.ts illustration benchmark out/gloss-auto/out.svg out/gloss
 The [first study](../examples/illustration/benchmark/automatic.xml) uses the HairLock gloss. The [second](../examples/illustration/benchmark/brushed.xml) disables that gloss and uses 14 pressure strokes. A test removes the highlight groups and verifies identical remaining SVG geometry and paint. Compare the two bends. Decide whether the extra strokes communicate the change in curvature.
 
 The strokes are in drawing coordinates. If the lock deforms, they need separate binding or redrawing. This is a still-image experiment. It does not measure drawing speed or establish an advantage for all types of hair.
+
+## M83 · Meridian
+
+[Read the trial report](M83-MERIDIAN.md) for the frozen brief, model scores, replay command, motion repairs and outstanding independent review. The original Nova and Solar Tide files remain unchanged.
