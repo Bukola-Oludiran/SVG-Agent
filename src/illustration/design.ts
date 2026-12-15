@@ -240,7 +240,7 @@ function expandDesign(
   const expanded = active ? { ...doc, root, defs: [...(doc.defs ?? []), ...defs] } : doc
   if (layers && !restPose) {
     const reference = follow ? expandDesign(doc, true).doc : undefined
-    return { doc: paintLayers(expanded, reference, controls), controls }
+    return { doc: paintLayers(expanded, reference, controls, warnings), controls }
   }
   return { doc: expanded, controls }
 }

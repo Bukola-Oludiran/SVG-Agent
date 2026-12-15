@@ -1,0 +1,8 @@
+{
+  "version": 1, "fps": 24, "duration": 4,
+  "tracks": [
+    { "target": "silk", "property": "tick", "keys": [
+      { "time": 0, "value": 0 }, { "time": 4, "value": 480 }
+    ] }
+  ]
+}

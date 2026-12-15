@@ -3,6 +3,57 @@ import type { Document, Group, PathCmd, Shape, Vec2 } from '../ir/types'
 import { matrix, projectPath, silhouette } from './cast'
 import { expandBrushes } from './brush'
 import { path } from './art'
+import {
+  bindSurface,
+  resolveSurface,
+  surfacePaint,
+  type SurfaceBinding,
+  type SurfaceMesh,
+} from './surface-mesh'
+
+// A bounded cache shares rest samples between independent timeline seeks.
+// The key includes the source outline in material space and the complete rest topology.
+const bindings = new Map<string, SurfaceBinding>()
+
+function warpSurface(shape: Group, mesh: SurfaceMesh, toMesh: Mat, tick: number, warnings: string[]) {
+  const { target, mode, front, hidden } = shape.paintLayer!
+  const pose = resolveSurface(mesh, tick, { front, hidden: hidden?.trim().split(/\s+/) })
+  const problems = pose.issues.filter((x) => ['collapsed', 'ambiguous', 'inverted'].includes(x.kind))
+  for (const issue of problems.slice(0, 16))
+    warnings.push(
+      target +
+        ' tick ' +
+        tick +
+        ' patch ' +
+        issue.patch +
+        ' ' +
+        issue.kind +
+        (issue.other ? ' with ' + issue.other : ''),
+    )
+  let samples = 0
+  function warp(item: Shape, parent: Mat): Shape {
+    const local = mul(parent, matrix(item.transform))
+    if (item.kind === 'group') return { ...item, children: item.children.map((c) => warp(c, local)) }
+    if (item.kind !== 'path' || (item.paint?.stroke && item.paint.stroke.kind !== 'none'))
+      throw Error('Use filled paths or expanded brush outlines for surface paint')
+    const outline = projectPath(item.commands, local)
+    const key = pose.restKey + JSON.stringify(outline)
+    let binding = bindings.get(key)
+    if (!binding) {
+      binding = bindSurface(mesh, outline)
+      if (bindings.size >= 64) bindings.delete(bindings.keys().next().value!)
+      if (key.length < 64000 && binding.fragments.length < 512) bindings.set(key, binding)
+    }
+    for (const fragment of binding.fragments) samples += fragment.weights.length
+    if (samples > 200000) throw Error('Surface paint sample limit exceeded')
+    const commands = surfacePaint(pose, binding)
+    if (!commands.length) return { kind: 'group', id: item.id, children: [] }
+    return { ...item, commands: projectPath(commands, invert(local)) }
+  }
+  shape.children = shape.children.map((s) => warp(s, toMesh))
+  delete shape.paintLayer
+  return { target, mode, samples, restKey: pose.restKey, issues: pose.issues }
+}
 
 // Correspondence is by segment and curve parameter, independent of arc length.
 // This keeps vertices paired as the contour bends and stretches.
@@ -114,7 +165,12 @@ function index(doc: Document) {
   return { entries, layers, ids }
 }
 
-export function paintLayers(doc: Document, rest: Document | undefined, controls: Record<string, unknown>) {
+export function paintLayers(
+  doc: Document,
+  rest: Document | undefined,
+  controls: Record<string, unknown>,
+  warnings: string[] = [],
+) {
   // Expand pressure and texture once in the rest frame. Warp the resulting
   // filled outlines together, including both sides of each nib impression.
   const next = expandBrushes(doc),
@@ -125,6 +181,15 @@ export function paintLayers(doc: Document, rest: Document | undefined, controls:
   for (const { shape, m } of layers) {
     const { target, mode } = shape.paintLayer!,
       id = shape.id!
+    if (mode === 'surface') {
+      const entry = entries.get(target)
+      const data = controls[target] as { mesh?: SurfaceMesh; cloth?: { tick: number } } | undefined
+      if (!entry || !data?.mesh?.faces) throw Error('Expected a Surface or Garment target ' + target)
+      controls[id] = warpSurface(shape, data.mesh, mul(invert(entry.m), m), data.cloth?.tick ?? 0, warnings)
+      continue
+    }
+    if (shape.paintLayer!.front || shape.paintLayer!.hidden)
+      throw Error('Patch visibility needs surface mode')
     const clip = id + '-boundary'
     if (ids.has(clip) || ids.has(clip + '-edge')) throw Error('Duplicate paint boundary ' + clip)
     const outline = (item?: Entry) => {

@@ -556,3 +556,44 @@ Each request contains 1–64 ordered operations. This example creates a selectio
 The `svg-agent-layers-v1` file stores `base`, `asset`, `fps` and ordered `events`. Each event records the action, parent revision, new revision, source hash, affected IDs and any operations. Replay verifies each event and rebuilds undo and redo. Undo restores the old source hash and issues a new revision to reject stale previews. Export a new baseline after 256 events. Keep the original history to retain its selections and undo steps.
 
 Use `--backend vectorcraft` on `stage` for one supported solid fill. The CLI checks the local backend, sends the selection, reopens the master and verifies the paint change. It keeps the native drawing and motion. For an external version of the same SVG, use `--exchange FILE.svg` or **Check external fill** with the requested color. Only the requested fill can differ. If geometry or IDs changed, rebind the rig and motion to the revised drawing and initialize a new session. The layer editor cannot infer new contacts.
+
+## M78 · Moving surfaces
+
+Use `mode="surface"` to keep pigment on a panel as its interior deforms. Use M72 `mode="follow"` when a single closed outline describes the motion. Existing clip and follow layers keep their behavior.
+
+### Animate an editable layer
+
+Run the small MoonXML example from the repository root.
+
+```sh
+E=examples/illustration/phase-6
+node --import tsx cli.ts illustration animate "$E/seam.xml" --motion "$E/seam.json" --format svg --out seam-frames
+```
+
+Open `seam-frames/frame-0034.svg`. Check the two gold lines and the star. Read `pigment` in the adjacent JSON for the sample count, rest key and patch issues. The timeline advances the cloth at 120 simulation ticks per second. Each output frame advances five ticks.
+
+1. Give the `Garment` or `Surface` a stable ID. Use the component ID as the paint target.
+2. Draw the rest marks in a separate `PaintLayer`. Use filled paths, expanded ink strokes or groups of these shapes. Expand open stroked lines to filled outlines first.
+3. Set `mode="surface"`. The compiler samples outlines once per rest binding. It clips at triangle edges and stores barycentric weights. The bounded cache keys each outline by the rest mesh and source geometry. A changed rest grid, local coordinates or face list requires a new binding.
+4. Set `front="end"` if later rows cover earlier rows, or `front="start"` for the reverse. Without an order, the solver excludes ambiguous intersections from both paint fragments and reports them. Set `hidden="r5c1a r5c1b"` to suppress specific paint patches. These settings apply to the paint layer.
+5. Keep moving light on a separate pass. Painting a reflection into the pigment will make it follow the material.
+
+### Bind and inspect a mesh
+
+Read `controls[id].mesh` from `buildDesign` or `simulateCloth(...).controls.mesh`. It contains `rest` and `positions`, local `uv` pairs and indexed triangle `faces`. The default grid has 12 rows and 4 columns of cells. The local coordinates are length `t` from 0 to 1 and width `u` from −1 to 1. Each cell has two patches. For example, `r6c2b` identifies the second triangle in row 6, column 2. Indices start at zero.
+
+Use `bindSurface(mesh, commands)` for expanded rest outlines or pass `'uv'` as the third argument for material coordinates. Save the returned binding as JSON. Reuse it with `surfacePaint(resolveSurface(mesh, frame, visibility), binding)` on each seek. Keep rest and posed points in the same coordinate system, including the direction of the Y axis. For a local correction, pass `order` as a list of patch IDs from back to front. Listed IDs take priority over the remaining faces. The `hidden` list removes faces from the visibility calculation.
+
+Read `pose.faces` for visible polygons and `pose.issues` for frame, patch and overlap details. A collapsed face contributes no paint. An inverted face keeps the explicit painter order and reports its reversed orientation. The low-level API uses the frame index supplied by the caller. MoonXML diagnostics use the simulation tick.
+
+### Reproduce Northwind
+
+```sh
+node --import tsx scripts/surface-trial.mts northwind-trial
+```
+
+Use a fresh directory. Each study writes its rest mesh, editable marks, bindings, per-frame diagnostics and three SVG sequences. Compare `contour-45.svg` with `mesh-45.svg` and check the adjacent frames. Inspect `issues-45.svg` and the corresponding entry in the proof JSON. Teal edges are visible. Pink indicates reversal, amber indicates partial coverage and red indicates full coverage. Visibility colors take priority over reversal.
+
+The runner checks 96 frames at 24 fps per study. It compares SVG hashes across forward, reverse and seeded random seeks. At each visible seam landmark it compares both the weight interpolation and the serialized outline vertex with an independent interpolation along the posed grid edge. Errors use 1920 × 1080 drawing coordinates. They measure geometry before raster antialiasing or video compression.
+
+The study adds an authored projected tuck to the M70 simulation. The wrist side covers the returning fold. This planar model needs a depth decision from the artist. It does not simulate cloth self-collision. The M72 comparison uses the same camera, fabric silhouette, illumination and sampled marks. Only the paint mapping changes.

@@ -1221,7 +1221,8 @@ function parseShape(node: PoNode): Shape {
   }
   if(tag==='PaintLayer'){
     const at=attrsOf(node)
-    return {kind:'group',...applyBase(at),paintLayer:{target:at.target??'',mode:(at.mode??'clip') as 'clip'|'follow'},
+    return {kind:'group',...applyBase(at),paintLayer:{target:at.target??'',mode:(at.mode??'clip') as 'clip'|'follow'|'surface',
+      ...(at.front ? {front:at.front as 'start'|'end'} : {}),...(at.hidden ? {hidden:at.hidden} : {})},
       children:shapeChildren(node).map(parseShape),animate:parseAnimations(node)}
   }
   if (tag === 'InkStroke' || tag === 'DetailBrush') {

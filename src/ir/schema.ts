@@ -214,7 +214,7 @@ const Scenery = sceneryParameters.extend({
 // Recursive Shape union (group/symmetry contain shapes).
 export const Shape: z.ZodType<unknown> = z.lazy(() =>
   z.discriminatedUnion('kind', [
-    z.object({ ...baseFields, kind: z.literal('group'), children: z.array(Shape), scenery: Scenery.optional(), design: designSchema.optional(), shade: shadePass.optional(), mesh: gradientMesh.optional(), paintLayer: z.object({target:z.string().min(1),mode:z.enum(["clip","follow"])}).strict().optional() }),
+    z.object({ ...baseFields, kind: z.literal('group'), children: z.array(Shape), scenery: Scenery.optional(), design: designSchema.optional(), shade: shadePass.optional(), mesh: gradientMesh.optional(), paintLayer: z.object({target:z.string().min(1),mode:z.enum(["clip","follow","surface"]),front:z.enum(["start","end"]).optional(),hidden:z.string().optional()}).strict().optional() }),
     z.object({
       ...baseFields,
       kind: z.literal('symmetry'),

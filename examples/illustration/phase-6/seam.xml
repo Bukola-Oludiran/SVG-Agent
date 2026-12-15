@@ -1,0 +1,19 @@
+<Document size="960" background="#151f3e">
+  <Root>
+    <Garment id="silk" cloth="drape" axis="-.78 .09 .67 .09" radii=".33 .31 .23 .11 .025"
+      wind="0 1.2" gust=".1 2.4" damping="6" gravity="0 0" stiffness=".42"
+      base="#128982" ink="#19234b" shade="#085469" trim="#e54735" gloss="#52bc9e" folds="1" hem="0" />
+    <PaintLayer id="pigment" target="silk" mode="surface" front="end">
+      <InkStroke id="stripe" brush="liner" color="#ffbc50" width=".022">
+        <M to="-.76 .342"/><Q c="-.14 .32" to=".58 .128"/>
+      </InkStroke>
+      <InkStroke id="hem" brush="liner" color="#ffbc50" width=".022">
+        <M to="-.76 -.162"/><Q c="-.14 -.14" to=".58 .052"/>
+      </InkStroke>
+      <Path id="star" fill="#fff1ae">
+        <M to="-.22 .32"/><L to="-.184 .13"/><L to=".05 .09"/><L to="-.184 .05"/>
+        <L to="-.22 -.14"/><L to="-.256 .05"/><L to="-.49 .09"/><L to="-.256 .13"/><Z/>
+      </Path>
+    </PaintLayer>
+  </Root>
+</Document>

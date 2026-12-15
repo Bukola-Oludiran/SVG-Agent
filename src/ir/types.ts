@@ -166,7 +166,7 @@ export type Anim = DrawOnAnim | FadeInAnim | SlideInAnim | KineticTextAnim
 export interface Group extends Base {
   shade?: import('../illustration/shading').ShadePass
   mesh?: import('../illustration/mesh').GradientMesh
-  paintLayer?: {target:string; mode:'clip'|'follow'}
+  paintLayer?: {target:string; mode:'clip'|'follow'|'surface'; front?:'start'|'end'; hidden?:string}
   /** Generated rig groups use document-space offsets in the player. */
   documentUnits?: boolean
   design?: import('../illustration/design').Design

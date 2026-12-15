@@ -1,3 +1,4 @@
+import { gridMesh } from './surface-mesh'
 import { z } from 'zod'
 import { finite, unit, type Point } from './art'
 import type { surfaceMap } from './surface'
@@ -34,6 +35,7 @@ type Link = { a: Particle; b: Particle; length: number; weight: number; structur
 // A strip of cloth in drawing space. Pin the neckline for drapes and
 // both attachment edges for sleeves. Restart at rest on every random seek.
 export function simulateCloth(base: SurfaceMap, r: Options) {
+  const mesh = gridMesh(base.point, rows, cols)
   const pins: number[] = [],
     nodes: Particle[] = [],
     links: Link[] = []
@@ -42,7 +44,7 @@ export function simulateCloth(base: SurfaceMap, r: Options) {
     for (let j = 0; j <= cols; j++) {
       const t = i / rows,
         u = (2 * j) / cols - 1,
-        rest = base.point(t, u),
+        rest = mesh.rest[i * stride + j]!,
         [x, y] = rest
       const pin = i === 0 || (i === rows && r.cloth === 'sleeve')
       if (pin) pins.push(nodes.length)
@@ -152,6 +154,6 @@ export function simulateCloth(base: SurfaceMap, r: Options) {
   if (!Number.isFinite(maxStrain)) throw Error('Cloth simulation diverged')
   return {
     map: { ...base, point },
-    controls: { rows, cols, hz, tick: r.tick, pins, positions, maxPinDrift, maxStrain },
+    controls: { rows, cols, hz, tick: r.tick, pins, positions, maxPinDrift, maxStrain, mesh: { ...mesh, positions } },
   }
 }

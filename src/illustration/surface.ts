@@ -1,3 +1,4 @@
+import { gridMesh } from './surface-mesh'
 import { z } from 'zod'
 import { finite, hex, unit, M, L, Z, path, group, type Point, type Drawing } from './art'
 import type { Shape, PathCmd } from '../ir/types'
@@ -195,6 +196,6 @@ export function drawSurface(
   return {
     parts,
     defs: [{ kind: 'clipPath', id: clip, shape: path(clip + '-edge', outline, '#ffffff') }],
-    controls: { ...f, key: r.key, bands: layers.map((s) => s.id) },
+    controls: { ...f, key: r.key, bands: layers.map((s) => s.id), mesh: gridMesh(point) },
   }
 }

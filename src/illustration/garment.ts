@@ -111,6 +111,7 @@ export function drawGarment(
     ...d,
     controls: {
       ...(d.controls as object),
+      ...(simulation && { mesh: simulation.controls.mesh }),
       folds,
       stress,
       cloth: simulation?.controls,
