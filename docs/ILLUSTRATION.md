@@ -117,3 +117,12 @@ Build [the surface study](../examples/illustration/surface.xml) with `node --imp
 - Give 2–16 positive `radii` from start to end. Optional `offsets` bend the centerline toward the left normal of the directed axis. Values use document units or head units for a bound surface. The binder interpolates projected scale along the axis.
 - Set `key="-1 1 .5"` for light from the upper left and toward the viewer in local space. `relief` changes cross section depth. `cutoff` sets the light threshold. `sheen` controls highlight size and zero disables it. Use `base`, `shade`, `gloss`, `ink` and `lineWidth` for the palette and outline.
 - The compiler samples normals on an elliptical surface and traces separate closed shadow and highlight paths inside the silhouette. Inspect the named paint layers in the SVG. Source order controls overlap. This local light model does not cast shadows onto adjacent forms.
+
+## M65 · Garment panels
+
+[The jacket](../examples/illustration/garment.xml) uses six Garment panels. Each takes the same profile, lighting and projection settings as Surface.
+
+- Place a panel along an axis or between two joints. On limb panels, set `bendJoint` to the third landmark in the chain. The hinge defaults to the end for a panel ending at an elbow or knee and to the start otherwise. Use `bendAt="start"` or `bendAt="end"` to override it.
+- The world-space bend angle gathers folds toward the hinge and adds a round gusset at the joint. Read `bendDegrees`, `stress` and projected fold endpoints in controls.json. Set `tension` from 0 to 1 and `pull` from −1 to 1. Use `folds` from 0 to 16 and a stable `seed`.
+- Set `seams` to one through six lateral positions, from −1 to 1. The center is 0. `hem` sets the fraction of the length covered by the end band. Zero removes it. `trim` colors piping and hem.
+- Rebuild after changing the pose. These are drawn folds, with no time-dependent cloth simulation. Arrange panels in drawing order and check foreshortened elbows.

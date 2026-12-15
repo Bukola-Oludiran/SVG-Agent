@@ -1,3 +1,4 @@
+import { garment, drawGarment } from './garment'
 import { surface, drawSurface, frame } from './surface'
 import { hand, drawHand, wristBinding } from './hand'
 import { anatomy, mannequin, type Landmark } from './mannequin'
@@ -18,6 +19,7 @@ export const designSchema = z.discriminatedUnion('type', [
   anatomy,
   hand,
   surface,
+  garment,
 ])
 export type Design = z.infer<typeof designSchema>
 const fields = new Set(['id', 'translate', 'rotate', 'scale', 'clip', 'opacity', 'mask'])
@@ -25,6 +27,7 @@ const lists = new Set([
   'axis',
   'key',
   'radii',
+  'seams',
   'offsets',
   'gaze',
   'flow',
@@ -52,6 +55,8 @@ const words = new Set([
   'finger',
   'startJoint',
   'endJoint',
+  'bendJoint',
+  'bendAt',
   'anchor',
   'guides',
 ])
@@ -70,6 +75,7 @@ export function parseDesign(tag: string, attrs: Record<string, string>) {
   return designSchema.parse(params)
 }
 function construct(id: string, r: Design, joints?: Record<string, Landmark>): Drawing {
+  if (r.type === 'Garment') return drawGarment(id, r, joints)
   if (r.type === 'Surface') return drawSurface(id, r, frame(r, joints))
   if (r.type === 'HairLock') return drawHair(id, r)
   if (r.type === 'Anatomy') return mannequin(id, r)

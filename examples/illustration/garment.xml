@@ -1,0 +1,14 @@
+<Document size="1024" background="#fff6e0">
+  <Root>
+    <Circle center="0 0" r=".8" fill="#ffc243"/>
+    <Group id="jacket" scale="1.59" translate="0 -.39">
+      <Anatomy id="tailor" height="1.73" mode="hidden" shoulders="1.48" leftArm="26 4 104 62" rightArm="24 -8 47 -52"/>
+      <Garment id="right-sleeve" anchor="tailor" startJoint="rightShoulder" endJoint="rightElbow" bendJoint="rightWrist" radii=".18 .31 .257 .265" folds="4" lineWidth=".032"/>
+      <Garment id="left-sleeve" anchor="tailor" startJoint="leftShoulder" endJoint="leftElbow" bendJoint="leftWrist" radii=".18 .31 .257 .265" folds="4" seed="4" lineWidth=".032"/>
+      <Garment id="coat" anchor="tailor" startJoint="sternum" endJoint="pelvis" radii=".8 .87 .7 .68 .82" seams="-.32 .32" folds="6" lineWidth=".035" pull=".7" base="#fc5936" shade="#96224b" gloss="#ffe27c" trim="#252353"/>
+      <Garment id="collar" axis="0 .548 0 .405" radii=".125 .137 .224" seams="0" folds="2" hem=".25"/>
+      <Garment id="sleeve" anchor="tailor" startJoint="leftElbow" endJoint="leftWrist" bendJoint="leftShoulder" radii=".265 .33 .32 .195 .2" offsets="0 -.05 .01" folds="5" lineWidth=".03" hem=".24" seed="6"/>
+      <Garment id="cuff" anchor="tailor" startJoint="rightElbow" endJoint="rightWrist" bendJoint="rightShoulder" radii=".265 .33 .32 .195 .2" folds="5" lineWidth=".03" hem=".24" seed="8"/>
+    </Group>
+  </Root>
+</Document>
