@@ -220,6 +220,9 @@ export interface PolygonShape extends Base {
   points: Vec2[]
 }
 export interface PathShape extends Base {
+  brush?: import('../illustration/brush').BrushRecipe
+  /** Compiler-only flag for fine pressure contours. */
+  brushOutline?: boolean
   kind: 'path'
   commands: PathCmd[]
   /** Set only when a `limb` lowers to this path: its joints, emitted as `data-joints` so a rig

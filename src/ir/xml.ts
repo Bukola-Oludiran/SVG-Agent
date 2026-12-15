@@ -511,6 +511,16 @@ function emitLeafShape(w: Writer, tag: string, attrs: Record<string, string>, s:
 function emitShape(w: Writer, s: Shape): void {
   const tag = SHAPE_TAG[s.kind]
   const base = baseAttrs(s)
+  if (s.kind === 'path' && s.brush) {
+    const { type: _type, ...params } = s.brush
+    const name = 'InkStroke'
+    w.open(name, { ...base, ...Object.fromEntries(Object.entries(params).filter(([,v])=>v!=null)
+      .map(([k,v])=>[k,Array.isArray(v)?v.join(' '):String(v)])) })
+    for (const cmd of s.commands) emitPathCmd(w, cmd)
+    emitAnimations(w, s.animate)
+    w.close(name)
+    return
+  }
   if (s.kind === 'group' && s.scenery) {
     const { type, center, overrides, ...params } = s.scenery
     w.open(type, {
@@ -1071,6 +1081,25 @@ function parseShape(node: PoNode): Shape {
     } catch (error) {
       throw new XmlError(`<${tag}> ${error instanceof Error ? error.message : String(error)}`)
     }
+  }
+  if (tag === 'InkStroke') {
+    const at = attrsOf(node)
+    const base = applyBase(at)
+    const commands = shapeChildren(node).map(item => {
+      const op = tagOf(item)
+      const keys = op === 'C' ? ['c1','c2','to'] : op === 'Q' ? ['c','to'] : ['to']
+      for (const key of keys) {
+        const pair = attrsOf(item)[key]?.trim().split(/[\s,]+/).map(Number)
+        if (pair?.length !== 2 || !pair.every(Number.isFinite)) throw new XmlError('Expected brush coordinate ' + key)
+      }
+      return parsePathCmd(item)
+    })
+    const params = Object.fromEntries(['smoothing','texture','angle','aspect','seed']
+      .filter(k=>at[k]!=null).map(k=>[k,Number(at[k])]))
+    const brush = { type:'ink', brush:at.brush ?? 'anime-ink',width:Number(at.width), ...params,
+      ...(at.pressure!=null ? { pressure:at.pressure.trim().split(/[\s,]+/).map(Number) } : {}) }
+    return { kind:'path', ...base, commands, brush: brush as import('../illustration/brush').BrushRecipe,
+      paint:{ ...base.paint,fill:parseColor(at.color ?? at.fill ?? '#171638') },animate:parseAnimations(node) }
   }
   const kind = TAG_SHAPE[tag]
   if (!kind) throw new XmlError(`unknown shape <${tag}>`)

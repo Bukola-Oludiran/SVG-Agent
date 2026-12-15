@@ -1,4 +1,5 @@
 import { surfaces, surfaceGradient, type Surface } from '../ir/lighting'
+import { expandBrushes } from '../illustration/brush'
 import { expandScenery } from '../components/scenery'
 // Authoring IR → resolved SVG element tree.
 //
@@ -2557,7 +2558,7 @@ function buildShapeEl(
         tag: 'path',
         attrs: {
           ...id,
-          d: commandsToD(shape.commands, identityConv),
+          d: commandsToD(shape.commands, identityConv, shape.brushOutline ? 6 : 3),
           // A lowered Limb keeps its joints (in this element's own coordinates) for rigging.
           ...(shape.joints ? { 'data-joints': shape.joints.map((p) => `${fmt(p.x, 4)} ${fmt(p.y, 4)}`).join(', ') } : {}),
           ...transformAttr(shape.transform),
@@ -2733,7 +2734,7 @@ function fitMatrix(box: AABB, marginIn: number): Mat {
 export function resolve(doc: Document): ResolvedDoc {
   const warnings: string[] = []
   const palette = doc.palette ?? {}
-  doc = expandScenery(doc, warnings)
+  doc = expandBrushes(expandScenery(doc, warnings))
   const rasterAssets = validateGovernedRasterDocument(doc)
   // Pinned pass order:
   //   applyConstraints → applyConstruction → applyMaterials → expandConics → applyImperfection → defEl

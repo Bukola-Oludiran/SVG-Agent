@@ -9,26 +9,27 @@ import { fmt } from '../coords/mat'
 
 type Convert = (p: Vec2) => Vec2
 
-function pt(p: Vec2, conv: Convert): string {
+function formatPoint(p: Vec2, conv: Convert, places: number): string {
   const q = conv(p)
-  return `${fmt(q.x)} ${fmt(q.y)}`
+  return `${fmt(q.x, places)} ${fmt(q.y, places)}`
 }
 
-export function commandsToD(commands: PathCmd[], conv: Convert): string {
+export function commandsToD(commands: PathCmd[], conv: Convert, places = 3): string {
+  const pt = (p: Vec2) => formatPoint(p, conv, places)
   const parts: string[] = []
   for (const cmd of commands) {
     switch (cmd.op) {
       case 'M':
-        parts.push(`M ${pt(cmd.to, conv)}`)
+        parts.push(`M ${pt(cmd.to)}`)
         break
       case 'L':
-        parts.push(`L ${pt(cmd.to, conv)}`)
+        parts.push(`L ${pt(cmd.to)}`)
         break
       case 'C':
-        parts.push(`C ${pt(cmd.c1, conv)} ${pt(cmd.c2, conv)} ${pt(cmd.to, conv)}`)
+        parts.push(`C ${pt(cmd.c1)} ${pt(cmd.c2)} ${pt(cmd.to)}`)
         break
       case 'Q':
-        parts.push(`Q ${pt(cmd.c, conv)} ${pt(cmd.to, conv)}`)
+        parts.push(`Q ${pt(cmd.c)} ${pt(cmd.to)}`)
         break
       case 'Z':
         parts.push('Z')

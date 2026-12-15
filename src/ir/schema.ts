@@ -1,3 +1,4 @@
+import { brushRecipe } from '../illustration/brush'
 import { surfaces } from './lighting'
 import { sceneryParameters } from './scenery'
 import { validateScenery } from '../components/scenery'
@@ -223,7 +224,7 @@ export const Shape: z.ZodType<unknown> = z.lazy(() =>
     z.object({ ...baseFields, kind: z.literal('line'), a: Vec2, b: Vec2 }),
     z.object({ ...baseFields, kind: z.literal('polyline'), points: z.array(Vec2) }),
     z.object({ ...baseFields, kind: z.literal('polygon'), points: z.array(Vec2) }),
-    z.object({ ...baseFields, kind: z.literal('path'), commands: z.array(PathCmd) }),
+    z.object({ ...baseFields, kind: z.literal('path'), commands: z.array(PathCmd), brush: brushRecipe.optional() }),
     RasterFragment,
     z.object({
       ...baseFields,
@@ -397,7 +398,7 @@ const leafSchemas = [
   z.object({ ...baseFields, kind: z.literal('line'), a: Vec2, b: Vec2 }),
   z.object({ ...baseFields, kind: z.literal('polyline'), points: z.array(Vec2) }),
   z.object({ ...baseFields, kind: z.literal('polygon'), points: z.array(Vec2) }),
-  z.object({ ...baseFields, kind: z.literal('path'), commands: z.array(PathCmd) }),
+  z.object({ ...baseFields, kind: z.literal('path'), commands: z.array(PathCmd), brush: brushRecipe.optional() }),
   z.object({ ...baseFields, kind: z.literal('text'), at: Vec2, content: z.string(), fontSize: z.number(), fontFamily: z.string().optional(), fontWeight: z.number().optional(), anchor: z.enum(['start', 'middle', 'end']).optional(), case: TextCaseEnum.optional(), tracking: z.number().optional() }),
   OutlineTextLeaf,
 ] as const
