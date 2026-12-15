@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "checks": [
+    {
+      "id": "Nose and eye",
+      "shot": "Reason",
+      "start": 22,
+      "end": 42,
+      "front": { "target": "nose-ink", "point": [16, 19] },
+      "under": { "target": "veeopen", "point": [16, 19] },
+      "from": [15, 26],
+      "to": [22, 41],
+      "edgePx": 1,
+      "minOverlap": 0,
+      "cropWidth": 202
+    },
+    {
+      "id": "Jaw and neck",
+      "shot": "Paywall",
+      "start": 0,
+      "end": 44,
+      "front": { "target": "veeNod", "point": [0, 190] },
+      "under": { "target": "neck-fill", "point": [0, 190] },
+      "from": [34, 190],
+      "to": [62, 190],
+      "edgePx": 1,
+      "minOverlap": 1,
+      "cropWidth": 366
+    },
+    {
+      "id": "Wrist and cuff",
+      "shot": "Switch",
+      "start": 0,
+      "end": 27,
+      "front": { "target": "cuff-front", "point": [770, 835] },
+      "under": { "target": "palm", "point": [770, 835] },
+      "from": [764, 809],
+      "to": [785, 856],
+      "edgePx": 1,
+      "minOverlap": 1,
+      "maxPivotPx": 0.01,
+      "cropWidth": 602
+    }
+  ]
+}

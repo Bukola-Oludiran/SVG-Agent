@@ -1,6 +1,6 @@
 # Phase 7A · Character drawing and joint continuity
 
-**Proposed order** — after M87 and before M88. Keep the Phase 7 milestone numbers. Use M87.1 to M87.4 for this work.
+**Delivery order** — after M87 and before M88. Keep the Phase 7 milestone numbers. Use M87.1 to M87.4 for this work.
 
 **Goal** — a character should still look connected when the pose changes. An aligned pivot confirms where two parts turn. The picture must also show the right overlap, outer contour and layer order. Check these separately.
 
@@ -15,6 +15,8 @@
 The first drawing needs a backing fill. Leave the nose where the artist put it. The two joints need moving overlap. Use the original film, the M84 articulated arm and the [M87 examples](M87-REACH-PATHS.md) as distinct controls. The M87 artwork is specific to Vee. Phase 7A will make the diagnosis and corrections reusable.
 
 ## M87.1 · Find the first broken frame
+
+**Implemented.** The [coverage inspector](M87-1-COVERAGE.md) found the eye leak, the loss of neck overlap from frame 438, and the cuff order error at 464. The earlier drawings failed 68 of 91 selected frames. The revised drawings passed all 91. These checks apply to the declared strips. M87.2 is next.
 
 1. Add a versioned inspection file beside a Film v1 project. Identify the shot, frame interval, foreground part, underlying part and local sample region. Declare which part must cover each region. Allow an intentional opening during named poses.
 2. Use M85 to project sample points through both parts and the camera. Record the pivot distance, fill overlap, uncovered width and visible layer separately. Compare a render with and without the underlying part inside the protected region. Ignore a narrow antialiasing band at a declared outer edge. Report unsupported masks, targets that cannot be resolved and fully hidden regions as unverified.

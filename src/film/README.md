@@ -73,3 +73,7 @@ See [Review and repair an SVG shot](../../docs/REVIEW.md) for explicit constrain
 ## Reach and impact
 
 [Edit a reach and verify contact](../../docs/M87-REACH-PATHS.md) against a moving button. Compare the two paths and inspect the wrist, shoulder and fingertip.
+
+## Character coverage
+
+[Find the first broken frame](../../docs/M87-1-COVERAGE.md) by comparing the foreground and underlying fills, paint order and projected pivot distance.

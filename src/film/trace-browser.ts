@@ -187,6 +187,7 @@ export async function mountTrace(
     observeVisibility: false,
     respectReducedMotion: false,
   })
+  const ids = new Map<string, SVGGraphicsElement | null>()
   async function seek(frame: number): Promise<TraceFrame> {
     if (!Number.isInteger(frame) || frame < plan.start || frame >= plan.end)
       throw Error('Outside trace range')
@@ -211,7 +212,7 @@ export async function mountTrace(
             : film.shots[state.shotIndex]!.particles
               ? 'Particle occlusion is not measured'
               : null
-    const ids = new Map<string, SVGGraphicsElement | null>()
+    ids.clear()
     if (svg && !unsupported) {
       for (const el of Array.from(svg.querySelectorAll('[id]'))) {
         if (el instanceof SVGGraphicsElement && !el.closest('defs'))
@@ -235,5 +236,5 @@ export async function mountTrace(
       measurements,
     }
   }
-  return { seek, destroy: () => player.destroy() }
+  return { seek, target: (id: string) => ids.get(id), destroy: () => { ids.clear(); player.destroy() } }
 }

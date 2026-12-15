@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SVG-Agent · Character coverage</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #10181b;
+        color: #f8f3e6;
+        font:
+          15px/1.45 system-ui,
+          sans-serif;
+        --mint: #90e3c8;
+        --gold: #f7d681;
+        --bad: #ff966e;
+        --dim: #a8b9bd;
+        --line: #344649;
+      }
+      main {
+        width: min(1240px, 95%);
+        margin: auto;
+        padding: 24px 0 32px;
+      }
+      header,
+      nav,
+      .row,
+      .top,
+      footer,
+      .buttons,
+      .head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      header,
+      footer,
+      .row,
+      .head,
+      .top {
+        justify-content: space-between;
+      }
+      header {
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--line);
+      }
+      small,
+      .tag,
+      .num,
+      #time,
+      .state,
+      .brand {
+        font:
+          600 12px/1.5 ui-monospace,
+          monospace;
+        letter-spacing: 0.065em;
+      }
+      .brand {
+        color: var(--mint);
+      }
+      small,
+      .num,
+      footer {
+        color: var(--dim);
+      }
+      h1 {
+        font: normal clamp(32px, 4vw, 46px)/1.15 Georgia;
+        margin: 5px 0 0;
+      }
+      button,
+      select {
+        border: 1px solid #415358;
+        border-radius: 7px;
+        background: #203034;
+        color: inherit;
+        padding: 9px 14px;
+        font: inherit;
+        cursor: pointer;
+      }
+      button:hover:enabled,
+      button[aria-pressed='true'] {
+        color: var(--mint);
+        border-color: var(--mint);
+        background: #1b3432;
+      }
+      button:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--mint);
+      }
+      button b {
+        margin-right: 10px;
+        color: var(--dim);
+        font: 13px monospace;
+      }
+      nav {
+        padding: 19px 0;
+      }
+      label {
+        color: #d5dedc;
+        font-size: 14px;
+        cursor: pointer;
+      }
+      input {
+        accent-color: var(--mint);
+      }
+      .top {
+        margin-bottom: 12px;
+      }
+      #takes {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+        gap: 18px;
+      }
+      article {
+        background: #192528;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .head {
+        padding: 11px 15px;
+      }
+      .head strong {
+        font-weight: 550;
+      }
+      .state {
+        text-transform: uppercase;
+      }
+      .pass {
+        color: var(--mint);
+      }
+      .fail {
+        color: var(--bad);
+      }
+      .unverified {
+        color: var(--gold);
+      }
+      .allowed {
+        color: #c8b2ed;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        background: #101415;
+      }
+      .detail {
+        padding: 12px 16px 14px;
+      }
+      .reason {
+        font-weight: 550;
+        font-size: 17px;
+      }
+      .stats {
+        margin: 12px 0 3px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+      }
+      .stats div {
+        display: grid;
+        gap: 4px;
+        min-width: 0;
+      }
+      .stats small {
+        font-size: 11px;
+        letter-spacing: 0;
+      }
+      .stats span {
+        font: 15px monospace;
+      }
+      #transport {
+        margin: 19px 0 12px;
+      }
+      .play {
+        background: var(--mint);
+        color: #10191b;
+        font-weight: 600;
+      }
+      #scrub {
+        width: 100%;
+        margin: 8px 0 0;
+      }
+      #bars {
+        display: grid;
+        gap: 4px;
+        margin-top: 13px;
+      }
+      .track {
+        display: flex;
+        gap: 2px;
+      }
+      .track button {
+        border: 0;
+        border-radius: 2px;
+        flex: 1;
+        min-width: 0;
+        padding: 0;
+        height: 12px;
+        background: currentColor;
+        opacity: 0.66;
+      }
+      .track button.active {
+        opacity: 1;
+        box-shadow: 0 0 0 2px #fff;
+      }
+      .track button:hover {
+        opacity: 1;
+        background: currentColor;
+        color: white;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        margin-top: 17px;
+        padding: 13px 0;
+        font-size: 13px;
+      }
+      .tag {
+        color: var(--gold);
+      }
+      #caption {
+        font-size: 14px;
+        color: var(--dim);
+      }
+      .summary {
+        font-size: 13px;
+        color: var(--dim);
+        margin-top: 11px;
+      }
+      @media (max-width: 680px) {
+        main {
+          padding: 12px 0;
+        }
+        button {
+          padding: 8px 10px;
+          font-size: 13px;
+        }
+        .stats span {
+          font-size: 13px;
+        }
+        .stats small {
+          font-size: 10px;
+        }
+        .detail {
+          padding: 10px;
+        }
+        nav {
+          padding: 12px 0;
+        }
+        .head {
+          padding: 8px 12px;
+        }
+        .buttons {
+          gap: 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <div class="brand">SVG–AGENT　 /　 MOTION STUDY　87.1</div>
+          <h1>Character coverage</h1>
+        </div>
+        <div id="total"></div>
+      </header>
+      <nav aria-label="Drawing checks" id="checks"></nav>
+      <div class="top">
+        <div id="title" class="tag"></div>
+        <div class="buttons">
+          <label
+            ><input type="checkbox" id="overlay" checked /> Sample strip</label
+          ><label
+            ><input type="checkbox" id="hide" /> Hide underlying part</label
+          >
+        </div>
+      </div>
+      <section id="takes"></section>
+      <div id="transport" class="row">
+        <div class="buttons">
+          <button id="prev" aria-label="Previous frame">−1</button
+          ><button id="play" class="play">Play</button
+          ><button id="next" aria-label="Next frame">+1</button
+          ><span id="time"></span>
+        </div>
+        <div class="buttons">
+          <select id="focus" aria-label="Jump using take"></select
+          ><button id="first">First failure</button
+          ><button id="worst">Worst</button
+          ><button id="unknown">Unverified</button>
+        </div>
+      </div>
+      <div id="bars"></div>
+      <input type="range" aria-label="Shot frame" id="scrub" min="0" step="1" />
+      <div class="row" id="caption">
+        <div>
+          Each strip shows one take. Use ← and → to step through frames.
+        </div>
+        <div>
+          <span class="pass">● Pass</span>　<span class="fail">● Fail</span
+          >　<span class="unverified">● Unverified</span>　<span class="allowed"
+            >● Allowed</span
+          >
+        </div>
+      </div>
+      <footer><span id="targets"></span><span id="hash"></span></footer>
+    </main>
+    <script type="application/json" id="data">
+      __DATA__
+    </script>
+    <script>
+      __SCRIPT__
+    </script>
+  </body>
+</html>
