@@ -1,3 +1,4 @@
+import { projectionSchema, projectSet } from '../spatial/set'
 import { compileMotion } from './core'
 import { compilePathRig, pathRigSchema } from './path-rig'
 import { z } from 'zod'
@@ -30,6 +31,7 @@ const property = z.enum([
   'angle',
   'visible',
   'paintOrder',
+  'projectionFrame',
 ])
 export const easingNames = [
   'linear',
@@ -117,6 +119,8 @@ export const motionSchema = z
                 code: 'custom',
                 message: `Follow preset ${p.id} needs a source channel`,
               })
+            if (p.property === 'projectionFrame' || p.source?.some((s) => s.property === 'projectionFrame'))
+              ctx.addIssue({ code: 'custom', message: 'Use a track for projectionFrame' })
             if (p.property === 'paintOrder' || p.source?.some((s) => s.property === 'paintOrder'))
               ctx.addIssue({
                 code: 'custom',
@@ -176,6 +180,10 @@ export const motionSchema = z
                     targets: z.array(id).min(1),
                     values: z
                       .record(property, n)
+                      .refine(
+                        (v) => !('projectionFrame' in v),
+                        'Use a track for projectionFrame',
+                      )
                       .refine(
                         (v) => !('paintOrder' in v),
                         'Use a track for paintOrder outside sequences',
@@ -368,6 +376,7 @@ export function parseProject(input: unknown): StudioProject {
             kind: z.literal('svg'),
             source: z.string(),
             anchors: z.record(pivotSchema).optional(),
+            projection: projectionSchema.optional(),
             pathRig: z.lazy(() => pathRigSchema).optional(),
           })
           .strict(),
@@ -378,6 +387,33 @@ export function parseProject(input: unknown): StudioProject {
     .strict()
     .parse(input) as StudioProject
   p.motion = parseMotion(p.motion)
+  const clocks = p.motion.tracks.filter((t) => t.property === 'projectionFrame')
+  const scene = p.asset.kind === 'svg' ? p.asset.projection : undefined
+  if (scene || clocks.length) {
+    const clock = clocks[0]
+    if (!scene || clocks.length !== 1 || clock?.target !== scene.set.id ||
+        clock.pivot || clock.preserveVolume || clock.keys[0]!.time !== 0 ||
+        clock.keys.some((k) => !Number.isInteger(k.value) || !scene.lenses[k.value]))
+      throw Error('Expected one bound projectionFrame track with valid lens indices')
+    if (p.asset.kind !== 'svg') throw Error('Projection requires SVG')
+    const { byId, root } = inspectSvg(p.asset.source)
+    const group = byId.get(scene.set.id)
+    if (group?.localName !== 'g' || group.parentNode !== root)
+      throw Error('Expected a root set group')
+    for (const layer of scene.set.layers) {
+      const node = byId.get(layer.id)
+      if (node?.localName !== 'g' || node.parentNode !== group)
+        throw Error('Missing set layer ' + layer.id)
+      if (layer.hull) {
+        const clip = byId.get(layer.id + '-clip')
+        if (clip?.localName !== 'clipPath' || clip.parentNode?.parentNode !== node ||
+            byId.get(layer.id + '-mask')?.parentNode !== clip)
+          throw Error('Missing set mask ' + layer.id)
+      }
+    }
+    for (const id of projectSet(scene.set, scene.lenses[0]!).keys())
+      if (byId.get(id)?.localName !== 'polygon') throw Error('Missing set polygon ' + id)
+  }
   const order = p.motion.tracks.filter((t) => t.property === 'paintOrder')
   if (order.length) {
     if (p.asset.kind !== 'svg') throw Error('paintOrder requires SVG groups')

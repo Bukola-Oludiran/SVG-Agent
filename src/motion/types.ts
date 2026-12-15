@@ -11,6 +11,7 @@ export type Property =
   | 'visible'
   /** Stepped SVG root group order. Higher values paint in front. */
   | 'paintOrder'
+  | 'projectionFrame'
 export type Pivot =
   | { kind: 'box'; x: number; y: number; target?: string }
   | { kind: 'joint'; target: string }
@@ -160,6 +161,7 @@ export interface MeshAsset {
   }[]
 }
 export interface SvgAsset {
+  projection?: import('../spatial/set').Projection
   pathRig?: import('./path-rig').PathRig
   kind: 'svg'
   source: string

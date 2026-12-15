@@ -1,3 +1,4 @@
+import { bindSet } from '../spatial/set'
 import { bindStrips } from './strip-player'
 import { bindPaths } from './path-player'
 import { controlMotion } from './player'
@@ -71,6 +72,7 @@ export function svgRenderer(
       el,
     ]),
   )
+  const set = asset.projection ? bindSet(asset.projection, byId) : undefined
   const strips = bindStrips(svg)
   const curves = asset.pathRig ? bindPaths(asset.pathRig, byId, diagnostics) : undefined
   const base = new Map<SVGGraphicsElement, DOMMatrix>(),
@@ -90,6 +92,7 @@ export function svgRenderer(
   const restore = () => {
     restoreArt()
     order.restore()
+    set?.()
   }
   const coordinateReference = () => {
     const v = options.referenceViewport, box = svg.viewBox.baseVal
@@ -172,8 +175,10 @@ export function svgRenderer(
     render(samples) {
       restoreArt()
       const groups = new Map<string, Sample[]>()
+      set?.(samples.find((s) => s.property === 'projectionFrame')?.value)
       const ordered: Sample[] = []
       for (const s of curves?.render(samples) ?? samples) {
+        if (s.property === 'projectionFrame') continue
         if (s.property === 'paintOrder') {
           ordered.push(s)
           continue

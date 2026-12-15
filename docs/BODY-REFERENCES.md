@@ -12,6 +12,7 @@ The [Phase 4 roadmap](PHASE-4.md) covers both design research and tools that run
 | M50 · Turns and overlap | The [turn compiler](../src/characters/turn.ts) separates angle selection, exposure timing and layer order. The OpenToonz and Frite designs below inform these controls. Both remain design references. The [demo](TURNS.md) reuses the two local Kokoro recordings from M48. |
 | M51 · Expressive inbetweens | The [acting compiler](../src/characters/expressive.ts) uses native pose intervals, drawing exposures and spatial constraints. The [catch](EXPRESSIVE.md) uses an original synthesized score. The pin and breakdown concepts below remain design references. |
 | M52 · Blender integration | [First Light](BLENDER.md) uses Blender during authoring. The [exporter](../scripts/blender/export.py) uses evaluated object transforms, `world_to_camera_view` and mesh ray casts. The [saved projection](../examples/blender/cafe.json) supports offline playback and repeatable tests without Blender. |
+| M53 · Hybrid scenes | [Just a Box](HYBRID.md) uses native SVG clip paths and a moving perspective camera. The [set exporter](../scripts/hybrid/terminal.py) builds an optional Blender model. M52 reads back 48 corners per frame to check the native projection. |
 
 ## Applying the references to a handoff
 

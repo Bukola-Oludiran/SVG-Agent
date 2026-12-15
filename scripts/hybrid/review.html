@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-__HASH__'; media-src data:; base-uri 'none'; form-action 'none'">
+<title>Orbital Post · Camera desk</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:#393b55;--mint:#79ffdf;--paper:#fff1d7;--gold:#ffb454}
+body{background:#131322;color:var(--paper);font:15px/1.45 system-ui,sans-serif;max-width:1650px;margin:auto;padding:2vw 3vw}
+header,nav,.row,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{justify-content:space-between}
+h1{font-size:clamp(24px,3vw,44px);letter-spacing:-.05em;margin:0 0 .3em}
+small,h2,output{color:var(--mint);font:bold 13px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+h2{margin:0 0 14px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:1.6vw}
+aside{background:#202138;padding:20px;border-radius:14px}
+button{color:inherit;font:inherit;font-size:14px;border-radius:7px;background:#2e3049;padding:8px 12px;border:1px solid var(--line);cursor:pointer}
+button:hover{border-color:var(--mint)}
+#play,#apply{background:var(--gold);color:#171327;font-weight:700}
+#stage{aspect-ratio:16/9;overflow:hidden;background:#19162d;border-radius:12px}
+svg{width:100%;height:100%;display:block}
+nav,.row,footer{margin:14px 0}
+output{letter-spacing:0}
+input{accent-color:var(--mint);min-width:50px;flex:1}
+input[type=checkbox]{min-width:auto}
+label{display:flex;gap:7px;align-items:center}
+aside label{margin:12px 0}
+p,footer{color:#c5c7dc;font-size:14px}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+#status{overflow-wrap:anywhere}
+@media(max-width:900px){main{display:block}}
+</style></head><body>
+<header><div><small>Orbital Post &nbsp; / &nbsp; Lens study 53</small><h1>Just a Box</h1></div><small>Bay 07 · Camera desk</small></header>
+<main><section>
+<div id="stage"></div>
+<nav><button id="play">Play</button><input type="range" aria-label="Frame" id="seek" min="0" value="0"><output id="time"></output></nav>
+<div class="row" id="beats"></div>
+<footer><span>Space to play · Arrow keys to step</span><span id="rate"></span></footer>
+</section>
+<aside><h2>Foreground passes</h2>
+<label><input type="checkbox" id="counter" checked> Counter and shadow</label>
+<label><input type="checkbox" id="gate" checked> Station gate</label>
+<label><input type="checkbox" id="fx" checked> Light strips and glass</label>
+<hr><h2>Camera revision</h2>
+<label>Key <select id="key"></select></label>
+<label>Truck <input type="range" min="-35" max="35" value="0" id="truck"><output id="offset">0</output></label>
+<p>Move one camera key left or right in world units. Check the hands and the counter edge.</p>
+<div class="row"><button id="apply">Rebuild</button><button id="reset">Reset</button></div>
+<p id="status" role="status">Original camera</p>
+<button id="save">Save camera</button>
+</aside></main>
+<script type="application/json" id="data">__DATA__</script><script>__SCRIPT__</script></body></html>
