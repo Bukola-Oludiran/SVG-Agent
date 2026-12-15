@@ -1,0 +1,94 @@
+# THE NIGHT SHIFT / Leave It On
+# Seconds | set and camera | expression | voice | dialogue
+0 sea wide . -
+5 room dial . -
+7 room two dry B It is eleven fifty-nine. I have a complaint.
+11 room nell sly N The complaints department closed at six.
+14 room bix dry B Then I have a crime to report.
+17 room two up N Go on.
+19 room bix up B Someone has moved the minute hand back. Again.
+23 room dial . -
+25 room nell soft N Might be the wind.
+27 room two dry B Inside the clock?
+29 room nell smile N Very local wind.
+32 room two soft B Nell. You don't have to stop the clock. Just ask.
+36 room nell sad N All right. Once more, then.
+39 room wax . D Light's on, Nell. I'll wait up.
+43 room nell soft -
+46 room bix smile B Six hundred and twelve.
+49 room two dry N You're counting?
+51 room bix soft B I count everything.
+54 sea title . -
+60 sea storm . -
+63 room flash shock -
+65 room radio . J Gull Rock, this is the night ferry. Nell, are you there?
+69 room nell shock N June? You should be tied up by now.
+72 sky ferry . J Well, I can see my nose. After that it's mostly weather.
+77 deck dark . -
+79 room two worry B The main light is out.
+82 room nell worry N Switch to the spare.
+84 room bix dry B I did. That was the spare.
+87 sky ferry . J I've got twelve passengers and a wedding cake out here.
+91 room radio . J One of those is starting to lean.
+94 room nell firm N Hold your heading. I'll sound the fog horn.
+98 deck horn . -
+101 room two shock -
+103 room bix dry B Inspiring.
+105 room nell firm N The little service horn. That's clockwork.
+108 deck horn . B It needs a cylinder. Four seconds of sound, round and round.
+113 room two up N Good. Where do we keep the blanks?
+116 room bix worry B Third drawer. Which, regrettably, is empty.
+120 room wax . -
+123 room nell shock N No, Bix.
+125 room two sad B I've got a cylinder. I could take mine up to the roof.
+129 room nell firm N Absolutely not.
+131 room bix worry B The horn could play his voice. June could follow it all the way to the harbour.
+136 room nell sad N And what happens to the wax when that needle goes round?
+140 room wax . B It shaves a little off. Every time.
+144 room two worry N How many times before his voice is gone?
+147 room bix sad B In this cold? Eight times. Maybe nine.
+151 room nell sad N Nine.
+154 room radio . J Nell? I still can't see the rocks. But I can hear them.
+158 sky ferry . -
+161 room nell sad N It was raining like this. I was in such a hurry that night.
+165 hall stairs sad N Dad called up the stairs, and I just slammed the door.
+170 room wax . N You caught four seconds of him by accident.
+174 room nell sad N I know every little crackle on that thing. I can't remember what I said back.
+179 room bix soft B You didn't say anything.
+182 room two worry N How do you know?
+184 room bix soft B Because I was on the other side of the door.
+188 hall lamp soft B You came back down and turned the hall light on for him.
+193 room nell soft -
+196 room two sad N You know, sometimes I hate that you count everything.
+200 room bix smile B It does come in handy.
+203 room radio . J Gull Rock, please. We're drifting.
+206 room nell firm N Bix. Come here. Cut a new groove.
+210 room bix shock B That'll erase him.
+213 room nell sad N I know. She needs to hear me.
+216 room two firm N Tell me when.
+218 room wax . B Now.
+220 room nell soft N Light's on, June. I'll wait up.
+224 room wax . -
+226 room two firm N Go!
+228 rise start . -
+231 rise chase . B Very local wind!
+235 rise dodge . -
+239 rise dive . -
+242 room nell shock N Bix!
+244 rise recover . -
+248 deck land . -
+251 deck lock . B One extremely dented cylinder. Ready.
+255 deck sing . N Light's on, June. I'll wait up.
+259 sea beam . N Light's on, June. I'll wait up.
+263 sky clear . J There you are. I hear you, Nell.
+267 sea home . -
+271 room radio . J All twelve off the boat. The cake's a little shorter.
+275 room two soft N Save me a slice. Come up when you're done.
+278 room radio . J Open the door. I'm already on the stairs.
+281 room two sad -
+283 room nell soft N How many times did it play?
+286 room bix soft B I wasn't counting.
+289 room two sly N Liar.
+291 room bix smile B Four.
+293 room two smile -
+295 sea end . -

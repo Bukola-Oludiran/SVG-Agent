@@ -10,7 +10,7 @@ In *Return Policy*, George carries a planet to the counter, sets it down and sta
 
 **The next test** is one uninterrupted shot. A courier turns toward a customer mid-sentence, stands, steps around a counter and passes over a parcel. The camera moves. The customer changes their mind. Can an artist revise that last reaction without rebuilding the exchange?
 
-M46 provides a model sheet for Mira, the courier. [M47](FACIAL-ACTING.md) adds facial controls. [M48](DIALOGUE.md) adds dialogue editing and an offline audition. [M49](FULL-BODY.md) adds full-body actions, measured contacts and a handoff editor. [M49.1](SPATIAL.md) adds perspective, depth-aware contact and inward grips. [M50](TURNS.md) adds speaking turns, independent body timing and layer changes. The [reference map](BODY-REFERENCES.md) identifies production tools and design sources. [M51](EXPRESSIVE.md) adds retiming, pose holds, motion smears and intermediate face drawings. [M52](BLENDER.md) adds an optional Blender point exporter and offline reach playback. [M53](HYBRID.md) combines world-space set surfaces, foreground masks and editable SVG acting on one clock. [M54](SERIES.md) pins recurring assets and tracks custody across cuts and reels. [M55](REHEARSAL.md) exercises all four skills on the 23-second rehearsal *The Long Way*. M56 is the original five-minute pilot.
+M46 provides a model sheet for Mira, the courier. [M47](FACIAL-ACTING.md) adds facial controls. [M48](DIALOGUE.md) adds dialogue editing and an offline audition. [M49](FULL-BODY.md) adds full-body actions, measured contacts and a handoff editor. [M49.1](SPATIAL.md) adds perspective, depth-aware contact and inward grips. [M50](TURNS.md) adds speaking turns, independent body timing and layer changes. The [reference map](BODY-REFERENCES.md) identifies production tools and design sources. [M51](EXPRESSIVE.md) adds retiming, pose holds, motion smears and intermediate face drawings. [M52](BLENDER.md) adds an optional Blender point exporter and offline reach playback. [M53](HYBRID.md) combines world-space set surfaces, foreground masks and editable SVG acting on one clock. [M54](SERIES.md) pins recurring assets and tracks custody across cuts and reels. [M55](REHEARSAL.md) exercises all four skills on the 23-second rehearsal *The Long Way*. [M56](PILOT.md) is the original five-minute pilot *Leave It On*.
 
 ### Delivery order
 
@@ -130,6 +130,8 @@ See [First Light](BLENDER.md) for the Blender scene, projection format, saved ca
 ## The production trial
 
 ### M56 · Original five-minute pilot
+
+[Production notes and replay](PILOT.md) cover the five reels, the camera revision, the verified export and the remaining audience review.
 
 Start after the M55 rehearsal passes. Choose an original cast and story. Reuse at least two locations, feature one sustained dialogue exchange and stage a moving-camera action sequence. Reserve an unseen revision request until the first cut is ready.
 
