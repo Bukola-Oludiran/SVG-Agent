@@ -6,11 +6,16 @@ import { unionRings, multiPolygonToRings, ringsToCommands } from '../compile/boo
 import { buildArcTable, sampleArc } from '../geometry/path'
 
 const unit = z.number().finite().min(0).max(1)
+const name = z.string().regex(/^[A-Za-z][\w-]{0,54}$/)
 export const inkRecipe = z
   .object({
     type: z.literal('ink'),
     brush: z.enum(['anime-ink', 'liner', 'calligraphy', 'dry-ink']),
     width: z.number().finite().positive(),
+    profile: name.optional(),
+    stops: z.array(unit).min(2).max(64).optional(),
+    bias: z.number().finite().min(-1).max(1).optional(),
+    cap: z.enum(['round', 'flat']).optional(),
     pressure: z.array(unit).min(2).max(64).optional(),
     smoothing: unit.optional(),
     angle: z.number().finite().optional(),
@@ -19,6 +24,8 @@ export const inkRecipe = z
     seed: z.number().int().min(0).max(4294967295).optional(),
   })
   .strict()
+export const inkProfile = inkRecipe.omit({ type: true, profile: true, width: true }).extend({ id: name })
+export type InkProfile = z.infer<typeof inkProfile>
 export const brushRecipe = z.discriminatedUnion('type', [inkRecipe, detailRecipe])
 export type BrushRecipe = z.infer<typeof brushRecipe>
 const presets = {
@@ -45,8 +52,17 @@ export function spine(commands: PathCmd[], width: number) {
 export function inkOutline(commands: PathCmd[], input: z.infer<typeof inkRecipe>): PathCmd[] {
   const r = inkRecipe.parse(input)
   const tab = spine(commands, r.width)
+  if (r.profile) throw Error('Resolve the brush profile before outlining')
   const preset = presets[r.brush]
   const pressure = r.pressure ?? preset.pressure
+  const stops = r.stops ?? pressure.map((_, i) => i / (pressure.length - 1))
+  if (
+    stops.length !== pressure.length ||
+    stops[0] !== 0 ||
+    stops.at(-1) !== 1 ||
+    stops.some((v, i) => i && v - stops[i - 1]! < 1e-6)
+  )
+    throw Error('Pressure stops must match pressure and increase from 0 to 1')
   if (!pressure.some(Boolean)) throw Error('Ink pressure cannot be all zero')
   const angle = ((r.angle ?? 35) * Math.PI) / 180,
     aspect = r.aspect ?? preset.aspect
@@ -56,7 +72,7 @@ export function inkOutline(commands: PathCmd[], input: z.infer<typeof inkRecipe>
   // Include corners and pressure knots exactly. Use a fixed sampling floor even for a straight line.
   const fractions = [
     ...tab.cum.map((s) => s / tab.total),
-    ...pressure.map((_, i) => i / (pressure.length - 1)),
+    ...stops,
     ...Array.from({ length: 97 }, (_, i) => i / 96),
   ]
     .sort((a, b) => a - b)
@@ -70,9 +86,10 @@ export function inkOutline(commands: PathCmd[], input: z.infer<typeof inkRecipe>
     const prev = points[i - 1] ?? center,
       next = points[i + 1] ?? center
     const theta = Math.atan2(next.y - prev.y, next.x - prev.x)
-    const t = fractions[i]! * (pressure.length - 1),
-      k = Math.min(pressure.length - 2, Math.floor(t)),
-      u = t - k
+    const t = fractions[i]!
+    let k = 0
+    while (k < stops.length - 2 && t > stops[k + 1]!) k++
+    const u = r.stops ? (t - stops[k]!) / (stops[k + 1]! - stops[k]!) : t * (pressure.length - 1) - k
     const mix = u + smooth * (u * u * (3 - 2 * u) - u)
     const force = pressure[k]! * (1 - mix) + pressure[k + 1]! * mix
     const radius =
@@ -82,12 +99,20 @@ export function inkOutline(commands: PathCmd[], input: z.infer<typeof inkRecipe>
       center.y + amount * Math.sin(a),
     ]
     const grain = () => radius * (1 + texture * (rand() - 0.5) * 0.6)
-    left.push(offset(theta + Math.PI / 2, grain()))
-    right.push(offset(theta - Math.PI / 2, grain()))
-    if (radius && (i === 0 || i === points.length - 1)) {
+    const a = grain() * (1 + (r.bias ?? 0)),
+      b = grain() * (1 - (r.bias ?? 0))
+    left.push(offset(theta + Math.PI / 2, a))
+    right.push(offset(theta - Math.PI / 2, b))
+    if (radius && r.cap !== 'flat' && (i === 0 || i === points.length - 1)) {
       const end = i === 0 ? 0 : 1
-      for (let j = 1; j < 12; j++)
-        caps[end]!.push(offset(theta + ((end ? 1 : -1) * Math.PI) / 2 - (Math.PI * j) / 12, radius))
+      for (let j = 1; j < 12; j++) {
+        const q = offset(
+          theta + ((end ? 1 : -1) * Math.PI) / 2 - (Math.PI * j) / 12,
+          r.bias == null ? radius : (a + b) / 2,
+        )
+        const shift = r.bias == null ? 0 : (a - b) / 2
+        caps[end]!.push([q[0]! - Math.sin(theta) * shift, q[1]! + Math.cos(theta) * shift])
+      }
     }
   }
   const ring = [...left, ...caps[1]!, ...right.reverse(), ...caps[0]!]
@@ -100,6 +125,12 @@ export function inkOutline(commands: PathCmd[], input: z.infer<typeof inkRecipe>
 export function expandBrushes(doc: Document): Document {
   const names = new Set<string>()
   const generated = new Set<string>()
+  const profiles = new Map<string, InkProfile>()
+  for (const recipe of doc.brushes ?? []) {
+    const v = inkProfile.parse(recipe)
+    if (profiles.has(v.id)) throw Error('Duplicate InkBrush ' + v.id)
+    profiles.set(v.id, v)
+  }
   let remaining = 4096
   function visit(shape: Shape): Shape {
     if (shape.id) names.add(shape.id)
@@ -122,10 +153,18 @@ export function expandBrushes(doc: Document): Document {
         return group
       }
       const { brush, ...rest } = shape
+      let recipe = brush
+      if (brush.profile) {
+        const profile = profiles.get(brush.profile)
+        if (!profile) throw Error('Unknown InkBrush ' + brush.profile)
+        const { id, ...defaults } = profile
+        const { profile: ref, ...local } = brush
+        recipe = { ...defaults, ...local, brush: profile.brush }
+      }
       return {
         ...rest,
         brushOutline: true,
-        commands: inkOutline(shape.commands, brush),
+        commands: inkOutline(shape.commands, recipe),
         paint: { stroke: { kind: 'none' }, fillRule: 'evenodd', ...shape.paint },
       }
     }

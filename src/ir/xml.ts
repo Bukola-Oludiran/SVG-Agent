@@ -292,6 +292,12 @@ export function documentToXml(doc: Document): string {
   if (doc.fit) rootAttrs.fit = num(doc.fit.margin)
   w.open('Document', rootAttrs)
 
+  if(doc.brushes?.length){
+    w.open('Brushes',{})
+    for(const brush of doc.brushes)w.leaf('InkBrush',Object.fromEntries(Object.entries(brush).filter(([,v])=>v!=null)
+      .map(([k,v])=>[k,Array.isArray(v)?v.join(' '):String(v)])))
+    w.close('Brushes')
+  }
   if (doc.palette && Object.keys(doc.palette).length) {
     w.open('Palette', {})
     for (const [name, c] of Object.entries(doc.palette)) w.leaf('Color', { name, ...colorValueAttr(c) })
@@ -515,11 +521,18 @@ function emitShape(w: Writer, s: Shape): void {
   if (s.kind === 'path' && s.brush) {
     const { type, ...params } = s.brush
     const name = type === 'ink' ? 'InkStroke' : 'DetailBrush'
-    w.open(name, { ...base, ...Object.fromEntries(Object.entries(params).filter(([,v])=>v!=null)
+    w.open(name, { ...base, ...Object.fromEntries(Object.entries(params).filter(([k,v])=>v!=null && !(k==='brush' && 'profile' in params && params.profile))
       .map(([k,v])=>[k,Array.isArray(v)?v.join(' '):String(v)])) })
     for (const cmd of s.commands) emitPathCmd(w, cmd)
     emitAnimations(w, s.animate)
     w.close(name)
+    return
+  }
+  if(s.kind==='group'&&s.paintLayer){
+    w.open('PaintLayer',{...base,...s.paintLayer})
+    for(const child of s.children)emitShape(w,child)
+    emitAnimations(w,s.animate)
+    w.close('PaintLayer')
     return
   }
   if (s.kind === 'group' && s.design) {
@@ -592,7 +605,7 @@ function emitShape(w: Writer, s: Shape): void {
         s,
       )
     case 'path':
-      w.open(tag, base)
+      w.open(tag, {...base,...(s.morphTo?{morphTo:s.morphTo}:{}),...(s.phase!=null?{phase:String(s.phase)}:{})})
       for (const cmd of s.commands) emitPathCmd(w, cmd)
       emitAnimations(w, s.animate)
       w.close(tag)
@@ -828,6 +841,13 @@ export function xmlToDocument(xml: string, options: XmlDocumentOptions = {}): Do
   return res.doc
 }
 
+function inkOptions(at: Record<string,string>) {
+  const numeric=['smoothing','texture','angle','aspect','seed','bias']
+  const params=Object.fromEntries(numeric.filter(k=>at[k]!=null).map(k=>[k,Number(at[k])]))
+  const arrays=Object.fromEntries(['pressure','stops'].filter(k=>at[k]!=null)
+    .map(k=>[k,at[k]!.trim().split(/[\s,]+/).map(Number)]))
+  return {brush:at.brush??'anime-ink',...params,...arrays,...(at.cap!=null?{cap:at.cap}:{})}
+}
 function parseDocument(node: PoNode): unknown {
   const at = attrsOf(node)
   const kids = childrenOf(node)
@@ -842,6 +862,13 @@ function parseDocument(node: PoNode): unknown {
   if (at.seed != null) doc.imperfection = { seed: Number(at.seed) }
   if (at.fit != null) doc.fit = { margin: Number(at.fit) }
 
+  const libraries=kids.filter(n=>tagOf(n)==='Brushes')
+  if(libraries.length>1)throw new XmlError('Use one Brushes library')
+  if(libraries[0])doc.brushes=childrenOf(libraries[0]).map(n=>{
+    if(tagOf(n)!=='InkBrush')throw new XmlError('Expected InkBrush')
+    const props=attrsOf(n)
+    return {id:props.id,...inkOptions(props)}
+  })
   const paletteNode = kids.find((n) => tagOf(n) === 'Palette')
   if (paletteNode) {
     const palette: Record<string, Color> = {}
@@ -1096,6 +1123,11 @@ function parseShape(node: PoNode): Shape {
       throw new XmlError(`<${tag}> ${error instanceof Error ? error.message : String(error)}`)
     }
   }
+  if(tag==='PaintLayer'){
+    const at=attrsOf(node)
+    return {kind:'group',...applyBase(at),paintLayer:{target:at.target??'',mode:(at.mode??'clip') as 'clip'|'follow'},
+      children:shapeChildren(node).map(parseShape),animate:parseAnimations(node)}
+  }
   if (tag === 'InkStroke' || tag === 'DetailBrush') {
     const at = attrsOf(node)
     const base = applyBase(at)
@@ -1109,12 +1141,12 @@ function parseShape(node: PoNode): Shape {
       return parsePathCmd(item)
     })
     const detail = tag === 'DetailBrush'
-    const keys = detail ? ['angle','variation','density','count','seed'] : ['smoothing','texture','angle','aspect','seed']
+    const keys = ['angle','variation','density','count','seed']
     const params = Object.fromEntries(keys
       .filter(k=>at[k]!=null).map(k=>[k,Number(at[k])]))
     const brush = detail ? { type:'detail', preset:at.preset, size:Number(at.size), ...params,
-      ...(at.region ? {region:at.region} : {}) } : { type:'ink', brush:at.brush ?? 'anime-ink',width:Number(at.width), ...params,
-      ...(at.pressure!=null ? { pressure:at.pressure.trim().split(/[\s,]+/).map(Number) } : {}) }
+      ...(at.region ? {region:at.region} : {}) } : { type:'ink',width:Number(at.width), ...inkOptions(at),
+      ...(at.profile!=null ? {profile:at.profile} : {}) }
     return { kind:'path', ...base, commands, brush: brush as import('../illustration/brush').BrushRecipe,
       paint:{ ...base.paint,fill:parseColor(at.color ?? at.fill ?? '#171638') },animate:parseAnimations(node) }
   }
@@ -1165,7 +1197,8 @@ function parseShape(node: PoNode): Shape {
       }
     }
     case 'path':
-      return { kind, ...base, commands: shapeChildren(node).map(parsePathCmd) }
+      return { kind, ...base, commands: shapeChildren(node).map(parsePathCmd),
+        ...(at.morphTo!=null?{morphTo:at.morphTo}:{}),...(at.phase!=null?{phase:Number(at.phase)}:{}) }
     case 'rasterFragment': {
       const cropValues = at.crop?.trim().split(/[\s,]+/).map(Number)
       if (cropValues && cropValues.length !== 4) throw new XmlError('<RasterFragment> crop needs exactly four values: x y width height')

@@ -164,6 +164,7 @@ export interface KineticTextAnim extends AnimBase {
 export type Anim = DrawOnAnim | FadeInAnim | SlideInAnim | KineticTextAnim
 
 export interface Group extends Base {
+  paintLayer?: {target:string; mode:'clip'|'follow'}
   /** Generated rig groups use document-space offsets in the player. */
   documentUnits?: boolean
   design?: import('../illustration/design').Design
@@ -223,6 +224,8 @@ export interface PolygonShape extends Base {
   points: Vec2[]
 }
 export interface PathShape extends Base {
+  morphTo?: string
+  phase?: number
   brush?: import('../illustration/brush').BrushRecipe
   /** Compiler-only flag for fine pressure contours. */
   brushOutline?: boolean
@@ -599,6 +602,7 @@ export interface Document {
   /** Square viewBox edge in pixels (e.g. 512). */
   size: number
   background?: Color
+  brushes?: import("../illustration/brush").InkProfile[]
   palette?: Palette
   defs?: Def[]
   /** In-memory accepted raster fragments. Never fetched by URL; each entry is digest-verified PNG. */

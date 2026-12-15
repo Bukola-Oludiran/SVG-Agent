@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "duration": 4,
+  "fps": 24,
+  "tracks": [
+    {
+      "target": "veil",
+      "property": "phase",
+      "keys": [
+        {
+          "time": 0,
+          "value": 0,
+          "ease": "sine.in"
+        },
+        {
+          "time": 1,
+          "value": 0.5,
+          "ease": "sine.out"
+        },
+        {
+          "time": 2,
+          "value": 1,
+          "ease": "sine.in"
+        },
+        {
+          "time": 3,
+          "value": 0.5,
+          "ease": "sine.out"
+        },
+        {
+          "time": 4,
+          "value": 0,
+          "ease": "sine.in"
+        }
+      ]
+    },
+    {
+      "target": "crest",
+      "property": "phase",
+      "keys": [
+        {
+          "time": 0,
+          "value": 0.5,
+          "ease": "sine.out"
+        },
+        {
+          "time": 0.5,
+          "value": 1,
+          "ease": "sine.in"
+        },
+        {
+          "time": 1,
+          "value": 0.5,
+          "ease": "sine.out"
+        },
+        {
+          "time": 1.5,
+          "value": 0,
+          "ease": "sine.in"
+        },
+        {
+          "time": 2,
+          "value": 0.5,
+          "ease": "sine.out"
+        },
+        {
+          "time": 2.5,
+          "value": 1,
+          "ease": "sine.in"
+        },
+        {
+          "time": 3,
+          "value": 0.5,
+          "ease": "sine.out"
+        },
+        {
+          "time": 3.5,
+          "value": 0,
+          "ease": "sine.in"
+        },
+        {
+          "time": 4,
+          "value": 0.5,
+          "ease": "sine.out"
+        }
+      ]
+    },
+    {
+      "target": "train",
+      "property": "phase",
+      "keys": [
+        {
+          "time": 0,
+          "value": 0.5,
+          "ease": "sine.out"
+        },
+        {
+          "time": 1,
+          "value": 1,
+          "ease": "sine.in"
+        },
+        {
+          "time": 2,
+          "value": 0.5,
+          "ease": "sine.out"
+        },
+        {
+          "time": 3,
+          "value": 0,
+          "ease": "sine.in"
+        },
+        {
+          "time": 4,
+          "value": 0.5,
+          "ease": "sine.out"
+        }
+      ]
+    },
+    {
+      "target": "wing",
+      "property": "phase",
+      "keys": [
+        {
+          "time": 0,
+          "value": 0.5,
+          "ease": "sine.out"
+        },
+        {
+          "time": 0.5,
+          "value": 0,
+          "ease": "sine.in"
+        },
+        {
+          "time": 1,
+          "value": 0.5,
+          "ease": "sine.out"
+        },
+        {
+          "time": 1.5,
+          "value": 1,
+          "ease": "sine.in"
+        },
+        {
+          "time": 2,
+          "value": 0.5,
+          "ease": "sine.out"
+        },
+        {
+          "time": 2.5,
+          "value": 0,
+          "ease": "sine.in"
+        },
+        {
+          "time": 3,
+          "value": 0.5,
+          "ease": "sine.out"
+        },
+        {
+          "time": 3.5,
+          "value": 1,
+          "ease": "sine.in"
+        },
+        {
+          "time": 4,
+          "value": 0.5,
+          "ease": "sine.out"
+        }
+      ]
+    }
+  ]
+}

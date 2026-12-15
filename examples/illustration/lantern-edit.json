@@ -1,0 +1,4 @@
+[
+  { "op": "move", "index": 1, "to": [0.76, 0.5] },
+  { "op": "handle", "index": 1, "handle": "c2", "to": [0.46, 0.76] }
+]

@@ -18,7 +18,7 @@ export const castShadow = z
   })
   .strict()
 
-function matrix(t?: Transform) {
+export function matrix(t?: Transform) {
   const p = t?.translate,
     s = t?.scale
   return compose(
@@ -27,7 +27,7 @@ function matrix(t?: Transform) {
     typeof s === 'number' ? scale(s) : s ? scale(s.x, s.y) : IDENT,
   )
 }
-function silhouette(s: Shape): PathCmd[] {
+export function silhouette(s: Shape): PathCmd[] {
   if (s.kind === 'path' && !s.brush && s.commands.at(-1)?.op === 'Z') return s.commands
   if (s.kind === 'polygon')
     return [M(s.points[0]!.x, s.points[0]!.y), ...s.points.slice(1).map((p) => L(p.x, p.y)), Z]
@@ -48,7 +48,7 @@ function silhouette(s: Shape): PathCmd[] {
   }
   throw Error('Cast a closed path, ellipse, circle, polygon, surface, garment or hair lock: ' + s.id)
 }
-function projectPath(commands: PathCmd[], m: Mat) {
+export function projectPath(commands: PathCmd[], m: Mat) {
   return commands.map((c): PathCmd => {
     if (c.op === 'Z') return c
     const to = apply(m, c.to)

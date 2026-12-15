@@ -1,0 +1,343 @@
+<Document size="1000" background="#06102d">
+  <Brushes>
+    <InkBrush id="ray" brush="anime-ink" pressure="0 1 .57 .23 0" stops="0 .29 .58 .87 1" bias=".15"/>
+    <InkBrush id="bead" brush="liner" cap="round"/>
+    <InkBrush id="fold" brush="calligraphy" angle="78" aspect=".44" pressure="0 .79 1 0" stops="0 .32 .72 1" bias="-.32"/>
+  </Brushes>
+  <Defs>
+    <LinearGradient id="tail-silk" from="0 0" to="1 .3"><Stop offset="0.000" color="#ffca56"/><Stop offset="0.250" color="#ff6848"/><Stop offset="0.500" color="#ed254e"/><Stop offset="0.750" color="#8c135a"/><Stop offset="1.000" color="#290e4c"/></LinearGradient>
+    <LinearGradient id="crest-color" from="0 0" to="0 1"><Stop offset="0.000" color="#fff6cd"/><Stop offset="0.250" color="#ffca56"/><Stop offset="0.500" color="#ed254e"/><Stop offset="0.750" color="#952255"/><Stop offset="1.000" color="#2c205c"/></LinearGradient>
+    <LinearGradient id="scales" from="0 0" to=".22 1"><Stop offset="0.000" color="#abfff9"/><Stop offset="0.250" color="#34e0dc"/><Stop offset="0.500" color="#03649f"/><Stop offset="0.750" color="#342273"/><Stop offset="1.000" color="#100e33"/></LinearGradient>
+    <LinearGradient id="pelvic" from="0 0" to="0 1"><Stop offset="0.000" color="#971e6b"/><Stop offset="0.333" color="#fa2054"/><Stop offset="0.667" color="#ff8545"/><Stop offset="1.000" color="#fff6cd"/></LinearGradient>
+    <LinearGradient id="dusk" from="0 0" to="0 1"><Stop offset="0.000" color="#06102d"/><Stop offset="0.333" color="#074967"/><Stop offset="0.667" color="#057585"/><Stop offset="1.000" color="#092442"/></LinearGradient>
+    <LinearGradient id="lantern" from="0 0" to="0 1"><Stop offset="0.000" color="#fffbd2"/><Stop offset="0.500" color="#ffdb75"/><Stop offset="1.000" color="#ffa448"/></LinearGradient>
+    <ClipPath id="veil-pose"><Path><M to="-0.062 0.09"/><C c1="0.226 0.06" c2="0.508 0.496" to="0.876 0.124"/><C c1="0.832 0.162" c2="0.714 0.118" to="0.694 0.056"/><C c1="0.8 0.08" c2="0.796 -0.046" to="0.922 0.038"/><C c1="0.808 -0.234" c2="0.616 0" to="0.642 -0.208"/><C c1="0.644 -0.31" c2="0.792 -0.31" to="0.738 -0.5"/><C c1="0.636 -0.346" c2="0.342 -0.626" to="0.216 -0.52"/><C c1="0.484 -0.482" c2="0.18 -0.314" to="0.168 -0.406"/><C c1="0.062 -0.32" c2="0.072 -0.008" to="-0.076 -0.02"/><Z/></Path></ClipPath>
+    <ClipPath id="crest-pose"><Path><M to="-0.526 0.194"/><C c1="-0.348 0.36" c2="-0.28 0.762" to="-0.008 0.636"/><C c1="0.14 0.568" c2="0.27 0.642" to="0.314 0.792"/><C c1="0.26 0.496" c2="0.002 0.552" to="0.138 0.404"/><C c1="-0.11 0.466" c2="0.052 0.23" to="-0.086 0.11"/><Z/></Path></ClipPath>
+    <ClipPath id="train-pose"><Path><M to="-0.47 -0.06"/><C c1="-0.272 -0.16" c2="-0.178 -0.454" to="0.424 -0.356"/><C c1="0.15 -0.322" c2="0.208 -0.174" to="0.302 -0.218"/><C c1="0.112 -0.082" c2="0.162 0.116" to="-0.13 0.056"/><Z/></Path></ClipPath>
+    <LinearGradient id="mask" from="0 0" to="0 1"><Stop offset="0.000" color="#fff4b8"/><Stop offset="0.333" color="#ffa659"/><Stop offset="0.667" color="#f62647"/><Stop offset="1.000" color="#581454"/></LinearGradient>
+    <ClipPath id="wing-pose"><Path><M to="-0.452 -0.01"/><C c1="-0.322 0.134" c2="-0.168 -0.012" to="-0.036 0.086"/><C c1="-0.05 -0.088" c2="-0.282 -0.196" to="-0.452 -0.01"/><Z/></Path></ClipPath>
+  </Defs>
+  <Root>
+    <Rect center="0 0" width="2" height="2" fill="url(dusk)"/>
+    <Circle center="-0.128 0.092" r="0.682" fill="url(lantern)" />
+    <Circle center="-0.128 0.092" r="0.712" fill="none" stroke="#fdd381" strokeWidth=".003" opacity=".65"/>
+    <Circle center="-0.128 0.092" r="0.728" fill="none" stroke="#8ad4bc" strokeWidth=".003" opacity=".27"/>
+    <Circle center="-0.996 0.334" r="0.0014" fill="#fff6cd" opacity="0.38"/>
+    <Circle center="0.614 -0.656" r="0.0014" fill="#abfff9" opacity="0.44"/>
+    <Circle center="0.042 -0.66" r="0.001" fill="#abfff9" opacity="0.65"/>
+    <Circle center="0.844 0.754" r="0.0022" fill="#fff6cd" opacity="0.65"/>
+    <Circle center="0.004 -0.812" r="0.001" fill="#abfff9" opacity="0.29"/>
+    <Circle center="0.016 -0.648" r="0.0032" fill="#fff6cd" opacity="0.43"/>
+    <Circle center="-0.996 -0.94" r="0.0014" fill="#abfff9" opacity="0.57"/>
+    <Circle center="-0.708 0.608" r="0.001" fill="#abfff9" opacity="0.63"/>
+    <Circle center="-0.998 0.058" r="0.001" fill="#abfff9" opacity="0.27"/>
+    <Circle center="-0.694 -0.996" r="0.001" fill="#fff6cd" opacity="0.33"/>
+    <Circle center="0.71 0.42" r="0.0038" fill="#abfff9" opacity="0.40"/>
+    <Circle center="0.856 -0.068" r="0.001" fill="#abfff9" opacity="0.39"/>
+    <Circle center="-0.768 0.738" r="0.0014" fill="#abfff9" opacity="0.31"/>
+    <Circle center="-0.734 0.712" r="0.001" fill="#abfff9" opacity="0.30"/>
+    <Circle center="0.578 -0.562" r="0.001" fill="#abfff9" opacity="0.56"/>
+    <Circle center="0.678 0.662" r="0.0038" fill="#abfff9" opacity="0.68"/>
+    <Circle center="0.206 -0.912" r="0.0016" fill="#fff6cd" opacity="0.53"/>
+    <Circle center="-0.644 -0.534" r="0.0048" fill="#abfff9" opacity="0.30"/>
+    <Circle center="-0.996 0.38" r="0.001" fill="#abfff9" opacity="0.49"/>
+    <Circle center="0.636 -0.308" r="0.005" fill="#fff6cd" opacity="0.61"/>
+    <Circle center="-0.884 -0.266" r="0.0038" fill="#abfff9" opacity="0.42"/>
+    <Circle center="-0.904 -0.534" r="0.001" fill="#abfff9" opacity="0.50"/>
+    <Circle center="0.872 0.258" r="0.001" fill="#abfff9" opacity="0.30"/>
+    <Circle center="-0.91 -0.738" r="0.0022" fill="#fff6cd" opacity="0.60"/>
+    <Circle center="-0.24 0.83" r="0.001" fill="#abfff9" opacity="0.35"/>
+    <Circle center="0.986 0.42" r="0.001" fill="#abfff9" opacity="0.52"/>
+    <Circle center="-0.32 -0.622" r="0.0036" fill="#abfff9" opacity="0.46"/>
+    <Circle center="0.05 -0.88" r="0.001" fill="#abfff9" opacity="0.49"/>
+    <Circle center="-0.116 -0.8" r="0.0058" fill="#fff6cd" opacity="0.55"/>
+    <Circle center="0.188 0.888" r="0.001" fill="#abfff9" opacity="0.22"/>
+    <Circle center="0.252 -0.944" r="0.001" fill="#abfff9" opacity="0.79"/>
+    <Circle center="0.248 0.83" r="0.001" fill="#fff6cd" opacity="0.35"/>
+    <Circle center="0.634 0.35" r="0.001" fill="#abfff9" opacity="0.25"/>
+    <Circle center="-0.782 -0.342" r="0.001" fill="#abfff9" opacity="0.51"/>
+    <Circle center="0.694 0.058" r="0.0012" fill="#abfff9" opacity="0.28"/>
+    <Circle center="0.888 -0.726" r="0.0012" fill="#abfff9" opacity="0.68"/>
+    <Circle center="-0.366 1" r="0.0016" fill="#fff6cd" opacity="0.63"/>
+    <Circle center="0.556 -0.944" r="0.001" fill="#abfff9" opacity="0.72"/>
+    <Circle center="0.776 0.368" r="0.0016" fill="#abfff9" opacity="0.25"/>
+    <Circle center="-0.69 0.798" r="0.0066" fill="#abfff9" opacity="0.77"/>
+    <Circle center="-0.734 -0.67" r="0.004" fill="#abfff9" opacity="0.53"/>
+    <Circle center="0.692 -0.438" r="0.001" fill="#abfff9" opacity="0.41"/>
+    <Circle center="-0.742 -0.468" r="0.004200000000000001" fill="#fff6cd" opacity="0.57"/>
+    <Circle center="0.17 0.856" r="0.001" fill="#abfff9" opacity="0.54"/>
+    <Circle center="-0.814 0.932" r="0.005" fill="#fff6cd" opacity="0.26"/>
+    <Circle center="-0.4 0.92" r="0.0012" fill="#abfff9" opacity="0.60"/>
+    <Circle center="-0.872 0.074" r="0.0012" fill="#fff6cd" opacity="0.68"/>
+    <Circle center="0.15 0.882" r="0.001" fill="#abfff9" opacity="0.76"/>
+    <Circle center="0.606 0.492" r="0.0018" fill="#abfff9" opacity="0.48"/>
+    <Circle center="-0.734 0.608" r="0.0012" fill="#fff6cd" opacity="0.32"/>
+    <Circle center="-0.646 0.696" r="0.001" fill="#abfff9" opacity="0.68"/>
+    <Circle center="-0.822 -0.604" r="0.001" fill="#abfff9" opacity="0.34"/>
+    <Circle center="-0.846 -0.416" r="0.001" fill="#abfff9" opacity="0.39"/>
+    <Circle center="0.874 0.93" r="0.001" fill="#abfff9" opacity="0.41"/>
+    <Circle center="-0.518 -0.604" r="0.001" fill="#fff6cd" opacity="0.78"/>
+    <Circle center="0.554 0.476" r="0.0012" fill="#abfff9" opacity="0.70"/>
+    <Circle center="-0.95 0.112" r="0.0026" fill="#fff6cd" opacity="0.31"/>
+    <Circle center="-0.814 -0.33" r="0.0056" fill="#abfff9" opacity="0.54"/>
+    <Circle center="-0.476 -0.812" r="0.001" fill="#fff6cd" opacity="0.36"/>
+    <Circle center="0.246 0.826" r="0.001" fill="#abfff9" opacity="0.32"/>
+    <Circle center="-0.894 0.35" r="0.0014" fill="#abfff9" opacity="0.28"/>
+    <Circle center="0.798 0.888" r="0.001" fill="#abfff9" opacity="0.72"/>
+    <Circle center="0.592 0.06" r="0.001" fill="#abfff9" opacity="0.75"/>
+    <Circle center="0.066 0.842" r="0.0026" fill="#abfff9" opacity="0.55"/>
+    <Circle center="0.616 -0.602" r="0.0018" fill="#abfff9" opacity="0.50"/>
+    <Circle center="0.462 -0.36" r="0.0028" fill="#abfff9" opacity="0.61"/>
+    <Circle center="0.416 -0.354" r="0.001" fill="#fff6cd" opacity="0.50"/>
+    <Circle center="0.218 0.884" r="0.007" fill="#abfff9" opacity="0.54"/>
+    <Circle center="0.602 -0.172" r="0.0054" fill="#abfff9" opacity="0.41"/>
+    <Circle center="0.576 -0.36" r="0.0012" fill="#abfff9" opacity="0.41"/>
+    <Circle center="-0.958 0.586" r="0.0032" fill="#abfff9" opacity="0.60"/>
+    <Circle center="-0.572 -0.85" r="0.004200000000000001" fill="#abfff9" opacity="0.61"/>
+    <Circle center="0.69 0.26" r="0.0048" fill="#fff6cd" opacity="0.60"/>
+    <Circle center="-0.776 0.728" r="0.001" fill="#abfff9" opacity="0.27"/>
+    <Circle center="-0.654 -0.898" r="0.0016" fill="#abfff9" opacity="0.72"/>
+    <Circle center="0.814 0.366" r="0.0052" fill="#abfff9" opacity="0.28"/>
+    <Circle center="-0.946 -0.58" r="0.0064" fill="#fff6cd" opacity="0.31"/>
+    <Circle center="0.906 -0.872" r="0.001" fill="#abfff9" opacity="0.31"/>
+    <Circle center="-0.832 0.706" r="0.001" fill="#abfff9" opacity="0.21"/>
+    <Circle center="0.504 -0.482" r="0.0012" fill="#abfff9" opacity="0.35"/>
+    <Circle center="0.894 -0.914" r="0.0016" fill="#abfff9" opacity="0.53"/>
+    <Circle center="0.53 -0.822" r="0.001" fill="#fff6cd" opacity="0.73"/>
+    <Circle center="0.8 -0.704" r="0.0038" fill="#abfff9" opacity="0.25"/>
+    <Circle center="0.908 0.26" r="0.0056" fill="#abfff9" opacity="0.54"/>
+    <Circle center="-0.612 0.616" r="0.0014" fill="#abfff9" opacity="0.70"/>
+    <Circle center="0.872 0.362" r="0.001" fill="#abfff9" opacity="0.82"/>
+    <Circle center="-0.312 -0.9" r="0.0014" fill="#abfff9" opacity="0.25"/>
+    <Circle center="0.188 -0.794" r="0.001" fill="#fff6cd" opacity="0.68"/>
+    <Circle center="-0.818 -0.254" r="0.001" fill="#abfff9" opacity="0.35"/>
+    <Circle center="0.906 -0.526" r="0.0034" fill="#abfff9" opacity="0.46"/>
+    <Circle center="0.99 -0.464" r="0.001" fill="#fff6cd" opacity="0.81"/>
+    <Circle center="0.142 0.888" r="0.0018" fill="#abfff9" opacity="0.78"/>
+    <Circle center="-0.422 -0.57" r="0.001" fill="#abfff9" opacity="0.52"/>
+    <Circle center="-0.02 0.834" r="0.004" fill="#fff6cd" opacity="0.21"/>
+    <Circle center="0.52 0.78" r="0.0012" fill="#abfff9" opacity="0.47"/>
+    <Circle center="0.008 -0.674" r="0.001" fill="#abfff9" opacity="0.27"/>
+    <Circle center="0.244 0.996" r="0.0058" fill="#fff6cd" opacity="0.59"/>
+    <Circle center="-0.828 0.372" r="0.022" fill="none" stroke="#73e5e8" strokeWidth=".003"/>
+    <Circle center="-0.8357 0.3841" r="0.00484" fill="#fff6cd" />
+    <Circle center="-0.762 0.518" r="0.01" fill="none" stroke="#73e5e8" strokeWidth=".003"/>
+    <Circle center="-0.7655 0.5235" r="0.0022" fill="#fff6cd" />
+    <Circle center="-0.808 0.572" r="0.036" fill="none" stroke="#73e5e8" strokeWidth=".003"/>
+    <Circle center="-0.8206 0.5918" r="0.00792" fill="#fff6cd" />
+    <Circle center="0.616 -0.566" r="0.038" fill="none" stroke="#73e5e8" strokeWidth=".003"/>
+    <Circle center="0.6027 -0.5451" r="0.00836" fill="#fff6cd" />
+    <Circle center="0.7 -0.532" r="0.012" fill="none" stroke="#73e5e8" strokeWidth=".003"/>
+    <Circle center="0.6958 -0.5254" r="0.00264" fill="#fff6cd" />
+    <Circle center="0.562 -0.704" r="0.016" fill="none" stroke="#73e5e8" strokeWidth=".003"/>
+    <Circle center="0.5564 -0.6952" r="0.00352" fill="#fff6cd" />
+    <Circle center="0.416 -0.644" r="0.008" fill="none" stroke="#73e5e8" strokeWidth=".003"/>
+    <Circle center="0.4132 -0.6396" r="0.00176" fill="#fff6cd" />
+    <Circle center="-0.568 -0.606" r="0.024" fill="none" stroke="#73e5e8" strokeWidth=".003"/>
+    <Circle center="-0.5764 -0.5928" r="0.00528" fill="#fff6cd" />
+    <Circle center="-0.652 -0.524" r="0.012" fill="none" stroke="#73e5e8" strokeWidth=".003"/>
+    <Circle center="-0.6562 -0.5174" r="0.00264" fill="#fff6cd" />
+    <Circle center="0.652 0.74" r="0.02" fill="none" stroke="#73e5e8" strokeWidth=".003"/>
+    <Circle center="0.645 0.751" r="0.0044" fill="#fff6cd" />
+    <Circle center="0.708 0.638" r="0.01" fill="none" stroke="#73e5e8" strokeWidth=".003"/>
+    <Circle center="0.7045 0.6435" r="0.0022" fill="#fff6cd" />
+    <Path fill="#fff6cd"><M to="-0.678 0.718"/><Q c="-0.676 0.684" to="-0.6582 0.682"/><Q c="-0.676 0.68" to="-0.678 0.646"/><Q c="-0.68 0.68" to="-0.6978 0.682"/><Q c="-0.68 0.684" to="-0.678 0.718"/><Z/></Path>
+    <Path fill="#fff6cd"><M to="0.648 0.552"/><Q c="0.65 0.502" to="0.6766 0.5"/><Q c="0.65 0.498" to="0.648 0.448"/><Q c="0.646 0.498" to="0.6194 0.5"/><Q c="0.646 0.502" to="0.648 0.552"/><Z/></Path>
+    <Path fill="#fff6cd"><M to="-0.856 -0.34"/><Q c="-0.854 -0.378" to="-0.834 -0.38"/><Q c="-0.854 -0.382" to="-0.856 -0.42"/><Q c="-0.858 -0.382" to="-0.878 -0.38"/><Q c="-0.858 -0.378" to="-0.856 -0.34"/><Z/></Path>
+    <Path fill="#fff6cd"><M to="0.288 -0.762"/><Q c="0.29 -0.798" to="0.3089 -0.8"/><Q c="0.29 -0.802" to="0.288 -0.838"/><Q c="0.286 -0.802" to="0.2671 -0.8"/><Q c="0.286 -0.798" to="0.288 -0.762"/><Z/></Path>
+    <Path fill="#fff6cd"><M to="0.492 0.838"/><Q c="0.494 0.822" to="0.5019 0.82"/><Q c="0.494 0.818" to="0.492 0.802"/><Q c="0.49 0.818" to="0.4821 0.82"/><Q c="0.49 0.822" to="0.492 0.838"/><Z/></Path>
+    <Path fill="#fff6cd"><M to="0.754 -0.4"/><Q c="0.756 -0.42" to="0.7661 -0.422"/><Q c="0.756 -0.424" to="0.754 -0.444"/><Q c="0.752 -0.424" to="0.7419 -0.422"/><Q c="0.752 -0.42" to="0.754 -0.4"/><Z/></Path>
+    <InkStroke profile="ray" width="0.004" color="#3bafb9"><M to="-1.06 -0.75"/><C c1="-0.61 -0.586" c2="-0.19 -0.972" to="0.47 -0.59"/></InkStroke>
+    <InkStroke profile="ray" width="0.002" color="#abfff9"><M to="-0.84 -0.734"/><C c1="-0.428 -0.664" c2="-0.372 -1.1" to="1.1 -0.338"/></InkStroke>
+    <InkStroke profile="ray" width="0.002" color="#63e8e8"><M to="-0.222 -0.89"/><C c1="0.28 -0.844" c2="0.67 -0.494" to="1.22 -0.59"/></InkStroke>
+    <Path fill="url(tail-silk)" id="veil" morphTo="veil-pose" stroke="#100e33" strokeWidth=".009"><M to="-0.062 0.09"/><C c1="0.196 0.118" c2="0.396 0.684" to="0.806 0.396"/><C c1="0.702 0.382" c2="0.674 0.326" to="0.668 0.266"/><C c1="0.782 0.308" c2="0.85 0.21" to="0.954 0.314"/><C c1="0.838 0.022" c2="0.712 0.178" to="0.73 -0.026"/><C c1="0.724 -0.118" c2="0.946 -0.064" to="0.886 -0.282"/><C c1="0.718 -0.14" c2="0.626 -0.488" to="0.41 -0.42"/><C c1="0.638 -0.362" c2="0.336 -0.198" to="0.294 -0.298"/><C c1="0.152 -0.232" c2="0.076 0.004" to="-0.076 -0.02"/><Z/></Path>
+    <PaintLayer id="veil-ink" mode="follow" target="veil">
+      <Path fill="#fa3249"><M to="-0.06 0.028"/><C c1="0.43 0.384" c2="0.364 0.22" to="0.564 0.394"/><C c1="0.43 0.09" c2="0.642 0.29" to="0.846 0.138"/><C c1="0.492 0.114" c2="0.65 -0.128" to="0.844 -0.198"/><C c1="0.5 -0.122" c2="0.64 -0.308" to="0.532 -0.38"/><C c1="0.31 -0.172" c2="0.116 -0.1" to="-0.06 0.028"/><Z/></Path>
+      <InkStroke profile="fold" width="0.082" color="#6b155c"><M to="-0.026 0.048"/><C c1="0.226 0.182" c2="0.4 0.544" to="0.788 0.394"/></InkStroke>
+      <InkStroke profile="ray" width="0.012" color="#fff6cd"><M to="-0.026 0.048"/><C c1="0.226 0.182" c2="0.4 0.544" to="0.788 0.394"/></InkStroke>
+      <InkStroke profile="fold" width="0.052" color="#ff9150"><M to="-0.034 0.034"/><C c1="0.256 0.222" c2="0.404 0.38" to="0.654 0.392"/></InkStroke>
+      <InkStroke profile="ray" width="0.006" color="#ffca56"><M to="-0.034 0.034"/><C c1="0.256 0.222" c2="0.404 0.38" to="0.654 0.392"/></InkStroke>
+      <InkStroke profile="fold" width="0.03" color="#6b155c"><M to="-0.024 0.034"/><C c1="0.256 0.106" c2="0.438 0.366" to="0.658 0.336"/></InkStroke>
+      <InkStroke profile="ray" width="0.012" color="#ffa86c"><M to="-0.024 0.034"/><C c1="0.256 0.106" c2="0.438 0.366" to="0.658 0.336"/></InkStroke>
+      <InkStroke profile="fold" width="0.102" color="#ff9150"><M to="-0.002 0.022"/><C c1="0.352 0.102" c2="0.388 0.314" to="0.728 0.278"/></InkStroke>
+      <InkStroke profile="ray" width="0.006" color="#ff4563"><M to="-0.002 0.022"/><C c1="0.352 0.102" c2="0.388 0.314" to="0.728 0.278"/></InkStroke>
+      <InkStroke profile="fold" width="0.028" color="#6b155c"><M to="-0.016 0.032"/><C c1="0.386 0.078" c2="0.418 0.286" to="0.902 0.226"/></InkStroke>
+      <InkStroke profile="ray" width="0.012" color="#fff6cd"><M to="-0.016 0.032"/><C c1="0.386 0.078" c2="0.418 0.286" to="0.902 0.226"/></InkStroke>
+      <InkStroke profile="fold" width="0.066" color="#ff9150"><M to="-0.018 0.034"/><C c1="0.282 0.098" c2="0.59 0.17" to="0.816 0.172"/></InkStroke>
+      <InkStroke profile="ray" width="0.006" color="#ffca56"><M to="-0.018 0.034"/><C c1="0.282 0.098" c2="0.59 0.17" to="0.816 0.172"/></InkStroke>
+      <InkStroke profile="fold" width="0.122" color="#6b155c"><M to="0.012 0.028"/><C c1="0.272 0.092" c2="0.5 0.148" to="0.706 0.062"/></InkStroke>
+      <InkStroke profile="ray" width="0.012" color="#ffa86c"><M to="0.012 0.028"/><C c1="0.272 0.092" c2="0.5 0.148" to="0.706 0.062"/></InkStroke>
+      <InkStroke profile="fold" width="0.02" color="#ff9150"><M to="0.024 0.028"/><C c1="0.518 0.186" c2="0.61 0.054" to="0.712 -0.034"/></InkStroke>
+      <InkStroke profile="ray" width="0.006" color="#ff4563"><M to="0.024 0.028"/><C c1="0.518 0.186" c2="0.61 0.054" to="0.712 -0.034"/></InkStroke>
+      <InkStroke profile="fold" width="0.088" color="#6b155c"><M to="0.006 0.028"/><C c1="0.476 0.09" c2="0.58 -0.088" to="0.826 -0.132"/></InkStroke>
+      <InkStroke profile="ray" width="0.012" color="#fff6cd"><M to="0.006 0.028"/><C c1="0.476 0.09" c2="0.58 -0.088" to="0.826 -0.132"/></InkStroke>
+      <InkStroke profile="fold" width="0.028" color="#ff9150"><M to="-0.012 0.032"/><C c1="0.356 0.018" c2="0.422 -0.096" to="0.812 -0.238"/></InkStroke>
+      <InkStroke profile="ray" width="0.006" color="#ffca56"><M to="-0.012 0.032"/><C c1="0.356 0.018" c2="0.422 -0.096" to="0.812 -0.238"/></InkStroke>
+      <InkStroke profile="fold" width="0.104" color="#6b155c"><M to="-0.012 0.036"/><C c1="0.256 0.022" c2="0.576 -0.33" to="0.77 -0.226"/></InkStroke>
+      <InkStroke profile="ray" width="0.012" color="#ffa86c"><M to="-0.012 0.036"/><C c1="0.256 0.022" c2="0.576 -0.33" to="0.77 -0.226"/></InkStroke>
+      <InkStroke profile="fold" width="0.044" color="#ff9150"><M to="0.008 0.022"/><C c1="0.326 -0.058" c2="0.404 -0.378" to="0.584 -0.374"/></InkStroke>
+      <InkStroke profile="ray" width="0.006" color="#ff4563"><M to="0.008 0.022"/><C c1="0.326 -0.058" c2="0.404 -0.378" to="0.584 -0.374"/></InkStroke>
+      <InkStroke profile="fold" width="0.084" color="#6b155c"><M to="-0.004 0.018"/><C c1="0.266 -0.122" c2="0.39 -0.108" to="0.458 -0.286"/></InkStroke>
+      <InkStroke profile="ray" width="0.012" color="#fff6cd"><M to="-0.004 0.018"/><C c1="0.266 -0.122" c2="0.39 -0.108" to="0.458 -0.286"/></InkStroke>
+      <InkStroke profile="fold" width="0.026" color="#ff9150"><M to="0.016 0.012"/><C c1="0.142 -0.112" c2="0.218 -0.264" to="0.352 -0.274"/></InkStroke>
+      <InkStroke profile="ray" width="0.006" color="#ffca56"><M to="0.016 0.012"/><C c1="0.142 -0.112" c2="0.218 -0.264" to="0.352 -0.274"/></InkStroke>
+      <InkStroke profile="bead" width="0.0076" color="#fff6cd"><M to="0.56 0.43"/><L to="0.568 0.43"/></InkStroke>
+      <InkStroke profile="bead" width="0.0152" color="#fff6cd"><M to="0.6 0.434"/><L to="0.616 0.434"/></InkStroke>
+      <InkStroke profile="bead" width="0.0076" color="#fff6cd"><M to="0.66 0.428"/><L to="0.668 0.428"/></InkStroke>
+      <InkStroke profile="bead" width="0.0152" color="#fff6cd"><M to="0.342 0.258"/><L to="0.358 0.258"/></InkStroke>
+      <InkStroke profile="bead" width="0.0076" color="#fff6cd"><M to="0.41 0.27"/><L to="0.418 0.27"/></InkStroke>
+      <InkStroke profile="bead" width="0.0076" color="#fff6cd"><M to="0.43 0.276"/><L to="0.438 0.276"/></InkStroke>
+      <InkStroke profile="bead" width="0.0152" color="#fff6cd"><M to="0.576 0.192"/><L to="0.592 0.192"/></InkStroke>
+      <InkStroke profile="bead" width="0.0076" color="#fff6cd"><M to="0.62 0.21"/><L to="0.628 0.21"/></InkStroke>
+      <InkStroke profile="bead" width="0.0076" color="#fff6cd"><M to="0.642 0.204"/><L to="0.65 0.204"/></InkStroke>
+      <InkStroke profile="bead" width="0.011399999999999999" color="#fff6cd"><M to="0.56 0.032"/><L to="0.572 0.032"/></InkStroke>
+      <InkStroke profile="bead" width="0.0152" color="#fff6cd"><M to="0.606 0.012"/><L to="0.622 0.012"/></InkStroke>
+      <InkStroke profile="bead" width="0.0076" color="#fff6cd"><M to="0.692 -0.108"/><L to="0.7 -0.108"/></InkStroke>
+      <InkStroke profile="bead" width="0.011399999999999999" color="#fff6cd"><M to="0.742 -0.128"/><L to="0.754 -0.128"/></InkStroke>
+      <InkStroke profile="bead" width="0.0038" color="#fff6cd"><M to="0.78 -0.16"/><L to="0.784 -0.16"/></InkStroke>
+      <InkStroke profile="bead" width="0.0152" color="#fff6cd"><M to="0.488 -0.156"/><L to="0.504 -0.156"/></InkStroke>
+      <InkStroke profile="bead" width="0.0076" color="#fff6cd"><M to="0.516 -0.172"/><L to="0.524 -0.172"/></InkStroke>
+      <InkStroke profile="bead" width="0.0076" color="#fff6cd"><M to="0.552 -0.182"/><L to="0.56 -0.182"/></InkStroke>
+      <InkStroke profile="bead" width="0.0076" color="#fff6cd"><M to="0.346 -0.106"/><L to="0.354 -0.106"/></InkStroke>
+      <InkStroke profile="ray" width="0.016" color="#fff6cd"><M to="0.122 0.13"/><C c1="0.382 0.302" c2="0.494 0.554" to="0.808 0.396"/></InkStroke>
+      <InkStroke profile="ray" width="0.008" color="#abfff9"><M to="0.682 -0.014"/><C c1="0.734 -0.152" c2="0.874 -0.08" to="0.886 -0.274"/></InkStroke>
+      <InkStroke profile="ray" width="0.014" color="#fff6cd"><M to="0.37 -0.332"/><C c1="0.438 -0.474" c2="0.62 -0.362" to="0.688 -0.298"/></InkStroke>
+    </PaintLayer>
+    <Path fill="url(crest-color)" id="crest" morphTo="crest-pose" stroke="#100e33" strokeWidth=".009"><M to="-0.526 0.194"/><C c1="-0.328 0.362" c2="-0.356 0.606" to="0.008 0.564"/><C c1="0.126 0.55" c2="0.236 0.516" to="0.382 0.672"/><C c1="0.296 0.398" c2="0.058 0.476" to="0.184 0.328"/><C c1="-0.074 0.416" c2="0.054 0.216" to="-0.086 0.11"/><Z/></Path>
+    <PaintLayer id="crest-ink" mode="follow" target="crest">
+      <InkStroke profile="fold" width="0.07" color="#9e0d4b"><M to="-0.472 0.206"/><C c1="-0.268 0.308" c2="-0.306 0.72" to="0.28 0.556"/></InkStroke>
+      <InkStroke profile="ray" width="0.018" color="#ffca56"><M to="-0.472 0.206"/><C c1="-0.268 0.308" c2="-0.306 0.72" to="0.28 0.556"/></InkStroke>
+      <InkStroke profile="fold" width="0.07" color="#9e0d4b"><M to="-0.398 0.214"/><C c1="-0.174 0.416" c2="-0.294 0.58" to="0.138 0.522"/></InkStroke>
+      <InkStroke profile="ray" width="0.018" color="#ff8873"><M to="-0.398 0.214"/><C c1="-0.174 0.416" c2="-0.294 0.58" to="0.138 0.522"/></InkStroke>
+      <InkStroke profile="fold" width="0.07" color="#9e0d4b"><M to="-0.302 0.192"/><C c1="-0.096 0.594" c2="-0.042 0.396" to="0.286 0.538"/></InkStroke>
+      <InkStroke profile="ray" width="0.018" color="#ffca56"><M to="-0.302 0.192"/><C c1="-0.096 0.594" c2="-0.042 0.396" to="0.286 0.538"/></InkStroke>
+      <InkStroke profile="fold" width="0.07" color="#9e0d4b"><M to="-0.268 0.198"/><C c1="-0.126 0.444" c2="0.05 0.392" to="0.15 0.346"/></InkStroke>
+      <InkStroke profile="ray" width="0.018" color="#ff8873"><M to="-0.268 0.198"/><C c1="-0.126 0.444" c2="0.05 0.392" to="0.15 0.346"/></InkStroke>
+      <InkStroke profile="fold" width="0.07" color="#9e0d4b"><M to="-0.17 0.148"/><C c1="0.024 0.194" c2="-0.114 0.376" to="0.104 0.33"/></InkStroke>
+      <InkStroke profile="ray" width="0.018" color="#ffca56"><M to="-0.17 0.148"/><C c1="0.024 0.194" c2="-0.114 0.376" to="0.104 0.33"/></InkStroke>
+      <InkStroke profile="ray" width="0.014" color="#fff6cd"><M to="-0.28 0.428"/><C c1="-0.07 0.754" c2="0.098 0.336" to="0.366 0.666"/></InkStroke>
+    </PaintLayer>
+    <Path fill="url(pelvic)" id="train" morphTo="train-pose" stroke="#100e33" strokeWidth=".009"><M to="-0.47 -0.06"/><C c1="-0.312 -0.186" c2="-0.264 -0.642" to="0.268 -0.58"/><C c1="0.064 -0.454" c2="0.17 -0.308" to="0.324 -0.42"/><C c1="0.042 -0.198" c2="0.21 0.118" to="-0.13 0.056"/><Z/></Path>
+    <PaintLayer id="train-ink" mode="follow" target="train">
+      <InkStroke profile="fold" width="0.08" color="#911554"><M to="-0.404 -0.12"/><C c1="-0.248 -0.286" c2="-0.162 -0.586" to="0.23 -0.558"/></InkStroke>
+      <InkStroke profile="ray" width="0.014" color="#ffca56"><M to="-0.404 -0.12"/><C c1="-0.248 -0.286" c2="-0.162 -0.586" to="0.23 -0.558"/></InkStroke>
+      <InkStroke profile="fold" width="0.08" color="#911554"><M to="-0.36 -0.096"/><C c1="-0.202 -0.296" c2="-0.026 -0.554" to="0.154 -0.506"/></InkStroke>
+      <InkStroke profile="ray" width="0.014" color="#ffca56"><M to="-0.36 -0.096"/><C c1="-0.202 -0.296" c2="-0.026 -0.554" to="0.154 -0.506"/></InkStroke>
+      <InkStroke profile="fold" width="0.08" color="#911554"><M to="-0.286 -0.092"/><C c1="-0.128 -0.338" c2="-0.062 -0.424" to="0.178 -0.432"/></InkStroke>
+      <InkStroke profile="ray" width="0.014" color="#ffca56"><M to="-0.286 -0.092"/><C c1="-0.128 -0.338" c2="-0.062 -0.424" to="0.178 -0.432"/></InkStroke>
+      <InkStroke profile="fold" width="0.08" color="#911554"><M to="-0.21 -0.078"/><C c1="-0.08 -0.258" c2="0.014 -0.374" to="0.242 -0.39"/></InkStroke>
+      <InkStroke profile="ray" width="0.014" color="#ffca56"><M to="-0.21 -0.078"/><C c1="-0.08 -0.258" c2="0.014 -0.374" to="0.242 -0.39"/></InkStroke>
+      <InkStroke profile="fold" width="0.08" color="#911554"><M to="-0.144 -0.012"/><C c1="-0.022 -0.18" c2="0.012 -0.256" to="0.316 -0.394"/></InkStroke>
+      <InkStroke profile="ray" width="0.014" color="#ffca56"><M to="-0.144 -0.012"/><C c1="-0.022 -0.18" c2="0.012 -0.256" to="0.316 -0.394"/></InkStroke>
+      <InkStroke profile="fold" width="0.08" color="#911554"><M to="-0.024 -0.018"/><C c1="0.096 -0.15" c2="0.102 -0.196" to="0.26 -0.272"/></InkStroke>
+      <InkStroke profile="ray" width="0.014" color="#ffca56"><M to="-0.024 -0.018"/><C c1="0.096 -0.15" c2="0.102 -0.196" to="0.26 -0.272"/></InkStroke>
+    </PaintLayer>
+    <Path fill="url(scales)" id="flank" stroke="#100e33" strokeWidth=".012"><M to="-0.816 0.036"/><C c1="-0.76 0.19" c2="-0.532 0.362" to="-0.254 0.236"/><C c1="-0.122 0.206" c2="-0.026 0.072" to="0.106 0.122"/><C c1="0.066 0.098" c2="0.052 0.034" to="0.08 -0.03"/><C c1="-0.14 0.056" c2="-0.296 -0.218" to="-0.592 -0.162"/><C c1="-0.708 -0.14" c2="-0.736 -0.056" to="-0.792 -0.032"/><C c1="-0.768 -0.004" c2="-0.748 -0.014" to="-0.816 0.036"/><Z/></Path>
+    <PaintLayer id="flecks" target="flank">
+      <Path fill="#1a2c64"><M to="-0.498 0.316"/><C c1="-0.052 0" c2="-0.096 0.15" to="0.192 0.078"/><L to="0.164 -0.03"/><C c1="-0.264 0.014" c2="-0.182 0.224" to="-0.498 0.316"/><Z/></Path>
+      <Path fill="#056377"><M to="-0.604 0.33"/><C c1="-0.214 0.196" c2="-0.272 0.084" to="0.1 0.064"/><C c1="-0.252 0.034" c2="-0.382 0.242" to="-0.604 0.33"/><Z/></Path>
+      <Path fill="#144086"><M to="-0.734 -0.09"/><C c1="-0.396 -0.256" c2="-0.32 0.128" to="0.096 0.022"/><C c1="-0.162 0.008" c2="-0.35 -0.228" to="-0.632 -0.292"/><Z/></Path>
+      <InkStroke profile="ray" width="0.0086" color="#fff6cd"><M to="-0.478 0.24"/><Q c="-0.432 0.22" to="-0.484 0.19"/></InkStroke>
+      <InkStroke profile="ray" width="0.008" color="#71fcef"><M to="-0.462 0.188"/><Q c="-0.416 0.168" to="-0.468 0.138"/></InkStroke>
+      <InkStroke profile="ray" width="0.0088" color="#1689a5"><M to="-0.478 0.136"/><Q c="-0.432 0.116" to="-0.484 0.086"/></InkStroke>
+      <InkStroke profile="ray" width="0.0074" color="#1280ae"><M to="-0.462 0.084"/><Q c="-0.416 0.064" to="-0.468 0.034"/></InkStroke>
+      <InkStroke profile="ray" width="0.008400000000000001" color="#ff9271"><M to="-0.478 0.032"/><Q c="-0.432 0.012" to="-0.484 -0.018"/></InkStroke>
+      <InkStroke profile="ray" width="0.006" color="#632256"><M to="-0.462 -0.02"/><Q c="-0.416 -0.04" to="-0.468 -0.07"/></InkStroke>
+      <InkStroke profile="ray" width="0.007" color="#fff6cd"><M to="-0.434 0.24"/><Q c="-0.388 0.22" to="-0.44 0.19"/></InkStroke>
+      <InkStroke profile="ray" width="0.0088" color="#71fcef"><M to="-0.418 0.188"/><Q c="-0.372 0.168" to="-0.424 0.138"/></InkStroke>
+      <InkStroke profile="ray" width="0.008199999999999999" color="#1689a5"><M to="-0.434 0.136"/><Q c="-0.388 0.116" to="-0.44 0.086"/></InkStroke>
+      <InkStroke profile="ray" width="0.0088" color="#1280ae"><M to="-0.418 0.084"/><Q c="-0.372 0.064" to="-0.424 0.034"/></InkStroke>
+      <InkStroke profile="ray" width="0.0074" color="#ff9271"><M to="-0.434 0.032"/><Q c="-0.388 0.012" to="-0.44 -0.018"/></InkStroke>
+      <InkStroke profile="ray" width="0.008199999999999999" color="#632256"><M to="-0.418 -0.02"/><Q c="-0.372 -0.04" to="-0.424 -0.07"/></InkStroke>
+      <InkStroke profile="ray" width="0.0064" color="#fff6cd"><M to="-0.39 0.236"/><Q c="-0.344 0.216" to="-0.396 0.186"/></InkStroke>
+      <InkStroke profile="ray" width="0.0076" color="#71fcef"><M to="-0.374 0.184"/><Q c="-0.328 0.164" to="-0.38 0.134"/></InkStroke>
+      <InkStroke profile="ray" width="0.008199999999999999" color="#1689a5"><M to="-0.39 0.132"/><Q c="-0.344 0.112" to="-0.396 0.082"/></InkStroke>
+      <InkStroke profile="ray" width="0.0086" color="#1280ae"><M to="-0.374 0.08"/><Q c="-0.328 0.06" to="-0.38 0.03"/></InkStroke>
+      <InkStroke profile="ray" width="0.0068" color="#ff9271"><M to="-0.39 0.028"/><Q c="-0.344 0.008" to="-0.396 -0.022"/></InkStroke>
+      <InkStroke profile="ray" width="0.0072" color="#632256"><M to="-0.374 -0.024"/><Q c="-0.328 -0.044" to="-0.38 -0.074"/></InkStroke>
+      <InkStroke profile="ray" width="0.0072" color="#fff6cd"><M to="-0.346 0.232"/><Q c="-0.3 0.212" to="-0.352 0.182"/></InkStroke>
+      <InkStroke profile="ray" width="0.008199999999999999" color="#71fcef"><M to="-0.33 0.18"/><Q c="-0.284 0.16" to="-0.336 0.13"/></InkStroke>
+      <InkStroke profile="ray" width="0.008199999999999999" color="#1689a5"><M to="-0.346 0.128"/><Q c="-0.3 0.108" to="-0.352 0.078"/></InkStroke>
+      <InkStroke profile="ray" width="0.0066" color="#1280ae"><M to="-0.33 0.076"/><Q c="-0.284 0.056" to="-0.336 0.026"/></InkStroke>
+      <InkStroke profile="ray" width="0.0062" color="#ff9271"><M to="-0.346 0.024"/><Q c="-0.3 0.004" to="-0.352 -0.026"/></InkStroke>
+      <InkStroke profile="ray" width="0.0076" color="#632256"><M to="-0.33 -0.028"/><Q c="-0.284 -0.048" to="-0.336 -0.078"/></InkStroke>
+      <InkStroke profile="ray" width="0.0064" color="#fff6cd"><M to="-0.302 0.226"/><Q c="-0.256 0.206" to="-0.308 0.176"/></InkStroke>
+      <InkStroke profile="ray" width="0.008400000000000001" color="#71fcef"><M to="-0.286 0.174"/><Q c="-0.24 0.154" to="-0.292 0.124"/></InkStroke>
+      <InkStroke profile="ray" width="0.008" color="#1689a5"><M to="-0.302 0.122"/><Q c="-0.256 0.102" to="-0.308 0.072"/></InkStroke>
+      <InkStroke profile="ray" width="0.0078" color="#1280ae"><M to="-0.286 0.07"/><Q c="-0.24 0.05" to="-0.292 0.02"/></InkStroke>
+      <InkStroke profile="ray" width="0.007" color="#ff9271"><M to="-0.302 0.018"/><Q c="-0.256 -0.002" to="-0.308 -0.032"/></InkStroke>
+      <InkStroke profile="ray" width="0.008" color="#632256"><M to="-0.286 -0.034"/><Q c="-0.24 -0.054" to="-0.292 -0.084"/></InkStroke>
+      <InkStroke profile="ray" width="0.0074" color="#fff6cd"><M to="-0.258 0.218"/><Q c="-0.212 0.198" to="-0.264 0.168"/></InkStroke>
+      <InkStroke profile="ray" width="0.0074" color="#71fcef"><M to="-0.242 0.166"/><Q c="-0.196 0.146" to="-0.248 0.116"/></InkStroke>
+      <InkStroke profile="ray" width="0.008" color="#1689a5"><M to="-0.258 0.114"/><Q c="-0.212 0.094" to="-0.264 0.064"/></InkStroke>
+      <InkStroke profile="ray" width="0.0066" color="#1280ae"><M to="-0.242 0.062"/><Q c="-0.196 0.042" to="-0.248 0.012"/></InkStroke>
+      <InkStroke profile="ray" width="0.0076" color="#ff9271"><M to="-0.258 0.01"/><Q c="-0.212 -0.01" to="-0.264 -0.04"/></InkStroke>
+      <InkStroke profile="ray" width="0.0088" color="#632256"><M to="-0.242 -0.042"/><Q c="-0.196 -0.062" to="-0.248 -0.092"/></InkStroke>
+      <InkStroke profile="ray" width="0.0064" color="#fff6cd"><M to="-0.214 0.21"/><Q c="-0.168 0.19" to="-0.22 0.16"/></InkStroke>
+      <InkStroke profile="ray" width="0.0078" color="#71fcef"><M to="-0.198 0.158"/><Q c="-0.152 0.138" to="-0.204 0.108"/></InkStroke>
+      <InkStroke profile="ray" width="0.0072" color="#1689a5"><M to="-0.214 0.106"/><Q c="-0.168 0.086" to="-0.22 0.056"/></InkStroke>
+      <InkStroke profile="ray" width="0.0062" color="#1280ae"><M to="-0.198 0.054"/><Q c="-0.152 0.034" to="-0.204 0.004"/></InkStroke>
+      <InkStroke profile="ray" width="0.0076" color="#ff9271"><M to="-0.214 0.002"/><Q c="-0.168 -0.018" to="-0.22 -0.048"/></InkStroke>
+      <InkStroke profile="ray" width="0.0062" color="#632256"><M to="-0.198 -0.05"/><Q c="-0.152 -0.07" to="-0.204 -0.1"/></InkStroke>
+      <InkStroke profile="ray" width="0.008199999999999999" color="#fff6cd"><M to="-0.17 0.198"/><Q c="-0.124 0.178" to="-0.176 0.148"/></InkStroke>
+      <InkStroke profile="ray" width="0.0076" color="#71fcef"><M to="-0.154 0.152"/><Q c="-0.108 0.132" to="-0.16 0.102"/></InkStroke>
+      <InkStroke profile="ray" width="0.0062" color="#1689a5"><M to="-0.17 0.106"/><Q c="-0.124 0.086" to="-0.176 0.056"/></InkStroke>
+      <InkStroke profile="ray" width="0.008199999999999999" color="#1280ae"><M to="-0.154 0.06"/><Q c="-0.108 0.04" to="-0.16 0.01"/></InkStroke>
+      <InkStroke profile="ray" width="0.0068" color="#ff9271"><M to="-0.17 0.014"/><Q c="-0.124 -0.006" to="-0.176 -0.036"/></InkStroke>
+      <InkStroke profile="ray" width="0.0074" color="#632256"><M to="-0.154 -0.032"/><Q c="-0.108 -0.052" to="-0.16 -0.082"/></InkStroke>
+      <InkStroke profile="ray" width="0.0076" color="#fff6cd"><M to="-0.126 0.184"/><Q c="-0.08 0.164" to="-0.132 0.134"/></InkStroke>
+      <InkStroke profile="ray" width="0.0078" color="#71fcef"><M to="-0.11 0.144"/><Q c="-0.064 0.124" to="-0.116 0.094"/></InkStroke>
+      <InkStroke profile="ray" width="0.0076" color="#1689a5"><M to="-0.126 0.104"/><Q c="-0.08 0.084" to="-0.132 0.054"/></InkStroke>
+      <InkStroke profile="ray" width="0.006" color="#1280ae"><M to="-0.11 0.064"/><Q c="-0.064 0.044" to="-0.116 0.014"/></InkStroke>
+      <InkStroke profile="ray" width="0.007" color="#ff9271"><M to="-0.126 0.024"/><Q c="-0.08 0.004" to="-0.132 -0.026"/></InkStroke>
+      <InkStroke profile="ray" width="0.0078" color="#632256"><M to="-0.11 -0.016"/><Q c="-0.064 -0.036" to="-0.116 -0.066"/></InkStroke>
+      <InkStroke profile="ray" width="0.0072" color="#fff6cd"><M to="-0.082 0.17"/><Q c="-0.036 0.15" to="-0.088 0.12"/></InkStroke>
+      <InkStroke profile="ray" width="0.0068" color="#71fcef"><M to="-0.066 0.136"/><Q c="-0.02 0.116" to="-0.072 0.086"/></InkStroke>
+      <InkStroke profile="ray" width="0.008400000000000001" color="#1689a5"><M to="-0.082 0.102"/><Q c="-0.036 0.082" to="-0.088 0.052"/></InkStroke>
+      <InkStroke profile="ray" width="0.0078" color="#1280ae"><M to="-0.066 0.068"/><Q c="-0.02 0.048" to="-0.072 0.018"/></InkStroke>
+      <InkStroke profile="ray" width="0.0064" color="#ff9271"><M to="-0.082 0.034"/><Q c="-0.036 0.014" to="-0.088 -0.016"/></InkStroke>
+      <InkStroke profile="ray" width="0.0078" color="#632256"><M to="-0.066 0"/><Q c="-0.02 -0.02" to="-0.072 -0.05"/></InkStroke>
+      <InkStroke profile="ray" width="0.022" color="#fff6cd"><M to="-0.694 0.15"/><C c1="-0.372 0.442" c2="-0.146 0.06" to="0.014 0.11"/></InkStroke>
+      <InkStroke profile="ray" width="0.01" color="#abfff9"><M to="-0.47 0.266"/><C c1="-0.278 0.282" c2="-0.2 0.142" to="-0.108 0.138"/></InkStroke>
+      <InkStroke profile="ray" width="0.012" color="#69eee4"><M to="-0.436 -0.106"/><C c1="-0.278 -0.086" c2="-0.132 0.034" to="0.066 0.024"/></InkStroke>
+    </PaintLayer>
+    <Path fill="url(mask)"><M to="-0.81 0.036"/><C c1="-0.698 0.27" c2="-0.398 0.352" to="-0.436 0.12"/><C c1="-0.474 -0.01" c2="-0.374 0.062" to="-0.418 -0.082"/><C c1="-0.568 -0.236" c2="-0.744 -0.072" to="-0.79 -0.034"/><C c1="-0.658 -0.04" c2="-0.778 0.026" to="-0.81 0.036"/><Z/></Path>
+    <Path fill="#97114a"><M to="-0.772 -0.038"/><C c1="-0.514 -0.09" c2="-0.546 0.09" to="-0.42 0.198"/><C c1="-0.538 -0.01" c2="-0.304 -0.01" to="-0.49 -0.112"/><C c1="-0.644 -0.184" c2="-0.69 -0.046" to="-0.772 -0.038"/><Z/></Path>
+    <InkStroke profile="ray" width="0.02" color="#100e33"><M to="-0.496 0.214"/><C c1="-0.408 0.17" c2="-0.528 0.118" to="-0.434 0.008"/><C c1="-0.356 -0.092" c2="-0.574 -0.186" to="-0.658 -0.09"/></InkStroke>
+    <InkStroke profile="ray" width="0.024" color="#ffca56"><M to="-0.74 -0.048"/><C c1="-0.616 -0.09" c2="-0.568 -0.01" to="-0.514 0.058"/></InkStroke>
+    <InkStroke profile="ray" width="0.018" color="#fff6cd"><M to="-0.57 0.174"/><C c1="-0.488 0.254" c2="-0.442 0.204" to="-0.454 0.156"/></InkStroke>
+    <InkStroke profile="ray" width="0.016" color="#100e33"><M to="-0.818 0.034"/><C c1="-0.698 -0.074" c2="-0.69 0.008" to="-0.638 -0.032"/></InkStroke>
+    <InkStroke profile="ray" width="0.01" color="#fff6cd"><M to="-0.802 0.038"/><C c1="-0.778 0.054" c2="-0.748 0.1" to="-0.702 0.108"/></InkStroke>
+    <Circle center="-0.728 0.036" r="0.008" fill="#fff6cd" />
+    <Circle center="-0.54 0.076" r="0.012" fill="#fff6cd" />
+    <Circle center="-0.56 0.022" r="0.004" fill="#fff6cd" />
+    <Circle center="-0.51 0.11" r="0.006" fill="#fff6cd" />
+    <Circle center="-0.492 0.072" r="0.004" fill="#fff6cd" />
+    <Circle center="-0.568 0.188" r="0.01" fill="#fff6cd" />
+    <Circle center="-0.51 0.158" r="0.004" fill="#fff6cd" />
+    <Circle center="-0.694 0.02" r="0.004" fill="#fff6cd" />
+    <Circle center="-0.614 -0.01" r="0.006" fill="#fff6cd" />
+    <Circle center="-0.532 -0.058" r="0.01" fill="#fff6cd" />
+    <Circle center="-0.512 -0.07" r="0.004" fill="#fff6cd" />
+    <Circle center="-0.63 0.092" r="0.078" fill="#100e33" />
+    <Circle center="-0.63 0.092" r="0.068" fill="#ffca56" />
+    <Circle center="-0.636 0.096" r="0.058" fill="#6f254f" />
+    <Circle center="-0.642 0.1" r="0.048" fill="#100e33" />
+    <Circle center="-0.658 0.122" r="0.02" fill="#fff6cd" />
+    <Circle center="-0.614 0.084" r="0.008" fill="#abfff9" />
+    <InkStroke profile="ray" width="0.01" color="#fff6cd"><M to="-0.644 0.034"/><C c1="-0.612 0.028" c2="-0.576 0.058" to="-0.568 0.108"/></InkStroke>
+    <InkStroke profile="ray" width="0.02" color="#100e33"><M to="-0.722 0.082"/><C c1="-0.724 0.16" c2="-0.624 0.218" to="-0.542 0.134"/></InkStroke>
+    <InkStroke profile="ray" width="0.03" color="#ff433d"><M to="-0.586 -0.128"/><C c1="-0.586 -0.386" c2="-0.328 -0.304" to="-0.408 -0.608"/></InkStroke>
+    <InkStroke profile="ray" width="0.008" color="#fff6cd"><M to="-0.582 -0.134"/><C c1="-0.556 -0.372" c2="-0.338 -0.322" to="-0.408 -0.61"/></InkStroke>
+    <InkStroke profile="ray" width="0.02" color="#100e33"><M to="-0.548 -0.134"/><C c1="-0.44 -0.414" c2="-0.31 -0.206" to="-0.258 -0.442"/></InkStroke>
+    <Path fill="url(pelvic)" id="wing" morphTo="wing-pose" stroke="#100e33" strokeWidth=".009"><M to="-0.452 -0.01"/><C c1="-0.338 0.136" c2="-0.222 -0.168" to="-0.018 -0.068"/><C c1="-0.08 -0.278" c2="-0.332 -0.262" to="-0.452 -0.01"/><Z/></Path>
+    <PaintLayer id="wing-ink" mode="follow" target="wing">
+      <InkStroke profile="fold" width="0.046" color="#8b1557"><M to="-0.46 -0.014"/><C c1="-0.328 0.086" c2="-0.232 -0.154" to="-0.024 -0.074"/></InkStroke>
+      <InkStroke profile="ray" width="0.008" color="#ffca56"><M to="-0.46 -0.014"/><C c1="-0.328 0.086" c2="-0.232 -0.154" to="-0.024 -0.074"/></InkStroke>
+      <InkStroke profile="fold" width="0.046" color="#8b1557"><M to="-0.454 -0.016"/><C c1="-0.324 0.018" c2="-0.254 -0.2" to="-0.042 -0.116"/></InkStroke>
+      <InkStroke profile="ray" width="0.008" color="#ffca56"><M to="-0.454 -0.016"/><C c1="-0.324 0.018" c2="-0.254 -0.2" to="-0.042 -0.116"/></InkStroke>
+      <InkStroke profile="fold" width="0.046" color="#8b1557"><M to="-0.436 -0.02"/><C c1="-0.298 -0.082" c2="-0.254 -0.2" to="-0.12 -0.184"/></InkStroke>
+      <InkStroke profile="ray" width="0.008" color="#ffca56"><M to="-0.436 -0.02"/><C c1="-0.298 -0.082" c2="-0.254 -0.2" to="-0.12 -0.184"/></InkStroke>
+    </PaintLayer>
+  </Root>
+</Document>

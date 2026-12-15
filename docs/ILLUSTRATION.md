@@ -201,3 +201,62 @@ During a light sweep the eye reflections now move continuously across the iris. 
 ## M71 · Artistic reference benchmark
 
 Use [the portrait review](./ART-BENCHMARK.md) to compare a candidate with Solar Tide at the scale of the whole image and of individual features. The offline viewer separates measured values from reviewer judgments. A second study holds one hair lock fixed and compares automatic gloss with individual pressure strokes.
+
+## M72 · Brushes, contour editing and moving paint
+
+[Lantern](../examples/illustration/lantern.xml) uses three ink profiles and four animated fin contours. [Bound ink](../examples/illustration/bound-ink.xml) applies the 14 M71 marks to a hair lock in a gust. Both examples keep the brush centerlines in the XML. Render a frame or a complete sequence from the repository root.
+
+```sh
+node --import tsx cli.ts illustration animate examples/illustration/lantern.xml --motion examples/illustration/lantern.json --out lantern --format svg
+node --import tsx cli.ts illustration animate examples/illustration/bound-ink.xml --motion examples/illustration/bound-ink.json --out gust --time 0.5 --width 960
+```
+
+### Define the mark
+
+Place a `Brushes` library under `Document`. Give each `InkBrush` a unique ID. Reference that profile from as many `InkStroke` elements as you need. Each stroke owns its centerline, width and color. The profile selects the base brush. Local pressure, stops, cap, bias, aspect, angle, smoothing, seed and texture settings override profile values.
+
+```xml
+<Document size="800">
+  <Brushes>
+    <InkBrush id="reed" brush="calligraphy" angle="70" aspect=".35"
+      pressure="0 1 .4 0" stops="0 .19 .7 1" bias=".25" cap="flat"/>
+  </Brushes>
+  <Root>
+    <Circle id="disc" center="0 0" r=".7" fill="#182655"/>
+    <PaintLayer id="light" target="disc">
+      <InkStroke id="flick" profile="reed" width=".13" color="#77faff">
+        <M to="-.85 -.3"/><C c1="-.2 .65" c2=".3 -.3" to=".8 .3"/>
+      </InkStroke>
+    </PaintLayer>
+  </Root>
+</Document>
+```
+
+- `stops` gives the position of each pressure value as a fraction of distance along the stroke. Use 2 to 64 values. Start at 0 and end at 1. Values must increase by at least 0.000001. Omit stops for equal spacing.
+- `bias` shifts width toward the left of the drawing direction at +1 and toward the right at −1. The default is 0. The total width stays constant for a smooth nib.
+- `cap` can be `round` (default) or `flat`. A pressure of zero at an endpoint produces a tip.
+
+### Edit the source
+
+```sh
+node --import tsx cli.ts illustration edit examples/illustration/lantern.xml --target veil --edits examples/illustration/lantern-edit.json --out revised
+node --import tsx cli.ts illustration animate revised/source.xml --motion examples/illustration/lantern.json --out revised-loop --format svg
+```
+
+The edit command writes `source.xml`, `source.json`, `controls.json`, `out.svg` and `out.png`. Use an authored path or stroke ID. Generated outlines are render output. The library functions `editPath` and `editContour` return edited copies.
+
+Edits run in order. Index 0 is the initial `M`. Each later index refers to a command in the updated contour. Coordinates use local drawing units.
+
+- `{"op":"split","index":1,"t":0.4}` divides a line, quadratic or cubic at curve parameter 0.4. Each split adds one command. A path with `morphTo` also splits its matching pose. Give each path a separate end pose before splitting.
+- `{"op":"move","index":1,"to":[0.76,0.5]}` moves the anchor and adjacent handles.
+- `{"op":"handle","index":1,"handle":"c2","to":[0.46,0.76],"link":"aligned"}` adjusts a handle. Use `c` on a quadratic and `c1` or `c2` on a cubic. The default `free` moves one handle. Between adjacent cubic segments, `aligned` preserves the opposite handle length and `mirror` matches both lengths.
+
+### Keep marks attached
+
+1. Draw a closed silhouette in `Root`. For a custom morph, put the other pose in a `ClipPath` definition as a single untransformed `Path`. Set `morphTo` on the original path to the definition ID. Match command types, order, starting point and winding in both poses.
+2. Give the paint layer an ID and set `target` to the silhouette ID. Place the layer where you want it in the stacking order. For generated hair, target the base path, such as `lock-lock-0-base`.
+3. Use `mode="clip"` (default) for a fixed drawing seen through the silhouette. Use `mode="follow"` to deform ink strokes and paths with the silhouette. Groups can contain those marks. Keep paint layers separate.
+4. Animate `phase` from 0 to 1 for custom contours. Animate `tick` for simulated hair. Draw the marks at phase or tick 0. Each seek rebuilds from that pose.
+5. Check the strongest bend and the two frames around it. Inspect the clip IDs and boundary sample counts in the frame JSON.
+
+Follow uses mean value coordinates on a single closed contour. A line adds one boundary sample and a curve adds 16. The limit is 512 samples including the start. A drawing can evaluate up to 12 million point-to-sample pairs per frame. Keep the contour simple. Folds that cross the boundary or change the number of parts need separate layers. Gradient coordinates and lighting are independent of the mark geometry.

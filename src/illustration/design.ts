@@ -1,3 +1,5 @@
+import { paintLayers } from './paint-layer'
+import { interpolateContour } from './contour'
 import { castShadow, castShadows } from './cast'
 import { portrait, drawPortrait } from './portrait'
 import { accessory, drawAccessory } from './accessory'
@@ -106,6 +108,14 @@ function construct(id: string, r: Design, joints?: Record<string, Landmark>): Dr
   return feature(id, r)
 }
 export function buildDesign(doc: Document) {
+  return expandDesign(doc, false)
+}
+function expandDesign(
+  doc: Document,
+  restPose: boolean,
+): { doc: Document; controls: Record<string, unknown> } {
+  let layers = false,
+    follow = false
   const controls: Record<string, unknown> = Object.create(null)
   const defs: Def[] = []
   const ids = new Set<string>()
@@ -143,12 +153,34 @@ export function buildDesign(doc: Document) {
   }
   function visit(s: Shape, joints?: Record<string, Landmark>): Shape {
     reserve(s.id)
+    if (s.kind === 'path' && (s.morphTo != null || s.phase != null)) {
+      const { morphTo, phase = 0, ...shape } = s
+      const end = doc.defs?.find((d) => d.id === morphTo)
+      if (
+        s.brush ||
+        end?.kind !== 'clipPath' ||
+        end.shape.kind !== 'path' ||
+        end.shape.transform ||
+        end.shape.brush
+      )
+        throw Error('Set morphTo to a ClipPath containing one untransformed Path')
+      active = true
+      const t = restPose ? 0 : phase
+      if (s.id) controls[s.id] = { phase: t, morphTo }
+      return { ...shape, commands: interpolateContour(s.commands, end.shape.commands, t) }
+    }
+    if (s.kind === 'group' && s.paintLayer) {
+      if (s.design || s.scenery) throw Error('A PaintLayer cannot also be a design')
+      active = layers = true
+      follow ||= s.paintLayer.mode === 'follow'
+    }
     if (s.kind === 'group' && s.design) {
       active = true
       if (!s.id || !/^[a-zA-Z][\w-]{0,54}$/.test(s.id) || s.children.length || s.scenery)
         throw Error('Give each design an identifier and no child shapes')
       const { design, ...rest } = s
       const parsed = designSchema.parse(design)
+      if (restPose && 'tick' in parsed) parsed.tick = 0
       recipes.set(s.id, parsed)
       if (parsed.type === 'CastShadow') {
         if (s.transform || s.clip || s.mask || s.paint?.opacity != null)
@@ -178,5 +210,10 @@ export function buildDesign(doc: Document) {
   const root = { ...doc.root, children: childrenOf(doc.root.children) }
   if (shadows) castShadows(root.children, recipes, controls, reserve)
   if (active && duplicate) throw Error('Duplicate illustration ID ' + duplicate)
-  return { doc: active ? { ...doc, root, defs: [...(doc.defs ?? []), ...defs] } : doc, controls }
+  const expanded = active ? { ...doc, root, defs: [...(doc.defs ?? []), ...defs] } : doc
+  if (layers && !restPose) {
+    const reference = follow ? expandDesign(doc, true).doc : undefined
+    return { doc: paintLayers(expanded, reference, controls), controls }
+  }
+  return { doc: expanded, controls }
 }
