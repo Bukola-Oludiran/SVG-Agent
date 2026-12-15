@@ -148,8 +148,34 @@ export function svgChainSpace(
     )
       throw Error('Use an independent prop with data-motion-units="document"')
   }
+  return composeSpace(arm.slice(0, -1), motion, active, asset)
+}
+
+// Resolve a reference on an independently animated SVG target, including its
+// own transform. Share the same pivot and unit rules as the IK parent chain.
+export function svgTargetSpace(
+  asset: SvgAsset,
+  motion: CompiledMotion,
+  id: string,
+) {
+  const active = new Set(
+    motion.tracks
+      .filter((t) => !['opacity', 'visible'].includes(t.property))
+      .map((t) => t.target),
+  )
+  for (const preset of motion.spec.presets)
+    if (preset.verb === 'blink') active.add(preset.target)
+  return composeSpace(svgAncestry(asset.source)(id), motion, active, asset)
+}
+
+function composeSpace(
+  path: Layer[],
+  motion: CompiledMotion,
+  active: Set<string>,
+  asset: SvgAsset,
+) {
   let rest = IDENT
-  const layers = arm.slice(0, -1).map((layer) => {
+  const layers = path.map((layer) => {
     const parent = rest,
       local = restTransform(layer.transform)
     rest = checked(mul(parent, local))

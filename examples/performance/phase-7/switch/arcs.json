@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "segments": [
+    {
+      "start": 459,
+      "end": 467,
+      "follow": "tip",
+      "shape": {
+        "kind": "curve",
+        "handles": [
+          [867, 820],
+          [985, 604]
+        ]
+      },
+      "startSpeed": 1.56,
+      "endSpeed": 1.01,
+      "turn": 13,
+      "curl": -4
+    },
+    {
+      "start": 469,
+      "end": 472,
+      "follow": "tip",
+      "shape": {
+        "kind": "curve",
+        "handles": [
+          [962, 826],
+          [991, 809]
+        ]
+      },
+      "startSpeed": 1.25,
+      "endSpeed": 1.4,
+      "turn": -2,
+      "curl": -2
+    },
+    {
+      "start": 474,
+      "end": 478,
+      "follow": "tip",
+      "shape": {
+        "kind": "curve",
+        "handles": [
+          [1008, 795],
+          [1012, 820]
+        ]
+      },
+      "startSpeed": 1.35,
+      "endSpeed": 1.6,
+      "turn": -4,
+      "curl": -3
+    },
+    {
+      "start": 482,
+      "end": 485,
+      "follow": "tip",
+      "shape": {
+        "kind": "curve",
+        "handles": [
+          [996, 879],
+          [970, 842]
+        ]
+      },
+      "startSpeed": 1.5,
+      "endSpeed": 0.45,
+      "turn": -1,
+      "curl": -3
+    }
+  ]
+}

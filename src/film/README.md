@@ -69,3 +69,7 @@ See [Review and repair an SVG shot](../../docs/REVIEW.md) for explicit constrain
 ## Acting beats
 
 [Direct acting beats and review deliberate holds](../../docs/M86-ACTING-BEATS.md) with a separate beat sheet. Compare stepped poses and directed timing, then verify named releases against the original film clock.
+
+## Reach and impact
+
+[Edit a reach and verify contact](../../docs/M87-REACH-PATHS.md) against a moving button. Compare the two paths and inspect the wrist, shoulder and fingertip.

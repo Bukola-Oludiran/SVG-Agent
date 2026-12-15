@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Reach and impact · SVG-Agent</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      max-width: 1560px;
+      padding: 18px 3.5vw 38px;
+      background: #10181e;
+      color: #f4f2e5;
+      font: 15px/1.4 system-ui;
+      color-scheme: dark;
+    }
+    h1 {
+      font: 36px Georgia;
+      margin: 3px 0;
+    }
+    header,
+    .row,
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    header {
+      justify-content: space-between;
+      border-bottom: 1px solid #33414b;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+    small,
+    output,
+    .mono {
+      font:
+        12px/1.5 ui-monospace,
+        monospace;
+      color: #b3c5ca;
+    }
+    small {
+      color: #76dfc2;
+      letter-spacing: 0.12em;
+    }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 315px;
+      gap: 24px;
+    }
+    #stage {
+      position: relative;
+      aspect-ratio: 16/9;
+      background: #273555;
+      border-radius: 9px;
+      overflow: hidden;
+    }
+    #scene,
+    #overlay {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      inset: 0;
+    }
+    #overlay {
+      touch-action: none;
+    }
+    rect[data-handle] {
+      cursor: grab;
+    }
+    #work {
+      min-width: 0;
+    }
+    .row {
+      margin: 10px 0;
+    }
+    button,
+    select {
+      border-radius: 6px;
+      padding: 8px 11px;
+      color: inherit;
+      background: #21303a;
+      border: 1px solid #40515c;
+      cursor: pointer;
+      font: 14px system-ui;
+      max-width: 100%;
+    }
+    button:disabled {
+      opacity: 0.48;
+      cursor: default;
+    }
+    button:hover:not(:disabled) {
+      border-color: #9eeacb;
+    }
+    .active,
+    #play {
+      background: #7ce4c3;
+      color: #132127;
+      border-color: transparent;
+    }
+    input[type='range'] {
+      flex: 1;
+      min-width: 58px;
+      accent-color: #82dbc1;
+    }
+    label {
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      justify-content: space-between;
+    }
+    input[type='checkbox'] {
+      accent-color: #78e5c0;
+    }
+    aside {
+      padding: 18px;
+      background: #18232b;
+      border: 1px solid #334650;
+      border-radius: 10px;
+    }
+    aside label {
+      margin: 14px 0;
+    }
+    aside select {
+      max-width: 65%;
+    }
+    aside input {
+      max-width: 130px;
+    }
+    aside output {
+      min-width: 37px;
+      text-align: right;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid #364750;
+      margin: 17px 0;
+    }
+    p {
+      color: #becdd3;
+      margin: 8px 0 12px;
+    }
+    #metrics {
+      color: #9fedd8;
+    }
+    #message {
+      color: #ffb394;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    #chart {
+      width: 100%;
+      background: #1a242e;
+      border-radius: 6px;
+      cursor: pointer;
+      display: block;
+    }
+    .key {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 9px;
+      background: #75efd1;
+    }
+    .prior {
+      background: #ffaf80;
+    }
+    .impact {
+      background: #fbd471;
+    }
+    .legend {
+      margin: 8px 0;
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .legend span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #c9d5d8;
+      font: 13px system-ui;
+    }
+    footer {
+      padding: 16px 0;
+      margin-top: 16px;
+      border-top: 1px solid #33414b;
+    }
+    #load {
+      width: 165px;
+    }
+    .verify {
+      position: fixed;
+      inset: 0 auto auto 0;
+      z-index: 10;
+      background: #18232b;
+    }
+    @media (max-width: 900px) {
+      main {
+        display: block;
+      }
+      aside {
+        margin-top: 16px;
+      }
+      h1 {
+        font-size: 29px;
+      }
+      body {
+        padding: 15px;
+      }
+      aside input {
+        max-width: 48%;
+      }
+    }
+  </style>
+  <header>
+    <div>
+      <small>SVG-AGENT　 /　 MOTION STUDY 87</small>
+      <h1>Reach and impact</h1>
+    </div>
+    <div class="row">
+      <label><input type="checkbox" id="guides" checked /> Show paths</label
+      ><select id="display" aria-label="View">
+        <option value="edit">Edited take</option>
+        <option value="control">Original solve</option></select
+      ><select id="rate" aria-label="Playback speed">
+        <option value="1">1× speed</option>
+        <option value=".5">½ speed</option>
+        <option value=".25" selected>¼ speed</option>
+      </select>
+    </div>
+  </header>
+  <main>
+    <section id="work">
+      <div id="stage">
+        <div id="scene"></div>
+        <svg id="overlay" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <div class="row">
+        <button id="play">Play</button><button id="prev">−1</button
+        ><input aria-label="Project frame" type="range" id="frame" /><button
+          id="next"
+        >
+          +1</button
+        ><output id="time"></output>
+      </div>
+      <div class="legend">
+        <span><i class="key prior"></i>Original solve</span
+        ><span><i class="key"></i>Edited path</span
+        ><span><i class="key impact"></i>Contact</span>
+      </div>
+      <svg
+        id="chart"
+        viewBox="0 0 900 135"
+        role="img"
+        aria-label="Speed and button travel with locked contacts"
+      ></svg>
+      <p id="metrics" class="mono"></p>
+      <p class="mono" id="proof"></p>
+      <p id="message" role="alert"></p>
+    </section>
+    <aside>
+      <small>PATH CONTROLS</small>
+      <label>Segment<select id="segment"></select></label>
+      <label
+        >Follow<select id="follow">
+          <option value="tip">Fingertip</option>
+          <option value="wrist">Wrist</option>
+        </select></label
+      >
+      <label
+        >Shape<select id="shape">
+          <option value="reference">Original</option>
+          <option value="curve">Bézier curve</option>
+          <option value="line">Straight</option>
+          <option value="drawn">Draw by hand</option>
+        </select></label
+      >
+      <div id="sliders"></div>
+      <hr />
+      <small>ARM AND HAND</small>
+      <div id="angles"></div>
+      <div class="row">
+        <button id="pole">Place elbow guide</button
+        ><button id="clear">Clear guide</button>
+      </div>
+      <p class="mono" id="hint"></p>
+      <hr />
+      <div class="row">
+        <button id="restore">Restore segment</button
+        ><button id="undo">Undo</button><button id="redo">Redo</button>
+      </div>
+    </aside>
+  </main>
+  <footer>
+    <button id="check">Verify in player</button
+    ><button id="save">Save edits</button
+    ><button id="export">Export film</button
+    ><label>Reopen<input id="load" type="file" accept=".json" /></label>
+  </footer>
+  <div class="mono">
+    The dots are one frame apart. Drag a square to change the curve. Contact
+    frames and segment endpoints stay locked. The elbow guide steers the wrist
+    around the anchored shoulder.
+  </div>
+  <script id="data" type="application/json">
+    __DATA__
+  </script>
+  <script>
+    __SCRIPT__
+  </script>
+</html>

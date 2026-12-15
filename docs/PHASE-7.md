@@ -1,7 +1,7 @@
 # SVG-Agent Phase 7
 
 **Character performance and direction · M84–M95 including M85.1, M89.1 and M91.1**
-Third edition after M85 · 15 December 2026 · branch `motion-studio` · baseline `1ba838d`
+Fourth edition after M87 · 15 December 2026 · branch `motion-studio` · M86 baseline `0fc0faf`
 
 ## The goal
 
@@ -13,7 +13,11 @@ In *Waterfront Property*, Junior's eyes have to reach the hawker before his hand
 
 **M85 complete.** The [motion inspector](M85-MOTION-PATHS.md) finds the 68.07 px gap at project frame 478. The repaired reach follows the switch. The measurement covers rigid SVG landmarks. Inspect the elbow and the acting separately.
 
-**Next is M85.1.** Freeze the four current skills and establish how to evaluate changes before teaching new controls. Run the first targeted optimization after M89. Rehearse all four together at M94. Reserve the M95 story and cast for production.
+**M85.1 and M86.** The [skill evaluation](M85-1-SKILLOPT.md) has a development baseline. Independent ratings remain open. The [acting studies](M86-ACTING-BEATS.md) check deliberate holds and releases. Keep the first targeted skill trial after M89 and the full rehearsal at M94.
+
+**M87.** The [reach editor](M87-REACH-PATHS.md) preserves all three switch presses while the path changes. Vee's wrist still looked disconnected with matching pivots. The example now checks the overlap of the painted parts too.
+
+**Next is [Phase 7A](PHASE-7A.md).** Check facial coverage and joint continuity before adding weight and grip. Keep Vee's nose in position. Test the fill behind it, the jaw and collar, and both ends of the sleeve.
 
 **Scope.** Keep the economy of the cutout shorts. Extend control over articulated acting, drawn transitions and high-energy effects. A still character can give the best performance in a shot. Preserve the director's choice to hold, snap, smear or move smoothly.
 
@@ -45,7 +49,8 @@ These are planning priorities. Revisit them after M89 and M91.1 using measured e
 | M85.1 · SkillOpt evaluation | M85 | Four frozen skills, fresh task responses, blind review and a tested rollback |
 | M86 · Acting beats and deliberate holds | M84–85 | A planned pause passes and a missed release fails |
 | M87 · Reach, arcs and impact spacing | M85–86 | Three readable presses with a planted shoulder |
-| M88 · Weight, balance and grip | M87 | The same parcel reads as light or heavy |
+| [Phase 7A · Character drawing and joint continuity](PHASE-7A.md) | M87 | Detect and repair eye, neck and sleeve defects across poses |
+| M88 · Weight, balance and grip | M87 and 7A | The same parcel reads as light or heavy |
 | M89 · Follow-through and overlap | M85–86 | Eight arms can move as one and then separate |
 | M89.1 · Motion skill trial | M85.1, M86–89 | A matched comparison for rigging and animation, including rejected edits |
 | M90 · Facial performance and dialogue | M86, M88 | A new voice take preserves the reaction |
@@ -199,7 +204,7 @@ The full run kept all three switch lows. Peak point separation across 11 declare
 
 **Question.** Can we change the path into contact without changing the press?
 
-**Revised priority.** Use the M84 wrist solve as the control. Expose the shoulder, elbow guide, wrist offset, finger curl and impact handles. Show the movement of the surface between the lows. A contact should start when the button begins to travel. Route a visible elbow gap to M91.1 even when both landmarks agree.
+**Revised priority.** Use the M84 wrist solve as the control. Expose the shoulder, elbow guide, wrist offset, finger curl and impact handles. Show the movement of the surface between the lows. A contact should start when the button begins to travel. Inspect visible joint gaps in Phase 7A even when both landmarks agree. Reserve general deformation for M91.1.
 
 **Build on** `src/characters/interval.ts`, `expressive.ts`, `src/motion/ik.ts`, `rig.ts` and M85. Use the current solve and bake path first.
 
