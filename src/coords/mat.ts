@@ -88,5 +88,9 @@ export function fmt(n: number, places = 3): number {
 }
 
 export function toSvgMatrix(m: Mat): string {
-  return `matrix(${m.map((n) => Number(n.toPrecision(13))).join(' ')})`
+  // Keep the canonical bytes of ordinary artwork. At small scales four
+  // decimals can lose more than 0.05% of a column or collapse it entirely.
+  const small = Math.min(Math.hypot(m[0], m[1]), Math.hypot(m[2], m[3])) < 0.1
+  const values = m.map(n => small ? Number(n.toPrecision(13)) : fmt(n, 4))
+  return `matrix(${values.join(' ')})`
 }

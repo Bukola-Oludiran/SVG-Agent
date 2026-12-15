@@ -12,7 +12,7 @@ Open `review/index.html` for color, outline, flat color, grayscale and lighting 
 
 `review.json` lists advisory findings in viewBox coordinates. Review checks the static project SVG subset. Broken references and unsafe SVG fail validation. It looks for empty clips, crossings within individual flattened contours, gaps under one output pixel at open ends, and strokes under half a pixel. Clipping, occlusion and intended overlaps can make a finding harmless. Relative paths and unsupported commands get an unchecked-path note. A truncated report means the comparison or finding budget was reached. No semantic anatomy or lighting judgments are inferred.
 
-Transform scales now retain significant digits through MoonXML and SVG. A 1200-unit square can use `scale="0.0016666666666666668 -0.0016666666666666668"` directly without a second correction group.
+Small transform scales below 0.1 retain significant digits through MoonXML and SVG. Larger scales use the existing four-decimal SVG format for compatibility. A 1200-unit square can use `scale="0.0016666666666666668 -0.0016666666666666668"` directly without a second correction group.
 
 ## M58 · Draw a pressure stroke
 
@@ -28,3 +28,35 @@ Use the centerline for the gesture. Set width in local drawing units. See [the e
 Choose `anime-ink` for tapered ends, `liner` for uniform pressure, `calligraphy` for a directional nib or `dry-ink` for edge grain. A stroke takes one open M/L/Q/C centerline with 2–128 commands. Pressure uses 2–64 values from zero to one at equal distances along the curve. Smoothing blends linear and eased pressure interpolation. Set `angle` in degrees and `aspect` from .05 to 1 for the nib. Texture ranges from 0 to 1. Use an unsigned 32-bit seed for reproducible grain.
 
 MoonXML and JSON keep the recipe. The compiler samples the curve, builds two edges, joins the caps and unions overlaps. SVG export keeps the shape ID on a filled path. Edit the source recipe to change pressure later.
+
+## M59 · Place editable details
+
+[The detailed eye](../examples/illustration/details.xml) uses all nine presets. Compare it with [the ink study](../examples/illustration/ink.xml). With the drawing skill installed, use the current checkout to render either example.
+
+```sh
+SVG_AGENT_DIR="$PWD" ~/.codex/skills/svg-agent-draw/draw.sh examples/illustration/details.xml drawing 1200
+node --import tsx cli.ts illustration review drawing/out.svg --out proofs
+```
+
+For a seam, draw a single centerline. Marks sit at equal distances along the line. The angle follows the tangent. Add an angle in degrees to rotate each mark relative to the tangent.
+
+```xml
+<DetailBrush id="seam" preset="stitching" size=".05" count="16" color="#903457" variation=".12">
+  <M to="-.7 0"/><Q c="0 -.4" to=".7 .1"/>
+</DetailBrush>
+```
+
+For a patch, add a named ClipPath to Defs. Use a simple circle, ellipse, rectangle, polygon or single closed path. The generator samples the interior and clips the final marks at the boundary. A region and a centerline are mutually exclusive.
+
+```xml
+<Defs><ClipPath id="cheek"><Ellipse center=".4 -.2" rx=".2" ry=".1"/></ClipPath></Defs>
+<Root>
+  <DetailBrush id="spots" preset="freckles" size=".013" region="cheek" count="24" density=".75"
+               seed="42" variation=".65" color="#b65340"/>
+</Root>
+```
+
+- Choose `blush-hatching`, `freckles`, `eyelashes`, `stitching`, `hair-strands`, `metal-glints`, `glitter`, `embroidery` or `beads`.
+- Set a unique brush ID and positive size in local units. Use 1–256 marks per brush and at most 4,096 per drawing. Count defaults to 24. Density multiplies count, rounded to the nearest integer with a minimum of one.
+- Set variation from 0 to 1 to control scale and rotation. The unsigned 32-bit seed defaults to a hash of the ID. Keep the region shape and seed fixed to repeat the scatter. For animation, move the completed group so the distribution stays fixed.
+- Each mark has an explicit fill and stable ID such as `spots-mark-1`. Edit the compiled SVG with the project tools for individual adjustments. Recompiling the recipe regenerates those marks.

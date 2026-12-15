@@ -512,8 +512,8 @@ function emitShape(w: Writer, s: Shape): void {
   const tag = SHAPE_TAG[s.kind]
   const base = baseAttrs(s)
   if (s.kind === 'path' && s.brush) {
-    const { type: _type, ...params } = s.brush
-    const name = 'InkStroke'
+    const { type, ...params } = s.brush
+    const name = type === 'ink' ? 'InkStroke' : 'DetailBrush'
     w.open(name, { ...base, ...Object.fromEntries(Object.entries(params).filter(([,v])=>v!=null)
       .map(([k,v])=>[k,Array.isArray(v)?v.join(' '):String(v)])) })
     for (const cmd of s.commands) emitPathCmd(w, cmd)
@@ -1082,7 +1082,7 @@ function parseShape(node: PoNode): Shape {
       throw new XmlError(`<${tag}> ${error instanceof Error ? error.message : String(error)}`)
     }
   }
-  if (tag === 'InkStroke') {
+  if (tag === 'InkStroke' || tag === 'DetailBrush') {
     const at = attrsOf(node)
     const base = applyBase(at)
     const commands = shapeChildren(node).map(item => {
@@ -1094,9 +1094,12 @@ function parseShape(node: PoNode): Shape {
       }
       return parsePathCmd(item)
     })
-    const params = Object.fromEntries(['smoothing','texture','angle','aspect','seed']
+    const detail = tag === 'DetailBrush'
+    const keys = detail ? ['angle','variation','density','count','seed'] : ['smoothing','texture','angle','aspect','seed']
+    const params = Object.fromEntries(keys
       .filter(k=>at[k]!=null).map(k=>[k,Number(at[k])]))
-    const brush = { type:'ink', brush:at.brush ?? 'anime-ink',width:Number(at.width), ...params,
+    const brush = detail ? { type:'detail', preset:at.preset, size:Number(at.size), ...params,
+      ...(at.region ? {region:at.region} : {}) } : { type:'ink', brush:at.brush ?? 'anime-ink',width:Number(at.width), ...params,
       ...(at.pressure!=null ? { pressure:at.pressure.trim().split(/[\s,]+/).map(Number) } : {}) }
     return { kind:'path', ...base, commands, brush: brush as import('../illustration/brush').BrushRecipe,
       paint:{ ...base.paint,fill:parseColor(at.color ?? at.fill ?? '#171638') },animate:parseAnimations(node) }

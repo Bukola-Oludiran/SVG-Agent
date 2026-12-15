@@ -1,0 +1,66 @@
+<Document size="1000" background="#ffeddb">
+  <Defs>
+    <LinearGradient id="amber" from="0 0" to="0 1">
+      <Stop offset="0" color="#ffed86"/><Stop offset=".35" color="#ff7528"/>
+      <Stop offset=".74" color="#a12a54"/><Stop offset="1" color="#1e1649"/>
+    </LinearGradient>
+    <ClipPath id="eye-opening"><Path><M to="-.72 .1"/><C c1="-.39 .49" c2=".39 .46" to=".73 .02"/><Q c=".24 -.53" to="-.47 -.16"/><Z/></Path></ClipPath>
+    <ClipPath id="cheek"><Ellipse center="-.38 -.41" rx=".34" ry=".109"/></ClipPath>
+    <ClipPath id="iris"><Circle center=".02 .09" r=".343"/></ClipPath>
+    <RadialGradient id="rose" center=".5 .5" r=".5"><Stop offset="0" color="#ff6471" opacity=".7"/><Stop offset="1" color="#ff6471" opacity="0"/></RadialGradient>
+  </Defs>
+  <Root>
+    <Ellipse center="-.37 -.4" rx=".49" ry=".24" fill="url(rose)"/>
+    <DetailBrush id="freckles" preset="freckles" region="cheek" color="#c34143" size=".014" count="14" seed="321" variation=".74" opacity=".6"/>
+    <DetailBrush id="blush" preset="blush-hatching" color="#da4d56" size=".084" count="11" seed="2" angle="-21" variation=".47">
+      <M to="-.665 -.356"/><Q c="-.37 -.49" to="-.137 -.376"/>
+    </DetailBrush>
+    <Group id="shadow-brow">
+      <InkStroke width=".17" color="#ffb18a"><M to="-.86 .11"/><Q c="-.29 .69" to=".59 .22"/></InkStroke>
+    </Group>
+    <Group clip="eye-opening" id="eye">
+      <Rect center="0 0" width="2" height="2" fill="#fffefa"/>
+      <Path fill="#d2cff3"><M to="-.9 .7"/><L to=".9 .7"/><L to=".8 -.15"/><Q c="0 .44" to="-.9 -.2"/><Z/></Path>
+      <Circle center=".02 .09" r=".36" fill="url(amber)" stroke="#22183d" strokeWidth=".025"/>
+      <DetailBrush id="spark-dust" preset="glitter" region="iris" size=".032" color="#ffffbd" count="40" variation=".88" seed="32"/>
+      <DetailBrush id="iris-rays" clip="iris" preset="metal-glints" color="#ffea72" size=".133" count="17" angle="90" variation=".55">
+        <M to="-.255 .015"/><C c1="-.19 -.27" c2=".22 -.29" to=".3 .018"/>
+      </DetailBrush>
+      <Ellipse center=".02 .13" rx=".17" ry=".24" fill="#241636"/>
+      <InkStroke width=".027" color="#fffabb"><M to="-.18 -.157"/><Q c=".035 -.289" to=".237 -.116"/></InkStroke>
+      <Group id="shine-iris">
+        <Ellipse center="-.146 .137" rx=".106" ry=".072" fill="#ffffff"/>
+        <Circle center="-.24 .04" r=".028" fill="#98ffff"/>
+        <Circle center=".19 -.047" r=".032" fill="#ffffff"/>
+        <Circle center=".258 .002" r=".012" fill="#ffffff"/>
+      </Group>
+    </Group>
+    <DetailBrush id="lashes" preset="eyelashes" size=".108" count="6" color="#171638" variation=".39" seed="29">
+      <M to="-.68 .108"/><Q c="-.56 .248" to="-.38 .29"/>
+    </DetailBrush>
+    <InkStroke id="lid" width=".104" pressure="0 1 .78 .55 0"><M to="-.79 .002"/><C c1="-.45 .49" c2=".39 .49" to=".76 -.01"/></InkStroke>
+    <InkStroke width=".09" pressure="0 1 0"><M to="-.93 .21"/><Q c="-.75 .015" to="-.47 .28"/></InkStroke>
+    <InkStroke width=".053"><M to="-.8 .32"/><Q c="-.66 .11" to="-.43 .3"/></InkStroke>
+    <InkStroke width=".024" color="#923954"><M to="-.5 -.14"/><Q c=".24 -.53" to=".729 .02"/></InkStroke>
+    <InkStroke width=".018" color="#923954"><M to="-.61 .316"/><Q c=".07 .76" to=".616 .218"/></InkStroke>
+    <InkStroke id="brow" brush="calligraphy" angle="62" width=".085" color="#402459"><M to="-.74 .53"/><Q c="-.21 .97" to=".57 .56"/></InkStroke>
+    <InkStroke brush="dry-ink" width=".014" seed="29" color="#82334a"><M to="-.66 .54"/><Q c="-.12 .9" to=".46 .62"/></InkStroke>
+    <DetailBrush id="brow-tips" preset="hair-strands" count="8" angle="24" size=".135" color="#402459">
+      <M to="-.665 .59"/><Q c="-.48 .72" to="-.207 .722"/>
+    </DetailBrush>
+    <InkStroke width=".038" color="#fffdfb"><M to="-.49 -.309"/><L to="-.34 -.343"/></InkStroke>
+    <DetailBrush id="glints-skin" preset="glitter" count="3" size=".078" color="#fffdfb" variation=".94">
+      <M to=".45 -.298"/><L to=".764 -.105"/>
+    </DetailBrush>
+    <Path fill="#202150"><M to="-1 -.48"/><Q c="-.3 -1.03" to="1 -.56"/><L to="1 -1"/><L to="-1 -1"/><Z/></Path>
+    <DetailBrush id="seam" preset="stitching" color="#69c9fc" count="37" variation=".08" size=".034">
+      <M to="-1 -.529"/><Q c="-.3 -1.078" to="1 -.609"/>
+    </DetailBrush>
+    <DetailBrush id="trim" preset="embroidery" color="#ffb945" size=".108" count="17" variation="0">
+      <M to="-1 -.6"/><Q c="-.3 -1.15" to="1 -.68"/>
+    </DetailBrush>
+    <DetailBrush id="pearls" preset="beads" color="#ffeb9a" size=".018" count="45" variation=".29">
+      <M to="-1 -.655"/><Q c="-.3 -1.205" to="1 -.735"/>
+    </DetailBrush>
+  </Root>
+</Document>

@@ -1,3 +1,4 @@
+import { detailRecipe, details } from './details'
 import { z } from 'zod'
 import type { Document, PathCmd, Shape } from '../ir/types'
 import { mulberry32 } from '../compile/prng'
@@ -18,7 +19,7 @@ export const inkRecipe = z
     seed: z.number().int().min(0).max(4294967295).optional(),
   })
   .strict()
-export const brushRecipe = inkRecipe
+export const brushRecipe = z.discriminatedUnion('type', [inkRecipe, detailRecipe])
 export type BrushRecipe = z.infer<typeof brushRecipe>
 const presets = {
   'anime-ink': { pressure: [0, 0.8, 1, 0.62, 0], aspect: 1, texture: 0 },
@@ -97,8 +98,29 @@ export function inkOutline(commands: PathCmd[], input: z.infer<typeof inkRecipe>
 
 // Lower before boolean construction, preserving the original centerline for editing.
 export function expandBrushes(doc: Document): Document {
+  const names = new Set<string>()
+  const generated = new Set<string>()
+  let remaining = 4096
   function visit(shape: Shape): Shape {
+    if (shape.id) names.add(shape.id)
     if (shape.kind === 'path' && shape.brush) {
+      if (shape.brush.type === 'detail') {
+        const r = detailRecipe.parse(shape.brush)
+        const region = doc.defs?.find((d) => d.kind === 'clipPath' && d.id === r.region)
+        const group = details(
+          shape,
+          r,
+          shape.commands.length ? spine(shape.commands, r.size) : undefined,
+          region?.kind === 'clipPath' ? region.shape : undefined,
+        )
+        remaining -= group.children.length
+        if (remaining < 0) throw Error('Exceeded 4096 detail marks per drawing')
+        for (const mark of group.children) {
+          if (generated.has(mark.id!)) throw Error('Duplicate detail mark ' + mark.id)
+          generated.add(mark.id!)
+        }
+        return group
+      }
       const { brush, ...rest } = shape
       return {
         ...rest,
@@ -111,9 +133,12 @@ export function expandBrushes(doc: Document): Document {
     if ('child' in shape) return { ...shape, child: visit(shape.child) }
     return shape
   }
-  return {
+  const result = {
     ...doc,
     root: { ...doc.root, children: doc.root.children.map(visit) },
     ...(doc.defs ? { defs: doc.defs.map((d) => ('shape' in d ? { ...d, shape: visit(d.shape) } : d)) } : {}),
   }
+  for (const id of generated)
+    if (names.has(id) || doc.defs?.some((d) => d.id === id)) throw Error('Duplicate detail mark ' + id)
+  return result
 }

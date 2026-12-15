@@ -143,7 +143,10 @@ export function reviewSvg(svg: string, width = 960) {
           return
         }
         const hit = segIntersect(pts[i - 1]!, pts[i]!, pts[j - 1]!, pts[j]!)
-        if (hit && hit.tA > 0 && hit.tA < 1 && hit.tB > 0 && hit.tB < 1) {
+        // Shared endpoints of two petals can land just inside [0,1] after
+        // rotation. Only interior crossings count, not a deliberate join.
+        const eps = 1e-9
+        if (hit && hit.tA > eps && hit.tA < 1 - eps && hit.tB > eps && hit.tB < 1 - eps) {
           flag('self-crossing', id, hit.point)
           return
         }
