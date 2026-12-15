@@ -175,6 +175,7 @@ export function drawPortrait(id: string, r: z.infer<typeof portrait>): Drawing {
         curvature: 0.76,
         tilt: 0.21,
         lightSide: color,
+        glintOffset: Math.max(-1, Math.min(1, -r.key[0] * mirror * 2.5)),
         gaze: [r.gaze[0] * mirror, r.gaze[1]],
         poses: r.poses,
       }),

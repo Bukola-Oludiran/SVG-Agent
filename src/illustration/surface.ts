@@ -152,8 +152,14 @@ function contour(grid: Vertex[][], threshold: number, side: number): PathCmd[] {
   return commands
 }
 
-export function drawSurface(id: string, r: Surface, f = frame(r), detail: Shape[] = []): Drawing {
-  const { point, light } = surfaceMap(r, f)
+export function drawSurface(
+  id: string,
+  r: Surface,
+  f = frame(r),
+  detail: Shape[] = [],
+  mapping = surfaceMap(r, f),
+): Drawing {
+  const { point, light } = mapping
   const rows = 60,
     cols = 32
   const grid = Array.from({ length: rows + 1 }, (_, i) =>

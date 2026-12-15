@@ -37,6 +37,7 @@ export const eye = z
     tilt: signed.default(0),
     lashes: finite.int().min(0).max(14).default(4),
     rays: finite.int().min(0).max(48).default(19),
+    glintOffset: signed.optional(),
     lightSide: z.enum(['left', 'right']).default('left'),
     reflection: z.enum(['studio', 'soft', 'none']).default('studio'),
     poses: z.union([z.literal(1), finite.int().min(3).max(24)]).default(1),
@@ -249,7 +250,7 @@ export function feature(id: string, r: Feature): Drawing {
           ? path(t + '-core', [M(x - P, y), L(x, y + P * 1.35), L(x + P, y), L(x, y - P * 1.35), Z], k)
           : oval(t + '-core', x, y, P * (r.pupilShape === 'slit' ? 0.32 : 1), P * 1.37, k),
       )
-      const side = r.lightSide === 'left' ? 1 : -1
+      const side = r.glintOffset ?? (r.lightSide === 'left' ? 1 : -1)
       if (r.reflection !== 'none') {
         iris.push(
           oval(t + '-window', x - side * R * 0.51, y + R * 0.31, R * 0.32, R * 0.24, w),

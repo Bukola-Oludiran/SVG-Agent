@@ -180,3 +180,20 @@ Use a Surface or Garment ID as the receiver. Choose one to sixteen space-separat
 The receiver's `key` determines the light direction. Set its third component above .01. `separation` is the depth gap in receiver units. In the receiver frame the offset is `−separation × (keyX, keyY) / keyZ`. Grouped shapes share one opacity. The compiler inserts the editable shadow into the receiver's paint clip. Place the visible caster above the receiver in drawing order. Apply transforms to the objects, not the CastShadow declaration. Read the caster IDs and local offset from controls.json.
 
 These are hard-edged projections onto a plane. They follow rebuilt geometry, including turns and cloth. No global depth buffer or automatic discovery of occluders is involved.
+
+## M70 · Cloth dynamics
+
+Bake [Nova in the wind](../examples/illustration/breeze.xml) using [the four-second timeline](../examples/illustration/breeze.json).
+
+```sh
+node --import tsx cli.ts illustration animate examples/illustration/breeze.xml --motion examples/illustration/breeze.json --out breeze --format png --width 960
+```
+
+- Use `cloth="drape"` to pin the start edge of a Garment. Use `cloth="sleeve"` to pin both ends. The default `off` preserves the original construction.
+- Set `tick` from 0 to 1200. One second equals 120 ticks. For normal playback, key tick 0 at time 0 and tick 480 at time 4. Each seek starts from the authored panel. Keep the panel axes fixed during the simulation. Reposing the body defines a new rest mesh.
+- Set `wind` and `gravity` as local x and y acceleration in drawing units per second squared. Each component ranges from −30 to 30. Gravity defaults to `0 -2.4`. Set `gust` to the start time and duration in seconds. Wind ramps up and down across the panel.
+- Use `stiffness` from 0 to 1 for shape recovery and resistance to shear and bending. Raise `damping` from 0.1 toward 30 to reduce oscillations. Use `obstacle="x y radius"` for one circular exclusion region. Avoid the pins. The collision test applies to vertices only.
+- Each panel has 12 by 4 cells. The solver integrates velocity from the previous positions and projects length, shear and bending constraints at 120 Hz. One displacement field moves the silhouette, paint, clip, folds, trim and any cast shadows. The material shading follows the original panel coordinates.
+- Read `cloth.positions` (row major), `pins`, `maxPinDrift` and `maxStrain` in the frame controls. Strain is the largest absolute fractional change of a structural edge at that sample. Inspect extreme gusts for distortion. This planar model does not simulate self-collision or collisions between garments.
+
+During a light sweep the eye reflections now move continuously across the iris. A standalone Eye accepts `glintOffset` from −1 to 1 to override `lightSide`.

@@ -1,3 +1,4 @@
+import { clothFields, simulateCloth } from './cloth'
 import { z } from 'zod'
 import { surface, drawSurface, frame, surfaceMap, type Surface } from './surface'
 import { finite, signed, unit, hex, oval, path, M, L, Z, type Drawing, type Point } from './art'
@@ -7,6 +8,7 @@ import { mulberry32 } from '../compile/prng'
 
 export const garment = surface.extend({
   type: z.literal('Garment'),
+  ...clothFields,
   base: hex.default('#435fda'),
   shade: hex.default('#222369'),
   gloss: hex.default('#91ebff'),
@@ -46,7 +48,10 @@ export function drawGarment(
 ): Drawing {
   const s: Surface = { ...r, type: 'Surface' },
     f = frame(s, joints)
-  const { point, scale } = surfaceMap(s, f),
+  const base = surfaceMap(s, f)
+  const simulation = r.cloth === 'off' ? undefined : simulateCloth(base, r)
+  const map = simulation?.map ?? base
+  const { point, scale } = map,
     random = mulberry32(r.seed)
   const { angle, atEnd } = compression(joints, r)
   const stress = r.tension + (1 - r.tension) * angle
@@ -96,11 +101,20 @@ export function drawGarment(
     panel('edge', cross(0.76), 'none', r.gloss, width(1) * 0.74)
     panel('binding', cross(0.14), 'none', r.ink, width(1) * 1.4)
   }
-  const d = drawSurface(id, s, f, detail)
+  const d = drawSurface(id, s, f, detail, map)
   if (r.bendJoint) {
     const t = atEnd ? 1 : 0,
       radius = r.radii[atEnd ? r.radii.length - 1 : 0]! * scale(t)
     d.parts.unshift(oval(id + '-gusset', ...point(t, 0), radius, radius, r.shade, r.ink, width(t)))
   }
-  return { ...d, controls: { ...(d.controls as object), folds, stress, bendDegrees: angle * 180 } }
+  return {
+    ...d,
+    controls: {
+      ...(d.controls as object),
+      folds,
+      stress,
+      cloth: simulation?.controls,
+      bendDegrees: angle * 180,
+    },
+  }
 }

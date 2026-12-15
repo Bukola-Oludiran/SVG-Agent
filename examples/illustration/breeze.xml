@@ -2,20 +2,20 @@
   <Root>
     <Circle center=".03 -.04" r=".91" fill="#ffbd29"/>
     <Circle center=".03 -.04" r=".95" fill="none" stroke="#f48b1e" strokeWidth=".004"/>
-    <HairLock id="sail" flow=".27 .48 .88 1.01 .78 .33 1.38 .133" widths=".134 .52 .49 .22 0" clumps="2" spread=".29" strands="2" seed="14" highlight=".2" rootColor="#322085" tipColor="#14d7f4"/>
-    <HairLock id="stream" flow=".22 .63 1.14 .72 .241 -.226 1.28 -.33" widths=".07 .41 .46 .35 0" clumps="2" rootColor="#174ec1" tipColor="#29dafe" seed="5"/>
+    <HairLock id="sail" wind="1 1.4" flow=".27 .48 .88 1.01 .78 .33 1.38 .133" widths=".134 .52 .49 .22 0" clumps="2" spread=".29" strands="2" seed="14" highlight=".2" rootColor="#322085" tipColor="#14d7f4"/>
+    <HairLock id="stream" wind="1.7 2.7" flow=".22 .63 1.14 .72 .241 -.226 1.28 -.33" widths=".07 .41 .46 .35 0" clumps="2" rootColor="#174ec1" tipColor="#29dafe" seed="5"/>
     <Garment id="jacket" axis="-.11 -.385 .044 -1.2" radii=".175 .475 .584 .559 .465" seams="-.3 .3" folds="5" base="#213582" shade="#101534" trim="#ff7a18" gloss="#51ceff" hem="0" lineWidth=".014"/>
     <Circle center="-.464 -.664" r=".151" fill="#87a2e3" stroke="#21183d" strokeWidth=".012"/>
     <Circle center=".29 -.621" r=".142" fill="#87a2e3" stroke="#21183d" strokeWidth=".012"/>
-    <Garment id="west" axis="-.437 -.621 -.752 -1.26" radii=".128 .214 .198 .221" seams="-.64 .64" folds="5" base="#f1fbff" shade="#87a2e3" gloss="#ffffff" lineWidth=".012"/>
-    <Garment id="east" axis=".257 -.58 .813 -1.26" radii=".097 .16 .228 .162" seams="-.6 .6" folds="4" base="#fff5eb" shade="#8da7e6" gloss="#ffffff" lineWidth=".012"/>
+    <Garment id="west" cloth="sleeve" wind="-2 2" gravity="0 0" gust=".3 1.25" axis="-.437 -.621 -.752 -1.26" radii=".128 .214 .198 .221" seams="-.64 .64" folds="5" base="#f1fbff" shade="#87a2e3" gloss="#ffffff" lineWidth=".012"/>
+    <Garment id="east" cloth="sleeve" wind="-1.6 1.44" gravity="0 0" gust=".25 1.25" axis=".257 -.58 .813 -1.26" radii=".097 .16 .228 .162" seams="-.6 .6" folds="4" base="#fff5eb" shade="#8da7e6" gloss="#ffffff" lineWidth=".012"/>
     <Surface id="stripeL" axis="-.507 -.675 -.55 -.772" radii=".174 .191 .204" base="#ff7214" shade="#ba293a" gloss="#ffdf69" lineWidth=".012"/>
     <Surface id="stripeR" axis=".37 -.697 .422 -.76" radii=".148 .154 .158" base="#ff7214" shade="#ba293a" gloss="#ffdf69" lineWidth=".012"/>
     <Surface id="neck" axis="-.131 -.183 -.077 -.621" radii=".11 .117 .14 .21" base="#ffd1ae" shade="#d95357" key=".8 .54 .23" sheen="0" lineWidth=".013"/>
     <Garment id="collar" axis="-.086 -.415 -.042 -.667" radii=".244 .225 .324" seams="0" folds="2" hem=".17" base="#fff5f1" shade="#869dda" gloss="#ffffff" lineWidth=".014"/>
-    <HairLock id="ribbon" flow="-.057 -.681 .045 -1.06 -.54 -.843 -.826 -1.22" widths=".04 .209 .146 0" rootColor="#ce1241" tipColor="#ff9d12" shadow="#91153c" light="#ffea81" strands="1" flyaways="0"/>
+    <Garment id="ribbon" axis="-.04 -.69 -.895 -.885" radii=".042 .128 .115 .089 .111" offsets="0 .078 .012 -.051 -.005" seams="-.72 .72" hem=".095" lineWidth=".01" folds="4" seed="71" base="#ff4427" shade="#aa1534" gloss="#ffda63" trim="#ffe4a4" cloth="drape" gravity="0 0" wind="-2.8 5.7" stiffness=".16" damping="4.5" gust=".4 1.45"/>
     <Accessory id="brooch" preset="pin" translate="-.038 -.688" scale=".114" rotate="9" emblem="star" aspect="1"/>
-    <Portrait cast="auto" id="nova" seed="17" translate="-.104 .138" rotate="10" scale=".62" key="-.49 .4 1" turn="13" gaze="-.24 .08" poses="7" mouthPoses="6" mouthOpen=".8" earcup="left" pin="bolt" irisColor="#ff671a"/>
+    <Portrait cast="auto" id="nova" seed="17" translate="-.104 .138" rotate="10" scale=".62" key="-.49 .4 1" turn="13" gaze="-.24 .08" poses="1" mouthPoses="1" wind=".85 .6" mouthOpen=".8" earcup="left" pin="bolt" irisColor="#ff671a"/>
     <DetailBrush id="shine-spray" preset="glitter" count="8" size=".093" color="#ffffff" variation=".89" seed="8"><M to=".374 .45"/><Q c=".672 .76" to=".978 .31"/></DetailBrush>
     <DetailBrush id="shine-halo" preset="glitter" count="4" size=".105" color="#ffa018" variation=".82"><M to="-.923 .476"/><L to="-.71 .78"/></DetailBrush>
     <DetailBrush id="shine-spark" preset="glitter" count="4" size=".067" color="#ffffff" variation=".96"><M to="-.673 .482"/><Q c="-.602 .75" to="-.33 .766"/></DetailBrush>
@@ -23,5 +23,6 @@
     <DetailBrush id="shine-mic" preset="glitter" count="2" size=".072" color="#ffffff" variation=".42"><M to="-.712 .03"/><L to="-.813 -.059"/></DetailBrush>
     <CastShadow id="chin" caster="nova-face" receiver="collar" separation=".079" tint="#401352" strength=".4"/>
     <CastShadow id="pin-shadow" caster="brooch-center-rim brooch-fin-a brooch-fin-b" receiver="jacket" separation=".052" tint="#120f36" strength=".68"/>
+    <CastShadow id="silk" caster="ribbon" receiver="jacket" separation=".062" strength=".68" tint="#130f36"/>
   </Root>
 </Document>
