@@ -228,6 +228,21 @@ function simplify(
   return keep.sort((a, b) => a - b)
 }
 
+/** Keep exact end samples so adjacent spans share the same authored key. */
+export function sampleSpan<T>(
+  prior: { signature: string; frames: T[] } | undefined,
+  signature: string,
+  start: number,
+  end: number,
+  sample: (frame: number) => T,
+) {
+  if (prior?.signature === signature) return prior
+  return {
+    signature,
+    frames: Array.from({ length: end - start + 1 }, (_, j) => sample(start + j)),
+  }
+}
+
 export function inspectInterval(
   input: StudioProject,
   source: unknown,
@@ -272,16 +287,11 @@ export function inspectInterval(
       b,
       p.guides.filter((g) => g.frame > a.frame && g.frame < b.frame),
     ])
-    let span = reuse?.spans[i]
-    if (!span || signature !== span.signature) {
-      rebuilt.push([a.frame, b.frame])
-      span = {
-        signature,
-        frames: Array.from({ length: b.frame - a.frame + 1 }, (_, j) =>
-          solve(a.frame + j, interpolate(p, a, b, a.frame + j)),
-        ),
-      }
-    }
+    const priorSpan = reuse?.spans[i]
+    const span = sampleSpan(priorSpan, signature, a.frame, b.frame, (frame) =>
+      solve(frame, interpolate(p, a, b, frame)),
+    )
+    if (span !== priorSpan) rebuilt.push([a.frame, b.frame])
     spans.push(span)
     const ends = [
       span.frames[0]!.values.slice(),

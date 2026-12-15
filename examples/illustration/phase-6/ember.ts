@@ -267,3 +267,6 @@ export const artwork =
   '</g>' +
   accent +
   '</svg>'
+
+// Shared palette and set for the return to the relay.
+export { defs, background, coat, path, line, at, dot, ear, fringe, group, many, ink, cream }

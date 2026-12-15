@@ -120,6 +120,11 @@ function area(poly: Vec2[]) {
   for (let i = 1; i < poly.length; i++) total += cross(poly[i - 1]!, poly[i]!)
   return total / 2
 }
+/** Measure the same flattened curve used by the rig's fold checks. */
+export function contourMetrics(nodes: Vertex[], closed: boolean) {
+  const poly = flat(nodes, closed)
+  return { signedArea: closed ? area(poly) : 0, crossed: intersects(poly, poly, closed) }
+}
 function inside(p: Vec2, ring: Vec2[]) {
   let yes = false
   for (let i = 1; i < ring.length; i++) {

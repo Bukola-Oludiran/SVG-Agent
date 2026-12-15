@@ -667,3 +667,52 @@ node --import tsx cli.ts illustration exposures compile revised/source.exposures
 Each command writes `source.exposures.json`, `playback.project.json` and `report.json`. The source wraps the base and sheet in `svg-agent-exposures-v1`. The report lists the resolved ranges and revision. Compare the revised and compiled playback files to verify a round trip.
 
 An operation file contains a single edit, for example `{"kind":"correct","layer":"fringe","start":35,"end":38,"drawing":"hair-flick"}`. Use `replace` with a drawing ID or null, `duplicate` with a source frame in `from`, or `extend` or `twos` with just the layer and bounds.
+
+## M80 · Drawing inbetweens
+
+Use this workflow to interpolate matching landmarks, keep a hand on a fixed contact, and switch drawings when a view changes. The trial follows Ember at the relay for 72 frames at 24 fps.
+
+### Run the trial
+
+Run the commands from the checkout root. Use fresh output paths.
+
+```sh
+node --import tsx scripts/drawing-trial.mts relay-trial
+node --import tsx scripts/drawing-editor.mts relay.html
+node --import tsx scripts/drawing-bake.mts relay-trial/A.drawings.json relay-playback
+```
+
+The first command generates the held blocking pass, two timing variants, two review cases and a report. The second builds a standalone local editor that uses the Studio SVG renderer. The third checks any saved drawing plan. An unresolved interval produces a report and a nonzero exit status. A clean bake writes an editable plan, a derived M79 sheet and a Studio playback project. Keep the drawing plan to revise the original arcs and breakdowns.
+
+### Review and revise the turn
+
+1. Open `relay.html` and select **Play**.
+2. Compare **A** with **B**. The `pass` breakdown moves from frame 23 to 29. The blink, glove contact and profile switch keep their original timing.
+3. Pause playback and select the `face` interval from 23 to 34 in take A. Click a thumbnail to inspect a key, the midpoint or a neighboring frame.
+4. Select **Show landmarks** to compare corresponding points on the two keys.
+5. Select `locks` to change hair timing. Set the outgoing spacing and arc. **Apply** changes only this interval. Arc offsets use SVG coordinates. Positive Y points down.
+6. To add a breakdown, scrub to an intermediate frame and select **Insert here**. Select its name under **Breakdown**. Change **Frame** and select **Retime**. Keys with the same breakdown name move together. Use **Undo** to return to the previous revision.
+7. Select **Save plan** and reopen it with **Open plan**. Use **Export project** for playback in Studio.
+
+The editor starts with Ember. **Reset** returns to the built-in trial. The A and B controls are shortcuts for this trial. Frame numbers start at zero. An interval includes both endpoint keys. Exposures and contact ranges exclude the end frame.
+
+### Check a drawing change
+
+Open `match.json`. The first face key uses a different name for the brow point. Check the two outlines and the proposed landmark pair before selecting **Confirm match**. The confirmation depends on the authored landmark data. A geometry change requires a fresh review.
+
+Open `incompatible.json`. The front view at frame 34 and the authored profile at frame 35 have different contours. The editor blocks the morph. Select **Hold to next drawing** to use the supplied profile as a replacement. Save the corrected plan and compare it with `A.drawings.json`. If the replacement does not exist, draw it first. The editor cannot infer hidden anatomy.
+
+### Author another subject
+
+Use `examples/illustration/phase-6/relay.ts` and `src/characters/drawing-interval.ts` as the version 1 example and schema.
+
+- Supply an SVG, an M79 exposure sheet and independent parts. Put each part in an untransformed top-level SVG group. The plan uses SVG view box coordinates. Each part needs a first and last key.
+- For an `attachment`, draw around the local origin. The single landmark places that origin. Set `width` for horizontal foreshortening and `angle` in degrees. Use the M79 sheet on the group to change drawing visibility independently of motion.
+- For an `open` or `closed` contour, provide a single anonymous path as the paint template. Each landmark needs a stable `id`, `role` and point `p`. The optional `i` and `o` handles use absolute coordinates. Preserve segment order, handle layout, winding and view. Set `swap` on the outgoing key for an intentional hold and replacement. The M79 bank supports up to 128 distinct drawings per contour.
+- List stationary landmark IDs in `protected`. Define `pins` with a node, start, end and fixed point. A conflicting contact cannot override a key. Use `seams` to compare two named points against a distance tolerance. Give mutually exclusive features the same `feature` name to flag simultaneous visibility.
+- The compiler checks self-intersections and signed area on flattened cubic contours. The default relative area tolerance is 20 percent against the linear interpolation of the endpoint areas. These checks cover declared geometry. They cannot judge facial likeness or find an unmarked seam.
+- `inspectDrawings` returns the revision, issues, sampled poses and interval cache. Pass the current revision to `reviseDrawing`. Only changed intervals need new pose samples. Validation and export still examine the whole take. `bakeDrawings` emits stepped Studio channels and M79 drawing swaps. The overlay stays in the editor.
+
+### Evidence
+
+The trial checks every authored key, forward and reverse seeks, the closed blink on frames 12–14, the reopened eyes on 17 and the absent far eye from frame 35. The glove pivot stays at (1060, 475) on the brass rim. The editor uses frame stepping to preserve the reviewed drawings at fractional playback times. Review the full turn and the adjacent frames around the profile change before accepting a take.

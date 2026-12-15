@@ -92,6 +92,21 @@ function boundaries(a: Actor, last: number) {
     }
   return locked
 }
+export function validatePoseTiming(
+  keys: { id: string; frame: number; source: number; hold: number }[],
+) {
+  for (const [i, k] of keys.entries()) {
+    const next = keys[i + 1]
+    if (
+      next
+        ? next.source <= k.source ||
+          next.frame <= k.frame + k.hold ||
+          next.source <= k.source + k.hold
+        : k.hold !== 0
+    )
+      throw Error('Reversed keys or excessive hold at ' + k.id)
+  }
+}
 function timeline(a: Actor, last: number, r: ActingRecipe, edit: ActingEdit) {
   const locked = boundaries(a, last),
     seen = new Set<string>(),
@@ -128,17 +143,7 @@ function timeline(a: Actor, last: number, r: ActingRecipe, edit: ActingEdit) {
       throw Error('Protected pose ' + p.id + ' at frame ' + p.frame)
     return { ...p, source: p.frame, frame: f, protected: protect }
   })
-  for (const [i, k] of keys.entries()) {
-    const next = keys[i + 1]
-    if (
-      next
-        ? next.source <= k.source ||
-          next.frame <= k.frame + k.hold ||
-          next.source <= k.source + k.hold
-        : k.hold !== 0
-    )
-      throw Error('Reversed keys or excessive hold at ' + k.id)
-  }
+  validatePoseTiming(keys)
   return keys
 }
 type Key = ReturnType<typeof timeline>[number]
