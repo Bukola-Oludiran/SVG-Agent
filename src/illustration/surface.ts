@@ -15,6 +15,7 @@ export const surface = z
     radii: z.array(finite.min(0.001).max(5)).min(2).max(16),
     offsets: z.array(coord).min(2).max(16).default([0, 0]),
     relief: finite.min(0.1).max(3).default(1),
+    keySpace: z.enum(['material', 'light']).optional(),
     key: z.tuple([coord, coord, coord]).default([-0.74, 0.62, 0.68]),
     cutoff: finite.min(-1).max(0.9).default(0.18),
     sheen: unit.default(0.36),

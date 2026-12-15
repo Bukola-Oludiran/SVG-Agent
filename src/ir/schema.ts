@@ -1,3 +1,5 @@
+import { shadePass } from '../illustration/shading'
+import { gradientMesh } from '../illustration/mesh'
 import { designSchema } from '../illustration/design'
 import { inkProfile, brushRecipe } from '../illustration/brush'
 import { surfaces } from './lighting'
@@ -211,7 +213,7 @@ const Scenery = sceneryParameters.extend({
 // Recursive Shape union (group/symmetry contain shapes).
 export const Shape: z.ZodType<unknown> = z.lazy(() =>
   z.discriminatedUnion('kind', [
-    z.object({ ...baseFields, kind: z.literal('group'), children: z.array(Shape), scenery: Scenery.optional(), design: designSchema.optional(), paintLayer: z.object({target:z.string().min(1),mode:z.enum(["clip","follow"])}).strict().optional() }),
+    z.object({ ...baseFields, kind: z.literal('group'), children: z.array(Shape), scenery: Scenery.optional(), design: designSchema.optional(), shade: shadePass.optional(), mesh: gradientMesh.optional(), paintLayer: z.object({target:z.string().min(1),mode:z.enum(["clip","follow"])}).strict().optional() }),
     z.object({
       ...baseFields,
       kind: z.literal('symmetry'),

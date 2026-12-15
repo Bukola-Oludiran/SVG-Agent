@@ -1,3 +1,5 @@
+import { gradientMesh } from '../illustration/mesh'
+import { shadePass } from '../illustration/shading'
 import { parseDesign } from '../illustration/design'
 import { sceneryKinds, type SceneryOverride } from './scenery'
 // XML authoring surface for the SVG IR — a "visual medium" for the LLM, inspired by
@@ -527,6 +529,27 @@ function emitShape(w: Writer, s: Shape): void {
     for (const cmd of s.commands) emitPathCmd(w, cmd, !!s.segments)
     emitAnimations(w, s.animate)
     w.close(name)
+    return
+  }
+  if (s.kind === 'group' && s.shade) {
+    const { pivot, reference, backdrop, ...props } = s.shade
+    w.open('Shade', { ...base, ...props, ...(backdrop && { backdrop }), pivot: pivot.join(' '), reference: String(reference) })
+    for (const child of s.children) emitShape(w, child)
+    emitAnimations(w, s.animate)
+    w.close('Shade')
+    return
+  }
+  if (s.kind === 'group' && s.mesh) {
+    const { columns, rows, tolerance, maxStrips, fallback } = s.mesh
+    w.open('GradientMesh', { ...base, columns: columns.join(' '), tolerance: String(tolerance),
+      maxStrips: String(maxStrips), ...(fallback && { fallback: fallback.join(' ') }) })
+    for (const row of rows) {
+      w.open('Row', {})
+      for (const p of row) w.leaf('Node', { y: String(p.y), slope: String(p.slope), color: p.color })
+      w.close('Row')
+    }
+    emitAnimations(w, s.animate)
+    w.close('GradientMesh')
     return
   }
   if(s.kind==='group'&&s.paintLayer){
@@ -1129,6 +1152,26 @@ function parseShape(node: PoNode): Shape {
     } catch (error) {
       throw new XmlError(`<${tag}> ${error instanceof Error ? error.message : String(error)}`)
     }
+  }
+  if (tag === 'Shade' || tag === 'GradientMesh') {
+    const a = attrsOf(node)
+    if (!a.id) throw new XmlError(tag + ' needs an id')
+    const common = { kind: 'group' as const, ...applyBase(a), animate: parseAnimations(node) }
+    const numbers = (s: string) => s.trim().split(/[ ,]+/).map(Number)
+    const optional = (key: string) => a[key] == null ? undefined : Number(a[key])
+    if (tag === 'Shade') return { ...common, children: shapeChildren(node).map(parseShape),
+      shade: shadePass.parse({ pass: a.pass, space: a.space, reference: optional('reference'), blend: a.blend,
+        backdrop: a.backdrop, pivot: a.pivot == null ? undefined : numbers(a.pivot) }) }
+    const rows = shapeChildren(node).map(row => {
+      if (tagOf(row) !== 'Row') throw new XmlError('GradientMesh expects Row')
+      return shapeChildren(row).map(p => {
+        if (tagOf(p) !== 'Node' || childrenOf(p).length) throw new XmlError('Row expects Node')
+        const { y, slope, color } = attrsOf(p)
+        return { y: Number(y), slope: slope == null ? undefined : Number(slope), color }
+      })
+    })
+    return { ...common, children: [], mesh: gradientMesh.parse({ rows, columns: numbers(a.columns ?? ''),
+      tolerance: optional('tolerance'), maxStrips: optional('maxStrips'), fallback: a.fallback?.trim().split(/ +/) }) }
   }
   if(tag==='PaintLayer'){
     const at=attrsOf(node)

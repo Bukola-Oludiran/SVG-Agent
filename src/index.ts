@@ -1,5 +1,7 @@
 export { expandScenery, type SceneryAction } from './components/scenery'
 export type { SceneryParameters, SceneryRecipe, SceneryOverride } from './ir/scenery'
+export { compileMesh, gradientMesh, type GradientMesh, type MeshBudget } from './illustration/mesh'
+export { shadePass, type ShadePass } from './illustration/shading'
 export { contourIndex, editDrawing, editContour, editPath, interpolateContour, type ContourEdit, type DrawingEdit } from './illustration/contour'
 export type { InkProfile, InkRecipe } from './illustration/brush'
 export { buildDesign, designSchema, type Design } from './illustration/design'

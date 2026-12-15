@@ -368,3 +368,64 @@ Keep coordinates and distances in the path's local space, with positive Y up. Gi
 `deviationPx` excludes deliberate movement. Sculpt measures the error at 15 interior samples per fitted cubic. This is a sampled estimate. Simplify reports a conservative bound from the control points. Check the art at the intended size. For compatible `morphTo` pairs, the editor keeps command layouts in sync. Give a shared end pose a separate copy before changing its topology. If the paths have incompatible layouts or an ambiguous seam, supply a replacement drawing.
 
 The original `move`, `handle` and `split` operations still work. To review an edit array, use `--preview --target ID --edits edits.json --revision HASH`. In TypeScript, `editContour(commands, edits)` and `editPath(doc, target, edits)` use numeric indices. Use `contourIndex(doc)` to list IDs and `editDrawing(doc, changes)` to get a new `doc` and `reports`. The CLI checks saved file revisions. Direct API callers supply the document to edit.
+
+## M75 · Shading and materials
+
+[Study Kestrel under three light angles](../examples/illustration/phase-6/kestrel-light.xml). The source uses the revised M74 contours. Its clipped cheek mesh stays fixed while the warm light, far shadow, dial and sleeve wash respond to the light angle.
+
+```sh
+node --import tsx cli.ts illustration shade examples/illustration/phase-6/kestrel-light.xml --angles 36,94,158 --width 1200 --out out/m75
+node --import tsx scripts/mesh-study.mts
+```
+
+1. Use a new output directory. Open `out/m75/index.html`. Select any plate to see its SVG.
+2. Inspect the eye socket, the narrow reflection on the dial and the shoulder seam. Ask a reviewer to name the three materials before showing the source.
+3. Compare the grayscale values. Use the highlight plate to inspect named highlight passes in isolation. Hand-painted accents outside those passes stay in the color plate.
+4. Read `report.json` for the source revision, settings, blend decisions, mesh cost, renderer, time, peak memory, SVG bytes and shape count. The original input is also available in `source.xml`.
+5. Edit `rebound` opacity in a copy. Render to a fresh directory. Check that the dial and sleeve stay unchanged.
+
+### Author passes
+
+```xml
+<Document size="900" lightAngle="36">
+  <Root>
+    <Circle id="pin" center="0 0" r=".4" fill="#171336"/>
+    <PaintLayer id="finish" target="pin" mode="clip">
+      <Shade id="spark" pass="highlight" space="light" pivot="0 0"
+             reference="0" blend="screen" backdrop="#171336" opacity=".95">
+        <Ellipse center=".32 0" rx=".03" ry=".09" fill="#ffefb2"/>
+      </Shade>
+    </PaintLayer>
+  </Root>
+</Document>
+```
+
+Use a unique ID on each `Shade`. Choose `light`, `shadow`, `reflected-light` or `highlight` as the pass. Ordinary shapes, masks and clip paths work inside the group. Group opacity applies once. A `PaintLayer` can clip several passes to the same named silhouette.
+
+- **Material space** is the default. The artwork keeps its local position. This works for painted shadows, seams and ambient bounce. Mesh colors do not automatically deform with animated surfaces.
+- **Light space** rotates the contents about a local `pivot`. Set `reference` to the direction of the drawn light in local degrees. The document's `lightAngle` uses positive Y up and counterclockwise degrees from the right. The compiler accounts for mirrored parents and nonuniform scale. Omit the global angle to retain the drawn pose. A clip on the shade group stays fixed.
+- Set `keySpace="light"` on a `Surface` or `Garment` to turn its key with the document angle. The key keeps its horizontal magnitude and depth. An attached `CastShadow` uses the same key. Omit this option to preserve the existing local key.
+- **Blending** defaults to normal opacity. For `multiply` and `screen`, declare the opaque six-digit hex `backdrop` immediately under one solid, unstroked fill. SVG-Agent computes the sRGB result per channel before opacity. The declaration is the artist's assertion. The compiler does not sample the scene. Other recognized modes, gradients, brushes, stacks, strokes or missing solid backdrops retain normal opacity. Read the warning and `applied` field. The source retains the requested blend.
+
+### Author a curved gradient
+
+```xml
+<GradientMesh id="wash" columns="-.5 0 .5" tolerance="3" maxStrips="96"
+              fallback="#7d3544 #ffe1ab">
+  <Row>
+    <Node y="-.4" color="#7d3544"/><Node y="-.4" color="#a54c54"/><Node y="-.4" color="#cd6852"/>
+  </Row>
+  <Row>
+    <Node y="0" color="#a34a4a"/><Node y=".12" slope="-.13" color="#f4966d"/><Node y=".04" color="#ffd387"/>
+  </Row>
+  <Row>
+    <Node y=".4" color="#c57766"/><Node y=".4" color="#ffbd8a"/><Node y=".4" color="#ffe1ab"/>
+  </Row>
+</GradientMesh>
+```
+
+Place the mesh inside `Root` or a group. Use 2–8 increasing X coordinates and 2–8 rows, bottom to top. Each shared node sets Y, opaque sRGB color and optional `slope` (dy/dx, default zero). Adjacent horizontal cubic edges share one tangent. Columns stay straight. Keep the top and bottom rows horizontal. The compiler checks the separation of all corresponding Bézier control points. It can reject a tightly curved edge if the control points cannot establish a positive gap.
+
+The compiler uses one subdivision count for all neighbors. It fills each curved band with an ordinary linear gradient. The next band covers the previous one. This prevents gaps at fractional pixels. `tolerance` sets a model error limit in 8-bit channel units. The estimate includes stop rounding and the largest vertical color change across half a band. Rasterization can add error. Each mesh defaults to 96 strips and permits at most 192. A drawing can use up to 32 meshes and a shared subdivision budget of 512 strips and 3,072 stops. If the requested accuracy exceeds the budget, the compiler emits one linear gradient using `fallback` or the lower-left and upper-right colors. The drawing keeps its mesh for later edits. The report gives the reason.
+
+The optional renderer check needs Playwright Chromium. It samples the curved surface independently at 4,096 pixels, averages four reference samples per output pixel, then checks Chromium and resvg at 2,048 pixels. It excludes two pixels along the exterior and checks internal seams separately. It fails on interior alpha loss, a mean channel error above 1.5, a 99th percentile above 4 or seam error above 7. These limits apply to this fixture. The check does not claim equivalent accuracy for every drawing.

@@ -1,0 +1,981 @@
+<Document size="1200" background="#111e48" lightAngle="36">
+  <Brushes>
+    <InkBrush nib="-0.105 0 -0.03 -0.46 0.045 -0.44 0.11 0 0.045 0.54 -0.03 0.5" pivot="0 0.04" orientation="tangent" brush="anime-ink" stops="0 0.1 0.3 0.49 0.74 0.9 1" bias="0.12" pressure="0 0.28 1 0.77 0.28 0.06 0" id="silk" />
+    <InkBrush nib="-0.52 -0.06 0.39 -0.13 0.54 0.06 -0.31 0.125" orientation="fixed" spacing="1.68" dry="0.48" sizeJitter="0.16" angleJitter="9" brush="liner" stops="0 0.1 0.28 0.44 0.68 0.87 1" pressure="0 1 0.56 0.18 0.96 0.4 0" angle="56" seed="40" id="brass" />
+    <InkBrush nib="-0.053 -0.48 0.047 -0.52 0.055 0.48 -0.035 0.53" orientation="tangent" spacing="0.19" dry="0.67" sizeJitter="0.34" angleJitter="20" brush="dry-ink" stops="0 0.12 0.38 0.57 1" pressure="0.2 0.8 0.57 1 0.3" angle="19" seed="87" id="canvas" />
+  </Brushes>
+  <Defs>
+    <LinearGradient id="metal" from="0 0" to="1 0.4">
+      <Stop offset="0" color="#9c3421" />
+      <Stop offset="0.1429" color="#ffbf41" />
+      <Stop offset="0.2857" color="#fff6ac" />
+      <Stop offset="0.4286" color="#ffab2b" />
+      <Stop offset="0.5714" color="#f86919" />
+      <Stop offset="0.7143" color="#9c3421" />
+      <Stop offset="0.8571" color="#ffbf41" />
+      <Stop offset="1" color="#fff3ae" />
+    </LinearGradient>
+    <LinearGradient id="fire" from="0 0" to="0.15 1">
+      <Stop offset="0" color="#ff9c33" />
+      <Stop offset="0.25" color="#ff472a" />
+      <Stop offset="0.5" color="#e41240" />
+      <Stop offset="0.75" color="#9a0e48" />
+      <Stop offset="1" color="#430f47" />
+    </LinearGradient>
+    <LinearGradient id="lava" from="0 0" to="0.25 1">
+      <Stop offset="0" color="#ffd76a" />
+      <Stop offset="0.3333" color="#fe7824" />
+      <Stop offset="0.6667" color="#fa2d39" />
+      <Stop offset="1" color="#b30a44" />
+    </LinearGradient>
+    <LinearGradient id="teal" from="0 0" to="1 0.8">
+      <Stop offset="0" color="#00bac0" />
+      <Stop offset="0.3333" color="#127692" />
+      <Stop offset="0.6667" color="#164775" />
+      <Stop offset="1" color="#141948" />
+    </LinearGradient>
+    <LinearGradient id="sky" from="0 0" to="0 1">
+      <Stop offset="0" color="#142451" />
+      <Stop offset="0.3333" color="#136499" />
+      <Stop offset="0.6667" color="#13bac2" />
+      <Stop offset="1" color="#234781" />
+    </LinearGradient>
+    <LinearGradient id="limb" from="0 0" to="0.8 0.55">
+      <Stop offset="0" color="#75f9e0" />
+      <Stop offset="0.3333" color="#16bfc1" />
+      <Stop offset="0.6667" color="#127d9c" />
+      <Stop offset="1" color="#16255a" />
+    </LinearGradient>
+    <LinearGradient id="scarf" from="0 0" to="0.17 1">
+      <Stop offset="0" color="#26eee0" />
+      <Stop offset="0.3333" color="#04a6bc" />
+      <Stop offset="0.6667" color="#0e5290" />
+      <Stop offset="1" color="#152055" />
+    </LinearGradient>
+    <LinearGradient id="skin" from="0 0" to="1 0.2">
+      <Stop offset="0" color="#ff7350" />
+      <Stop offset="0.3333" color="#ffad76" />
+      <Stop offset="0.6667" color="#fff0b8" />
+      <Stop offset="1" color="#fff4d4" />
+    </LinearGradient>
+    <LinearGradient id="moon" from="0 0" to="0 1">
+      <Stop offset="0" color="#fffcd6" />
+      <Stop offset="0.5" color="#ffe094" />
+      <Stop offset="1" color="#ff9c4e" />
+    </LinearGradient>
+    <RadialGradient id="blush" center="0.5 0.5" r="0.5">
+      <Stop offset="0" color="#ff6667" opacity="0.52" />
+      <Stop offset="1" color="#ff5d53" opacity="0" />
+    </RadialGradient>
+    <ClipPath id="lid">
+      <Path>
+        <M to="0.232 0.228" />
+        <C c1="0.306 0.31" c2="0.386 0.302" to="0.42 0.266" />
+        <C c1="0.42 0.144" c2="0.314 0.15" to="0.232 0.228" />
+        <Z />
+      </Path>
+    </ClipPath>
+    <LinearGradient id="iris" from="0 0" to="0 1">
+      <Stop offset="0" color="#141035" />
+      <Stop offset="0.3333" color="#1162ad" />
+      <Stop offset="0.6667" color="#1dfef9" />
+      <Stop offset="1" color="#fdf5a9" />
+    </LinearGradient>
+    <RadialGradient id="key-light" center="0.5 0.5" r="0.5">
+      <Stop offset="0" color="#fff5bc" />
+      <Stop offset="0.48" color="#fff5bc" opacity="0.84" />
+      <Stop offset="1" color="#fff5bc" opacity="0" />
+    </RadialGradient>
+    <RadialGradient id="bounce" center="0.5 0.5" r="0.5">
+      <Stop offset="0" color="#88efff" />
+      <Stop offset="0.38" color="#88efff" opacity="0.65" />
+      <Stop offset="1" color="#88efff" opacity="0" />
+    </RadialGradient>
+    <RadialGradient id="terminator" center="0.5 0.5" r="0.5">
+      <Stop offset="0" color="#730a36" />
+      <Stop offset="0.48" color="#730a36" opacity="0.87" />
+      <Stop offset="1" color="#730a36" opacity="0" />
+    </RadialGradient>
+    <RadialGradient id="velvet" center="0.5 0.5" r="0.5">
+      <Stop offset="0" color="#35899f" />
+      <Stop offset="0.38" color="#35899f" opacity="0.65" />
+      <Stop offset="1" color="#35899f" opacity="0" />
+    </RadialGradient>
+    <RadialGradient id="socket" center="0.5 0.5" r="0.5">
+      <Stop offset="0" color="#7e2140" />
+      <Stop offset="0.38" color="#7e2140" opacity="0.65" />
+      <Stop offset="1" color="#7e2140" opacity="0" />
+    </RadialGradient>
+  </Defs>
+  <Root>
+    <Rect center="0 0" width="2" height="2" fill="url(sky)" />
+    <Circle center="0.114 0.064" r="0.788" fill="url(moon)" />
+    <Circle center="0.114 0.064" r="0.816" fill="none" stroke="#fff9c4" strokeWidth="0.004" />
+    <Circle center="0.114 0.064" r="0.832" fill="none" stroke="#fff9c4" strokeWidth="0.0014" />
+    <Path fill="#1b699c">
+      <M to="-1.02 -0.14" />
+      <L to="-0.724 0.016" />
+      <L to="-0.278 -0.36" />
+      <L to="0.288 -0.284" />
+      <L to="0.694 -0.002" />
+      <L to="0.752 -0.072" />
+      <L to="0.856 0.038" />
+      <L to="1.02 -0.13" />
+      <L to="1.02 -1.02" />
+      <L to="-1.02 -1.02" />
+      <Z />
+    </Path>
+    <Path fill="#a2ffef">
+      <M to="0.44 -0.206" />
+      <L to="0.694 -0.002" />
+      <L to="0.752 -0.072" />
+      <L to="0.856 0.038" />
+      <L to="1.02 -0.13" />
+      <L to="0.85 -0.026" />
+      <L to="0.798 -0.122" />
+      <L to="0.764 -0.094" />
+      <L to="0.708 -0.176" />
+      <L to="0.656 -0.074" />
+      <Z />
+    </Path>
+    <Path fill="#114a76">
+      <M to="-1.02 -0.47" />
+      <L to="-0.572 -0.146" />
+      <L to="0.014 -0.378" />
+      <L to="0.432 -0.274" />
+      <L to="0.862 -0.106" />
+      <L to="1.02 -0.186" />
+      <L to="1.02 -1.02" />
+      <L to="-1.02 -1.02" />
+      <Z />
+    </Path>
+    <Circle center="-1 0.16" r="0.0038" fill="#fffef0" opacity="0.9" />
+    <Circle center="-0.554 -0.3" r="0.004" fill="#fffef0" opacity="0.5" />
+    <Circle center="0.942 -0.01" r="0.0034" fill="#fffef0" opacity="0.88" />
+    <Circle center="0.938 -0.476" r="0.0074" fill="#fffef0" opacity="0.86" />
+    <Circle center="-1 -0.4" r="0.0022" fill="#fffef0" opacity="0.3" />
+    <Circle center="-0.724 -0.068" r="0.0024" fill="#fffef0" opacity="0.73" />
+    <Circle center="0.878 -0.78" r="0.0024" fill="#fffef0" opacity="0.3" />
+    <Circle center="-0.82 0.306" r="0.0094" fill="#fffef0" opacity="0.57" />
+    <Circle center="-0.636 0.704" r="0.0022" fill="#fffef0" opacity="0.51" />
+    <Circle center="0.306 -0.686" r="0.0092" fill="#fffef0" opacity="0.53" />
+    <Circle center="0.284 -0.834" r="0.002" fill="#fffef0" opacity="0.94" />
+    <Circle center="-0.592 -0.518" r="0.0056" fill="#fffef0" opacity="0.35" />
+    <Circle center="0.598 0.95" r="0.0028" fill="#fffef0" opacity="0.47" />
+    <Circle center="-0.174 -0.8" r="0.003" fill="#fffef0" opacity="0.54" />
+    <Circle center="-0.716 -0.722" r="0.0114" fill="#fffef0" opacity="0.37" />
+    <Circle center="-0.874 -0.928" r="0.002" fill="#fffef0" opacity="0.52" />
+    <Circle center="-0.262 -0.992" r="0.0046" fill="#fffef0" opacity="0.87" />
+    <Circle center="-0.996 -0.6" r="0.0108" fill="#fffef0" opacity="0.41" />
+    <Circle center="0.994 -0.726" r="0.0076" fill="#fffef0" opacity="0.86" />
+    <Circle center="0.792 -0.92" r="0.007" fill="#fffef0" opacity="0.6" />
+    <Circle center="-0.508 -0.786" r="0.002" fill="#fffef0" opacity="0.65" />
+    <Circle center="-0.268 0.722" r="0.002" fill="#fffef0" opacity="0.8" />
+    <Circle center="-0.876 -0.908" r="0.0088" fill="#fffef0" opacity="0.76" />
+    <Circle center="-0.938 0.838" r="0.0118" fill="#fffef0" opacity="0.84" />
+    <Circle center="-0.466 -0.97" r="0.0022" fill="#fffef0" opacity="0.85" />
+    <Circle center="-0.08 -0.704" r="0.003" fill="#fffef0" opacity="0.71" />
+    <Circle center="-0.87 -0.976" r="0.002" fill="#fffef0" opacity="0.43" />
+    <Circle center="-0.41 -0.866" r="0.002" fill="#fffef0" opacity="0.87" />
+    <Circle center="-0.756 0.43" r="0.005" fill="#fffef0" opacity="0.59" />
+    <Circle center="-0.822 -0.386" r="0.0036" fill="#fffef0" opacity="0.73" />
+    <Circle center="-0.178 0.946" r="0.0022" fill="#fffef0" opacity="0.44" />
+    <Circle center="-0.276 -0.676" r="0.002" fill="#fffef0" opacity="0.79" />
+    <Circle center="-0.934 0.552" r="0.01" fill="#fffef0" opacity="0.69" />
+    <Circle center="-0.494 0.69" r="0.0034" fill="#fffef0" opacity="0.47" />
+    <Circle center="0.304 0.964" r="0.005" fill="#fffef0" opacity="0.59" />
+    <Circle center="0.828 0.486" r="0.004" fill="#fffef0" opacity="0.83" />
+    <Circle center="-0.734 -0.044" r="0.011" fill="#fffef0" opacity="0.54" />
+    <Circle center="0.99 -0.582" r="0.0024" fill="#fffef0" opacity="0.93" />
+    <Circle center="-0.926 -0.3" r="0.002" fill="#fffef0" opacity="0.75" />
+    <Circle center="-0.624 -0.664" r="0.0026" fill="#fffef0" opacity="0.39" />
+    <Circle center="-0.714 -0.238" r="0.0046" fill="#fffef0" opacity="0.77" />
+    <Circle center="-0.688 -0.946" r="0.0026" fill="#fffef0" opacity="0.62" />
+    <Circle center="0.954 -0.988" r="0.0022" fill="#fffef0" opacity="0.32" />
+    <Circle center="-0.97 0.954" r="0.002" fill="#fffef0" opacity="0.89" />
+    <Circle center="-0.402 -0.722" r="0.005" fill="#fffef0" opacity="0.75" />
+    <Circle center="-0.784 0.782" r="0.0052" fill="#fffef0" opacity="0.71" />
+    <Circle center="-0.728 -1" r="0.0118" fill="#fffef0" opacity="0.55" />
+    <Circle center="0.968 0.328" r="0.002" fill="#fffef0" opacity="0.49" />
+    <Circle center="0.974 -0.128" r="0.0022" fill="#fffef0" opacity="0.5" />
+    <Circle center="-0.852 -0.286" r="0.0044" fill="#fffef0" opacity="0.63" />
+    <Circle center="-0.808 -0.328" r="0.002" fill="#fffef0" opacity="0.67" />
+    <Circle center="0.804 0.424" r="0.002" fill="#fffef0" opacity="0.33" />
+    <Circle center="-0.71 0.044" r="0.002" fill="#fffef0" opacity="0.44" />
+    <Circle center="-0.842 0.418" r="0.0024" fill="#fffef0" opacity="0.43" />
+    <Circle center="-0.254 0.832" r="0.002" fill="#fffef0" opacity="0.32" />
+    <Circle center="-0.276 -0.888" r="0.005" fill="#fffef0" opacity="0.67" />
+    <Circle center="0.956 0.112" r="0.0022" fill="#fffef0" opacity="0.93" />
+    <Circle center="0.298 -0.82" r="0.0024" fill="#fffef0" opacity="0.91" />
+    <Circle center="-0.832 -0.186" r="0.003" fill="#fffef0" opacity="0.55" />
+    <Circle center="-0.742 -0.434" r="0.002" fill="#fffef0" opacity="0.86" />
+    <Circle center="0.864 0.556" r="0.0022" fill="#fffef0" opacity="0.91" />
+    <Circle center="-0.91 -0.7" r="0.002" fill="#fffef0" opacity="0.67" />
+    <Circle center="-0.642 0.238" r="0.0022" fill="#fffef0" opacity="0.53" />
+    <Circle center="-0.714 -0.088" r="0.0056" fill="#fffef0" opacity="0.36" />
+    <Circle center="0.776 0.844" r="0.002" fill="#fffef0" opacity="0.62" />
+    <Path fill="#81fff3">
+      <M to="-0.592 0.836" />
+      <Q c="-0.592 0.792" to="-0.562 0.788" />
+      <Q c="-0.592 0.784" to="-0.592 0.74" />
+      <Q c="-0.592 0.784" to="-0.622 0.788" />
+      <Q c="-0.592 0.792" to="-0.592 0.836" />
+      <Z />
+    </Path>
+    <Path fill="#fff3ae">
+      <M to="0.866 0.688" />
+      <Q c="0.868 0.622" to="0.91 0.618" />
+      <Q c="0.868 0.612" to="0.866 0.548" />
+      <Q c="0.864 0.612" to="0.822 0.618" />
+      <Q c="0.864 0.624" to="0.866 0.688" />
+      <Z />
+    </Path>
+    <Path fill="#fffef0">
+      <M to="0.806 0.566" />
+      <Q c="0.806 0.542" to="0.822 0.54" />
+      <Q c="0.806 0.538" to="0.806 0.514" />
+      <Q c="0.806 0.538" to="0.79 0.54" />
+      <Q c="0.806 0.542" to="0.806 0.566" />
+      <Z />
+    </Path>
+    <Path fill="#fff3ae">
+      <M to="-0.904 0.08" />
+      <Q c="-0.902 0.034" to="-0.872 0.03" />
+      <Q c="-0.902 0.026" to="-0.904 -0.02" />
+      <Q c="-0.904 0.026" to="-0.936 0.03" />
+      <Q c="-0.904 0.034" to="-0.904 0.08" />
+      <Z />
+    </Path>
+    <Group id="stream">
+      <Path id="upper" segments="s0 n1 n2 n3 n4 n5 n6 s1 n7 n8 n9 n10 n11 n12 s2 n13 s3" fill="url(fire)" stroke="#171336" strokeWidth="0.012">
+        <M to="-0.02 0.396" />
+        <C c1="-0.08148931647352664 0.4212905809590341" c2="-0.13651622693759416 0.43439295661802774" to="-0.1860306754134234 0.4633589256566662" />
+        <C c1="-0.19842305262004126 0.4695818014294419" c2="-0.2104142152300623 0.48099089524101835" to="-0.22219881744112308 0.48471847859517364" />
+        <C c1="-0.2339566870376372 0.4904242754257829" c2="-0.24540660330308067 0.4959516387751579" to="-0.25656989886120746 0.5012586366143952" />
+        <C c1="-0.2788964208908666 0.511877744700875" c2="-0.3000766777437129 0.5215992844652402" to="-0.3202785448551504 0.5302939307188737" />
+        <C c1="-0.4010820917181404 0.5653627128576014" c2="-0.46624999951566976 0.5826250358404478" to="-0.5262950417126964 0.5909169132604698" />
+        <C c1="-0.586339129421235 0.5992794228286301" c2="-0.6412465573027798 0.5996922595942775" to="-0.7015336207473702 0.600730814694598" />
+        <C c1="-0.7618167965154524 0.6020570578565088" c2="-0.8274803154313152 0.6039566580826633" to="-0.908969867993953 0.6202297684474817" />
+        <C c1="-0.890290197616752 0.5930253763603188" c2="-0.857675727651281 0.5676211538052351" to="-0.8117857824265878 0.5428521004324969" />
+        <C c1="-0.7658990519350365 0.5178451568073049" c2="-0.7067436946209794 0.4929665980475315" to="-0.6350989641485398 0.4581766530080563" />
+        <C c1="-0.5634438380041548 0.4241559876925373" c2="-0.4792972274791442 0.3803801665433339" to="-0.38305973824845146 0.3448293696145893" />
+        <C c1="-0.33493713115232165 0.3273397947282251" c2="-0.28378677056015655 0.31227897854838754" to="-0.22961664065921947 0.305009216217761" />
+        <C c1="-0.21607390113967176 0.30320709691429915" c2="-0.20234216411548112 0.3019113007668838" to="-0.18842107495324167 0.3012410882257431" />
+        <C c1="-0.17452070416562895 0.29903771596221923" c2="-0.1604225833238311 0.298081373098984" to="-0.14612125793057668 0.29886871001232596" />
+        <C c1="-0.1175202660447629 0.3003206251875305" c2="-0.08812483519656139 0.307387195454471" to="-0.058 0.316" />
+        <C c1="-0.045333333333333344 0.342666666666667" c2="-0.03266666666666667 0.3693333333333331" to="-0.02 0.396" />
+        <Z />
+      </Path>
+      <Path id="middle" fill="url(fire)" stroke="#171336" strokeWidth="0.012">
+        <M to="-0.126 0.312" />
+        <C c1="-0.434 0.35" c2="-0.68 0.268" to="-0.92 0.368" />
+        <C c1="-0.762 0.126" c2="-0.498 0.086" to="-0.162 0.11" />
+        <Z />
+      </Path>
+      <Path id="lower" segments="s0 n1 n2 n3 n4 n5 s1 n6 n7 n8 n9 n10 n11 s2 s3" fill="url(fire)" stroke="#171336" strokeWidth="0.012">
+        <M to="-0.124 0.178" />
+        <C c1="-0.16802699019034642 0.17518853339794685" c2="-0.2077760104614015 0.17390420176742907" to="-0.24745755494743457 0.16706629487006505" />
+        <C c1="-0.26707595937052225 0.16409808700231954" c2="-0.2894910922678778 0.15403824730328852" to="-0.30947043097323684 0.14767500003313466" />
+        <C c1="-0.3299127161422736 0.14037334776903973" c2="-0.3502292717073901 0.1320857245796148" to="-0.3702259944798964 0.1233873422704803" />
+        <C c1="-0.45043450379824534 0.08814458689544878" c2="-0.5244117147764291 0.04858774031804886" to="-0.5890721544797586 0.022603740919408144" />
+        <C c1="-0.6538905145758632 -0.003700367383506218" c2="-0.7102306761533425 -0.018131438148667262" to="-0.7591473120463104 -0.011194720364142402" />
+        <C c1="-0.8079973572629048 -0.004123021478861227" c2="-0.8492343873697107 0.024700566142478262" to="-0.8883899744393016 0.07569599775817237" />
+        <C c1="-0.8782062861935431 0.022892663121197795" c2="-0.8610427359285738 -0.022142370125489134" to="-0.8365154251935892 -0.05677134329781616" />
+        <C c1="-0.8120578356699177 -0.09154164324983208" c2="-0.7801394037410072 -0.11570909542096075" to="-0.7427255993781839 -0.1313981744152379" />
+        <C c1="-0.7053442513931483 -0.14715304336448978" c2="-0.6625852979836768 -0.15466825604799328" to="-0.6171205172418278 -0.15749999271992132" />
+        <C c1="-0.5716598739367337 -0.1603401160879749" c2="-0.5235063456968462 -0.15852299803414638" to="-0.4754462197159532 -0.15583693185666192" />
+        <C c1="-0.42738107710383205 -0.15314069683209108" c2="-0.3794330638932314 -0.1496236092430376" to="-0.3342578423174975 -0.1488091820624949" />
+        <C c1="-0.28910006715698805 -0.1480301192371375" c2="-0.2474336878950478 -0.15141034708455667" to="-0.20425 -0.1469375" />
+        <C c1="-0.11874999999999986 -0.13974999999999993" c2="-0.03500000000000014 -0.11700000000000003" to="0.04 -0.078" />
+        <Z />
+      </Path>
+    </Group>
+    <Path fill="#fc6634" stroke="#171336" strokeWidth="0.008">
+      <M to="-0.228 -0.118" />
+      <C c1="-0.348 -0.152" c2="-0.594 -0.238" to="-0.768 -0.054" />
+      <C c1="-0.592 -0.364" c2="-0.21 -0.306" to="-0.062 -0.146" />
+      <Z />
+    </Path>
+    <Path fill="#f72b36">
+      <M to="-0.594 0.554" />
+      <C c1="-0.502 0.636" c2="-0.352 0.62" to="-0.214 0.55" />
+      <C c1="-0.382 0.6" c2="-0.472 0.668" to="-0.594 0.554" />
+      <Z />
+    </Path>
+    <InkStroke id="silk-1" fill="#fff3ae" spacing="2" width="0.01" profile="silk">
+      <M to="-0.978 0.588" />
+      <C c1="-0.82 0.418" c2="-0.676 0.56" to="-0.434 0.532" />
+    </InkStroke>
+    <InkStroke id="silk-2" fill="#ff4d31" spacing="3" width="0.014" profile="silk">
+      <M to="-0.98 0.214" />
+      <C c1="-0.804 -0.032" c2="-0.522 -0.174" to="-0.25 -0.12" />
+    </InkStroke>
+    <InkStroke id="silk-3" fill="#ff8738" spacing="3" width="0.01" profile="silk">
+      <M to="-0.976 0.338" />
+      <C c1="-0.868 0.28" c2="-0.83 0.042" to="-0.482 0.026" />
+    </InkStroke>
+    <InkStroke id="silk-4" fill="#fff3ae" spacing="4" width="0.008" profile="silk">
+      <M to="-0.58 -0.054" />
+      <C c1="-0.438 -0.312" c2="-0.844 -0.23" to="-0.974 0.028" />
+    </InkStroke>
+    <Path fill="#171336">
+      <M to="-0.41 -0.046" />
+      <C c1="-0.22 -0.018" c2="-0.02 0.088" to="0.18 0.12" />
+      <L to="0.214 -0.348" />
+      <L to="0.674 -0.508" />
+      <L to="0.932 -1.084" />
+      <L to="-1.016 -1.084" />
+      <C c1="-0.852 -0.54" c2="-0.416 -0.542" to="-0.378 -0.318" />
+      <Z />
+    </Path>
+    <Path fill="#c33141">
+      <M to="-0.198 0.09" />
+      <L to="0.258 0.058" />
+      <L to="0.248 -0.384" />
+      <L to="0.02 -0.524" />
+      <L to="-0.242 -0.192" />
+      <Z />
+    </Path>
+    <Path fill="#ff9861">
+      <M to="0.038 -0.158" />
+      <L to="0.264 -0.102" />
+      <L to="0.246 -0.334" />
+      <L to="0.076 -0.432" />
+      <Z />
+    </Path>
+    <Path id="cheek" segments="s0 s1 s2 s3 s4 s5 s6 s7 s8 s9 s10 s11" fill="url(skin)" stroke="#171336" strokeWidth="0.012">
+      <M to="-0.192 0.386" />
+      <C c1="0.044 0.628" c2="0.516 0.616" to="0.498 0.294" />
+      <C c1="0.482 0.21" c2="0.492 0.172" to="0.572 0.112" />
+      <C c1="0.62 0.074" c2="0.568 0.054" to="0.53 0.052" />
+      <C c1="0.498 0.04" c2="0.552 0.01" to="0.53 -0.004" />
+      <L to="0.5 -0.024" />
+      <C c1="0.53 -0.044" c2="0.51 -0.068" to="0.488 -0.07" />
+      <C c1="0.476 -0.104" c2="0.493 -0.143" to="0.45 -0.176" />
+      <C c1="0.4014328799869905 -0.21327244094021658" c2="0.33781524543912533 -0.19965422227967808" to="0.298 -0.185" />
+      <C c1="0.154 -0.132" c2="0.014 -0.148" to="-0.078 0.002" />
+      <C c1="-0.256 0.076" c2="-0.274 0.248" to="-0.192 0.386" />
+      <Z />
+    </Path>
+    <PaintLayer id="face-tones" target="cheek" mode="clip">
+      <Shade id="complexion" pass="light" space="material" blend="normal" pivot="0 0" reference="0">
+        <GradientMesh id="skin-turn" columns="-0.28 0 0.16 0.31 0.44 0.64" tolerance="2.1" maxStrips="144" fallback="#9b3755 #ffd496">
+          <Row>
+            <Node y="-0.26" slope="0" color="#892e53" />
+            <Node y="-0.26" slope="0" color="#b33d58" />
+            <Node y="-0.26" slope="0" color="#d66157" />
+            <Node y="-0.26" slope="0" color="#e08768" />
+            <Node y="-0.26" slope="0" color="#f09771" />
+            <Node y="-0.26" slope="0" color="#fdba74" />
+          </Row>
+          <Row>
+            <Node y="-0.09" slope="0" color="#9c3156" />
+            <Node y="-0.06" slope="0.32" color="#c74d5a" />
+            <Node y="-0.05" slope="0" color="#ef795d" />
+            <Node y="-0.09" slope="-0.2" color="#ffaa79" />
+            <Node y="-0.11" slope="0" color="#ffc686" />
+            <Node y="-0.1" slope="0.1" color="#ffda8c" />
+          </Row>
+          <Row>
+            <Node y="0.055" slope="0" color="#a1365e" />
+            <Node y="0.082" slope="0.36" color="#d75558" />
+            <Node y="0.123" slope="0.05" color="#fd8a62" />
+            <Node y="0.116" slope="-0.28" color="#ffad74" />
+            <Node y="0.07" slope="0" color="#ffd591" />
+            <Node y="0.11" slope="0.2" color="#ffe8ad" />
+          </Row>
+          <Row>
+            <Node y="0.25" slope="0" color="#782953" />
+            <Node y="0.228" slope="0.12" color="#b43752" />
+            <Node y="0.246" slope="0" color="#e56554" />
+            <Node y="0.2" slope="-0.28" color="#f69667" />
+            <Node y="0.185" slope="0.12" color="#ffb675" />
+            <Node y="0.21" slope="0" color="#ffdc8e" />
+          </Row>
+          <Row>
+            <Node y="0.59" slope="0" color="#592843" />
+            <Node y="0.59" slope="0" color="#8a2549" />
+            <Node y="0.59" slope="0" color="#ad3c53" />
+            <Node y="0.59" slope="0" color="#d75d54" />
+            <Node y="0.59" slope="0" color="#f4895e" />
+            <Node y="0.59" slope="0" color="#f5a773" />
+          </Row>
+        </GradientMesh>
+      </Shade>
+      <Shade id="far-plane" opacity="0.55" pass="shadow" space="light" blend="normal" pivot="0.305 0.12" reference="0">
+        <Ellipse center="0.025 0.1" rx="0.49" ry="0.55" fill="url(terminator)" />
+      </Shade>
+      <Shade id="warmth" opacity="0.84" pass="light" space="light" blend="normal" pivot="0.305 0.12" reference="0">
+        <Ellipse center="0.542 0.15" rx="0.51" ry="0.53" fill="url(key-light)" />
+      </Shade>
+      <Shade id="rebound" opacity="0.24" pass="reflected-light" space="material" blend="normal" pivot="0 0" reference="0">
+        <Ellipse center="0.17 -0.195" rx="0.32" ry="0.093" fill="url(bounce)" />
+      </Shade>
+      <Shade id="socket-depth" opacity="0.49" pass="shadow" space="material" blend="normal" pivot="0 0" reference="0">
+        <Ellipse center="0.324 0.244" rx="0.197" ry="0.086" fill="url(socket)" />
+      </Shade>
+      <Shade id="cheek-glow" opacity="0.64" pass="highlight" space="light" blend="normal" pivot="0.294 0.094" reference="0">
+        <Ellipse center="0.386 0.094" rx="0.094" ry="0.064" fill="url(key-light)" />
+        <Ellipse center="0.38 0.096" rx="0.021" ry="0.006" fill="#fff4bd" />
+      </Shade>
+    </PaintLayer>
+    <Path fill="#d34442" opacity="0.46">
+      <M to="-0.028 0.306" />
+      <C c1="0.098 0.296" c2="0.234 0.322" to="0.41 0.436" />
+      <C c1="0.272 0.206" c2="0.088 0.282" to="0.182 0.102" />
+      <C c1="0.222 -0.05" c2="0.026 0.078" to="-0.026 0.046" />
+      <Z />
+    </Path>
+    <Path fill="#991a38" opacity="0.55">
+      <M to="-0.084 0.316" />
+      <C c1="0.114 0.352" c2="0.146 0.264" to="0.342 0.386" />
+      <C c1="0.146 0.17" c2="0.058 0.288" to="0.096 0.094" />
+      <L to="0.052 0.074" />
+      <L to="-0.03 0.182" />
+      <Z />
+    </Path>
+    <Path fill="#ffad78">
+      <M to="0.474 0.206" />
+      <C c1="0.502 0.136" c2="0.6 0.096" to="0.582 0.07" />
+      <C c1="0.506 0.048" c2="0.464 0.088" to="0.44 0.124" />
+      <C c1="0.516 0.094" c2="0.504 0.112" to="0.474 0.206" />
+      <Z />
+    </Path>
+    <Path fill="#f06b58">
+      <M to="0.474 0.054" />
+      <C c1="0.482 0.094" c2="0.52 0.056" to="0.532 0.058" />
+      <C c1="0.506 0.052" c2="0.506 0.038" to="0.502 0.03" />
+      <Z />
+    </Path>
+    <InkStroke id="silk-5" fill="#600f45" width="0.01" profile="silk">
+      <M to="0.454 0.066" />
+      <C c1="0.468 0.086" c2="0.496 0.066" to="0.504 0.06" />
+    </InkStroke>
+    <Path fill="#ff8255">
+      <M to="0.394 -0.008" />
+      <C c1="0.452 0.012" c2="0.504 0.014" to="0.53 -0.002" />
+      <L to="0.484 -0.008" />
+      <L to="0.494 -0.036" />
+      <C c1="0.478 -0.086" c2="0.44 -0.03" to="0.394 -0.008" />
+      <Z />
+    </Path>
+    <Path fill="#600f45">
+      <M to="0.386 0.008" />
+      <C c1="0.422 -0.01" c2="0.468 -0.02" to="0.528 -0.002" />
+      <C c1="0.504 -0.018" c2="0.462 -0.038" to="0.386 0.008" />
+      <Z />
+    </Path>
+    <InkStroke id="silk-6" fill="#fffef0" width="0.01" profile="silk">
+      <M to="0.446 -0.034" />
+      <C c1="0.462 -0.042" c2="0.478 -0.04" to="0.488 -0.036" />
+    </InkStroke>
+    <InkStroke id="silk-7" fill="#fd9268" width="0.016" profile="silk">
+      <M to="0.432 -0.08" />
+      <C c1="0.456 -0.07" c2="0.476 -0.082" to="0.49 -0.07" />
+    </InkStroke>
+    <Ellipse center="0.286 0.09" rx="0.168" ry="0.09" fill="url(blush)" />
+    <Circle center="0.244 0.116" r="0.006" fill="#ca4b3a" />
+    <Circle center="0.272 0.102" r="0.008" fill="#ca4b3a" />
+    <Circle center="0.296 0.118" r="0.004" fill="#ca4b3a" />
+    <Circle center="0.348 0.108" r="0.004" fill="#ca4b3a" />
+    <Circle center="0.35 0.084" r="0.006" fill="#ca4b3a" />
+    <Circle center="0.224 0.082" r="0.004" fill="#ca4b3a" />
+    <Circle center="0.376 0.1" r="0.004" fill="#ca4b3a" />
+    <Path fill="#fd895e">
+      <M to="0.168 0.238" />
+      <C c1="0.302 0.304" c2="0.382 0.292" to="0.426 0.262" />
+      <C c1="0.338 0.354" c2="0.27 0.334" to="0.168 0.238" />
+      <Z />
+    </Path>
+    <InkStroke id="silk-8" fill="#600f45" width="0.034" profile="silk">
+      <M to="0.122 0.308" />
+      <C c1="0.262 0.32" c2="0.294 0.408" to="0.432 0.378" />
+    </InkStroke>
+    <InkStroke id="silk-9" fill="#ae1837" width="0.008" profile="silk">
+      <M to="0.138 0.31" />
+      <C c1="0.352 0.396" c2="0.358 0.394" to="0.41 0.394" />
+    </InkStroke>
+    <Path fill="#fffef0">
+      <M to="0.232 0.228" />
+      <C c1="0.306 0.31" c2="0.386 0.302" to="0.42 0.266" />
+      <C c1="0.42 0.144" c2="0.314 0.15" to="0.232 0.228" />
+      <Z />
+    </Path>
+    <Group clip="lid">
+      <Circle center="0.362 0.234" r="0.07" fill="#171336" />
+      <Circle center="0.362 0.234" r="0.062" fill="url(iris)" />
+      <Circle center="0.37 0.246" r="0.04" fill="#171336" />
+      <Path fill="#171336" opacity="0.46">
+        <M to="0.212 0.304" />
+        <L to="0.416 0.302" />
+        <L to="0.42 0.244" />
+        <C c1="0.358 0.278" c2="0.278 0.22" to="0.22 0.192" />
+        <Z />
+      </Path>
+      <Circle center="0.388 0.266" r="0.02" fill="#fffef0" />
+      <Circle center="0.322 0.222" r="0.01" fill="#fffef0" />
+      <Circle center="0.376 0.192" r="0.006" fill="#fffef0" />
+      <InkStroke id="silk-10" fill="#fffef0" width="0.01" profile="silk">
+        <M to="0.326 0.198" />
+        <C c1="0.348 0.172" c2="0.372 0.19" to="0.394 0.2" />
+      </InkStroke>
+    </Group>
+    <Path fill="#171336">
+      <M to="0.162 0.248" />
+      <C c1="0.226 0.24" c2="0.296 0.338" to="0.42 0.278" />
+      <L to="0.432 0.262" />
+      <C c1="0.348 0.298" c2="0.302 0.236" to="0.228 0.216" />
+      <L to="0.244 0.228" />
+      <Z />
+    </Path>
+    <InkStroke id="silk-11" fill="#171336" width="0.016" profile="silk">
+      <M to="0.216 0.224" />
+      <C c1="0.18 0.252" c2="0.184 0.29" to="0.174 0.298" />
+    </InkStroke>
+    <InkStroke id="silk-12" fill="#171336" width="0.012" profile="silk">
+      <M to="0.262 0.25" />
+      <C c1="0.234 0.27" c2="0.226 0.286" to="0.222 0.298" />
+    </InkStroke>
+    <InkStroke id="silk-13" fill="#600f45" width="0.012" profile="silk">
+      <M to="0.264 0.198" />
+      <C c1="0.316 0.176" c2="0.348 0.152" to="0.398 0.188" />
+    </InkStroke>
+    <InkStroke id="silk-14" fill="#fff3ae" width="0.01" profile="silk">
+      <M to="0.214 0.146" />
+      <C c1="0.272 0.168" c2="0.292 0.154" to="0.32 0.15" />
+    </InkStroke>
+    <Path id="crown" fill="url(fire)" stroke="#171336" strokeWidth="0.014">
+      <M to="-0.45 0.25" />
+      <C c1="-0.59 0.524" c2="-0.208 0.784" to="0.14 0.704" />
+      <C c1="0.356 0.712" c2="0.56 0.584" to="0.57 0.348" />
+      <C c1="0.408 0.368" c2="0.346 0.47" to="0.288 0.486" />
+      <C c1="0.204 0.322" c2="0.012 0.36" to="0.002 0.104" />
+      <C c1="-0.024 -0.06" c2="0.082 -0.07" to="0.018 -0.248" />
+      <C c1="-0.118 -0.178" c2="-0.126 -0.074" to="-0.212 -0.008" />
+      <C c1="-0.446 -0.244" c2="-0.572 0.128" to="-0.69 0.038" />
+      <C c1="-0.642 0.178" c2="-0.438 0.13" to="-0.45 0.25" />
+      <Z />
+    </Path>
+    <Path fill="url(lava)" stroke="#600f45" strokeWidth="0.008">
+      <M to="-0.508 0.35" />
+      <C c1="-0.424 0.696" c2="-0.09 0.744" to="0.158 0.692" />
+      <C c1="-0.05 0.712" c2="-0.274 0.474" to="-0.196 0.19" />
+      <C c1="-0.288 0.438" c2="-0.376 0.268" to="-0.436 0.156" />
+      <C c1="-0.416 0.3" c2="-0.4 0.404" to="-0.508 0.35" />
+      <Z />
+    </Path>
+    <Path fill="url(lava)" stroke="#171336" strokeWidth="0.01">
+      <M to="0.152 0.694" />
+      <C c1="0.44 0.758" c2="0.508 0.558" to="0.708 0.534" />
+      <C c1="0.64 0.5" c2="0.54 0.518" to="0.462 0.538" />
+      <C c1="0.562 0.428" c2="0.564 0.42" to="0.602 0.346" />
+      <C c1="0.414 0.396" c2="0.332 0.498" to="0.254 0.528" />
+      <C c1="0.258 0.404" c2="0.114 0.272" to="0.006 0.302" />
+      <C c1="0.146 0.338" c2="0.07 0.548" to="0.152 0.694" />
+      <Z />
+    </Path>
+    <Path fill="#ff9934">
+      <M to="0 0.654" />
+      <C c1="-0.034 0.53" c2="-0.058 0.448" to="-0.014 0.346" />
+      <C c1="-0.062 0.43" c2="-0.096 0.528" to="0 0.654" />
+      <Z />
+    </Path>
+    <Path fill="#600f45">
+      <M to="-0.092 0.418" />
+      <C c1="-0.174 0.204" c2="-0.07 0.018" to="0.022 -0.1" />
+      <C c1="-0.156 -0.002" c2="-0.246 0.204" to="-0.092 0.418" />
+      <Z />
+    </Path>
+    <Path fill="#ffc94b">
+      <M to="-0.354 0.544" />
+      <C c1="-0.256 0.66" c2="-0.064 0.714" to="0.066 0.696" />
+      <C c1="-0.004 0.672" c2="-0.078 0.61" to="-0.144 0.534" />
+      <L to="-0.156 0.564" />
+      <L to="-0.204 0.512" />
+      <L to="-0.212 0.546" />
+      <L to="-0.292 0.484" />
+      <L to="-0.278 0.516" />
+      <Z />
+    </Path>
+    <InkStroke id="silk-15" fill="#fff3ae" spacing="3" width="0.016" profile="silk">
+      <M to="-0.436 0.472" />
+      <C c1="-0.446 0.508" c2="-0.156 0.806" to="0.128 0.698" />
+    </InkStroke>
+    <InkStroke id="silk-16" fill="#fff3ae" spacing="2" width="0.018" profile="silk">
+      <M to="0.074 0.688" />
+      <C c1="0.464 0.78" c2="0.434 0.588" to="0.654 0.536" />
+    </InkStroke>
+    <InkStroke id="silk-17" fill="#ffba33" width="0.026" profile="silk">
+      <M to="0.038 0.306" />
+      <C c1="0.15 0.4" c2="0.06 0.566" to="0.222 0.668" />
+    </InkStroke>
+    <InkStroke id="silk-18" fill="#fffacd" width="0.012" profile="silk">
+      <M to="0.098 0.358" />
+      <C c1="0.182 0.578" c2="0.146 0.612" to="0.224 0.672" />
+    </InkStroke>
+    <InkStroke id="silk-19" fill="#fc3932" spacing="2" width="0.028" profile="silk">
+      <M to="0.362 0.47" />
+      <C c1="0.486 0.354" c2="0.684 0.222" to="0.778 0.412" />
+    </InkStroke>
+    <InkStroke id="silk-20" fill="#fff3ae" spacing="3" width="0.01" profile="silk">
+      <M to="0.424 0.446" />
+      <C c1="0.552 0.33" c2="0.674 0.296" to="0.738 0.398" />
+    </InkStroke>
+    <InkStroke id="silk-21" fill="#f23225" spacing="2" width="0.014" profile="silk">
+      <M to="-0.116 0.616" />
+      <C c1="-0.01 0.738" c2="0.048 0.826" to="0.246 0.778" />
+    </InkStroke>
+    <InkStroke id="silk-22" fill="#600f45" spacing="3" width="0.008" profile="silk">
+      <M to="-0.24 0.478" />
+      <C c1="-0.28 0.34" c2="-0.302 0.346" to="-0.412 0.194" />
+    </InkStroke>
+    <InkStroke id="silk-23" fill="#ff4d31" spacing="2" width="0.026" profile="silk">
+      <M to="0.052 0.404" />
+      <C c1="-0.168 0.212" c2="0.1 0.02" to="0.128 -0.086" />
+    </InkStroke>
+    <InkStroke id="silk-24" fill="#fff3ae" spacing="2" width="0.008" profile="silk">
+      <M to="0.026 0.338" />
+      <C c1="-0.05 0.148" c2="0.064 0.118" to="0.124 -0.074" />
+    </InkStroke>
+    <InkStroke id="silk-25" fill="#171336" width="0.044" profile="silk">
+      <M to="-0.262 0.194" />
+      <C c1="-0.364 0.644" c2="-0.032 0.814" to="0.22 0.682" />
+    </InkStroke>
+    <InkStroke id="silk-26" fill="#18c1ee" spacing="2" width="0.02" profile="silk">
+      <M to="-0.266 0.204" />
+      <C c1="-0.344 0.678" c2="0.002 0.758" to="0.11 0.714" />
+    </InkStroke>
+    <Circle center="-0.224 0.156" r="0.218" fill="#171336" />
+    <Shade id="dial-rim" opacity="1" pass="light" space="light" blend="normal" pivot="-0.224 0.156" reference="120">
+      <Circle center="-0.224 0.156" r="0.204" fill="url(metal)" stroke="#171336" strokeWidth="0.01" />
+      <Circle center="-0.224 0.156" r="0.193" fill="none" stroke="#ffdf72" strokeWidth="0.003" />
+    </Shade>
+    <Circle center="-0.224 0.156" r="0.174" fill="url(teal)" stroke="#171336" strokeWidth="0.012" />
+    <Circle center="-0.224 0.156" r="0.146" fill="#171336" stroke="#81fff3" strokeWidth="0.006" />
+    <Circle center="-0.224 0.156" r="0.126" fill="none" stroke="#2373a1" strokeWidth="0.004" />
+    <Circle center="-0.112 0.156" r="0.006" fill="#ffbf41" />
+    <Circle center="-0.118 0.122" r="0.0032" fill="#18c1ee" />
+    <Circle center="-0.134 0.09" r="0.0032" fill="#18c1ee" />
+    <Circle center="-0.158 0.066" r="0.0032" fill="#18c1ee" />
+    <Circle center="-0.19 0.05" r="0.0032" fill="#18c1ee" />
+    <Circle center="-0.224 0.044" r="0.006" fill="#ffbf41" />
+    <Circle center="-0.258 0.05" r="0.0032" fill="#18c1ee" />
+    <Circle center="-0.29 0.066" r="0.0032" fill="#18c1ee" />
+    <Circle center="-0.314 0.09" r="0.0032" fill="#18c1ee" />
+    <Circle center="-0.33 0.122" r="0.0032" fill="#18c1ee" />
+    <Circle center="-0.336 0.156" r="0.006" fill="#ffbf41" />
+    <Circle center="-0.33 0.19" r="0.0032" fill="#18c1ee" />
+    <Circle center="-0.314 0.222" r="0.0032" fill="#18c1ee" />
+    <Circle center="-0.29 0.246" r="0.0032" fill="#18c1ee" />
+    <Circle center="-0.258 0.262" r="0.0032" fill="#18c1ee" />
+    <Circle center="-0.224 0.268" r="0.006" fill="#ffbf41" />
+    <Circle center="-0.19 0.262" r="0.0032" fill="#18c1ee" />
+    <Circle center="-0.158 0.246" r="0.0032" fill="#18c1ee" />
+    <Circle center="-0.134 0.222" r="0.0032" fill="#18c1ee" />
+    <Circle center="-0.118 0.19" r="0.0032" fill="#18c1ee" />
+    <Path fill="#81fff3">
+      <M to="-0.312 0.122" />
+      <L to="-0.254 0.198" />
+      <L to="-0.17 0.212" />
+      <L to="-0.134 0.19" />
+      <L to="-0.218 0.142" />
+      <L to="-0.26 0.072" />
+      <Z />
+    </Path>
+    <Path fill="#ffbf41">
+      <M to="-0.312 0.122" />
+      <L to="-0.188 0.266" />
+      <L to="-0.218 0.172" />
+      <Z />
+    </Path>
+    <Path fill="#ff4d31">
+      <M to="-0.218 0.172" />
+      <L to="-0.134 0.19" />
+      <L to="-0.26 0.072" />
+      <Z />
+    </Path>
+    <Circle center="-0.218 0.172" r="0.02" fill="#171336" stroke="#fff3ae" strokeWidth="0.004" />
+    <Shade id="pinpoint" pass="highlight" space="light" blend="screen" backdrop="#171336" pivot="-0.218 0.172" reference="0">
+      <Circle center="-0.209 0.172" r="0.006" fill="#ffefb2" />
+    </Shade>
+    <Shade id="hard-glint" opacity="1" pass="highlight" space="light" blend="normal" pivot="-0.224 0.156" reference="128">
+      <InkStroke id="brass-27" fill="#fffef0" width="0.024" profile="brass">
+        <M to="-0.4 0.218" />
+        <C c1="-0.348 0.376" c2="-0.16 0.366" to="-0.088 0.29" />
+      </InkStroke>
+      <InkStroke id="silk-28" fill="#fff3ae" spacing="2" width="0.01" profile="silk">
+        <M to="-0.342 0.014" />
+        <C c1="-0.238 -0.072" c2="-0.09 -0.014" to="-0.038 0.15" />
+      </InkStroke>
+      <Path fill="#fffef0">
+        <M to="-0.374 0.338" />
+        <Q c="-0.372 0.28" to="-0.334 0.276" />
+        <Q c="-0.372 0.27" to="-0.374 0.214" />
+        <Q c="-0.376 0.27" to="-0.414 0.276" />
+        <Q c="-0.376 0.282" to="-0.374 0.338" />
+        <Z />
+      </Path>
+      <Path fill="#fffef0">
+        <M to="-0.182 0.338" />
+        <Q c="-0.182 0.316" to="-0.166 0.314" />
+        <Q c="-0.182 0.312" to="-0.182 0.29" />
+        <Q c="-0.182 0.312" to="-0.198 0.314" />
+        <Q c="-0.182 0.316" to="-0.182 0.338" />
+        <Z />
+      </Path>
+    </Shade>
+    <InkStroke id="silk-29" fill="#ff9450" spacing="2" width="0.018" profile="silk">
+      <M to="-0.816 0.304" />
+      <C c1="-0.742 0.272" c2="-0.568 0.262" to="-0.472 0.276" />
+    </InkStroke>
+    <InkStroke id="silk-30" fill="#ffd759" spacing="3" width="0.01" profile="silk">
+      <M to="-0.776 0.296" />
+      <C c1="-0.678 0.27" c2="-0.582 0.276" to="-0.524 0.278" />
+    </InkStroke>
+    <InkStroke id="silk-31" fill="#ff8c34" width="0.02" profile="silk">
+      <M to="-0.578 0.146" />
+      <C c1="-0.326 0.156" c2="-0.466 -0.072" to="-0.234 -0.074" />
+    </InkStroke>
+    <InkStroke id="silk-32" fill="#fff094" spacing="2" width="0.01" profile="silk">
+      <M to="-0.434 0.502" />
+      <C c1="-0.318 0.638" c2="-0.164 0.704" to="-0.068 0.696" />
+    </InkStroke>
+    <InkStroke id="silk-33" fill="#ffb033" width="0.02" profile="silk">
+      <M to="0.144 0.67" />
+      <C c1="0.366 0.698" c2="0.436 0.51" to="0.604 0.528" />
+    </InkStroke>
+    <InkStroke id="silk-34" fill="#fff3ae" spacing="2" width="0.008" profile="silk">
+      <M to="0.198 0.678" />
+      <C c1="0.308 0.702" c2="0.444 0.558" to="0.486 0.564" />
+    </InkStroke>
+    <InkStroke id="brass-35" fill="#fff3ae" width="0.032" profile="brass">
+      <M to="-0.352 0.512" />
+      <C c1="-0.314 0.558" c2="-0.21 0.616" to="-0.146 0.616" />
+    </InkStroke>
+    <InkStroke id="silk-36" fill="#fff3ae" spacing="2" width="0.008" profile="silk">
+      <M to="-0.122 0.326" />
+      <C c1="-0.128 0.42" c2="-0.048 0.424" to="-0.024 0.568" />
+    </InkStroke>
+    <InkStroke id="silk-37" fill="#fc6242" spacing="2" width="0.016" profile="silk">
+      <M to="-0.052 0.218" />
+      <C c1="-0.02 -0.038" c2="-0.03 -0.03" to="0.072 -0.162" />
+    </InkStroke>
+    <InkStroke id="silk-38" fill="#fffef0" width="0.01" profile="silk">
+      <M to="0.504 0.14" />
+      <C c1="0.534 0.112" c2="0.586 0.09" to="0.572 0.078" />
+    </InkStroke>
+    <Circle center="0.278 0.138" r="0.006" fill="#fff3ae" />
+    <Circle center="0.296 0.134" r="0.004" fill="#fff3ae" />
+    <Circle center="0.384 0.216" r="0.004" fill="#81fff3" />
+    <InkStroke id="silk-39" fill="#ffae8a" width="0.012" profile="silk">
+      <M to="0.33 -0.118" />
+      <C c1="0.386 -0.136" c2="0.428 -0.132" to="0.45 -0.116" />
+    </InkStroke>
+    <Path fill="url(teal)" stroke="#171336" strokeWidth="0.014">
+      <M to="-0.748 -1.02" />
+      <C c1="-0.56 -0.882" c2="-0.408 -0.52" to="-0.234 -0.42" />
+      <C c1="0.164 -0.246" c2="0.448 -0.384" to="0.716 -0.778" />
+      <L to="0.85 -1.02" />
+      <Z />
+    </Path>
+    <Path id="sleeve" segments="s0 n1 n2 n3 n4 n5 n6 n7 s1 n8 s2 s3 n9 n10 n11 n12 n13 n14 s4" fill="#185272" stroke="#171336" strokeWidth="0.014">
+      <M to="-0.786 -1.22" />
+      <C c1="-0.7811427030475494 -1.1570268916548119" c2="-0.790555023278165 -1.0889406871212592" to="-0.8271769689824774 -1.0064359510120469" />
+      <C c1="-0.8314241799786946 -0.9963500998974579" c2="-0.8358667949170533 -0.986196909915426" to="-0.8403570856695121 -0.9760771449748911" />
+      <C c1="-0.8426018065728905 -0.9710175543297102" c2="-0.844857657090656 -0.9659668626155604" to="-0.8471023967083018 -0.9609402602887841" />
+      <C c1="-0.8482869243216234 -0.9566425537149802" c2="-0.8484307833711292 -0.9530767574223383" to="-0.8490689362443563 -0.949187484872044" />
+      <C c1="-0.8511668098735923 -0.9339430269521405" c2="-0.8529815098387343 -0.9191548628647759" to="-0.8544753505980898 -0.9048425079872509" />
+      <C c1="-0.85746701836463 -0.8762150576868163" c2="-0.8591619424417986 -0.8494999926962641" to="-0.8594134752559998 -0.8247469857615002" />
+      <C c1="-0.8610901950968814 -0.725273928370895" c2="-0.8364052796098462 -0.6594401202682303" to="-0.7981376121300723 -0.6151866416605754" />
+      <C c1="-0.7200427421764237 -0.5277518647537092" c2="-0.609637721394048 -0.5114990665415914" to="-0.48758603265315503 -0.526034602550956" />
+      <C c1="-0.3816613582266834 -0.5381078162191554" c2="-0.2934244182713988 -0.5693644624384135" to="-0.22928639339613882 -0.6181468545401547" />
+      <C c1="-0.16415830903492548 -0.6676099125384886" c2="-0.12485531269952574 -0.7334119725190759" to="-0.106 -0.822" />
+      <L to="-0.064 -1.02" />
+      <C c1="-0.12419452436890743 -1.036647514496375" c2="-0.1842636890777312 -1.0533812137590608" to="-0.24458357310672266 -1.069942543489128" />
+      <C c1="-0.30554874020781614 -1.0860602411071265" c2="-0.37158355673668747 -1.0986925547435276" to="-0.4372015672350202 -1.1116114225259235" />
+      <C c1="-0.47002981299968816 -1.1180576285627135" c2="-0.5027809818046282 -1.124556825009318" to="-0.5349764418642796 -1.1314380712183079" />
+      <C c1="-0.5510762477198519 -1.134877267192602" c2="-0.5670406651999942 -1.1384095426750036" to="-0.5828297820652549 -1.142062337330137" />
+      <C c1="-0.5984649281126998 -1.1458209869225193" c2="-0.6151915041625023 -1.1488292783882792" to="-0.6257565433041583 -1.156073626478391" />
+      <C c1="-0.6745310386258042 -1.1805724109447602" c2="-0.7251160216089833 -1.2038264851438234" to="-0.786 -1.22" />
+      <Z />
+    </Path>
+    <PaintLayer id="weave" target="sleeve" mode="clip">
+      <Shade id="elbow" opacity="0.8" pass="shadow" space="material" blend="multiply" backdrop="#185272" pivot="0 0" reference="0">
+        <Path fill="#6051a2">
+          <M to="-0.93 -1.1" />
+          <C c1="-0.5 -1.03" c2="-0.59 -0.53" to="-0.05 -0.58" />
+          <L to="0.03 -1.2" />
+          <Z />
+        </Path>
+      </Shade>
+      <Shade id="cloth-wash" opacity="0.84" pass="light" space="light" blend="normal" pivot="-0.492 -0.915" reference="0">
+        <Ellipse center="-0.235 -0.9" rx="0.55" ry="0.62" fill="url(velvet)" />
+      </Shade>
+      <Shade id="thread" opacity="0.52" pass="reflected-light" space="material" blend="normal" pivot="0 0" reference="0">
+        <Path fill="none" stroke="#4697a7" strokeWidth="0.006">
+          <M to="-0.83 -1.05" />
+          <C c1="-0.83 -0.68" c2="-0.57 -0.658" to="-0.4 -0.62" />
+        </Path>
+        <Path fill="none" stroke="#92d2c6" strokeWidth="0.004" strokeDasharray="0.011 0.015">
+          <M to="-0.805 -1.05" />
+          <C c1="-0.805 -0.69" c2="-0.57 -0.69" to="-0.38 -0.635" />
+        </Path>
+      </Shade>
+    </PaintLayer>
+    <Path fill="url(scarf)" stroke="#171336" strokeWidth="0.012">
+      <M to="0.042 -0.588" />
+      <C c1="0.316 -0.484" c2="0.574 -0.622" to="0.806 -1.02" />
+      <L to="0.332 -1.02" />
+      <C c1="0.236 -0.694" c2="0.214 -0.76" to="0.042 -0.588" />
+      <Z />
+    </Path>
+    <InkStroke id="silk-40" fill="#81fff3" spacing="2" width="0.02" profile="silk">
+      <M to="0.284 -0.616" />
+      <C c1="0.412 -0.526" c2="0.62 -0.818" to="0.734 -1.016" />
+    </InkStroke>
+    <Path fill="#ffbf41">
+      <M to="0.214 -0.74" />
+      <C c1="0.402 -0.7" c2="0.652 -0.902" to="0.676 -1.02" />
+      <L to="0.514 -1.02" />
+      <Q c="0.42 -0.774" to="0.258 -0.83" />
+      <Z />
+    </Path>
+    <Path fill="#171336">
+      <M to="-0.524 -0.886" />
+      <C c1="-0.412 -0.748" c2="-0.282 -0.728" to="-0.196 -0.83" />
+      <C c1="-0.28 -0.752" c2="-0.47 -0.966" to="-0.488 -1.016" />
+      <L to="-0.65 -1.018" />
+      <Z />
+    </Path>
+    <Shade id="nap" opacity="0.48" pass="highlight" space="material" blend="normal" pivot="0 0" reference="0">
+      <InkStroke fill="#79bab9" spacing="0.4" width="0.016" profile="canvas">
+        <M to="-0.817 -0.79" />
+        <C c1="-0.74 -0.66" c2="-0.63 -0.65" to="-0.53 -0.62" />
+      </InkStroke>
+    </Shade>
+    <InkStroke id="canvas-44" fill="#08cdda" spacing="0.32" width="0.038" profile="canvas">
+      <M to="-0.488 -0.94" />
+      <C c1="-0.406 -0.83" c2="-0.29 -0.774" to="-0.192 -0.842" />
+    </InkStroke>
+    <Group id="collar">
+      <Path fill="#171336">
+        <M to="-0.51 -0.144" />
+        <C c1="-0.378 -0.044" c2="-0.236 -0.13" to="-0.036 -0.212" />
+        <C c1="0.184 -0.268" c2="0.392 -0.266" to="0.548 -0.12" />
+        <C c1="0.666 -0.18" c2="0.602 -0.36" to="0.51 -0.48" />
+        <C c1="0.396 -0.64" c2="0.192 -0.638" to="0.084 -0.834" />
+        <C c1="-0.078 -0.596" c2="-0.53 -0.69" to="-0.56 -0.416" />
+        <C c1="-0.654 -0.372" c2="-0.644 -0.22" to="-0.51 -0.144" />
+        <Z />
+      </Path>
+      <Path fill="url(scarf)">
+        <M to="-0.528 -0.154" />
+        <C c1="-0.284 -0.028" c2="-0.008 -0.414" to="0.536 -0.15" />
+        <C c1="0.658 -0.276" c2="0.344 -0.502" to="0.06 -0.494" />
+        <C c1="-0.29 -0.55" c2="-0.488 -0.34" to="-0.574 -0.4" />
+        <C c1="-0.656 -0.34" c2="-0.632 -0.234" to="-0.528 -0.154" />
+        <Z />
+      </Path>
+      <Path fill="#062753">
+        <M to="-0.534 -0.132" />
+        <C c1="-0.186 -0.05" c2="0.12 -0.46" to="0.588 -0.164" />
+        <C c1="0.246 -0.478" c2="-0.14 -0.132" to="-0.534 -0.132" />
+        <Z />
+      </Path>
+      <Path fill="url(teal)">
+        <M to="-0.572 -0.402" />
+        <C c1="-0.372 -0.306" c2="0.018 -0.706" to="0.538 -0.33" />
+        <C c1="0.444 -0.554" c2="0.24 -0.566" to="0.08 -0.788" />
+        <C c1="-0.072 -0.604" c2="-0.534 -0.652" to="-0.572 -0.402" />
+        <Z />
+      </Path>
+      <InkStroke id="silk-45" fill="#81fff3" width="0.066" profile="silk">
+        <M to="-0.628 -0.3" />
+        <C c1="-0.502 -0.05" c2="-0.174 -0.384" to="0.398 -0.26" />
+      </InkStroke>
+      <InkStroke id="silk-46" fill="#fffef0" spacing="3" width="0.016" profile="silk">
+        <M to="-0.576 -0.236" />
+        <C c1="-0.316 -0.138" c2="-0.252 -0.39" to="0.34 -0.278" />
+      </InkStroke>
+      <InkStroke id="canvas-47" fill="#0b7f9e" spacing="0.38" width="0.046" profile="canvas">
+        <M to="-0.576 -0.248" />
+        <C c1="-0.4 -0.188" c2="-0.196 -0.4" to="0.116 -0.394" />
+      </InkStroke>
+      <InkStroke id="silk-48" fill="#18c1ee" spacing="2" width="0.032" profile="silk">
+        <M to="-0.368 -0.476" />
+        <C c1="0.13 -0.624" c2="0.242 -0.524" to="0.512 -0.394" />
+      </InkStroke>
+      <InkStroke id="silk-49" fill="#171336" spacing="2" width="0.02" profile="silk">
+        <M to="0.066 -0.734" />
+        <C c1="0.14 -0.62" c2="0.294 -0.582" to="0.336 -0.498" />
+      </InkStroke>
+      <InkStroke id="silk-50" fill="#81fff3" width="0.036" profile="silk">
+        <M to="0.012 -0.446" />
+        <C c1="0.278 -0.434" c2="0.492 -0.324" to="0.558 -0.208" />
+      </InkStroke>
+    </Group>
+    <Circle center="-0.592 0.04" r="0.00762" fill="#fffef0" opacity="0.44" />
+    <Circle center="-0.734 -0.222" r="0.002" fill="#fffef0" opacity="0.54" />
+    <Circle center="-0.73 0.116" r="0.002" fill="#fffef0" opacity="0.53" />
+    <Circle center="-0.572 -0.34" r="0.01026" fill="#fffef0" opacity="0.39" />
+    <Circle center="-0.514 -0.398" r="0.00426" fill="#fffef0" opacity="0.46" />
+    <Circle center="0.674 0.666" r="0.00966" fill="#fffef0" opacity="0.8" />
+    <Circle center="0.772 -0.04" r="0.00516" fill="#fffef0" opacity="0.91" />
+    <Circle center="-0.13 -0.352" r="0.002" fill="#fffef0" opacity="0.36" />
+    <Circle center="0.42 -0.222" r="0.0037" fill="#fffef0" opacity="0.76" />
+    <Circle center="-0.796 0.914" r="0.00224" fill="#fffef0" opacity="0.82" />
+    <Circle center="0.632 -0.462" r="0.0152" fill="#fffef0" opacity="0.48" />
+    <Circle center="0.326 -0.886" r="0.0131" fill="#fffef0" opacity="0.46" />
+    <Circle center="-0.386 -0.79" r="0.00204" fill="#fffef0" opacity="0.95" />
+    <Circle center="0.596 0.452" r="0.00274" fill="#fffef0" opacity="0.85" />
+    <Circle center="-0.44 -0.582" r="0.0025" fill="#fffef0" opacity="0.81" />
+    <Circle center="-0.722 0.308" r="0.00264" fill="#fffef0" opacity="0.83" />
+    <Circle center="-0.868 -0.496" r="0.01072" fill="#fffef0" opacity="0.54" />
+    <Circle center="-0.938 0.102" r="0.01422" fill="#fffef0" opacity="0.49" />
+    <Circle center="-0.684 -0.15" r="0.00478" fill="#fffef0" opacity="0.49" />
+    <Circle center="-0.71 -0.746" r="0.0081" fill="#fffef0" opacity="0.81" />
+    <Circle center="-0.57 0.386" r="0.0084" fill="#fffef0" opacity="0.41" />
+    <Circle center="0.7 0.99" r="0.00232" fill="#fffef0" opacity="0.66" />
+    <Circle center="-0.298 -0.994" r="0.01596" fill="#fffef0" opacity="0.65" />
+    <Circle center="-0.062 -0.446" r="0.00632" fill="#fffef0" opacity="0.94" />
+    <Circle center="0.99 -0.526" r="0.00546" fill="#fffef0" opacity="0.95" />
+    <Circle center="-0.936 -0.316" r="0.01044" fill="#fffef0" opacity="0.4" />
+    <Circle center="0.956 0.372" r="0.00258" fill="#fffef0" opacity="0.45" />
+    <Circle center="-0.522 0.576" r="0.00222" fill="#fffef0" opacity="0.77" />
+    <Circle center="-0.136 -0.538" r="0.01258" fill="#fffef0" opacity="0.6" />
+    <Circle center="-0.858 -0.398" r="0.00388" fill="#fffef0" opacity="0.6" />
+    <Circle center="-0.678 -0.11" r="0.00494" fill="#fffef0" opacity="0.55" />
+    <Circle center="-0.828 -0.258" r="0.00996" fill="#fffef0" opacity="0.49" />
+    <Circle center="-0.08 -0.47" r="0.01158" fill="#fffef0" opacity="0.71" />
+    <Circle center="-0.958 -0.016" r="0.00436" fill="#fffef0" opacity="0.97" />
+    <Circle center="0.338 -0.428" r="0.00794" fill="#fffef0" opacity="0.47" />
+    <Circle center="-0.768 0.368" r="0.0078" fill="#fffef0" opacity="0.61" />
+    <Circle center="-0.946 -0.664" r="0.00322" fill="#fffef0" opacity="0.51" />
+    <Circle center="-0.68 -0.922" r="0.00232" fill="#fffef0" opacity="0.68" />
+    <Circle center="0.458 -0.252" r="0.01068" fill="#fffef0" opacity="0.79" />
+    <Path fill="#fffef0">
+      <M to="0.564 -0.304" />
+      <Q c="0.566 -0.362" to="0.604 -0.366" />
+      <Q c="0.566 -0.372" to="0.564 -0.428" />
+      <Q c="0.562 -0.372" to="0.524 -0.366" />
+      <Q c="0.562 -0.36" to="0.564 -0.304" />
+      <Z />
+    </Path>
+    <Path fill="#fffef0">
+      <M to="-0.712 -0.538" />
+      <Q c="-0.712 -0.566" to="-0.694 -0.568" />
+      <Q c="-0.712 -0.57" to="-0.712 -0.598" />
+      <Q c="-0.712 -0.57" to="-0.73 -0.568" />
+      <Q c="-0.712 -0.566" to="-0.712 -0.538" />
+      <Z />
+    </Path>
+    <Path fill="#fff3ae">
+      <M to="0.74 0.252" />
+      <Q c="0.74 0.22" to="0.762 0.218" />
+      <Q c="0.74 0.214" to="0.74 0.184" />
+      <Q c="0.74 0.214" to="0.718 0.218" />
+      <Q c="0.74 0.222" to="0.74 0.252" />
+      <Z />
+    </Path>
+  </Root>
+</Document>

@@ -1,3 +1,4 @@
+import { shadeCommand } from './shade-review'
 import { contourCommand } from './contour-review'
 import { brushSheetCommand } from './brush-sheet'
 import {benchmarkCommand} from './illustration-benchmark'
@@ -46,6 +47,7 @@ export function proof(svg: string, mode: Mode) {
 
 export function illustrationCommand(args: string[], flags: Record<string, string>) {
   const [action, file] = args
+  if (action === 'shade' && file) return shadeCommand(file, flags)
   if (action === 'edit' && file && (flags.recipe || flags.preview || flags.undo))
     return contourCommand(file, flags)
   if (action === 'brush-sheet') return brushSheetCommand(args,flags)
@@ -63,14 +65,15 @@ export function illustrationCommand(args: string[], flags: Record<string, string
     const times =
       flags.time === undefined ? Array.from({ length: frames }, (_, i) => i / spec.fps) : [Number(flags.time)]
     const records = times.map((time, i) => {
-      const { doc, controls } = buildDesign(seek(time))
+      const notes: string[] = []
+      const { doc, controls } = buildDesign(seek(time), notes)
       const { svg, warnings } = compileToSvg(doc)
       const name = 'frame-' + String(i).padStart(4, '0')
       mkdirSync(dir, { recursive: true })
       if (format !== 'png') writeFileSync(join(dir, name + '.svg'), svg)
       if (format !== 'svg') writeFileSync(join(dir, name + '.png'), renderIsolated(svg, { width }).bytes)
       writeFileSync(join(dir, name + '.json'), JSON.stringify(controls))
-      return { name, time, warnings }
+      return { name, time, warnings: [...notes, ...warnings] }
     })
     writeFileSync(join(dir, 'frames.json'), JSON.stringify({ spec, format, records }, null, 2))
     console.log(JSON.stringify({ directory: dir, count: records.length, fps: spec.fps }))
@@ -88,7 +91,8 @@ export function illustrationCommand(args: string[], flags: Record<string, string
         throw Error('Use --recipe for saved contour changes, or --preview --revision with an array')
       source = editPath(source, flags.target, edits)
     }
-    const { doc, controls } = buildDesign(source)
+    const notes: string[] = []
+    const { doc, controls } = buildDesign(source, notes)
     const { svg, warnings } = compileToSvg(doc)
     const png = renderIsolated(svg, { width }).bytes
     const dir = resolve(flags.out ?? 'illustration')
@@ -98,7 +102,7 @@ export function illustrationCommand(args: string[], flags: Record<string, string
     writeFileSync(join(dir, 'controls.json'), JSON.stringify(controls, null, 2))
     if (action === 'edit') writeFileSync(join(dir, 'source.xml'), documentToXml(source))
     writeFileSync(join(dir, 'source.json'), JSON.stringify(source, null, 2))
-    console.log(JSON.stringify({ directory: dir, warnings, controls: Object.keys(controls) }))
+    console.log(JSON.stringify({ directory: dir, warnings: [...notes, ...warnings], controls: Object.keys(controls) }))
     return
   }
   if (action !== 'review' || !file)

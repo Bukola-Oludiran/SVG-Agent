@@ -164,6 +164,8 @@ export interface KineticTextAnim extends AnimBase {
 export type Anim = DrawOnAnim | FadeInAnim | SlideInAnim | KineticTextAnim
 
 export interface Group extends Base {
+  shade?: import('../illustration/shading').ShadePass
+  mesh?: import('../illustration/mesh').GradientMesh
   paintLayer?: {target:string; mode:'clip'|'follow'}
   /** Generated rig groups use document-space offsets in the player. */
   documentUnits?: boolean
@@ -231,6 +233,8 @@ export interface PathShape extends Base {
   brush?: import('../illustration/brush').BrushRecipe
   /** Compiler-only flag for fine pressure contours. */
   brushOutline?: boolean
+  /** Keep small generated mesh bands distinct during SVG emission. */
+  meshBand?: boolean
   kind: 'path'
   commands: PathCmd[]
   /** Set only when a `limb` lowers to this path: its joints, emitted as `data-joints` so a rig

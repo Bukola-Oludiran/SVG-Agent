@@ -2559,7 +2559,7 @@ function buildShapeEl(
         tag: 'path',
         attrs: {
           ...id,
-          d: commandsToD(shape.commands, identityConv, shape.brushOutline ? 6 : 3),
+          d: commandsToD(shape.commands, identityConv, shape.brushOutline || shape.meshBand ? 6 : 3),
           // A lowered Limb keeps its joints (in this element's own coordinates) for rigging.
           ...(shape.joints ? { 'data-joints': shape.joints.map((p) => `${fmt(p.x, 4)} ${fmt(p.y, 4)}`).join(', ') } : {}),
           ...transformAttr(shape.transform),
@@ -2735,7 +2735,7 @@ function fitMatrix(box: AABB, marginIn: number): Mat {
 export function resolve(doc: Document): ResolvedDoc {
   const warnings: string[] = []
   const palette = doc.palette ?? {}
-  doc = expandBrushes(buildDesign(expandScenery(doc, warnings)).doc)
+  doc = expandBrushes(buildDesign(expandScenery(doc, warnings), warnings).doc)
   const rasterAssets = validateGovernedRasterDocument(doc)
   // Pinned pass order:
   //   applyConstraints → applyConstruction → applyMaterials → expandConics → applyImperfection → defEl

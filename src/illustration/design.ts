@@ -1,3 +1,6 @@
+import { IDENT, mul, type Mat } from '../coords/mat'
+import { matrix } from './cast'
+import { expandShading, localLight } from './shading'
 import { paintLayers } from './paint-layer'
 import { interpolateContour } from './contour'
 import { castShadow, castShadows } from './cast'
@@ -56,6 +59,7 @@ const lists = new Set([
   'thumb',
 ])
 const words = new Set([
+  'keySpace',
   'pupilShape',
   'reflection',
   'lightSide',
@@ -107,12 +111,13 @@ function construct(id: string, r: Design, joints?: Record<string, Landmark>): Dr
   if (r.type === 'Hand') return drawHand(id, r)
   return feature(id, r)
 }
-export function buildDesign(doc: Document) {
-  return expandDesign(doc, false)
+export function buildDesign(doc: Document, warnings: string[] = []) {
+  return expandDesign(doc, false, warnings)
 }
 function expandDesign(
   doc: Document,
   restPose: boolean,
+  warnings: string[] = [],
 ): { doc: Document; controls: Record<string, unknown> } {
   let layers = false,
     follow = false
@@ -120,7 +125,7 @@ function expandDesign(
   const defs: Def[] = []
   const ids = new Set<string>()
   const recipes = new Map<string, Design>()
-  let shadows = false
+  let shadows = false, shading = false
   let active = false,
     duplicate: string | undefined,
     remaining = 24000
@@ -128,13 +133,13 @@ function expandDesign(
     if (id && ids.has(id)) duplicate = id
     if (id) ids.add(id)
   }
-  function childrenOf(shapes: Shape[]): Shape[] {
+  function childrenOf(shapes: Shape[], parent: Mat): Shape[] {
     const bindings = new Map<string, Record<string, Landmark>>()
     return shapes.map((s) => {
       const recipe = s.kind === 'group' ? s.design : undefined
       const anchor = recipe && 'anchor' in recipe ? recipe.anchor : undefined
       if (anchor && s.transform) throw Error('Apply transforms to the parent group of anchored shapes')
-      const result = visit(s, anchor ? bindings.get(anchor) : undefined)
+      const result = visit(s, anchor ? bindings.get(anchor) : undefined, parent)
       if (s.kind !== 'group' || !s.id || !s.design) return result
       if (s.design.type === 'Anatomy' && !s.transform) {
         bindings.set(s.id, (controls[s.id] as { joints: Record<string, Landmark> }).joints)
@@ -151,7 +156,8 @@ function expandDesign(
       return result
     })
   }
-  function visit(s: Shape, joints?: Record<string, Landmark>): Shape {
+  function visit(s: Shape, joints?: Record<string, Landmark>, parent = IDENT): Shape {
+    const world = s.transform ? mul(parent, matrix(s.transform)) : parent
     reserve(s.id)
     if (s.kind === 'path' && (s.morphTo != null || s.phase != null)) {
       const { morphTo, phase = 0, ...shape } = s
@@ -169,6 +175,11 @@ function expandDesign(
       if (s.id) controls[s.id] = { phase: t, morphTo }
       return { ...shape, commands: interpolateContour(s.commands, end.shape.commands, t) }
     }
+    if (s.kind === 'group' && (s.shade || s.mesh)) {
+      if (!s.id || !/^[a-zA-Z][\w-]{0,54}$/.test(s.id) || s.design || s.scenery || s.paintLayer || (s.shade && s.mesh))
+        throw Error('Give each Shade or GradientMesh its own ID and group')
+      active = shading = true
+    }
     if (s.kind === 'group' && s.paintLayer) {
       if (s.design || s.scenery) throw Error('A PaintLayer cannot also be a design')
       active = layers = true
@@ -181,6 +192,12 @@ function expandDesign(
       const { design, ...rest } = s
       const parsed = designSchema.parse(design)
       if (restPose && 'tick' in parsed) parsed.tick = 0
+      if ((parsed.type === 'Surface' || parsed.type === 'Garment') && parsed.keySpace === 'light' && doc.globalLight) {
+        const [x, y, z] = parsed.key
+        const angle = localLight(world, doc.globalLight.angleDeg)
+        const r = Math.hypot(x, y)
+        parsed.key = [Math.cos(angle) * r, Math.sin(angle) * r, z]
+      }
       recipes.set(s.id, parsed)
       if (parsed.type === 'CastShadow') {
         if (s.transform || s.clip || s.mask || s.paint?.opacity != null)
@@ -198,8 +215,8 @@ function expandDesign(
       return { ...rest, children, documentUnits: true }
     }
     if (active && --remaining < 0) throw Error('Illustration exceeds the shape limit')
-    if ('children' in s) return { ...s, children: childrenOf(s.children) }
-    if ('child' in s) return { ...s, child: visit(s.child) }
+    if ('children' in s) return { ...s, children: childrenOf(s.children, world) }
+    if ('child' in s) return { ...s, child: visit(s.child, undefined, world) }
     return s
   }
   for (const def of doc.defs ?? []) {
@@ -207,7 +224,11 @@ function expandDesign(
     if ('shape' in def) visit(def.shape)
   }
   if (active) throw Error('A design belongs in Root, outside Defs')
-  const root = { ...doc.root, children: childrenOf(doc.root.children) }
+  let root = { ...doc.root, children: childrenOf(doc.root.children, matrix(doc.root.transform)) }
+  if (shading) {
+    reserve(root.id)
+    root = expandShading(root, doc.globalLight?.angleDeg, defs, controls, reserve, warnings)
+  }
   if (shadows) castShadows(root.children, recipes, controls, reserve)
   if (active && duplicate) throw Error('Duplicate illustration ID ' + duplicate)
   const expanded = active ? { ...doc, root, defs: [...(doc.defs ?? []), ...defs] } : doc
