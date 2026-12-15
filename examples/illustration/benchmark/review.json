@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "pair": "9c325eaa455e87b5b0c940eab0c59e8730dc24ef24071fa09dc993fe5549af8b",
+  "reviewer": "Codex",
+  "kind": "model",
+  "decisions": [
+    {
+      "id": "composition",
+      "verdict": "meets",
+      "evidence": "At 112 px, Nova’s dark lashes and smile stand out against the pale face. The earcup leads back to her eyes. Solar Tide creates a longer path through the hand and the arc of the hair, but both faces read immediately.",
+      "edit": "Preserve this contrast. Check the face at thumbnail size after every change to the hair or costume.",
+      "control": "Block the main light and dark shapes by hand. Reuse the small-size preview to check the result."
+    },
+    {
+      "id": "face",
+      "verdict": "revise",
+      "evidence": "Solar Tide’s lower cheek turns gently into a short chin. A dark plane separates the jaw from the neck. Nova’s contour pinches into a flat tab at the collar, so the chin looks attached to the clothing.",
+      "edit": "M72 · Redraw the cheek, jaw and chin as one curve. Leave a clear plane under the jaw. Hide the collar, then check the chin at front view and on both turns.",
+      "control": "Place the cheek, chin and neck contours independently. Keep the eye and mouth anchors as guides."
+    },
+    {
+      "id": "eyes",
+      "verdict": "revise",
+      "evidence": "In Solar Tide, the upper lid overlaps the iris, the crease follows the lid, and the lower iris catches a broad gold reflection. Nova’s brow and pupil read well, but the bottom of the iris meets a uniform rim of thin rays.",
+      "edit": "M73 · Keep the pupil readable. Tie the upper shadow to the lid and group the lower reflections into two or three unequal shapes. Recheck a half blink.",
+      "control": "Draw the upper lid and crease with separate pressure curves. Let the blink rig handle visibility."
+    },
+    {
+      "id": "hair",
+      "verdict": "revise",
+      "evidence": "Solar Tide’s ponytail changes direction twice. Dark gaps separate the large sweep from the smaller tips. Nova’s larger locks run in parallel and the repeated pale marks form a row across the hair.",
+      "edit": "M74 · Block in the main sweep and two dark gaps before adding strands. Group highlights by the direction of each lock. Check the silhouette with the sparkle layer hidden.",
+      "control": "Draw each main lock and the negative space between locks. Choose the direction, length and spacing of each reflection."
+    },
+    {
+      "id": "clothing",
+      "verdict": "revise",
+      "evidence": "Solar Tide’s trim curves around the shoulder and the collar folds under the clasp. Nova’s orange band crosses the sleeve like a flat strip. The blue shoulder cap ends at a visible straight join.",
+      "edit": "M75 · Draw the upper arm as a rounded form. Wrap both edges of the band around it. Place the largest fold where the sleeve meets the shoulder, then test a bent arm.",
+      "control": "Place the tension points and fold paths first. Use a brush for trim along the resulting seam."
+    },
+    {
+      "id": "line",
+      "verdict": "revise",
+      "evidence": "Solar Tide alternates heavy overlaps with fine strands crossing the cheek. Nova’s eyebrow tapers cleanly. The outlines on the hair beside the earcup stay nearly as strong as the outer contour.",
+      "edit": "M76 · Preserve the tapered brow. Give the front lock a heavier overlap and taper the inner lines before they reach the cheek. Check that the depth order reads in monochrome.",
+      "control": "Vary stroke width along the curve and choose where the contour disappears."
+    },
+    {
+      "id": "light",
+      "verdict": "revise",
+      "evidence": "Solar Tide uses a broad reflection across the earcup, a narrow highlight on its rim and soft blush on the skin. Nova’s earcup has clear symbols, but the ring and center are nearly flat beside the cheek.",
+      "edit": "M77 · Add a broad reflection confined to the curved housing and a narrow reflected edge near the skin. Move the light and verify that both surfaces keep their material identity.",
+      "control": "Paint a reflection inside a clipped housing. Keep its position independent of the decorative ticks."
+    },
+    {
+      "id": "gesture",
+      "verdict": "revise",
+      "evidence": "Solar Tide’s fingers touch the dial and the lifted shoulder supports the arm. The gesture suggests listening. Nova smiles toward the viewer, but her shoulders and headset give no second clue about what she is doing.",
+      "edit": "M78 · Stage an action before polishing details. Try a shoulder lift and a listening tilt, or a hand reaching for the control. Hide the face and check whether the action still reads.",
+      "control": "Choose the pose, the line of action and the fingertip contact. Use the rig to preserve those choices during motion."
+    }
+  ]
+}

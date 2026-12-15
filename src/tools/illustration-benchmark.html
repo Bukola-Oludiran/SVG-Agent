@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SVG-Agent · Illustration benchmark</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font:
+          16px/1.43 system-ui,
+          sans-serif;
+        background: #12151e;
+        color: #f9f3e4;
+        margin: 0;
+        --accent: #ffd058;
+        --quiet: #b6bbcc;
+        --line: #353b50;
+      }
+      main {
+        max-width: 1360px;
+        margin: auto;
+        padding: 0 3vw 4vh;
+      }
+      header,
+      .row,
+      nav,
+      .controls,
+      figcaption,
+      footer,
+      .badge {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 9px;
+      }
+      header {
+        border-bottom: 1px solid var(--line);
+        padding: 17px 0;
+      }
+      small,
+      header strong,
+      .badge,
+      output {
+        font:
+          600 12px/1.5 ui-monospace,
+          monospace;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      button,
+      textarea,
+      select,
+      input {
+        font: inherit;
+        background: #252b3c;
+        color: inherit;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        padding: 8px 12px;
+      }
+      button {
+        font-size: 14px;
+        font-weight: 550;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      button:hover {
+        background: #373f54;
+      }
+      button[aria-pressed='true'],
+      button.primary {
+        background: var(--accent);
+        color: #12151e;
+      }
+      button:focus-visible,
+      select:focus,
+      textarea:focus,
+      input:focus {
+        outline: 2px solid #73ece7;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      nav {
+        position: relative;
+        justify-content: start;
+        overflow: auto;
+        padding: 14px 0 8px;
+        gap: 5px;
+      }
+      nav button {
+        background: none;
+        color: #d3d7e7;
+      }
+      nav button[aria-pressed='true'] {
+        color: var(--accent);
+        background: #32303a;
+      }
+      h1 {
+        margin: 2px 0 6px;
+        font-size: clamp(23px, 2.35vw, 36px);
+        line-height: 1.15;
+        letter-spacing: -0.035em;
+      }
+      p {
+        margin: 6px 0;
+      }
+      h2 {
+        font-size: 21px;
+        letter-spacing: -0.02em;
+        margin: 0 0 8px;
+      }
+      .top {
+        padding: 13px 0 7px;
+        gap: 14px;
+      }
+      #question {
+        color: #d6d9e4;
+      }
+      #modes {
+        gap: 4px;
+        flex-wrap: wrap;
+        justify-content: start;
+      }
+      #modes button {
+        padding: 6px 10px;
+      }
+      #grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(10px, 1.5vw, 26px);
+        margin: 6px auto 0;
+      }
+      figure {
+        margin: 0;
+        min-width: 0;
+      }
+      figcaption {
+        padding: 5px 0 8px;
+      }
+      figcaption b {
+        font-size: 19px;
+      }
+      figcaption small {
+        color: var(--quiet);
+      }
+      .mat {
+        background: #202533;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        overflow: hidden;
+        aspect-ratio: var(--ratio, 1);
+        max-height: 54vh;
+        width: 100%;
+        margin: auto;
+      }
+      canvas {
+        display: block;
+        max-height: 54vh;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        min-height: 0;
+        min-width: 0;
+      }
+      #grid[data-small='true'] .mat {
+        max-height: 188px;
+        aspect-ratio: auto;
+        height: 188px;
+      }
+      #grid[data-small='true'] canvas {
+        max-width: 112px;
+        max-height: 112px;
+      }
+      #notes {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 26px;
+        margin: 18px 0;
+      }
+      article {
+        background: #1e2330;
+        border-radius: 12px;
+        padding: 18px 22px;
+      }
+      article p {
+        color: #d6daea;
+      }
+      article small {
+        display: block;
+        margin-bottom: 6px;
+      }
+      #editLabel {
+        color: #78e0da;
+      }
+      #controlNote {
+        color: #89eee3;
+        font-size: 15px;
+        margin: 16px 0 6px;
+      }
+      #attention {
+        color: var(--quiet);
+        font-size: 15px;
+      }
+      details {
+        border-top: 1px solid var(--line);
+        padding: 14px 0;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      .quiet {
+        color: var(--quiet);
+        font-size: 14px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        margin-top: 10px;
+        font-size: 14px;
+      }
+      th,
+      td {
+        padding: 9px 8px;
+        border-bottom: 1px solid var(--line);
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      .scroll {
+        overflow: auto;
+      }
+      #editor {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin: 12px 0;
+      }
+      label {
+        display: block;
+        color: #c7cbda;
+        font-size: 14px;
+      }
+      input,
+      textarea,
+      select {
+        display: block;
+        width: 100%;
+        margin-top: 5px;
+        color: #fff;
+      }
+      textarea {
+        height: 103px;
+        resize: vertical;
+      }
+      fieldset {
+        border: none;
+        min-width: 0;
+        padding: 0;
+        margin: 0;
+      }
+      footer {
+        margin-top: 8px;
+        flex-wrap: wrap;
+      }
+      #message {
+        color: #ffd058;
+      }
+      .wrap {
+        flex-wrap: wrap;
+      }
+      @media (max-width: 980px) {
+        .top {
+          align-items: start;
+          flex-direction: column;
+        }
+        .mat,
+        canvas {
+          max-height: 52vw;
+        }
+        #notes {
+          gap: 12px;
+        }
+        article {
+          padding: 14px;
+        }
+        header strong {
+          font-size: 11px;
+        }
+      }
+      @media (max-width: 650px) {
+        header strong {
+          max-width: 110px;
+        }
+        .controls {
+          gap: 5px;
+        }
+        #progress {
+          font-size: 10px;
+          letter-spacing: 0;
+        }
+        footer {
+          gap: 4px;
+        }
+        footer button {
+          font-size: 12px;
+        }
+        #status {
+          font-size: 12px;
+        }
+        header {
+          padding: 13px 0;
+        }
+        figcaption {
+          align-items: start;
+          flex-direction: column-reverse;
+          gap: 1px;
+        }
+        figcaption b {
+          font-size: 16px;
+        }
+        #notes,
+        #editor {
+          grid-template-columns: 1fr;
+        }
+        button {
+          font-size: 13px;
+          padding: 7px 9px;
+        }
+        .top {
+          padding-top: 9px;
+        }
+        #modes button {
+          padding: 6px 8px;
+        }
+        main {
+          padding-inline: 12px;
+        }
+        .badge,
+        output,
+        small {
+          font-size: 11px;
+        }
+        h1 {
+          font-size: 24px;
+        }
+        summary {
+          font-size: 15px;
+        }
+        #grid.stack {
+          grid-template-columns: 1fr;
+        }
+        #grid.stack .mat,
+        #grid.stack canvas {
+          max-height: none;
+        }
+      }
+      @media (min-width: 651px) {
+        #stack {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <strong>SVG-Agent &nbsp; / &nbsp; Art review</strong>
+        <div class="controls">
+          <output id="progress"></output><button id="save" class="primary">Export review</button>
+        </div>
+      </header>
+      <nav aria-label="Criteria" id="criteria"></nav>
+      <div class="row top">
+        <div>
+          <h1></h1>
+          <p id="question"></p>
+        </div>
+        <div class="controls" id="modes">
+          <button data-mode="color" aria-pressed="true">Color</button
+          ><button data-mode="values">Values</button><button data-mode="edges">Edges</button
+          ><button data-mode="small">Thumbnail</button><button data-mode="locate">Locate</button
+          ><button id="stack">Stack</button>
+        </div>
+      </div>
+      <div id="grid">
+        <figure>
+          <figcaption><b id="a"></b><small>Reference</small></figcaption>
+          <div class="mat"><canvas id="reference"></canvas></div>
+        </figure>
+        <figure>
+          <figcaption><b id="b"></b><small>Candidate</small></figcaption>
+          <div class="mat"><canvas id="candidate"></canvas></div>
+        </figure>
+      </div>
+      <div id="notes">
+        <article>
+          <small id="judgment"></small>
+          <p id="evidence"></p>
+        </article>
+        <article>
+          <small id="editLabel"></small>
+          <p id="edit"></p>
+        </article>
+      </div>
+      <p id="controlNote"></p>
+      <p id="attention"></p>
+      <details id="numbers">
+        <summary>Measurements for this view</summary>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Artwork</th>
+                <th>Dark</th>
+                <th>Low mid</th>
+                <th>High mid</th>
+                <th>Light</th>
+                <th>Edges</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="quiet">
+          Values divide visible brightness into four equal bands. Edges show pixels that differ from a
+          neighbor by at least 32 brightness levels. Both use a 192 px long side. Thumbnail uses a 112 px
+          limit. Locate shows the selected crop in its original frame. The measurements describe marks and
+          tones. Only the reviewer judges the artwork.
+        </p>
+      </details>
+      <details id="review">
+        <summary>Write a review</summary>
+        <p class="quiet">
+          Start a new review to clear the current decisions. Look at each pair and cite a visible detail.
+          Record one concrete edit for each revision. Export to keep the work before closing this page.
+        </p>
+        <div id="editor">
+          <label>Reviewer<input id="reviewer" maxlength="100" /></label>
+          <label
+            >Reviewer type<select id="kind">
+              <option value="artist">Artist</option>
+              <option value="model">Model</option>
+            </select></label
+          >
+          <label
+            >Verdict for this view<select id="verdict">
+              <option value="unreviewed">Unreviewed</option>
+              <option value="revise">Revise</option>
+              <option value="meets">Meets reference</option>
+              <option value="exceeds">Exceeds reference</option>
+            </select></label
+          >
+          <div class="controls"><button id="fresh">New review</button></div>
+          <label>What is visible<textarea id="note" maxlength="1200"></textarea></label>
+          <label>Next edit<textarea id="action" maxlength="1200"></textarea></label>
+          <label
+            >What would you control by hand?
+            <textarea
+              id="control"
+              maxlength="1200"
+              placeholder="Optional. Name the shape, stroke or lighting decision."
+            ></textarea>
+          </label>
+        </div>
+      </details>
+      <footer>
+        <button id="prev">← Previous</button><span class="quiet" id="status"></span
+        ><button id="next">Next →</button>
+      </footer>
+      <p role="status" id="message"></p>
+    </main>
+    <script id="dataset" type="application/json">
+      /*BENCHMARK_DATA*/
+    </script>
+    <script>
+      const { report, plates } = JSON.parse(document.getElementById('dataset').textContent)
+      const { plan, review, measurements } = report
+      const $ = (id) => document.getElementById(id),
+        sides = ['reference', 'candidate'],
+        images = {}
+      let pos = 0,
+        mode = 'color'
+      const titles = {
+        unreviewed: 'Unreviewed',
+        revise: 'Revise',
+        meets: 'Meets reference',
+        exceeds: 'Exceeds reference',
+      }
+      const criteria = plan.criteria
+      document.title = plan.title + ' · SVG-Agent'
+      $('a').textContent = plan.reference
+      $('b').textContent = plan.candidate
+      $('reviewer').value = review.reviewer
+      $('kind').value = review.kind
+      function draw(side) {
+        const image = images[side],
+          canvas = $(side),
+          ctx = canvas.getContext('2d')
+        const [x, y, w, h] = criteria[pos][side],
+          W = image.width,
+          H = image.height
+        const { width, height } = measurements[pos][side]
+        if (mode === 'edges' || mode === 'values') {
+          const src = atob(plates.plots[pos][side][mode])
+          canvas.width = width
+          canvas.height = height
+          const out = ctx.createImageData(width, height)
+          for (let i = 0; i < src.length; i++) {
+            const v = src.charCodeAt(i),
+              l = mode === 'edges' ? 255 - v : [28, 96, 166, 238][v >> 6]
+            out.data.set([l, l, l, 255], i * 4)
+          }
+          ctx.putImageData(out, 0, 0)
+        } else if (mode === 'locate') {
+          canvas.width = W
+          canvas.height = H
+          ctx.drawImage(image, 0, 0)
+          ctx.fillStyle = '#040616a6'
+          ctx.beginPath()
+          ctx.rect(0, 0, W, H)
+          ctx.rect(x * W, y * H, w * W, h * H)
+          ctx.fill('evenodd')
+          ctx.strokeStyle = '#fff'
+          ctx.lineWidth = W * 0.006
+          ctx.strokeRect(x * W, y * H, w * W, h * H)
+        } else {
+          const size = mode === 'small' ? 112 / Math.max(W * w, H * h) : 1
+          canvas.width = Math.max(1, Math.round(W * w * size))
+          canvas.height = Math.max(1, Math.round(H * h * size))
+          ctx.imageSmoothingQuality = 'high'
+          ctx.drawImage(image, x * W, y * H, w * W, h * H, 0, 0, canvas.width, canvas.height)
+        }
+        canvas.parentElement.style.setProperty('--ratio', canvas.width + '/' + canvas.height)
+        canvas.setAttribute('aria-label', plan[side] + ' · ' + criteria[pos].title + ' · ' + mode)
+      }
+      function show() {
+        $('grid').dataset.small = String(mode === 'small')
+        for (const el of document.querySelectorAll('[data-mode]'))
+          el.setAttribute('aria-pressed', el.dataset.mode === mode)
+        for (const s of sides) if (images[s]?.naturalWidth) draw(s)
+      }
+      function valid(d) {
+        return d.verdict === 'unreviewed' || (d.evidence.trim() && (d.verdict !== 'revise' || d.edit.trim()))
+      }
+      function notes() {
+        const d = review.decisions[pos],
+          author = review.reviewer.trim()
+        const done = review.decisions.filter((d) => d.verdict !== 'unreviewed' && valid(d)).length
+        const revise = review.decisions.filter((d) => d.verdict === 'revise').length
+        $('progress').value = done + ' / ' + criteria.length + ' reviewed'
+        $('judgment').textContent =
+          titles[d.verdict] + (author ? ' · ' + author + ' (' + review.kind + ')' : '')
+        $('evidence').textContent =
+          d.evidence ||
+          'Inspect the pair, then use Write a review to record a visible difference or strength.'
+        $('editLabel').textContent = d.edit
+          ? d.verdict === 'revise'
+            ? 'Next edit'
+            : 'Preserve'
+          : 'What to inspect'
+        $('edit').textContent = d.edit || criteria[pos].lookFor
+        $('attention').hidden = !d.edit
+        $('controlNote').textContent = d.control ? 'Artist control · ' + d.control : ''
+        $('controlNote').hidden = !d.control
+        $('status').textContent = revise + ' to revise · ' + (criteria.length - done) + ' awaiting evidence'
+      }
+      function openAt(index) {
+        pos = (index + criteria.length) % criteria.length
+        const c = criteria[pos],
+          d = review.decisions[pos]
+        document.querySelector('h1').textContent = plan.title + ' / ' + c.title
+        $('question').textContent = c.question
+        $('attention').textContent = c.lookFor
+        $('verdict').value = d.verdict
+        $('note').value = d.evidence
+        $('action').value = d.edit
+        $('control').value = d.control || ''
+        Array.from($('criteria').children).forEach((b, i) => b.setAttribute('aria-pressed', i === pos))
+        const nav = $('criteria'),
+          active = nav.children[pos]
+        if (
+          active.offsetLeft - nav.scrollLeft < 0 ||
+          active.offsetLeft + active.offsetWidth > nav.scrollLeft + nav.clientWidth
+        )
+          nav.scrollLeft = active.offsetLeft - nav.clientWidth / 2 + active.offsetWidth / 2
+        const table = document.querySelector('tbody')
+        table.replaceChildren()
+        for (const side of sides) {
+          const row = table.insertRow(),
+            s = measurements[pos][side]
+          row.insertCell().textContent = plan[side]
+          for (const f of [...s.tones, s.edgeShare]) row.insertCell().textContent = (f * 100).toFixed(1) + '%'
+        }
+        notes()
+        show()
+      }
+      criteria.forEach((c, i) => {
+        const b = document.createElement('button')
+        b.textContent = c.title
+        b.onclick = () => openAt(i)
+        $('criteria').append(b)
+      })
+      for (const b of document.querySelectorAll('[data-mode]'))
+        b.onclick = () => {
+          mode = b.dataset.mode
+          show()
+        }
+      $('stack').onclick = () => {
+        $('grid').classList.toggle('stack')
+        $('stack').textContent = $('grid').classList.contains('stack') ? 'Pair' : 'Stack'
+      }
+      $('prev').onclick = () => openAt(pos - 1)
+      $('next').onclick = () => openAt(pos + 1)
+      $('editor').oninput = () => {
+        review.reviewer = $('reviewer').value
+        review.kind = $('kind').value
+        Object.assign(review.decisions[pos], {
+          verdict: $('verdict').value,
+          evidence: $('note').value,
+          edit: $('action').value,
+          control: $('control').value,
+        })
+        $('message').textContent = ''
+        notes()
+      }
+      $('fresh').onclick = () => {
+        if (!confirm('Clear these decisions and start a new review?')) return
+        for (const d of review.decisions)
+          Object.assign(d, { verdict: 'unreviewed', evidence: '', edit: '', control: '' })
+        $('reviewer').value = review.reviewer = ''
+        $('kind').value = review.kind = 'artist'
+        $('message').textContent = ''
+        openAt(0)
+      }
+      $('save').onclick = () => {
+        const bad = review.decisions.findIndex((d) => !valid(d))
+        if (
+          bad !== -1 ||
+          (!review.reviewer.trim() && review.decisions.some((d) => d.verdict !== 'unreviewed'))
+        ) {
+          if (bad !== -1) openAt(bad)
+          $('review').open = true
+          $('message').textContent =
+            bad !== -1
+              ? 'Add evidence for each verdict and an edit for each revision.'
+              : 'Enter a reviewer name.'
+          $(bad !== -1 ? (!$('note').value.trim() ? 'note' : 'action') : 'reviewer').focus()
+          return
+        }
+        const a = document.createElement('a')
+        a.download = 'review-' + review.pair.slice(0, 10) + '.json'
+        a.href = URL.createObjectURL(
+          new Blob([JSON.stringify(review, null, 2)], { type: 'application/json' }),
+        )
+        a.click()
+        setTimeout(() => URL.revokeObjectURL(a.href), 5000)
+        $('message').textContent = 'Review exported.'
+      }
+      openAt(0)
+      for (const s of sides) {
+        images[s] = new Image()
+        images[s].onload = () => draw(s)
+        images[s].src = 'data:image/png;base64,' + plates[s]
+      }
+    </script>
+  </body>
+</html>

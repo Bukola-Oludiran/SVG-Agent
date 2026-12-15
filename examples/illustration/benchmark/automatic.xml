@@ -1,0 +1,9 @@
+<Document size="900" background="#fff5d9">
+  <Root>
+    <Circle center="0 0" r=".78" fill="#ffbe41"/>
+    <HairLock id="lock" flow="-.91 .45 .49 1.43 -.53 -1.22 .92 -.42"
+      widths=".025 .31 .476 .494 .388 .27 0" spread="0" seed="37" strands="4"
+      rootColor="#1836ae" tipColor="#1686fe" shadow="#1d205f" light="#7cfcff"
+      highlight=".36" flyaways="0" gloss=".9"/>
+  </Root>
+</Document>

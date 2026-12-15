@@ -1,0 +1,1360 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200">
+  <defs>
+    <radialGradient id="blush" gradientUnits="objectBoundingBox" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ff5265" stop-opacity="0.71"/>
+      <stop offset="1" stop-color="#ff5265" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="flare" gradientUnits="objectBoundingBox" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffeb84" stop-opacity="0.74"/>
+      <stop offset="1" stop-color="#ffeb84" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="prism" gradientUnits="objectBoundingBox" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#1efaff" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#1efaff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="skin" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffa87b" stop-opacity="1"/>
+      <stop offset="0.3333" stop-color="#fff1d7" stop-opacity="1"/>
+      <stop offset="0.6667" stop-color="#fff3e3" stop-opacity="1"/>
+      <stop offset="1" stop-color="#ffdebc" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="iris" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#171638" stop-opacity="1"/>
+      <stop offset="0.25" stop-color="#6a1f51" stop-opacity="1"/>
+      <stop offset="0.5" stop-color="#ee451b" stop-opacity="1"/>
+      <stop offset="0.75" stop-color="#ffad0b" stop-opacity="1"/>
+      <stop offset="1" stop-color="#fff8ba" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="azure" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#29cfff" stop-opacity="1"/>
+      <stop offset="0.3333" stop-color="#1462ed" stop-opacity="1"/>
+      <stop offset="0.6667" stop-color="#2638bf" stop-opacity="1"/>
+      <stop offset="1" stop-color="#481a79" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="tide" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#261970" stop-opacity="1"/>
+      <stop offset="0.3333" stop-color="#3720b1" stop-opacity="1"/>
+      <stop offset="0.6667" stop-color="#175af0" stop-opacity="1"/>
+      <stop offset="1" stop-color="#19dcff" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="cool" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#11153d" stop-opacity="1"/>
+      <stop offset="0.5" stop-color="#303478" stop-opacity="1"/>
+      <stop offset="1" stop-color="#161130" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="flame" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffcb34" stop-opacity="1"/>
+      <stop offset="0.3333" stop-color="#ff8023" stop-opacity="1"/>
+      <stop offset="0.6667" stop-color="#ff4215" stop-opacity="1"/>
+      <stop offset="1" stop-color="#cc1b38" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="shade" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ce5263" stop-opacity="1"/>
+      <stop offset="0.5" stop-color="#ff9574" stop-opacity="1"/>
+      <stop offset="1" stop-color="#ffc391" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="shell" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.5" stop-color="#ecfaff" stop-opacity="1"/>
+      <stop offset="1" stop-color="#90b3ee" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="sun" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffef95" stop-opacity="1"/>
+      <stop offset="0.5" stop-color="#ffc232" stop-opacity="1"/>
+      <stop offset="1" stop-color="#ff9345" stop-opacity="1"/>
+    </linearGradient>
+    <radialGradient id="nose-pink" gradientUnits="objectBoundingBox" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e66f6c" stop-opacity="0.46"/>
+      <stop offset="1" stop-color="#e66f6c" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="jaw" clipPathUnits="userSpaceOnUse">
+      <path d="M 315 385 C 288 220 437 126 609 157 Q 807 164 803 383 C 799 433 785 455 786 485 Q 784 533 645 644 Q 624 664 598 656 C 469 615 366 579 315 385 Z" fill="#171638" stroke="none"/>
+    </clipPath>
+    <clipPath id="eye-near-mask" clipPathUnits="userSpaceOnUse">
+      <path d="M 2 0 C 26 -55 111 -69 156 -11 Q 156 17 129 35 C 96 52 34 44 2 0 Z" fill="#171638" stroke="none"/>
+    </clipPath>
+    <clipPath id="eye-far-mask" clipPathUnits="userSpaceOnUse">
+      <path d="M 2 0 C 26 -55 111 -69 156 -11 Q 156 17 129 35 C 96 52 34 44 2 0 Z" fill="#171638" stroke="none"/>
+    </clipPath>
+    <radialGradient id="sunburn" gradientUnits="objectBoundingBox" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ff7672" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ff7672" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g transform="matrix(600 0 0 -600 600 600)">
+    <g transform="matrix(0.002 0 0 -0.002 -1 1)" stroke-linecap="round" stroke-linejoin="round">
+      <g transform="matrix(0.8333 0 0 0.8333 0 8)">
+        <g id="paper">
+          <path id="brush-1" d="M -10 -10 L 1210 -10 L 1210 1210 L -10 1210 Z" fill="#fffcf2" stroke="none"/>
+          <ellipse id="brush-2" cx="620" cy="549" rx="487" ry="487" fill="url(#sun)" stroke="none"/>
+          <ellipse id="brush-3" cx="620" cy="549" rx="500" ry="500" fill="none" stroke="#ffcb34" stroke-width="2"/>
+          <g transform="matrix(0.829 -0.5592 0.5592 0.829 600 520)">
+            <g transform="matrix(1 0 0 1 -600 -520)">
+              <ellipse id="brush-4" cx="600" cy="520" rx="814" ry="305" fill="none" stroke="#ff631f" stroke-width="2.5"/>
+              <ellipse id="brush-5" cx="600" cy="520" rx="832" ry="310" fill="none" stroke="#ffcb34" stroke-width="1.3"/>
+            </g>
+          </g>
+          <ellipse id="brush-6" cx="18" cy="483" rx="1" ry="1" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-7" cx="18" cy="496" rx="1.15" ry="1.15" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-8" cx="18" cy="509" rx="1.3" ry="1.3" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-9" cx="18" cy="522" rx="1.45" ry="1.45" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-10" cx="18" cy="535" rx="1.6" ry="1.6" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-11" cx="18" cy="548" rx="1.75" ry="1.75" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-12" cx="18" cy="561" rx="1.9" ry="1.9" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-13" cx="18" cy="574" rx="2.05" ry="2.05" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-14" cx="18" cy="587" rx="2.2" ry="2.2" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-15" cx="31" cy="476" rx="1.15" ry="1.15" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-16" cx="31" cy="489" rx="1.3" ry="1.3" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-17" cx="31" cy="502" rx="1.45" ry="1.45" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-18" cx="31" cy="515" rx="1.6" ry="1.6" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-19" cx="31" cy="528" rx="1.75" ry="1.75" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-20" cx="31" cy="541" rx="1.9" ry="1.9" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-21" cx="31" cy="554" rx="2.05" ry="2.05" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-22" cx="31" cy="567" rx="2.2" ry="2.2" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-23" cx="31" cy="580" rx="2.35" ry="2.35" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-24" cx="44" cy="469" rx="1.3" ry="1.3" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-25" cx="44" cy="482" rx="1.45" ry="1.45" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-26" cx="44" cy="495" rx="1.6" ry="1.6" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-27" cx="44" cy="508" rx="1.75" ry="1.75" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-28" cx="44" cy="521" rx="1.9" ry="1.9" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-29" cx="44" cy="534" rx="2.05" ry="2.05" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-30" cx="44" cy="547" rx="2.2" ry="2.2" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-31" cx="44" cy="560" rx="2.35" ry="2.35" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-32" cx="44" cy="573" rx="2.5" ry="2.5" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-33" cx="57" cy="462" rx="1.45" ry="1.45" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-34" cx="57" cy="475" rx="1.6" ry="1.6" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-35" cx="57" cy="488" rx="1.75" ry="1.75" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-36" cx="57" cy="501" rx="1.9" ry="1.9" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-37" cx="57" cy="514" rx="2.05" ry="2.05" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-38" cx="57" cy="527" rx="2.2" ry="2.2" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-39" cx="57" cy="540" rx="2.35" ry="2.35" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-40" cx="57" cy="553" rx="2.5" ry="2.5" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-41" cx="57" cy="566" rx="2.65" ry="2.65" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-42" cx="70" cy="455" rx="1.6" ry="1.6" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-43" cx="70" cy="468" rx="1.75" ry="1.75" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-44" cx="70" cy="481" rx="1.9" ry="1.9" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-45" cx="70" cy="494" rx="2.05" ry="2.05" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-46" cx="70" cy="507" rx="2.2" ry="2.2" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-47" cx="70" cy="520" rx="2.35" ry="2.35" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-48" cx="70" cy="533" rx="2.5" ry="2.5" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-49" cx="70" cy="546" rx="2.65" ry="2.65" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-50" cx="70" cy="559" rx="2.8" ry="2.8" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-51" cx="83" cy="448" rx="1.75" ry="1.75" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-52" cx="83" cy="461" rx="1.9" ry="1.9" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-53" cx="83" cy="474" rx="2.05" ry="2.05" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-54" cx="83" cy="487" rx="2.2" ry="2.2" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-55" cx="83" cy="500" rx="2.35" ry="2.35" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-56" cx="83" cy="513" rx="2.5" ry="2.5" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-57" cx="83" cy="526" rx="2.65" ry="2.65" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-58" cx="83" cy="539" rx="2.8" ry="2.8" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-59" cx="83" cy="552" rx="2.95" ry="2.95" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-60" cx="96" cy="441" rx="1.9" ry="1.9" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-61" cx="96" cy="454" rx="2.05" ry="2.05" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-62" cx="96" cy="467" rx="2.2" ry="2.2" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-63" cx="96" cy="480" rx="2.35" ry="2.35" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-64" cx="96" cy="493" rx="2.5" ry="2.5" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-65" cx="96" cy="506" rx="2.65" ry="2.65" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-66" cx="96" cy="519" rx="2.8" ry="2.8" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-67" cx="96" cy="532" rx="2.95" ry="2.95" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-68" cx="96" cy="545" rx="3.1" ry="3.1" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-69" cx="109" cy="434" rx="2.05" ry="2.05" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-70" cx="109" cy="447" rx="2.2" ry="2.2" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-71" cx="109" cy="460" rx="2.35" ry="2.35" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-72" cx="109" cy="473" rx="2.5" ry="2.5" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-73" cx="109" cy="486" rx="2.65" ry="2.65" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-74" cx="109" cy="499" rx="2.8" ry="2.8" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-75" cx="109" cy="512" rx="2.95" ry="2.95" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-76" cx="109" cy="525" rx="3.1" ry="3.1" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-77" cx="109" cy="538" rx="3.25" ry="3.25" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-78" cx="122" cy="427" rx="2.2" ry="2.2" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-79" cx="122" cy="440" rx="2.35" ry="2.35" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-80" cx="122" cy="453" rx="2.5" ry="2.5" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-81" cx="122" cy="466" rx="2.65" ry="2.65" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-82" cx="122" cy="479" rx="2.8" ry="2.8" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-83" cx="122" cy="492" rx="2.95" ry="2.95" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-84" cx="122" cy="505" rx="3.1" ry="3.1" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-85" cx="122" cy="518" rx="3.25" ry="3.25" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-86" cx="122" cy="531" rx="3.4" ry="3.4" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-87" cx="135" cy="420" rx="2.35" ry="2.35" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-88" cx="135" cy="433" rx="2.5" ry="2.5" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-89" cx="135" cy="446" rx="2.65" ry="2.65" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-90" cx="135" cy="459" rx="2.8" ry="2.8" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-91" cx="135" cy="472" rx="2.95" ry="2.95" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-92" cx="135" cy="485" rx="3.1" ry="3.1" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-93" cx="135" cy="498" rx="3.25" ry="3.25" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-94" cx="135" cy="511" rx="3.4" ry="3.4" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-95" cx="135" cy="524" rx="3.55" ry="3.55" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-96" cx="148" cy="413" rx="2.5" ry="2.5" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-97" cx="148" cy="426" rx="2.65" ry="2.65" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-98" cx="148" cy="439" rx="2.8" ry="2.8" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-99" cx="148" cy="452" rx="2.95" ry="2.95" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-100" cx="148" cy="465" rx="3.1" ry="3.1" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-101" cx="148" cy="478" rx="3.25" ry="3.25" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-102" cx="148" cy="491" rx="3.4" ry="3.4" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-103" cx="148" cy="504" rx="3.55" ry="3.55" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-104" cx="148" cy="517" rx="3.7" ry="3.7" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-105" cx="161" cy="406" rx="2.65" ry="2.65" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-106" cx="161" cy="419" rx="2.8" ry="2.8" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-107" cx="161" cy="432" rx="2.95" ry="2.95" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-108" cx="161" cy="445" rx="3.1" ry="3.1" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-109" cx="161" cy="458" rx="3.25" ry="3.25" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-110" cx="161" cy="471" rx="3.4" ry="3.4" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-111" cx="161" cy="484" rx="3.55" ry="3.55" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-112" cx="161" cy="497" rx="3.7" ry="3.7" fill="#ffdf83" stroke="none"/>
+          <ellipse id="brush-113" cx="161" cy="510" rx="3.85" ry="3.85" fill="#ffdf83" stroke="none"/>
+          <g transform="matrix(0.7434 0.158 -0.158 0.7434 102 284)">
+            <path id="brush-114" d="M 0 -100 Q 6 -9 69 0 Q 6 7 0 100 Q -5 8 -69 0 Q -7 -8 0 -100 Z" fill="#ffcb34" stroke="none"/>
+          </g>
+          <g transform="matrix(0.2543 0.0541 -0.0541 0.2543 146 201)">
+            <path id="brush-115" d="M 0 -100 Q 6 -9 69 0 Q 6 7 0 100 Q -5 8 -69 0 Q -7 -8 0 -100 Z" fill="#ff631f" stroke="none"/>
+          </g>
+          <g transform="matrix(0.2054 0.0437 -0.0437 0.2054 42 312)">
+            <path id="brush-116" d="M 0 -100 Q 6 -9 69 0 Q 6 7 0 100 Q -5 8 -69 0 Q -7 -8 0 -100 Z" fill="#25dafe" stroke="none"/>
+          </g>
+          <ellipse id="brush-117" cx="57" cy="158" rx="10" ry="10" fill="none" stroke="#ff631f" stroke-width="3"/>
+          <g transform="matrix(3.0205 0.6973 -0.6973 3.0205 72 599)">
+            <path id="brush-118" d="M 0 -10 L 6.5 0 L 0 10 L -6.5 0 Z" fill="#ff631f" stroke="none"/>
+          </g>
+          <g transform="matrix(1.0718 0.2474 -0.2474 1.0718 93 567)">
+            <path id="brush-119" d="M 0 -10 L 6.5 0 L 0 10 L -6.5 0 Z" fill="#ffcb34" stroke="none"/>
+          </g>
+          <ellipse id="brush-120" cx="1102" cy="665" rx="8" ry="8" fill="#25dafe" stroke="none"/>
+          <g transform="matrix(0.4375 0.1421 -0.1421 0.4375 1141 680)">
+            <path id="brush-121" d="M 0 -100 Q 6 -9 69 0 Q 6 7 0 100 Q -5 8 -69 0 Q -7 -8 0 -100 Z" fill="#ff631f" stroke="none"/>
+          </g>
+        </g>
+        <g id="ponytail">
+          <path id="brush-122" d="M 614 215 C 886 -175 1340 130 1139 492 C 1047 662 817 723 986 887 M 843 192 Q 1184 60 1124 -118" fill="none" stroke="#1837a4" stroke-width="2.2"/>
+          <path id="brush-123" d="M 551 231 C 719 -6 914 -23 1080 104 C 1383 337 1136 561 1003 664 C 771 843 1114 878 1251 701 L 1266 851 Q 1038 1048 848 860 C 657 666 1093 486 937 341 Q 852 258 697 351 Z" fill="url(#tide)" stroke="#171638" stroke-width="5"/>
+          <path id="brush-124" d="M 712 188 C 823 37 1074 139 1029 362 C 1010 465 891 548 809 636 Q 838 578 892 506 Q 908 480 936 409 Q 1023 280 712 188" fill="#171638" stroke="none"/>
+          <path id="brush-125" d="M 827 110 C 1184 170 1111 420 943 591 Q 1038 529 1079 446 C 1041 615 800 690 870 816 Q 861 772 922 734 L 916 803 C 801 678 1302 546 1161 255 Q 1131 135 827 110" fill="#1837a4" stroke="none"/>
+          <path id="brush-126" d="M 720 181 Q 989 22 1204 300 C 1118 42 859 -17 720 181" fill="#1667f2" stroke="none"/>
+          <path id="brush-127" d="M 739 145 Q 889 -16 1096 127 Q 973 65 905 85 L 971 94 Q 838 83 739 145" fill="#25dafe" stroke="none"/>
+          <path id="brush-128" d="M 905 756 Q 928 869 1145 805 Q 1104 844 1022 849 Q 1144 865 1262 734 L 1217 816 Q 964 1029 905 756" fill="#1667f2" stroke="none"/>
+          <g id="ink-26">
+            <path id="brush-129" d="M 712 178 C 1068 -122 1391 366 1015 627 M 985 193 Q 1189 357 991 541 M 1000 243 Q 1127 402 899 611 M 996 652 Q 755 902 1121 825 M 936 883 Q 1074 948 1204 816" fill="none" stroke="#171638" stroke-width="2.7"/>
+            <path id="brush-130" d="M 925 284 C 1188 485 648 585 832 838 C 688 611 1110 504 925 284 M 1088 618 Q 1186 547 1224 473 Q 1156 565 1088 618" fill="#171638" stroke="none"/>
+          </g>
+          <g id="shine-27">
+            <path id="brush-131" d="M 847 60 Q 1001 8 1151 177 Q 991 25 847 60 M 1098 488 Q 1024 610 947 654 Q 1049 565 1098 488 M 978 892 Q 1091 934 1234 802 Q 1123 938 978 892" fill="#99ffff" stroke="none"/>
+            <path id="brush-132" d="M 912 527 C 1097 302 975 173 910 155 M 1015 695 Q 862 840 1049 866" fill="none" stroke="#25dafe" stroke-width="3"/>
+          </g>
+          <path id="brush-133" d="M 721 220 C 879 184 918 336 892 472 Q 974 393 917 288 C 1122 464 642 572 812 776 Q 738 619 957 552 C 1176 488 1220 385 1255 317 L 1264 146 C 1195 236 1030 237 884 141 Q 794 72 695 119 Z" fill="url(#azure)" stroke="#171638" stroke-width="4"/>
+          <path id="brush-134" d="M 875 207 Q 888 219 921 240 Q 1050 359 944 469 Q 1056 385 979 321 Q 1051 367 1162 349 Q 1052 335 998 275 Q 1177 345 1249 210 L 1271 156 Q 1114 294 875 207" fill="#1837a4" stroke="none"/>
+          <path id="brush-135" d="M 913 149 Q 1116 268 1249 149 Q 1098 329 913 149" fill="#25dafe" stroke="none"/>
+          <path id="brush-136" d="M 811 665 Q 842 573 995 531 Q 1159 484 1223 378 Q 1166 423 1084 431 L 1144 391 Q 1029 428 984 408 Q 1087 500 860 567 Z" fill="#1837a4" stroke="none"/>
+          <path id="brush-137" d="M 858 248 Q 921 314 896 465 Q 944 359 897 275 L 959 329 Q 957 280 858 248" fill="#171638" stroke="none"/>
+          <path id="brush-138" d="M 911 249 L 947 267 L 937 252 L 989 288 L 973 262 L 1041 287 L 1016 267 L 1080 276 L 1043 303 L 1048 293 L 1022 299 L 1042 316 L 973 294 L 980 310 Z M 1118 265 Q 1188 246 1226 201 L 1193 250 L 1214 235 L 1164 290 L 1169 271 L 1105 300 Z" fill="#25dafe" stroke="none"/>
+          <g id="shine-28">
+            <path id="brush-139" d="M 969 264 L 1031 287 L 1006 286 M 1114 283 L 1184 249 L 1154 273 Z M 978 204 Q 1102 243 1192 192 Q 1096 257 978 204" fill="#99ffff" stroke="none"/>
+            <path id="brush-140" d="M 837 600 C 960 492 1140 551 1236 350 M 856 150 Q 1032 310 1214 271" fill="none" stroke="#25dafe" stroke-width="3"/>
+          </g>
+          <g id="ink-29">
+            <path id="brush-141" d="M 801 105 C 956 118 991 360 1310 200 M 1012 380 C 1209 425 1273 231 1300 154 M 806 768 C 708 593 1034 581 1094 494 M 895 237 Q 949 285 963 344 M 1078 338 Q 1187 345 1240 302" fill="none" stroke="#171638" stroke-width="2.3"/>
+          </g>
+          <path id="brush-142" d="M 865 152 C 1086 369 1114 195 1275 141 C 1096 221 1091 335 865 152" fill="#99ffff" stroke="#1837a4" stroke-width="1.8"/>
+          <path id="brush-143" d="M 1266 383 C 1184 612 866 476 866 728 C 865 834 1000 884 1102 1005 Q 1034 864 960 791 C 782 615 1226 648 1266 383 Z" fill="url(#tide)" stroke="#171638" stroke-width="4"/>
+          <path id="brush-144" d="M 872 693 C 898 540 1068 591 1213 468 C 1142 581 868 568 895 743 Q 911 839 1090 986 C 947 860 840 798 872 693" fill="#1667f2" stroke="none"/>
+          <path id="brush-145" d="M 902 645 Q 1008 569 1073 570 L 1008 592 L 1043 591 L 962 618 L 988 592 Z M 926 787 Q 978 834 1019 870 L 991 852 L 1040 905 Q 942 825 926 787" fill="#25dafe" stroke="none"/>
+          <path id="brush-146" d="M 898 606 C 1173 490 1203 583 1282 383 M 962 611 C 747 745 1118 834 1105 1032 M 832 634 Q 882 539 1049 550" fill="none" stroke="#1837a4" stroke-width="2"/>
+          <path id="brush-147" d="M 938 599 Q 1043 551 1133 542 M 879 766 Q 888 807 953 851" fill="none" stroke="#99ffff" stroke-width="2.5"/>
+        </g>
+        <g id="loose-hair">
+          <path id="brush-148" d="M 771 103 C 988 173 924 338 1116 337 Q 974 360 904 233 Q 840 124 771 103" fill="#1667f2" stroke="#171638" stroke-width="2"/>
+          <path id="brush-149" d="M 863 172 Q 990 359 1164 303 Q 1005 380 863 172" fill="#25dafe" stroke="none"/>
+          <path id="brush-150" d="M 1033 421 C 1041 562 741 508 778 703 C 724 568 995 536 1033 421" fill="url(#tide)" stroke="#171638" stroke-width="2.2"/>
+          <path id="brush-151" d="M 1232 530 C 1051 671 800 515 833 731 C 775 509 1055 637 1232 530" fill="url(#azure)" stroke="#171638" stroke-width="2.5"/>
+          <path id="brush-152" d="M 789 92 C 937 137 976 337 1159 251 M 761 754 C 770 543 1085 575 1057 452 M 892 708 Q 848 620 967 598 M 844 720 C 830 864 1162 913 1090 1074" fill="none" stroke="#1837a4" stroke-width="1.9"/>
+          <path id="brush-153" d="M 870 175 Q 1002 340 1127 300 M 815 716 C 793 588 945 543 1073 565" fill="none" stroke="#99ffff" stroke-width="2.3"/>
+        </g>
+        <g id="scrunchie">
+          <path id="brush-154" d="M 662 115 L 693 70 Q 703 54 722 60 L 800 91 L 857 160 L 818 218 Z" fill="url(#cool)" stroke="#171638" stroke-width="4"/>
+          <path id="brush-155" d="M 685 95 L 709 55 Q 717 43 729 49 L 766 72 L 739 119 Z" fill="url(#shell)" stroke="#171638" stroke-width="4"/>
+          <path id="brush-156" d="M 727 96 L 760 41 L 804 54 L 839 79 L 793 152 Z" fill="url(#flame)" stroke="#171638" stroke-width="4"/>
+          <path id="brush-157" d="M 784 105 L 809 65 L 845 82 L 861 112 L 824 149 Z" fill="#252956" stroke="#171638" stroke-width="4"/>
+          <path id="brush-158" d="M 744 78 L 764 47 L 803 57 L 823 73 Z" fill="#ffcb34" stroke="none"/>
+          <path id="brush-159" d="M 773 98 L 784 78 L 818 96 M 784 108 L 794 88 L 812 101" fill="none" stroke="#171638" stroke-width="5"/>
+          <path id="brush-160" d="M 813 116 L 826 94 L 842 115" fill="none" stroke="#25dafe" stroke-width="4"/>
+        </g>
+        <g transform="matrix(0.9744 -0.225 0.225 0.9744 570 400)">
+          <g transform="matrix(1 0 0 1 -570 -400)">
+            <g id="bob">
+              <path id="brush-161" d="M 531 82 C 739 19 859 154 854 340 C 849 450 901 476 945 451 Q 917 490 856 462 Q 880 566 759 597 Q 787 573 791 552 Q 733 647 525 665 C 438 680 321 646 266 538 Q 277 599 349 635 C 147 558 126 130 448 75 Q 482 68 531 82 Z" fill="url(#cool)" stroke="#171638" stroke-width="5"/>
+              <path id="brush-162" d="M 235 313 C 243 515 287 611 459 656 Q 374 612 360 563 Q 418 624 532 623 L 493 323 Z" fill="#1837a4" stroke="none"/>
+              <path id="brush-163" d="M 507 569 C 656 600 801 616 856 454 Q 865 563 760 595 Q 788 572 792 552 Q 727 628 507 654 Z" fill="url(#tide)" stroke="#171638" stroke-width="2"/>
+              <path id="brush-164" d="M 604 629 Q 753 601 801 528 Q 790 582 719 613 L 741 591 Z" fill="#171638" stroke="none"/>
+              <path id="brush-165" d="M 840 374 C 914 542 787 575 750 616 M 255 275 C 179 522 306 641 379 665 M 224 410 Q 191 557 306 635" fill="none" stroke="#1837a4" stroke-width="2"/>
+              <path id="brush-166" d="M 311 521 Q 346 635 467 659 M 813 566 Q 876 526 856 464" fill="none" stroke="#25dafe" stroke-width="2"/>
+            </g>
+          </g>
+        </g>
+        <g id="shoulders">
+          <path id="brush-167" d="M 531 531 Q 552 658 511 687 Q 405 610 356 673 Q 311 725 248 914 L 419 993 L 738 1046 L 962 977 Q 944 842 858 813 L 731 769 Q 675 722 679 599 Z" fill="url(#skin)" stroke="#362355" stroke-width="4"/>
+          <g id="shadow-17">
+            <path id="brush-168" d="M 508 557 L 684 604 L 678 730 L 719 765 Q 623 714 570 736 L 511 686 Q 550 663 508 557 Z" fill="url(#shade)" stroke="none"/>
+            <path id="brush-169" d="M 508 557 L 684 604 L 679 668 Q 658 685 631 677 L 530 654 Z" fill="#853457" stroke="none"/>
+            <path id="brush-170" d="M 764 793 L 821 803 Q 843 842 868 848 Q 842 838 850 864 L 930 989 L 752 1076 Z" fill="url(#shade)" stroke="none"/>
+          </g>
+        </g>
+        <g id="flight-suit">
+          <path id="brush-171" d="M 503 665 Q 559 662 573 682 Q 622 706 706 703 L 743 770 L 816 800 Q 817 893 882 941 C 936 992 972 1054 938 1113 L 958 1230 L 346 1242 Q 377 1119 338 991 Q 472 910 503 665 Z" fill="url(#cool)" stroke="#171638" stroke-width="5"/>
+          <g id="shadow-18">
+            <path id="brush-172" d="M 363 1031 C 574 861 537 780 574 724 L 670 770 Q 637 879 596 909 L 667 880 Q 605 922 601 997 L 527 1104 L 543 1059 L 399 1191 Z" fill="#424d86" stroke="none"/>
+            <path id="brush-173" d="M 672 771 L 743 758 Q 780 922 922 1004 Q 954 1050 933 1109 Q 829 1134 799 1159 L 838 1156 L 708 1219 L 430 1226 Q 496 1201 541 1155 L 476 1168 Q 636 1070 661 981 Z" fill="#171638" stroke="none"/>
+          </g>
+          <path id="brush-174" d="M 514 687 L 597 737 Q 630 813 699 871 C 607 927 606 1032 527 1106 Q 648 1060 687 1029 Q 652 1071 591 1098 Q 500 1137 396 1215 L 345 1224 Q 384 1113 334 982 Z" fill="url(#shell)" stroke="#171638" stroke-width="4"/>
+          <g id="shadow-19">
+            <path id="brush-175" d="M 379 1179 Q 468 1114 533 1020 L 498 1040 Q 603 900 574 786 L 635 840 Q 598 787 598 749 L 680 881 Q 632 905 597 991 L 612 932 Q 570 1043 525 1107 L 600 1076 L 536 1108 Z" fill="#718bc0" stroke="none"/>
+            <path id="brush-176" d="M 336 981 L 524 719 Q 574 881 363 1073 Z" fill="#252956" stroke="none"/>
+          </g>
+          <path id="brush-177" d="M 749 779 L 813 799 Q 826 887 871 927 C 916 972 963 1039 942 1095 Q 928 1136 797 1151 L 859 1100 Q 796 1011 770 938 L 805 962 Q 789 894 749 779 Z" fill="url(#shell)" stroke="#171638" stroke-width="3"/>
+          <path id="brush-178" d="M 837 1119 Q 954 1076 919 996 Q 958 1065 927 1110 Q 887 1134 805 1148 Z" fill="#718bc0" stroke="none"/>
+          <path id="brush-179" d="M 704 799 L 753 800 C 768 959 866 985 854 1073 Q 848 1131 774 1239 L 690 1235 Q 805 1103 777 1014 Z" fill="#252956" stroke="#171638" stroke-width="4"/>
+          <path id="brush-180" d="M 729 841 C 765 959 870 1033 793 1146 L 743 1214" fill="none" stroke="#718bc0" stroke-width="5"/>
+          <path id="brush-181" d="M 718 861 C 746 973 861 1041 777 1158 L 748 1205" fill="none" stroke="#25dafe" stroke-width="3"/>
+          <g id="ink-20">
+            <path id="brush-182" d="M 585 798 Q 578 935 428 1072 M 455 1098 L 409 1137 M 799 847 Q 832 941 880 961 M 908 1137 Q 944 1126 955 1109" fill="none" stroke="#171638" stroke-width="2.4"/>
+            <path id="brush-183" d="M 396 1202 Q 556 1101 684 1077 Q 520 1100 396 1202 M 546 1138 Q 675 1084 761 1094 Q 674 1086 546 1138" fill="#171638" stroke="none"/>
+          </g>
+          <path id="brush-184" d="M 515 672 C 607 814 499 935 388 998 L 318 1029 L 309 995 L 417 848 Z" fill="url(#flame)" stroke="#171638" stroke-width="4"/>
+          <path id="brush-185" d="M 534 732 C 603 860 445 978 352 1004" fill="none" stroke="#ffcb34" stroke-width="6"/>
+          <path id="brush-186" d="M 793 800 Q 805 901 866 956" fill="none" stroke="#ff631f" stroke-width="12"/>
+          <path id="brush-187" d="M 805 806 Q 816 894 869 945" fill="none" stroke="#ffcb34" stroke-width="4"/>
+        </g>
+        <g id="near-shoulder">
+          <path id="brush-188" d="M 238 876 C 291 731 329 606 429 612 C 489 614 535 682 536 760 Q 539 840 476 898 Q 421 973 340 991 Z" fill="url(#skin)" stroke="#362355" stroke-width="4"/>
+          <g id="shadow-21">
+            <path id="brush-189" d="M 450 619 C 542 658 581 842 411 968 L 355 988 Q 424 949 443 868 L 430 879 Q 476 839 486 773 L 465 815 Q 515 696 450 619" fill="url(#shade)" stroke="none"/>
+            <path id="brush-190" d="M 419 961 Q 458 909 478 846 L 495 841 Q 511 811 519 769 Q 526 843 419 961" fill="#853457" stroke="none"/>
+          </g>
+          <path id="brush-191" d="M 298 843 C 325 734 364 624 441 620 Q 356 609 271 829" fill="#fff8ba" stroke="none"/>
+          <g id="ink-22">
+            <path id="brush-192" d="M 418 915 Q 463 858 489 781 Q 471 854 418 915 M 457 857 Q 484 832 502 833 Q 479 829 457 857" fill="#362355" stroke="none"/>
+            <path id="brush-193" d="M 475 662 Q 505 705 492 764" fill="none" stroke="#853457" stroke-width="2"/>
+          </g>
+          <g id="shine-23">
+            <ellipse id="brush-194" cx="374" cy="683" rx="49" ry="34" fill="url(#sunburn)" stroke="none"/>
+            <g transform="matrix(0.5878 -0.809 0.809 0.5878 354 690)">
+              <g transform="matrix(1 0 0 1 -354 -690)">
+                <ellipse id="brush-195" cx="354" cy="690" rx="13" ry="5" fill="#ffffff" stroke="none"/>
+                <ellipse id="brush-196" cx="336" cy="691" rx="3" ry="3" fill="#ffffff" stroke="none"/>
+              </g>
+            </g>
+          </g>
+          <g transform="matrix(1 0 0 1 401 742)">
+            <g transform="matrix(0.9563 0.2924 -0.2924 0.9563 0 0)">
+              <g>
+                <path id="brush-197" d="M -33 7 L -8 -5 L 1 -34 L 9 -6 L 32 1 L 8 10 L 1 35 L -7 12 Z" fill="#ff631f" stroke="none"/>
+                <g transform="matrix(1.4 0 0 1.4 0 1)">
+                  <path id="brush-198" d="M 0 -10 L 6.5 0 L 0 10 L -6.5 0 Z" fill="#fff8ba" stroke="none"/>
+                </g>
+                <g transform="matrix(1 0 0 1 29 -24)">
+                  <path id="brush-199" d="M 0 -10 L 6.5 0 L 0 10 L -6.5 0 Z" fill="#ff631f" stroke="none"/>
+                </g>
+                <g transform="matrix(0.6 0 0 0.6 -26 30)">
+                  <path id="brush-200" d="M 0 -10 L 6.5 0 L 0 10 L -6.5 0 Z" fill="#ff631f" stroke="none"/>
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+        <g id="collar">
+          <path id="brush-201" d="M 517 641 L 660 694 L 695 654 L 731 749 L 697 821 L 552 757 Z" fill="url(#cool)" stroke="#171638" stroke-width="4"/>
+          <path id="brush-202" d="M 528 651 L 661 706 L 684 794 L 590 729 L 563 744 Z" fill="#718bc0" stroke="#171638" stroke-width="3"/>
+          <path id="brush-203" d="M 528 651 L 660 708 L 618 730 Z" fill="#c8deff" stroke="none"/>
+          <path id="brush-204" d="M 669 705 L 694 664 L 712 722 L 689 762 Z" fill="#1667f2" stroke="#171638" stroke-width="3"/>
+          <path id="brush-205" d="M 491 641 L 686 787 L 565 862 Q 573 761 491 641 Z" fill="url(#shell)" stroke="#171638" stroke-width="4"/>
+          <path id="brush-206" d="M 504 659 L 670 786 L 588 819 L 621 783 Z" fill="#718bc0" stroke="none"/>
+          <path id="brush-207" d="M 501 655 L 542 694 L 589 786 L 566 845 Q 566 754 501 655" fill="#252956" stroke="none"/>
+          <path id="brush-208" d="M 687 793 L 707 691 L 780 847 L 726 809 L 709 865 Z" fill="url(#shell)" stroke="#171638" stroke-width="4"/>
+          <path id="brush-209" d="M 706 716 L 728 800 L 766 832 L 728 814 L 709 852 Z" fill="#718bc0" stroke="none"/>
+          <path id="brush-210" d="M 573 849 L 672 789 M 717 848 L 728 805 L 768 836" fill="none" stroke="#25dafe" stroke-width="3"/>
+          <g transform="matrix(1 0 0 1 585 752)">
+            <path id="brush-211" d="M 0 0 L 9 6 L 5 23 L -4 17 Z" fill="#171638" stroke="none"/>
+          </g>
+          <g transform="matrix(1 0 0 1 598 761)">
+            <path id="brush-212" d="M 0 0 L 9 6 L 5 23 L -4 17 Z" fill="#171638" stroke="none"/>
+          </g>
+          <g transform="matrix(1 0 0 1 611 770)">
+            <path id="brush-213" d="M 0 0 L 9 6 L 5 23 L -4 17 Z" fill="#171638" stroke="none"/>
+          </g>
+        </g>
+        <g transform="matrix(0.9744 -0.225 0.225 0.9744 570 400)">
+          <g transform="matrix(1 0 0 1 -570 -400)">
+            <g id="complexion">
+              <path id="brush-214" d="M 315 385 C 288 220 437 126 609 157 Q 807 164 803 383 C 799 433 785 455 786 485 Q 784 533 645 644 Q 624 664 598 656 C 469 615 366 579 315 385 Z" fill="url(#skin)" stroke="#362355" stroke-width="4"/>
+              <g id="shadow-1">
+                <path id="brush-215" d="M 353 244 Q 552 103 751 228 L 803 336 L 788 425 Q 762 323 690 297 L 711 337 Q 650 306 613 257 Q 603 361 653 425 Q 560 380 540 279 L 510 351 L 520 300 Q 454 336 414 404 Q 398 466 488 527 L 439 514 Q 475 578 558 591 Q 466 581 409 539 Z" fill="url(#shade)" stroke="none"/>
+                <path id="brush-216" d="M 365 480 Q 423 607 618 657 Q 486 620 442 528 Z" fill="#f08b7b" stroke="none"/>
+              </g>
+              <g id="cheeks">
+                <g clip-path="url(#jaw)">
+                  <g transform="matrix(0.9962 -0.0872 0.0872 0.9962 463 476)">
+                    <ellipse id="brush-217" cx="0" cy="0" rx="100" ry="45" fill="url(#blush)" stroke="none"/>
+                    <g opacity="0.75">
+                      <path id="brush-218" d="M -44 6 L -37 -4" fill="none" stroke="#e66f6c" stroke-width="1.85"/>
+                      <path id="brush-219" d="M -35 3.663 L -28 -8.284" fill="none" stroke="#e66f6c" stroke-width="1.85"/>
+                      <path id="brush-220" d="M -26 1.696 L -19 -11.891" fill="none" stroke="#e66f6c" stroke-width="1.85"/>
+                      <path id="brush-221" d="M -17 0.408 L -10 -14.252" fill="none" stroke="#e66f6c" stroke-width="1.85"/>
+                      <path id="brush-222" d="M -8 0.003 L -1 -14.995" fill="none" stroke="#e66f6c" stroke-width="1.85"/>
+                      <path id="brush-223" d="M 1 0.544 L 8 -14.002" fill="none" stroke="#e66f6c" stroke-width="1.85"/>
+                      <path id="brush-224" d="M 10 1.947 L 17 -11.43" fill="none" stroke="#e66f6c" stroke-width="1.85"/>
+                      <path id="brush-225" d="M 19 3.99 L 26 -7.685" fill="none" stroke="#e66f6c" stroke-width="1.85"/>
+                      <path id="brush-226" d="M 28 6.35 L 35 -3.358" fill="none" stroke="#e66f6c" stroke-width="1.85"/>
+                    </g>
+                    <ellipse id="brush-227" cx="-14" cy="-11" rx="6" ry="2.8" fill="#ffffff" stroke="none"/>
+                    <ellipse id="brush-228" cx="-4" cy="-13" rx="1.8" ry="1.8" fill="#ffffff" stroke="none"/>
+                  </g>
+                  <g transform="matrix(0.6774 -0.0593 0.0593 0.6774 737 465)">
+                    <ellipse id="brush-229" cx="0" cy="0" rx="100" ry="45" fill="url(#blush)" stroke="none"/>
+                    <g opacity="0.75">
+                      <path id="brush-230" d="M -44 6 L -37 -4" fill="none" stroke="#e66f6c" stroke-width="1.85"/>
+                      <path id="brush-231" d="M -35 3.663 L -28 -8.284" fill="none" stroke="#e66f6c" stroke-width="1.85"/>
+                      <path id="brush-232" d="M -26 1.696 L -19 -11.891" fill="none" stroke="#e66f6c" stroke-width="1.85"/>
+                      <path id="brush-233" d="M -17 0.408 L -10 -14.252" fill="none" stroke="#e66f6c" stroke-width="1.85"/>
+                      <path id="brush-234" d="M -8 0.003 L -1 -14.995" fill="none" stroke="#e66f6c" stroke-width="1.85"/>
+                      <path id="brush-235" d="M 1 0.544 L 8 -14.002" fill="none" stroke="#e66f6c" stroke-width="1.85"/>
+                      <path id="brush-236" d="M 10 1.947 L 17 -11.43" fill="none" stroke="#e66f6c" stroke-width="1.85"/>
+                      <path id="brush-237" d="M 19 3.99 L 26 -7.685" fill="none" stroke="#e66f6c" stroke-width="1.85"/>
+                      <path id="brush-238" d="M 28 6.35 L 35 -3.358" fill="none" stroke="#e66f6c" stroke-width="1.85"/>
+                    </g>
+                    <ellipse id="brush-239" cx="-14" cy="-11" rx="6" ry="2.8" fill="#ffffff" stroke="none"/>
+                    <ellipse id="brush-240" cx="-4" cy="-13" rx="1.8" ry="1.8" fill="#ffffff" stroke="none"/>
+                  </g>
+                  <ellipse id="brush-241" cx="623" cy="490" rx="32" ry="23" fill="url(#nose-pink)" stroke="none"/>
+                </g>
+              </g>
+              <g id="ink-2">
+                <path id="brush-242" d="M 406 330 Q 478 250 555 320 Q 477 267 406 330 M 645 311 Q 717 255 765 313 Q 717 271 645 311" fill="#362355" stroke="none"/>
+                <path id="brush-243" d="M 448 301 Q 493 277 539 304 M 650 303 Q 687 267 724 282" fill="none" stroke="#362355" stroke-width="1.5"/>
+              </g>
+            </g>
+            <g id="eye-near">
+              <g transform="matrix(0.9994 0.0349 -0.0349 0.9994 416 413)">
+                <path id="brush-244" d="M -6 -3 Q 61 -102 159 -17 C 123 -44 113 -7 97 1 Q 53 42 -6 -3" fill="#ffab89" stroke="none"/>
+                <path id="brush-245" d="M 2 0 C 26 -55 111 -69 156 -11 Q 156 17 129 35 C 96 52 34 44 2 0 Z" fill="#ffffff" stroke="none"/>
+                <g clip-path="url(#eye-near-mask)">
+                  <path id="brush-246" d="M -9 -67 L 169 -70 L 172 12 Q 102 -8 82 -2 Q 19 1 23 24 Z" fill="#cfcced" stroke="none"/>
+                  <g transform="matrix(1 0 0 1 88 -2)">
+                    <ellipse id="brush-247" cx="0" cy="0" rx="50" ry="59" fill="url(#iris)" stroke="#171638" stroke-width="5.8"/>
+                    <path id="brush-248" d="M -47 2 Q -40 -9 -22 -9 Q 6 -29 46 4 Q 42 -56 0 -57 Q -44 -55 -47 2" fill="#362355" stroke="none"/>
+                    <path id="brush-249" d="M -43 10 Q -32 41 3 42 Q 32 38 44 11 Q 32 60 -2 55 Q -37 53 -43 10" fill="#ffcb34" stroke="none"/>
+                    <g transform="matrix(0.2756 -0.9613 0.9613 0.2756 0 2)">
+                      <g transform="matrix(1 0 0 1 0 -2)">
+                        <path id="brush-250" d="M -1 26 L -4 48 L 2 40 Z" fill="#fff8ba" stroke="none"/>
+                      </g>
+                    </g>
+                    <g transform="matrix(0.4258 -0.9048 0.9048 0.4258 0 2)">
+                      <g transform="matrix(1 0 0 1 0 -2)">
+                        <path id="brush-251" d="M -1 26 L -2 39 L 2 40 Z" fill="#ffde34" stroke="none"/>
+                      </g>
+                    </g>
+                    <g transform="matrix(0.565 -0.8251 0.8251 0.565 0 2)">
+                      <g transform="matrix(1 0 0 1 0 -2)">
+                        <path id="brush-252" d="M -1 26 L -2 48 L 2 40 Z" fill="#ffde34" stroke="none"/>
+                      </g>
+                    </g>
+                    <g transform="matrix(0.6896 -0.7242 0.7242 0.6896 0 2)">
+                      <g transform="matrix(1 0 0 1 0 -2)">
+                        <path id="brush-253" d="M -1 26 L -4 39 L 2 40 Z" fill="#fff8ba" stroke="none"/>
+                      </g>
+                    </g>
+                    <g transform="matrix(0.7965 -0.6046 0.6046 0.7965 0 2)">
+                      <g transform="matrix(1 0 0 1 0 -2)">
+                        <path id="brush-254" d="M -1 26 L -2 48 L 2 40 Z" fill="#ffde34" stroke="none"/>
+                      </g>
+                    </g>
+                    <g transform="matrix(0.8829 -0.4695 0.4695 0.8829 0 2)">
+                      <g transform="matrix(1 0 0 1 0 -2)">
+                        <path id="brush-255" d="M -1 26 L -2 39 L 2 40 Z" fill="#ffde34" stroke="none"/>
+                      </g>
+                    </g>
+                    <g transform="matrix(0.9466 -0.3223 0.3223 0.9466 0 2)">
+                      <g transform="matrix(1 0 0 1 0 -2)">
+                        <path id="brush-256" d="M -1 26 L -4 48 L 2 40 Z" fill="#fff8ba" stroke="none"/>
+                      </g>
+                    </g>
+                    <g transform="matrix(0.986 -0.1668 0.1668 0.986 0 2)">
+                      <g transform="matrix(1 0 0 1 0 -2)">
+                        <path id="brush-257" d="M -1 26 L -2 39 L 2 40 Z" fill="#ffde34" stroke="none"/>
+                      </g>
+                    </g>
+                    <g transform="matrix(1 -0.007 0.007 1 0 2)">
+                      <g transform="matrix(1 0 0 1 0 -2)">
+                        <path id="brush-258" d="M -1 26 L -2 48 L 2 40 Z" fill="#ffde34" stroke="none"/>
+                      </g>
+                    </g>
+                    <g transform="matrix(0.9882 0.153 -0.153 0.9882 0 2)">
+                      <g transform="matrix(1 0 0 1 0 -2)">
+                        <path id="brush-259" d="M -1 26 L -4 39 L 2 40 Z" fill="#fff8ba" stroke="none"/>
+                      </g>
+                    </g>
+                    <g transform="matrix(0.9511 0.309 -0.309 0.9511 0 2)">
+                      <g transform="matrix(1 0 0 1 0 -2)">
+                        <path id="brush-260" d="M -1 26 L -2 48 L 2 40 Z" fill="#ffde34" stroke="none"/>
+                      </g>
+                    </g>
+                    <g transform="matrix(0.8894 0.4571 -0.4571 0.8894 0 2)">
+                      <g transform="matrix(1 0 0 1 0 -2)">
+                        <path id="brush-261" d="M -1 26 L -2 39 L 2 40 Z" fill="#ffde34" stroke="none"/>
+                      </g>
+                    </g>
+                    <g transform="matrix(0.8049 0.5934 -0.5934 0.8049 0 2)">
+                      <g transform="matrix(1 0 0 1 0 -2)">
+                        <path id="brush-262" d="M -1 26 L -4 48 L 2 40 Z" fill="#fff8ba" stroke="none"/>
+                      </g>
+                    </g>
+                    <g transform="matrix(0.6997 0.7145 -0.7145 0.6997 0 2)">
+                      <g transform="matrix(1 0 0 1 0 -2)">
+                        <path id="brush-263" d="M -1 26 L -2 39 L 2 40 Z" fill="#ffde34" stroke="none"/>
+                      </g>
+                    </g>
+                    <g transform="matrix(0.5764 0.8171 -0.8171 0.5764 0 2)">
+                      <g transform="matrix(1 0 0 1 0 -2)">
+                        <path id="brush-264" d="M -1 26 L -2 48 L 2 40 Z" fill="#ffde34" stroke="none"/>
+                      </g>
+                    </g>
+                    <g transform="matrix(0.4384 0.8988 -0.8988 0.4384 0 2)">
+                      <g transform="matrix(1 0 0 1 0 -2)">
+                        <path id="brush-265" d="M -1 26 L -4 39 L 2 40 Z" fill="#fff8ba" stroke="none"/>
+                      </g>
+                    </g>
+                    <g transform="matrix(0.289 0.9573 -0.9573 0.289 0 2)">
+                      <g transform="matrix(1 0 0 1 0 -2)">
+                        <path id="brush-266" d="M -1 26 L -2 48 L 2 40 Z" fill="#ffde34" stroke="none"/>
+                      </g>
+                    </g>
+                    <ellipse id="brush-267" cx="0" cy="-3" rx="24" ry="36" fill="#853457" stroke="none"/>
+                    <ellipse id="brush-268" cx="0" cy="-6" rx="21" ry="33" fill="#171638" stroke="none"/>
+                    <path id="brush-269" d="M -15 18 Q -2 29 14 19 Q 6 37 0 36 Q -13 32 -15 18" fill="#ff7427" stroke="none"/>
+                    <g id="shine-3">
+                      <ellipse id="brush-270" cx="1" cy="36" rx="33" ry="18" fill="url(#flare)" stroke="none"/>
+                      <path id="brush-271" d="M -30 31 Q -11 42 16 36 L 13 41 Q -11 47 -30 31" fill="#fff8ba" stroke="none"/>
+                      <path id="brush-272" d="M -43 -8 Q -29 -29 -15 -22 Q -34 -13 -30 -2 Z" fill="#1667f2" stroke="none"/>
+                      <path id="brush-273" d="M 22 -14 Q 36 -19 41 -9 L 40 2 L 27 -5 Z" fill="#9649d3" stroke="none"/>
+                      <ellipse id="brush-274" cx="-23" cy="-21" rx="15" ry="12" fill="#ffffff" stroke="none"/>
+                      <ellipse id="brush-275" cx="-37" cy="-7" rx="4" ry="4" fill="#99ffff" stroke="none"/>
+                      <ellipse id="brush-276" cx="-6" cy="-13" rx="3" ry="3" fill="#ffffff" stroke="none"/>
+                      <g transform="matrix(0.1364 0.0315 -0.0315 0.1364 25 14)">
+                        <path id="brush-277" d="M 0 -100 Q 6 -9 69 0 Q 6 7 0 100 Q -5 8 -69 0 Q -7 -8 0 -100 Z" fill="#fff8ba" stroke="none"/>
+                      </g>
+                      <ellipse id="brush-278" cx="36" cy="5" rx="3.8" ry="3.8" fill="#ffffff" stroke="none"/>
+                      <ellipse id="brush-279" cx="-20" cy="24" rx="4" ry="4" fill="#fff8ba" stroke="none"/>
+                      <ellipse id="brush-280" cx="-27" cy="19" rx="1.7" ry="1.7" fill="#ffffff" stroke="none"/>
+                      <g transform="matrix(0.05 0 0 0.05 3 -1)">
+                        <path id="brush-281" d="M 0 -100 Q 6 -9 69 0 Q 6 7 0 100 Q -5 8 -69 0 Q -7 -8 0 -100 Z" fill="#ffffff" stroke="none"/>
+                      </g>
+                    </g>
+                  </g>
+                </g>
+                <g id="ink-4">
+                  <path id="brush-282" d="M -15 -17 Q -4 -6 6 -13 C 43 -64 127 -66 158 -10 Q 107 -54 54 -30 Q 28 -20 15 10 L -7 -1 L 7 0 Q -11 -5 -15 -17 Z" fill="#171638" stroke="none"/>
+                  <path id="brush-283" d="M -8 -32 Q 6 -12 32 -30 L 17 -13 Q -2 -13 -8 -32 M 11 -43 Q 19 -31 38 -34 L 24 -24 Q 14 -29 11 -43 M 51 -54 Q 110 -68 140 -36 Q 104 -65 51 -54" fill="#362355" stroke="none"/>
+                  <path id="brush-284" d="M 4 -1 Q 10 12 35 26 L 22 16 Q 8 10 4 -1 M 26 27 Q 55 47 91 44 Q 63 49 26 27 M 112 43 Q 142 34 154 11 Q 148 35 112 43" fill="#853457" stroke="none"/>
+                  <path id="brush-285" d="M 27 27 L 15 27 L 32 30 M 41 34 L 33 37 L 47 37" fill="#853457" stroke="none"/>
+                  <path id="brush-286" d="M 17 -46 Q 80 -93 141 -46" fill="none" stroke="#853457" stroke-width="2"/>
+                  <path id="brush-287" d="M 39 -55 Q 51 -63 62 -65" fill="none" stroke="#853457" stroke-width="1.4"/>
+                </g>
+                <g id="shine-5">
+                  <ellipse id="brush-288" cx="46" cy="40" rx="5" ry="2" fill="#ffffff" stroke="none"/>
+                  <ellipse id="brush-289" cx="54" cy="43" rx="1.6" ry="1.6" fill="#ffffff" stroke="none"/>
+                  <ellipse id="brush-290" cx="12" cy="-15" rx="5" ry="2" fill="#af526a" stroke="none"/>
+                </g>
+              </g>
+            </g>
+            <g id="eye-far">
+              <g transform="matrix(-0.8095 0.0283 0.0325 0.9294 774 407)">
+                <path id="brush-291" d="M -6 -3 Q 61 -102 159 -17 C 123 -44 113 -7 97 1 Q 53 42 -6 -3" fill="#ffab89" stroke="none"/>
+                <path id="brush-292" d="M 2 0 C 26 -55 111 -69 156 -11 Q 156 17 129 35 C 96 52 34 44 2 0 Z" fill="#ffffff" stroke="none"/>
+                <g clip-path="url(#eye-far-mask)">
+                  <path id="brush-293" d="M -9 -67 L 169 -70 L 172 12 Q 102 -8 82 -2 Q 19 1 23 24 Z" fill="#cfcced" stroke="none"/>
+                  <g transform="matrix(1 0 0 1 74 -2)">
+                    <ellipse id="brush-294" cx="0" cy="0" rx="50" ry="59" fill="url(#iris)" stroke="#171638" stroke-width="5.8"/>
+                    <path id="brush-295" d="M -47 2 Q -40 -9 -22 -9 Q 6 -29 46 4 Q 42 -56 0 -57 Q -44 -55 -47 2" fill="#362355" stroke="none"/>
+                    <path id="brush-296" d="M -43 10 Q -32 41 3 42 Q 32 38 44 11 Q 32 60 -2 55 Q -37 53 -43 10" fill="#ffcb34" stroke="none"/>
+                    <g transform="matrix(0.2756 -0.9613 0.9613 0.2756 0 2)">
+                      <g transform="matrix(1 0 0 1 0 -2)">
+                        <path id="brush-297" d="M -1 26 L -4 48 L 2 40 Z" fill="#fff8ba" stroke="none"/>
+                      </g>
+                    </g>
+                    <g transform="matrix(0.4258 -0.9048 0.9048 0.4258 0 2)">
+                      <g transform="matrix(1 0 0 1 0 -2)">
+                        <path id="brush-298" d="M -1 26 L -2 39 L 2 40 Z" fill="#ffde34" stroke="none"/>
+                      </g>
+                    </g>
+                    <g transform="matrix(0.565 -0.8251 0.8251 0.565 0 2)">
+                      <g transform="matrix(1 0 0 1 0 -2)">
+                        <path id="brush-299" d="M -1 26 L -2 48 L 2 40 Z" fill="#ffde34" stroke="none"/>
+                      </g>
+                    </g>
+                    <g transform="matrix(0.6896 -0.7242 0.7242 0.6896 0 2)">
+                      <g transform="matrix(1 0 0 1 0 -2)">
+                        <path id="brush-300" d="M -1 26 L -4 39 L 2 40 Z" fill="#fff8ba" stroke="none"/>
+                      </g>
+                    </g>
+                    <g transform="matrix(0.7965 -0.6046 0.6046 0.7965 0 2)">
+                      <g transform="matrix(1 0 0 1 0 -2)">
+                        <path id="brush-301" d="M -1 26 L -2 48 L 2 40 Z" fill="#ffde34" stroke="none"/>
+                      </g>
+                    </g>
+                    <g transform="matrix(0.8829 -0.4695 0.4695 0.8829 0 2)">
+                      <g transform="matrix(1 0 0 1 0 -2)">
+                        <path id="brush-302" d="M -1 26 L -2 39 L 2 40 Z" fill="#ffde34" stroke="none"/>
+                      </g>
+                    </g>
+                    <g transform="matrix(0.9466 -0.3223 0.3223 0.9466 0 2)">
+                      <g transform="matrix(1 0 0 1 0 -2)">
+                        <path id="brush-303" d="M -1 26 L -4 48 L 2 40 Z" fill="#fff8ba" stroke="none"/>
+                      </g>
+                    </g>
+                    <g transform="matrix(0.986 -0.1668 0.1668 0.986 0 2)">
+                      <g transform="matrix(1 0 0 1 0 -2)">
+                        <path id="brush-304" d="M -1 26 L -2 39 L 2 40 Z" fill="#ffde34" stroke="none"/>
+                      </g>
+                    </g>
+                    <g transform="matrix(1 -0.007 0.007 1 0 2)">
+                      <g transform="matrix(1 0 0 1 0 -2)">
+                        <path id="brush-305" d="M -1 26 L -2 48 L 2 40 Z" fill="#ffde34" stroke="none"/>
+                      </g>
+                    </g>
+                    <g transform="matrix(0.9882 0.153 -0.153 0.9882 0 2)">
+                      <g transform="matrix(1 0 0 1 0 -2)">
+                        <path id="brush-306" d="M -1 26 L -4 39 L 2 40 Z" fill="#fff8ba" stroke="none"/>
+                      </g>
+                    </g>
+                    <g transform="matrix(0.9511 0.309 -0.309 0.9511 0 2)">
+                      <g transform="matrix(1 0 0 1 0 -2)">
+                        <path id="brush-307" d="M -1 26 L -2 48 L 2 40 Z" fill="#ffde34" stroke="none"/>
+                      </g>
+                    </g>
+                    <g transform="matrix(0.8894 0.4571 -0.4571 0.8894 0 2)">
+                      <g transform="matrix(1 0 0 1 0 -2)">
+                        <path id="brush-308" d="M -1 26 L -2 39 L 2 40 Z" fill="#ffde34" stroke="none"/>
+                      </g>
+                    </g>
+                    <g transform="matrix(0.8049 0.5934 -0.5934 0.8049 0 2)">
+                      <g transform="matrix(1 0 0 1 0 -2)">
+                        <path id="brush-309" d="M -1 26 L -4 48 L 2 40 Z" fill="#fff8ba" stroke="none"/>
+                      </g>
+                    </g>
+                    <g transform="matrix(0.6997 0.7145 -0.7145 0.6997 0 2)">
+                      <g transform="matrix(1 0 0 1 0 -2)">
+                        <path id="brush-310" d="M -1 26 L -2 39 L 2 40 Z" fill="#ffde34" stroke="none"/>
+                      </g>
+                    </g>
+                    <g transform="matrix(0.5764 0.8171 -0.8171 0.5764 0 2)">
+                      <g transform="matrix(1 0 0 1 0 -2)">
+                        <path id="brush-311" d="M -1 26 L -2 48 L 2 40 Z" fill="#ffde34" stroke="none"/>
+                      </g>
+                    </g>
+                    <g transform="matrix(0.4384 0.8988 -0.8988 0.4384 0 2)">
+                      <g transform="matrix(1 0 0 1 0 -2)">
+                        <path id="brush-312" d="M -1 26 L -4 39 L 2 40 Z" fill="#fff8ba" stroke="none"/>
+                      </g>
+                    </g>
+                    <g transform="matrix(0.289 0.9573 -0.9573 0.289 0 2)">
+                      <g transform="matrix(1 0 0 1 0 -2)">
+                        <path id="brush-313" d="M -1 26 L -2 48 L 2 40 Z" fill="#ffde34" stroke="none"/>
+                      </g>
+                    </g>
+                    <ellipse id="brush-314" cx="0" cy="-3" rx="24" ry="36" fill="#853457" stroke="none"/>
+                    <ellipse id="brush-315" cx="0" cy="-6" rx="21" ry="33" fill="#171638" stroke="none"/>
+                    <path id="brush-316" d="M -15 18 Q -2 29 14 19 Q 6 37 0 36 Q -13 32 -15 18" fill="#ff7427" stroke="none"/>
+                    <g id="shine-6">
+                      <ellipse id="brush-317" cx="1" cy="36" rx="33" ry="18" fill="url(#flare)" stroke="none"/>
+                      <path id="brush-318" d="M -30 31 Q -11 42 16 36 L 13 41 Q -11 47 -30 31" fill="#fff8ba" stroke="none"/>
+                      <path id="brush-319" d="M -43 -8 Q -29 -29 -15 -22 Q -34 -13 -30 -2 Z" fill="#1667f2" stroke="none"/>
+                      <path id="brush-320" d="M 22 -14 Q 36 -19 41 -9 L 40 2 L 27 -5 Z" fill="#9649d3" stroke="none"/>
+                      <ellipse id="brush-321" cx="-23" cy="-21" rx="15" ry="12" fill="#ffffff" stroke="none"/>
+                      <ellipse id="brush-322" cx="-37" cy="-7" rx="4" ry="4" fill="#99ffff" stroke="none"/>
+                      <ellipse id="brush-323" cx="-6" cy="-13" rx="3" ry="3" fill="#ffffff" stroke="none"/>
+                      <g transform="matrix(0.1364 0.0315 -0.0315 0.1364 25 14)">
+                        <path id="brush-324" d="M 0 -100 Q 6 -9 69 0 Q 6 7 0 100 Q -5 8 -69 0 Q -7 -8 0 -100 Z" fill="#fff8ba" stroke="none"/>
+                      </g>
+                      <ellipse id="brush-325" cx="36" cy="5" rx="3.8" ry="3.8" fill="#ffffff" stroke="none"/>
+                      <ellipse id="brush-326" cx="-20" cy="24" rx="4" ry="4" fill="#fff8ba" stroke="none"/>
+                      <ellipse id="brush-327" cx="-27" cy="19" rx="1.7" ry="1.7" fill="#ffffff" stroke="none"/>
+                      <g transform="matrix(0.05 0 0 0.05 3 -1)">
+                        <path id="brush-328" d="M 0 -100 Q 6 -9 69 0 Q 6 7 0 100 Q -5 8 -69 0 Q -7 -8 0 -100 Z" fill="#ffffff" stroke="none"/>
+                      </g>
+                    </g>
+                  </g>
+                </g>
+                <g id="ink-7">
+                  <path id="brush-329" d="M -15 -17 Q -4 -6 6 -13 C 43 -64 127 -66 158 -10 Q 107 -54 54 -30 Q 28 -20 15 10 L -7 -1 L 7 0 Q -11 -5 -15 -17 Z" fill="#171638" stroke="none"/>
+                  <path id="brush-330" d="M -8 -32 Q 6 -12 32 -30 L 17 -13 Q -2 -13 -8 -32 M 11 -43 Q 19 -31 38 -34 L 24 -24 Q 14 -29 11 -43 M 51 -54 Q 110 -68 140 -36 Q 104 -65 51 -54" fill="#362355" stroke="none"/>
+                  <path id="brush-331" d="M 4 -1 Q 10 12 35 26 L 22 16 Q 8 10 4 -1 M 26 27 Q 55 47 91 44 Q 63 49 26 27 M 112 43 Q 142 34 154 11 Q 148 35 112 43" fill="#853457" stroke="none"/>
+                  <path id="brush-332" d="M 27 27 L 15 27 L 32 30 M 41 34 L 33 37 L 47 37" fill="#853457" stroke="none"/>
+                  <path id="brush-333" d="M 17 -46 Q 80 -93 141 -46" fill="none" stroke="#853457" stroke-width="2"/>
+                  <path id="brush-334" d="M 39 -55 Q 51 -63 62 -65" fill="none" stroke="#853457" stroke-width="1.4"/>
+                </g>
+                <g id="shine-8">
+                  <ellipse id="brush-335" cx="46" cy="40" rx="5" ry="2" fill="#ffffff" stroke="none"/>
+                  <ellipse id="brush-336" cx="54" cy="43" rx="1.6" ry="1.6" fill="#ffffff" stroke="none"/>
+                  <ellipse id="brush-337" cx="12" cy="-15" rx="5" ry="2" fill="#af526a" stroke="none"/>
+                </g>
+              </g>
+            </g>
+            <g id="smile">
+              <path id="brush-338" d="M 624 472 L 635 485 Q 630 491 619 494 L 626 486 Z" fill="#e66f6c" stroke="none"/>
+              <path id="brush-339" d="M 631 483 Q 638 485 629 491" fill="none" stroke="#853457" stroke-width="1.9"/>
+              <ellipse id="brush-340" cx="622" cy="476" rx="4" ry="2.2" fill="#ffffff" stroke="none"/>
+              <path id="brush-341" d="M 544 531 C 580 523 631 516 671 525 Q 682 526 677 541 C 665 581 639 609 617 607 Q 578 602 544 531 Z" fill="#853457" stroke="#362355" stroke-width="3.5"/>
+              <path id="brush-342" d="M 550 534 Q 617 518 675 528 L 671 541 Q 606 529 557 545 Z" fill="#fffdfa" stroke="none"/>
+              <path id="brush-343" d="M 575 571 Q 604 542 659 576 Q 635 612 612 603 Q 592 597 575 571 Z" fill="#ff7875" stroke="none"/>
+              <path id="brush-344" d="M 584 581 Q 611 563 644 591 Q 622 621 584 581" fill="#ffaba0" stroke="none"/>
+              <path id="brush-345" d="M 541 533 Q 574 513 672 523 Q 618 520 541 533" fill="#362355" stroke="none"/>
+              <path id="brush-346" d="M 540 534 Q 545 528 557 528 M 671 524 Q 683 524 679 537" fill="none" stroke="#362355" stroke-width="2.3"/>
+              <path id="brush-347" d="M 602 614 Q 616 621 638 614 Q 625 629 602 614" fill="#ffab89" stroke="none"/>
+              <ellipse id="brush-348" cx="619" cy="614" rx="8" ry="2" fill="#ffffff" stroke="none"/>
+              <ellipse id="brush-349" cx="631" cy="612" rx="2" ry="2" fill="#ffffff" stroke="none"/>
+            </g>
+            <g id="crown">
+              <path id="brush-350" d="M 534 85 C 682 26 814 119 846 243 C 864 302 843 450 943 450 Q 898 486 831 421 Q 826 527 739 555 Q 787 526 790 460 C 807 324 712 318 603 201 Q 580 315 646 410 Q 542 354 534 248 L 492 333 L 500 271 Q 359 361 369 433 Q 344 512 492 545 Q 385 556 322 468 C 322 523 386 568 458 576 Q 158 549 218 284 C 243 143 407 21 534 85 Z" fill="url(#azure)" stroke="#171638" stroke-width="4"/>
+              <g id="shadow-9">
+                <path id="brush-351" d="M 231 263 Q 214 410 276 436 Q 259 394 276 389 L 337 338 L 393 330 Q 321 472 449 536 Q 380 521 326 460 Q 349 535 406 559 Q 217 508 231 263" fill="#1837a4" stroke="none"/>
+                <path id="brush-352" d="M 285 384 Q 293 461 389 516 Q 325 461 366 388 L 355 418 Q 355 342 468 227 Q 386 297 371 311 L 418 247 Q 315 351 285 384" fill="#171638" stroke="none"/>
+                <path id="brush-353" d="M 540 104 Q 558 331 641 404 Q 529 346 534 247 L 491 334 Q 528 252 507 172 Z" fill="#1837a4" stroke="none"/>
+                <path id="brush-354" d="M 589 170 Q 654 258 735 294 Q 678 238 667 206 Q 731 281 812 315 Q 816 384 867 442 L 833 419 Q 825 512 749 549 C 884 393 687 335 589 170" fill="#1837a4" stroke="none"/>
+                <path id="brush-355" d="M 742 322 Q 843 417 781 519 Q 824 477 815 390 L 838 428 Q 816 384 816 357 Z" fill="#171638" stroke="none"/>
+              </g>
+              <path id="brush-356" d="M 225 266 C 262 139 432 25 535 88 Q 379 82 315 215 L 326 174 Q 300 192 284 234 L 281 213 Z" fill="#25dafe" stroke="none"/>
+              <path id="brush-357" d="M 540 85 Q 673 29 773 135 Q 701 81 652 89 L 699 113 Q 635 92 572 111 Z" fill="#25dafe" stroke="none"/>
+              <path id="brush-358" d="M 308 358 C 303 294 375 136 516 108 Q 431 140 393 214 L 409 204 Q 346 253 308 358 M 553 98 Q 616 115 694 232 Q 607 127 553 98 M 752 153 Q 816 218 808 350 Q 768 287 715 234 L 772 271 Q 748 194 699 156 Z" fill="#1667f2" stroke="none"/>
+              <g id="ink-10">
+                <path id="brush-359" d="M 293 358 Q 288 161 503 92 M 253 297 Q 287 132 443 78 M 363 295 C 452 208 453 134 532 91 M 496 275 Q 526 205 524 139 M 819 279 Q 832 395 890 441 M 606 109 C 704 137 689 233 785 292 M 776 220 Q 733 100 605 83" fill="none" stroke="#171638" stroke-width="2"/>
+                <path id="brush-360" d="M 324 378 Q 366 266 467 192 Q 343 304 324 378 M 259 300 Q 223 437 319 496 Q 240 438 259 300 M 573 103 C 641 175 626 203 739 307 C 636 231 646 178 573 103" fill="#171638" stroke="none"/>
+              </g>
+              <g id="shine-11">
+                <path id="brush-361" d="M 234 243 Q 289 126 424 88 Q 284 148 234 243 M 562 83 Q 741 20 820 189 Q 737 34 562 83" fill="#99ffff" stroke="none"/>
+                <path id="brush-362" d="M 259 266 L 283 230 L 277 254 L 315 209 L 312 223 L 347 198 L 334 235 L 309 252 L 312 241 L 273 286 L 279 263 Z M 687 133 L 720 150 L 708 135 L 766 168 L 757 165 L 803 205 L 773 188 L 775 201 L 726 170 L 738 183 Z" fill="#25dafe" stroke="none"/>
+                <path id="brush-363" d="M 278 258 L 314 219 L 303 240 L 287 248 L 287 245 M 734 154 L 764 169 L 748 166 Z" fill="#99ffff" stroke="none"/>
+                <path id="brush-364" d="M 238 341 C 239 228 302 157 357 123 M 693 98 Q 798 142 819 242 M 795 504 Q 834 460 824 392" fill="none" stroke="#25dafe" stroke-width="2.3"/>
+              </g>
+            </g>
+            <g id="fringe">
+              <path id="brush-365" d="M 532 84 Q 415 72 334 234 C 286 333 330 472 459 501 Q 375 466 374 375 C 382 290 525 269 532 84" fill="url(#azure)" stroke="#171638" stroke-width="2.8"/>
+              <path id="brush-366" d="M 531 87 C 481 189 359 238 354 385 L 372 360 Q 366 436 443 496 C 292 427 369 293 379 270 L 365 281 Q 446 146 531 87" fill="#1667f2" stroke="none"/>
+              <path id="brush-367" d="M 355 329 Q 410 222 475 192 Q 369 294 354 390 Q 357 438 433 489 Q 355 455 344 365 L 346 377 Z" fill="#1837a4" stroke="none"/>
+              <path id="brush-368" d="M 521 85 C 429 187 426 244 452 318 Q 467 238 504 211 Q 526 369 662 414 Q 584 308 602 207 C 652 283 729 289 791 352 Q 719 249 688 183 Q 626 72 521 85" fill="url(#azure)" stroke="#171638" stroke-width="2.7"/>
+              <path id="brush-369" d="M 520 90 Q 446 173 450 292 Q 478 229 523 179 L 529 234 Q 540 170 520 90 M 546 119 C 548 236 554 350 648 406 Q 564 340 587 241 L 578 260 Z" fill="#1667f2" stroke="none"/>
+              <path id="brush-370" d="M 527 170 Q 517 259 579 344 Q 554 317 537 281 Q 574 367 650 408 C 562 380 499 278 503 209 Q 476 235 453 315 Q 469 215 527 170 M 585 164 Q 610 224 715 268 L 679 231 Q 745 280 783 345 Q 728 294 683 280 Q 594 231 585 164" fill="#1837a4" stroke="none"/>
+              <g id="ink-12">
+                <path id="brush-371" d="M 347 313 Q 370 207 479 122 M 312 392 Q 300 304 365 211 M 452 314 Q 451 208 519 111 M 530 117 Q 521 247 576 321 M 543 127 Q 579 294 629 358 M 553 98 Q 634 145 679 229 M 604 211 Q 584 165 564 144" fill="none" stroke="#171638" stroke-width="1.9"/>
+                <path id="brush-372" d="M 536 89 Q 487 179 491 261 Q 481 206 536 89 M 634 402 Q 551 374 515 267 Q 531 359 634 402 M 441 256 Q 355 336 393 429 Q 344 349 441 256 M 341 291 Q 267 541 516 527 Q 299 508 341 291 M 632 220 Q 779 312 794 365 Q 766 296 632 220" fill="#171638" stroke="none"/>
+              </g>
+              <g id="shine-13">
+                <path id="brush-373" d="M 325 277 L 352 210 L 349 226 L 389 174 L 384 192 L 431 153 L 420 178 L 435 163 L 410 208 L 408 197 L 370 246 L 373 224 L 339 265 L 344 238 Z M 447 199 L 461 158 L 471 158 L 492 128 L 490 151 L 507 137 L 497 185 L 486 183 L 485 173 L 464 201 L 461 188 Z M 530 140 L 547 159 L 553 139 L 566 159 L 581 156 L 603 190 L 584 178 L 585 194 L 571 185 L 567 191 L 547 179 L 544 185 Z" fill="#25dafe" stroke="none"/>
+                <path id="brush-374" d="M 346 236 L 370 201 L 360 222 Z M 379 208 L 414 174 L 395 199 Z M 459 182 L 479 152 L 470 174 Z M 543 152 L 558 173 L 547 169 M 561 154 L 578 175 L 563 171 Z" fill="#99ffff" stroke="none"/>
+                <path id="brush-375" d="M 522 87 Q 422 107 355 200 Q 442 85 522 87 M 530 86 Q 605 69 676 167 Q 615 90 530 86" fill="#25dafe" stroke="none"/>
+                <path id="brush-376" d="M 340 273 Q 388 165 507 104 M 535 98 Q 534 229 595 320 M 586 116 Q 625 148 655 201" fill="none" stroke="#25dafe" stroke-width="2.5"/>
+              </g>
+              <path id="brush-377" d="M 526 90 C 419 -23 281 49 356 124 C 304 65 424 -8 515 94 Z" fill="#1667f2" stroke="#171638" stroke-width="2.4"/>
+              <path id="brush-378" d="M 524 96 Q 505 40 442 18 Q 520 29 537 91 Z" fill="#25dafe" stroke="#171638" stroke-width="2.5"/>
+              <path id="brush-379" d="M 513 86 C 457 17 280 -1 333 108" fill="none" stroke="#1837a4" stroke-width="1.3"/>
+            </g>
+            <g id="headband">
+              <path id="brush-380" d="M 235 412 C 180 210 345 16 540 80 C 362 78 277 267 307 369 Z" fill="url(#cool)" stroke="#171638" stroke-width="4"/>
+              <path id="brush-381" d="M 226 371 C 204 192 339 23 530 79 C 327 50 244 255 261 376 Z" fill="url(#shell)" stroke="#171638" stroke-width="3"/>
+              <path id="brush-382" d="M 225 327 Q 224 145 388 87 Q 238 148 240 337 Z" fill="#ff631f" stroke="none"/>
+              <path id="brush-383" d="M 227 280 Q 234 232 268 198 L 281 195 Q 259 249 262 300 Z" fill="#718bc0" stroke="none"/>
+              <path id="brush-384" d="M 239 310 Q 225 194 364 101" fill="none" stroke="#ffffff" stroke-width="3"/>
+              <path id="brush-385" d="M 217 341 L 220 267 L 269 272 L 283 345 Z" fill="#171638" stroke="#171638" stroke-width="3"/>
+              <g transform="matrix(1 0 0 1 232 280)">
+                <path id="brush-386" d="M 0 0 L 24 2" fill="none" stroke="#25dafe" stroke-width="5"/>
+              </g>
+              <g transform="matrix(1 0 0 1 232 294)">
+                <path id="brush-387" d="M 0 0 L 24 2" fill="none" stroke="#718bc0" stroke-width="5"/>
+              </g>
+              <g transform="matrix(1 0 0 1 232 308)">
+                <path id="brush-388" d="M 0 0 L 24 2" fill="none" stroke="#718bc0" stroke-width="5"/>
+              </g>
+            </g>
+            <g id="hairpins">
+              <g transform="matrix(0.7314 0.682 -0.682 0.7314 753 240)">
+                <path id="brush-389" d="M -76 -6 L 67 -9 Q 80 -8 75 6 L -69 8 Z" fill="url(#flame)" stroke="#171638" stroke-width="3"/>
+                <path id="brush-390" d="M -59 -2 L 53 -4" fill="none" stroke="#fff8ba" stroke-width="2"/>
+              </g>
+              <g transform="matrix(0.7193 0.6947 -0.6947 0.7193 776 212)">
+                <path id="brush-391" d="M -53 -6 L 43 -7 Q 53 -3 45 6 L -53 6 Z" fill="url(#shell)" stroke="#171638" stroke-width="3"/>
+              </g>
+              <g transform="matrix(0.9336 -0.3584 0.3584 0.9336 741 209)">
+                <path id="brush-392" d="M 0 -49 L 12 -15 L 42 -22 L 23 3 L 40 26 L 11 21 L 0 50 L -12 17 L -43 23 L -24 0 L -42 -27 L -12 -17 Z" fill="url(#flame)" stroke="#171638" stroke-width="3"/>
+                <path id="brush-393" d="M 0 -49 L 3 -7 L 42 -22 L 13 0 L -6 3 L -43 23 L -24 0 L -42 -27 L -12 -17 Z" fill="#ffcb34" stroke="none"/>
+                <g transform="matrix(0.32 0 0 0.32 0 0)">
+                  <path id="brush-394" d="M 0 -100 Q 6 -9 69 0 Q 6 7 0 100 Q -5 8 -69 0 Q -7 -8 0 -100 Z" fill="#fff8ba" stroke="none"/>
+                </g>
+                <ellipse id="brush-395" cx="0" cy="0" rx="8" ry="8" fill="#ffffff" stroke="none"/>
+              </g>
+            </g>
+            <g id="headphones">
+              <g transform="matrix(0.9945 -0.1045 0.1045 0.9945 287 429)">
+                <ellipse id="brush-396" cx="23" cy="4" rx="95" ry="123" fill="url(#cool)" stroke="#171638" stroke-width="5"/>
+                <ellipse id="brush-397" cx="7" cy="4" rx="96" ry="121" fill="#171638" stroke="#171638" stroke-width="3"/>
+                <ellipse id="brush-398" cx="3" cy="0" rx="96" ry="118" fill="url(#flame)" stroke="#171638" stroke-width="4"/>
+                <ellipse id="brush-399" cx="-4" cy="-4" rx="92" ry="111" fill="url(#shell)" stroke="#171638" stroke-width="4"/>
+                <path id="brush-400" d="M -93 -30 Q -104 83 11 85 L 54 81 Q -4 133 -64 79 Z" fill="#718bc0" stroke="none"/>
+                <ellipse id="brush-401" cx="-4" cy="-5" rx="77" ry="93" fill="#252956" stroke="#171638" stroke-width="3"/>
+                <ellipse id="brush-402" cx="-4" cy="-5" rx="69" ry="84" fill="#171638" stroke="#171638" stroke-width="3"/>
+                <g>
+                  <g/>
+                </g>
+                <g transform="matrix(1 0 0 1 -4 -84)">
+                  <path id="brush-403" d="M 0 0 L 0 6" fill="none" stroke="#ffcb34" stroke-width="3.8"/>
+                </g>
+                <g transform="matrix(0.9808 0.1951 -0.1951 0.9808 0 0)">
+                  <g/>
+                </g>
+                <g transform="matrix(0.9808 0.1951 -0.1951 0.9808 8.6809 -82.482)">
+                  <path id="brush-404" d="M 0 0 L 0 6" fill="none" stroke="#25dafe" stroke-width="3.8"/>
+                </g>
+                <g transform="matrix(0.9239 0.3827 -0.3827 0.9239 0 0)">
+                  <g/>
+                </g>
+                <g transform="matrix(0.9239 0.3827 -0.3827 0.9239 20.8744 -77.9865)">
+                  <path id="brush-405" d="M 0 0 L 0 6" fill="none" stroke="#25dafe" stroke-width="3.8"/>
+                </g>
+                <g transform="matrix(0.8315 0.5556 -0.5556 0.8315 0 0)">
+                  <g/>
+                </g>
+                <g transform="matrix(0.8315 0.5556 -0.5556 0.8315 32.1121 -70.6861)">
+                  <path id="brush-406" d="M 0 0 L 0 6" fill="none" stroke="#25dafe" stroke-width="3.8"/>
+                </g>
+                <g transform="matrix(0.7071 0.7071 -0.7071 0.7071 0 0)">
+                  <g/>
+                </g>
+                <g transform="matrix(0.7071 0.7071 -0.7071 0.7071 41.9619 -60.8614)">
+                  <path id="brush-407" d="M 0 0 L 0 6" fill="none" stroke="#25dafe" stroke-width="3.8"/>
+                </g>
+                <g transform="matrix(0.5556 0.8315 -0.8315 0.5556 0 0)">
+                  <g/>
+                </g>
+                <g transform="matrix(0.5556 0.8315 -0.8315 0.5556 50.0455 -48.89)">
+                  <path id="brush-408" d="M 0 0 L 0 6" fill="none" stroke="#25dafe" stroke-width="3.8"/>
+                </g>
+                <g transform="matrix(0.3827 0.9239 -0.9239 0.3827 0 0)">
+                  <g/>
+                </g>
+                <g transform="matrix(0.3827 0.9239 -0.9239 0.3827 56.0522 -35.232)">
+                  <path id="brush-409" d="M 0 0 L 0 6" fill="none" stroke="#25dafe" stroke-width="3.8"/>
+                </g>
+                <g transform="matrix(0.1951 0.9808 -0.9808 0.1951 0 0)">
+                  <g/>
+                </g>
+                <g transform="matrix(0.1951 0.9808 -0.9808 0.1951 59.751 -20.4121)">
+                  <path id="brush-410" d="M 0 0 L 0 6" fill="none" stroke="#25dafe" stroke-width="3.8"/>
+                </g>
+                <g transform="matrix(0 1 -1 0 0 0)">
+                  <g/>
+                </g>
+                <g transform="matrix(0 1 -1 0 61 -5)">
+                  <path id="brush-411" d="M 0 0 L 0 6" fill="none" stroke="#ffcb34" stroke-width="3.8"/>
+                </g>
+                <g transform="matrix(-0.1951 0.9808 -0.9808 -0.1951 0 0)">
+                  <g/>
+                </g>
+                <g transform="matrix(-0.1951 0.9808 -0.9808 -0.1951 59.751 10.4121)">
+                  <path id="brush-412" d="M 0 0 L 0 6" fill="none" stroke="#25dafe" stroke-width="3.8"/>
+                </g>
+                <g transform="matrix(-0.3827 0.9239 -0.9239 -0.3827 0 0)">
+                  <g/>
+                </g>
+                <g transform="matrix(-0.3827 0.9239 -0.9239 -0.3827 56.0522 25.232)">
+                  <path id="brush-413" d="M 0 0 L 0 6" fill="none" stroke="#25dafe" stroke-width="3.8"/>
+                </g>
+                <g transform="matrix(-0.5556 0.8315 -0.8315 -0.5556 0 0)">
+                  <g/>
+                </g>
+                <g transform="matrix(-0.5556 0.8315 -0.8315 -0.5556 50.0455 38.89)">
+                  <path id="brush-414" d="M 0 0 L 0 6" fill="none" stroke="#25dafe" stroke-width="3.8"/>
+                </g>
+                <g transform="matrix(-0.7071 0.7071 -0.7071 -0.7071 0 0)">
+                  <g/>
+                </g>
+                <g transform="matrix(-0.7071 0.7071 -0.7071 -0.7071 41.9619 50.8614)">
+                  <path id="brush-415" d="M 0 0 L 0 6" fill="none" stroke="#25dafe" stroke-width="3.8"/>
+                </g>
+                <g transform="matrix(-0.8315 0.5556 -0.5556 -0.8315 0 0)">
+                  <g/>
+                </g>
+                <g transform="matrix(-0.8315 0.5556 -0.5556 -0.8315 32.1121 60.6861)">
+                  <path id="brush-416" d="M 0 0 L 0 6" fill="none" stroke="#25dafe" stroke-width="3.8"/>
+                </g>
+                <g transform="matrix(-0.9239 0.3827 -0.3827 -0.9239 0 0)">
+                  <g/>
+                </g>
+                <g transform="matrix(-0.9239 0.3827 -0.3827 -0.9239 20.8744 67.9865)">
+                  <path id="brush-417" d="M 0 0 L 0 6" fill="none" stroke="#25dafe" stroke-width="3.8"/>
+                </g>
+                <g transform="matrix(-0.9808 0.1951 -0.1951 -0.9808 0 0)">
+                  <g/>
+                </g>
+                <g transform="matrix(-0.9808 0.1951 -0.1951 -0.9808 8.6809 72.482)">
+                  <path id="brush-418" d="M 0 0 L 0 6" fill="none" stroke="#25dafe" stroke-width="3.8"/>
+                </g>
+                <g transform="matrix(-1 0 0 -1 0 0)">
+                  <g/>
+                </g>
+                <g transform="matrix(-1 0 0 -1 -4 74)">
+                  <path id="brush-419" d="M 0 0 L 0 6" fill="none" stroke="#ffcb34" stroke-width="3.8"/>
+                </g>
+                <g transform="matrix(-0.9808 -0.1951 0.1951 -0.9808 0 0)">
+                  <g/>
+                </g>
+                <g transform="matrix(-0.9808 -0.1951 0.1951 -0.9808 -16.6809 72.482)">
+                  <path id="brush-420" d="M 0 0 L 0 6" fill="none" stroke="#25dafe" stroke-width="3.8"/>
+                </g>
+                <g transform="matrix(-0.9239 -0.3827 0.3827 -0.9239 0 0)">
+                  <g/>
+                </g>
+                <g transform="matrix(-0.9239 -0.3827 0.3827 -0.9239 -28.8744 67.9865)">
+                  <path id="brush-421" d="M 0 0 L 0 6" fill="none" stroke="#25dafe" stroke-width="3.8"/>
+                </g>
+                <g transform="matrix(-0.8315 -0.5556 0.5556 -0.8315 0 0)">
+                  <g/>
+                </g>
+                <g transform="matrix(-0.8315 -0.5556 0.5556 -0.8315 -40.1121 60.6861)">
+                  <path id="brush-422" d="M 0 0 L 0 6" fill="none" stroke="#25dafe" stroke-width="3.8"/>
+                </g>
+                <g transform="matrix(-0.7071 -0.7071 0.7071 -0.7071 0 0)">
+                  <g/>
+                </g>
+                <g transform="matrix(-0.7071 -0.7071 0.7071 -0.7071 -49.9619 50.8614)">
+                  <path id="brush-423" d="M 0 0 L 0 6" fill="none" stroke="#25dafe" stroke-width="3.8"/>
+                </g>
+                <g transform="matrix(-0.5556 -0.8315 0.8315 -0.5556 0 0)">
+                  <g/>
+                </g>
+                <g transform="matrix(-0.5556 -0.8315 0.8315 -0.5556 -58.0455 38.89)">
+                  <path id="brush-424" d="M 0 0 L 0 6" fill="none" stroke="#25dafe" stroke-width="3.8"/>
+                </g>
+                <g transform="matrix(-0.3827 -0.9239 0.9239 -0.3827 0 0)">
+                  <g/>
+                </g>
+                <g transform="matrix(-0.3827 -0.9239 0.9239 -0.3827 -64.0522 25.232)">
+                  <path id="brush-425" d="M 0 0 L 0 6" fill="none" stroke="#25dafe" stroke-width="3.8"/>
+                </g>
+                <g transform="matrix(-0.1951 -0.9808 0.9808 -0.1951 0 0)">
+                  <g/>
+                </g>
+                <g transform="matrix(-0.1951 -0.9808 0.9808 -0.1951 -67.751 10.4121)">
+                  <path id="brush-426" d="M 0 0 L 0 6" fill="none" stroke="#25dafe" stroke-width="3.8"/>
+                </g>
+                <g transform="matrix(0 -1 1 0 0 0)">
+                  <g/>
+                </g>
+                <g transform="matrix(0 -1 1 0 -69 -5)">
+                  <path id="brush-427" d="M 0 0 L 0 6" fill="none" stroke="#ffcb34" stroke-width="3.8"/>
+                </g>
+                <g transform="matrix(0.1951 -0.9808 0.9808 0.1951 0 0)">
+                  <g/>
+                </g>
+                <g transform="matrix(0.1951 -0.9808 0.9808 0.1951 -67.751 -20.4121)">
+                  <path id="brush-428" d="M 0 0 L 0 6" fill="none" stroke="#1837a4" stroke-width="3.8"/>
+                </g>
+                <g transform="matrix(0.3827 -0.9239 0.9239 0.3827 0 0)">
+                  <g/>
+                </g>
+                <g transform="matrix(0.3827 -0.9239 0.9239 0.3827 -64.0522 -35.232)">
+                  <path id="brush-429" d="M 0 0 L 0 6" fill="none" stroke="#1837a4" stroke-width="3.8"/>
+                </g>
+                <g transform="matrix(0.5556 -0.8315 0.8315 0.5556 0 0)">
+                  <g/>
+                </g>
+                <g transform="matrix(0.5556 -0.8315 0.8315 0.5556 -58.0455 -48.89)">
+                  <path id="brush-430" d="M 0 0 L 0 6" fill="none" stroke="#1837a4" stroke-width="3.8"/>
+                </g>
+                <g transform="matrix(0.7071 -0.7071 0.7071 0.7071 0 0)">
+                  <g/>
+                </g>
+                <g transform="matrix(0.7071 -0.7071 0.7071 0.7071 -49.9619 -60.8614)">
+                  <path id="brush-431" d="M 0 0 L 0 6" fill="none" stroke="#1837a4" stroke-width="3.8"/>
+                </g>
+                <g transform="matrix(0.8315 -0.5556 0.5556 0.8315 0 0)">
+                  <g/>
+                </g>
+                <g transform="matrix(0.8315 -0.5556 0.5556 0.8315 -40.1121 -70.6861)">
+                  <path id="brush-432" d="M 0 0 L 0 6" fill="none" stroke="#1837a4" stroke-width="3.8"/>
+                </g>
+                <g transform="matrix(0.9239 -0.3827 0.3827 0.9239 0 0)">
+                  <g/>
+                </g>
+                <g transform="matrix(0.9239 -0.3827 0.3827 0.9239 -28.8744 -77.9865)">
+                  <path id="brush-433" d="M 0 0 L 0 6" fill="none" stroke="#1837a4" stroke-width="3.8"/>
+                </g>
+                <g transform="matrix(0.9808 -0.1951 0.1951 0.9808 0 0)">
+                  <g/>
+                </g>
+                <g transform="matrix(0.9808 -0.1951 0.1951 0.9808 -16.6809 -82.482)">
+                  <path id="brush-434" d="M 0 0 L 0 6" fill="none" stroke="#1837a4" stroke-width="3.8"/>
+                </g>
+                <ellipse id="brush-435" cx="-4" cy="-5" rx="54" ry="66" fill="url(#cool)" stroke="#718bc0" stroke-width="2"/>
+                <ellipse id="brush-436" cx="-4" cy="-5" rx="43" ry="52" fill="url(#flame)" stroke="#171638" stroke-width="3"/>
+                <ellipse id="brush-437" cx="-4" cy="-5" rx="35" ry="43" fill="#252956" stroke="#171638" stroke-width="2"/>
+                <g transform="matrix(0.4283 0.0989 -0.0989 0.4283 -4 -5)">
+                  <g>
+                    <g>
+                      <path id="brush-438" d="M -14 -12 L 0 -91 L 14 -12 L 0 0 Z" fill="#fff8ba" stroke="none"/>
+                      <path id="brush-439" d="M 0 -91 L 14 -12 L 0 0 Z" fill="#ff631f" stroke="none"/>
+                    </g>
+                  </g>
+                  <g transform="matrix(0 1 -1 0 0 0)">
+                    <g>
+                      <path id="brush-440" d="M -14 -12 L 0 -91 L 14 -12 L 0 0 Z" fill="#ffcb34" stroke="none"/>
+                      <path id="brush-441" d="M 0 -91 L 14 -12 L 0 0 Z" fill="#ff631f" stroke="none"/>
+                    </g>
+                  </g>
+                  <g transform="matrix(-1 0 0 -1 0 0)">
+                    <g>
+                      <path id="brush-442" d="M -14 -12 L 0 -91 L 14 -12 L 0 0 Z" fill="#fff8ba" stroke="none"/>
+                      <path id="brush-443" d="M 0 -91 L 14 -12 L 0 0 Z" fill="#ff631f" stroke="none"/>
+                    </g>
+                  </g>
+                  <g transform="matrix(0 -1 1 0 0 0)">
+                    <g>
+                      <path id="brush-444" d="M -14 -12 L 0 -91 L 14 -12 L 0 0 Z" fill="#ffcb34" stroke="none"/>
+                      <path id="brush-445" d="M 0 -91 L 14 -12 L 0 0 Z" fill="#ff631f" stroke="none"/>
+                    </g>
+                  </g>
+                  <ellipse id="brush-446" cx="0" cy="0" rx="15" ry="15" fill="#ffffff" stroke="none"/>
+                </g>
+                <path id="brush-447" d="M 52 100 L 38 77 L 68 41 L 94 46 L 97 70 L 75 99 Z" fill="#171638" stroke="#171638" stroke-width="3"/>
+                <path id="brush-448" d="M 58 78 L 80 55" fill="none" stroke="#25dafe" stroke-width="4"/>
+                <path id="brush-449" d="M 66 85 L 83 68" fill="none" stroke="#1667f2" stroke-width="3"/>
+                <g id="shine-14">
+                  <path id="brush-450" d="M -83 -60 Q -49 -132 28 -101 Q -36 -114 -83 -60 M 32 -97 Q 74 -72 78 -27 Q 57 -73 32 -97" fill="#ffffff" stroke="none"/>
+                  <ellipse id="brush-451" cx="7" cy="-31" rx="30" ry="31" fill="url(#flare)" stroke="none"/>
+                </g>
+              </g>
+            </g>
+            <g id="mic">
+              <path id="brush-452" d="M 374 501 Q 398 569 512 571" fill="none" stroke="#171638" stroke-width="14"/>
+              <path id="brush-453" d="M 376 502 Q 406 566 512 571" fill="none" stroke="#718bc0" stroke-width="4"/>
+              <g transform="matrix(0.9998 0.0175 -0.0175 0.9998 510 571)">
+                <path id="brush-454" d="M -23 -10 L 16 -16 Q 30 -14 29 -3 L 29 7 Q 27 15 17 15 L -22 10 Q -28 3 -23 -10 Z" fill="url(#cool)" stroke="#171638" stroke-width="3"/>
+                <path id="brush-455" d="M -13 -5 L 9 -8" fill="none" stroke="#25dafe" stroke-width="3.5"/>
+                <path id="brush-456" d="M 15 -9 L 15 9" fill="none" stroke="#718bc0" stroke-width="2"/>
+                <ellipse id="brush-457" cx="22" cy="5" rx="2" ry="2" fill="#ff631f" stroke="none"/>
+              </g>
+            </g>
+          </g>
+        </g>
+        <g id="hair-light">
+          <g transform="matrix(0.9744 -0.225 0.225 0.9744 570 400)">
+            <g transform="matrix(1 0 0 1 -570 -400)">
+              <path id="brush-458" d="M 825 330 Q 897 424 1015 363 Q 918 450 825 330" fill="#1667f2" stroke="#171638" stroke-width="2.5"/>
+              <path id="brush-459" d="M 794 393 Q 818 520 702 551 Q 782 518 794 393" fill="url(#azure)" stroke="#171638" stroke-width="2.3"/>
+              <path id="brush-460" d="M 390 379 Q 319 443 469 528 Q 348 472 390 379 M 561 160 Q 598 302 679 324 Q 601 295 561 160" fill="#1837a4" stroke="#171638" stroke-width="1.5"/>
+              <path id="brush-461" d="M 849 339 Q 899 404 983 419 M 795 388 Q 810 570 691 569 M 819 378 Q 830 556 720 589 M 368 271 C 289 394 406 538 512 508 M 581 180 Q 678 310 750 305 M 525 108 C 534 284 583 361 663 424" fill="none" stroke="#171638" stroke-width="1.4"/>
+              <path id="brush-462" d="M 366 367 Q 358 436 417 479 Q 367 432 366 367 M 666 130 Q 729 185 798 208 L 743 184 L 750 197 M 798 368 Q 822 439 791 488 Q 815 445 798 368" fill="#25dafe" stroke="none"/>
+              <path id="brush-463" d="M 324 218 Q 389 101 512 88 M 656 101 Q 716 110 772 166 M 803 214 Q 833 275 829 324 M 862 390 Q 875 422 904 428 M 450 170 Q 474 121 503 108" fill="none" stroke="#99ffff" stroke-width="2.5"/>
+              <path id="brush-464" d="M 484 86 C 312 -36 315 185 223 180 C 340 174 318 -22 484 86" fill="#1667f2" stroke="#171638" stroke-width="1.7"/>
+              <path id="brush-465" d="M 256 157 C 336 145 326 0 474 77" fill="none" stroke="#25dafe" stroke-width="1.6"/>
+            </g>
+          </g>
+        </g>
+        <g id="hand">
+          <path id="brush-466" d="M 127 780 L 145 662 Q 134 604 145 560 L 239 513 L 280 552 Q 296 609 261 649 L 223 795 Z" fill="url(#skin)" stroke="#362355" stroke-width="4"/>
+          <path id="brush-467" d="M 207 743 Q 257 614 220 592 Q 197 566 223 510 L 268 541 Q 301 606 260 648 Z" fill="url(#shade)" stroke="none"/>
+          <path id="brush-468" d="M 132 571 L 111 533 Q 108 519 113 503 L 127 477 Q 130 471 140 467 L 168 453 Q 179 455 172 466 L 149 484 L 137 516 L 160 548 Z" fill="url(#skin)" stroke="#362355" stroke-width="3.6"/>
+          <path id="brush-469" d="M 119 511 L 141 479 L 161 472 L 149 484 L 138 515 L 153 545 L 132 538 Z" fill="url(#shade)" stroke="none"/>
+          <path id="brush-470" d="M 151 467 L 164 457 L 167 463 L 158 469 Z" fill="#ff9c93" stroke="#be3341" stroke-width="1.4"/>
+          <path id="brush-471" d="M 151 585 L 134 518 Q 134 508 143 494 L 165 445 Q 170 434 186 424 L 216 408 Q 229 409 224 423 L 206 445 L 187 470 L 166 516 L 183 558 Z" fill="url(#skin)" stroke="#362355" stroke-width="3.6"/>
+          <path id="brush-472" d="M 153 543 L 150 509 L 175 459 L 165 515 L 181 557 Z" fill="url(#shade)" stroke="none"/>
+          <path id="brush-473" d="M 178 434 Q 184 429 194 425 L 185 437 Z" fill="#ff9c93" stroke="#be3341" stroke-width="1.4"/>
+          <path id="brush-474" d="M 163 561 L 165 485 Q 165 477 171 467 L 222 404 L 276 375 Q 287 372 287 381 Q 287 391 272 401 L 241 423 L 201 486 L 198 542 Z" fill="url(#skin)" stroke="#362355" stroke-width="3.6"/>
+          <path id="brush-475" d="M 180 499 L 221 430 L 238 416 L 278 390 L 242 422 L 200 486 L 196 543 L 184 539 Z" fill="url(#shade)" stroke="none"/>
+          <path id="brush-476" d="M 258 389 Q 273 376 281 379 Q 281 386 262 394 Z" fill="#ff9c93" stroke="#be3341" stroke-width="1.4"/>
+          <path id="brush-477" d="M 186 544 L 201 482 Q 202 475 209 470 L 270 425 L 324 409 Q 337 410 331 422 Q 328 430 300 438 L 280 447 L 240 488 Q 237 493 238 501 L 249 540 L 226 579 Z" fill="url(#skin)" stroke="#362355" stroke-width="3.6"/>
+          <path id="brush-478" d="M 224 503 L 229 484 L 280 441 L 324 424 L 281 447 L 240 488 L 237 498 L 250 542 L 235 543 Z" fill="url(#shade)" stroke="none"/>
+          <path id="brush-479" d="M 301 420 Q 313 413 327 414 L 324 420 L 306 425 Z" fill="#ff9c93" stroke="#be3341" stroke-width="1.4"/>
+          <path id="brush-480" d="M 149 575 Q 164 537 191 512 L 234 528 L 230 576 L 165 608 Z" fill="#ffe8cf" stroke="none"/>
+          <path id="brush-481" d="M 222 579 Q 233 554 227 533 L 244 501 Q 251 491 262 492 L 308 499 L 347 528 Q 357 539 343 542 Q 330 544 307 531 L 294 521 L 266 520 L 267 552 Q 272 574 245 592" fill="url(#skin)" stroke="#362355" stroke-width="3.6"/>
+          <path id="brush-482" d="M 234 560 L 256 509 L 299 513 L 346 540 Q 337 546 307 530 L 293 520 L 266 520 L 267 556 L 249 583 Z" fill="url(#shade)" stroke="none"/>
+          <path id="brush-483" d="M 326 519 Q 342 525 348 535 L 339 535 L 324 525 Z" fill="#ff9c93" stroke="#be3341" stroke-width="1.4"/>
+          <g id="ink-15">
+            <path id="brush-484" d="M 115 512 L 125 514 M 144 509 L 156 510 M 179 480 Q 186 477 190 481 M 211 478 L 228 480 M 274 428 L 278 437 M 246 506 Q 250 501 257 502 M 301 505 L 298 513 M 225 410 L 230 418 M 207 520 Q 201 538 207 546" fill="none" stroke="#853457" stroke-width="1.5"/>
+          </g>
+          <g id="shine-16">
+            <path id="brush-485" d="M 216 470 L 235 456 M 180 460 L 195 441 M 261 498 L 276 500 M 313 417 L 321 415" fill="none" stroke="#ffffff" stroke-width="3"/>
+            <ellipse id="brush-486" cx="206" cy="488" rx="4" ry="4" fill="#ffffff" stroke="none"/>
+          </g>
+        </g>
+        <g id="glove">
+          <path id="brush-487" d="M 114 547 Q 146 524 167 525 L 195 498 L 234 511 L 227 546 L 266 533 Q 275 561 288 568 Q 295 622 265 652 L 258 715 L 134 705 L 141 647 Z" fill="url(#cool)" stroke="#171638" stroke-width="4"/>
+          <path id="brush-488" d="M 127 554 L 151 538 L 181 547 L 204 531 L 226 548 L 192 596 L 161 630 Z" fill="#252956" stroke="none"/>
+          <path id="brush-489" d="M 146 647 Q 215 668 277 596 L 263 648 L 259 695 L 141 688 Z" fill="#171638" stroke="none"/>
+          <path id="brush-490" d="M 140 571 L 164 556 L 200 571 L 224 599 L 203 627 L 168 611 Z" fill="#718bc0" stroke="#171638" stroke-width="2"/>
+          <path id="brush-491" d="M 140 571 L 165 558 L 199 572 L 215 596 L 197 613 L 167 606 Z" fill="url(#shell)" stroke="#171638" stroke-width="2.5"/>
+          <path id="brush-492" d="M 152 574 L 167 566 L 193 576 L 202 592 L 187 601 L 171 594 Z" fill="url(#flame)" stroke="#171638" stroke-width="2"/>
+          <path id="brush-493" d="M 128 545 L 147 537 L 173 539 L 197 509 L 227 519 M 234 552 L 260 543 M 145 649 Q 217 677 264 622" fill="none" stroke="#25dafe" stroke-width="4"/>
+          <g transform="matrix(1 0 0 1 238 612)">
+            <path id="brush-494" d="M 0 0 L 6 5" fill="none" stroke="#ffcb34" stroke-width="4"/>
+          </g>
+          <g transform="matrix(1 0 0 1 249 601)">
+            <path id="brush-495" d="M 0 0 L 6 5" fill="none" stroke="#ffcb34" stroke-width="4"/>
+          </g>
+          <g transform="matrix(1 0 0 1 260 590)">
+            <path id="brush-496" d="M 0 0 L 6 5" fill="none" stroke="#ffcb34" stroke-width="4"/>
+          </g>
+        </g>
+        <g id="sleeves">
+          <path id="brush-497" d="M 846 934 Q 902 890 983 924 L 1004 950 L 993 974 Q 1051 988 1050 1064 L 1116 1135 L 1151 1220 L 944 1242 L 912 1126 Q 975 1065 846 934 Z" fill="url(#shell)" stroke="#171638" stroke-width="4"/>
+          <path id="brush-498" d="M 889 960 L 979 933 L 973 974 L 1028 1007 L 971 1010 Q 1021 1052 1036 1108 L 1004 1083 L 1081 1215 L 937 1226 L 919 1125 Q 970 1074 889 960" fill="#718bc0" stroke="none"/>
+          <path id="brush-499" d="M 853 925 Q 906 889 989 919 L 1000 951 Q 934 936 875 983 Z" fill="url(#flame)" stroke="#171638" stroke-width="4"/>
+          <path id="brush-500" d="M 883 933 Q 917 916 980 929" fill="none" stroke="#fff8ba" stroke-width="4"/>
+          <path id="brush-501" d="M 995 981 Q 948 993 929 1024 M 1052 1063 L 989 1046 L 1026 1080" fill="none" stroke="#171638" stroke-width="3"/>
+          <path id="brush-502" d="M 172 922 Q 304 757 442 900 L 433 949 L 393 955 Q 399 1047 324 1104 L 305 1260 L -50 1261 Z" fill="url(#shell)" stroke="#171638" stroke-width="5"/>
+          <path id="brush-503" d="M 299 860 Q 376 863 413 941 Q 403 1041 313 1104 L 314 1222 L 249 1212 Z" fill="#252956" stroke="none"/>
+          <path id="brush-504" d="M 294 903 L 414 935 L 340 956 L 384 967 Q 352 1024 309 1035 Z" fill="#718bc0" stroke="none"/>
+          <path id="brush-505" d="M 247 865 Q 350 802 448 891 L 437 942 Q 322 882 239 934 Z" fill="url(#flame)" stroke="#171638" stroke-width="4"/>
+          <path id="brush-506" d="M 282 862 Q 360 838 437 903" fill="none" stroke="#ffcb34" stroke-width="5"/>
+          <path id="brush-507" d="M 91 681 Q 144 626 298 694 Q 337 708 342 761 L 315 816 L 320 905 Q 355 976 313 1029 Q 311 1088 258 1111 L 251 1241 L -33 1234 L -28 963 Q -9 893 48 852 Z" fill="url(#shell)" stroke="#171638" stroke-width="5"/>
+          <g id="shadow-24">
+            <path id="brush-508" d="M 94 734 Q 117 897 -23 1016 L -35 1254 L 240 1233 L 261 1113 Q 306 1082 311 1030 L 269 1065 Q 322 999 316 904 L 298 922 L 312 821 L 250 784 L 244 882 L 224 837 L 196 903 L 215 803 Z" fill="#718bc0" stroke="none"/>
+            <path id="brush-509" d="M 80 849 Q 84 970 23 1041 L 63 1026 L -10 1139 L 18 1047 L -14 1054 Z" fill="#c8deff" stroke="none"/>
+            <path id="brush-510" d="M 204 1093 Q 303 1010 312 923 L 309 988 L 330 959 Q 311 1027 250 1076 L 303 1050 Q 273 1097 205 1124 L 248 1119 L 224 1209 L 113 1218 L 157 1127 L 115 1158 L 167 1072 Z" fill="#252956" stroke="none"/>
+          </g>
+          <path id="brush-511" d="M 82 746 Q 118 818 74 932 Q 38 962 21 1008 L 27 966 L -13 1034 Q -6 906 46 852 Z" fill="#ffffff" stroke="none"/>
+          <path id="brush-512" d="M 139 742 L 236 781 C 242 877 224 976 41 1146 Q 178 943 139 742 Z" fill="url(#flame)" stroke="#171638" stroke-width="4"/>
+          <path id="brush-513" d="M 139 784 Q 162 949 76 1089 Q 176 969 169 803 Z" fill="#ffcb34" stroke="none"/>
+          <path id="brush-514" d="M 93 681 C 149 617 310 660 340 735 L 312 813 Q 229 748 73 769 Z" fill="url(#cool)" stroke="#171638" stroke-width="4"/>
+          <path id="brush-515" d="M 89 676 Q 199 594 341 723 L 329 762 Q 209 670 82 715 Z" fill="url(#flame)" stroke="#171638" stroke-width="4"/>
+          <path id="brush-516" d="M 91 692 Q 211 631 333 741" fill="none" stroke="#ffcb34" stroke-width="5"/>
+          <path id="brush-517" d="M 92 748 Q 230 731 312 793" fill="none" stroke="#25dafe" stroke-width="4"/>
+          <g transform="matrix(0.9563 0.2924 -0.2924 0.9563 240 777)">
+            <path id="brush-518" d="M -41 -30 L 35 -30 L 37 30 L -41 30 Z" fill="#718bc0" stroke="#171638" stroke-width="3"/>
+            <path id="brush-519" d="M -35 -24 L 30 -24 L 30 23 L -35 23 Z" fill="#171638" stroke="#171638" stroke-width="2"/>
+            <g transform="matrix(1 0 0 1 -24 0)">
+              <path id="brush-520" d="M 1 -11 L -2 10" fill="none" stroke="#25dafe" stroke-width="6"/>
+            </g>
+            <g transform="matrix(1 0 0 1 -11 0)">
+              <path id="brush-521" d="M 1 -11 L -2 10" fill="none" stroke="#25dafe" stroke-width="6"/>
+            </g>
+            <g transform="matrix(1 0 0 1 2 0)">
+              <path id="brush-522" d="M 1 -11 L -2 10" fill="none" stroke="#25dafe" stroke-width="6"/>
+            </g>
+            <g transform="matrix(1 0 0 1 15 0)">
+              <path id="brush-523" d="M 1 -11 L -2 10" fill="none" stroke="#ff631f" stroke-width="6"/>
+            </g>
+          </g>
+          <g id="ink-25">
+            <path id="brush-524" d="M 110 792 Q 117 883 92 934 M 237 984 Q 289 933 285 883 M 260 1078 L 235 1101 M 83 1110 Q 196 1025 200 975 M 32 983 L 61 940 M 288 829 L 266 878 L 263 925" fill="none" stroke="#171638" stroke-width="2.5"/>
+            <path id="brush-525" d="M 86 873 Q 70 946 15 1028 Q 57 953 86 873 M 254 1080 Q 204 1120 97 1165 Q 160 1130 254 1080 M 248 996 L 309 871 L 298 909 Z" fill="#171638" stroke="none"/>
+          </g>
+        </g>
+        <g id="streamers">
+          <path id="brush-526" d="M 680 826 C 707 993 513 970 460 1103 Q 603 1038 671 998 Q 570 1089 415 1091 C 156 1093 75 1161 8 1293 L 193 1255 C 318 1113 557 1283 705 1025 Q 764 932 710 819 Z" fill="#be3341" stroke="#171638" stroke-width="4"/>
+          <path id="brush-527" d="M 667 826 C 731 989 595 1034 433 1052 Q 157 1085 31 1271 L 172 1257 Q 268 1130 432 1130 C 636 1131 793 1012 706 824 Z" fill="url(#flame)" stroke="#171638" stroke-width="4"/>
+          <path id="brush-528" d="M 684 838 C 731 988 602 1052 421 1066 Q 171 1103 74 1227 Q 205 1068 411 1054 C 658 1022 702 958 684 849" fill="#ffcb34" stroke="none"/>
+          <path id="brush-529" d="M 161 1201 Q 300 1094 470 1099 L 429 1111 Q 630 1085 699 998 Q 611 1120 427 1130 Q 252 1135 174 1230 Z" fill="#be3341" stroke="none"/>
+          <path id="brush-530" d="M 693 860 Q 708 964 608 1007 L 638 982 L 576 1012 Q 695 941 693 860" fill="#ff631f" stroke="none"/>
+          <path id="brush-531" d="M 110 1190 C 260 1020 629 1118 702 920" fill="none" stroke="#fff8ba" stroke-width="4"/>
+          <path id="brush-532" d="M 185 1198 Q 267 1115 399 1110 Q 202 1117 140 1210 M 676 847 Q 720 916 675 970 Q 728 930 676 847" fill="#171638" stroke="none"/>
+          <g id="tracer">
+            <path id="brush-533" d="M 66 1260 C 281 1050 739 1250 708 846" fill="none" stroke="#ff631f" stroke-width="7"/>
+            <path id="brush-534" d="M 712 846 C 757 1071 522 1199 399 1183" fill="none" stroke="#ffcb34" stroke-width="3"/>
+          </g>
+        </g>
+        <g id="clasp">
+          <g transform="matrix(0.9563 -0.2924 0.2924 0.9563 691 801)">
+            <path id="brush-535" d="M -55 -14 L -3 -52 L 51 -17 L 39 33 L -8 57 L -53 26 Z" fill="url(#flame)" stroke="#171638" stroke-width="4"/>
+            <path id="brush-536" d="M -53 -13 L -3 -48 L 46 -17 L 0 -10 L -25 11 Z" fill="#ffcb34" stroke="none"/>
+            <ellipse id="brush-537" cx="0" cy="0" rx="37" ry="37" fill="#171638" stroke="#fff8ba" stroke-width="2.5"/>
+            <ellipse id="brush-538" cx="0" cy="0" rx="30" ry="30" fill="#252956" stroke="#718bc0" stroke-width="2"/>
+            <g transform="matrix(0.3668 0.0713 -0.0713 0.3668 0 0)">
+              <g>
+                <g>
+                  <path id="brush-539" d="M -14 -12 L 0 -91 L 14 -12 L 0 0 Z" fill="#fff8ba" stroke="none"/>
+                  <path id="brush-540" d="M 0 -91 L 14 -12 L 0 0 Z" fill="#ff631f" stroke="none"/>
+                </g>
+              </g>
+              <g transform="matrix(0 1 -1 0 0 0)">
+                <g>
+                  <path id="brush-541" d="M -14 -12 L 0 -91 L 14 -12 L 0 0 Z" fill="#ffcb34" stroke="none"/>
+                  <path id="brush-542" d="M 0 -91 L 14 -12 L 0 0 Z" fill="#ff631f" stroke="none"/>
+                </g>
+              </g>
+              <g transform="matrix(-1 0 0 -1 0 0)">
+                <g>
+                  <path id="brush-543" d="M -14 -12 L 0 -91 L 14 -12 L 0 0 Z" fill="#fff8ba" stroke="none"/>
+                  <path id="brush-544" d="M 0 -91 L 14 -12 L 0 0 Z" fill="#ff631f" stroke="none"/>
+                </g>
+              </g>
+              <g transform="matrix(0 -1 1 0 0 0)">
+                <g>
+                  <path id="brush-545" d="M -14 -12 L 0 -91 L 14 -12 L 0 0 Z" fill="#ffcb34" stroke="none"/>
+                  <path id="brush-546" d="M 0 -91 L 14 -12 L 0 0 Z" fill="#ff631f" stroke="none"/>
+                </g>
+              </g>
+              <ellipse id="brush-547" cx="0" cy="0" rx="15" ry="15" fill="#ffffff" stroke="none"/>
+            </g>
+          </g>
+        </g>
+        <g id="foreground">
+          <path id="brush-548" d="M 1252 712 C 1152 934 1230 1134 911 1124 C 651 1115 402 944 197 1108 C 427 972 712 1251 1009 1216 Q 1171 1207 1240 1079 Z" fill="url(#tide)" stroke="#171638" stroke-width="4"/>
+          <path id="brush-549" d="M 283 1066 C 561 970 961 1274 1200 1013 Q 1185 1051 1149 1075 L 1181 1063 C 967 1284 518 993 283 1066" fill="#25dafe" stroke="none"/>
+          <path id="brush-550" d="M 1191 1113 Q 1100 1217 887 1192 Q 1081 1249 1191 1113" fill="#1667f2" stroke="none"/>
+          <path id="brush-551" d="M 330 1041 Q 435 1008 735 1082 C 1041 1158 1180 1116 1207 885" fill="none" stroke="#1837a4" stroke-width="2"/>
+          <path id="brush-552" d="M 689 1105 C 914 1174 1097 1160 1178 1063" fill="none" stroke="#99ffff" stroke-width="3"/>
+          <path id="brush-553" d="M 1241 1094 C 1104 1287 642 1021 429 1255 C 676 1051 1115 1337 1241 1094" fill="#1667f2" stroke="#171638" stroke-width="2.3"/>
+        </g>
+        <g id="glints">
+          <g opacity="0.58">
+            <ellipse id="brush-554" cx="362" cy="162" rx="136" ry="102" fill="url(#prism)" stroke="none"/>
+            <ellipse id="brush-555" cx="1059" cy="302" rx="145" ry="84" fill="url(#prism)" stroke="none"/>
+            <ellipse id="brush-556" cx="866" cy="1108" rx="159" ry="67" fill="url(#prism)" stroke="none"/>
+          </g>
+          <g transform="matrix(0.9744 -0.225 0.225 0.9744 570 400)">
+            <g transform="matrix(1 0 0 1 -570 -400)">
+              <ellipse id="brush-557" cx="750" cy="207" rx="61" ry="61" fill="url(#flare)" stroke="none"/>
+              <g transform="matrix(0.2391 0.0731 -0.0731 0.2391 738 207)">
+                <path id="brush-558" d="M 0 -100 Q 6 -9 69 0 Q 6 7 0 100 Q -5 8 -69 0 Q -7 -8 0 -100 Z" fill="#ffffff" stroke="none"/>
+              </g>
+              <g transform="matrix(0.1427 -0.0464 0.0464 0.1427 803 178)">
+                <path id="brush-559" d="M 0 -100 Q 6 -9 69 0 Q 6 7 0 100 Q -5 8 -69 0 Q -7 -8 0 -100 Z" fill="#99ffff" stroke="none"/>
+              </g>
+            </g>
+          </g>
+          <g transform="matrix(0.419 0.0967 -0.0967 0.419 336 195)">
+            <path id="brush-560" d="M 0 -100 Q 6 -9 69 0 Q 6 7 0 100 Q -5 8 -69 0 Q -7 -8 0 -100 Z" fill="#ffffff" stroke="none"/>
+          </g>
+          <g transform="matrix(0.1364 0.0315 -0.0315 0.1364 393 151)">
+            <path id="brush-561" d="M 0 -100 Q 6 -9 69 0 Q 6 7 0 100 Q -5 8 -69 0 Q -7 -8 0 -100 Z" fill="#ffffff" stroke="none"/>
+          </g>
+          <g transform="matrix(0.0585 0.0135 -0.0135 0.0585 348 132)">
+            <path id="brush-562" d="M 0 -100 Q 6 -9 69 0 Q 6 7 0 100 Q -5 8 -69 0 Q -7 -8 0 -100 Z" fill="#fff8ba" stroke="none"/>
+          </g>
+          <g transform="matrix(0.1364 0.0315 -0.0315 0.1364 258 318)">
+            <path id="brush-563" d="M 0 -100 Q 6 -9 69 0 Q 6 7 0 100 Q -5 8 -69 0 Q -7 -8 0 -100 Z" fill="#ffffff" stroke="none"/>
+          </g>
+          <g transform="matrix(0.2436 0.0562 -0.0562 0.2436 189 312)">
+            <path id="brush-564" d="M 0 -100 Q 6 -9 69 0 Q 6 7 0 100 Q -5 8 -69 0 Q -7 -8 0 -100 Z" fill="#ffffff" stroke="none"/>
+          </g>
+          <g transform="matrix(0.0487 0.0112 -0.0112 0.0487 173 342)">
+            <path id="brush-565" d="M 0 -100 Q 6 -9 69 0 Q 6 7 0 100 Q -5 8 -69 0 Q -7 -8 0 -100 Z" fill="#fff8ba" stroke="none"/>
+          </g>
+          <g transform="matrix(0.1656 0.0382 -0.0382 0.1656 290 580)">
+            <path id="brush-566" d="M 0 -100 Q 6 -9 69 0 Q 6 7 0 100 Q -5 8 -69 0 Q -7 -8 0 -100 Z" fill="#ffffff" stroke="none"/>
+          </g>
+          <g transform="matrix(0.0974 0.0225 -0.0225 0.0974 453 578)">
+            <path id="brush-567" d="M 0 -100 Q 6 -9 69 0 Q 6 7 0 100 Q -5 8 -69 0 Q -7 -8 0 -100 Z" fill="#ffffff" stroke="none"/>
+          </g>
+          <g transform="matrix(0.3313 0.0765 -0.0765 0.3313 976 289)">
+            <path id="brush-568" d="M 0 -100 Q 6 -9 69 0 Q 6 7 0 100 Q -5 8 -69 0 Q -7 -8 0 -100 Z" fill="#fff8ba" stroke="none"/>
+          </g>
+          <g transform="matrix(0.0877 0.0202 -0.0202 0.0877 938 261)">
+            <path id="brush-569" d="M 0 -100 Q 6 -9 69 0 Q 6 7 0 100 Q -5 8 -69 0 Q -7 -8 0 -100 Z" fill="#ffffff" stroke="none"/>
+          </g>
+          <g transform="matrix(0.0487 0.0112 -0.0112 0.0487 1041 270)">
+            <path id="brush-570" d="M 0 -100 Q 6 -9 69 0 Q 6 7 0 100 Q -5 8 -69 0 Q -7 -8 0 -100 Z" fill="#ffffff" stroke="none"/>
+          </g>
+          <g transform="matrix(0.1754 0.0405 -0.0405 0.1754 1186 391)">
+            <path id="brush-571" d="M 0 -100 Q 6 -9 69 0 Q 6 7 0 100 Q -5 8 -69 0 Q -7 -8 0 -100 Z" fill="#fff8ba" stroke="none"/>
+          </g>
+          <g transform="matrix(0.1169 0.027 -0.027 0.1169 956 576)">
+            <path id="brush-572" d="M 0 -100 Q 6 -9 69 0 Q 6 7 0 100 Q -5 8 -69 0 Q -7 -8 0 -100 Z" fill="#ffffff" stroke="none"/>
+          </g>
+          <g transform="matrix(0.3897 0.09 -0.09 0.3897 827 667)">
+            <path id="brush-573" d="M 0 -100 Q 6 -9 69 0 Q 6 7 0 100 Q -5 8 -69 0 Q -7 -8 0 -100 Z" fill="#ffffff" stroke="none"/>
+          </g>
+          <g transform="matrix(0.0974 0.0225 -0.0225 0.0974 821 722)">
+            <path id="brush-574" d="M 0 -100 Q 6 -9 69 0 Q 6 7 0 100 Q -5 8 -69 0 Q -7 -8 0 -100 Z" fill="#fff8ba" stroke="none"/>
+          </g>
+          <g transform="matrix(0.2533 0.0585 -0.0585 0.2533 1149 852)">
+            <path id="brush-575" d="M 0 -100 Q 6 -9 69 0 Q 6 7 0 100 Q -5 8 -69 0 Q -7 -8 0 -100 Z" fill="#ffffff" stroke="none"/>
+          </g>
+          <g transform="matrix(0.0877 0.0202 -0.0202 0.0877 1100 870)">
+            <path id="brush-576" d="M 0 -100 Q 6 -9 69 0 Q 6 7 0 100 Q -5 8 -69 0 Q -7 -8 0 -100 Z" fill="#ffffff" stroke="none"/>
+          </g>
+          <g transform="matrix(0.1559 0.036 -0.036 0.1559 397 658)">
+            <path id="brush-577" d="M 0 -100 Q 6 -9 69 0 Q 6 7 0 100 Q -5 8 -69 0 Q -7 -8 0 -100 Z" fill="#fff8ba" stroke="none"/>
+          </g>
+          <g transform="matrix(0.0487 0.0112 -0.0112 0.0487 418 654)">
+            <path id="brush-578" d="M 0 -100 Q 6 -9 69 0 Q 6 7 0 100 Q -5 8 -69 0 Q -7 -8 0 -100 Z" fill="#ffffff" stroke="none"/>
+          </g>
+          <g transform="matrix(0.2046 0.0472 -0.0472 0.2046 659 785)">
+            <path id="brush-579" d="M 0 -100 Q 6 -9 69 0 Q 6 7 0 100 Q -5 8 -69 0 Q -7 -8 0 -100 Z" fill="#ffffff" stroke="none"/>
+          </g>
+          <g transform="matrix(0.2144 0.0495 -0.0495 0.2144 536 996)">
+            <path id="brush-580" d="M 0 -100 Q 6 -9 69 0 Q 6 7 0 100 Q -5 8 -69 0 Q -7 -8 0 -100 Z" fill="#fff8ba" stroke="none"/>
+          </g>
+          <g transform="matrix(0.0585 0.0135 -0.0135 0.0585 556 980)">
+            <path id="brush-581" d="M 0 -100 Q 6 -9 69 0 Q 6 7 0 100 Q -5 8 -69 0 Q -7 -8 0 -100 Z" fill="#ffffff" stroke="none"/>
+          </g>
+          <g transform="matrix(0.3703 0.0855 -0.0855 0.3703 969 1157)">
+            <path id="brush-582" d="M 0 -100 Q 6 -9 69 0 Q 6 7 0 100 Q -5 8 -69 0 Q -7 -8 0 -100 Z" fill="#ffffff" stroke="none"/>
+          </g>
+          <g transform="matrix(0.0779 0.018 -0.018 0.0779 903 1150)">
+            <path id="brush-583" d="M 0 -100 Q 6 -9 69 0 Q 6 7 0 100 Q -5 8 -69 0 Q -7 -8 0 -100 Z" fill="#fff8ba" stroke="none"/>
+          </g>
+          <g transform="matrix(0.1949 0.045 -0.045 0.1949 107 709)">
+            <path id="brush-584" d="M 0 -100 Q 6 -9 69 0 Q 6 7 0 100 Q -5 8 -69 0 Q -7 -8 0 -100 Z" fill="#ffffff" stroke="none"/>
+          </g>
+          <g transform="matrix(0.0487 0.0112 -0.0112 0.0487 126 684)">
+            <path id="brush-585" d="M 0 -100 Q 6 -9 69 0 Q 6 7 0 100 Q -5 8 -69 0 Q -7 -8 0 -100 Z" fill="#ffffff" stroke="none"/>
+          </g>
+          <g transform="matrix(0.1169 0.027 -0.027 0.1169 186 868)">
+            <path id="brush-586" d="M 0 -100 Q 6 -9 69 0 Q 6 7 0 100 Q -5 8 -69 0 Q -7 -8 0 -100 Z" fill="#fff8ba" stroke="none"/>
+          </g>
+          <ellipse id="brush-587" cx="196" cy="243" rx="2" ry="2" fill="#ffffff" stroke="none"/>
+          <ellipse id="brush-588" cx="177" cy="323" rx="2.7" ry="2.7" fill="#ffffff" stroke="none"/>
+          <ellipse id="brush-589" cx="369" cy="158" rx="4.3" ry="4.3" fill="#ffffff" stroke="none"/>
+          <ellipse id="brush-590" cx="343" cy="229" rx="1.5" ry="1.5" fill="#ffffff" stroke="none"/>
+          <ellipse id="brush-591" cx="426" cy="147" rx="2" ry="2" fill="#ffffff" stroke="none"/>
+          <ellipse id="brush-592" cx="295" cy="260" rx="2.7" ry="2.7" fill="#ffffff" stroke="none"/>
+          <ellipse id="brush-593" cx="159" cy="191" rx="4.3" ry="4.3" fill="#ffffff" stroke="none"/>
+          <ellipse id="brush-594" cx="145" cy="383" rx="1.5" ry="1.5" fill="#ffffff" stroke="none"/>
+          <ellipse id="brush-595" cx="357" cy="618" rx="2" ry="2" fill="#ffffff" stroke="none"/>
+          <ellipse id="brush-596" cx="362" cy="701" rx="2.7" ry="2.7" fill="#ffffff" stroke="none"/>
+          <ellipse id="brush-597" cx="59" cy="788" rx="4.3" ry="4.3" fill="#ffffff" stroke="none"/>
+          <ellipse id="brush-598" cx="81" cy="904" rx="1.5" ry="1.5" fill="#ffffff" stroke="none"/>
+          <ellipse id="brush-599" cx="901" cy="564" rx="2" ry="2" fill="#ffffff" stroke="none"/>
+          <ellipse id="brush-600" cx="981" cy="302" rx="2.7" ry="2.7" fill="#ffffff" stroke="none"/>
+          <ellipse id="brush-601" cx="1024" cy="321" rx="4.3" ry="4.3" fill="#ffffff" stroke="none"/>
+          <ellipse id="brush-602" cx="1012" cy="285" rx="1.5" ry="1.5" fill="#ffffff" stroke="none"/>
+          <ellipse id="brush-603" cx="943" cy="166" rx="2" ry="2" fill="#ffffff" stroke="none"/>
+          <ellipse id="brush-604" cx="972" cy="187" rx="2.7" ry="2.7" fill="#ffffff" stroke="none"/>
+          <ellipse id="brush-605" cx="1082" cy="380" rx="4.3" ry="4.3" fill="#ffffff" stroke="none"/>
+          <ellipse id="brush-606" cx="1084" cy="401" rx="1.5" ry="1.5" fill="#ffffff" stroke="none"/>
+          <ellipse id="brush-607" cx="1013" cy="777" rx="2" ry="2" fill="#ffffff" stroke="none"/>
+          <ellipse id="brush-608" cx="834" cy="648" rx="2.7" ry="2.7" fill="#ffffff" stroke="none"/>
+          <ellipse id="brush-609" cx="791" cy="685" rx="4.3" ry="4.3" fill="#ffffff" stroke="none"/>
+          <ellipse id="brush-610" cx="896" cy="787" rx="1.5" ry="1.5" fill="#ffffff" stroke="none"/>
+          <ellipse id="brush-611" cx="1050" cy="893" rx="2" ry="2" fill="#ffffff" stroke="none"/>
+          <ellipse id="brush-612" cx="1112" cy="826" rx="2.7" ry="2.7" fill="#ffffff" stroke="none"/>
+          <ellipse id="brush-613" cx="798" cy="1114" rx="4.3" ry="4.3" fill="#ffffff" stroke="none"/>
+          <ellipse id="brush-614" cx="945" cy="1173" rx="1.5" ry="1.5" fill="#ffffff" stroke="none"/>
+          <ellipse id="brush-615" cx="720" cy="1101" rx="2" ry="2" fill="#ffffff" stroke="none"/>
+          <ellipse id="brush-616" cx="523" cy="974" rx="2.7" ry="2.7" fill="#ffffff" stroke="none"/>
+          <ellipse id="brush-617" cx="608" cy="978" rx="4.3" ry="4.3" fill="#ffffff" stroke="none"/>
+          <ellipse id="brush-618" cx="423" cy="1138" rx="1.5" ry="1.5" fill="#ffffff" stroke="none"/>
+          <ellipse id="brush-619" cx="797" cy="904" rx="2" ry="2" fill="#ffffff" stroke="none"/>
+          <ellipse id="brush-620" cx="181" cy="787" rx="2.7" ry="2.7" fill="#ffffff" stroke="none"/>
+          <ellipse id="brush-621" cx="193" cy="824" rx="4.3" ry="4.3" fill="#ffffff" stroke="none"/>
+          <ellipse id="brush-622" cx="646" cy="822" rx="1.5" ry="1.5" fill="#ffffff" stroke="none"/>
+          <ellipse id="brush-623" cx="140" cy="756" rx="2" ry="2" fill="#ffffff" stroke="none"/>
+          <g transform="matrix(2.663 0.8652 -0.8652 2.663 1142 82)">
+            <path id="brush-624" d="M 0 -10 L 6.5 0 L 0 10 L -6.5 0 Z" fill="#ffcb34" stroke="none"/>
+          </g>
+          <g transform="matrix(1.0462 0.3399 -0.3399 1.0462 1102 65)">
+            <path id="brush-625" d="M 0 -10 L 6.5 0 L 0 10 L -6.5 0 Z" fill="#ff631f" stroke="none"/>
+          </g>
+          <g transform="matrix(1.7669 0.3435 -0.3435 1.7669 1078 756)">
+            <path id="brush-626" d="M 0 -10 L 6.5 0 L 0 10 L -6.5 0 Z" fill="#ffffff" stroke="none"/>
+          </g>
+          <g transform="matrix(1.6688 0.3244 -0.3244 1.6688 978 678)">
+            <path id="brush-627" d="M 0 -10 L 6.5 0 L 0 10 L -6.5 0 Z" fill="#fff8ba" stroke="none"/>
+          </g>
+          <g transform="matrix(2.1472 -0.8242 0.8242 2.1472 27 716)">
+            <path id="brush-628" d="M 0 -10 L 6.5 0 L 0 10 L -6.5 0 Z" fill="#25dafe" stroke="none"/>
+          </g>
+          <g transform="matrix(1.0269 -0.3942 0.3942 1.0269 16 681)">
+            <path id="brush-629" d="M 0 -10 L 6.5 0 L 0 10 L -6.5 0 Z" fill="#1837a4" stroke="none"/>
+          </g>
+          <path id="brush-630" d="M 1009 711 L 1019 673 L 1028 708 L 1062 714 L 1024 721 L 1014 757 L 1008 722 L 980 717 Z" fill="#ffffff" stroke="none"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

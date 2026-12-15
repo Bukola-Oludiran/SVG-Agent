@@ -197,3 +197,7 @@ node --import tsx cli.ts illustration animate examples/illustration/breeze.xml -
 - Read `cloth.positions` (row major), `pins`, `maxPinDrift` and `maxStrain` in the frame controls. Strain is the largest absolute fractional change of a structural edge at that sample. Inspect extreme gusts for distortion. This planar model does not simulate self-collision or collisions between garments.
 
 During a light sweep the eye reflections now move continuously across the iris. A standalone Eye accepts `glintOffset` from −1 to 1 to override `lightSide`.
+
+## M71 · Artistic reference benchmark
+
+Use [the portrait review](./ART-BENCHMARK.md) to compare a candidate with Solar Tide at the scale of the whole image and of individual features. The offline viewer separates measured values from reviewer judgments. A second study holds one hair lock fixed and compares automatic gloss with individual pressure strokes.

@@ -1,3 +1,4 @@
+import {benchmarkCommand} from './illustration-benchmark'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import type { Element } from '@xmldom/xmldom'
@@ -42,6 +43,7 @@ export function proof(svg: string, mode: Mode) {
 
 export function illustrationCommand(args: string[], flags: Record<string, string>) {
   const [action, file] = args
+  if (action === 'benchmark') return benchmarkCommand(args,flags)
   if (action === 'animate' && file) {
     if (!flags.motion)
       throw Error('Use illustration animate scene.xml --motion timeline.json --out frames [--time seconds]')

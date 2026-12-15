@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "title": "Portrait study",
+  "reference": "Solar Tide",
+  "candidate": "Nova",
+  "criteria": [
+    {
+      "id": "composition",
+      "title": "First glance",
+      "question": "At thumbnail size, where does your eye go first and what leads it back?",
+      "reference": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "candidate": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "lookFor": "Read the whole image at a small size. Look for a clear focal point, an intentional silhouette and enough space between competing accents."
+    },
+    {
+      "id": "face",
+      "title": "Facial structure",
+      "question": "Does the cheek turn into the jaw and neck without a visible join?",
+      "reference": [
+        0.281429,
+        0.212857,
+        0.435714,
+        0.435714
+      ],
+      "candidate": [
+        0.25,
+        0.287143,
+        0.514286,
+        0.514286
+      ],
+      "lookFor": "Follow the outer cheek past the mouth to the chin. Cover the headset and trace the lower edge with your eye. Check that the chin sits in front of the neck."
+    },
+    {
+      "id": "eyes",
+      "title": "Expression",
+      "question": "Do the lids, iris and brow work together to direct the gaze?",
+      "reference": [
+        0.315714,
+        0.277143,
+        0.188571,
+        0.16
+      ],
+      "candidate": [
+        0.251429,
+        0.371429,
+        0.227143,
+        0.192857
+      ],
+      "lookFor": "Read the near eye before examining the reflections. Look for a lid that wraps the eye, a readable iris in shadow and a clear light direction."
+    },
+    {
+      "id": "hair",
+      "title": "Hair flow",
+      "question": "Can you follow distinct masses from root to tip?",
+      "reference": [
+        0.428571,
+        0,
+        0.571429,
+        0.571429
+      ],
+      "candidate": [
+        0.428571,
+        0,
+        0.571429,
+        0.571429
+      ],
+      "lookFor": "Trace the largest sweep and the spaces it leaves. Check that smaller locks turn with it and that highlights describe changes in the surface."
+    },
+    {
+      "id": "clothing",
+      "title": "Clothing",
+      "question": "Which seam, fastener or change of direction explains each fold?",
+      "reference": [
+        0.184286,
+        0.497143,
+        0.597143,
+        0.501429
+      ],
+      "candidate": [
+        0.124286,
+        0.634286,
+        0.434286,
+        0.365714
+      ],
+      "lookFor": "Follow the collar and sleeve around the shoulder. Check which edge overlaps, where the fabric is under tension and how the trim turns."
+    },
+    {
+      "id": "line",
+      "title": "Line weight",
+      "question": "Do line endings and changes of weight separate overlapping forms?",
+      "reference": [
+        0.251429,
+        0.158571,
+        0.317143,
+        0.317143
+      ],
+      "candidate": [
+        0.142857,
+        0.185714,
+        0.387143,
+        0.387143
+      ],
+      "lookFor": "Follow the ends of the fringe and the upper lash. Look for stronger edges where forms overlap and quieter edges inside each shape."
+    },
+    {
+      "id": "light",
+      "title": "Light and material",
+      "question": "Can you tell skin, metal, cloth and hair apart by the way they catch light?",
+      "reference": [
+        0.085714,
+        0.264286,
+        0.428571,
+        0.428571
+      ],
+      "candidate": [
+        0.021429,
+        0.317143,
+        0.514286,
+        0.514286
+      ],
+      "lookFor": "Compare the earcup to the adjacent cheek and hair. Check the relative widths of reflections, contact shadows and the separation of light and shade."
+    },
+    {
+      "id": "gesture",
+      "title": "Gesture and action",
+      "question": "Can you tell what the character is doing without reading a caption?",
+      "reference": [
+        0,
+        0.234286,
+        0.552857,
+        0.711429
+      ],
+      "candidate": [
+        0,
+        0.315714,
+        0.53,
+        0.682857
+      ],
+      "lookFor": "Look for a relationship between gaze, pose and an object or offscreen event. A hand on the headset is one solution. A different visible action can work equally well."
+    }
+  ]
+}

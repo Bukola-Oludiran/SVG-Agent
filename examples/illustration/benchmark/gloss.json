@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "title": "One lock, two finishes",
+  "reference": "Automatic gloss",
+  "candidate": "Pressure strokes",
+  "criteria": [
+    {
+      "id": "finish",
+      "title": "Light placement",
+      "question": "Where does the light turn with the form?",
+      "reference": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "candidate": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "lookFor": "Trace the highlight from the crown to the tip. Judge whether a change in width describes the bend or draws attention away from the shape."
+    },
+    {
+      "id": "bend",
+      "title": "Upper bend",
+      "question": "How does the reflection describe the change in direction?",
+      "reference": [
+        0.074,
+        0.046,
+        0.54,
+        0.45
+      ],
+      "candidate": [
+        0.074,
+        0.046,
+        0.54,
+        0.45
+      ],
+      "lookFor": "Compare the long edge light with the smaller reflections inside the form."
+    },
+    {
+      "id": "tip",
+      "title": "Lower bend",
+      "question": "Does the second bend need another highlight?",
+      "reference": [
+        0.43,
+        0.49,
+        0.56,
+        0.47
+      ],
+      "candidate": [
+        0.43,
+        0.49,
+        0.56,
+        0.47
+      ],
+      "lookFor": "Check the area near the tip at thumbnail size. Keep a quiet space where it helps the overall rhythm."
+    }
+  ]
+}
