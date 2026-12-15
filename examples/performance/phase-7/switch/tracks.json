@@ -1,0 +1,239 @@
+{
+  "shot": {
+    "id": "Switch",
+    "project": "bridge",
+    "durationFrames": 27,
+    "motionStartFrame": 459,
+    "camera": [
+      {
+        "frame": 0,
+        "x": 878,
+        "y": 813,
+        "scale": 2.08,
+        "ease": "sine.inOut"
+      }
+    ],
+    "visibility": [],
+    "notes": "Three impatient taps on the skip switch."
+  },
+  "tracks": [
+    {
+      "id": "skipSwitch-x",
+      "target": "skipSwitch",
+      "property": "x",
+      "keys": [
+        {
+          "time": 0,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 19.416666666666668,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 19.5,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 19.625,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 19.708333333333332,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 19.875,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 20.041666666666668,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 20.166666666666668,
+          "value": 0,
+          "ease": "sine.inOut"
+        }
+      ]
+    },
+    {
+      "id": "skipSwitch-y",
+      "target": "skipSwitch",
+      "property": "y",
+      "keys": [
+        {
+          "time": 0,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 19.416666666666668,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 19.5,
+          "value": -14,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 19.625,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 19.708333333333332,
+          "value": -14,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 19.875,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 20.041666666666668,
+          "value": -14,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 20.166666666666668,
+          "value": 0,
+          "ease": "sine.inOut"
+        }
+      ]
+    },
+    {
+      "id": "reach-x",
+      "target": "reach",
+      "property": "x",
+      "keys": [
+        {
+          "time": 0,
+          "value": -424,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 19,
+          "value": -418,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 19.375,
+          "value": -24,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 19.416666666666668,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 19.5,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 19.625,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 19.708333333333332,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 19.875,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 20.041666666666668,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 20.208333333333332,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 20.875,
+          "value": -416,
+          "ease": "sine.inOut"
+        }
+      ]
+    },
+    {
+      "id": "reach-y",
+      "target": "reach",
+      "property": "y",
+      "keys": [
+        {
+          "time": 0,
+          "value": -395,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 19,
+          "value": -360,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 19.375,
+          "value": 82,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 19.416666666666668,
+          "value": 34,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 19.5,
+          "value": -13,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 19.625,
+          "value": 15,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 19.708333333333332,
+          "value": -13,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 19.875,
+          "value": 37,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 20.041666666666668,
+          "value": -13,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 20.208333333333332,
+          "value": 9,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 20.875,
+          "value": -465,
+          "ease": "sine.inOut"
+        }
+      ]
+    }
+  ]
+}

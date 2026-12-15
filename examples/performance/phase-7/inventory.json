@@ -1,0 +1,261 @@
+{
+  "kind": "M84 source inventory",
+  "revision": "1ba838d",
+  "fps": 24,
+  "size": [
+    1920,
+    1080
+  ],
+  "frameConvention": "zero-based film frames, end excluded",
+  "sources": {
+    "lagos": {
+      "archive": "Waterfront-Property-Studio.zip",
+      "film": "Waterfront-Property/film.json",
+      "filmSha256": "b01ab059a5980ca51ab3fe2da64df702307f7d2c5914c46229fe88ba52d48513",
+      "withAudio": "Waterfront-Property/studio/film.project.json",
+      "audioProjectSha256": "48904cd8785f55cc11f60a70b600f2b0a4b8ed6d26fb87aa14d96f5bd6faf57e",
+      "frames": 1012
+    },
+    "skip": {
+      "archive": "Skip-Ad-Studio.zip",
+      "film": "Skip-Ad/film.json",
+      "filmSha256": "136c133469e66611c20fcf932611bdaad1874d3b008ffb7685af03f523b80d2b",
+      "withAudio": "Skip-Ad/studio/film.project.json",
+      "audioProjectSha256": "1603d7f2c7eb904d8066ba925f94bb937a785fc6d679e11bc01e2ee6d6043ae8",
+      "frames": 795
+    },
+    "tip": {
+      "archive": "No-Tip-Studio.zip",
+      "film": "No-Tip/film.json",
+      "filmSha256": "de74b44f829bb8c815a1b6c00754179e62e9ebae01e39e0012890ce7e5cb7cad",
+      "withAudio": "No-Tip/studio/film.project.json",
+      "audioProjectSha256": "4f4db849d2274662239df4ef10eda6e8d69780c238a7eab802920ba43abd14f7",
+      "frames": 666
+    },
+    "sky": {
+      "archive": "The-Sky-That-Answered-Studio.zip",
+      "film": "The-Sky-That-Answered/film.json",
+      "filmSha256": "e85b494a258f1e4609d55a0ffb8ddddcd8ec6f94a6732479452dd71340a478df",
+      "withAudio": "The-Sky-That-Answered/player/film.project.json",
+      "audioProjectSha256": "4966b89e7794aa20cea0767b5cb44ac54bab349bb7fbf1498d340c4f1d7ba883",
+      "frames": 1080
+    }
+  },
+  "cases": [
+    {
+      "source": "skip",
+      "shot": "Switch",
+      "project": "bridge",
+      "start": 459,
+      "endExclusive": 486,
+      "observedTrackTargets": [
+        "reach",
+        "skipSwitch"
+      ],
+      "proposedTakes": [
+        "original",
+        "split art at rest",
+        "articulated press"
+      ],
+      "protect": "Button lows at 468, 473 and 481.",
+      "review": "Does the fingertip drive the button?"
+    },
+    {
+      "source": "tip",
+      "shot": "Tap",
+      "project": "crossing",
+      "start": 361,
+      "endExclusive": 386,
+      "observedTrackTargets": [
+        "raeright",
+        "refusal",
+        "tip"
+      ],
+      "proposedTakes": [
+        "original",
+        "independent transfer trial"
+      ],
+      "protect": "Keep frame 371 contact and graphic style.",
+      "review": "Is the simple gesture still crisp?"
+    },
+    {
+      "source": "skip",
+      "shot": "Revelation",
+      "project": "outside",
+      "start": 87,
+      "endExclusive": 207,
+      "observedTrackTargets": [
+        "armL0",
+        "armL1",
+        "armL2",
+        "armL3",
+        "armR0",
+        "armR1",
+        "armR2",
+        "armR3"
+      ],
+      "proposedTakes": [
+        "original",
+        "offset",
+        "joint follow"
+      ],
+      "protect": "Keep reveal symmetry.",
+      "review": "Which feels massive without hiding the eye?"
+    },
+    {
+      "source": "skip",
+      "shot": "Reason",
+      "project": "bridge",
+      "start": 207,
+      "endExclusive": 260,
+      "observedTrackTargets": [
+        "veeNod",
+        "ozNod",
+        "veepupils",
+        "ozpupils"
+      ],
+      "proposedTakes": [
+        "original",
+        "thought change"
+      ],
+      "protect": "Keep audio and cut times.",
+      "review": "Who understands first?"
+    },
+    {
+      "source": "skip",
+      "shot": "Paywall",
+      "project": "bridge",
+      "start": 415,
+      "endExclusive": 459,
+      "observedTrackTargets": [
+        "veeNod",
+        "ozNod",
+        "veepupils",
+        "ozpupils"
+      ],
+      "proposedTakes": [
+        "original",
+        "thought change"
+      ],
+      "protect": "Keep audio and cut times.",
+      "review": "Who understands first?"
+    },
+    {
+      "source": "skip",
+      "shot": "Timeout",
+      "project": "bridge",
+      "start": 666,
+      "endExclusive": 757,
+      "observedTrackTargets": [
+        "otherChin"
+      ],
+      "proposedTakes": [
+        "original with scoped annotation",
+        "missing release"
+      ],
+      "protect": "Final question at frames 694 through 725.",
+      "review": "Does the pause read as intentional?"
+    },
+    {
+      "source": "lagos",
+      "shot": "Oga",
+      "project": "bus",
+      "start": 237,
+      "endExclusive": 294,
+      "observedTrackTargets": [
+        "hail",
+        "rest",
+        "jlooks",
+        "jhead"
+      ],
+      "proposedTakes": [
+        "released",
+        "obstructed eye test copy"
+      ],
+      "protect": "Use the same line and lens.",
+      "review": "Can we read the look while he waves?"
+    },
+    {
+      "source": "lagos",
+      "shot": "CareerChange",
+      "project": "bus",
+      "start": 359,
+      "endExclusive": 431,
+      "observedTrackTargets": [
+        "hawker",
+        "realtor",
+        "salesman",
+        "specs",
+        "agentlooks"
+      ],
+      "proposedTakes": [
+        "released",
+        "early swap test copy"
+      ],
+      "protect": "No early suit or double costume.",
+      "review": "When is the new job clear?"
+    },
+    {
+      "source": "lagos",
+      "shot": "Silence",
+      "project": "bus",
+      "start": 947,
+      "endExclusive": 974,
+      "observedTrackTargets": [
+        "jlooks",
+        "mlooks",
+        "agentlooks"
+      ],
+      "proposedTakes": [
+        "released",
+        "retimed look"
+      ],
+      "protect": "Keep horn and end cut.",
+      "review": "Does the stare land?"
+    },
+    {
+      "source": "sky",
+      "shot": "Ask",
+      "project": "meridian",
+      "start": 288,
+      "endExclusive": 384,
+      "observedTrackTargets": [
+        "needle",
+        "pendant",
+        "near-gaze",
+        "tress"
+      ],
+      "proposedTakes": [
+        "released",
+        "deeper recoil"
+      ],
+      "protect": "Keep compass attachment and weather phase.",
+      "review": "Does the grip feel secure?"
+    },
+    {
+      "source": "sky",
+      "shot": "Signal",
+      "project": "summit",
+      "start": 384,
+      "endExclusive": 480,
+      "observedTrackTargets": [
+        "stars",
+        "wake-trails"
+      ],
+      "proposedTakes": [
+        "released",
+        "absent emitters"
+      ],
+      "protect": "Check the cut at 384 with the previous shot.",
+      "review": "Does the atmosphere carry across the cut?"
+    }
+  ],
+  "additionalFixture": {
+    "generate": "npm run film -- body demo handoff",
+    "source": "docs/FULL-BODY.md",
+    "proposedTakes": [
+      "empty",
+      "heavy"
+    ]
+  }
+}

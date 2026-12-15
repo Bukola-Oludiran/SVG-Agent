@@ -1,0 +1,123 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>M84 · Take review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111825;color:#f6f4e9;font:16px/1.45 system-ui,sans-serif}header,main{max-width:1530px;margin:auto;padding:20px 4%}header,.row,.tools,.frames,.sub{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.row,.sub{justify-content:space-between}header{border-bottom:1px solid #334054}header strong{letter-spacing:-.5px}small,.sub,#metric{font:13px/1.55 ui-monospace,monospace;color:#a2b5c7}small{color:#72ddcd;letter-spacing:1px}h1{font-size:clamp(28px,3vw,43px);line-height:1.15;margin:7px 0;letter-spacing:-1.3px}p{margin:7px 0 15px;color:#d1dce3}button,select,textarea{color:#f3f3ea;background:#25334a;border:1px solid #415270;border-radius:7px;font:600 14px system-ui;padding:10px 13px;cursor:pointer}select{max-width:100%;background:#182336}button:hover,select:hover{border-color:#70e0d3}button[aria-pressed=true],#play{background:#ffd067;color:#152030;border-color:#ffd067}button:disabled{opacity:.45}#deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:10px 0 14px}#deck.single{grid-template-columns:1fr;max-width:930px;margin:auto}figure{margin:0}video{aspect-ratio:16/9;display:block;width:100%;background:#0d121c;border-radius:9px}figcaption{display:flex;align-items:center;gap:9px;font-size:14px;padding:0 0 8px;font-weight:600}figcaption span{border-radius:5px;text-align:center;width:25px;background:#76dfcc;color:#132033;font:700 15px/25px ui-monospace,monospace}figure+figure span{background:#ffd067}.frames{flex-wrap:nowrap;border-top:1px solid #354258;padding:14px 0}input{min-width:10px;flex:1;accent-color:#76dfcc;cursor:pointer}output{font:600 14px ui-monospace,monospace;min-width:52px;text-align:right}.sub{margin-top:16px}.buttons{display:flex;gap:6px;flex-wrap:wrap}#play{min-width:79px}#guide{margin-top:23px;padding:17px 20px;background:#1a2638;border-radius:10px;border-left:3px solid #77d9c6}#guide p{margin:0 0 8px;max-width:95ch}#metric{color:#7fe2d0}textarea{font-weight:400;width:100%;cursor:text;margin-top:8px;resize:vertical}details{margin:22px 0}summary{cursor:pointer;color:#ffd067;font-size:15px}.fine{font-size:13px;color:#a9bacb}#counter{font-size:13px;color:#a9bacb}
+@media(max-width:730px){#deck{grid-template-columns:1fr;gap:9px}main,header{padding:12px 4%}button,select{padding:8px;font-size:13px}#stats{display:none}.tools,.frames{gap:6px}.frames button{min-width:33px}.sub{margin-top:8px}#guide{margin-top:14px;padding:12px}p{font-size:14px}.row{gap:5px}}
+</style></head>
+<body><header><strong>SVG-Agent　<small>PHASE 7　/　M84</small></strong><small id="stats"></small><select aria-label="Scene" id="scene"></select></header>
+<main><div class="row"><div><small id="number"></small><h1 id="title"></h1></div><div class="buttons"><button id="blind">Blind shuffle</button><button id="layout">Single view</button></div></div>
+<p id="question"></p><div id="deck"><figure><figcaption><span>A</span><b></b></figcaption><video muted playsinline></video></figure><figure><figcaption><span>B</span><b></b></figcaption><video muted playsinline></video></figure></div>
+<div class="frames"><button id="play">Play</button><button aria-label="Previous frame" id="prev">−1</button><input id="scrub" aria-label="Film frame" type="range"><button aria-label="Next frame" id="next">+1</button><output id="clock"></output></div>
+<div class="row"><div class="tools"><button id="speed">1×</button><button id="sound">Muted</button><button id="cue">Key frame</button></div><div class="tools" id="choices"></div></div>
+<div class="sub"><span id="range"></span><span>← → Step　 /　 Space Play　 /　 24 fps</span></div>
+<div id="guide"><p id="detail"></p><div id="metric"></div></div>
+<details><summary>Record a first impression</summary><p class="fine">What happened first? Describe the difference, or mark it unclear. Notes stay in this tab until you export them.</p><textarea rows="3" placeholder="I noticed…" aria-label="Review notes"></textarea><div class="row"><button id="export">Export notes</button><span id="counter"></span></div></details>
+<p class="fine">Compare the two takes muted first. Then replay with sound. The audio comes from the same mix for both takes. Some comparisons include a deliberate fault. The handoff is silent. Use frame stepping for precise inspection.</p></main>
+<script>
+const {clips,counts}=/*TRIAL*/
+const $=s=>document.querySelector(s), [a,b]=document.querySelectorAll('video'), notes={},text=(id,s)=>$(id).textContent=s
+let idx=0,which=1,order,blind=false,single=false,active=false,rate=1,sound=false,token=0
+const current=()=>clips[idx],primary=()=>single?b:a
+text('#stats',counts.scenes+' SCENES　 /　 '+counts.versions+' TAKES')
+clips.forEach((v,i)=>$('#scene').add(new Option(String(i+1).padStart(2,'0')+'　'+v.title,i)))
+function show(f){
+ const c=current()
+ $('#scrub').value=f
+ text('#clock','F'+f)
+}
+function stop(){
+ token++;active=false
+ for(const v of [a,b])v.pause()
+ text('#play','Play')
+}
+function seek(n){
+ stop()
+ const c=current(),f=Math.max(c.start,Math.min(c.start+c.n-1,n))
+ for(const v of [a,b])v.currentTime=(f-c.start+.2)/24
+ show(f)
+}
+function updateAudio(){
+ for(const v of [a,b]){v.muted=!sound||!current().audio||v!==primary();v.playbackRate=rate}
+ $('#sound').disabled=!current().audio
+ text('#sound',current().audio?sound?'Sound on':'Muted':'Silent')
+ text('#speed',rate===1?'1×':'¼×')
+}
+async function play(){
+ if(active){stop();return}
+ if(+$('#scrub').value===current().start+current().n-1)seek(current().start)
+ const serial=++token
+ active=true;text('#play','Pause');updateAudio()
+ try{await Promise.all([a.play(),b.play()])}catch(e){if(serial===token){stop();text('#range','Playback unavailable. Open in a browser with H.264 support.')}return}
+ function tick(){
+ if(serial!==token||!active)return
+ const c=current(),v=primary(),peer=v===a?b:a
+ if(v.ended){seek(c.start+c.n-1);return}
+ if(Math.abs(v.currentTime-peer.currentTime)>.04&&!peer.seeking)peer.currentTime=v.currentTime
+ show(Math.min(c.start+c.n-1,c.start+Math.floor(v.currentTime*24)))
+ requestAnimationFrame(tick)
+ }
+ tick()
+}
+function draw(f){
+ stop()
+ const c=current()
+ text('#title',c.title);text('#number','TAKE REVIEW　 /　 '+String(idx+1).padStart(2,'0'))
+ text('#question',c.question);text('#range','Frames '+c.start+'–'+(c.start+c.n-1)+'　·　'+(c.n/24).toFixed(2)+' s')
+ $('#scrub').min=c.start;$('#scrub').max=c.start+c.n-1
+ $('#deck').className=single?'single':''
+ $('figure').hidden=single
+ text('#layout',single?'Compare':'Single view')
+ text('#blind',blind?'Reveal takes':'Blind shuffle')
+ $('#guide').hidden=blind
+ text('#detail',c.detail);text('#metric',c.metric)
+ const label=i=>blind?'Take '+(i+1):c.labels[order[i]]
+ for(const [j,v] of [a,b].entries()){
+ const k=j===0?0:which
+ v.parentElement.querySelector('b').textContent=label(k)
+ v.parentElement.querySelector('span').textContent='ABC'[k]
+ v.src=c.videos[order[k]];v.load()
+ }
+ $('#choices').replaceChildren()
+ order.forEach((v,i)=>{
+ if(!single&&i===0)return
+ const button=document.createElement('button')
+ button.textContent=label(i)
+ button.setAttribute('aria-pressed',String(i===which))
+ button.onclick=()=>{which=i;draw(+$('#scrub').value)}
+ $('#choices').append(button)
+ })
+ $('textarea').value=notes[c.shot]?.answer||''
+ updateAudio();seek(f)
+}
+function reset(){
+ order=current().videos.map((_,i)=>i)
+ if(blind)for(let i=order.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[order[k],order[i]]=[order[i],order[k]]}
+ which=order.length-1
+ draw(current().start)
+}
+$('#scene').onchange=e=>{idx=+e.target.value;reset()}
+$('#blind').onclick=()=>{if(blind){blind=false;draw(+$('#scrub').value)}else{blind=true;sound=false;reset()}}
+$('#layout').onclick=()=>{single=!single;if(!single&&!which)which=order.length-1;draw(+$('#scrub').value)}
+$('#play').onclick=play
+$('#cue').onclick=()=>seek(current().cue)
+$('#speed').onclick=()=>{rate=rate===1?.25:1;updateAudio()}
+$('#sound').onclick=()=>{sound=!sound;updateAudio()}
+$('#scrub').oninput=e=>seek(+e.target.value)
+$('#prev').onclick=()=>seek(+$('#scrub').value-1)
+$('#next').onclick=()=>seek(+$('#scrub').value+1)
+document.onkeydown=e=>{
+ if(['INPUT','SELECT','TEXTAREA','BUTTON','SUMMARY'].includes(e.target.tagName))return
+ const key={'ArrowLeft':'#prev','ArrowRight':'#next',' ':'#play'}[e.key]
+ if(key){e.preventDefault();$(key).click()}
+}
+$('textarea').oninput=e=>{
+ const c=current()
+ notes[c.shot]={answer:e.target.value,blind,frame:+$('#scrub').value,labels:order.map(i=>c.labels[i]),selected:which}
+ text('#counter',Object.keys(notes).length+' scenes with notes')
+}
+$('#export').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(notes,null,2)],{type:'application/json'}))
+ a.download='M84-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+reset()
+</script></body></html>
