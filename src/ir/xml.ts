@@ -157,12 +157,14 @@ function parsePaint(at: Attrs): Paint | undefined {
   return Object.keys(p).length ? p : undefined
 }
 
+// A scale error is amplified by the full extent of its local drawing.
+function exactPoint(p: Vec2) { return String(p.x) + ' ' + String(p.y) }
 function transformAttrs(t?: Transform): Record<string, string> {
   if (!t) return {}
   const a: Record<string, string> = {}
-  if (t.translate) a.translate = v2(t.translate)
-  if (t.rotate != null) a.rotate = num(t.rotate)
-  if (t.scale != null) a.scale = typeof t.scale === 'number' ? num(t.scale) : v2(t.scale)
+  if (t.translate) a.translate = exactPoint(t.translate)
+  if (t.rotate != null) a.rotate = String(t.rotate)
+  if (t.scale != null) a.scale = typeof t.scale === 'number' ? String(t.scale) : exactPoint(t.scale)
   return a
 }
 function parseTransform(at: Attrs): Transform | undefined {

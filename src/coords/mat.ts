@@ -88,5 +88,5 @@ export function fmt(n: number, places = 3): number {
 }
 
 export function toSvgMatrix(m: Mat): string {
-  return `matrix(${m.map((n) => fmt(n, 4)).join(' ')})`
+  return `matrix(${m.map((n) => Number(n.toPrecision(13))).join(' ')})`
 }
