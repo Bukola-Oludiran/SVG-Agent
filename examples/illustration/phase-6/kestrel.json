@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "revision": "da2aba7518f99b5b1552300bae48796071f88efebf7ef722bb7465a660915929",
+  "hide": [
+    "collar"
+  ],
+  "silhouette": [
+    "upper",
+    "middle",
+    "lower",
+    "crown",
+    "cheek",
+    "sleeve"
+  ],
+  "changes": [
+    {
+      "target": "cheek",
+      "edit": {
+        "op": "move",
+        "segment": "s8",
+        "to": [
+          0.298,
+          -0.185
+        ]
+      }
+    },
+    {
+      "target": "cheek",
+      "edit": {
+        "op": "handle",
+        "segment": "s9",
+        "handle": "c1",
+        "to": [
+          0.154,
+          -0.132
+        ],
+        "link": "aligned"
+      }
+    },
+    {
+      "target": "cheek",
+      "edit": {
+        "op": "handle",
+        "segment": "s7",
+        "handle": "c2",
+        "to": [
+          0.493,
+          -0.143
+        ],
+        "link": "aligned"
+      }
+    },
+    {
+      "target": "upper",
+      "edit": {
+        "op": "sculpt",
+        "segment": "s0",
+        "center": [
+          -0.656,
+          0.396
+        ],
+        "delta": [
+          0.002,
+          0.148
+        ],
+        "radius": 0.6,
+        "pins": [
+          "s0"
+        ],
+        "tolerance": 0.00056
+      }
+    },
+    {
+      "target": "lower",
+      "edit": {
+        "op": "sculpt",
+        "segment": "s0",
+        "center": [
+          -0.692,
+          0.124
+        ],
+        "delta": [
+          -0.074,
+          -0.15
+        ],
+        "radius": 0.488,
+        "pins": [
+          "s0"
+        ],
+        "tolerance": 0.00056
+      }
+    },
+    {
+      "target": "sleeve",
+      "edit": {
+        "op": "sculpt",
+        "segment": "s0",
+        "center": [
+          -0.766,
+          -0.752
+        ],
+        "delta": [
+          -0.128,
+          0.088
+        ],
+        "radius": 0.62,
+        "pins": [
+          "s0",
+          "s2"
+        ],
+        "tolerance": 0.00056
+      }
+    }
+  ]
+}

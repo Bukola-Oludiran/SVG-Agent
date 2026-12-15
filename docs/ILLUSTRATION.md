@@ -314,3 +314,57 @@ A sheet takes 1–12 unique `InkBrush` profiles and 1–12 uniquely named `InkSt
 These settings also work directly on `InkStroke`. The compiler samples by rest distance, includes pressure stops and refines turns and pressure changes. It joins successive impressions by convex hull and merges overlaps. Dry intervals interrupt the sweep. The outline stays in the original stroke's paint layer. Use `mode="follow"` to deform the finished marks without resampling them on each new surface.
 
 Keep within 2,048 impressions per stroke and 16,384 per drawing. The compiler checks the sampling plan before allocating swept polygons for each stroke. Increase spacing or simplify the gesture when it reaches the limit. Dense texture costs more to compile and can enlarge an SVG. A brush is a vector tip. Bitmap stamps and fluid simulation remain outside this release.
+
+## M74 · Shape editing
+
+Use [Kestrel](../examples/illustration/phase-6/kestrel.xml) and its [edit recipe](../examples/illustration/phase-6/kestrel.json) to check a cheek, two hair gaps and a sleeve. Run these commands from the repository root. Use a fresh output directory for each command.
+
+```sh
+P=examples/illustration/phase-6/kestrel
+node --import tsx cli.ts illustration edit "$P.xml" --preview --out out/m74/catalog
+node --import tsx cli.ts illustration edit "$P.xml" --recipe "$P.json" --width 1200 --out out/m74/review
+node --import tsx cli.ts illustration edit out/m74/review/source.xml --undo out/m74/review/undo.json --out out/m74/undo
+cmp "$P.xml" out/m74/undo/source.xml
+```
+
+1. Read `catalog/segments.json`. It lists named paths, segment IDs and the SHA-256 revision of the original XML.
+2. Open `review/index.html` offline. Hide the collar to inspect the jaw. Switch to **Silhouette** at **112 px** to inspect the two gaps. Show handles to see the changed segments in red.
+3. Check the fit error and ID mappings in `review/report.json`. Compare `before.svg` with `out.svg`.
+4. Keep `review/source.xml` if you accept the edit. The input stays unchanged.
+5. To reverse the edit, use the undo command above. A silent `cmp` confirms an exact match. Keep `undo.json` private if the original XML contains unpublished material.
+
+### Save a recipe
+
+Set `version` to 1. Copy `revision` from the catalog. Supply 1–256 ordered `changes`. Each change names one `target` path and one `edit`. For example, this change pushes the top lock of hair up while holding its root.
+
+```json
+{
+  "target": "upper",
+  "edit": {
+    "op": "sculpt", "segment": "s0", "center": [-0.656, 0.396],
+    "delta": [0.002, 0.148], "radius": 0.6, "falloff": "smooth",
+    "pins": ["s0"], "tolerance": 0.00056
+  }
+}
+```
+
+Use `segment` for a saved ID or `index` for a zero-based command position. Each change sees the result of the preceding change. The catalog counts `M` and `Z`, but `Z` has no editable anchor. Edited paths save one ID per command in the XML `segments` attribute. When a split divides `s1` into `n1` and `s1`, the original endpoint keeps `s1`. An empty mapping means a command was removed. A stale recipe or undo snapshot fails before the command creates the output directory. Inspect the new source and check the targets before updating a recipe.
+
+Optional `hide` lists IDs to hide in the review only. Optional `silhouette` selects rendered paths for solid fills. It defaults to the edited paths. This view isolates outlines and omits masks, clipping and paint effects. Set `--width` from 64 to 4096 pixels (default 1000) to measure fit at the intended display size.
+
+### Choose an operation
+
+Keep coordinates and distances in the path's local space, with positive Y up. Give `tolerance` in document units. The editor accounts for the largest stretch through parent transforms, including reflections.
+
+| Operation | Selection and settings |
+| --- | --- |
+| `trim` | Select a line, quadratic or cubic in an open subpath. Give a parameter `0 < t < 1`. Set `keep` to `before` or `after` to retain that side of the cut. |
+| `extend` | Select the first or last anchor of an open subpath. Set a positive `distance` along its outward tangent. |
+| `join` | Select the last anchor of the first of two consecutive open subpaths in one path. Set `maxGap`. Equal endpoints merge. A gap within the limit gets a straight bridge. |
+| `smooth` | Select an anchor with two adjacent edges, including a closed seam. Set `strength` from 0 to 1 (default 1). The editor converts adjacent edges to cubics as needed. |
+| `simplify` | Select an anchor in a subpath. Set a positive `tolerance`. Endpoints, `pins` and turns at or above `corner` (default 28 degrees) stay in place. |
+| `sculpt` | Set `center`, `delta`, a positive `radius` and a positive `tolerance`. Choose `smooth` (default) or `linear` falloff. Use up to 64 `pins` on the selected subpath. |
+
+`deviationPx` excludes deliberate movement. Sculpt measures the error at 15 interior samples per fitted cubic. This is a sampled estimate. Simplify reports a conservative bound from the control points. Check the art at the intended size. For compatible `morphTo` pairs, the editor keeps command layouts in sync. Give a shared end pose a separate copy before changing its topology. If the paths have incompatible layouts or an ambiguous seam, supply a replacement drawing.
+
+The original `move`, `handle` and `split` operations still work. To review an edit array, use `--preview --target ID --edits edits.json --revision HASH`. In TypeScript, `editContour(commands, edits)` and `editPath(doc, target, edits)` use numeric indices. Use `contourIndex(doc)` to list IDs and `editDrawing(doc, changes)` to get a new `doc` and `reports`. The CLI checks saved file revisions. Direct API callers supply the document to edit.

@@ -183,6 +183,7 @@ function parseTransform(at: Attrs): Transform | undefined {
 function baseAttrs(s: Shape): Record<string, string> {
   const a: Record<string, string> = {}
   if (s.id) a.id = s.id
+  if (s.kind === 'path' && s.segments) a.segments = s.segments.join(' ')
   if (s.clip) a.clip = s.clip
   if (s.mask) a.mask = s.mask
   if (s.material) a.material = s.material
@@ -523,7 +524,7 @@ function emitShape(w: Writer, s: Shape): void {
     const name = type === 'ink' ? 'InkStroke' : 'DetailBrush'
     w.open(name, { ...base, ...Object.fromEntries(Object.entries(params).filter(([k,v])=>v!=null && !(k==='brush' && 'profile' in params && params.profile))
       .map(([k,v])=>[k,Array.isArray(v)?v.join(' '):String(v)])) })
-    for (const cmd of s.commands) emitPathCmd(w, cmd)
+    for (const cmd of s.commands) emitPathCmd(w, cmd, !!s.segments)
     emitAnimations(w, s.animate)
     w.close(name)
     return
@@ -606,7 +607,7 @@ function emitShape(w: Writer, s: Shape): void {
       )
     case 'path':
       w.open(tag, {...base,...(s.morphTo?{morphTo:s.morphTo}:{}),...(s.phase!=null?{phase:String(s.phase)}:{})})
-      for (const cmd of s.commands) emitPathCmd(w, cmd)
+      for (const cmd of s.commands) emitPathCmd(w, cmd, !!s.segments)
       emitAnimations(w, s.animate)
       w.close(tag)
       return
@@ -722,15 +723,16 @@ function emitShape(w: Writer, s: Shape): void {
     }
   }
 }
-function emitPathCmd(w: Writer, c: PathCmd): void {
+function emitPathCmd(w: Writer, c: PathCmd, exact = false): void {
+  const point = exact ? (p: Vec2) => String(p.x) + ' ' + String(p.y) : v2
   switch (c.op) {
     case 'M':
     case 'L':
-      return w.leaf(c.op, { to: v2(c.to) })
+      return w.leaf(c.op, { to: point(c.to) })
     case 'C':
-      return w.leaf('C', { c1: v2(c.c1), c2: v2(c.c2), to: v2(c.to) })
+      return w.leaf('C', { c1: point(c.c1), c2: point(c.c2), to: point(c.to) })
     case 'Q':
-      return w.leaf('Q', { c: v2(c.c), to: v2(c.to) })
+      return w.leaf('Q', { c: point(c.c), to: point(c.to) })
     case 'Z':
       return w.leaf('Z', {})
   }
@@ -1152,7 +1154,7 @@ function parseShape(node: PoNode): Shape {
     const brush = detail ? { type:'detail', preset:at.preset, size:Number(at.size), ...params,
       ...(at.region ? {region:at.region} : {}) } : { type:'ink',width:Number(at.width), ...inkOptions(at),
       ...(at.profile!=null ? {profile:at.profile} : {}) }
-    return { kind:'path', ...base, commands, brush: brush as import('../illustration/brush').BrushRecipe,
+    return { kind:'path', ...base, commands, ...(at.segments ? { segments: at.segments.trim().split(/\s+/) } : {}), brush: brush as import('../illustration/brush').BrushRecipe,
       paint:{ ...base.paint,fill:parseColor(at.color ?? at.fill ?? '#171638') },animate:parseAnimations(node) }
   }
   const kind = TAG_SHAPE[tag]
@@ -1203,6 +1205,7 @@ function parseShape(node: PoNode): Shape {
     }
     case 'path':
       return { kind, ...base, commands: shapeChildren(node).map(parsePathCmd),
+        ...(at.segments ? { segments: at.segments.trim().split(/\s+/) } : {}),
         ...(at.morphTo!=null?{morphTo:at.morphTo}:{}),...(at.phase!=null?{phase:Number(at.phase)}:{}) }
     case 'rasterFragment': {
       const cropValues = at.crop?.trim().split(/[\s,]+/).map(Number)

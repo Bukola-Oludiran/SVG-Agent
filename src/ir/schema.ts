@@ -225,7 +225,7 @@ export const Shape: z.ZodType<unknown> = z.lazy(() =>
     z.object({ ...baseFields, kind: z.literal('line'), a: Vec2, b: Vec2 }),
     z.object({ ...baseFields, kind: z.literal('polyline'), points: z.array(Vec2) }),
     z.object({ ...baseFields, kind: z.literal('polygon'), points: z.array(Vec2) }),
-    z.object({ ...baseFields, kind: z.literal('path'), commands: z.array(PathCmd), brush: brushRecipe.optional(), morphTo:z.string().min(1).optional(), phase:z.number().finite().min(0).max(1).optional() }),
+    z.object({ ...baseFields, kind: z.literal('path'), commands: z.array(PathCmd), brush: brushRecipe.optional(), segments: z.array(z.string().regex(/^[a-zA-Z][\w-]{0,63}$/)).max(4096).optional(), morphTo:z.string().min(1).optional(), phase:z.number().finite().min(0).max(1).optional() }),
     RasterFragment,
     z.object({
       ...baseFields,

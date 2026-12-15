@@ -1,3 +1,4 @@
+import { contourCommand } from './contour-review'
 import { brushSheetCommand } from './brush-sheet'
 import {benchmarkCommand} from './illustration-benchmark'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
@@ -45,6 +46,8 @@ export function proof(svg: string, mode: Mode) {
 
 export function illustrationCommand(args: string[], flags: Record<string, string>) {
   const [action, file] = args
+  if (action === 'edit' && file && (flags.recipe || flags.preview || flags.undo))
+    return contourCommand(file, flags)
   if (action === 'brush-sheet') return brushSheetCommand(args,flags)
   if (action === 'benchmark') return benchmarkCommand(args,flags)
   if (action === 'animate' && file) {
@@ -80,7 +83,10 @@ export function illustrationCommand(args: string[], flags: Record<string, string
     if (action === 'edit') {
       if (!flags.target || !flags.edits)
         throw Error('Use illustration edit scene.xml --target id --edits changes.json --out directory')
-      source = editPath(source, flags.target, JSON.parse(readFileSync(flags.edits, 'utf8')))
+      const edits = JSON.parse(readFileSync(flags.edits, 'utf8'))
+      if (!Array.isArray(edits) || edits.some(e => !['move', 'handle', 'split'].includes(e?.op)))
+        throw Error('Use --recipe for saved contour changes, or --preview --revision with an array')
+      source = editPath(source, flags.target, edits)
     }
     const { doc, controls } = buildDesign(source)
     const { svg, warnings } = compileToSvg(doc)

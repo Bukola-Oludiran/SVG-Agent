@@ -224,6 +224,8 @@ export interface PolygonShape extends Base {
   points: Vec2[]
 }
 export interface PathShape extends Base {
+  /** Stable local IDs, one per authored command, including M and Z. */
+  segments?: string[]
   morphTo?: string
   phase?: number
   brush?: import('../illustration/brush').BrushRecipe

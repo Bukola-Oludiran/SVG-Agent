@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contour review · SVG-Agent</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#112240;--blue:#1d56ab;--grey:#56647c;--cream:#faf8f1;--line:#ced5d9}
+body{margin:0;background:var(--cream);color:var(--navy);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+header,.bar,.buttons,section,footer,.head,aside{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.bar,.head,footer{justify-content:space-between}
+header{background:var(--navy);color:white;padding:14px 5vw;font-size:17px;font-weight:640}
+header span{font:12px Menlo,monospace;color:#ffce70;letter-spacing:1.4px;margin-left:10px}
+main{width:min(90%,1260px);margin:24px auto 44px}
+h1{font:normal 42px/1.1 Georgia,serif;letter-spacing:-1.8px;margin:6px 0 10px}
+button,a{padding:8px 13px;border:1px solid var(--line);background:white;color:var(--navy);border-radius:7px;cursor:pointer;text-decoration:none;font:550 14px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+button:hover,a:hover{border-color:var(--blue)}
+button[aria-pressed=true]{background:var(--navy);color:white;border-color:var(--navy)}
+header a{background:#ffce70;border-color:#ffce70}
+.head{align-items:end;margin-bottom:18px}
+p{margin:5px 0;color:var(--grey)}
+.bar{border-top:1px solid var(--line);padding-top:15px;margin-bottom:17px}.buttons{gap:5px}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+figure{margin:0;min-width:0}
+.frame{position:relative;aspect-ratio:1;overflow:hidden;border-radius:10px;background:#fffcf2}
+img{width:100%;height:100%;display:block}
+.overlay{position:absolute;inset:0;pointer-events:none}
+figcaption{font-size:13px;font-weight:650;display:flex;align-items:center;justify-content:space-between;margin:0 0 7px}
+figcaption small{font:12px Menlo,monospace;letter-spacing:1px;color:var(--grey)}
+aside{gap:19px;padding:17px 0;color:var(--grey);font-size:14px}
+aside span:before{content:'';display:inline-block;width:10px;height:10px;background:#ff5344;margin-right:7px;border-radius:50%}
+aside span+span:before{background:#158de2}
+footer{border-top:1px solid var(--line);margin-top:17px;padding-top:14px}
+strong{color:var(--blue)}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.3;margin:15px 0}
+td,th{padding:12px;text-align:left;border-bottom:1px solid var(--line);overflow-wrap:anywhere}th{background:#edf0f0}
+summary{cursor:pointer;font-weight:600}
+[hidden]{display:none!important}
+.small{display:flex;justify-content:center;align-items:center;gap:38px;min-height:260px}
+.small figure{width:112px}
+.small small{display:none}
+@media(max-width:730px){header{padding:11px 4%;font-size:14px}header span{display:none}main{width:93%;margin-top:17px}button,a{font-size:13px;padding:8px}h1{font-size:35px}section{grid-template-columns:100%;gap:12px}.small{gap:14px}td,th{padding:8px 4px;font-size:12px}.buttons{gap:4px}}
+</style>
+<header><div>SVG-Agent <span>ILLUSTRATION　 /　 M74</span></div><a download="source.xml" id="download">Download revised XML ↓</a></header>
+<main>
+<div class="head"><div><h1>Contour review</h1><p id="summary"></p></div>
+<div class="buttons"><button id="size">112 px</button><button id="handles">Show handles</button></div></div>
+<div class="bar">
+<div class="buttons">
+<button id="art">Artwork</button><button id="hidden">Hide layers</button><button id="silhouette">Silhouette</button>
+</div>
+<div class="buttons"><a id="original" download="before.svg">Original SVG ↓</a><a id="candidate" download="out.svg">Revised SVG ↓</a></div>
+</div>
+<section></section>
+<aside hidden><span>Changed segment</span><span>Unchanged segment</span></aside>
+<footer><details open style="width:100%"><summary>Fit and segment changes</summary>
+<table><thead><tr><th>Path</th><th>Operation</th><th>Segment</th><th>Commands</th><th>Fit error</th></tr></thead><tbody></tbody></table>
+<p id="note"></p></details></footer>
+</main>
+<script>
+const data=/*CONTOUR_DATA*/;
+const find=id=>document.getElementById(id),section=document.querySelector('section')
+let mode='art',show=false,small=false
+function add(parent,name,text){
+ const e=document.createElement(name)
+ if(text!==undefined)e.textContent=text
+ parent.appendChild(e)
+ return e
+}
+const uri=s=>'data:image/svg+xml;base64,'+s
+find('download').href='data:application/xml;base64,'+data.source
+find('original').href=uri(data.views[0].art)
+find('candidate').href=uri(data.views[1].art)
+const edits=data.edits
+const fitting=edits.filter(e=>['sculpt','simplify'].includes(e.op))
+const error=Math.max(0,...fitting.map(e=>e.deviationPx))
+find('summary').textContent=edits.length?new Set(edits.map(e=>e.target)).size+' paths  ·  '+edits.length+' edits  ·  '+data.width+' px review'+(fitting.length?'  ·  '+error.toFixed(3)+' px max fit error':''):'Original source restored'
+find('hidden').hidden=!data.hide.length
+find('hidden').textContent='Hide '+data.hide.join(', ')
+find('silhouette').hidden=!data.targets.length
+find('handles').hidden=!edits.length
+document.querySelector('footer').hidden=!edits.length
+for(const e of edits){
+ const tr=add(document.querySelector('tbody'),'tr')
+ for(const value of [e.target,e.op,e.segment,Object.keys(e.mapping).length+' → '+e.segments.length,fitting.includes(e)?e.deviationPx.toFixed(3)+' px':'—'])add(tr,'td',value)
+}
+find('note').textContent='Fit error measures how closely the cubic follows the intended deformation at sampled points. Simplify reports a conservative error bound. Both use a '+data.width+' px drawing. Intentional anchor movement is excluded.'
+const pressed=(id,value)=>find(id).setAttribute('aria-pressed',String(value))
+function draw(){
+ section.replaceChildren()
+ section.classList.toggle('small',small)
+ for(const name of ['art','hidden','silhouette'])pressed(name,mode===name)
+ pressed('size',small);pressed('handles',show)
+ find('handles').textContent=show?'Hide handles':'Show handles'
+ find('size').textContent=small?'Full size':'112 px'
+ document.querySelector('aside').hidden=!show
+ data.views.forEach((view,i)=>{
+ const f=add(section,'figure'),label=i?'Revised':'Original'
+ const cap=add(f,'figcaption',label)
+ add(cap,'small',i?'02':'01')
+ const frame=add(f,'div');frame.className='frame'
+ const image=add(frame,'img');image.alt=label+' '+mode;image.src=uri(view[mode])
+ if(show){
+ image.style.opacity=.58
+ const overlay=add(frame,'img');overlay.src=uri(view.guides);overlay.className='overlay';overlay.alt='Bézier handles and changed segments'
+ }
+ })
+}
+for(const name of ['art','hidden','silhouette'])find(name).onclick=()=>{mode=name;draw()}
+find('handles').onclick=()=>{show=!show;draw()}
+find('size').onclick=()=>{small=!small;draw()}
+draw()
+</script>
+</html>
