@@ -1,0 +1,10 @@
+{
+  "actor": "mira",
+  "socket": "carry",
+  "prop": "crate",
+  "handle": "left",
+  "point": [
+    -48,
+    8
+  ]
+}

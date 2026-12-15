@@ -13,6 +13,7 @@
     "resolveJsonModule": true,
     "verbatimModuleSyntax": true,
     "types": ["node"],
+    "allowImportingTsExtensions": true,
     "noEmit": true
   },
   "include": ["src", "test", "cli.ts", "web"]

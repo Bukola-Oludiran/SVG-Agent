@@ -1,11 +1,13 @@
 ---
 name: svg-agent-direct
-description: Direct and assemble short films from SVG-Agent and Motion Studio projects, including storyboards, shot timing, cameras, continuity review, deterministic captures, offline playback, silent MP4 export, and HyperFrames clips for adding audio, captions, type and transitions. Use for multi-shot storytelling; use svg-agent-animate for motion within one shot and svg-agent-rig for mesh or bone authoring.
+description: Direct editable SVG-Agent films. Manage shots, cast continuity, scoped revisions, projected cameras, sound, captions, offline playback, MP4 delivery and HyperFrames clips.
 ---
 
 # Direct an editable short film
 
-For a release rehearsal, follow `docs/TRIAL.md`. Inspect both sides of the cut, the sampled grip and the two exported shot projects. Check the video row in `results.json` before reporting delivery. A skipped encoder or backend does not count as a pass.
+For character production, use the [rehearsal guide](references/rehearsal.md). Check the installed release with `--version` on the wrapper before handing work to another skill. See `docs/REHEARSAL.md` in the selected checkout for recovery and tested command examples.
+
+For the legacy pickup trial, follow `docs/TRIAL.md`. Inspect both sides of the cut, the sampled grip and the two exported shot projects. Check the video row in `results.json` before reporting delivery. A skipped encoder or backend does not count as a pass.
 
 Deliver a story expressed in film and shot data, with a portable project, viewable film, and inspected evidence. Human creative feedback and automated validation answer different questions. Do not describe structural success as narrative approval or this local workflow as an optimized filmmaking model.
 
@@ -37,7 +39,9 @@ bash <skill-dir>/scripts/film.sh render film.project.json /tmp/film-render-01
 bash <skill-dir>/scripts/film.sh hyperframes film.project.json /tmp/film-hf-01 --start 2
 ```
 
-**Audio, captions, type and transitions: HyperFrames.** This workflow's films are silent and have hard cuts only. For a voiceover, music, captions, kinetic type, title or end cards, or designed transitions, place the film inside a [HyperFrames](https://github.com/heygen-com/hyperframes) composition (HeyGen's HTML-to-video framework). The `hyperframes` mode writes `svg-agent-film.js` (the adapter bundle) and `snippet.html`: a full-frame clip with the film inlined, starting at `--start` seconds of composition time. Paste the snippet inside the root `[data-composition-id]` element and copy the bundle next to `index.html`. HyperFrames owns the clock: on every `hf-seek` event the adapter renders exactly that film frame and makes HyperFrames wait for it, so its captions and overlays can be timed to the film's beats (composition time = start + film time). The clip keeps `position:absolute;inset:0`; the film needs a sized container when its script runs. To hold the last frame under an end card, extend the clip's `data-duration`. Then follow HyperFrames' own `lint`, `snapshot` and `render` steps. `hyperframes init` installs HyperFrames skills globally unless `HYPERFRAMES_SKIP_SKILLS=1` is set, so ask the user first.
+**Sound and captions.** Film projects can include audio. Use the native player to audition the mix. Use `package` to keep the player and WAV offline. Use `render` for an MP4 with AAC when the film includes audio. Review captions separately. See [Film format](references/film-format.md).
+
+**Optional HyperFrames composition.** Use [HyperFrames](https://github.com/heygen-com/hyperframes) for extra captions, type or transitions. The `hyperframes` command writes the adapter `svg-agent-film.js` and a full-frame `snippet.html`. Place the snippet inside the root `[data-composition-id]` element. Copy the adapter next to `index.html`. Size the clip container before loading the adapter. Each `hf-seek` event drives the film clock. Align `mix.wav` and overlays with the clip's `--start` time in seconds. To hold the last frame under an end card, extend `data-duration`. Run HyperFrames lint, snapshot and render checks. Set `HYPERFRAMES_SKIP_SKILLS=1` to avoid global skill installation during initialization.
 
 The helper requires installed SVG-Agent dependencies and Chromium. Rendering MP4 also requires FFmpeg and ffprobe on PATH. It does not install dependencies or call model APIs. Output directories must be new. Capture/export drives exact frame seeks; never use screenshot delays to set animation time.
 

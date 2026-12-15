@@ -1,4 +1,4 @@
 interface:
   display_name: "SVG-Agent Rig"
-  short_description: "Create mesh rigs and verify bone attachments"
-  default_prompt: "Use $svg-agent-rig to rig this artwork and inspect a bending motion probe."
+  short_description: "Bind joints and verify grip and mesh attachments"
+  default_prompt: "Use $svg-agent-rig to check the rig, repair attachments and verify both sides of the turn."

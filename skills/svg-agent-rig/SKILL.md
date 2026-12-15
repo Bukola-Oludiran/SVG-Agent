@@ -1,9 +1,11 @@
 ---
 name: svg-agent-rig
-description: Create or repair Motion Studio mesh rigs from SVG/MoonXML parts or imported Scopper bundles, including rest-pose bones, parent chains, automatic skin weights, and weight edits. Use when flexible bending or attachment repair is needed; use svg-agent-animate for timing and motion on an existing rig.
+description: Rig SVG, MoonXML or Scopper artwork for Motion Studio. Bind per-view joints, named sockets, handed grips, mesh weights and rest bones. Repair attachment and deformation errors.
 ---
 
 # Build an editable mesh rig
+
+For character production, use the [rehearsal guide](references/rehearsal.md). Check the installed release with `--version` on the wrapper before handing work to another skill. See `docs/REHEARSAL.md` in the selected checkout for recovery and tested command examples.
 
 The `docs/TRIAL.md` pickup example uses rigid SVG groups. Keep the shoulder and elbow pivots, hand marker, prop handle and named parent groups when updating its art. For a mesh, run separate skinning and texture checks. The SVG paint trial does not verify mesh rebinding.
 

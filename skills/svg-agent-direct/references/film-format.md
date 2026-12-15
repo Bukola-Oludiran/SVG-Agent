@@ -14,7 +14,7 @@ Film playback fixes the composition dimensions before camera and responsive scal
 
 `createFilm(container, film, options)` from `svg-agent/film/player` starts paused and returns play/pause/seek/revert/destroy, time and diagnostics. Await seek before capture. Reduced motion disables play but permits explicit seeking. Revert returns to the first film frame. The container needs nonzero width and height. Keep the offline package's `player.js` alongside `film.html`.
 
-CLI `capture` defaults to first/middle/last frames of each shot, or accepts `--frames 0,23,24` for exact probes. `render` writes every PNG and an H.264/yuv420p silent MP4. The manifest records hashes and rendering/encoder versions; compare PNGs only within the same rendering environment. Video encoding is lossy. The default evidence is local smoke evidence, and `visualReview: pending` requires an actual visual review recorded separately.
+CLI `capture` defaults to first/middle/last frames of each shot, or accepts `--frames 0,23,24` for exact probes. `render` writes every PNG and an H.264/yuv420p MP4. With a Film audio plan, the renderer includes stereo AAC and writes a separate WAV. Without audio the video is silent. Check the sample count, peak and clipping report. The rehearsal SRT remains a sidecar. The manifest records hashes and rendering/encoder versions; compare PNGs only within the same rendering environment. Video encoding is lossy. The default evidence is local smoke evidence, and `visualReview: pending` requires an actual visual review recorded separately.
 
 ### Shot timing extension
 

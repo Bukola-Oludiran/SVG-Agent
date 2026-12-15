@@ -1,9 +1,11 @@
 ---
 name: svg-agent-animate
-description: Author and repair deterministic motion.json animations for SVG-Agent drawings, ordinary SVGs, and existing Motion Studio projects; inspect sampled poses, joint drift, and visual motion before delivering. Use for breathing, blinking, swinging, sequenced actions, and bone-angle animation on an existing rig. For creating meshes or editing rest bones and weights, use svg-agent-rig.
+description: Animate SVG-Agent drawings and Motion Studio projects. Combine dialogue, expressions, eyelids, view changes, holds, contacts, secondary motion and deterministic motion.json evidence. Use svg-agent-rig for rest bones and weights.
 ---
 
 # Animate an existing drawing
+
+For character production, use the [rehearsal guide](references/rehearsal.md). Check the installed release with `--version` on the wrapper before handing work to another skill. See `docs/REHEARSAL.md` in the selected checkout for recovery and tested command examples.
 
 For the production trial, run `npm run trial -- local-trial` from the checkout. Check `results.json` for forward and reverse hand contact, seek drift and six-frame hold results. Inspect the cut and full-speed action before approval. See `docs/TRIAL.md`.
 

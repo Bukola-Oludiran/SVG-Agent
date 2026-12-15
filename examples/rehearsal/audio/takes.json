@@ -1,0 +1,1650 @@
+[
+  {
+    "id": "line0",
+    "speaker": "Mira",
+    "words": "Next stop, the moon. Priority delivery.",
+    "source": "Kokoro v1.0 int8 · af_heart 1.0",
+    "tokens": [
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": "n",
+        "start": 0.09079,
+        "end": 0.14079
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": "ˈ",
+        "start": 0.14079,
+        "end": 0.19079
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": "ɛ",
+        "start": 0.19079,
+        "end": 0.24079
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": "k",
+        "start": 0.24079,
+        "end": 0.29079
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": "s",
+        "start": 0.29079,
+        "end": 0.31579
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": "t",
+        "start": 0.31579,
+        "end": 0.34079
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": " ",
+        "start": 0.34079,
+        "end": 0.36579
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": "s",
+        "start": 0.36579,
+        "end": 0.41579
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": "t",
+        "start": 0.41579,
+        "end": 0.46579
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": "ˈ",
+        "start": 0.46579,
+        "end": 0.54079
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": "ɑ",
+        "start": 0.54079,
+        "end": 0.59079
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": "ː",
+        "start": 0.59079,
+        "end": 0.64079
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": "p",
+        "start": 0.64079,
+        "end": 0.66579
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": ",",
+        "start": 0.66579,
+        "end": 0.69079
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": " ",
+        "start": 0.69079,
+        "end": 0.71579
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": "ð",
+        "start": 0.71579,
+        "end": 0.74079
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": "ə",
+        "start": 0.74079,
+        "end": 0.76579
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": " ",
+        "start": 0.76579,
+        "end": 0.81579
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": "m",
+        "start": 0.81579,
+        "end": 0.86579
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": "ˈ",
+        "start": 0.86579,
+        "end": 0.94079
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": "u",
+        "start": 0.94079,
+        "end": 1.01579
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": "ː",
+        "start": 1.01579,
+        "end": 1.09079
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": "n",
+        "start": 1.09079,
+        "end": 1.29079
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": ".",
+        "start": 1.29079,
+        "end": 1.39079
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": " ",
+        "start": 1.39079,
+        "end": 1.46579
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": "p",
+        "start": 1.46579,
+        "end": 1.51579
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": "ɹ",
+        "start": 1.51579,
+        "end": 1.56579
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": "a",
+        "start": 1.56579,
+        "end": 1.64079
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": "ɪ",
+        "start": 1.64079,
+        "end": 1.69079
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": "ˈ",
+        "start": 1.69079,
+        "end": 1.74079
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": "ɔ",
+        "start": 1.74079,
+        "end": 1.76579
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": "ː",
+        "start": 1.76579,
+        "end": 1.79079
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": "ɹ",
+        "start": 1.79079,
+        "end": 1.84079
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": "ᵻ",
+        "start": 1.84079,
+        "end": 1.86579
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": "ɾ",
+        "start": 1.86579,
+        "end": 1.91579
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": "i",
+        "start": 1.91579,
+        "end": 1.96579
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": " ",
+        "start": 1.96579,
+        "end": 2.01579
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": "d",
+        "start": 2.01579,
+        "end": 2.04079
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": "ᵻ",
+        "start": 2.04079,
+        "end": 2.09079
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": "l",
+        "start": 2.09079,
+        "end": 2.11579
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": "ˈ",
+        "start": 2.11579,
+        "end": 2.14079
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": "ɪ",
+        "start": 2.14079,
+        "end": 2.19079
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": "v",
+        "start": 2.19079,
+        "end": 2.24079
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": "ɚ",
+        "start": 2.24079,
+        "end": 2.29079
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": "ɹ",
+        "start": 2.29079,
+        "end": 2.36579
+      },
+      {
+        "text": "Next stop, the moon. Priority delivery.",
+        "phonemes": "i",
+        "start": 2.36579,
+        "end": 2.5085
+      }
+    ]
+  },
+  {
+    "id": "line1",
+    "speaker": "Pip",
+    "words": "Could we take the long way?",
+    "source": "Kokoro v1.0 int8 · am_puck 0.96",
+    "tokens": [
+      {
+        "text": "Could we take the long way?",
+        "phonemes": "k",
+        "start": 0.05421,
+        "end": 0.10421
+      },
+      {
+        "text": "Could we take the long way?",
+        "phonemes": "ʊ",
+        "start": 0.10421,
+        "end": 0.12921
+      },
+      {
+        "text": "Could we take the long way?",
+        "phonemes": "d",
+        "start": 0.12921,
+        "end": 0.15421
+      },
+      {
+        "text": "Could we take the long way?",
+        "phonemes": " ",
+        "start": 0.15421,
+        "end": 0.17921
+      },
+      {
+        "text": "Could we take the long way?",
+        "phonemes": "w",
+        "start": 0.17921,
+        "end": 0.20421
+      },
+      {
+        "text": "Could we take the long way?",
+        "phonemes": "i",
+        "start": 0.20421,
+        "end": 0.22921
+      },
+      {
+        "text": "Could we take the long way?",
+        "phonemes": "ː",
+        "start": 0.22921,
+        "end": 0.25421
+      },
+      {
+        "text": "Could we take the long way?",
+        "phonemes": " ",
+        "start": 0.25421,
+        "end": 0.30421
+      },
+      {
+        "text": "Could we take the long way?",
+        "phonemes": "t",
+        "start": 0.30421,
+        "end": 0.35421
+      },
+      {
+        "text": "Could we take the long way?",
+        "phonemes": "ˈ",
+        "start": 0.35421,
+        "end": 0.40421
+      },
+      {
+        "text": "Could we take the long way?",
+        "phonemes": "e",
+        "start": 0.40421,
+        "end": 0.42921
+      },
+      {
+        "text": "Could we take the long way?",
+        "phonemes": "ɪ",
+        "start": 0.42921,
+        "end": 0.45421
+      },
+      {
+        "text": "Could we take the long way?",
+        "phonemes": "k",
+        "start": 0.45421,
+        "end": 0.47921
+      },
+      {
+        "text": "Could we take the long way?",
+        "phonemes": " ",
+        "start": 0.47921,
+        "end": 0.50421
+      },
+      {
+        "text": "Could we take the long way?",
+        "phonemes": "ð",
+        "start": 0.50421,
+        "end": 0.52921
+      },
+      {
+        "text": "Could we take the long way?",
+        "phonemes": "ə",
+        "start": 0.52921,
+        "end": 0.55421
+      },
+      {
+        "text": "Could we take the long way?",
+        "phonemes": " ",
+        "start": 0.55421,
+        "end": 0.60421
+      },
+      {
+        "text": "Could we take the long way?",
+        "phonemes": "l",
+        "start": 0.60421,
+        "end": 0.65421
+      },
+      {
+        "text": "Could we take the long way?",
+        "phonemes": "ˈ",
+        "start": 0.65421,
+        "end": 0.72921
+      },
+      {
+        "text": "Could we take the long way?",
+        "phonemes": "ɔ",
+        "start": 0.72921,
+        "end": 0.77921
+      },
+      {
+        "text": "Could we take the long way?",
+        "phonemes": "ŋ",
+        "start": 0.77921,
+        "end": 0.82921
+      },
+      {
+        "text": "Could we take the long way?",
+        "phonemes": " ",
+        "start": 0.82921,
+        "end": 0.87921
+      },
+      {
+        "text": "Could we take the long way?",
+        "phonemes": "w",
+        "start": 0.87921,
+        "end": 0.92921
+      },
+      {
+        "text": "Could we take the long way?",
+        "phonemes": "ˈ",
+        "start": 0.92921,
+        "end": 1.00421
+      },
+      {
+        "text": "Could we take the long way?",
+        "phonemes": "e",
+        "start": 1.00421,
+        "end": 1.07921
+      },
+      {
+        "text": "Could we take the long way?",
+        "phonemes": "ɪ",
+        "start": 1.07921,
+        "end": 1.23375
+      }
+    ]
+  },
+  {
+    "id": "line2",
+    "speaker": "Mira",
+    "words": "That's a six month detour.",
+    "source": "Kokoro v1.0 int8 · af_heart 1.0",
+    "tokens": [
+      {
+        "text": "That's a six month detour.",
+        "phonemes": "ð",
+        "start": 0.08242,
+        "end": 0.15742
+      },
+      {
+        "text": "That's a six month detour.",
+        "phonemes": "æ",
+        "start": 0.15742,
+        "end": 0.20742
+      },
+      {
+        "text": "That's a six month detour.",
+        "phonemes": "t",
+        "start": 0.20742,
+        "end": 0.25742
+      },
+      {
+        "text": "That's a six month detour.",
+        "phonemes": "s",
+        "start": 0.25742,
+        "end": 0.30742
+      },
+      {
+        "text": "That's a six month detour.",
+        "phonemes": " ",
+        "start": 0.30742,
+        "end": 0.33242
+      },
+      {
+        "text": "That's a six month detour.",
+        "phonemes": "ɐ",
+        "start": 0.33242,
+        "end": 0.38242
+      },
+      {
+        "text": "That's a six month detour.",
+        "phonemes": " ",
+        "start": 0.38242,
+        "end": 0.45742
+      },
+      {
+        "text": "That's a six month detour.",
+        "phonemes": "s",
+        "start": 0.45742,
+        "end": 0.50742
+      },
+      {
+        "text": "That's a six month detour.",
+        "phonemes": "ˈ",
+        "start": 0.50742,
+        "end": 0.53242
+      },
+      {
+        "text": "That's a six month detour.",
+        "phonemes": "ɪ",
+        "start": 0.53242,
+        "end": 0.58242
+      },
+      {
+        "text": "That's a six month detour.",
+        "phonemes": "k",
+        "start": 0.58242,
+        "end": 0.63242
+      },
+      {
+        "text": "That's a six month detour.",
+        "phonemes": "s",
+        "start": 0.63242,
+        "end": 0.68242
+      },
+      {
+        "text": "That's a six month detour.",
+        "phonemes": " ",
+        "start": 0.68242,
+        "end": 0.73242
+      },
+      {
+        "text": "That's a six month detour.",
+        "phonemes": "m",
+        "start": 0.73242,
+        "end": 0.75742
+      },
+      {
+        "text": "That's a six month detour.",
+        "phonemes": "ˈ",
+        "start": 0.75742,
+        "end": 0.78242
+      },
+      {
+        "text": "That's a six month detour.",
+        "phonemes": "ʌ",
+        "start": 0.78242,
+        "end": 0.80742
+      },
+      {
+        "text": "That's a six month detour.",
+        "phonemes": "n",
+        "start": 0.80742,
+        "end": 0.85742
+      },
+      {
+        "text": "That's a six month detour.",
+        "phonemes": "θ",
+        "start": 0.85742,
+        "end": 0.90742
+      },
+      {
+        "text": "That's a six month detour.",
+        "phonemes": " ",
+        "start": 0.90742,
+        "end": 0.95742
+      },
+      {
+        "text": "That's a six month detour.",
+        "phonemes": "d",
+        "start": 0.95742,
+        "end": 0.98242
+      },
+      {
+        "text": "That's a six month detour.",
+        "phonemes": "ˈ",
+        "start": 0.98242,
+        "end": 1.03242
+      },
+      {
+        "text": "That's a six month detour.",
+        "phonemes": "i",
+        "start": 1.03242,
+        "end": 1.05742
+      },
+      {
+        "text": "That's a six month detour.",
+        "phonemes": "ː",
+        "start": 1.05742,
+        "end": 1.10742
+      },
+      {
+        "text": "That's a six month detour.",
+        "phonemes": "t",
+        "start": 1.10742,
+        "end": 1.18242
+      },
+      {
+        "text": "That's a six month detour.",
+        "phonemes": "ʊ",
+        "start": 1.18242,
+        "end": 1.25742
+      },
+      {
+        "text": "That's a six month detour.",
+        "phonemes": "ɹ",
+        "start": 1.25742,
+        "end": 1.38088
+      }
+    ]
+  },
+  {
+    "id": "line3",
+    "speaker": "Pip",
+    "words": "Good.",
+    "source": "Kokoro v1.0 int8 · am_puck 0.96",
+    "tokens": [
+      {
+        "text": "Good.",
+        "phonemes": "ɡ",
+        "start": 0.06204,
+        "end": 0.11204
+      },
+      {
+        "text": "Good.",
+        "phonemes": "ˈ",
+        "start": 0.11204,
+        "end": 0.21204
+      },
+      {
+        "text": "Good.",
+        "phonemes": "ʊ",
+        "start": 0.21204,
+        "end": 0.31204
+      },
+      {
+        "text": "Good.",
+        "phonemes": "d",
+        "start": 0.31204,
+        "end": 0.54663
+      }
+    ]
+  },
+  {
+    "id": "line4",
+    "speaker": "Mira",
+    "words": "Pip, what's at the other end?",
+    "source": "Kokoro v1.0 int8 · af_heart 1.0",
+    "tokens": [
+      {
+        "text": "Pip, what's at the other end?",
+        "phonemes": "p",
+        "start": 0.07787,
+        "end": 0.12787
+      },
+      {
+        "text": "Pip, what's at the other end?",
+        "phonemes": "ˈ",
+        "start": 0.12787,
+        "end": 0.20287
+      },
+      {
+        "text": "Pip, what's at the other end?",
+        "phonemes": "ɪ",
+        "start": 0.20287,
+        "end": 0.30288
+      },
+      {
+        "text": "Pip, what's at the other end?",
+        "phonemes": "p",
+        "start": 0.30288,
+        "end": 0.40287
+      },
+      {
+        "text": "Pip, what's at the other end?",
+        "phonemes": ",",
+        "start": 0.40287,
+        "end": 0.45288
+      },
+      {
+        "text": "Pip, what's at the other end?",
+        "phonemes": " ",
+        "start": 0.45288,
+        "end": 0.50287
+      },
+      {
+        "text": "Pip, what's at the other end?",
+        "phonemes": "w",
+        "start": 0.50287,
+        "end": 0.52787
+      },
+      {
+        "text": "Pip, what's at the other end?",
+        "phonemes": "ˌ",
+        "start": 0.52787,
+        "end": 0.57788
+      },
+      {
+        "text": "Pip, what's at the other end?",
+        "phonemes": "ʌ",
+        "start": 0.57788,
+        "end": 0.60288
+      },
+      {
+        "text": "Pip, what's at the other end?",
+        "phonemes": "t",
+        "start": 0.60288,
+        "end": 0.65287
+      },
+      {
+        "text": "Pip, what's at the other end?",
+        "phonemes": "s",
+        "start": 0.65287,
+        "end": 0.67788
+      },
+      {
+        "text": "Pip, what's at the other end?",
+        "phonemes": " ",
+        "start": 0.67788,
+        "end": 0.70288
+      },
+      {
+        "text": "Pip, what's at the other end?",
+        "phonemes": "æ",
+        "start": 0.70288,
+        "end": 0.72788
+      },
+      {
+        "text": "Pip, what's at the other end?",
+        "phonemes": "t",
+        "start": 0.72788,
+        "end": 0.75287
+      },
+      {
+        "text": "Pip, what's at the other end?",
+        "phonemes": " ",
+        "start": 0.75287,
+        "end": 0.77787
+      },
+      {
+        "text": "Pip, what's at the other end?",
+        "phonemes": "ð",
+        "start": 0.77787,
+        "end": 0.80288
+      },
+      {
+        "text": "Pip, what's at the other end?",
+        "phonemes": "ɪ",
+        "start": 0.80288,
+        "end": 0.82788
+      },
+      {
+        "text": "Pip, what's at the other end?",
+        "phonemes": " ",
+        "start": 0.82788,
+        "end": 0.85288
+      },
+      {
+        "text": "Pip, what's at the other end?",
+        "phonemes": "ˈ",
+        "start": 0.85288,
+        "end": 0.87787
+      },
+      {
+        "text": "Pip, what's at the other end?",
+        "phonemes": "ʌ",
+        "start": 0.87787,
+        "end": 0.90287
+      },
+      {
+        "text": "Pip, what's at the other end?",
+        "phonemes": "ð",
+        "start": 0.90287,
+        "end": 0.95288
+      },
+      {
+        "text": "Pip, what's at the other end?",
+        "phonemes": "ɚ",
+        "start": 0.95288,
+        "end": 1.00287
+      },
+      {
+        "text": "Pip, what's at the other end?",
+        "phonemes": "ɹ",
+        "start": 1.00287,
+        "end": 1.02788
+      },
+      {
+        "text": "Pip, what's at the other end?",
+        "phonemes": " ",
+        "start": 1.02788,
+        "end": 1.07787
+      },
+      {
+        "text": "Pip, what's at the other end?",
+        "phonemes": "ˈ",
+        "start": 1.07787,
+        "end": 1.15288
+      },
+      {
+        "text": "Pip, what's at the other end?",
+        "phonemes": "ɛ",
+        "start": 1.15288,
+        "end": 1.22788
+      },
+      {
+        "text": "Pip, what's at the other end?",
+        "phonemes": "n",
+        "start": 1.22788,
+        "end": 1.30288
+      },
+      {
+        "text": "Pip, what's at the other end?",
+        "phonemes": "d",
+        "start": 1.30288,
+        "end": 1.41037
+      }
+    ]
+  },
+  {
+    "id": "line5",
+    "speaker": "Pip",
+    "words": "A little girl. She ordered a dragon.",
+    "source": "Kokoro v1.0 int8 · am_puck 0.96",
+    "tokens": [
+      {
+        "text": "A little girl. She ordered a dragon.",
+        "phonemes": "ɐ",
+        "start": 0.05788,
+        "end": 0.08288
+      },
+      {
+        "text": "A little girl. She ordered a dragon.",
+        "phonemes": " ",
+        "start": 0.08288,
+        "end": 0.10787
+      },
+      {
+        "text": "A little girl. She ordered a dragon.",
+        "phonemes": "l",
+        "start": 0.10787,
+        "end": 0.13287
+      },
+      {
+        "text": "A little girl. She ordered a dragon.",
+        "phonemes": "ˈ",
+        "start": 0.13287,
+        "end": 0.15787
+      },
+      {
+        "text": "A little girl. She ordered a dragon.",
+        "phonemes": "ɪ",
+        "start": 0.15787,
+        "end": 0.18288
+      },
+      {
+        "text": "A little girl. She ordered a dragon.",
+        "phonemes": "ɾ",
+        "start": 0.18288,
+        "end": 0.20788
+      },
+      {
+        "text": "A little girl. She ordered a dragon.",
+        "phonemes": "ə",
+        "start": 0.20788,
+        "end": 0.23287
+      },
+      {
+        "text": "A little girl. She ordered a dragon.",
+        "phonemes": "l",
+        "start": 0.23287,
+        "end": 0.25788
+      },
+      {
+        "text": "A little girl. She ordered a dragon.",
+        "phonemes": " ",
+        "start": 0.25788,
+        "end": 0.30788
+      },
+      {
+        "text": "A little girl. She ordered a dragon.",
+        "phonemes": "ɡ",
+        "start": 0.30788,
+        "end": 0.35787
+      },
+      {
+        "text": "A little girl. She ordered a dragon.",
+        "phonemes": "ˈ",
+        "start": 0.35787,
+        "end": 0.40787
+      },
+      {
+        "text": "A little girl. She ordered a dragon.",
+        "phonemes": "ɜ",
+        "start": 0.40787,
+        "end": 0.45787
+      },
+      {
+        "text": "A little girl. She ordered a dragon.",
+        "phonemes": "ː",
+        "start": 0.45787,
+        "end": 0.53287
+      },
+      {
+        "text": "A little girl. She ordered a dragon.",
+        "phonemes": "l",
+        "start": 0.53287,
+        "end": 0.58288
+      },
+      {
+        "text": "A little girl. She ordered a dragon.",
+        "phonemes": ".",
+        "start": 0.58288,
+        "end": 0.63287
+      },
+      {
+        "text": "A little girl. She ordered a dragon.",
+        "phonemes": " ",
+        "start": 0.63287,
+        "end": 0.68288
+      },
+      {
+        "text": "A little girl. She ordered a dragon.",
+        "phonemes": "ʃ",
+        "start": 0.68288,
+        "end": 0.70788
+      },
+      {
+        "text": "A little girl. She ordered a dragon.",
+        "phonemes": "i",
+        "start": 0.70788,
+        "end": 0.73288
+      },
+      {
+        "text": "A little girl. She ordered a dragon.",
+        "phonemes": "ː",
+        "start": 0.73288,
+        "end": 0.75787
+      },
+      {
+        "text": "A little girl. She ordered a dragon.",
+        "phonemes": " ",
+        "start": 0.75787,
+        "end": 0.78287
+      },
+      {
+        "text": "A little girl. She ordered a dragon.",
+        "phonemes": "ˈ",
+        "start": 0.78287,
+        "end": 0.80788
+      },
+      {
+        "text": "A little girl. She ordered a dragon.",
+        "phonemes": "ɔ",
+        "start": 0.80788,
+        "end": 0.83288
+      },
+      {
+        "text": "A little girl. She ordered a dragon.",
+        "phonemes": "ː",
+        "start": 0.83288,
+        "end": 0.85788
+      },
+      {
+        "text": "A little girl. She ordered a dragon.",
+        "phonemes": "ɹ",
+        "start": 0.85788,
+        "end": 0.88287
+      },
+      {
+        "text": "A little girl. She ordered a dragon.",
+        "phonemes": "d",
+        "start": 0.88287,
+        "end": 0.93288
+      },
+      {
+        "text": "A little girl. She ordered a dragon.",
+        "phonemes": "ɚ",
+        "start": 0.93288,
+        "end": 0.98288
+      },
+      {
+        "text": "A little girl. She ordered a dragon.",
+        "phonemes": "d",
+        "start": 0.98288,
+        "end": 1.00788
+      },
+      {
+        "text": "A little girl. She ordered a dragon.",
+        "phonemes": " ",
+        "start": 1.00788,
+        "end": 1.03287
+      },
+      {
+        "text": "A little girl. She ordered a dragon.",
+        "phonemes": "ɐ",
+        "start": 1.03287,
+        "end": 1.05787
+      },
+      {
+        "text": "A little girl. She ordered a dragon.",
+        "phonemes": " ",
+        "start": 1.05787,
+        "end": 1.10787
+      },
+      {
+        "text": "A little girl. She ordered a dragon.",
+        "phonemes": "d",
+        "start": 1.10787,
+        "end": 1.15787
+      },
+      {
+        "text": "A little girl. She ordered a dragon.",
+        "phonemes": "ɹ",
+        "start": 1.15787,
+        "end": 1.20788
+      },
+      {
+        "text": "A little girl. She ordered a dragon.",
+        "phonemes": "ˈ",
+        "start": 1.20788,
+        "end": 1.30787
+      },
+      {
+        "text": "A little girl. She ordered a dragon.",
+        "phonemes": "æ",
+        "start": 1.30787,
+        "end": 1.35787
+      },
+      {
+        "text": "A little girl. She ordered a dragon.",
+        "phonemes": "ɡ",
+        "start": 1.35787,
+        "end": 1.43287
+      },
+      {
+        "text": "A little girl. She ordered a dragon.",
+        "phonemes": "ə",
+        "start": 1.43287,
+        "end": 1.50788
+      },
+      {
+        "text": "A little girl. She ordered a dragon.",
+        "phonemes": "n",
+        "start": 1.50788,
+        "end": 1.63546
+      }
+    ]
+  },
+  {
+    "id": "line6",
+    "speaker": "Mira",
+    "words": "And?",
+    "source": "Kokoro v1.0 int8 · af_heart 1.0",
+    "tokens": [
+      {
+        "text": "And?",
+        "phonemes": "æ",
+        "start": 0.12317,
+        "end": 0.24817
+      },
+      {
+        "text": "And?",
+        "phonemes": "n",
+        "start": 0.24817,
+        "end": 0.32317
+      },
+      {
+        "text": "And?",
+        "phonemes": "d",
+        "start": 0.32317,
+        "end": 0.46783
+      }
+    ]
+  },
+  {
+    "id": "line7",
+    "speaker": "Pip",
+    "words": "I'm barely a lizard.",
+    "source": "Kokoro v1.0 int8 · am_puck 0.96",
+    "tokens": [
+      {
+        "text": "I'm barely a lizard.",
+        "phonemes": "a",
+        "start": 0.05633,
+        "end": 0.10633
+      },
+      {
+        "text": "I'm barely a lizard.",
+        "phonemes": "ɪ",
+        "start": 0.10633,
+        "end": 0.15633
+      },
+      {
+        "text": "I'm barely a lizard.",
+        "phonemes": "m",
+        "start": 0.15633,
+        "end": 0.18133
+      },
+      {
+        "text": "I'm barely a lizard.",
+        "phonemes": " ",
+        "start": 0.18133,
+        "end": 0.23133
+      },
+      {
+        "text": "I'm barely a lizard.",
+        "phonemes": "b",
+        "start": 0.23133,
+        "end": 0.25633
+      },
+      {
+        "text": "I'm barely a lizard.",
+        "phonemes": "ˈ",
+        "start": 0.25633,
+        "end": 0.30633
+      },
+      {
+        "text": "I'm barely a lizard.",
+        "phonemes": "ɛ",
+        "start": 0.30633,
+        "end": 0.35633
+      },
+      {
+        "text": "I'm barely a lizard.",
+        "phonemes": "ɹ",
+        "start": 0.35633,
+        "end": 0.40633
+      },
+      {
+        "text": "I'm barely a lizard.",
+        "phonemes": "l",
+        "start": 0.40633,
+        "end": 0.45633
+      },
+      {
+        "text": "I'm barely a lizard.",
+        "phonemes": "i",
+        "start": 0.45633,
+        "end": 0.48133
+      },
+      {
+        "text": "I'm barely a lizard.",
+        "phonemes": " ",
+        "start": 0.48133,
+        "end": 0.50633
+      },
+      {
+        "text": "I'm barely a lizard.",
+        "phonemes": "ɐ",
+        "start": 0.50633,
+        "end": 0.53133
+      },
+      {
+        "text": "I'm barely a lizard.",
+        "phonemes": " ",
+        "start": 0.53133,
+        "end": 0.58133
+      },
+      {
+        "text": "I'm barely a lizard.",
+        "phonemes": "l",
+        "start": 0.58133,
+        "end": 0.63133
+      },
+      {
+        "text": "I'm barely a lizard.",
+        "phonemes": "ˈ",
+        "start": 0.63133,
+        "end": 0.68133
+      },
+      {
+        "text": "I'm barely a lizard.",
+        "phonemes": "ɪ",
+        "start": 0.68133,
+        "end": 0.73133
+      },
+      {
+        "text": "I'm barely a lizard.",
+        "phonemes": "z",
+        "start": 0.73133,
+        "end": 0.83133
+      },
+      {
+        "text": "I'm barely a lizard.",
+        "phonemes": "ɚ",
+        "start": 0.83133,
+        "end": 0.93133
+      },
+      {
+        "text": "I'm barely a lizard.",
+        "phonemes": "d",
+        "start": 0.93133,
+        "end": 1.0615
+      }
+    ]
+  },
+  {
+    "id": "line8",
+    "speaker": "Mira",
+    "words": "Pip. She picked you.",
+    "source": "Kokoro v1.0 int8 · af_heart 1.0",
+    "tokens": [
+      {
+        "text": "Pip. She picked you.",
+        "phonemes": "p",
+        "start": 0.07258,
+        "end": 0.12258
+      },
+      {
+        "text": "Pip. She picked you.",
+        "phonemes": "ˈ",
+        "start": 0.12258,
+        "end": 0.19758
+      },
+      {
+        "text": "Pip. She picked you.",
+        "phonemes": "ɪ",
+        "start": 0.19758,
+        "end": 0.27258
+      },
+      {
+        "text": "Pip. She picked you.",
+        "phonemes": "p",
+        "start": 0.27258,
+        "end": 0.34758
+      },
+      {
+        "text": "Pip. She picked you.",
+        "phonemes": ".",
+        "start": 0.34758,
+        "end": 0.37258
+      },
+      {
+        "text": "Pip. She picked you.",
+        "phonemes": " ",
+        "start": 0.37258,
+        "end": 0.44758
+      },
+      {
+        "text": "Pip. She picked you.",
+        "phonemes": "ʃ",
+        "start": 0.44758,
+        "end": 0.47258
+      },
+      {
+        "text": "Pip. She picked you.",
+        "phonemes": "i",
+        "start": 0.47258,
+        "end": 0.49758
+      },
+      {
+        "text": "Pip. She picked you.",
+        "phonemes": "ː",
+        "start": 0.49758,
+        "end": 0.52258
+      },
+      {
+        "text": "Pip. She picked you.",
+        "phonemes": " ",
+        "start": 0.52258,
+        "end": 0.57258
+      },
+      {
+        "text": "Pip. She picked you.",
+        "phonemes": "p",
+        "start": 0.57258,
+        "end": 0.62258
+      },
+      {
+        "text": "Pip. She picked you.",
+        "phonemes": "ˈ",
+        "start": 0.62258,
+        "end": 0.67258
+      },
+      {
+        "text": "Pip. She picked you.",
+        "phonemes": "ɪ",
+        "start": 0.67258,
+        "end": 0.72258
+      },
+      {
+        "text": "Pip. She picked you.",
+        "phonemes": "k",
+        "start": 0.72258,
+        "end": 0.77258
+      },
+      {
+        "text": "Pip. She picked you.",
+        "phonemes": "t",
+        "start": 0.77258,
+        "end": 0.82258
+      },
+      {
+        "text": "Pip. She picked you.",
+        "phonemes": " ",
+        "start": 0.82258,
+        "end": 0.87258
+      },
+      {
+        "text": "Pip. She picked you.",
+        "phonemes": "j",
+        "start": 0.87258,
+        "end": 0.92258
+      },
+      {
+        "text": "Pip. She picked you.",
+        "phonemes": "u",
+        "start": 0.92258,
+        "end": 0.99758
+      },
+      {
+        "text": "Pip. She picked you.",
+        "phonemes": "ː",
+        "start": 0.99758,
+        "end": 1.12875
+      }
+    ]
+  },
+  {
+    "id": "line9",
+    "speaker": "Pip",
+    "words": "Then step on it!",
+    "source": "Kokoro v1.0 int8 · am_puck 0.96",
+    "tokens": [
+      {
+        "text": "Then step on it!",
+        "phonemes": "ð",
+        "start": 0.05079,
+        "end": 0.07579
+      },
+      {
+        "text": "Then step on it!",
+        "phonemes": "ˈ",
+        "start": 0.07579,
+        "end": 0.10079
+      },
+      {
+        "text": "Then step on it!",
+        "phonemes": "ɛ",
+        "start": 0.10079,
+        "end": 0.15079
+      },
+      {
+        "text": "Then step on it!",
+        "phonemes": "n",
+        "start": 0.15079,
+        "end": 0.20079
+      },
+      {
+        "text": "Then step on it!",
+        "phonemes": " ",
+        "start": 0.20079,
+        "end": 0.25079
+      },
+      {
+        "text": "Then step on it!",
+        "phonemes": "s",
+        "start": 0.25079,
+        "end": 0.30079
+      },
+      {
+        "text": "Then step on it!",
+        "phonemes": "t",
+        "start": 0.30079,
+        "end": 0.35079
+      },
+      {
+        "text": "Then step on it!",
+        "phonemes": "ˈ",
+        "start": 0.35079,
+        "end": 0.40079
+      },
+      {
+        "text": "Then step on it!",
+        "phonemes": "ɛ",
+        "start": 0.40079,
+        "end": 0.45079
+      },
+      {
+        "text": "Then step on it!",
+        "phonemes": "p",
+        "start": 0.45079,
+        "end": 0.47579
+      },
+      {
+        "text": "Then step on it!",
+        "phonemes": " ",
+        "start": 0.47579,
+        "end": 0.52579
+      },
+      {
+        "text": "Then step on it!",
+        "phonemes": "ˈ",
+        "start": 0.52579,
+        "end": 0.60079
+      },
+      {
+        "text": "Then step on it!",
+        "phonemes": "ɔ",
+        "start": 0.60079,
+        "end": 0.65079
+      },
+      {
+        "text": "Then step on it!",
+        "phonemes": "n",
+        "start": 0.65079,
+        "end": 0.70079
+      },
+      {
+        "text": "Then step on it!",
+        "phonemes": " ",
+        "start": 0.70079,
+        "end": 0.77579
+      },
+      {
+        "text": "Then step on it!",
+        "phonemes": "ɪ",
+        "start": 0.77579,
+        "end": 0.87579
+      },
+      {
+        "text": "Then step on it!",
+        "phonemes": "t",
+        "start": 0.87579,
+        "end": 0.99604
+      }
+    ]
+  },
+  {
+    "id": "line10",
+    "speaker": "Pip",
+    "words": "What if she wanted a bigger dragon?",
+    "source": "Kokoro v1.0 int8 · am_puck 0.96",
+    "tokens": [
+      {
+        "text": "What if she wanted a bigger dragon?",
+        "phonemes": "w",
+        "start": 0.05496,
+        "end": 0.07996
+      },
+      {
+        "text": "What if she wanted a bigger dragon?",
+        "phonemes": "ˌ",
+        "start": 0.07996,
+        "end": 0.10496
+      },
+      {
+        "text": "What if she wanted a bigger dragon?",
+        "phonemes": "ʌ",
+        "start": 0.10496,
+        "end": 0.12996
+      },
+      {
+        "text": "What if she wanted a bigger dragon?",
+        "phonemes": "t",
+        "start": 0.12996,
+        "end": 0.15496
+      },
+      {
+        "text": "What if she wanted a bigger dragon?",
+        "phonemes": " ",
+        "start": 0.15496,
+        "end": 0.17996
+      },
+      {
+        "text": "What if she wanted a bigger dragon?",
+        "phonemes": "ɪ",
+        "start": 0.17996,
+        "end": 0.22996
+      },
+      {
+        "text": "What if she wanted a bigger dragon?",
+        "phonemes": "f",
+        "start": 0.22996,
+        "end": 0.25496
+      },
+      {
+        "text": "What if she wanted a bigger dragon?",
+        "phonemes": " ",
+        "start": 0.25496,
+        "end": 0.30496
+      },
+      {
+        "text": "What if she wanted a bigger dragon?",
+        "phonemes": "ʃ",
+        "start": 0.30496,
+        "end": 0.32996
+      },
+      {
+        "text": "What if she wanted a bigger dragon?",
+        "phonemes": "i",
+        "start": 0.32996,
+        "end": 0.35496
+      },
+      {
+        "text": "What if she wanted a bigger dragon?",
+        "phonemes": "ː",
+        "start": 0.35496,
+        "end": 0.37996
+      },
+      {
+        "text": "What if she wanted a bigger dragon?",
+        "phonemes": " ",
+        "start": 0.37996,
+        "end": 0.42996
+      },
+      {
+        "text": "What if she wanted a bigger dragon?",
+        "phonemes": "w",
+        "start": 0.42996,
+        "end": 0.47996
+      },
+      {
+        "text": "What if she wanted a bigger dragon?",
+        "phonemes": "ˈ",
+        "start": 0.47996,
+        "end": 0.52996
+      },
+      {
+        "text": "What if she wanted a bigger dragon?",
+        "phonemes": "ɔ",
+        "start": 0.52996,
+        "end": 0.55496
+      },
+      {
+        "text": "What if she wanted a bigger dragon?",
+        "phonemes": "n",
+        "start": 0.55496,
+        "end": 0.57996
+      },
+      {
+        "text": "What if she wanted a bigger dragon?",
+        "phonemes": "t",
+        "start": 0.57996,
+        "end": 0.62996
+      },
+      {
+        "text": "What if she wanted a bigger dragon?",
+        "phonemes": "ᵻ",
+        "start": 0.62996,
+        "end": 0.65496
+      },
+      {
+        "text": "What if she wanted a bigger dragon?",
+        "phonemes": "d",
+        "start": 0.65496,
+        "end": 0.67996
+      },
+      {
+        "text": "What if she wanted a bigger dragon?",
+        "phonemes": " ",
+        "start": 0.67996,
+        "end": 0.70496
+      },
+      {
+        "text": "What if she wanted a bigger dragon?",
+        "phonemes": "ɐ",
+        "start": 0.70496,
+        "end": 0.72996
+      },
+      {
+        "text": "What if she wanted a bigger dragon?",
+        "phonemes": " ",
+        "start": 0.72996,
+        "end": 0.77996
+      },
+      {
+        "text": "What if she wanted a bigger dragon?",
+        "phonemes": "b",
+        "start": 0.77996,
+        "end": 0.80496
+      },
+      {
+        "text": "What if she wanted a bigger dragon?",
+        "phonemes": "ˈ",
+        "start": 0.80496,
+        "end": 0.82996
+      },
+      {
+        "text": "What if she wanted a bigger dragon?",
+        "phonemes": "ɪ",
+        "start": 0.82996,
+        "end": 0.87996
+      },
+      {
+        "text": "What if she wanted a bigger dragon?",
+        "phonemes": "ɡ",
+        "start": 0.87996,
+        "end": 0.95496
+      },
+      {
+        "text": "What if she wanted a bigger dragon?",
+        "phonemes": "ɚ",
+        "start": 0.95496,
+        "end": 1.00496
+      },
+      {
+        "text": "What if she wanted a bigger dragon?",
+        "phonemes": " ",
+        "start": 1.00496,
+        "end": 1.05496
+      },
+      {
+        "text": "What if she wanted a bigger dragon?",
+        "phonemes": "d",
+        "start": 1.05496,
+        "end": 1.10496
+      },
+      {
+        "text": "What if she wanted a bigger dragon?",
+        "phonemes": "ɹ",
+        "start": 1.10496,
+        "end": 1.15496
+      },
+      {
+        "text": "What if she wanted a bigger dragon?",
+        "phonemes": "ˈ",
+        "start": 1.15496,
+        "end": 1.22996
+      },
+      {
+        "text": "What if she wanted a bigger dragon?",
+        "phonemes": "æ",
+        "start": 1.22996,
+        "end": 1.27996
+      },
+      {
+        "text": "What if she wanted a bigger dragon?",
+        "phonemes": "ɡ",
+        "start": 1.27996,
+        "end": 1.35496
+      },
+      {
+        "text": "What if she wanted a bigger dragon?",
+        "phonemes": "ə",
+        "start": 1.35496,
+        "end": 1.42996
+      },
+      {
+        "text": "What if she wanted a bigger dragon?",
+        "phonemes": "n",
+        "start": 1.42996,
+        "end": 1.55171
+      }
+    ]
+  }
+]

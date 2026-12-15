@@ -1,0 +1,52 @@
+[
+  {
+    "id": "line0",
+    "frame": 16,
+    "take": "line0"
+  },
+  {
+    "id": "line1",
+    "frame": 93,
+    "take": "line1"
+  },
+  {
+    "id": "line2",
+    "frame": 143,
+    "take": "line2"
+  },
+  {
+    "id": "line3",
+    "frame": 194,
+    "take": "line3"
+  },
+  {
+    "id": "line4",
+    "frame": 237,
+    "take": "line4"
+  },
+  {
+    "id": "line5",
+    "frame": 286,
+    "take": "line5"
+  },
+  {
+    "id": "line6",
+    "frame": 350,
+    "take": "line6"
+  },
+  {
+    "id": "line7",
+    "frame": 384,
+    "take": "line7"
+  },
+  {
+    "id": "line8",
+    "frame": 448,
+    "take": "line8"
+  },
+  {
+    "id": "line9",
+    "frame": 498,
+    "take": "line9"
+  }
+]

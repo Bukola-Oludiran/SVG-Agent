@@ -1,0 +1,11 @@
+{
+  "id": "line3",
+  "before": {
+    "take": "line3",
+    "frame": 194
+  },
+  "after": {
+    "take": "line3",
+    "frame": 202
+  }
+}

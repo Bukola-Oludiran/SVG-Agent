@@ -1,9 +1,11 @@
 ---
 name: svg-agent-draw
-description: Prepare static SVG art for SVG-Agent motion projects and check named paint targets, product slots and layer preservation before animation.
+description: Draw and inspect MoonXML or SVG art. Plan model sheets, view changes, replacement mouths, grip drawings, named paint targets and product slots for SVG-Agent.
 ---
 
 # Prepare artwork for motion
+
+For character production, use the [rehearsal guide](references/rehearsal.md). Check the installed release with `--version` on the wrapper before handing work to another skill. See `docs/REHEARSAL.md` in the selected checkout for recovery and tested command examples.
 
 Work on a local copy. Keep the original drawing, named layers and art source with the project. For an example, open `examples/trial/summit.svg` in the checkout. Its badge is a separate path above the motif.
 
