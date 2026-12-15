@@ -48,6 +48,30 @@ import {
 
 const write = (path: string, bytes: Uint8Array | string) =>
   writeFileSync(path, bytes, { flag: 'wx', flush: true })
+export function publishManifest(dir: string, name: string, value: unknown) {
+  const temp = join(dir, randomUUID() + '.tmp')
+  write(temp, JSON.stringify(value, null, 2))
+  renameSync(temp, join(dir, name))
+  if (process.platform !== 'win32') {
+    const fd = openSync(dir, 'r')
+    try {
+      fsyncSync(fd)
+    } finally {
+      closeSync(fd)
+    }
+  }
+}
+
+export function underProjectLock<T>(dir: string, fn: () => T) {
+  const lock = join(dir, '.write-lock')
+  write(lock, String(process.pid))
+  try {
+    return fn()
+  } finally {
+    unlinkSync(lock)
+  }
+}
+
 // Each revision is immutable. Only the small manifest changes at publication.
 export class ProjectStore {
   private readonly compare = createComparison()
@@ -62,29 +86,15 @@ export class ProjectStore {
     return headSchema.parse(JSON.parse(readFileSync(this.root(), 'utf8')))
   }
   private publish(head: Head) {
-    const temp = this.file(randomUUID() + '.tmp')
-    write(temp, JSON.stringify(headSchema.parse(head), null, 2))
-    renameSync(temp, this.root())
-    if (process.platform !== 'win32') {
-      const fd = openSync(this.dir, 'r')
-      try {
-        fsyncSync(fd)
-      } finally {
-        closeSync(fd)
-      }
-    }
+    publishManifest(this.dir, 'manifest.json', headSchema.parse(head))
   }
   private update<T>(fn: (h: Head) => T) {
-    const lock = this.file('.write-lock')
-    write(lock, String(process.pid))
-    try {
+    return underProjectLock(this.dir, () => {
       const head = this.head()
       const result = fn(head)
       this.publish(head)
       return result
-    } finally {
-      unlinkSync(lock)
-    }
+    })
   }
   private put(bytes: string | Uint8Array, ext: string) {
     const id = digest(bytes),

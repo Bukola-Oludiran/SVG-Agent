@@ -4,6 +4,7 @@ export default defineConfig({
   testDir: './e2e',
   testMatch: [
     'motion-studio.spec.ts',
+    'layers.spec.ts',
     'path-studio.spec.ts',
     'swim.spec.ts',
     'secondary.spec.ts',

@@ -997,6 +997,26 @@ const download = (name: string, value: unknown) => {
   a.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
+let layerCache: { project: string; history: unknown } | undefined
+let openLayers: ReturnType<typeof import('./layer-panel').layerPanel> | undefined
+listen('layers-open', 'click', async () => {
+  if (!project || project.asset.kind !== 'svg') throw Error('Open SVG or MoonXML artwork first')
+  const [{ layerPanel }, { LayerSession }] = await Promise.all([
+    import('./layer-panel'), import('../src/illustration/layers'),
+  ])
+  if (project.source.kind === 'moonxml') await (await import('./font-loader.browser')).preloadFonts()
+  openLayers ??= layerPanel({
+    save: download,
+    apply: async (next, history) => {
+      await edit(() => { project = next })
+      layerCache = { project: JSON.stringify(project), history }
+    },
+  })
+  const session = layerCache?.project === JSON.stringify(project)
+    ? LayerSession.reopen(layerCache.history)
+    : new LayerSession(project)
+  await openLayers(session, selected && session.inspect().layers.some(r => r.editable && r.id === selected) ? [selected] : undefined)
+})
 const phases = ['downstroke', 'recovery', 'glide'] as const
 function loadSecondary(value: unknown) {
   if (project?.asset.kind !== 'svg') throw Error('Open an SVG project first')

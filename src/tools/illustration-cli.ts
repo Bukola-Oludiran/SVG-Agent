@@ -48,6 +48,8 @@ export function proof(svg: string, mode: Mode) {
 
 export function illustrationCommand(args: string[], flags: Record<string, string>) {
   const [action, file] = args
+  if (action === 'layers')
+    return import('./layers-cli').then(({ layersCommand }) => layersCommand(args.slice(1), flags))
   if (action === 'perspective' && file) return perspectiveCommand(file, flags)
   if (action === 'shade' && file) return shadeCommand(file, flags)
   if (action === 'edit' && file && (flags.recipe || flags.preview || flags.undo))

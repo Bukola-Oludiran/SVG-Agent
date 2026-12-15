@@ -487,3 +487,72 @@ blender --background --factory-startup --disable-autoexec --python-exit-code 1 -
 ```
 
 The check compares every visible point with Blender's camera projection at the authored resolution. It fails above one pixel. It does not test artwork curvature or hand anatomy.
+
+## M77 · Layers and revisions
+
+[Northstar](../examples/illustration/phase-6/northstar.svg) uses one gradient on two cuffs. Both wrists rotate around document-space anchors. The trial locks the face, saves two selections and edits the second stop of the left stripe. Run it from the repository root with a fresh output directory.
+
+```sh
+node --import tsx scripts/layer-trial.mts northstar-trial
+```
+
+The trial creates a Studio project, layer histories, operation files, before and after renders and `proof.json`. It checks the pixels outside each selection at 640 px, the locked face, both hands, the second sleeve for a local edit, contact anchors and motion tracks. It reopens each history, undoes the edit and checks the original source and PNG hashes. It then reopens and redoes the edit.
+
+### Try it in Studio
+
+1. Open `northstar-trial/northstar.project.json` in Motion Studio.
+2. Choose **Layers**.
+3. Choose **Open history** and load `northstar-trial/northstar.layers.json`. The saved selection includes `left-stripe`.
+4. Choose **Local copy**. Check the result with **Before** and **Preview**. Play the motion or step one frame at a time. **Detail** centers the selected layer.
+5. Choose **Discard**. Choose **Edit shared** to change both stripes from the same baseline. Review the affected layers and frames.
+6. Choose **Accept** to record the change in this layer session. Check **Undo** and **Redo**.
+7. Choose **Save history** to keep the session for later. Choose **Use in Studio** to transfer the accepted drawing to the main timeline as one Studio edit.
+
+Closing the panel discards any edits that you have neither applied nor saved. **Export** writes the accepted project without layer controls or history. A saved layer history contains the original project and may contain other shots. Load history only from a trusted source. For a film, the panel previews the selected drawing's motion. Use Film to review camera and shot effects.
+
+### Use the CLI
+
+Use a fresh directory for each independent trial. These commands assume the files from the trial above.
+
+```sh
+layers() { node --import tsx cli.ts illustration layers "$@"; }
+revision() { node -p "JSON.parse(require('node:fs').readFileSync(0,'utf8')).revision"; }
+layers init cuff-session northstar-trial/northstar.layers.json
+head=$(layers inspect cuff-session | revision)
+layers stage cuff-session northstar-trial/local.json --revision "$head" > cuff-session/local-review.json
+```
+
+Read `local-review.json`. The `out` directory contains both previews and `review.json` with source snapshots, affected IDs, definitions, motion dependencies, frame ranges and pixel counts. Check the images before accepting the exact staged token.
+
+```sh
+token=$(revision < cuff-session/local-review.json)
+layers commit cuff-session --revision "$token"
+layers export cuff-session --out cuff-session/accepted.project.json
+layers undo cuff-session --revision "$token"
+restored=$(layers inspect cuff-session | revision)
+layers redo cuff-session --revision "$restored"
+```
+
+Use `northstar-trial/shared.json` from a fresh baseline for the shared edit. `init` also accepts static SVG, MoonXML, Studio JSON or Film JSON with `--asset KEY`. The default preview rate is 24 fps. Use `--fps` for a non-film drawing. A film uses its own rate. Shot ranges use zero-based motion frames and exclude the end frame. The panel displays one-based frame numbers. Source changes affect the drawing everywhere it is used. No frame override is created.
+
+### Operation and history formats
+
+Each request contains 1–64 ordered operations. This example creates a selection, locks the face and makes a local edit in one undo step.
+
+```json
+[
+  {"kind":"select","name":"Both cuffs","targets":["left-stripe","right-stripe"]},
+  {"kind":"lock","targets":["face"],"on":true},
+  {"kind":"gradient","target":"left-stripe","index":1,"fill":"#16f4db","scope":"local"}
+]
+```
+
+- `select` saves a list of authored IDs under a name. Saving the same name replaces its list. Use the named selections menu to recall it. The CLI lists the IDs in `inspect`.
+- `hide` and `lock` take `targets` and `on`. `solo` takes `targets`. Pass an empty array to clear solo. Hide and solo apply to previews only.
+- `reorder` takes `target` and `before`. Use a sibling ID or `null` to move to the front. Give each crossed sibling a name.
+- `fill` takes `target` and a six-digit hex `fill`. Use an explicit solid fill. `opacity` takes `target` and `value` from 0 to 1.
+- `gradient` uses a zero-based stop index. `local` copies a shared gradient. `shared` checks every named user for locks. An anonymous user prevents a shared edit. Local copies require unnamed stops.
+
+The `svg-agent-layers-v1` file stores `base`, `asset`, `fps` and ordered `events`. Each event records the action, parent revision, new revision, source hash, affected IDs and any operations. Replay verifies each event and rebuilds undo and redo. Undo restores the old source hash and issues a new revision to reject stale previews. Export a new baseline after 256 events. Keep the original history to retain its selections and undo steps.
+
+Use `--backend vectorcraft` on `stage` for one supported solid fill. The CLI checks the local backend, sends the selection, reopens the master and verifies the paint change. It keeps the native drawing and motion. For an external version of the same SVG, use `--exchange FILE.svg` or **Check external fill** with the requested color. Only the requested fill can differ. If geometry or IDs changed, rebind the rig and motion to the revised drawing and initialize a new session. The layer editor cannot infer new contacts.
