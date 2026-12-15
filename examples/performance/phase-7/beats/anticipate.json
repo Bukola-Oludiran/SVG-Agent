@@ -1,0 +1,539 @@
+{
+  "version": 1,
+  "actors": [
+    {
+      "id": "Vee",
+      "targets": [
+        "veeNod",
+        "veepupils",
+        "chin"
+      ],
+      "posture": "Lean into a question. Pull back from a sales pitch.",
+      "poses": [
+        "ask",
+        "recoil"
+      ],
+      "tempo": [
+        3,
+        56
+      ],
+      "holds": [
+        3,
+        40
+      ]
+    },
+    {
+      "id": "Oz",
+      "targets": [
+        "ozNod",
+        "ozpupils",
+        "otherChin"
+      ],
+      "posture": "Let the eyes lead. Follow with a short head movement.",
+      "poses": [
+        "turn",
+        "drop"
+      ],
+      "tempo": [
+        3,
+        56
+      ],
+      "holds": [
+        3,
+        40
+      ]
+    },
+    {
+      "id": "Announcer",
+      "targets": [],
+      "posture": "Address the cabin without waiting for an answer.",
+      "poses": [
+        "prompt"
+      ],
+      "tempo": [
+        3,
+        56
+      ],
+      "holds": [
+        3,
+        40
+      ]
+    }
+  ],
+  "anchors": [
+    {
+      "id": "exist",
+      "kind": "word",
+      "word": "exist",
+      "speaker": "Vee",
+      "frame": 238
+    },
+    {
+      "id": "sake",
+      "kind": "word",
+      "word": "sake",
+      "speaker": "Vee",
+      "frame": 442
+    },
+    {
+      "id": "ad-response",
+      "kind": "cue",
+      "cue": "line7"
+    },
+    {
+      "id": "question",
+      "kind": "cue",
+      "cue": "line12"
+    },
+    {
+      "id": "jaw",
+      "kind": "event",
+      "event": "Oz starts to drop his jaw",
+      "frame": 729
+    },
+    {
+      "id": "reply",
+      "kind": "event",
+      "event": "Oz ducks toward the panel",
+      "frame": 438
+    },
+    {
+      "id": "cut",
+      "kind": "frame",
+      "frame": 207
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "Vee",
+      "start": 218,
+      "end": 247,
+      "text": "Why do we exist?"
+    },
+    {
+      "speaker": "Vee",
+      "start": 422,
+      "end": 450,
+      "text": "Oh, for fuck's sake."
+    },
+    {
+      "speaker": "Oz",
+      "start": 453,
+      "end": 472,
+      "text": "Can we skip it?"
+    },
+    {
+      "speaker": "Announcer",
+      "start": 694,
+      "end": 726,
+      "text": "Are you still watching?"
+    }
+  ],
+  "beats": [
+    {
+      "id": "ask",
+      "shot": "Reason",
+      "actor": "Vee",
+      "objective": "Ask for a real answer",
+      "attention": "The figure beyond the glass",
+      "before": "She can ask anything",
+      "after": "She commits to the question",
+      "pose": "ask",
+      "trigger": "exist",
+      "offset": 0,
+      "limits": [
+        -2,
+        2
+      ],
+      "prepare": 29,
+      "recover": 18,
+      "channels": [
+        {
+          "track": "veeNod-y",
+          "keys": [
+            [
+              -29,
+              0
+            ],
+            [
+              -15,
+              0
+            ],
+            [
+              -8,
+              4
+            ],
+            [
+              0,
+              -13
+            ],
+            [
+              5,
+              -10
+            ],
+            [
+              13,
+              1
+            ],
+            [
+              18,
+              0
+            ]
+          ]
+        },
+        {
+          "track": "veeNod-x",
+          "keys": [
+            [
+              -29,
+              0
+            ],
+            [
+              -8,
+              -3
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              18,
+              0
+            ]
+          ]
+        },
+        {
+          "track": "veepupils-y",
+          "keys": [
+            [
+              -29,
+              23
+            ],
+            [
+              -11,
+              23
+            ],
+            [
+              -7,
+              31
+            ],
+            [
+              0,
+              31
+            ],
+            [
+              18,
+              23
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interrupt",
+      "shot": "Paywall",
+      "actor": "Vee",
+      "objective": "Cut off the pitch",
+      "attention": "The skip control",
+      "before": "She expects an answer",
+      "after": "She wants the ad gone",
+      "pose": "recoil",
+      "trigger": "sake",
+      "offset": 0,
+      "limits": [
+        0,
+        1
+      ],
+      "prepare": 27,
+      "recover": 15,
+      "channels": [
+        {
+          "track": "veeNod-y",
+          "keys": [
+            [
+              -27,
+              0
+            ],
+            [
+              -20,
+              0
+            ],
+            [
+              -14,
+              8
+            ],
+            [
+              -7,
+              8
+            ],
+            [
+              0,
+              -13
+            ],
+            [
+              6,
+              -7
+            ],
+            [
+              15,
+              0
+            ]
+          ]
+        },
+        {
+          "track": "veeNod-x",
+          "keys": [
+            [
+              -27,
+              0
+            ],
+            [
+              -11,
+              -6
+            ],
+            [
+              0,
+              10
+            ],
+            [
+              15,
+              1
+            ]
+          ]
+        },
+        {
+          "track": "veepupils-x",
+          "keys": [
+            [
+              -27,
+              3
+            ],
+            [
+              -6,
+              3
+            ],
+            [
+              -3,
+              27
+            ],
+            [
+              0,
+              27
+            ],
+            [
+              15,
+              31
+            ]
+          ]
+        },
+        {
+          "track": "veepupils-y",
+          "keys": [
+            [
+              -27,
+              4
+            ],
+            [
+              -6,
+              4
+            ],
+            [
+              -3,
+              -18
+            ],
+            [
+              0,
+              -18
+            ],
+            [
+              15,
+              -23
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "shot": "Paywall",
+      "actor": "Oz",
+      "objective": "Check the control immediately",
+      "attention": "The skip control",
+      "before": "Oz watches the host",
+      "after": "He spots the button",
+      "pose": "turn",
+      "trigger": "sake",
+      "offset": 3,
+      "limits": [
+        3,
+        4
+      ],
+      "prepare": 30,
+      "recover": 12,
+      "channels": [
+        {
+          "track": "ozNod-y",
+          "keys": [
+            [
+              -30,
+              0
+            ],
+            [
+              -7,
+              0
+            ],
+            [
+              0,
+              -15
+            ],
+            [
+              6,
+              -9
+            ],
+            [
+              12,
+              -7
+            ]
+          ]
+        },
+        {
+          "track": "ozNod-x",
+          "keys": [
+            [
+              -30,
+              0
+            ],
+            [
+              -7,
+              0
+            ],
+            [
+              0,
+              -17
+            ],
+            [
+              12,
+              -10
+            ]
+          ]
+        },
+        {
+          "track": "ozpupils-x",
+          "keys": [
+            [
+              -30,
+              -5
+            ],
+            [
+              -14,
+              -5
+            ],
+            [
+              -9,
+              -24
+            ],
+            [
+              0,
+              -24
+            ],
+            [
+              12,
+              -23
+            ]
+          ]
+        },
+        {
+          "track": "ozpupils-y",
+          "keys": [
+            [
+              -30,
+              24
+            ],
+            [
+              -14,
+              24
+            ],
+            [
+              -9,
+              -29
+            ],
+            [
+              0,
+              -29
+            ],
+            [
+              12,
+              -29
+            ]
+          ]
+        }
+      ],
+      "primary": "interrupt"
+    },
+    {
+      "id": "last",
+      "shot": "Timeout",
+      "actor": "Oz",
+      "objective": "Let the reminder sink in",
+      "attention": "The speaker",
+      "before": "The wait is over",
+      "after": "The question still expects an answer",
+      "pose": "drop",
+      "trigger": "jaw",
+      "offset": 0,
+      "limits": [
+        0,
+        0
+      ],
+      "prepare": 0,
+      "recover": 7,
+      "channels": [
+        {
+          "track": "otherChin-rotation"
+        }
+      ]
+    }
+  ],
+  "holds": [
+    {
+      "id": "listen",
+      "actor": "Oz",
+      "shot": "Paywall",
+      "start": "ad-response",
+      "reason": "Wait for the pitch to register, then check the control.",
+      "release": "reply",
+      "within": 7,
+      "channels": [
+        {
+          "track": "ozNod-y",
+          "tolerance": 0.01,
+          "delta": -6
+        }
+      ]
+    },
+    {
+      "id": "silence",
+      "actor": "Oz",
+      "shot": "Timeout",
+      "start": "question",
+      "reason": "Stay still for the entire question and three more frames. The jaw is the punchline.",
+      "release": "jaw",
+      "within": 7,
+      "channels": [
+        {
+          "track": "otherChin-rotation",
+          "tolerance": 0.01,
+          "delta": 30,
+          "point": [
+            9,
+            167
+          ]
+        }
+      ]
+    }
+  ]
+}

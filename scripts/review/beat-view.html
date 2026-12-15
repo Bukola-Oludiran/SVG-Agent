@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Acting desk · SVG-Agent</title
+  ><style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #101619;
+      color: #f2f1e9;
+      font:
+        15px/1.45 -apple-system,
+        system-ui;
+      margin: 0 auto;
+      max-width: 1680px;
+      padding: 22px 4vw 50px;
+      color-scheme: dark;
+    }
+    header,
+    nav,
+    .bar,
+    footer {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+    header {
+      justify-content: space-between;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #344246;
+    }
+    small,
+    label,
+    .mono {
+      font:
+        12px/1.5 ui-monospace,
+        monospace;
+      color: #9cb4ba;
+    }
+    small {
+      letter-spacing: 0.11em;
+      color: #79dfca;
+    }
+    h1 {
+      font: normal 34px Georgia;
+      margin: 3px 0;
+    }
+    h2 {
+      font: normal 28px Georgia;
+      margin: 8px 0;
+    }
+    p {
+      margin: 6px 0 14px;
+      color: #c5d0d2;
+    }
+    nav {
+      margin: 20px 0;
+    }
+    button,
+    select {
+      border: 1px solid #435359;
+      color: inherit;
+      background: #1c292f;
+      border-radius: 6px;
+      cursor: pointer;
+      padding: 8px 12px;
+      font: 500 14px system-ui;
+      max-width: 100%;
+    }
+    button:hover,
+    select:hover {
+      border-color: #7fe6cc;
+    }
+    button.active,
+    #play {
+      color: #0d2c29;
+      background: #81dec7;
+      border-color: transparent;
+    }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 2.15fr) minmax(310px, 1fr);
+      gap: 2.4vw;
+    }
+    #stage {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: #070a0c;
+      overflow: hidden;
+      border-radius: 6px;
+    }
+    #stage > div {
+      width: 100%;
+      height: 100%;
+    }
+    section,
+    aside {
+      min-width: 0;
+    }
+    .bar {
+      margin: 14px 0;
+    }
+    .bar input[type='range'] {
+      flex: 1;
+      width: 90px;
+      accent-color: #8fefd1;
+    }
+    output {
+      color: #ffc58d;
+      font:
+        14px ui-monospace,
+        monospace;
+    }
+    article {
+      border-top: 1px solid #36464a;
+      padding: 12px 0;
+      overflow-wrap: anywhere;
+    }
+    article strong {
+      color: #fcce98;
+    }
+    article button {
+      padding: 5px 8px;
+      margin-right: 5px;
+      margin-bottom: 4px;
+      font: 12px monospace;
+    }
+    aside {
+      max-height: 76vh;
+      overflow: auto;
+      padding-right: 10px;
+    }
+    aside p {
+      font-size: 14px;
+    }
+    #issue,
+    .bad {
+      color: #ffab94;
+    }
+    .ok {
+      color: #8ce1c2;
+    }
+    details {
+      margin: 14px 0;
+    }
+    summary {
+      cursor: pointer;
+      color: #cfdbdd;
+    }
+    #ruler {
+      padding-top: 4px;
+    }
+    .lane {
+      height: 27px;
+      background: #1a252a;
+      margin-bottom: 4px;
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .lane button {
+      background: #325e57;
+      font:
+        12px ui-monospace,
+        monospace;
+      white-space: nowrap;
+      overflow: hidden;
+      position: absolute;
+      top: 0;
+      height: 100%;
+      padding: 2px 6px;
+      text-align: left;
+      border: none;
+      border-radius: 3px;
+    }
+    .lane .pause {
+      background: #764638;
+    }
+    .lane .line {
+      background: #324559;
+    }
+    .lane i {
+      width: 2px;
+      position: absolute;
+      background: #ffdfae;
+      height: 100%;
+      pointer-events: none;
+    }
+    .lane b {
+      position: absolute;
+      top: 0;
+      height: 100%;
+      width: 1px;
+      background: white;
+      pointer-events: none;
+    }
+    footer {
+      border-top: 1px solid #344246;
+      padding-top: 16px;
+      margin-top: 18px;
+    }
+    #import {
+      width: 190px;
+    }
+    #audio {
+      accent-color: #81dec7;
+    }
+    #words {
+      min-height: 1.6em;
+    }
+    pre {
+      white-space: pre-wrap;
+      font-size: 12px;
+      max-height: 220px;
+      overflow: auto;
+    }
+    @media (max-width: 860px) {
+      main {
+        display: block;
+      }
+      aside {
+        max-height: none;
+        padding: 0;
+      }
+      body {
+        padding: 16px;
+      }
+      button,
+      select {
+        font-size: 13px;
+      }
+      h1 {
+        font-size: 27px;
+      }
+    }
+  </style>
+  <header>
+    <div>
+      <small>SVG-AGENT　 /　 86</small>
+      <h1>Acting desk</h1>
+    </div>
+    <div class="bar">
+      <label for="take">TAKE</label
+      ><select id="take"></select
+      ><label for="mode">VIEW</label
+      ><select id="mode">
+        <option value="smooth">Directed</option>
+        <option value="step">Stepped poses</option>
+        <option value="source">Original film</option>
+      </select>
+    </div>
+  </header>
+  <nav id="shots"></nav>
+  <div role="alert" id="issue"></div>
+  <main>
+    <section>
+      <div id="stage"></div>
+      <div class="bar">
+        <button id="play">Play</button
+        ><button id="prev" aria-label="Previous frame">−1</button
+        ><input type="range" id="scrub" aria-label="Film frame" /><button
+          id="next"
+          aria-label="Next frame"
+        >
+          +1</button
+        ><output id="frame"></output
+        ><label><input type="checkbox" id="audio" /> Sound</label>
+      </div>
+      <p id="words"></p>
+      <div id="ruler"></div>
+      <div class="mono" id="clock"></div>
+      <details>
+        <summary>Raw motion warnings for this shot</summary>
+        <pre id="raw"></pre>
+      </details>
+    </section>
+    <aside>
+      <small>DIRECTOR’S NOTES</small>
+      <h2 id="title"></h2>
+      <div id="notes"></div>
+    </aside>
+  </main>
+  <footer>
+    <button id="save">Save beat sheet</button
+    ><button id="export">Export film</button
+    ><button id="reset">Restore take</button
+    ><label
+      >Reopen sheet <input type="file" id="import" accept=".json"
+    /></label>
+  </footer>
+  <p class="mono">
+    A beat accent is measured from its trigger. The blue bars show speech, green
+    bars show beats and rust bars show holds. The cream marks show accents.
+    Changes stay local until you export.
+  </p>
+  <script type="application/json" id="data">
+    __BEATS__
+  </script>
+  <script>
+    __JS__
+  </script>
+</html>

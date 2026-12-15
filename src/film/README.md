@@ -65,3 +65,7 @@ See [Review and repair an SVG shot](../../docs/REVIEW.md) for explicit constrain
 ## Six-shot production
 
 [Build and check The Wandering Bell II](../../docs/BELL-II.md) from the two lighting passes, shot boards and synthesized stems. The guide covers the separate blind review.
+
+## Acting beats
+
+[Direct acting beats and review deliberate holds](../../docs/M86-ACTING-BEATS.md) with a separate beat sheet. Compare stepped poses and directed timing, then verify named releases against the original film clock.
