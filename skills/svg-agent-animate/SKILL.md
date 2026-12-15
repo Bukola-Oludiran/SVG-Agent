@@ -1,11 +1,13 @@
 ---
 name: svg-agent-animate
-description: Animate SVG-Agent drawings and Motion Studio projects. Combine dialogue, expressions, eyelids, view changes, holds, contacts, secondary motion and deterministic motion.json evidence. Use svg-agent-rig for rest bones and weights.
+description: Animate SVG-Agent artwork using key poses, drawing exposures, blinks, guided inbetweens and contact checks. Revise timing and inspect difficult frames.
 ---
 
 # Animate an existing drawing
 
-For character production, use the [rehearsal guide](references/rehearsal.md). Check the installed release with `--version` on the wrapper before handing work to another skill. See `docs/REHEARSAL.md` in the selected checkout for recovery and tested command examples.
+For a new shot read [blocking, exposure and timing](references/shot.md). Block the extremes and the contact first. For a visible blink, use mutually exclusive eyelid drawings or a clipped opening. Keep the eye globe at its authored size. Verify closure with the full shot camera.
+
+For the fixed cast in *The Long Way*, use the [M55 rehearsal](references/rehearsal.md) and `docs/REHEARSAL.md`. For other subjects use the general shot tools. Run this skill's wrapper with `--version` to check all four folders against the selected checkout.
 
 For the production trial, run `npm run trial -- local-trial` from the checkout. Check `results.json` for forward and reverse hand contact, seek drift and six-frame hold results. Inspect the cut and full-speed action before approval. See `docs/TRIAL.md`.
 

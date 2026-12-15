@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="sky" x2="0%" y2="100%">
+      <stop stop-color="#101938" offset="0"/>
+      <stop stop-color="#366077" offset=".65"/>
+      <stop stop-color="#fbac86" offset="1"/>
+    </linearGradient>
+    <linearGradient id="brass">
+      <stop stop-color="#a65342" offset="0"/>
+      <stop stop-color="#ffda82" offset=".3"/>
+      <stop stop-color="#996443" offset=".52"/>
+      <stop stop-color="#613842" offset="1"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#sky)"/>
+  <circle cx="474" cy="122" r="36" fill="#ffe4ae"/>
+  <path d="M0 139H132L167 143H0M419 140H630L592 146H375M407 156H540L451 160" fill="#b2d9da" opacity=".7"/>
+  <path d="M0 260L105 187L131 196L198 157L294 243L382 223L412 239L572 176L640 210V360H0" fill="#34425f"/>
+  <path d="M0 290L94 226L183 271L227 258L315 293L535 246L640 217V360H0" fill="#192943"/>
+  <path d="M0 0H640V40H588V360H561V110Q561 48 499 48H141Q79 48 79 110V360H52V40H0Z" fill="#10192d"/>
+  <path d="M76 350V100Q76 45 141 45H500Q564 45 564 110V350" fill="none" stroke="#8c6359" stroke-width="2"/>
+  <path d="M0 314H640V360H0" fill="#0d152a"/>
+  <path d="M0 315H640" stroke="#c27660" stroke-width="3"/>
+  <g id="bracket">
+    <path d="M292 37H348L333 54V70Q320 95 307 70V54Z" fill="url(#brass)" stroke="#15182a" stroke-width="4"/>
+  </g>
+  <g id="swing">
+    <path d="M287 143Q286 93 320 68Q354 93 353 143" stroke="#20152a" stroke-width="8" fill="none"/>
+    <circle cx="320" cy="68" r="6" fill="#ffe0a0"/>
+    <path id="glass" d="M282 151H358L351 229Q320 255 289 229Z" fill="#54dfcb" stroke="#15172a" stroke-width="6"/>
+    <path d="M296 162L301 219M309 162L311 193" stroke="#fff9d5" stroke-width="5"/>
+    <path d="M343 155L336 233H350L356 155Z" fill="#162333" opacity=".4"/>
+    <path d="M276 155V143L300 129V118H340V129L364 143V155ZM282 246V232H358V246L344 253H296Z" fill="url(#brass)" stroke="#19192b" stroke-width="5"/>
+    <path d="M280 145H361M286 239H354" stroke="#ffda8a" stroke-width="2"/>
+    <g id="indicator">
+      <g id="dim" opacity="1"><circle cx="320" cy="194" r="12" fill="#21405a"/></g>
+      <g id="lit" opacity="0"><path d="M320 168L326 188L341 194L326 200L320 220L314 200L299 194L314 188Z" fill="#fffce6"/></g>
+    </g>
+  </g>
+</svg>

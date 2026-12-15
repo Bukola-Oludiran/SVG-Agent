@@ -30,7 +30,7 @@ for (const role of ['draw', 'rig', 'animate', 'direct']) {
   if (!a['SKILL.md'] || drift.length) process.exitCode = 1
   console.log(
     JSON.stringify({
-      version: 'M55.1',
+      version: 'M82',
       name,
       sha256: createHash('sha256').update(JSON.stringify(a)).digest('hex'),
       files: Object.keys(a).length,

@@ -1,11 +1,13 @@
 ---
 name: svg-agent-draw
-description: Draw and inspect MoonXML or SVG art. Plan model sheets, view changes, replacement mouths, grip drawings, named paint targets and product slots for SVG-Agent.
+description: Draw editable SVG or MoonXML artwork for SVG-Agent. Use for silhouettes, brushwork, materials, model sheets, named layers and motion-ready replacement art.
 ---
 
 # Prepare artwork for motion
 
-For character production, use the [rehearsal guide](references/rehearsal.md). Check the installed release with `--version` on the wrapper before handing work to another skill. See `docs/REHEARSAL.md` in the selected checkout for recovery and tested command examples.
+Start with the silhouette, the intended focal point and three value masses. At thumbnail size, check which edge draws the eye first. Remove strokes until each remaining mark explains a plane, overlap or reflection. Read [drawing a new shot](references/shot.md) for nib choice, contour edits, lighting passes and the shared files for animation.
+
+For the fixed cast in *The Long Way*, use the [M55 rehearsal](references/rehearsal.md) and `docs/REHEARSAL.md`. For other subjects use the general shot tools. Run `"$HOME/.codex/skills/svg-agent-draw/draw.sh" --version` to check all four installed folders. The draw wrapper is at the root of its skill folder. Use `draw.sh` for MoonXML or JSON IR. Inspect native SVG with the rig wrapper.
 
 Work on a local copy. Keep the original drawing, named layers and art source with the project. For an example, open `examples/trial/summit.svg` in the checkout. Its badge is a separate path above the motif.
 

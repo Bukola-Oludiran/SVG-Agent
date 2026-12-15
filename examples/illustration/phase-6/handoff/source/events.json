@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "points": {
+    "handle": {
+      "target": "swing",
+      "local": [
+        320,
+        68
+      ]
+    },
+    "pin": {
+      "target": "bracket",
+      "local": [
+        320,
+        68
+      ]
+    }
+  },
+  "events": [
+    {
+      "id": "pose-0",
+      "time": 0,
+      "pairs": [
+        [
+          "handle",
+          "pin"
+        ]
+      ]
+    },
+    {
+      "id": "pose-18",
+      "time": 0.75,
+      "pairs": [
+        [
+          "handle",
+          "pin"
+        ]
+      ]
+    },
+    {
+      "id": "pose-30",
+      "time": 1.25,
+      "pairs": [
+        [
+          "handle",
+          "pin"
+        ]
+      ]
+    },
+    {
+      "id": "pose-21",
+      "time": 0.875,
+      "pairs": [
+        [
+          "handle",
+          "pin"
+        ]
+      ]
+    },
+    {
+      "id": "pose-33",
+      "time": 1.375,
+      "pairs": [
+        [
+          "handle",
+          "pin"
+        ]
+      ]
+    }
+  ]
+}

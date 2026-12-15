@@ -1,0 +1,10 @@
+# Block, expose and revise
+
+Use the file names and commands in `docs/SHOT-HANDOFF.md` under `SVG_AGENT_DIR`. Read `brief.md` and inspect `source/art.svg`. Put raw version 1 MotionSpec in `source/motion.json`. See [motion format](motion-format.md) for track properties and pivots.
+
+1. Write a frame chart with start, anticipation, contact, peak, settle and read hold. Frame numbers start at zero. Divide each frame number by fps for Motion key times. Keep full precision. Use `ease:"hold"` on outgoing keys to test the poses before adding easing.
+2. Animate one parent for each fixed grip. Add a breakdown on either side of contact to control spacing and wrist angle. Keep the prop planted through the contact interval. A turn that changes overlap needs a new drawing. M77 guides arcs and M80 checks corresponding contour shapes in `docs/ILLUSTRATION.md`.
+3. For drawing swaps use `source/exposures.json`. Put complete, named alternate groups directly under the layer group. Set the initial alternate opacities to 1 and 0 in the artwork. Give each layer one drawing per frame. Ranges include start and exclude end. Do not key the same visibility twice.
+4. For a blink, replace the whole eye interior, lashes and outline together. A sample at 24 fps uses open through frame 19, half at 20, shut at 21–22, half at 23, then open. Draw the closed seam around the globe. Check both corners for leaking iris pixels and highlights. Adjust timing to the acting.
+5. Build and inspect `original/project.json` with the animation wrapper and [event probes](event-probes.md). Check the measured gap at the extremes. Step every frame across closures, hand changes and reversals with the film camera. A shared parent can hide a badly drawn contact even with zero measured gap.
+6. Record the track IDs that own the gesture in `review.md`. For a late edit, shift both the departure hold key and the arrival keys. Include dependent sleeve channels. Leave the eyes and environment on the original clock unless specifically requested. Move any attached probe times in a copy. Compare the new contact and both neighboring frames. Keep the original files.

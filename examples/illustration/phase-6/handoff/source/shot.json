@@ -1,0 +1,8 @@
+{
+  "title": "Beacon",
+  "width": 640,
+  "height": 360,
+  "frames": 48,
+  "fps": 24,
+  "background": "#102139"
+}

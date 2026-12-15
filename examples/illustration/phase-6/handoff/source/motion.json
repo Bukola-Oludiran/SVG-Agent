@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "seed": 1,
+  "presets": [],
+  "tracks": [
+    {
+      "id": "swing-turn",
+      "target": "swing",
+      "property": "rotation",
+      "pivot": {
+        "kind": "point",
+        "space": "document",
+        "x": 320,
+        "y": 68
+      },
+      "keys": [
+        {
+          "time": 0,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 0.25,
+          "value": 0,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 0.75,
+          "value": 23,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.25,
+          "value": -9,
+          "ease": "sine.inOut"
+        },
+        {
+          "time": 1.9583333333333333,
+          "value": 0,
+          "ease": "sine.inOut"
+        }
+      ]
+    }
+  ],
+  "sequences": []
+}

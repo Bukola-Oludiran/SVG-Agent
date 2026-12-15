@@ -766,3 +766,7 @@ Use `examples/illustration/phase-6/correction.ts` for a complete plan and `src/f
 - `review.json` records the evidence and remaining findings. `recipe.json` binds each edit to its input and output revisions. `comparison.json` records camera crops, renderer, timing, false alarms and before-and-after continuity findings. The trial checks forward replay, undo, the audio schedule and every restored frame against a fresh clean render.
 
 These checks require authored IDs, landmarks and limits. An occluded drawing can look empty. A camera move can trigger a jump. A clean result covers the declared cases and views only. Review artistic intent before accepting a new film.
+
+## M82 · Skill rehearsal and late revisions
+
+Use the [single-shot handoff](SHOT-HANDOFF.md) to turn named SVG artwork, motion keys and optional drawing exposures into an editable film. The signal lamp example includes a contact test, a color edit and a timing change. See the [glassblower rehearsal](M82-REHEARSAL.md) for evidence and remaining portrait risks.

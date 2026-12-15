@@ -1,11 +1,13 @@
 ---
 name: svg-agent-rig
-description: Rig SVG, MoonXML or Scopper artwork for Motion Studio. Bind per-view joints, named sockets, handed grips, mesh weights and rest bones. Repair attachment and deformation errors.
+description: Plan SVG-Agent attachments, pivots, deforming contours, surfaces, meshes and occlusion changes. Bind joints and check extreme poses and hand contacts.
 ---
 
-# Build an editable mesh rig
+# Plan a rig for the drawing
 
-For character production, use the [rehearsal guide](references/rehearsal.md). Check the installed release with `--version` on the wrapper before handing work to another skill. See `docs/REHEARSAL.md` in the selected checkout for recovery and tested command examples.
+For new artwork, start with [rig choices and extreme poses](references/shot.md). Mark the protected shapes, their pivots, the visible grip and what passes in front. A rigid group often suffices. Use the mesh procedure below when the surface must bend.
+
+For the fixed cast in *The Long Way*, use the [M55 rehearsal](references/rehearsal.md) and `docs/REHEARSAL.md`. For other subjects use the general shot tools. Run this skill's wrapper with `--version` to check all four folders against the selected checkout.
 
 The `docs/TRIAL.md` pickup example uses rigid SVG groups. Keep the shoulder and elbow pivots, hand marker, prop handle and named parent groups when updating its art. For a mesh, run separate skinning and texture checks. The SVG paint trial does not verify mesh rebinding.
 

@@ -11,6 +11,10 @@ if [[ ! -f "$loader" ]]; then echo "Set SVG_AGENT_DIR to a checkout with npm ci 
 if [[ "${1:-}" == --version ]]; then
   exec node "$SVG_AGENT_DIR/scripts/rehearsal/skills.mjs" "$skill_dir/../.."
 fi
+if [[ "${1:-}" == shot ]]; then
+  shift
+  exec node --import "$loader" "$SVG_AGENT_DIR/scripts/shot-handoff.mts" "$@"
+fi
 if [[ "${1:-}" == rehearsal ]]; then
   shift
   exec node --import "$loader" "$SVG_AGENT_DIR/scripts/rehearsal/cli.mts" "$@"

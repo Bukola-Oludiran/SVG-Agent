@@ -1,11 +1,13 @@
 ---
 name: svg-agent-direct
-description: Direct editable SVG-Agent films. Manage shots, cast continuity, scoped revisions, projected cameras, sound, captions, offline playback, MP4 delivery and HyperFrames clips.
+description: Direct SVG-Agent shots and films. Assemble an editable shot, retime a selected action, review continuity across cuts and deliver offline playback or MP4.
 ---
 
 # Direct an editable short film
 
-For character production, use the [rehearsal guide](references/rehearsal.md). Check the installed release with `--version` on the wrapper before handing work to another skill. See `docs/REHEARSAL.md` in the selected checkout for recovery and tested command examples.
+For new work read [the shot handoff](references/shot.md). It covers the shared files, a single-shot builder, local paint and timing revisions, and the checks before delivery. Track the camera, light, sound and weather on one film clock. Keep the editable source with the rendered result.
+
+For the fixed cast in *The Long Way*, use the [M55 rehearsal](references/rehearsal.md) and `docs/REHEARSAL.md`. For other subjects use the general shot tools. Run this skill's wrapper with `--version` to check all four folders against the selected checkout.
 
 For the legacy pickup trial, follow `docs/TRIAL.md`. Inspect both sides of the cut, the sampled grip and the two exported shot projects. Check the video row in `results.json` before reporting delivery. A skipped encoder or backend does not count as a pass.
 
