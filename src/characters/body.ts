@@ -146,6 +146,7 @@ const planSchema = z
           .object({
             target: id,
             keys,
+            airborneUntil: frame.optional(),
             owners: z
               .array(z.object({ frame, actor: id, socket: id }).strict())
               .min(1)
@@ -222,14 +223,18 @@ function match(input: string[], expected: string[], what: string) {
   )
     throw Error('Missing or unknown ' + what)
 }
-function checkKeys(list: { frame: number }[], frames: number) {
+function checkKeys(list: { frame: number }[], frames: number, first = 0) {
   if (
-    list[0]!.frame !== 0 ||
+    list[0]!.frame !== first ||
     list.some(
       (k, i) => k.frame >= frames || (i > 0 && list[i - 1]!.frame >= k.frame),
     )
   )
-    throw Error('Keyframes must start at zero and increase inside the shot')
+    throw Error(
+      first
+        ? 'First owner must start at impact and increase inside the shot'
+        : 'Keyframes must start at zero and increase inside the shot',
+    )
 }
 function select<T extends { frame: number }>(list: T[], f: number) {
   let lo = 0,
@@ -303,7 +308,7 @@ export function parseBodyPlan(input: unknown) {
   for (const t of p.targets) checkKeys(t.keys, p.frames)
   for (const prop of p.props) {
     checkKeys(prop.keys, p.frames)
-    checkKeys(prop.owners, p.frames)
+    checkKeys(prop.owners, p.frames, prop.airborneUntil)
   }
   for (const a of p.actors) {
     checkKeys(a.root, p.frames)
@@ -378,6 +383,11 @@ function validate(rig: BodyRig, plan: BodyPlan) {
         const p = rig.props.find((p) => p.target === g.prop)
         if (!p?.handles.some((h) => h.socket === g.handle))
           throw Error('Unknown handle ' + g.handle + ' on ' + g.prop)
+        if (
+          g.start <
+          (plan.props.find((p) => p.target === g.prop)!.airborneUntil ?? 0)
+        )
+          throw Error('Grip precedes landing on ' + g.prop)
         const list = contacts.get(g.prop) ?? []
         if (
           list.some(
@@ -456,6 +466,7 @@ function footGoal(
 }
 
 function handGoal(
+  plan: BodyPlan,
   h: ActorPlan['hands'][number],
   cast: Cast,
   root: Point,
@@ -472,6 +483,11 @@ function handGoal(
   }
   for (const g of h.grips) {
     if (time < g.start - g.reach || time >= g.end + g.release) continue
+    if (
+      time < g.start &&
+      plan.props.find((p) => p.target === g.prop)?.airborneUntil === g.start
+    )
+      return { ...rest, hand: 'open' }
     const prop = props.get(g.prop)!
     const handle = rig.props
       .find((p) => p.target === g.prop)!
@@ -523,6 +539,7 @@ function poseAt(rig: BodyRig, plan: BodyPlan, frame: number): BodyFrame {
       const goal =
         limb.kind === 'arm'
           ? handGoal(
+              plan,
               role.hands.find((h) => h.socket === limb.socket)!,
               a,
               pivot,
@@ -574,7 +591,12 @@ function poseAt(rig: BodyRig, plan: BodyPlan, frame: number): BodyFrame {
   }
   // Both hands may touch different handles. Exactly one wrist drives the
   // rigid object's position throughout each half-open ownership interval.
-  const owners = plan.props.map((p) => {
+  const owners = plan.props.flatMap((p) => {
+    if (frame < (p.airborneUntil ?? 0)) {
+      const free = props.get(p.target)!
+      place(p.target, free.point, free.angle)
+      return []
+    }
     const { actor, socket } = p.owners[select(p.owners, frame)]!
     const c = contacts.find((c) => c.actor === actor && c.socket === socket)!
     const handle = rig.props

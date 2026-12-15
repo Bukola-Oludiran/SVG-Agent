@@ -47,7 +47,11 @@ The generic commands work with an SVG Studio project. Use the project’s SVG fi
 
 ## Evidence and limits
 
-Mira has 13 head drawings from 0° to 106°. The shoulders, hips and each foot have seven drawings apiece. The [artwork](../scripts/turn/art.mts) uses separate contours, eye sockets, lid apertures and mouth drawings. The [director’s plan](../scripts/turn/demo.mts) adds short vowel cues to the saved Kokoro timings. These edits preserve the original recordings. The film uses a camera crop to follow the passenger’s reply.
+M51 expands Mira’s 13 original head drawings to 38 views from 0° to 106°. The head construction samples the gaps between landmark views at most three degrees apart. The far eye moves under a curved mask before it disappears at 68°. All open and partially closed lids follow the same gaze. Closed drawings contain no pupil. A single nose tip connects the internal bridge and the profile. Extra mouth drawings ease changes in expression outside speech.
+
+The demo upgrades saved M50 turns with the original artwork and bindings. It preserves every angle and exposure key. The generic commands still require the base that matches the plan.
+
+The shoulders, hips and each foot have seven drawings apiece. The [artwork](../scripts/turn/art.mts) uses separate contours, eye sockets, lid apertures and mouth drawings. The [director’s plan](../scripts/turn/demo.mts) adds short vowel cues to the saved Kokoro timings. These edits preserve the original recordings. The film uses a camera crop to follow the passenger’s reply.
 
 This is a drawing substitution system. The artist supplies the hidden sides, intermediate contours and overlap decisions. A large gap between drawings will still show a jump. The skeleton retains its existing attachment points. The editor changes view timing and angles. To move a joint or change the walk, edit the underlying spatial performance and bake it again.
 

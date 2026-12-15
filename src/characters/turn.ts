@@ -121,6 +121,26 @@ function active<T extends { frame: number }>(keys: T[], f: number) {
   }
   return low
 }
+// Sample an artist's continuous head construction between its landmark
+// views. Keep the authored angles exact. View selection still uses one
+// opaque drawing at a time, including at changes of eye visibility.
+export function inbetweenViews(landmarks: number[], maxGap: number) {
+  if (!Number.isFinite(maxGap) || maxGap <= 0 || !landmarks.length)
+    throw Error('Expected angle landmarks and a positive gap')
+  const result: number[] = []
+  for (const [i, a] of landmarks.entries()) {
+    const prev = landmarks[i - 1]
+    if (!yaw.safeParse(a).success || (prev !== undefined && a <= prev))
+      throw Error('Expected increasing angle landmarks')
+    if (prev !== undefined) {
+      const n = Math.ceil((a - prev) / maxGap)
+      if (result.length + n > 128) throw Error('Too many turn views')
+      for (let j = 1; j < n; j++) result.push(prev + ((a - prev) * j) / n)
+    }
+    result.push(a)
+  }
+  return result
+}
 // Roundoff in easing must not select a different drawing at a midpoint.
 export function turnAt(axis: Axis, f: number) {
   const i = active(axis.keys, f)

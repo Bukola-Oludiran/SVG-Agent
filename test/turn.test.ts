@@ -1,5 +1,10 @@
 import { it, expect } from 'vitest'
-import { bakeTurn, parseTurn, turnAt } from '../src/characters/turn'
+import {
+  bakeTurn,
+  parseTurn,
+  turnAt,
+  inbetweenViews,
+} from '../src/characters/turn'
 import { emptyMotion, compileMotion, parseProject } from '../src/motion/core'
 import { fingerprint } from '../src/film/continuity/schema'
 function fixture() {
@@ -138,4 +143,17 @@ it('rejects unknown and repeated views and missing mouth cues', () => {
   v.target = 'side'
   turn.exposures[0]!.keys[0]!.value = 'absent'
   expect(() => bakeTurn(base, turn)).toThrow(/exposure/)
+})
+
+it('preserves construction landmarks and bounds the yaw gap on each side of profile', () => {
+  const angles = inbetweenViews([-8, 0, 68, 90, 106], 3)
+  expect(angles).toEqual(expect.arrayContaining([-8, 0, 68, 90, 106]))
+  for (let i = 1; i < angles.length; i++)
+    expect(angles[i]! - angles[i - 1]!).toBeLessThanOrEqual(3.000001)
+  for (const fn of [
+    () => inbetweenViews([0, 0], 1),
+    () => inbetweenViews([0, 1], 0),
+    () => inbetweenViews([0, 60], 0.01),
+  ])
+    expect(fn).toThrow()
 })

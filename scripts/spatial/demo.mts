@@ -14,7 +14,7 @@ import { turnHead } from './turn.mts'
 import { depot } from './depot.mts'
 
 const parts = ['relax', 'open', 'turn', 'grip', 'release'] as const
-function bank(actor: 'mira' | 'sol', scale: number) {
+export function bank(actor: 'mira' | 'sol', scale: number) {
   const tip = actor + '-near-hand'
   const art = parts.map((pose) => ({ pose, ...handArt(actor, pose) }))
   const half = (back: boolean) => {

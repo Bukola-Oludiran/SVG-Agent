@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-__HASH__'; media-src data:; base-uri 'none'; form-action 'none'">
+<title>Orbital Post · Night Shift</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#77f3d6;--gold:#ffce77;--line:#42395d;--paper:#fff5dd;--sub:#c6bfdc}
+body{margin:auto;background:#141227;color:var(--paper);font:15px/1.4 system-ui,sans-serif;max-width:1760px;padding:2vw 3vw}
+header,footer,nav,.row,.bar,figcaption{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer,.bar,figcaption{justify-content:space-between}
+code,output{color:var(--mint);font:600 13px/1.5 ui-monospace,monospace;letter-spacing:.04em}
+h1{font-size:clamp(28px,3vw,44px);letter-spacing:-.05em;margin:0}
+button,input,select{font:inherit;border:1px solid var(--line);border-radius:8px;background:#27213f;color:var(--paper);padding:8px 13px;min-width:0;max-width:100%}
+button,select,input[type=range]{cursor:pointer}button:hover{border-color:var(--mint)}
+.primary{background:var(--mint);color:#17132e;border-color:transparent;font-weight:700}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0 12px}
+figure,section{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#201c35}
+figcaption{font-weight:650;padding:10px 16px}
+figure:first-child code,#time{color:var(--gold)}
+section{padding:15px 18px;margin-top:12px}
+input[type=range]{padding:0;accent-color:var(--mint)}
+#seek{flex:1;min-width:95px;width:100%}
+#time{min-width:52px}#play{width:88px}
+nav{margin-top:12px;gap:6px}nav button{border-radius:20px;font-size:13px}
+label{display:grid;gap:5px;color:var(--sub);font-size:14px}
+label:first-child{flex:1}
+#frame{width:90px}#strength{height:32px}
+.edit{align-items:end;gap:14px}
+footer{margin-top:16px;color:var(--sub);font-size:14px}
+#status{color:var(--gold);margin:10px 0 0;overflow-wrap:anywhere}
+#check{color:var(--mint)}#cue{color:var(--sub);margin-left:auto}
+@media(max-width:740px){main{grid-template-columns:1fr;gap:8px;margin-top:12px}section{padding:11px}button,select{font-size:13px;padding:8px}figcaption{padding:6px 10px}body{padding:14px 3%}#cue{margin:0}#seek{order:2;flex-basis:100%}.edit label:first-child{flex-basis:100%}}
+</style></head><body>
+<header><div><code>ORBITAL POST &nbsp; / &nbsp; ACTING STUDIO</code><h1>Night Shift</h1></div>
+<div class="row"><button id="save">Save edit</button><button id="film">Save film</button></div></header>
+<main><figure><figcaption>Restrained <code>WINDUP · F28</code></figcaption><div id="left"></div></figure>
+<figure><figcaption>Edited take <code id="label"></code></figcaption><div id="right"></div></figure></main>
+<section><div class="row"><button id="play" class="primary">Play 1×</button><button id="prev" aria-label="Previous frame">‹</button><input id="seek" type="range" aria-label="Frame" min="0" value="0"><button id="next" aria-label="Next frame">›</button><output id="time"></output></div>
+<nav><button data-key="windup">Windup</button><button data-key="whip">Sleeve</button><button data-key="impact">Catch</button><button data-key="absorb">Recovery</button><button data-key="smile">Smile</button><span id="cue"></span></nav></section>
+<section><div class="row edit">
+<label>Pose<select id="key"></select></label>
+<label>Frame<input id="frame" type="number" min="0" required></label>
+<label><span>Strength &nbsp;<output id="percent"></output></span><input id="strength" type="range" min="0" max="100"></label>
+<button class="primary" id="apply">Apply</button><button id="origin">Original timing</button><button id="later">+6 frames</button><button id="reset">Reset</button>
+</div><p role="status" id="status"></p></section>
+<footer><span id="check"></span><span>SVG-Agent &nbsp; / &nbsp; M51 &nbsp; · &nbsp; 24 fps</span></footer>
+<script type="application/json" id="data">__DATA__</script><script>__SCRIPT__</script></body></html>

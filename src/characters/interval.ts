@@ -187,7 +187,7 @@ export function contactAt(p: PoseInterval, role: string, frame: number) {
   )
   return c ? (c.point ?? p.character.props[c.prop!]!.handle) : undefined
 }
-function spacing(x: number, kind: Spacing) {
+export function spacing(x: number, kind: Spacing) {
   switch (kind) {
     case 'linear':
       return x

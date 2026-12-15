@@ -10,7 +10,7 @@ In *Return Policy*, George carries a planet to the counter, sets it down and sta
 
 **The next test** is one uninterrupted shot. A courier turns toward a customer mid-sentence, stands, steps around a counter and passes over a parcel. The camera moves. The customer changes their mind. Can an artist revise that last reaction without rebuilding the exchange?
 
-M46 provides a model sheet for Mira, the courier. [M47](FACIAL-ACTING.md) adds facial controls. [M48](DIALOGUE.md) adds dialogue editing and an offline audition. [M49](FULL-BODY.md) adds full-body actions, measured contacts and a handoff editor. [M49.1](SPATIAL.md) adds perspective, depth-aware contact and inward grips. [M50](TURNS.md) adds speaking turns, independent body timing and layer changes. The [reference map](BODY-REFERENCES.md) identifies production tools and design sources. M51–M54 extend these tools. **M55 updates and verifies all four SVG-Agent skills before production starts on M56**, the original five-minute pilot. The remaining milestones describe planned work and acceptance tests.
+M46 provides a model sheet for Mira, the courier. [M47](FACIAL-ACTING.md) adds facial controls. [M48](DIALOGUE.md) adds dialogue editing and an offline audition. [M49](FULL-BODY.md) adds full-body actions, measured contacts and a handoff editor. [M49.1](SPATIAL.md) adds perspective, depth-aware contact and inward grips. [M50](TURNS.md) adds speaking turns, independent body timing and layer changes. The [reference map](BODY-REFERENCES.md) identifies production tools and design sources. [M51](EXPRESSIVE.md) adds retiming, pose holds, motion smears and intermediate face drawings. M52–M54 extend these tools. **M55 updates and verifies all four SVG-Agent skills before production starts on M56**, the original five-minute pilot. The remaining milestones describe planned work and acceptance tests.
 
 ### Delivery order
 
@@ -86,7 +86,7 @@ See [Just a Box](TURNS.md) for the speaking turn, editor and verification comman
 
 ### M51 · Expressive inbetweens
 
-Let artists mark the important poses, anticipation, passing positions, fast stretches and recovery. Protect selected drawings and contact frames during retiming. Support a held drawing or a hand-drawn motion smear for fast movement.
+See [Night Shift](EXPRESSIVE.md) for the two takes and offline editor. Mark anticipation, passing, stretch, impact and recovery poses. Edit timing and strength while protecting selected drawings, grips and planted feet. The revised [speaking turn](TURNS.md) also uses intermediate face drawings, partial-blink gaze and a curved mask for the far eye.
 
 **Acceptance test.** Produce restrained and exaggerated versions of the same catch. Change the preparation by six frames. Confirm that the protected impact drawing and contact targets survive. Compare the two versions at normal speed.
 

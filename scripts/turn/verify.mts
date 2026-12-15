@@ -133,7 +133,8 @@ export async function inspectTurn(page: Page, out: string) {
           const closed = lids[0]!.id.endsWith('-8')
           const pupil = lids[0]!.querySelector('[id$="-pupil"]')
           check(closed === !pupil, 'pupil')
-          if (pupil && lids[0]!.id.endsWith('-0')) {
+          if (pupil) {
+            check(on(pupil.id), 'pupil visibility')
             const iris = pupil.querySelector('circle')!
             const center = DOMMatrix.fromMatrix(
               iris.getScreenCTM()!,
@@ -182,7 +183,14 @@ export async function inspectTurn(page: Page, out: string) {
     },
   )
   assert.deepEqual(errors, [])
-  assert.equal(rows[122]!.head, 'look-90')
+  for (const row of scene.report.samples) {
+    const { angle, target } = row.axes[0]!
+    assert.ok(
+      Math.abs(angle - Number(target.slice(5))) <= 1.50001,
+      'Sparse head view at ' + row.frame,
+    )
+  }
+  assert.equal(rows[122]!.head, 'look-93')
   assert.ok(scene.report.samples[123]!.axes[0]!.angle > 90)
   assert.equal(scene.report.samples[120]!.axes[0]!.angle < 90, true)
   const summary = {

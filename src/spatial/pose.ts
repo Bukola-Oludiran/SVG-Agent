@@ -81,6 +81,7 @@ function footDepth(
 }
 
 function reach(
+  plan: BodyPlan,
   lens: Lens,
   rig: BodyRig,
   stage: Stage,
@@ -106,6 +107,16 @@ function reach(
   }
   for (const g of h.grips) {
     if (f < g.start - g.reach || f >= g.end + g.release) continue
+    // Reach for the interception point. Following a flying object's current
+    // position would pull the arm off the shoulder before the catch.
+    if (
+      f < g.start &&
+      plan.props.find((p) => p.target === g.prop)?.airborneUntil === g.start
+    )
+      return {
+        ...rest,
+        pose: binding.turn && g.start - f <= 2 ? 'turn' : 'open',
+      }
     const { center, yaw, roll } = objects.get(g.prop)!
     const point = rig.props
       .find((p) => p.target === g.prop)!
@@ -209,32 +220,35 @@ export function poseStage(
     if (layer.kind === 'plane' || layer.kind === 'floor') pose.order = -1e8 + i
     parts[layer.target] = pose
   }
-  const owners = stage.props.map((p) => {
-    const cue = plan.props.find((o) => o.target === p.target)!
-    const flat = sampleBodyKeys(cue.keys, f)
-    const { a, b, lerp } = interval(p.depth, f)
-    const yaw = lerp(a.yaw, b.yaw),
-      roll = flat.angle
-    const center: V3 = [...flat.point, lerp(a.z, b.z)]
-    centers[p.target] = center
-    const handles = rig.props
-      .find((o) => o.target === p.target)!
-      .handles.map((h) => h.point)
-    const face = propFace(lens, center, yaw, roll, handles)
-    parts[p.target] = face
-    objects.set(p.target, { center, yaw, roll, order: face.order })
-    for (const section of p.sections)
-      parts[section.target] = propFace(
-        lens,
-        center,
-        yaw,
-        roll,
-        handles,
-        section.offset,
-      )
-    const { actor, socket } = cue.owners.filter((o) => o.frame <= f).at(-1)!
-    return { target: p.target, actor, socket }
-  })
+  const owners = stage.props
+    .map((p) => {
+      const cue = plan.props.find((o) => o.target === p.target)!
+      const flat = sampleBodyKeys(cue.keys, f)
+      const { a, b, lerp } = interval(p.depth, f)
+      const yaw = lerp(a.yaw, b.yaw),
+        roll = flat.angle
+      const center: V3 = [...flat.point, lerp(a.z, b.z)]
+      centers[p.target] = center
+      const handles = rig.props
+        .find((o) => o.target === p.target)!
+        .handles.map((h) => h.point)
+      const face = propFace(lens, center, yaw, roll, handles)
+      parts[p.target] = face
+      objects.set(p.target, { center, yaw, roll, order: face.order })
+      for (const section of p.sections)
+        parts[section.target] = propFace(
+          lens,
+          center,
+          yaw,
+          roll,
+          handles,
+          section.offset,
+        )
+      if (f < (cue.airborneUntil ?? 0)) return undefined
+      const { actor, socket } = cue.owners.filter((o) => o.frame <= f).at(-1)!
+      return { target: p.target, actor, socket }
+    })
+    .filter((owner) => owner !== undefined)
   for (const a of rig.actors) {
     const actor = stage.actors.find((s) => s.id === a.id)!,
       role = plan.actors.find((c) => c.id === a.id)!
@@ -271,7 +285,19 @@ export function poseStage(
       if (limb.kind === 'arm') {
         const h = role.hands.find((h) => h.socket === socket)!
         const binding = actor.hands.find((b) => b.socket === socket)!
-        goal = reach(lens, rig, stage, objects, a, limb, h, binding, pivot, f)
+        goal = reach(
+          plan,
+          lens,
+          rig,
+          stage,
+          objects,
+          a,
+          limb,
+          h,
+          binding,
+          pivot,
+          f,
+        )
         const drawings = drawingIds(limb, binding, role, stage)
         const grip = limb.drawings.grip
         const style = goal.policy?.style

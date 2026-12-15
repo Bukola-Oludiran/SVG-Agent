@@ -528,6 +528,13 @@ export function room() {
 // Reuse the same MoonXML drawings on separate depth planes in the spatial shot.
 export const stationArt = {
   layer,
+  dot,
+  oval,
+  star,
+  gradient,
+  path,
+  part,
+  l,
   defs,
   starscape,
   aurelia,

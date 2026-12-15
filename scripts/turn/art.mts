@@ -18,9 +18,12 @@ import { aperture, mouths } from '../face/art.mts'
 import type { PropertyTrack } from '../../src/motion/core'
 import { shapes } from '../../src/film/voice'
 
-export const angles = [0, 10, 20, 30, 40, 50, 60, 68, 76, 83, 90, 98, 106]
+import { inbetweenViews } from '../../src/characters/turn'
+export const angles = inbetweenViews([0, 30, 60, 68, 76, 90, 106], 3).map(
+  Math.round,
+)
 export const bodyAngles = [0, 15, 30, 45, 60, 75, 90]
-export const lips = [...shapes, 'smile', 'gasp'] as const
+export const lips = [...shapes, 'smile', 'gasp', 'soft'] as const
 const skin = '#b85a3a',
   shade = '#893d3a',
   hair = '#292044',
@@ -34,7 +37,7 @@ const bank = (angles: number[], id: string, draw: (a: number) => string) =>
 type Beats = [number, number][]
 // Each angle has its own contour, feature spacing, eye sockets and lip bank.
 // Keep the neck pivot fixed as the ear crosses the centre of the head.
-export function turnArt() {
+export function turnArt(views = angles, blinks = [18, 91, 158, 198]) {
   const tracks: PropertyTrack[] = []
   const add = (
     target: string,
@@ -55,9 +58,9 @@ export function turnArt() {
     })
   }
   const lids: Beats = [[0, 0]]
-  for (const f of [18, 91, 158, 198])
+  for (const f of blinks)
     [2, 5, 8, 8, 5, 2, 0].forEach((v, i) => lids.push([f + i, v]))
-  const head = bank(angles, 'look-', (a) => {
+  const head = bank(views, 'look-', (a) => {
     const id = 'look-' + a
     const t = Math.min(a / 90, 1),
       back = Math.max(0, (a - 90) / 16)
@@ -65,15 +68,21 @@ export function turnArt() {
     const chin = 4 + 34 * s + 3 * back,
       left = -54 + 36 * t + 10 * back,
       right = 54 + 8 * s - 3 * back
-    const nose = Math.max(0, Math.min(1, (a - 55) / 35))
+    // The bridge crosses the far socket before it breaks the silhouette.
+    // The interior line and the outer edge share the same moving tip.
+    const nx = 1 + 59 * Math.sin(t * 1.52) - 3 * back
+    const tip = nx + 6 + 5 * t
+    const edge = Math.max(right - 1, tip)
+    const fold = Math.min(right - 1, nx - 3)
+
     const face =
       path(
         m(left, 122) +
           q(left - 3, 78, 8 + 28 * t, 79) +
           q(right + 3, 79, right, 121) +
           q(right - 1, 129, right - 1, 135) +
-          l(right + 10 * nose, 143) +
-          q(right + 10 * nose, 148, right - 2, 149) +
+          l(edge, 144) +
+          q(edge, 148, right - 2, 149) +
           c(right - 3, 166, right - 7, 179, chin, 181) +
           q(left - 2, 178, left, 145) +
           close,
@@ -87,23 +96,16 @@ export function turnArt() {
           close,
         shade,
       )
-    const nx = 1 + 55 * t
     const bridge =
-      a < 76
-        ? path(
-            m(nx - 3, 133) +
-              q(nx - 1, 140, nx + 6, 145) +
-              q(nx + 6, 150, nx - 4, 149),
-            skin,
-            2.2,
-          ) +
-          path(
-            m(nx - 9, 149) +
-              q(nx, 155, nx + 6, 146) +
-              q(nx + 1, 156, nx - 9, 149),
-            shade,
-          )
-        : stroke(m(right - 3, 149) + l(right - 9, 149), ink, 2.3)
+      stroke(
+        m(fold, 133) + q(fold + 1, 139, tip, 144) + q(tip, 149, nx - 5, 149),
+        ink,
+        2.45,
+      ) +
+      path(
+        m(nx - 8, 150) + q(nx, 154, nx + 4, 149) + q(nx, 157, nx - 8, 150),
+        shade,
+      )
     const fx = -53 + 43 * t + 15 * back
     const fringe =
       path(
@@ -113,8 +115,8 @@ export function turnArt() {
           q(74, 91, 60, 110) +
           q(52, 108, 49, 96) +
           q(39, 103, 32, 91) +
-          q(20, 107, 5, 97) +
-          q(-6, 112, fx + 14, 106) +
+          q(23, 107, 5 + 20 * t, 97) +
+          q(-6 + 25 * t, 112, fx + 14, 106) +
           q(fx + 19, 126, fx, 142) +
           close,
         hair,
@@ -151,7 +153,7 @@ export function turnArt() {
           'visible',
           lids.map(([f, v]) => [f, Number(i === v)]),
         )
-        if (i === 0) {
+        if (i !== 8) {
           // Document offsets do not inherit the narrowing of the socket.
           // Keep the gaze inside the visible aperture as the face turns.
           add(
@@ -225,7 +227,7 @@ export function turnArt() {
       )
       const cheekX = dir < 0 ? -3 : -11
       const cheek =
-        dir < 0 && a >= 60
+        dir < 0 && a >= 48
           ? ''
           : compile(
               oval(cheekX, 19, dir < 0 ? 6.5 : 10, 4.7, '#ca5437') +
@@ -241,26 +243,33 @@ export function turnArt() {
     }
     const near = eye(
       'near',
-      -25 + 66 * t + 2 * back,
+      -25 + 60 * Math.sin(t * 1.32) + 2 * back,
       131,
-      1 - 0.13 * t * t - 0.24 * back,
+      1 - 0.13 * t * t - 0.13 * back,
     )
-    const farWidth = Math.max(0.16, 1 - 1.87 * t * t)
+    // Keep the globe round behind a closing wedge of visible cheek.
+    // Mask brow, lashes, lids and iris together in head space.
+    const hide = Math.max(0, (a - 48) / 20)
+    const apertureLeft = Math.max(3, nx - 7)
+    const apertureRight = right - 2
+    const farX = 25 + 40 * Math.sin(1.48 * t) + 13 * hide * hide
+    const farWidth = 1 - 0.35 * t
+    const clip = id + '-plane'
     const far =
-      a < 68
-        ? eye(
-            'far',
-            Math.min(25 + 34 * Math.sin(t * 1.9), right - 17 * farWidth - 1),
-            130 - 2 * t,
-            farWidth,
-          )
-        : ''
-    const art = mouths()
-    const mx = 1 + 42 * s + 1 * back
+      a >= 68
+        ? ''
+        : `<defs><clipPath id="${clip}"><path d="M${apertureLeft} 94 H${apertureRight - 6} Q${apertureRight + 3} 110 ${apertureRight - 1} 134 L${apertureRight - 1} 143 Q${apertureLeft + 2} 138 ${apertureLeft} 130Z"/></clipPath></defs><g clip-path="url(#${clip})">` +
+          eye('far', farX, 130 - 2 * t, farWidth) +
+          '</g>'
+    const art = {
+      ...mouths(),
+      soft: compile(stroke(m(-13, -0.5) + q(-4, 6, 12, -1.5), ink, 2.8)),
+    }
+    const mx = 1 + 43 * s + 1 * back
     const mouth = place(
       mx,
       159,
-      1.07 - 0.39 * t - 0.24 * back,
+      1.07 - 0.39 * t - 0.12 * back,
       lips
         .map((n) =>
           group(id + '-' + n, art[n === 'seal' ? 'press' : n], n === 'rest'),
@@ -273,7 +282,7 @@ export function turnArt() {
       -161,
       0.925,
       hairBase(-34 * s, -7 * s) +
-        (a < 20 ? ear(53, 144, -1, false) : '') +
+        (a < 24 ? ear(53 - 11 * t, 144, -1, false) : '') +
         compile(face + fringe) +
         far +
         near +

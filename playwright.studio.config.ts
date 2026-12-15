@@ -17,6 +17,7 @@ export default defineConfig({
     'spatial.spec.ts',
     'spatial-editor.spec.ts',
     'turn.spec.ts',
+    'catch.spec.ts',
     'transitions.spec.ts',
     'storyboard.spec.ts',
   ],

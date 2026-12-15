@@ -1,3 +1,4 @@
+import { bakeActing, compareActing } from '../src/characters/expressive'
 import { it, expect } from 'vitest'
 import { fingerprint } from '../src/film/continuity/schema'
 import { compileMotion, emptyMotion, parseProject } from '../src/motion/core'
@@ -20,7 +21,7 @@ function fixture(style: 'wrap' | 'support' | 'push' | 'pinch' = 'wrap') {
   const group = (id: string, inner = mark) =>
     `<g id="${id}" data-motion-units="document">${inner}</g>`
   const gloves = (suffix: string) => ids.map((n) => group(n + suffix)).join('')
-  const source = `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100" viewBox="0 0 200 100">${['box', 'marker', 'torso', 'pelvis', 'head', 'bicep', 'fore', 'thigh', 'shin', 'boot', 'shade'].map((id) => group(id)).join('')}${group('front', gloves(''))}${group('back', gloves('-back'))}</svg>`
+  const source = `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100" viewBox="0 0 200 100">${['box', 'marker', 'torso', 'pelvis', 'head', 'bicep', 'fore', 'thigh', 'shin', 'boot', 'shade', 'clean', 'streak'].map((id) => group(id)).join('')}${group('front', gloves(''))}${group('back', gloves('-back'))}</svg>`
   const base = parseProject({
     version: 1,
     asset: { kind: 'svg', source },
@@ -307,4 +308,107 @@ it('does not silently accept a missing turn, a floating plant or a duplicate lay
   stage.groundY = 30
   stage.actors[0]!.hands[0]!.turn = 'grip'
   expect(run).toThrow(/turn drawing/)
+})
+
+function actingFixture() {
+  const { base, rig, plan, stage } = fixture()
+  plan.frames = 12
+  const p = plan.props[0]!,
+    g = plan.actors[0]!.hands[0]!.grips[0]!
+  p.airborneUntil = p.owners[0]!.frame = g.start = 4
+  g.reach = 2
+  g.end = 12
+  const poses = [
+    { id: 'start', frame: 0, kind: 'key' },
+    {
+      id: 'bend',
+      frame: 1,
+      kind: 'anticipation',
+      root: { point: [1, 1], angle: -1, head: -4 },
+    },
+    { id: 'swing', frame: 3, kind: 'passing' },
+    { id: 'catch', frame: 4, kind: 'impact' },
+    {
+      id: 'sink',
+      frame: 7,
+      kind: 'recovery',
+      hold: 1,
+      root: { point: [0, 2], angle: 1, head: 2 },
+    },
+    { id: 'last', frame: 11, kind: 'key' },
+  ]
+  const cue = {
+    target: 'streak',
+    kind: 'smear',
+    at: 'swing',
+    duration: 1,
+    minStrength: 0.5,
+  }
+  const recipe = {
+    version: 1,
+    actor: 'porter',
+    poses,
+    banks: [{ normal: 'clean', drawings: [cue] }],
+  }
+  const run = (edit: unknown = {}) =>
+    bakeActing(base, rig, plan, stage, recipe, edit)
+  return { run, recipe, cue, plan, stage, base, rig }
+}
+it('retimes the preparation, swaps a single drawing and keeps solved contacts fixed', () => {
+  const { run, plan, stage, base, rig } = actingFixture()
+  const a = run({ strength: 0 }),
+    b = run({ strength: 1, moves: [{ id: 'bend', frame: 2 }] })
+  expect(b.report).toMatchObject({ plants: 12, grips: 8 })
+  expect(compareActing(a.report, b.report)).toMatchObject({ locks: 3 })
+  const root = b.body.actors[0]!.root
+  expect(root[2]!.point).toEqual([1, 1])
+  expect(root[7]!.point).toEqual(root[8]!.point)
+  expect(plan.actors[0]!.root).toHaveLength(1)
+  const { sample } = bakeStage(base, rig, plan, stage)
+  expect(sample(3).owners).toEqual([])
+  expect(sample(4).owners[0]!.actor).toBe('porter')
+  const visible = (t: typeof a, f: number) =>
+    compileMotion(t.project.motion)
+      .sample(f / 24)
+      .filter(
+        (s) =>
+          s.property === 'visible' &&
+          s.value &&
+          ['streak', 'clean'].includes(s.target),
+      )
+      .map((s) => s.target)
+  expect(visible(a, 3)).toEqual(['clean'])
+  expect(visible(b, 3)).toEqual(['streak'])
+  expect(visible(b, 4)).toEqual(['clean'])
+  expect(() =>
+    compareActing(a.report, { ...b.report, targets: 'bad' }),
+  ).toThrow(/Contact/)
+  expect(() => compareActing(a.report, { ...b.report, locks: [] })).toThrow(
+    /Protected/,
+  )
+})
+it('rejects edits that move contact boundaries, collide with a hold or leave a gap', () => {
+  const { run, recipe, cue } = actingFixture()
+  for (const [id, frame] of [
+    ['catch', 5],
+    ['sink', 10],
+    ['bad', 8],
+    ['bend', 3],
+  ])
+    expect(() => run({ moves: [{ id, frame }] })).toThrow()
+  cue.duration = 2
+  expect(() => run()).toThrow(/protected frame/)
+  cue.duration = 1
+  recipe.poses.splice(3, 1)
+  expect(() => run()).toThrow(/boundary/)
+})
+it('protects held drawings, rejects duplicate channels and missing artwork', () => {
+  const { run, cue, recipe } = actingFixture()
+  Object.assign(cue, { kind: 'hold', at: 'catch', minStrength: 0, duration: 2 })
+  expect(compareActing(run().report, run({ strength: 0 }).report).locks).toBe(3)
+  recipe.banks.push(recipe.banks[0]!)
+  expect(() => run()).toThrow(/animated drawing/)
+  recipe.banks.pop()
+  cue.target = 'missing'
+  expect(() => run()).toThrow(/Invalid or animated/)
 })

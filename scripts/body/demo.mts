@@ -30,7 +30,10 @@ export function character(
   scale: number,
   drawHead: (ink: string) => string = (ink) => ink,
   views: Partial<
-    Pick<ReturnType<typeof actor>, 'torso' | 'boot' | 'farBoot' | 'pelvis'>
+    Pick<
+      ReturnType<typeof actor>,
+      'torso' | 'boot' | 'farBoot' | 'pelvis' | 'forearm'
+    >
   > = {},
 ) {
   const art = { ...actor(id), ...views }

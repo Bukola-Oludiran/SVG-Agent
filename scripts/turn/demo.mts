@@ -1,5 +1,6 @@
 import { fileURLToPath } from 'node:url'
 import { bakeTurn, parseTurn } from '../../src/characters/turn'
+import { fingerprint } from '../../src/film/continuity/schema'
 import { bakeStage } from '../../src/spatial/compile'
 import { spatialExample } from '../spatial/demo.mts'
 import { foley } from '../body/foley.mts'
@@ -155,11 +156,15 @@ export function speakingTurn(edit?: unknown) {
         axis: 'head',
         keys: [
           { frame: 0, value: 'smile' },
+          { frame: 11, value: 'soft' },
           { frame: 14, value: 'seal' },
           { frame: 40, value: 'rest' },
+          { frame: 55, value: 'soft' },
           { frame: 58, value: 'smile' },
           ...speech(mira, line),
+          { frame: 147, value: 'soft' },
           { frame: 148, value: 'smile' },
+          { frame: 174, value: 'round' },
           { frame: 177, value: 'gasp' },
           { frame: 212, value: 'seal' },
         ],
@@ -178,11 +183,11 @@ export function speakingTurn(edit?: unknown) {
       },
     ],
   })
-  const turn = edit === undefined ? template : parseTurn(edit)
+  let turn = edit === undefined ? template : parseTurn(edit)
   // A saved take can revise timings. Use the generic bake command to
   // substitute a different drawing bank or add a channel.
   const bindings = (p: typeof turn) =>
-    JSON.stringify({
+    fingerprint({
       axes: p.axes.map(({ id, views }) => ({ id, views })),
       exposures: p.exposures.map(({ id, axis, drawings }) => ({
         id,
@@ -190,6 +195,25 @@ export function speakingTurn(edit?: unknown) {
         drawings,
       })),
     })
+  // The original M50 demo saved all view and mouth bindings in each
+  // edit. Upgrade only that exact drawing inventory. Keep every cue,
+  // including any user-edited angle, easing or mouth timing.
+  if (
+    turn.artHash ===
+      '2450e775454e3fb70f0d6d3a63032cb772ca5f55e71636c9f7e12f8d0114c3c6' &&
+    bindings(turn) ===
+      '177c6d12e80d288c50b2fd54ba01fc14893b6d0484058332d252389f26bcf774'
+  ) {
+    turn = parseTurn({
+      ...turn,
+      artHash: template.artHash,
+      axes: template.axes.map((a, i) => ({ ...a, keys: turn.axes[i]!.keys })),
+      exposures: template.exposures.map((e, i) => ({
+        ...e,
+        keys: turn.exposures[i]!.keys,
+      })),
+    })
+  }
   if (bindings(turn) !== bindings(template))
     throw Error('The saved turn must use the demo drawings and layers')
   if (turn.fps !== plan.fps || turn.frames !== plan.frames)

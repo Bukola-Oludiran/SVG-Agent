@@ -11,7 +11,7 @@ const strike = (t: number, f: number, k: number) =>
   decay(t, k) *
   (sine(f, t) + 0.38 * sine(f * 2.012, t) + 0.21 * sine(f * 3.9, t))
 type Sample = (t: number, noise: number, air: number) => number
-function wav(duration: number, fn: Sample, seed: number) {
+export function wav(duration: number, fn: Sample, seed: number) {
   const samples = Math.round(rate * duration)
   const raw = Buffer.alloc(44 + 2 * samples)
   raw.write('RIFF')

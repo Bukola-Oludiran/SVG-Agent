@@ -478,3 +478,20 @@ it('rejects an absent or occupied handle and a transfer before the receiver touc
   plan.props[0]!.owners[1]!.frame = 4
   expect(() => bakeBody(base, rig, plan)).toThrow(/b\.palm.*frame 4/)
 })
+
+it('keeps a flying object independent until the first owner catches it', () => {
+  const { base, rig, plan } = fixture()
+  const prop = plan.props[0]!,
+    grip = plan.actors[0]!.hands[0]!.grips[0]!
+  prop.airborneUntil = 3
+  expect(() => parseBodyPlan(plan)).toThrow(/First owner/)
+  prop.owners[0]!.frame = 3
+  expect(() => bakeBody(base, rig, plan)).toThrow(/precedes landing/)
+  grip.start = 3
+  grip.reach = 2
+  const { sample } = bakeBody(base, rig, plan)
+  expect(sample(2).owners).toEqual([])
+  expect(sample(0).parts.crate!.point).not.toEqual(sample(2).parts.crate!.point)
+  expect(sample(3).owners[0]!.actor).toBe('a')
+  expect(sample(7).owners[0]!.actor).toBe('b')
+})
