@@ -1,0 +1,12 @@
+<Document size="1200" background="#fff6df">
+  <Root>
+    <Circle center="-.5 .5" r=".414" fill="#f9c341"/>
+    <Circle center=".5 .5" r=".414" fill="#67e0f8"/>
+    <Circle center="-.5 -.5" r=".414" fill="#f6a583"/>
+    <Circle center=".5 -.5" r=".414" fill="#9babe9"/>
+    <Hand id="wave" side="right" pose="open" fingerSpread=".78" translate="-.5 .45" scale=".504" rotate="-12"/>
+    <Hand id="back" side="right" pose="relaxed" palmRotation="165" translate=".5 .47" scale=".5" rotate="14"/>
+    <Hand id="hold" side="left" pose="grip" palmRotation="-26" prop="rail" translate="-.5 -.42" scale=".5" rotate="-22"/>
+    <Hand id="listen" side="right" pose="touch-headphone" thumb="4 6 4" fingerSpread=".66" prop="headphone" target=".34 .72" translate=".395 -.536" scale=".48" rotate="-23"/>
+  </Root>
+</Document>

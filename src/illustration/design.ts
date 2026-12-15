@@ -1,15 +1,52 @@
-import { anatomy, mannequin } from './mannequin'
+import { hand, drawHand, wristBinding } from './hand'
+import { anatomy, mannequin, type Landmark } from './mannequin'
 import { hair, drawHair } from './hair'
 import { z } from 'zod'
 import type { Document, Shape, Def } from '../ir/types'
 import { eye, mouth, brow, nose, ear, cheek, feature } from './features'
 import type { Drawing } from './art'
 
-export const designSchema = z.discriminatedUnion('type', [eye, mouth, brow, nose, ear, cheek, hair, anatomy])
+export const designSchema = z.discriminatedUnion('type', [
+  eye,
+  mouth,
+  brow,
+  nose,
+  ear,
+  cheek,
+  hair,
+  anatomy,
+  hand,
+])
 export type Design = z.infer<typeof designSchema>
 const fields = new Set(['id', 'translate', 'rotate', 'scale', 'clip', 'opacity', 'mask'])
-const lists = new Set(['gaze', 'flow', 'widths', 'wind', 'leftArm', 'rightArm', 'leftLeg', 'rightLeg'])
-const words = new Set(['pupilShape', 'reflection', 'lightSide', 'mode'])
+const lists = new Set([
+  'gaze',
+  'flow',
+  'widths',
+  'wind',
+  'leftArm',
+  'rightArm',
+  'leftLeg',
+  'rightLeg',
+  'target',
+  'index',
+  'middle',
+  'ring',
+  'little',
+  'thumb',
+])
+const words = new Set([
+  'pupilShape',
+  'reflection',
+  'lightSide',
+  'mode',
+  'side',
+  'pose',
+  'prop',
+  'finger',
+  'anchor',
+  'guides',
+])
 export function parseDesign(tag: string, attrs: Record<string, string>) {
   if (!designSchema.optionsMap.has(tag)) return
   const params: Record<string, unknown> = { type: tag }
@@ -27,6 +64,7 @@ export function parseDesign(tag: string, attrs: Record<string, string>) {
 function construct(id: string, r: Design): Drawing {
   if (r.type === 'HairLock') return drawHair(id, r)
   if (r.type === 'Anatomy') return mannequin(id, r)
+  if (r.type === 'Hand') return drawHand(id, r)
   return feature(id, r)
 }
 export function buildDesign(doc: Document) {
@@ -39,6 +77,26 @@ export function buildDesign(doc: Document) {
   function reserve(id?: string) {
     if (id && ids.has(id)) duplicate = id
     if (id) ids.add(id)
+  }
+  function childrenOf(shapes: Shape[]): Shape[] {
+    const bindings = new Map<string, Record<string, Landmark>>()
+    return shapes.map((s) => {
+      const result = visit(s)
+      if (s.kind !== 'group' || !s.id || !s.design) return result
+      if (s.design.type === 'Anatomy' && !s.transform) {
+        bindings.set(s.id, (controls[s.id] as { joints: Record<string, Landmark> }).joints)
+      }
+      if (s.design.type === 'Hand' && s.design.anchor) {
+        const skeleton = bindings.get(s.design.anchor)
+        if (!skeleton || s.transform)
+          throw Error(
+            'Place an anchored Hand after its Anatomy sibling. Apply transforms to the parent group.',
+          )
+        result.transform = wristBinding(s.design, skeleton)
+        controls[s.id] = { ...(controls[s.id] as object), binding: result.transform }
+      }
+      return result
+    })
   }
   function visit(s: Shape): Shape {
     reserve(s.id)
@@ -58,7 +116,7 @@ export function buildDesign(doc: Document) {
       return { ...rest, children, documentUnits: true }
     }
     if (active && --remaining < 0) throw Error('Illustration exceeds the shape limit')
-    if ('children' in s) return { ...s, children: s.children.map(visit) }
+    if ('children' in s) return { ...s, children: childrenOf(s.children) }
     if ('child' in s) return { ...s, child: visit(s.child) }
     return s
   }
@@ -67,7 +125,7 @@ export function buildDesign(doc: Document) {
     if ('shape' in def) visit(def.shape)
   }
   if (active) throw Error('A design belongs in Root, outside Defs')
-  const root = { ...doc.root, children: doc.root.children.map(visit) }
+  const root = { ...doc.root, children: childrenOf(doc.root.children) }
   if (active && duplicate) throw Error('Duplicate illustration ID ' + duplicate)
   return { doc: active ? { ...doc, root, defs: [...(doc.defs ?? []), ...defs] } : doc, controls }
 }

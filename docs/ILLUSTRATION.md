@@ -96,3 +96,15 @@ Choose height in drawing units and heads for the figure's head count. Shoulder s
 - Leg values give outward stance, forward lift and knee bend. Foot placement follows the leg.
 
 Volumes sort by mean camera depth. Check intersections manually for crossed limbs. These construction guides preserve bone lengths and do not enforce a planted foot.
+
+## M63 · Articulated hands
+
+Build [the hand studies](../examples/illustration/hands.xml) or [the attached pose](../examples/illustration/attached.xml). Use a unique Hand ID for each hand. The illustration build command saves all projected joints and the depth order in controls.json.
+
+- Set side to left or right. Choose open, relaxed, point, grip, fist or touch-headphone. Palm rotation zero faces the viewer. Set palmRotation to 180 to show the back. Pitch changes the view along the fingers. FingerSpread ranges from 0 to 1. Use guides="on" to see joints.
+- Override index, middle, ring, little or thumb with three flexion angles in degrees. These control each finger from its base to its tip. The thumb also moves across the palm.
+- Set finger and target to position a fingertip pad in the hand's local plane. The bounded solver adjusts spread and flexion while preserving bone lengths. A residual over .004 local units fails the build. This is a projected contact, not a full 3D collision solver.
+- Select prop="headphone" for a contact drawing or prop="rail" with pose="grip" for a cylindrical handle. The default grip derives joint bends from tangents to the handle and splits each finger across the prop. Custom angles or explicit targets override that solution for the selected finger. Check edge-on views and overlaps after overrides.
+- To attach a hand, set anchor to the ID of an earlier untransformed Anatomy sibling. The binder uses the selected wrist depth and forearm direction. Adjust size (default 1) and wristAngle on the attached hand. Transform their shared parent to move the pair. For a standalone hand use the standard MoonXML translate, rotate and scale attributes.
+
+Rebuild after changing a pose. These tools generate editable vector drawings and binding data. They do not generate dialogue timing or automatically interpolate between different prop grips.

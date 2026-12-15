@@ -1,0 +1,10 @@
+<Document size="960" background="#fff9ef">
+  <Root>
+    <Circle center=".08 .18" r=".675" fill="#ffe2a6"/>
+    <Anatomy id="mira" yaw="-20" lean="-8" twist="32" headTurn="20" height="1.44"
+      leftArm="54 7 69 34" rightArm="26 3 76 46" leftLeg="18 41 80" rightLeg="14 14 20"
+      distance="9" shoulders="1.68" hips="1.33"/>
+    <Hand id="open" side="right" anchor="mira" pose="open" wristAngle="-28" palmRotation="160"/>
+    <Hand id="grip" side="left" anchor="mira" pose="grip" prop="rail" wristAngle="28" palmRotation="-23"/>
+  </Root>
+</Document>
