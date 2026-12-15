@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brush sheet · SVG-Agent</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#14294c;--blue:#184fb4;--paper:#fffdf7;--muted:#57637a;--line:#d4d9da}
+body{margin:0;background:#f2f2ea;color:var(--ink);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+main{max-width:1330px;padding:32px 4vw 38px;margin:auto}
+header,.controls,.group,.heading,footer,aside,.graph,.pan{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.heading,footer,.controls,.pan{justify-content:space-between}
+header{margin-bottom:22px}
+header b,.tag,.graph label{font:600 11px/1.4 Menlo,monospace;letter-spacing:1.6px;color:var(--blue);text-transform:uppercase}
+h1{font:normal 46px/1 Georgia,serif;letter-spacing:-2px;margin:7px 0 0}
+h2{font-size:20px;letter-spacing:-.6px;margin:0;text-transform:capitalize;overflow-wrap:anywhere}
+button,select,input{font:inherit;accent-color:var(--blue);cursor:pointer}
+button,select{background:var(--paper);border:1px solid #c4cbd0;border-radius:6px;color:var(--ink);font-weight:500;font-size:14px;padding:8px 14px}
+button:hover{border-color:var(--blue)}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.controls{border-top:1px solid #bcc6cf;padding:15px 0}
+.group{gap:5px}.group>span{margin-right:6px;color:var(--muted);font-size:13px}
+.pan{padding:0 0 16px;color:var(--muted);font-size:13px}.pan[hidden]{display:none}
+.pan label{display:flex;align-items:center;gap:6px}
+#sheet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+article{border:1px solid var(--line);background:var(--paper);border-radius:12px;overflow:hidden}
+.heading,footer{padding:13px 18px}
+.heading{border-bottom:1px solid #e7e7df}
+.tag{color:#596881;letter-spacing:1px}
+.preview{display:block;width:100%;background:radial-gradient(#e4e5e0 .65px,transparent .85px) 50% 50%/16px 16px}
+.graph{gap:15px;margin:0 18px;padding:9px 0;border-top:1px solid #e7e7df}
+.graph label{font-size:10px;color:var(--muted);letter-spacing:1px}
+.graph svg{height:35px;flex:1;min-width:90px}
+footer{font-size:12px;color:var(--muted);background:#f8f8f2;border-top:1px solid #e7e7df;gap:6px}
+footer a{font-size:13px;text-decoration:none;color:var(--blue);font-weight:600}
+footer a:hover{text-decoration:underline}
+aside{gap:15px}p{color:var(--muted);font-size:13px;margin:16px 0}
+@media(max-width:770px){#sheet{grid-template-columns:1fr}main{padding:24px 14px}h1{font-size:38px}button{padding:8px 10px}.controls{justify-content:flex-start}.pan input{width:96px}}
+</style>
+<main>
+<header><div><b>SVG-Agent　 /　 Illustration</b><h1>Brush sheet</h1></div>
+<div class="group" aria-label="Gesture" id="gestures"></div></header>
+<div class="controls">
+<div class="group"><span>View</span><button id="paint" aria-pressed="true">Ink</button><button id="outline" aria-pressed="false">Outline</button><button id="spine" aria-pressed="false">Show spine</button></div>
+<div class="group" id="zoom"><span>Zoom</span></div>
+</div>
+<div id="pan" class="pan" hidden>
+<label>Horizontal <input id="x" type="range" min="-100" max="100" value="0"></label>
+<label>Vertical <input id="y" type="range" min="-100" max="100" value="0"></label>
+<button id="reset">Center</button>
+</div>
+<div id="sheet"></div>
+<p>Each panel uses the same centerline, width and color. The graph shows pressure along the stroke. Download the XML to edit a mark or the SVG to reuse the outline.</p>
+</main>
+<script>
+const rows=/*SHEET_DATA*/;
+const byId=id=>document.getElementById(id)
+const ns='http://www.w3.org/2000/svg'
+function node(parent,tag,text){
+ const el=document.createElement(tag)
+ if(text!=null) el.textContent=text
+ parent.append(el)
+ return el
+}
+function vector(parent,tag,attrs){
+ const el=document.createElementNS(ns,tag)
+ for(const [key,value] of Object.entries(attrs)) el.setAttribute(key,String(value))
+ parent.append(el)
+ return el
+}
+let active=rows.find(row=>row.id==='wave')||rows[0],zoom=1,outline=false,spine=false
+const controls=[]
+const pressed=(button,on)=>button.setAttribute('aria-pressed',String(on))
+for(const row of rows){
+ const el=node(byId('gestures'),'button',row.id)
+ el.onclick=()=>{active=row;byId('x').value=byId('y').value=0;draw()}
+ controls.push(()=>pressed(el,row===active))
+}
+for(const z of [1,2,4]){
+ const el=node(byId('zoom'),'button',z*100+'%')
+ el.onclick=()=>{zoom=z;draw()}
+ controls.push(()=>pressed(el,zoom===z))
+}
+function center(){byId('x').value=byId('y').value=0;position()}
+function position(){
+ const frame=active.frame
+ const w=frame.w/zoom,h=frame.h/zoom
+ const x=frame.x-w/2+(frame.w-w)*Number(byId('x').value)/200
+ const y=frame.y-h/2+(frame.h-h)*Number(byId('y').value)/200
+ for(const el of document.querySelectorAll('.preview'))el.setAttribute('viewBox',[x,y,w,h].join(' '))
+}
+const urls=[]
+function download(parent,cell,ext,mime,label){
+ const url=URL.createObjectURL(new Blob([cell[ext]],{type:mime}))
+ urls.push(url)
+ const a=node(parent,'a',label+' ↓')
+ a.href=url
+ a.download=cell.file+'.'+ext
+}
+function draw(){
+ for(const url of urls.splice(0))URL.revokeObjectURL(url)
+ for(const update of controls)update()
+ pressed(byId('paint'),!outline);pressed(byId('outline'),outline);pressed(byId('spine'),spine)
+ byId('spine').textContent=spine?'Hide spine':'Show spine'
+ byId('pan').hidden=zoom===1
+ const sheet=byId('sheet')
+ sheet.replaceChildren()
+ let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity
+ for(const c of active.cells){
+ const card=node(sheet,'article')
+ const heading=node(card,'div')
+ heading.className='heading'
+ node(heading,'h2',c.name)
+ node(heading,'span',c.recipe.nib?c.recipe.orientation||'fixed':c.recipe.brush).className='tag'
+ const svg=vector(card,'svg',{class:'preview',width:'100%',role:'img','aria-label':active.id+' · '+c.name})
+ svg.style.aspectRatio='2.7'
+ const path=vector(svg,'path',{d:c.outline,transform:'scale(1 -1)',fill:outline?'none':active.color,'fill-rule':'evenodd',stroke:outline?active.color:'none','stroke-width':1.4,'vector-effect':'non-scaling-stroke'})
+ const box=path.getBBox()
+ left=Math.min(left,box.x);right=Math.max(right,box.x+box.width)
+ top=Math.min(top,-box.y-box.height);bottom=Math.max(bottom,-box.y)
+ if(spine)vector(svg,'path',{d:active.spine,transform:'scale(1 -1)',fill:'none',stroke:'#ff6146','stroke-width':1.6,'vector-effect':'non-scaling-stroke'})
+ const bar=node(card,'div');bar.className='graph'
+ node(bar,'label','Pressure')
+ const graph=vector(bar,'svg',{viewBox:'-2 -3 404 38',preserveAspectRatio:'none',role:'img','aria-label':'Pressure from start to end'})
+ const d=c.graph.map(([t,v],i)=>(i?'L':'M')+(t*400)+' '+(32-32*v)).join(' ')
+ vector(graph,'path',{d:d+' L400 32 0 32Z',fill:'#d8e7fa'})
+ vector(graph,'path',{d,fill:'none',stroke:'#2d64b6','stroke-width':1.6,'vector-effect':'non-scaling-stroke'})
+ const foot=node(card,'footer')
+ node(foot,'span',c.contours+' contour'+(c.contours===1?'':'s')+' · '+(c.bytes/1024).toFixed(1)+' KiB')
+ const links=node(foot,'aside')
+ download(links,c,'xml','application/xml','XML')
+ download(links,c,'svg','image/svg+xml','SVG')
+ }
+ const w=Math.max(right-left,(bottom-top)*2.7,.001)*1.16
+ active.frame={x:(left+right)/2,y:(top+bottom)/2,w,h:w/2.7}
+ position()
+}
+byId('x').oninput=byId('y').oninput=position
+byId('reset').onclick=center
+byId('paint').onclick=()=>{outline=false;draw()}
+byId('outline').onclick=()=>{outline=true;draw()}
+byId('spine').onclick=()=>{spine=!spine;draw()}
+draw()
+</script>
+</html>

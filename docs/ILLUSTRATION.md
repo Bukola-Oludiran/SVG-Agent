@@ -260,3 +260,57 @@ Edits run in order. Index 0 is the initial `M`. Each later index refers to a com
 5. Check the strongest bend and the two frames around it. Inspect the clip IDs and boundary sample counts in the frame JSON.
 
 Follow uses mean value coordinates on a single closed contour. A line adds one boundary sample and a curve adds 16. The limit is 512 samples including the start. A drawing can evaluate up to 12 million point-to-sample pairs per frame. Keep the contour simple. Folds that cross the boundary or change the number of parts need separate layers. Gradient coordinates and lighting are independent of the mark geometry.
+
+## M73 · Vector nibs and brush sheets
+
+Draw with an editable convex polygon. Use the same centerline for a continuous strand, broken reflections and a dry fabric edge. Strokes without a nib continue to use the original outline algorithm.
+
+### Compare the marks
+
+Run from the repository root. Choose a fresh output folder.
+
+```sh
+E=examples/illustration
+node --import tsx cli.ts illustration brush-sheet "$E/phase-6/gestures.xml" --out out/m73/sheet
+node --import tsx cli.ts illustration build "$E/phase-6/northlight.xml" --width 1600 --out out/m73/compass
+node --import tsx cli.ts illustration animate "$E/phase-6/gust.xml" --motion "$E/bound-ink.json" --format svg --out out/m73/gust
+```
+
+1. Open `out/m73/sheet/index.html` offline. Choose the turn and select 400%. Pan to the inside of the bend. Toggle the spine and outline.
+2. Compare the original with each profile. The pressure plot runs from start to finish and excludes texture and jitter. Download the XML for an editable centerline or the SVG for the expanded outline. `sheet.json` records byte counts, path counts, contour counts and SVG hashes.
+3. Open [Northlight](../examples/illustration/phase-6/northlight.xml). Compare the tapered glass highlight, broken brass rim and dry scarf edge. Change `spacing` on `canvas-4` and rebuild.
+4. Compare [Gust](../examples/illustration/phase-6/gust.xml) with [M72](../examples/illustration/bound-ink.xml) at the same times. Both use 14 authored centerlines and the same simulation. Inspect the crest around frame 12. The M73 profile library leaves pressure on the individual marks.
+
+A sheet takes 1–12 unique `InkBrush` profiles and 1–12 uniquely named `InkStroke` children directly under `Root`. Use plain, untransformed strokes with a solid hex color. The original panel uses the stroke recipe. Each other panel replaces that recipe with one profile and keeps the ID, centerline, width and color. The sheet isolates these marks from scene effects and backgrounds. See [gestures.xml](../examples/illustration/phase-6/gestures.xml).
+
+### Author a profile
+
+```xml
+<Document size="1000">
+  <Brushes>
+    <InkBrush id="foil" brush="liner" nib="-.52 -.06 .39 -.13 .54 .06 -.31 .125"
+      pivot="0 0" orientation="fixed" angle="56"
+      pressure="0 1 .42 1 0" stops="0 .18 .45 .7 1"
+      spacing="1.68" dry=".48" seed="40" angleJitter="9" sizeJitter=".16"/>
+  </Brushes>
+  <Root>
+    <InkStroke id="reflection" profile="foil" width=".155" color="#bc650e">
+      <M to="-.83 -.16"/><C c1="-.22 1.09" c2=".25 -1.09" to=".83 .16"/>
+    </InkStroke>
+  </Root>
+</Document>
+```
+
+| Field | Meaning |
+| --- | --- |
+| `nib` | Supply 3–24 distinct vertices in counterclockwise order with Y up. Give x and y in units of stroke width, each from −2 to 2. The polygon closes automatically. Omit a repeated final point. Concave, crossed, flat and degenerate outlines fail validation. |
+| `pivot` | Set the local point that sits on the spine. Default `0 0`. The same coordinate limits apply. |
+| `orientation`, `angle` | `fixed` holds the angle in local drawing space. `tangent` adds the path heading. Positive angles turn counterclockwise. Defaults are `fixed` and 0 degrees. |
+| `spacing` | Distance between variation samples in multiples of nominal width. Range 0.01–32. Default 0.5. |
+| `dry` | Fraction of each spacing interval to leave unpainted at its end. Range 0–0.98. Default 0. Wide tips can bridge short gaps. |
+| `sizeJitter`, `angleJitter` | Maximum random size fraction from 0 to 0.95 and angular variation from 0 to 90 degrees. Both default to zero. Give each stroke a stable ID to get independent variation. |
+| `pressure`, `aspect`, `texture`, `bias` | Use the base brush for its default pressure curve. The polygon sets the tip and both ends. Local Y scale defaults to 1. Texture and lateral bias default to zero. Omit `cap` for polygon nibs. |
+
+These settings also work directly on `InkStroke`. The compiler samples by rest distance, includes pressure stops and refines turns and pressure changes. It joins successive impressions by convex hull and merges overlaps. Dry intervals interrupt the sweep. The outline stays in the original stroke's paint layer. Use `mode="follow"` to deform the finished marks without resampling them on each new surface.
+
+Keep within 2,048 impressions per stroke and 16,384 per drawing. The compiler checks the sampling plan before allocating swept polygons for each stroke. Increase spacing or simplify the gesture when it reaches the limit. Dense texture costs more to compile and can enlarge an SVG. A brush is a vector tip. Bitmap stamps and fluid simulation remain outside this release.

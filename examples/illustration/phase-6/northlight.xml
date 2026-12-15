@@ -1,0 +1,296 @@
+<Document size="1200" background="#0e2554">
+  <Brushes>
+    <InkBrush id="silk" brush="anime-ink" orientation="tangent"
+      nib="-.105 0 -.03 -.46 .045 -.44 .11 0 .045 .54 -.03 .50" pivot="0 .04"
+      pressure="0 .28 1 .77 .28 .06 0" stops="0 .1 .3 .49 .74 .9 1" bias=".12"/>
+    <InkBrush id="brass" brush="liner" orientation="fixed" angle="56"
+      nib="-.52 -.06 .39 -.13 .54 .06 -.31 .125" spacing="1.68" dry=".48" seed="40"
+      pressure="0 1 .56 .18 .96 .4 0" stops="0 .1 .28 .44 .68 .87 1" angleJitter="9" sizeJitter=".16"/>
+    <InkBrush id="canvas" brush="dry-ink" orientation="tangent" angle="19"
+      nib="-.053 -.48 .047 -.52 .055 .48 -.035 .53" spacing=".19" dry=".67" seed="87"
+      pressure=".2 .8 .57 1 .3" stops="0 .12 .38 .57 1" angleJitter="20" sizeJitter=".34"/>
+    <InkBrush id="tick" brush="liner" cap="flat"/>
+  </Brushes>
+  <Defs>
+    <LinearGradient id="metal" from="0 0" to="1 .4"><Stop offset="0.0000" color="#9c3421"/><Stop offset="0.1429" color="#ffbf41"/><Stop offset="0.2857" color="#fff6ac"/><Stop offset="0.4286" color="#ffab2b"/><Stop offset="0.5714" color="#f86919"/><Stop offset="0.7143" color="#9c3421"/><Stop offset="0.8571" color="#ffbf41"/><Stop offset="1.0000" color="#fff3ae"/></LinearGradient>
+    <LinearGradient id="sky" from="0 0" to="1 1"><Stop offset="0.0000" color="#0b1040"/><Stop offset="0.3333" color="#103391"/><Stop offset="0.6667" color="#1562bb"/><Stop offset="1.0000" color="#48e2fb"/></LinearGradient>
+    <LinearGradient id="wool" from="0 0" to=".15 1"><Stop offset="0.0000" color="#ff9d27"/><Stop offset="0.3333" color="#fe3231"/><Stop offset="0.6667" color="#c30b36"/><Stop offset="1.0000" color="#460e45"/></LinearGradient>
+    <LinearGradient id="aurora" from="0 0" to="0 1"><Stop offset="0.0000" color="#17184d"/><Stop offset="0.3333" color="#0360a9"/><Stop offset="0.6667" color="#13b7d7"/><Stop offset="1.0000" color="#28419f"/></LinearGradient>
+  </Defs>
+  <Root>
+    <Rect center="0 0" width="2" height="2" fill="url(sky)"/>
+    <Circle center="0.45 0.41" r="0.432" fill="#ffbb4a" />
+    <Circle center="0.45 0.41" r="0.458" fill="none" stroke="#ffe694" strokeWidth="0.003"/>
+    <Path fill="#2661b9"><M to="-1.02 0.052"/><L to="-0.748 0.556"/><L to="-0.682 0.512"/><L to="-0.468 0.724"/><L to="-0.27 0.432"/><L to="-0.11 0.476"/><L to="0.058 0.33"/><L to="0.372 0.58"/><L to="0.482 0.486"/><L to="0.608 0.604"/><L to="0.888 0.31"/><L to="1.024 0.426"/><L to="1.024 -0.3"/><L to="-1.02 -0.3"/><Z/></Path>
+    <Path fill="#9be3f3"><M to="-1.02 0.052"/><L to="-0.748 0.556"/><L to="-0.684 0.51"/><L to="-0.468 0.724"/><L to="-0.256 0.416"/><L to="-0.43 0.538"/><L to="-0.428 0.448"/><L to="-0.526 0.58"/><L to="-0.658 0.284"/><L to="-0.684 0.454"/><L to="-0.874 0.21"/><L to="-0.758 0.49"/><Z/></Path>
+    <Path fill="#fffcce"><M to="0.204 0.414"/><L to="0.372 0.58"/><L to="0.47 0.482"/><L to="0.612 0.608"/><L to="0.892 0.31"/><L to="0.648 0.512"/><L to="0.71 0.388"/><L to="0.572 0.514"/><L to="0.522 0.456"/><L to="0.466 0.46"/><L to="0.374 0.532"/><Z/></Path>
+    <Path fill="#153589"><M to="-1.02 0.36"/><C c1="-0.456 0.076" c2="-0.402 0.616" to="0.302 0.32"/><C c1="0.702 0.204" c2="0.846 0.36" to="1.02 0.358"/><L to="1.02 -0.74"/><L to="-1.02 -0.62"/><Z/></Path>
+    <Path fill="#0952a4"><M to="-1.02 -0.168"/><C c1="-0.508 0.45" c2="-0.252 0.262" to="0.258 0.18"/><C c1="0.676 0.13" c2="0.914 0.406" to="1.02 0.258"/><L to="1.02 -1.02"/><L to="-1.02 -1.02"/><Z/></Path>
+    <InkStroke id="silk-1" profile="silk" color="#81fff3" width="0.02"><M to="-1.03 -0.082"/><C c1="-0.536 0.458" c2="-0.06 0.126" to="0.358 0.154"/><C c1="0.756 0.188" c2="0.924 0.378" to="1.08 0.274"/></InkStroke>
+    <Path fill="#091d61"><M to="-1.02 -0.606"/><C c1="-0.1 0.268" c2="0.41 -0.106" to="1.02 0.11"/><L to="1.02 -1.02"/><L to="-1.02 -1.02"/><Z/></Path>
+    <Circle center="0.470847 0.473389" r="0.0014" fill="#81fff3" opacity="0.53"/>
+    <Circle center="0.060898 0.485797" r="0.0014" fill="#fffddd" opacity="0.89"/>
+    <Circle center="-0.509223 0.505184" r="0.0014" fill="#81fff3" opacity="0.61"/>
+    <Circle center="-0.793085 -0.614748" r="0.0034" fill="#fffddd" opacity="0.91"/>
+    <Circle center="0.474038 0.843334" r="0.0034" fill="#81fff3" opacity="0.50"/>
+    <Circle center="-0.53305 0.975365" r="0.0014" fill="#81fff3" opacity="1.00"/>
+    <Circle center="0.830878 -0.571675" r="0.0034" fill="#81fff3" opacity="0.87"/>
+    <Circle center="0.24714 0.311552" r="0.0014" fill="#fffddd" opacity="0.57"/>
+    <Circle center="-0.27244 0.894386" r="0.0034" fill="#81fff3" opacity="0.51"/>
+    <Circle center="-0.092363 0.341442" r="0.0014" fill="#fffddd" opacity="0.46"/>
+    <Circle center="-0.821742 -0.986605" r="0.0014" fill="#81fff3" opacity="0.83"/>
+    <Circle center="0.99086 0.620077" r="0.0034" fill="#81fff3" opacity="0.65"/>
+    <Circle center="-0.122063 -0.494042" r="0.0014" fill="#81fff3" opacity="0.89"/>
+    <Circle center="0.612197 0.805078" r="0.0014" fill="#fffddd" opacity="0.50"/>
+    <Circle center="0.274871 0.239335" r="0.0014" fill="#81fff3" opacity="0.71"/>
+    <Circle center="0.042316 0.792945" r="0.0094" fill="#81fff3" opacity="0.62"/>
+    <Circle center="0.536653 0.469308" r="0.0034" fill="#fffddd" opacity="0.95"/>
+    <Circle center="0.954462 0.359934" r="0.0054" fill="#fffddd" opacity="0.92"/>
+    <Circle center="-0.385215 0.313106" r="0.0014" fill="#fffddd" opacity="0.68"/>
+    <Circle center="-0.087522 0.980996" r="0.0034" fill="#fffddd" opacity="0.65"/>
+    <Circle center="-0.106213 -0.87233" r="0.0014" fill="#81fff3" opacity="0.67"/>
+    <Circle center="-0.51266 0.268673" r="0.0034" fill="#fffddd" opacity="0.96"/>
+    <Circle center="-0.742392 -0.624846" r="0.0014" fill="#81fff3" opacity="0.46"/>
+    <Circle center="0.195256 0.326679" r="0.0014" fill="#81fff3" opacity="0.64"/>
+    <Circle center="-0.591565 0.431072" r="0.0094" fill="#81fff3" opacity="0.53"/>
+    <Circle center="0.569123 0.745659" r="0.0014" fill="#fffddd" opacity="0.55"/>
+    <Circle center="-0.402372 0.663598" r="0.0074" fill="#81fff3" opacity="0.84"/>
+    <Circle center="-0.021436 0.268008" r="0.0014" fill="#fffddd" opacity="0.65"/>
+    <Circle center="-0.356179 0.294686" r="0.0014" fill="#81fff3" opacity="0.84"/>
+    <Circle center="-0.181292 0.979729" r="0.0014" fill="#fffddd" opacity="0.73"/>
+    <Circle center="-0.616485 -0.740574" r="0.0074" fill="#81fff3" opacity="0.98"/>
+    <Circle center="0.58889 0.533705" r="0.0034" fill="#81fff3" opacity="0.53"/>
+    <Circle center="0.742585 -0.624678" r="0.0094" fill="#fffddd" opacity="0.62"/>
+    <Circle center="0.784866 0.754188" r="0.0034" fill="#81fff3" opacity="1.00"/>
+    <Circle center="0.951345 0.73935" r="0.0014" fill="#fffddd" opacity="0.44"/>
+    <Circle center="0.085759 0.650562" r="0.0034" fill="#81fff3" opacity="0.51"/>
+    <Circle center="0.586036 0.499706" r="0.0014" fill="#81fff3" opacity="0.62"/>
+    <Circle center="-0.079778 0.829148" r="0.0054" fill="#81fff3" opacity="0.51"/>
+    <Circle center="-0.31155 0.221607" r="0.0014" fill="#fffddd" opacity="0.89"/>
+    <Circle center="0.018154 0.886044" r="0.0034" fill="#81fff3" opacity="0.81"/>
+    <Circle center="-0.695865 -0.603762" r="0.0014" fill="#fffddd" opacity="0.45"/>
+    <Circle center="-0.08089 -0.476285" r="0.0094" fill="#81fff3" opacity="0.73"/>
+    <Circle center="-0.265856 0.238431" r="0.0054" fill="#81fff3" opacity="0.91"/>
+    <Circle center="-0.895314 -0.465968" r="0.0014" fill="#fffddd" opacity="0.78"/>
+    <Circle center="0.27267 -0.758593" r="0.0014" fill="#81fff3" opacity="0.93"/>
+    <Circle center="-0.038985 -0.773431" r="0.0014" fill="#81fff3" opacity="0.44"/>
+    <Circle center="0.241998 0.74073" r="0.0054" fill="#81fff3" opacity="0.89"/>
+    <Circle center="0.963583 -0.937931" r="0.0014" fill="#81fff3" opacity="0.61"/>
+    <Circle center="0.981412 -0.593785" r="0.0014" fill="#fffddd" opacity="0.60"/>
+    <Circle center="-0.857806 -0.858943" r="0.0034" fill="#81fff3" opacity="0.95"/>
+    <Circle center="0.486625 -0.701094" r="0.0014" fill="#81fff3" opacity="0.70"/>
+    <Circle center="-0.886798 0.408193" r="0.0014" fill="#fffddd" opacity="0.67"/>
+    <Circle center="0.462215 -0.44407" r="0.0014" fill="#81fff3" opacity="0.67"/>
+    <Circle center="-0.013292 -0.602167" r="0.0054" fill="#fffddd" opacity="0.58"/>
+    <Circle center="-0.535386 0.239336" r="0.0014" fill="#81fff3" opacity="0.78"/>
+    <Circle center="-0.258984 0.749803" r="0.0034" fill="#81fff3" opacity="0.65"/>
+    <Circle center="-0.213907 -0.864703" r="0.0014" fill="#81fff3" opacity="0.48"/>
+    <Circle center="-0.984198 -0.581768" r="0.0014" fill="#81fff3" opacity="0.50"/>
+    <Circle center="-0.68568 0.225794" r="0.0014" fill="#fffddd" opacity="0.58"/>
+    <Circle center="0.367906 0.601945" r="0.0014" fill="#81fff3" opacity="0.83"/>
+    <Circle center="0.519021 0.808785" r="0.0074" fill="#81fff3" opacity="0.74"/>
+    <Circle center="0.013479 -0.536739" r="0.0094" fill="#fffddd" opacity="0.59"/>
+    <Circle center="0.460616 0.425891" r="0.0034" fill="#81fff3" opacity="0.81"/>
+    <Circle center="0.011048 0.323529" r="0.0034" fill="#fffddd" opacity="0.87"/>
+    <Circle center="-0.133776 0.366913" r="0.0014" fill="#81fff3" opacity="0.68"/>
+    <Circle center="0.503654 -0.915848" r="0.0054" fill="#fffddd" opacity="0.78"/>
+    <Circle center="0.033618 0.989774" r="0.0074" fill="#81fff3" opacity="0.74"/>
+    <Circle center="-0.604481 -0.487281" r="0.0014" fill="#81fff3" opacity="0.68"/>
+    <Circle center="-0.702012 0.716866" r="0.0014" fill="#fffddd" opacity="0.96"/>
+    <Circle center="0.457409 0.32237" r="0.0014" fill="#81fff3" opacity="0.75"/>
+    <Circle center="0.288775 0.562951" r="0.0054" fill="#fffddd" opacity="0.80"/>
+    <Circle center="-0.62097 0.64267" r="0.0054" fill="#81fff3" opacity="0.63"/>
+    <Circle center="0.698809 -0.877299" r="0.0074" fill="#81fff3" opacity="0.63"/>
+    <Circle center="-0.340243 0.467298" r="0.0034" fill="#fffddd" opacity="0.87"/>
+    <Circle center="0.61538 -0.697908" r="0.0014" fill="#81fff3" opacity="0.46"/>
+    <Path fill="#fff3ae"><M to="-0.668 0.864"/><Q c="-0.666 0.802" to="-0.626 0.798"/><Q c="-0.666 0.792" to="-0.668 0.732"/><Q c="-0.67 0.792" to="-0.71 0.798"/><Q c="-0.67 0.804" to="-0.668 0.864"/><Z/></Path>
+    <Path fill="#81fff3"><M to="-0.308 0.702"/><Q c="-0.308 0.68" to="-0.292 0.678"/><Q c="-0.308 0.676" to="-0.308 0.654"/><Q c="-0.308 0.676" to="-0.324 0.678"/><Q c="-0.308 0.68" to="-0.308 0.702"/><Z/></Path>
+    <Path fill="#81fff3"><M to="0.898 0.758"/><Q c="0.898 0.718" to="0.926 0.714"/><Q c="0.898 0.71" to="0.898 0.67"/><Q c="0.898 0.71" to="0.87 0.714"/><Q c="0.898 0.718" to="0.898 0.758"/><Z/></Path>
+    <Path fill="#671638"><M to="-1.032 -0.146"/><C c1="-0.296 -0.482" c2="0.46 0.184" to="1.03 0.23"/><L to="1.03 -0.446"/><C c1="0.34 -0.522" c2="-0.314 -1.382" to="-1.032 -0.826"/><Z/></Path>
+    <Path fill="url(wool)"><M to="-1.032 -0.24"/><C c1="-0.298 -0.564" c2="0.356 0.15" to="1.034 0.142"/><L to="1.034 -0.302"/><C c1="0.374 -0.262" c2="-0.332 -1.276" to="-1.032 -0.762"/><Z/></Path>
+    <Path fill="#9e1746"><M to="-1.02 -0.604"/><C c1="-0.31 -0.792" c2="0.034 -0.052" to="1.04 -0.056"/><C c1="0.396 -0.034" c2="-0.378 -1.046" to="-1.02 -0.646"/><Z/></Path>
+    <InkStroke id="silk-2" profile="silk" color="#fb4b35" width="0.086" spacing="1.5"><M to="-1.034 -0.4"/><C c1="-0.188 -0.64" c2="0.174 0.084" to="1.04 0.084"/></InkStroke>
+    <InkStroke id="silk-3" profile="silk" color="#ffca66" width="0.032" spacing="3"><M to="-1.044 -0.234"/><C c1="-0.358 -0.55" c2="0.216 0.146" to="1.088 0.142"/></InkStroke>
+    <InkStroke id="canvas-4" profile="canvas" color="#ff994b" width="0.066" spacing=".32"><M to="-1.024 -0.374"/><C c1="-0.276 -0.63" c2="0.526 0.186" to="1.072 0.086"/></InkStroke>
+    <InkStroke id="canvas-5" profile="canvas" color="#f9742b" width="0.044" spacing=".32"><M to="-1.014 -0.446"/><C c1="-0.342 -0.724" c2="0.49 0.106" to="1.07 0.008"/></InkStroke>
+    <InkStroke id="canvas-6" profile="canvas" color="#ff9861" width="0.08" spacing=".32"><M to="-1.026 -0.672"/><C c1="-0.348 -0.936" c2="0.54 -0.052" to="1.044 -0.112"/></InkStroke>
+    <InkStroke id="canvas-7" profile="canvas" color="#fff3ae" width="0.042" spacing=".32"><M to="-1.014 -0.726"/><C c1="-0.348 -0.992" c2="0.54 -0.124" to="1.052 -0.17"/></InkStroke>
+    <InkStroke id="canvas-8" profile="canvas" color="#960e48" width="0.068" spacing=".32"><M to="-1.032 -0.776"/><C c1="-0.34 -1.064" c2="0.498 -0.222" to="1.08 -0.278"/></InkStroke>
+    <Path fill="#101441"><M to="-1.01 -0.874"/><C c1="-0.438 -1.23" c2="0.508 -0.23" to="1.01 -0.348"/><L to="1.01 -0.398"/><C c1="0.302 -0.456" c2="-0.178 -1.004" to="-0.502 -1.048"/><L to="-1.024 -1.046"/><Z/></Path>
+    <InkStroke id="silk-9" profile="silk" color="#18c1ee" width="0.038" spacing="2"><M to="-0.882 -0.948"/><C c1="-0.124 -1.108" c2="0.382 -0.256" to="1.1 -0.386"/></InkStroke>
+    <InkStroke id="silk-10" profile="silk" color="#f3fbbc" width="0.012" spacing="4"><M to="-0.622 -1.078"/><C c1="0.242 -0.776" c2="0.646 -0.292" to="1.042 -0.438"/></InkStroke>
+    <Circle center="-0.012 -0.076" r="0.576" fill="#160e38" opacity=".45"/>
+    <Circle center="-0.074 0.614" r="0.128" fill="url(metal)" stroke="#100e2e" strokeWidth="0.016"/>
+    <Circle center="-0.074 0.614" r="0.086" fill="#122c78" stroke="#9c3421" strokeWidth="0.01"/>
+    <InkStroke id="brass-11" profile="brass" color="#fff3ae" width="0.024"><M to="-0.186 0.584"/><C c1="-0.212 0.688" c2="-0.102 0.78" to="-0.01 0.702"/></InkStroke>
+    <Path fill="url(metal)" stroke="#100e2e" strokeWidth="0.014"><M to="-0.168 0.53"/><L to="-0.168 0.596"/><L to="0.026 0.638"/><L to="0.066 0.538"/><Z/></Path>
+    <Circle center="0.014 -0.046" r="0.576" fill="#100e2e" />
+    <Circle center="0.014 -0.036" r="0.562" fill="#983020" stroke="#ffbf41" strokeWidth="0.006"/>
+    <Circle center="0.014 -0.016" r="0.558" fill="url(metal)" stroke="#100e2e" strokeWidth="0.012"/>
+    <Circle center="0.014 -0.016" r="0.512" fill="none" stroke="#9c3421" strokeWidth="0.006"/>
+    <Circle center="0.014 -0.016" r="0.488" fill="#521f32" stroke="#fff3ae" strokeWidth="0.006"/>
+    <Circle center="0.014 -0.016" r="0.46" fill="url(aurora)" stroke="#100e2e" strokeWidth="0.02"/>
+    <Circle center="0.014 -0.016" r="0.432" fill="none" stroke="#81fff3" strokeWidth="0.0028"/>
+    <Circle center="0.014 -0.016" r="0.366" fill="none" stroke="#81fff3" strokeWidth="0.003"/>
+    <Circle center="0.014 -0.016" r="0.262" fill="none" stroke="#0e4c99" strokeWidth="0.004"/>
+    <Circle center="0.014 -0.016" r="0.2" fill="none" stroke="#81fff3" strokeWidth="0.003"/>
+    <InkStroke id="brass-12" profile="brass" color="#fffad2" width="0.048"><M to="-0.488 0.128"/><C c1="-0.418 0.444" c2="-0.044 0.618" to="0.326 0.398"/></InkStroke>
+    <InkStroke id="brass-13" profile="brass" color="#ff791a" width="0.026"><M to="-0.412 -0.292"/><C c1="-0.196 -0.592" c2="0.24 -0.61" to="0.474 -0.26"/></InkStroke>
+    <InkStroke id="brass-14" profile="brass" color="#fff3ae" width="0.028"><M to="0.494 0.176"/><C c1="0.604 -0.132" c2="0.446 -0.388" to="0.278 -0.458"/></InkStroke>
+    <InkStroke id="silk-15" profile="silk" color="#fff3ae" width="0.014" spacing="3"><M to="-0.472 0.172"/><C c1="-0.352 0.492" c2="-0.054 0.61" to="0.234 0.47"/></InkStroke>
+    <InkStroke id="tick-16" profile="tick" color="#fff3ae" width="0.008"><M to="0.178 0.372"/><L to="0.162 0.332"/></InkStroke>
+    <Circle center="0.22 0.47" r="0.018" fill="#a43b24" stroke="#100e2e" strokeWidth="0.006"/>
+    <Circle center="0.216 0.474" r="0.008" fill="#fff3ae" />
+    <InkStroke id="tick-17" profile="tick" color="#81fff3" width="0.0038"><M to="0.212 0.356"/><L to="0.202 0.338"/></InkStroke>
+    <InkStroke id="tick-18" profile="tick" color="#81fff3" width="0.0038"><M to="0.244 0.338"/><L to="0.232 0.322"/></InkStroke>
+    <InkStroke id="tick-19" profile="tick" color="#fff3ae" width="0.008"><M to="0.274 0.316"/><L to="0.246 0.282"/></InkStroke>
+    <InkStroke id="tick-20" profile="tick" color="#81fff3" width="0.0038"><M to="0.302 0.292"/><L to="0.288 0.278"/></InkStroke>
+    <InkStroke id="tick-21" profile="tick" color="#81fff3" width="0.0038"><M to="0.328 0.266"/><L to="0.312 0.252"/></InkStroke>
+    <InkStroke id="tick-22" profile="tick" color="#fff3ae" width="0.008"><M to="0.352 0.238"/><L to="0.316 0.212"/></InkStroke>
+    <InkStroke id="tick-23" profile="tick" color="#81fff3" width="0.0038"><M to="0.372 0.208"/><L to="0.354 0.198"/></InkStroke>
+    <InkStroke id="tick-24" profile="tick" color="#81fff3" width="0.0038"><M to="0.39 0.176"/><L to="0.372 0.166"/></InkStroke>
+    <InkStroke id="tick-25" profile="tick" color="#fff3ae" width="0.008"><M to="0.406 0.142"/><L to="0.364 0.126"/></InkStroke>
+    <Circle center="0.504 0.182" r="0.018" fill="#a43b24" stroke="#100e2e" strokeWidth="0.006"/>
+    <Circle center="0.5 0.186" r="0.008" fill="#fff3ae" />
+    <InkStroke id="tick-26" profile="tick" color="#81fff3" width="0.0038"><M to="0.418 0.108"/><L to="0.398 0.102"/></InkStroke>
+    <InkStroke id="tick-27" profile="tick" color="#81fff3" width="0.0038"><M to="0.426 0.072"/><L to="0.408 0.068"/></InkStroke>
+    <InkStroke id="tick-28" profile="tick" color="#fff3ae" width="0.008"><M to="0.432 0.036"/><L to="0.39 0.03"/></InkStroke>
+    <InkStroke id="tick-29" profile="tick" color="#81fff3" width="0.0038"><M to="0.436 -0.002"/><L to="0.416 -0.002"/></InkStroke>
+    <InkStroke id="tick-30" profile="tick" color="#81fff3" width="0.0038"><M to="0.436 -0.038"/><L to="0.416 -0.038"/></InkStroke>
+    <InkStroke id="tick-31" profile="tick" color="#fff3ae" width="0.008"><M to="0.432 -0.074"/><L to="0.388 -0.068"/></InkStroke>
+    <InkStroke id="tick-32" profile="tick" color="#81fff3" width="0.0038"><M to="0.426 -0.11"/><L to="0.406 -0.106"/></InkStroke>
+    <InkStroke id="tick-33" profile="tick" color="#81fff3" width="0.0038"><M to="0.416 -0.146"/><L to="0.396 -0.14"/></InkStroke>
+    <InkStroke id="tick-34" profile="tick" color="#fff3ae" width="0.008"><M to="0.402 -0.18"/><L to="0.362 -0.164"/></InkStroke>
+    <Circle center="0.5 -0.222" r="0.018" fill="#a43b24" stroke="#100e2e" strokeWidth="0.006"/>
+    <Circle center="0.496 -0.218" r="0.008" fill="#fff3ae" />
+    <InkStroke id="tick-35" profile="tick" color="#81fff3" width="0.0038"><M to="0.386 -0.214"/><L to="0.368 -0.204"/></InkStroke>
+    <InkStroke id="tick-36" profile="tick" color="#81fff3" width="0.0038"><M to="0.368 -0.246"/><L to="0.352 -0.234"/></InkStroke>
+    <InkStroke id="tick-37" profile="tick" color="#fff3ae" width="0.008"><M to="0.346 -0.276"/><L to="0.312 -0.248"/></InkStroke>
+    <InkStroke id="tick-38" profile="tick" color="#81fff3" width="0.0038"><M to="0.322 -0.304"/><L to="0.308 -0.29"/></InkStroke>
+    <InkStroke id="tick-39" profile="tick" color="#81fff3" width="0.0038"><M to="0.296 -0.33"/><L to="0.282 -0.314"/></InkStroke>
+    <InkStroke id="tick-40" profile="tick" color="#fff3ae" width="0.008"><M to="0.268 -0.354"/><L to="0.242 -0.318"/></InkStroke>
+    <InkStroke id="tick-41" profile="tick" color="#81fff3" width="0.0038"><M to="0.238 -0.374"/><L to="0.228 -0.356"/></InkStroke>
+    <InkStroke id="tick-42" profile="tick" color="#81fff3" width="0.0038"><M to="0.206 -0.392"/><L to="0.196 -0.374"/></InkStroke>
+    <InkStroke id="tick-43" profile="tick" color="#fff3ae" width="0.008"><M to="0.172 -0.408"/><L to="0.156 -0.366"/></InkStroke>
+    <Circle center="0.212 -0.506" r="0.018" fill="#a43b24" stroke="#100e2e" strokeWidth="0.006"/>
+    <Circle center="0.208 -0.502" r="0.008" fill="#fff3ae" />
+    <InkStroke id="tick-44" profile="tick" color="#81fff3" width="0.0038"><M to="0.138 -0.42"/><L to="0.132 -0.4"/></InkStroke>
+    <InkStroke id="tick-45" profile="tick" color="#81fff3" width="0.0038"><M to="0.102 -0.428"/><L to="0.098 -0.41"/></InkStroke>
+    <InkStroke id="tick-46" profile="tick" color="#fff3ae" width="0.008"><M to="0.066 -0.434"/><L to="0.06 -0.392"/></InkStroke>
+    <InkStroke id="tick-47" profile="tick" color="#81fff3" width="0.0038"><M to="0.028 -0.438"/><L to="0.028 -0.418"/></InkStroke>
+    <InkStroke id="tick-48" profile="tick" color="#81fff3" width="0.0038"><M to="-0.008 -0.438"/><L to="-0.008 -0.418"/></InkStroke>
+    <InkStroke id="tick-49" profile="tick" color="#fff3ae" width="0.008"><M to="-0.044 -0.434"/><L to="-0.038 -0.39"/></InkStroke>
+    <InkStroke id="tick-50" profile="tick" color="#81fff3" width="0.0038"><M to="-0.08 -0.428"/><L to="-0.076 -0.408"/></InkStroke>
+    <InkStroke id="tick-51" profile="tick" color="#81fff3" width="0.0038"><M to="-0.116 -0.418"/><L to="-0.11 -0.398"/></InkStroke>
+    <InkStroke id="tick-52" profile="tick" color="#fff3ae" width="0.008"><M to="-0.15 -0.404"/><L to="-0.134 -0.364"/></InkStroke>
+    <Circle center="-0.192 -0.502" r="0.018" fill="#a43b24" stroke="#100e2e" strokeWidth="0.006"/>
+    <Circle center="-0.196 -0.498" r="0.008" fill="#fff3ae" />
+    <InkStroke id="tick-53" profile="tick" color="#81fff3" width="0.0038"><M to="-0.184 -0.388"/><L to="-0.174 -0.37"/></InkStroke>
+    <InkStroke id="tick-54" profile="tick" color="#81fff3" width="0.0038"><M to="-0.216 -0.37"/><L to="-0.204 -0.354"/></InkStroke>
+    <InkStroke id="tick-55" profile="tick" color="#fff3ae" width="0.008"><M to="-0.246 -0.348"/><L to="-0.218 -0.314"/></InkStroke>
+    <InkStroke id="tick-56" profile="tick" color="#81fff3" width="0.0038"><M to="-0.274 -0.324"/><L to="-0.26 -0.31"/></InkStroke>
+    <InkStroke id="tick-57" profile="tick" color="#81fff3" width="0.0038"><M to="-0.3 -0.298"/><L to="-0.284 -0.284"/></InkStroke>
+    <InkStroke id="tick-58" profile="tick" color="#fff3ae" width="0.008"><M to="-0.324 -0.27"/><L to="-0.288 -0.244"/></InkStroke>
+    <InkStroke id="tick-59" profile="tick" color="#81fff3" width="0.0038"><M to="-0.344 -0.24"/><L to="-0.326 -0.23"/></InkStroke>
+    <InkStroke id="tick-60" profile="tick" color="#81fff3" width="0.0038"><M to="-0.362 -0.208"/><L to="-0.344 -0.198"/></InkStroke>
+    <InkStroke id="tick-61" profile="tick" color="#fff3ae" width="0.008"><M to="-0.378 -0.174"/><L to="-0.336 -0.158"/></InkStroke>
+    <Circle center="-0.476 -0.214" r="0.018" fill="#a43b24" stroke="#100e2e" strokeWidth="0.006"/>
+    <Circle center="-0.48 -0.21" r="0.008" fill="#fff3ae" />
+    <InkStroke id="tick-62" profile="tick" color="#81fff3" width="0.0038"><M to="-0.39 -0.14"/><L to="-0.37 -0.134"/></InkStroke>
+    <InkStroke id="tick-63" profile="tick" color="#81fff3" width="0.0038"><M to="-0.398 -0.104"/><L to="-0.38 -0.1"/></InkStroke>
+    <InkStroke id="tick-64" profile="tick" color="#fff3ae" width="0.008"><M to="-0.404 -0.068"/><L to="-0.362 -0.062"/></InkStroke>
+    <InkStroke id="tick-65" profile="tick" color="#81fff3" width="0.0038"><M to="-0.408 -0.03"/><L to="-0.388 -0.03"/></InkStroke>
+    <InkStroke id="tick-66" profile="tick" color="#81fff3" width="0.0038"><M to="-0.408 0.006"/><L to="-0.388 0.006"/></InkStroke>
+    <InkStroke id="tick-67" profile="tick" color="#fff3ae" width="0.008"><M to="-0.404 0.042"/><L to="-0.36 0.036"/></InkStroke>
+    <InkStroke id="tick-68" profile="tick" color="#81fff3" width="0.0038"><M to="-0.398 0.078"/><L to="-0.378 0.074"/></InkStroke>
+    <InkStroke id="tick-69" profile="tick" color="#81fff3" width="0.0038"><M to="-0.388 0.114"/><L to="-0.368 0.108"/></InkStroke>
+    <InkStroke id="tick-70" profile="tick" color="#fff3ae" width="0.008"><M to="-0.374 0.148"/><L to="-0.334 0.132"/></InkStroke>
+    <Circle center="-0.472 0.19" r="0.018" fill="#a43b24" stroke="#100e2e" strokeWidth="0.006"/>
+    <Circle center="-0.476 0.194" r="0.008" fill="#fff3ae" />
+    <InkStroke id="tick-71" profile="tick" color="#81fff3" width="0.0038"><M to="-0.358 0.182"/><L to="-0.34 0.172"/></InkStroke>
+    <InkStroke id="tick-72" profile="tick" color="#81fff3" width="0.0038"><M to="-0.34 0.214"/><L to="-0.324 0.202"/></InkStroke>
+    <InkStroke id="tick-73" profile="tick" color="#fff3ae" width="0.008"><M to="-0.318 0.244"/><L to="-0.284 0.216"/></InkStroke>
+    <InkStroke id="tick-74" profile="tick" color="#81fff3" width="0.0038"><M to="-0.294 0.272"/><L to="-0.28 0.258"/></InkStroke>
+    <InkStroke id="tick-75" profile="tick" color="#81fff3" width="0.0038"><M to="-0.268 0.298"/><L to="-0.254 0.282"/></InkStroke>
+    <InkStroke id="tick-76" profile="tick" color="#fff3ae" width="0.008"><M to="-0.24 0.322"/><L to="-0.214 0.286"/></InkStroke>
+    <InkStroke id="tick-77" profile="tick" color="#81fff3" width="0.0038"><M to="-0.21 0.342"/><L to="-0.2 0.324"/></InkStroke>
+    <InkStroke id="tick-78" profile="tick" color="#81fff3" width="0.0038"><M to="-0.178 0.36"/><L to="-0.168 0.342"/></InkStroke>
+    <InkStroke id="tick-79" profile="tick" color="#fff3ae" width="0.008"><M to="-0.144 0.376"/><L to="-0.128 0.334"/></InkStroke>
+    <Circle center="-0.184 0.474" r="0.018" fill="#a43b24" stroke="#100e2e" strokeWidth="0.006"/>
+    <Circle center="-0.188 0.478" r="0.008" fill="#fff3ae" />
+    <InkStroke id="tick-80" profile="tick" color="#81fff3" width="0.0038"><M to="-0.11 0.388"/><L to="-0.104 0.368"/></InkStroke>
+    <InkStroke id="tick-81" profile="tick" color="#81fff3" width="0.0038"><M to="-0.074 0.396"/><L to="-0.07 0.378"/></InkStroke>
+    <InkStroke id="tick-82" profile="tick" color="#fff3ae" width="0.008"><M to="-0.038 0.402"/><L to="-0.032 0.36"/></InkStroke>
+    <InkStroke id="tick-83" profile="tick" color="#81fff3" width="0.0038"><M to="0 0.406"/><L to="0 0.386"/></InkStroke>
+    <InkStroke id="tick-84" profile="tick" color="#81fff3" width="0.0038"><M to="0.036 0.406"/><L to="0.036 0.386"/></InkStroke>
+    <InkStroke id="tick-85" profile="tick" color="#fff3ae" width="0.008"><M to="0.072 0.402"/><L to="0.066 0.358"/></InkStroke>
+    <InkStroke id="tick-86" profile="tick" color="#81fff3" width="0.0038"><M to="0.108 0.396"/><L to="0.104 0.376"/></InkStroke>
+    <InkStroke id="tick-87" profile="tick" color="#81fff3" width="0.0038"><M to="0.144 0.386"/><L to="0.138 0.366"/></InkStroke>
+    <Path fill="#100e2e" stroke="#100e2e" strokeWidth="0.018"><M to="0.044 0.054"/><L to="0.242 0.076"/><L to="0.084 -0.046"/><L to="0.014 -0.016"/><Z/></Path>
+    <Path fill="#81fff3"><M to="0.014 -0.016"/><L to="0.044 0.054"/><L to="0.242 0.076"/><Z/></Path>
+    <Path fill="#1379c3"><M to="0.014 -0.016"/><L to="0.242 0.076"/><L to="0.084 -0.046"/><Z/></Path>
+    <Path fill="#100e2e" stroke="#100e2e" strokeWidth="0.018"><M to="0.084 -0.046"/><L to="0.106 -0.244"/><L to="-0.016 -0.086"/><L to="0.014 -0.016"/><Z/></Path>
+    <Path fill="#81fff3"><M to="0.014 -0.016"/><L to="0.084 -0.046"/><L to="0.106 -0.244"/><Z/></Path>
+    <Path fill="#1379c3"><M to="0.014 -0.016"/><L to="0.106 -0.244"/><L to="-0.016 -0.086"/><Z/></Path>
+    <Path fill="#100e2e" stroke="#100e2e" strokeWidth="0.018"><M to="-0.016 -0.086"/><L to="-0.214 -0.108"/><L to="-0.056 0.014"/><L to="0.014 -0.016"/><Z/></Path>
+    <Path fill="#81fff3"><M to="0.014 -0.016"/><L to="-0.016 -0.086"/><L to="-0.214 -0.108"/><Z/></Path>
+    <Path fill="#1379c3"><M to="0.014 -0.016"/><L to="-0.214 -0.108"/><L to="-0.056 0.014"/><Z/></Path>
+    <Path fill="#100e2e" stroke="#100e2e" strokeWidth="0.018"><M to="-0.056 0.014"/><L to="-0.078 0.212"/><L to="0.044 0.054"/><L to="0.014 -0.016"/><Z/></Path>
+    <Path fill="#81fff3"><M to="0.014 -0.016"/><L to="-0.056 0.014"/><L to="-0.078 0.212"/><Z/></Path>
+    <Path fill="#1379c3"><M to="0.014 -0.016"/><L to="-0.078 0.212"/><L to="0.044 0.054"/><Z/></Path>
+    <Path fill="#100e2e" stroke="#100e2e" strokeWidth="0.018"><M to="-0.02 0.07"/><L to="0.148 0.298"/><L to="0.1 0.018"/><L to="0.014 -0.016"/><Z/></Path>
+    <Path fill="#fff3ae"><M to="0.014 -0.016"/><L to="-0.02 0.07"/><L to="0.148 0.298"/><Z/></Path>
+    <Path fill="#f5333d"><M to="0.014 -0.016"/><L to="0.148 0.298"/><L to="0.1 0.018"/><Z/></Path>
+    <Path fill="#100e2e" stroke="#100e2e" strokeWidth="0.018"><M to="0.1 0.018"/><L to="0.328 -0.15"/><L to="0.048 -0.102"/><L to="0.014 -0.016"/><Z/></Path>
+    <Path fill="#fff3ae"><M to="0.014 -0.016"/><L to="0.1 0.018"/><L to="0.328 -0.15"/><Z/></Path>
+    <Path fill="#e07624"><M to="0.014 -0.016"/><L to="0.328 -0.15"/><L to="0.048 -0.102"/><Z/></Path>
+    <Path fill="#100e2e" stroke="#100e2e" strokeWidth="0.018"><M to="0.048 -0.102"/><L to="-0.12 -0.33"/><L to="-0.072 -0.05"/><L to="0.014 -0.016"/><Z/></Path>
+    <Path fill="#fff3ae"><M to="0.014 -0.016"/><L to="0.048 -0.102"/><L to="-0.12 -0.33"/><Z/></Path>
+    <Path fill="#e07624"><M to="0.014 -0.016"/><L to="-0.12 -0.33"/><L to="-0.072 -0.05"/><Z/></Path>
+    <Path fill="#100e2e" stroke="#100e2e" strokeWidth="0.018"><M to="-0.072 -0.05"/><L to="-0.3 0.118"/><L to="-0.02 0.07"/><L to="0.014 -0.016"/><Z/></Path>
+    <Path fill="#fff3ae"><M to="0.014 -0.016"/><L to="-0.072 -0.05"/><L to="-0.3 0.118"/><Z/></Path>
+    <Path fill="#e07624"><M to="0.014 -0.016"/><L to="-0.3 0.118"/><L to="-0.02 0.07"/><Z/></Path>
+    <Circle center="0.014 -0.016" r="0.066" fill="url(metal)" stroke="#100e2e" strokeWidth="0.012"/>
+    <Circle center="0.014 -0.016" r="0.04" fill="#9c1435" stroke="#100e2e" strokeWidth="0.006"/>
+    <Circle center="0.008 -0.006" r="0.026" fill="#f5333d" />
+    <Circle center="-0.002 0" r="0.012" fill="#fff3ae" />
+    <InkStroke id="silk-88" profile="silk" color="#81fff3" width="0.044" opacity=".65"><M to="-0.38 0.01"/><C c1="-0.336 0.318" c2="-0.04 0.454" to="0.216 0.324"/></InkStroke>
+    <InkStroke id="silk-89" profile="silk" color="#fffef3" width="0.014" spacing="2"><M to="-0.332 0.154"/><C c1="-0.21 0.366" c2="0.014 0.408" to="0.138 0.35"/></InkStroke>
+    <InkStroke id="silk-90" profile="silk" color="#7afff6" width="0.024" opacity=".7"><M to="0.04 -0.422"/><C c1="0.208 -0.454" c2="0.49 -0.198" to="0.412 0.104"/></InkStroke>
+    <Path fill="#ffffe3"><M to="-0.298 0.522"/><Q c="-0.296 0.414" to="-0.224 0.406"/><Q c="-0.296 0.396" to="-0.298 0.29"/><Q c="-0.3 0.396" to="-0.372 0.406"/><Q c="-0.3 0.416" to="-0.298 0.522"/><Z/></Path>
+    <Path fill="#ffffe3"><M to="-0.238 0.52"/><Q c="-0.238 0.482" to="-0.212 0.48"/><Q c="-0.238 0.476" to="-0.238 0.44"/><Q c="-0.238 0.476" to="-0.264 0.48"/><Q c="-0.238 0.484" to="-0.238 0.52"/><Z/></Path>
+    <Path fill="#fff3ae"><M to="0.346 -0.34"/><Q c="0.348 -0.41" to="0.394 -0.416"/><Q c="0.348 -0.422" to="0.346 -0.492"/><Q c="0.344 -0.422" to="0.298 -0.416"/><Q c="0.344 -0.41" to="0.346 -0.34"/><Z/></Path>
+    <Circle center="-0.596 0.344" r="0.008" fill="#e1ffff" />
+    <Circle center="0.582 -0.248" r="0.01" fill="#e1ffff" />
+    <Circle center="0.632 0.946" r="0.004" fill="#e1ffff" />
+    <Circle center="-0.282 -0.76" r="0.006" fill="#e1ffff" />
+    <Circle center="-0.462 0.356" r="0.014" fill="#e1ffff" />
+    <Circle center="-0.05 0.75" r="0.002" fill="#e1ffff" />
+    <Circle center="-0.598 -0.68" r="0.008" fill="#e1ffff" />
+    <Circle center="-0.374 0.98" r="0.002" fill="#e1ffff" />
+    <Circle center="-0.566 0.466" r="0.006" fill="#e1ffff" />
+    <Circle center="0.818 0.172" r="0.004" fill="#e1ffff" />
+    <Circle center="0.562 0.86" r="0.014" fill="#e1ffff" />
+    <Circle center="-0.534 -0.714" r="0.006" fill="#e1ffff" />
+    <Circle center="-0.602 0.928" r="0.006" fill="#e1ffff" />
+    <Circle center="-0.71 -0.762" r="0.012" fill="#e1ffff" />
+    <Circle center="0.51 -0.586" r="0.006" fill="#e1ffff" />
+    <Circle center="-0.422 0.56" r="0.002" fill="#e1ffff" />
+    <Circle center="0.982 0.6" r="0.012" fill="#e1ffff" />
+    <Circle center="0.758 -0.128" r="0.01" fill="#e1ffff" />
+    <Circle center="-0.704 -0.424" r="0.002" fill="#e1ffff" />
+    <Circle center="0.892 0.632" r="0.014" fill="#e1ffff" />
+    <Circle center="-0.856 -0.902" r="0.012" fill="#e1ffff" />
+    <Circle center="0.604 -0.548" r="0.014" fill="#e1ffff" />
+    <Circle center="-0.654 0.72" r="0.004" fill="#e1ffff" />
+    <Circle center="0.742 -0.526" r="0.002" fill="#e1ffff" />
+    <Circle center="-0.614 -0.762" r="0.002" fill="#e1ffff" />
+    <Circle center="-0.368 0.542" r="0.006" fill="#e1ffff" />
+    <Circle center="-0.788 0.394" r="0.014" fill="#e1ffff" />
+    <Circle center="-0.062 0.56" r="0.006" fill="#e1ffff" />
+    <Circle center="0.796 -0.204" r="0.004" fill="#e1ffff" />
+    <Circle center="0.63 0.148" r="0.014" fill="#e1ffff" />
+    <Circle center="-0.496 -0.42" r="0.002" fill="#e1ffff" />
+    <Circle center="0.608 0.504" r="0.01" fill="#e1ffff" />
+  </Root>
+</Document>

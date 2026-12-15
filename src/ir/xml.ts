@@ -842,11 +842,16 @@ export function xmlToDocument(xml: string, options: XmlDocumentOptions = {}): Do
 }
 
 function inkOptions(at: Record<string,string>) {
-  const numeric=['smoothing','texture','angle','aspect','seed','bias']
+  const numeric = ['smoothing', 'texture', 'angle', 'aspect', 'seed', 'bias', 'spacing', 'dry', 'angleJitter', 'sizeJitter']
   const params=Object.fromEntries(numeric.filter(k=>at[k]!=null).map(k=>[k,Number(at[k])]))
-  const arrays=Object.fromEntries(['pressure','stops'].filter(k=>at[k]!=null)
+  const arrays=Object.fromEntries(['pressure', 'stops', 'nib', 'pivot'].filter(k=>at[k]!=null)
     .map(k=>[k,at[k]!.trim().split(/[\s,]+/).map(Number)]))
-  return {brush:at.brush??'anime-ink',...params,...arrays,...(at.cap!=null?{cap:at.cap}:{})}
+  return {
+    brush: at.brush ?? 'anime-ink',
+    ...params, ...arrays,
+    ...(at.orientation != null ? { orientation: at.orientation } : {}),
+    ...(at.cap != null ? { cap: at.cap } : {}),
+  }
 }
 function parseDocument(node: PoNode): unknown {
   const at = attrsOf(node)

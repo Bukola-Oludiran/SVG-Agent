@@ -1,0 +1,25 @@
+<Document size="1000">
+  <Brushes>
+    <InkBrush id="silk" brush="anime-ink" orientation="tangent"
+      nib="-.105 0 -.03 -.46 .045 -.44 .11 0 .045 .54 -.03 .50" pivot="0 .04"
+      pressure="0 .28 1 .77 .28 .06 0" stops="0 .1 .3 .49 .74 .9 1" bias=".12"/>
+    <InkBrush id="brass" brush="liner" orientation="fixed" angle="56"
+      nib="-.52 -.06 .39 -.13 .54 .06 -.31 .125" spacing="1.68" dry=".48" seed="40"
+      pressure="0 1 .56 .18 .96 .4 0" stops="0 .1 .28 .44 .68 .87 1" angleJitter="9" sizeJitter=".16"/>
+    <InkBrush id="canvas" brush="dry-ink" orientation="tangent" angle="19"
+      nib="-.053 -.48 .047 -.52 .055 .48 -.035 .53" spacing=".19" dry=".67" seed="87"
+      pressure=".2 .8 .57 1 .3" stops="0 .12 .38 .57 1" angleJitter="20" sizeJitter=".34"/>
+  </Brushes>
+  <Root>
+    <InkStroke id="straight" brush="anime-ink" width=".155" color="#182e56">
+      <M to="-.83 0"/><L to=".83 0"/>
+    </InkStroke>
+    <InkStroke id="wave" brush="anime-ink" width=".155" color="#182e56">
+      <M to="-.83 -.16"/><C c1="-.22 1.09" c2=".25 -1.09" to=".83 .16"/>
+    </InkStroke>
+    <InkStroke id="turn" brush="anime-ink" width=".155" color="#182e56">
+      <M to="-.81 -.19"/><C c1="-.3 .27" c2=".44 .36" to=".38 .14"/>
+      <C c1=".35 .02" c2="-.18 -.02" to="-.1 -.18"/><Q c=".01 -.39" to=".84 .02"/>
+    </InkStroke>
+  </Root>
+</Document>

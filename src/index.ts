@@ -1,7 +1,7 @@
 export { expandScenery, type SceneryAction } from './components/scenery'
 export type { SceneryParameters, SceneryRecipe, SceneryOverride } from './ir/scenery'
 export { editContour, editPath, interpolateContour, type ContourEdit } from './illustration/contour'
-export type { InkProfile } from './illustration/brush'
+export type { InkProfile, InkRecipe } from './illustration/brush'
 export { buildDesign, designSchema, type Design } from './illustration/design'
 export { prepareIllustration, illustrationTimeline, type IllustrationTimeline } from './illustration/timeline'
 // Public package surface.

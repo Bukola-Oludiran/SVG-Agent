@@ -1,3 +1,4 @@
+import { nibFields, sweepNib, type NibBudget } from './nib'
 import { detailRecipe, details } from './details'
 import { z } from 'zod'
 import type { Document, PathCmd, Shape } from '../ir/types'
@@ -9,6 +10,7 @@ const unit = z.number().finite().min(0).max(1)
 const name = z.string().regex(/^[A-Za-z][\w-]{0,54}$/)
 export const inkRecipe = z
   .object({
+    ...nibFields,
     type: z.literal('ink'),
     brush: z.enum(['anime-ink', 'liner', 'calligraphy', 'dry-ink']),
     width: z.number().finite().positive(),
@@ -24,6 +26,7 @@ export const inkRecipe = z
     seed: z.number().int().min(0).max(4294967295).optional(),
   })
   .strict()
+export type InkRecipe = z.infer<typeof inkRecipe>
 export const inkProfile = inkRecipe.omit({ type: true, profile: true, width: true }).extend({ id: name })
 export type InkProfile = z.infer<typeof inkProfile>
 export const brushRecipe = z.discriminatedUnion('type', [inkRecipe, detailRecipe])
@@ -35,7 +38,7 @@ const presets = {
   'dry-ink': { pressure: [0, 1, 0.9, 0.8, 0], aspect: 0.8, texture: 0.48 },
 }
 
-export function spine(commands: PathCmd[], width: number) {
+export function spine(commands: PathCmd[], width: number, vectorNib = false) {
   if (
     commands.length < 2 ||
     commands.length > 128 ||
@@ -43,16 +46,15 @@ export function spine(commands: PathCmd[], width: number) {
     commands.some((c, i) => c.op === 'Z' || (i > 0 && c.op === 'M'))
   )
     throw Error('Brush needs a single open M/L/Q/C path with 2–128 commands')
-  const tab = buildArcTable(commands, width / 120)
+  // Resolve the inside of broad rotating nibs at the sheet’s 400% inspection scale.
+  const tab = buildArcTable(commands, vectorNib ? Math.min(width / 480, 0.0002) : width / 120)
   if (!Number.isFinite(tab.total) || tab.total < 1e-9 || tab.pts.length > 2048)
     throw Error('Degenerate or overly complex brush spine')
   return tab
 }
 
-export function inkOutline(commands: PathCmd[], input: z.infer<typeof inkRecipe>): PathCmd[] {
-  const r = inkRecipe.parse(input)
-  const tab = spine(commands, r.width)
-  if (r.profile) throw Error('Resolve the brush profile before outlining')
+export type PressureCurve = { stops: number[]; at: (t: number) => number }
+export function pressureCurve(r: InkRecipe): PressureCurve {
   const preset = presets[r.brush]
   const pressure = r.pressure ?? preset.pressure
   const stops = r.stops ?? pressure.map((_, i) => i / (pressure.length - 1))
@@ -64,10 +66,37 @@ export function inkOutline(commands: PathCmd[], input: z.infer<typeof inkRecipe>
   )
     throw Error('Pressure stops must match pressure and increase from 0 to 1')
   if (!pressure.some(Boolean)) throw Error('Ink pressure cannot be all zero')
+  const smooth = r.smoothing ?? 0.65
+  function at(t: number) {
+    let k = 0
+    while (k < stops.length - 2 && t > stops[k + 1]!) k++
+    const u = r.stops ? (t - stops[k]!) / (stops[k + 1]! - stops[k]!) : t * (pressure.length - 1) - k
+    const mix = u + smooth * (u * u * (3 - 2 * u) - u)
+    return pressure[k]! * (1 - mix) + pressure[k + 1]! * mix
+  }
+  return { stops, at }
+}
+
+export function inkOutline(commands: PathCmd[], input: InkRecipe, id = '', budget?: NibBudget): PathCmd[] {
+  const r = inkRecipe.parse(input)
+  const tab = spine(commands, r.width, !!r.nib)
+  if (r.profile) throw Error('Resolve the brush profile before outlining')
+  const curve = pressureCurve(r)
+  if (r.nib) return sweepNib(tab, r, curve, id, budget)
+  if (
+    r.pivot ||
+    r.orientation ||
+    r.spacing != null ||
+    r.dry != null ||
+    r.sizeJitter != null ||
+    r.angleJitter != null
+  )
+    throw Error('Vector nib settings require a nib')
+  const { stops } = curve
+  const preset = presets[r.brush]
   const angle = ((r.angle ?? 35) * Math.PI) / 180,
     aspect = r.aspect ?? preset.aspect
-  const smooth = r.smoothing ?? 0.65,
-    rand = mulberry32(r.seed ?? 1)
+  const rand = mulberry32(r.seed ?? 1)
   const texture = r.texture ?? preset.texture
   // Include corners and pressure knots exactly. Use a fixed sampling floor even for a straight line.
   const fractions = [
@@ -86,12 +115,7 @@ export function inkOutline(commands: PathCmd[], input: z.infer<typeof inkRecipe>
     const prev = points[i - 1] ?? center,
       next = points[i + 1] ?? center
     const theta = Math.atan2(next.y - prev.y, next.x - prev.x)
-    const t = fractions[i]!
-    let k = 0
-    while (k < stops.length - 2 && t > stops[k + 1]!) k++
-    const u = r.stops ? (t - stops[k]!) / (stops[k + 1]! - stops[k]!) : t * (pressure.length - 1) - k
-    const mix = u + smooth * (u * u * (3 - 2 * u) - u)
-    const force = pressure[k]! * (1 - mix) + pressure[k + 1]! * mix
+    const force = curve.at(fractions[i]!)
     const radius =
       force * r.width * 0.5 * Math.hypot(Math.sin(angle - theta), aspect * Math.cos(angle - theta))
     const offset = (a: number, amount: number) => [
@@ -121,6 +145,15 @@ export function inkOutline(commands: PathCmd[], input: z.infer<typeof inkRecipe>
   return outline
 }
 
+export function resolveInk(brush: InkRecipe, profiles: Map<string, InkProfile>): InkRecipe {
+  if (!brush.profile) return brush
+  const profile = profiles.get(brush.profile)
+  if (!profile) throw Error('Unknown InkBrush ' + brush.profile)
+  const { id, ...defaults } = profile
+  const { profile: ref, ...local } = brush
+  return { ...defaults, ...local, brush: profile.brush }
+}
+
 // Lower before boolean construction, preserving the original centerline for editing.
 export function expandBrushes(doc: Document): Document {
   const names = new Set<string>()
@@ -131,6 +164,7 @@ export function expandBrushes(doc: Document): Document {
     if (profiles.has(v.id)) throw Error('Duplicate InkBrush ' + v.id)
     profiles.set(v.id, v)
   }
+  const budget = { remaining: 16384 }
   let remaining = 4096
   function visit(shape: Shape): Shape {
     if (shape.id) names.add(shape.id)
@@ -153,18 +187,11 @@ export function expandBrushes(doc: Document): Document {
         return group
       }
       const { brush, ...rest } = shape
-      let recipe = brush
-      if (brush.profile) {
-        const profile = profiles.get(brush.profile)
-        if (!profile) throw Error('Unknown InkBrush ' + brush.profile)
-        const { id, ...defaults } = profile
-        const { profile: ref, ...local } = brush
-        recipe = { ...defaults, ...local, brush: profile.brush }
-      }
+      const recipe = resolveInk(brush, profiles)
       return {
         ...rest,
         brushOutline: true,
-        commands: inkOutline(shape.commands, recipe),
+        commands: inkOutline(shape.commands, recipe, shape.id, budget),
         paint: { stroke: { kind: 'none' }, fillRule: 'evenodd', ...shape.paint },
       }
     }
