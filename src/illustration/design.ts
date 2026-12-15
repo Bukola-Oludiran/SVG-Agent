@@ -1,12 +1,13 @@
+import { hair, drawHair } from './hair'
 import { z } from 'zod'
 import type { Document, Shape, Def } from '../ir/types'
 import { eye, mouth, brow, nose, ear, cheek, feature } from './features'
 import type { Drawing } from './art'
 
-export const designSchema = z.discriminatedUnion('type', [eye, mouth, brow, nose, ear, cheek])
+export const designSchema = z.discriminatedUnion('type', [eye, mouth, brow, nose, ear, cheek, hair])
 export type Design = z.infer<typeof designSchema>
 const fields = new Set(['id', 'translate', 'rotate', 'scale', 'clip', 'opacity', 'mask'])
-const lists = new Set(['gaze'])
+const lists = new Set(['gaze', 'flow', 'widths', 'wind'])
 const words = new Set(['pupilShape', 'reflection', 'lightSide'])
 export function parseDesign(tag: string, attrs: Record<string, string>) {
   if (!designSchema.optionsMap.has(tag)) return
@@ -23,6 +24,7 @@ export function parseDesign(tag: string, attrs: Record<string, string>) {
   return designSchema.parse(params)
 }
 function construct(id: string, r: Design): Drawing {
+  if (r.type === 'HairLock') return drawHair(id, r)
   return feature(id, r)
 }
 export function buildDesign(doc: Document) {

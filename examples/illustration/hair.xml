@@ -1,0 +1,13 @@
+<Document size="1024" background="#fff9e8">
+  <Root>
+    <Circle center="-.02 .05" r=".734" fill="#ffcf55"/>
+    <HairLock id="cascade" flow="-.55 .66 1.87 .25 -.99 -.35 .5 -.76"
+      widths=".083 .32 .36 .22 0" volume=".94" clumps="3" spread=".38"
+      scalp=".09" strands="7" wind="6 1" seed="92" flyaways="4" tick="36"/>
+    <HairLock id="curl" flow="-.53 .63 1.28 .38 -1.26 -.3 -.37 -.73"
+      widths=".055 .17 .13 .09 0" tipColor="#4455dd" highlight=".26"
+      strands="4" wind="7 -1" seed="24" tick="36"/>
+    <Circle center="-.55 .66" r=".12" fill="#ff611d" stroke="#1b183e" strokeWidth=".015"/>
+    <Circle center="-.55 .66" r=".064" fill="#fff3a8"/>
+  </Root>
+</Document>

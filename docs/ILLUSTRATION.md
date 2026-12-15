@@ -76,3 +76,11 @@ Open `out.png` for review. Use `out.svg` for editing and `source.json` for regen
 - Mouth accepts smile, teeth and openness. With 2–12 poses the controls file lists the exposure targets from closed to fully open. Assign dialogue cues to those drawings. Brow supports tilt, arch and weight. Nose has a turn control. Ear supports skin and shadow. Cheek has blush strength.
 
 The controls file contains bindings for the features in the drawing. A full actor still needs views, a jaw pivot, motion limits and a performance.
+
+## M61 · Procedural hair
+
+Build [the hair study](../examples/illustration/hair.xml) with the same command. Each HairLock takes eight flow coordinates, in order from the root through two cubic handles to the tip. Widths are full diameters sampled at even distances along that flow. End with zero for a sharp tip. Volume multiplies all widths. Use clumps for overlapping locks, scalp for the width of the root line and spread for the fan of tips. Place additional HairLock elements in paint order to compose a hairstyle.
+
+Set rootColor, tipColor, shadow, ink, light, highlight (distance along the flow), gloss, strands and flyaways. Keep seed fixed to preserve the strand pattern. Inspect tight bends at large widths for overlaps.
+
+Set wind to a two-component acceleration in local units per second squared. Tick selects a deterministic instant at 120 Hz, from 0 to 1200. A one-second gust excites the existing M38 solver. Rebuild with different ticks to sample motion. The renderer draws the whole lock along the displaced spine, including its shadows and reflections. The controls file reports local roots, tips, centerline and solver errors. These sampled drawings do not require mesh textures.
