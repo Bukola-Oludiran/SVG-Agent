@@ -108,3 +108,12 @@ Build [the hand studies](../examples/illustration/hands.xml) or [the attached po
 - To attach a hand, set anchor to the ID of an earlier untransformed Anatomy sibling. The binder uses the selected wrist depth and forearm direction. Adjust size (default 1) and wristAngle on the attached hand. Transform their shared parent to move the pair. For a standalone hand use the standard MoonXML translate, rotate and scale attributes.
 
 Rebuild after changing a pose. These tools generate editable vector drawings and binding data. They do not generate dialogue timing or automatically interpolate between different prop grips.
+
+## M64 · Surface construction and cel shading
+
+Build [the surface study](../examples/illustration/surface.xml) with `node --import tsx cli.ts illustration build examples/illustration/surface.xml --out study`. Edit the recipe and rebuild to relight it.
+
+- Set `axis="x1 y1 x2 y2"` along the length of the form. Alternatively, give `anchor` the ID of an earlier untransformed Anatomy sibling and set `startJoint` and `endJoint`. Use a common parent for transforms. Avoid joints that project to the same point.
+- Give 2–16 positive `radii` from start to end. Optional `offsets` bend the centerline toward the left normal of the directed axis. Values use document units or head units for a bound surface. The binder interpolates projected scale along the axis.
+- Set `key="-1 1 .5"` for light from the upper left and toward the viewer in local space. `relief` changes cross section depth. `cutoff` sets the light threshold. `sheen` controls highlight size and zero disables it. Use `base`, `shade`, `gloss`, `ink` and `lineWidth` for the palette and outline.
+- The compiler samples normals on an elliptical surface and traces separate closed shadow and highlight paths inside the silhouette. Inspect the named paint layers in the SVG. Source order controls overlap. This local light model does not cast shadows onto adjacent forms.

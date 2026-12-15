@@ -1,0 +1,12 @@
+<Document size="960" background="#fff4de">
+  <Root>
+    <Circle center="0 0" r=".82" fill="#ffcc58"/>
+    <Ellipse center="0 -.59" rx=".93" ry=".11" fill="#b2395e"/>
+    <Surface id="flask" axis=".27 .39 .27 -.58" radii=".18 .16 .24 .41 .445 .42 .33" base="#5166d6" shade="#29205c" gloss="#9ef5ff"/>
+    <Surface id="rim" axis=".27 .43 .27 .36" radii=".19 .206 .19" base="#ff7283" shade="#c53462" gloss="#fffcda"/>
+    <Surface id="pot" axis="-.48 .64 -.48 -.57" radii=".19 .16 .17 .29 .36 .344 .27 .195" base="#22bcc7" shade="#294caa" gloss="#a5fff4" sheen=".32"/>
+    <Surface id="band" axis="-.48 .67 -.48 .56" radii=".21 .226 .21" base="#ff961a" shade="#f04a24" gloss="#fff5be"/>
+    <Surface id="orb" axis=".02 -.06 .02 -.67" radii=".086 .196 .256 .296 .31 .304 .272 .219 .126" base="#fe8243" shade="#bb284d" gloss="#fff3b4" sheen=".72"/>
+    <Surface id="leaf" axis="0 -.12 .42 .006" radii=".006 .083 .09 .058 .001" offsets="0 .03 .076 .04" base="#3fc681" shade="#0b6768" gloss="#dcffc0"/>
+  </Root>
+</Document>

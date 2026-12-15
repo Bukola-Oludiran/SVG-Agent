@@ -1,3 +1,4 @@
+import { surface, drawSurface, frame } from './surface'
 import { hand, drawHand, wristBinding } from './hand'
 import { anatomy, mannequin, type Landmark } from './mannequin'
 import { hair, drawHair } from './hair'
@@ -16,10 +17,15 @@ export const designSchema = z.discriminatedUnion('type', [
   hair,
   anatomy,
   hand,
+  surface,
 ])
 export type Design = z.infer<typeof designSchema>
 const fields = new Set(['id', 'translate', 'rotate', 'scale', 'clip', 'opacity', 'mask'])
 const lists = new Set([
+  'axis',
+  'key',
+  'radii',
+  'offsets',
   'gaze',
   'flow',
   'widths',
@@ -44,6 +50,8 @@ const words = new Set([
   'pose',
   'prop',
   'finger',
+  'startJoint',
+  'endJoint',
   'anchor',
   'guides',
 ])
@@ -61,7 +69,8 @@ export function parseDesign(tag: string, attrs: Record<string, string>) {
   }
   return designSchema.parse(params)
 }
-function construct(id: string, r: Design): Drawing {
+function construct(id: string, r: Design, joints?: Record<string, Landmark>): Drawing {
+  if (r.type === 'Surface') return drawSurface(id, r, frame(r, joints))
   if (r.type === 'HairLock') return drawHair(id, r)
   if (r.type === 'Anatomy') return mannequin(id, r)
   if (r.type === 'Hand') return drawHand(id, r)
@@ -81,7 +90,10 @@ export function buildDesign(doc: Document) {
   function childrenOf(shapes: Shape[]): Shape[] {
     const bindings = new Map<string, Record<string, Landmark>>()
     return shapes.map((s) => {
-      const result = visit(s)
+      const recipe = s.kind === 'group' ? s.design : undefined
+      const anchor = recipe && 'anchor' in recipe ? recipe.anchor : undefined
+      if (anchor && s.transform) throw Error('Apply transforms to the parent group of anchored shapes')
+      const result = visit(s, anchor ? bindings.get(anchor) : undefined)
       if (s.kind !== 'group' || !s.id || !s.design) return result
       if (s.design.type === 'Anatomy' && !s.transform) {
         bindings.set(s.id, (controls[s.id] as { joints: Record<string, Landmark> }).joints)
@@ -98,21 +110,21 @@ export function buildDesign(doc: Document) {
       return result
     })
   }
-  function visit(s: Shape): Shape {
+  function visit(s: Shape, joints?: Record<string, Landmark>): Shape {
     reserve(s.id)
     if (s.kind === 'group' && s.design) {
       active = true
       if (!s.id || !/^[a-zA-Z][\w-]{0,54}$/.test(s.id) || s.children.length || s.scenery)
         throw Error('Give each design an identifier and no child shapes')
       const { design, ...rest } = s
-      const drawing = construct(s.id, designSchema.parse(design))
+      const drawing = construct(s.id, designSchema.parse(design), joints)
       if (drawing.controls) controls[s.id] = drawing.controls
       for (const def of drawing.defs ?? []) {
         reserve(def.id)
         defs.push(def)
         if ('shape' in def) visit(def.shape)
       }
-      const children = drawing.parts.map(visit)
+      const children = drawing.parts.map((part) => visit(part))
       return { ...rest, children, documentUnits: true }
     }
     if (active && --remaining < 0) throw Error('Illustration exceeds the shape limit')
