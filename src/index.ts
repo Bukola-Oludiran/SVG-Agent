@@ -1,6 +1,7 @@
 export { expandScenery, type SceneryAction } from './components/scenery'
 export type { SceneryParameters, SceneryRecipe, SceneryOverride } from './ir/scenery'
 export { buildDesign, designSchema, type Design } from './illustration/design'
+export { prepareIllustration, illustrationTimeline, type IllustrationTimeline } from './illustration/timeline'
 // Public package surface.
 
 export { SvgAgent, type SvgAgentOptions } from './engine'

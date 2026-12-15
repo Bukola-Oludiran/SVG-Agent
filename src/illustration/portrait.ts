@@ -25,7 +25,8 @@ import type { Group, Shape } from '../ir/types'
 export const portrait = z
   .object({
     type: z.literal('Portrait'),
-    turn: finite.min(-32).max(32).default(0),
+    turn: finite.min(-48).max(48).default(0),
+    pitch: finite.min(-18).max(18).default(0),
     eyeSpacing: finite.min(0.9).max(1.1).default(1),
     gaze: eye.shape.gaze,
     openness: unit.default(1),
@@ -61,6 +62,10 @@ export function drawPortrait(id: string, r: z.infer<typeof portrait>): Drawing {
     targets: Record<string, string> = {}
   const angle = (r.turn * Math.PI) / 180,
     turn = Math.sin(angle),
+    pitch = (r.pitch * Math.PI) / 180,
+    lift = Math.sin(pitch),
+    // Rotate each height at its own depth. The nose travels further than the sockets.
+    height = (y: number, depth: number) => y * Math.cos(pitch) + depth * lift,
     k = r.ink
   const name = (suffix: string) => id + '-' + suffix
   function add(key: string, design: NonNullable<Group['design']>, x = 0, y = 0, sx = 1, sy = sx, rotate = 0) {
@@ -77,7 +82,7 @@ export function drawPortrait(id: string, r: z.infer<typeof portrait>): Drawing {
       key,
       hair.parse({
         type: 'HairLock',
-        flow,
+        flow: flow.map((v, i) => (i % 2 ? v + (moving ? 0.06 : 0.27) * lift * (1 - i / 10) : v)),
         widths,
         highlight,
         ink: k,
@@ -117,8 +122,8 @@ export function drawPortrait(id: string, r: z.infer<typeof portrait>): Drawing {
     add(
       side < 0 ? 'earL' : 'earR',
       ear.parse({ type: 'Ear', ink: k, skin: r.skin, shadow: r.shade }),
-      side * 0.788 - 0.065 * turn,
-      -0.245,
+      side * (0.788 - 0.135 * turn * turn) - 0.127 * turn,
+      height(-0.245, -0.13),
       -side * 0.239,
       0.244,
     )
@@ -126,7 +131,7 @@ export function drawPortrait(id: string, r: z.infer<typeof portrait>): Drawing {
     'face',
     surface.parse({
       type: 'Surface',
-      axis: [0, 1.035, 0, -0.972],
+      axis: [0, 1.035, 0, height(-0.972, 0.25)],
       radii: [0.192, 0.538, 0.721, 0.795, 0.828, 0.84, 0.84, 0.819, 0.779, 0.716, 0.602, 0.446, 0.274, 0.027],
       offsets: [0, 0, 0.035 * turn, 0.12 * turn, 0.29 * turn],
       key: r.key,
@@ -143,16 +148,16 @@ export function drawPortrait(id: string, r: z.infer<typeof portrait>): Drawing {
   for (const side of [-1, 1]) {
     const label = side < 0 ? 'L' : 'R',
       mirror = -side
-    const theta = side * 0.454 * r.eyeSpacing + angle * 0.62
+    const theta = side * 0.454 * r.eyeSpacing + angle * 0.59
     const x = 0.807 * Math.sin(theta),
-      y = -0.136 + 0.023 * side * turn
+      y = height(-0.136, 0.46 * Math.cos(theta)) + 0.023 * side * turn
     const width = Math.min(0.311, 0.316 * Math.cos(theta) * (1 - 0.3 * Math.max(0, side * turn)))
     plane[label] = width
     add(
       'cheek' + label,
       cheek.parse({ type: 'Cheek', strength: 0.63 }),
       x + side * 0.048,
-      -0.395,
+      height(-0.395, 0.41 * Math.cos(theta)),
       width * 1.02,
       0.251,
     )
@@ -180,16 +185,17 @@ export function drawPortrait(id: string, r: z.infer<typeof portrait>): Drawing {
       'brow' + label,
       brow.parse({ type: 'Brow', ink: k, weight: 0.103, tilt: r.browTilt, arch: 0.448 }),
       x,
-      0.122,
+      height(0.122, 0.418 * Math.cos(theta)),
       width * 0.852 * mirror,
       0.22,
     )
     for (let i = 0; i < 5; i++) {
-      const cx = x + side * width * (0.033 + i * 0.092)
+      const cx = x + side * width * (0.033 + i * 0.092),
+        cy = height(-0.395, 0.41 * Math.cos(theta))
       parts.push(
         path(
           name('flush' + label + i),
-          [M(cx - 0.009, -0.4), L(cx + 0.012, -0.357)],
+          [M(cx - 0.009, cy - 0.005), L(cx + 0.012, cy + 0.038)],
           'none',
           '#f47471',
           0.005,
@@ -201,16 +207,16 @@ export function drawPortrait(id: string, r: z.infer<typeof portrait>): Drawing {
     'nose',
     nose.parse({ type: 'Nose', shadow: r.shade, turn: Math.max(-1, Math.min(1, turn * 2 + 0.16)) }),
     0.592 * turn,
-    -0.38,
+    height(-0.38, 0.56 * Math.cos(angle)),
     0.078,
   )
   add(
     'mouth',
     mouth.parse({ type: 'Mouth', ink: k, openness: r.mouthOpen, poses: r.mouthPoses, smile: r.smile }),
     0.453 * turn,
-    -0.556,
+    height(-0.556, 0.407 * Math.cos(angle)),
     0.26 * Math.cos(angle),
-    0.256,
+    0.256 * Math.cos(pitch),
   )
   if (r.hairstyle !== 'bare') {
     const part = -0.205 + 0.24 * turn
@@ -274,7 +280,7 @@ export function drawPortrait(id: string, r: z.infer<typeof portrait>): Drawing {
       [0.011, 0.064, 0.093, 0],
       0.348,
     )
-    parts.push(star(name('spark'), part - 0.26, 0.85, 0.099, '#ffffff'))
+    parts.push(star(name('spark'), part - 0.26, 0.85 + 0.2 * lift, 0.099, '#ffffff'))
   }
   if (r.earcup !== 'off') {
     const side = r.earcup === 'left' ? -1 : 1
@@ -288,9 +294,9 @@ export function drawPortrait(id: string, r: z.infer<typeof portrait>): Drawing {
         accent: r.accent,
         ink: k,
       }),
-      side * 0.928 + 0.17 * turn,
-      -0.237,
-      0.314,
+      side * 0.928 + 0.096 * turn,
+      height(-0.237, -0.07),
+      0.314 * (1 - 0.42 * Math.max(0, side * turn)),
       0.348,
       side * 3,
     )
@@ -308,12 +314,12 @@ export function drawPortrait(id: string, r: z.infer<typeof portrait>): Drawing {
         accent: r.accent,
         ink: k,
       }),
-      side * 0.63,
-      0.68,
+      side * 0.63 + 0.14 * turn,
+      height(0.68, 0.21),
       0.147,
       0.147,
       -side * 32,
     )
   }
-  return { parts, controls: { marks, targets, eyeWidths: plane, turn: r.turn } }
+  return { parts, controls: { marks, targets, eyeWidths: plane, turn: r.turn, pitch: r.pitch } }
 }

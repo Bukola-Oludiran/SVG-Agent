@@ -147,7 +147,21 @@ Build [Nova](../examples/illustration/portrait.xml) with the four new components
 ```
 
 - Use a short unique ID, up to 39 characters. Check `controls.json` for local feature positions in `marks` and component names in `targets`. Each generated eye, mouth stack, hair lock and earcup keeps its own controls.
-- Set `turn` from −32 to 32 degrees for a stylized head turn. This projects the facial features on a curved plane and narrows the far eye. The hair cap and accessory sides stay in the drawing frame. L and R indicate screen sides. Place the whole head with `rotate`, `translate` and `scale`.
+- Set `turn` from −48 to 48 degrees for a stylized head turn. This projects the facial features on a curved plane and narrows the far eye. The hair cap and accessory sides stay in the drawing frame. L and R indicate screen sides. Place the whole head with `rotate`, `translate` and `scale`.
 - Set `eyeSpacing`, `gaze`, `browTilt`, `openness`, `mouthOpen` and `smile`. For animation, `poses` and `mouthPoses` build discrete replacement drawings. Use the target IDs in the exported controls. Animate visibility on the pose groups only.
 - Choose `hairstyle="sweep"`, `bob` or `bare`. Set `rootColor`, `tipColor` and `streak`. The long side locks respond to `wind` and `tick`. The fringe stays in place. Choose `earcup` and `pin` separately. Both default to `off`.
 - The `key` controls face shading and eye glint direction. Hair gloss, props and cast accents are art directed. Rebuild when changing the head turn, light or design. Inspect extreme expressions for overlaps before animation.
+
+## M68 · Continuous portrait turns
+
+Use [the timeline](../examples/illustration/turn.json) with [Nova](../examples/illustration/portrait.xml). It drives the source geometry before compilation and uses the motion engine's keyframe interpolation. Use the illustration command for component properties. The regular player accepts transform tracks on compiled SVG.
+
+```sh
+node --import tsx cli.ts illustration animate examples/illustration/portrait.xml --motion examples/illustration/turn.json --out frames --width 768 --format png
+```
+
+- Add `--time 0.87` for one exact seek in seconds. Omit it to bake frames from zero up to the duration, excluding the end. Use `--format svg`, `png` or `both` (default). Each frame has controls in JSON. Use a fresh folder and read the ordered filenames, sample times and warnings in `frames.json`.
+- Call `prepareIllustration(source, timeline).seek(seconds)` for a document at any fractional time. This preserves the rest pose. Use `buildDesign` to inspect controls or `compileToSvg` to render the result.
+- Give each track an authored component ID and one property. Use increasing keys with `time`, `value` and optional outgoing `ease`. Outside its keys a track holds the nearest value. Use up to 30 seconds and 1–60 fps.
+- Portrait supports `turn` from −48 to 48 degrees and `pitch` from −18 to 18 degrees. Positive values look right and up. Rotations change socket widths and landmark heights by depth. The earcup, fringe and pin follow the pose. Check the far eye near the limit of this three-quarter view.
+- Key `gazeX`, `gazeY`, `openness`, `mouthOpen`, `smile` and `browTilt` independently. Set `poses="1" mouthPoses="1"` for continuous expressions or keep the banks for stepped changes. Use `tick` for HairLock or Portrait dynamics and `lightX`, `lightY`, `lightZ` for component key directions.

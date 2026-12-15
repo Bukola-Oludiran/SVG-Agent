@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "duration": 4,
+  "fps": 24,
+  "tracks": [
+    {
+      "target": "nova",
+      "property": "turn",
+      "keys": [
+        { "time": 0, "value": 13, "ease": "sine.inOut" },
+        { "time": 0.38, "value": 18, "ease": "power2.inOut" },
+        { "time": 1.48, "value": -32, "ease": "sine.inOut" },
+        { "time": 1.84, "value": -29, "ease": "sine.inOut" },
+        { "time": 3.2, "value": 35, "ease": "sine.inOut" },
+        { "time": 4, "value": 13 }
+      ]
+    },
+    {
+      "target": "nova",
+      "property": "pitch",
+      "keys": [
+        { "time": 0, "value": 0, "ease": "sine.inOut" },
+        { "time": 0.9, "value": -12, "ease": "sine.inOut" },
+        { "time": 1.56, "value": 6, "ease": "sine.inOut" },
+        { "time": 2.45, "value": -6, "ease": "sine.inOut" },
+        { "time": 3.28, "value": 9, "ease": "sine.inOut" },
+        { "time": 4, "value": 0 }
+      ]
+    },
+    {
+      "target": "nova",
+      "property": "gazeX",
+      "keys": [
+        { "time": 0, "value": -0.24 },
+        { "time": 0.43, "value": -0.24 },
+        { "time": 0.55, "value": -0.68 },
+        { "time": 1.22, "value": 0.16 },
+        { "time": 1.76, "value": 0.16 },
+        { "time": 1.91, "value": 0.66 },
+        { "time": 2.91, "value": -0.28 },
+        { "time": 4, "value": -0.24 }
+      ]
+    },
+    {
+      "target": "nova",
+      "property": "openness",
+      "keys": [
+        { "time": 0, "value": 1 },
+        { "time": 0.7, "value": 1 },
+        { "time": 0.83, "value": 0 },
+        { "time": 0.91, "value": 0 },
+        { "time": 1.07, "value": 1 },
+        { "time": 2.22, "value": 1 },
+        { "time": 2.32, "value": 0 },
+        { "time": 2.39, "value": 0 },
+        { "time": 2.54, "value": 1 }
+      ]
+    },
+    {
+      "target": "nova",
+      "property": "mouthOpen",
+      "keys": [
+        { "time": 0, "value": 0.8, "ease": "sine.inOut" },
+        { "time": 0.94, "value": 0 },
+        { "time": 1.67, "value": 0, "ease": "sine.inOut" },
+        { "time": 2.98, "value": 1 },
+        { "time": 4, "value": 0.8 }
+      ]
+    }
+  ]
+}

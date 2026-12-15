@@ -4,6 +4,7 @@ import type { Element } from '@xmldom/xmldom'
 import { inspectSvg, shapes } from '../project/artwork'
 import { renderIsolated } from '../raster/isolated'
 import { reviewSvg, transform } from '../illustration/review'
+import { prepareIllustration } from '../illustration/timeline'
 import { buildDesign } from '../illustration/design'
 import { xmlToDocument } from '../ir/xml'
 import { compileToSvg } from '../compile/resolve'
@@ -41,6 +42,32 @@ export function proof(svg: string, mode: Mode) {
 
 export function illustrationCommand(args: string[], flags: Record<string, string>) {
   const [action, file] = args
+  if (action === 'animate' && file) {
+    if (!flags.motion)
+      throw Error('Use illustration animate scene.xml --motion timeline.json --out frames [--time seconds]')
+    const width = Number(flags.width ?? 768)
+    if (!Number.isInteger(width) || width < 64 || width > 4096) throw Error('Choose a width from 64 to 4096')
+    const source = xmlToDocument(readFileSync(file, 'utf8'), { allowEmbeddedRasterAssets: false })
+    const { spec, frames, seek } = prepareIllustration(source, JSON.parse(readFileSync(flags.motion, 'utf8')))
+    const dir = resolve(flags.out ?? 'illustration-frames')
+    const format = flags.format ?? 'both'
+    if (!['png', 'svg', 'both'].includes(format)) throw Error('Choose png, svg or both')
+    const times =
+      flags.time === undefined ? Array.from({ length: frames }, (_, i) => i / spec.fps) : [Number(flags.time)]
+    const records = times.map((time, i) => {
+      const { doc, controls } = buildDesign(seek(time))
+      const { svg, warnings } = compileToSvg(doc)
+      const name = 'frame-' + String(i).padStart(4, '0')
+      mkdirSync(dir, { recursive: true })
+      if (format !== 'png') writeFileSync(join(dir, name + '.svg'), svg)
+      if (format !== 'svg') writeFileSync(join(dir, name + '.png'), renderIsolated(svg, { width }).bytes)
+      writeFileSync(join(dir, name + '.json'), JSON.stringify(controls))
+      return { name, time, warnings }
+    })
+    writeFileSync(join(dir, 'frames.json'), JSON.stringify({ spec, format, records }, null, 2))
+    console.log(JSON.stringify({ directory: dir, count: records.length, fps: spec.fps }))
+    return
+  }
   if (action === 'build' && file) {
     const width = Number(flags.width ?? 1024)
     if (!Number.isInteger(width) || width < 64 || width > 4096) throw Error('Choose a width from 64 to 4096')
