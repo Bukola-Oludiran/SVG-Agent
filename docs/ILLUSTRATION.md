@@ -132,3 +132,22 @@ Build [the surface study](../examples/illustration/surface.xml) with `node --imp
 [The accessory sheet](../examples/illustration/accessory.xml) shows the `headset`, `earcup`, `badge` and `pin` presets. Choose a `star`, `bolt` or `orbit` emblem. The `housing`, `metal`, `ink`, `accent` and `lamp` colors are independent. Set `aspect` for the visible disc width and `level` for the illuminated fraction of up to 48 ticks.
 
 On a headset or earcup, set `boom` or `touch` to `left` or `right` in the drawing. Use `off` to hide them. `handAngle` and `handScale` rotate and scale a hand around the index pad. The compiler positions the whole hand with the pad on the earcup control. It does not solve for the elbow or wrist. Use controls.json to read the local port positions, pad and transform. Give the whole accessory a common transform to keep them aligned.
+
+## M67 · Portrait assembly
+
+Build [Nova](../examples/illustration/portrait.xml) with the four new components. The file keeps the jacket, ribbon, long hair and background separate from the head. To start with a head alone, use this example.
+
+```xml
+<Document size="1024" background="#fff8e6">
+  <Root>
+    <Portrait id="nova" scale=".69" turn="16" gaze="-.2 .08"
+              poses="7" mouthPoses="6" earcup="left" pin="bolt"/>
+  </Root>
+</Document>
+```
+
+- Use a short unique ID, up to 39 characters. Check `controls.json` for local feature positions in `marks` and component names in `targets`. Each generated eye, mouth stack, hair lock and earcup keeps its own controls.
+- Set `turn` from −32 to 32 degrees for a stylized head turn. This projects the facial features on a curved plane and narrows the far eye. The hair cap and accessory sides stay in the drawing frame. L and R indicate screen sides. Place the whole head with `rotate`, `translate` and `scale`.
+- Set `eyeSpacing`, `gaze`, `browTilt`, `openness`, `mouthOpen` and `smile`. For animation, `poses` and `mouthPoses` build discrete replacement drawings. Use the target IDs in the exported controls. Animate visibility on the pose groups only.
+- Choose `hairstyle="sweep"`, `bob` or `bare`. Set `rootColor`, `tipColor` and `streak`. The long side locks respond to `wind` and `tick`. The fringe stays in place. Choose `earcup` and `pin` separately. Both default to `off`.
+- The `key` controls face shading and eye glint direction. Hair gloss, props and cast accents are art directed. Rebuild when changing the head turn, light or design. Inspect extreme expressions for overlaps before animation.
