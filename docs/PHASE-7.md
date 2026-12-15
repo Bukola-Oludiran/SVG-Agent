@@ -1,7 +1,7 @@
 # SVG-Agent Phase 7
 
-**Character performance and direction · M84–M95 including M91.1**
-Second edition after M84 · 15 December 2026 · branch `motion-studio` · baseline `1ba838d`
+**Character performance and direction · M84–M95 including M85.1, M89.1 and M91.1**
+Third edition after M85 · 15 December 2026 · branch `motion-studio` · baseline `1ba838d`
 
 ## The goal
 
@@ -11,7 +11,9 @@ In *Waterfront Property*, Junior's eyes have to reach the hawker before his hand
 
 **M84 complete.** The existing reach solver held the fingertip to the moving switch once we gave it an articulated arm and the right contact windows. The same rig still had a visible elbow gap. We needed a drawing correction to close it.
 
-**Next is M85.** Scrub to frame 478 of *Skip Ad*. Follow the hand and the moving switch in the final picture. Show where they separate, then replay the correction. Keep original footage and measurements side by side. The first version should help an animator decide what to edit without writing a private sampling script.
+**M85 complete.** The [motion inspector](M85-MOTION-PATHS.md) finds the 68.07 px gap at project frame 478. The repaired reach follows the switch. The measurement covers rigid SVG landmarks. Inspect the elbow and the acting separately.
+
+**Next is M85.1.** Freeze the four current skills and establish how to evaluate changes before teaching new controls. Run the first targeted optimization after M89. Rehearse all four together at M94. Reserve the M95 story and cast for production.
 
 **Scope.** Keep the economy of the cutout shorts. Extend control over articulated acting, drawn transitions and high-energy effects. A still character can give the best performance in a shot. Preserve the director's choice to hold, snap, smear or move smoothly.
 
@@ -40,16 +42,18 @@ These are planning priorities. Revisit them after M89 and M91.1 using measured e
 | --- | --- | --- |
 | M84 · Controlled retakes | M83.1 and four short projects | A shot comparison and a list of proven gaps |
 | M85 · Motion paths in the final picture | M84 | An overlay that explains where a contact drifts |
+| M85.1 · SkillOpt evaluation | M85 | Four frozen skills, fresh task responses, blind review and a tested rollback |
 | M86 · Acting beats and deliberate holds | M84–85 | A planned pause passes and a missed release fails |
 | M87 · Reach, arcs and impact spacing | M85–86 | Three readable presses with a planted shoulder |
 | M88 · Weight, balance and grip | M87 | The same parcel reads as light or heavy |
 | M89 · Follow-through and overlap | M85–86 | Eight arms can move as one and then separate |
+| M89.1 · Motion skill trial | M85.1, M86–89 | A matched comparison for rigging and animation, including rejected edits |
 | M90 · Facial performance and dialogue | M86, M88 | A new voice take preserves the reaction |
 | M91 · Drawn transitions and exaggeration | M87–90 | A fast turn survives a change in intensity |
 | M91.1 · Deformers and joint construction | M85, M87–88, M91 | A sleeve and knee bend without opening a seam |
 | M92 · Staging and continuity | M85–91.1 | The reveal stays hidden until the intended frame |
 | M93 · Editing and late revisions | M86–92 | Local edits survive save, reopen and undo |
-| M94 · Skills and independent rehearsal | M93 | A fresh session directs and revises a new shot |
+| M94 · Skills and independent rehearsal | M89.1, M93 | A fresh session directs and revises a new shot |
 | M95 · Original pilot | M94 | A 60-second film, a second cut and a production report |
 
 Follow the numbers for the default build. M89 can start once M86 is stable. M90 can begin with the face tests while M88 finishes. If an experiment solves a problem with existing controls, close that part with a documented recipe and a regression case. Keep the milestone number and record why its scope changed.
@@ -156,6 +160,24 @@ The full run kept all three switch lows. Peak point separation across 11 declare
 
 **Deliver.** A shared trace API, an overlay in the review player, a JSON sample report and browser fixtures. Retire duplicated private sampling scripts only after parity.
 
+## M85.1 · SkillOpt evaluation
+
+**Question.** Can we tell whether a skill edit changed the work an agent produced?
+
+**Evidence.** The [motion pilot](../skills/MOTION_SKILL_EVALUATION.md) covered a single lineage. A later two-task trial rejected a weaker candidate. Keep those runs and the separate composition replay as history. Replaying a saved take can test a scorer. It cannot show that the agent followed new instructions.
+
+1. Freeze the checkout revision, actual skill text, dependencies, briefs, inputs, frame ranges and evaluation rules. Include local edits in fingerprints. Record a separate baseline for each of `svg-agent-draw`, `svg-agent-rig`, `svg-agent-animate` and `svg-agent-direct`.
+2. Split by subject and source lineage before training. Keep variants in the same split. Use training failures for edits. Return only aggregate validation results to the optimizer. Lock the final candidate before a custodian opens the sealed test. Retire exposed cases. Exclude the rehearsal and all M95 material.
+3. Give each author the task and the exact skill under test. Capture the model, decisions, corrections, time, source and render hashes for every attempt. A changed skill needs a new response and a new render. Keep scripted controls, human-assisted runs and independent runs separate.
+4. Use the real player and M85 for contact, visibility and timing evidence. Require valid source, complete frame coverage, deterministic seeking and intact protected contacts. Missing evidence blocks acceptance. Never average away a technical failure.
+5. Shuffle anonymous clips for independent review. Ask what happened before disclosing intent. Score acting and emotional clarity at 25%, timing and spacing at 20%, drawing and character consistency at 20%, physical credibility at 15%, staging and continuity at 10% and workflow efficiency at 10%. Keep raw answers and uncertainty. Check efficiency against the work log. These weights differ from the effort budget.
+6. Use the artist's previous corrections as development checks. Look for a wide palm, visible eye remnants, a broken torso and disappearing snow. Do not infer these from point distances. Keep the protected examples out of the unseen set.
+7. Compare matched runs with the same model, budget and renderer. Reject technical failures, ties and regressions. Restore the accepted version on failure. Keep candidates isolated from installed skills. Require explicit review before any release.
+
+**Exit test.** Bind four baseline runs to the actual skill inputs. Demonstrate a broken contact, a stale response, split leakage, a rejected candidate and a successful restore. Report any outstanding independent ratings or missing runs. An infrastructure pass alone makes no quality claim.
+
+**Deliver.** A versioned benchmark, author requests, rendered evidence, blind scoring forms, a decision log and a reproducible rollback test.
+
 ## M86 · Acting beats and deliberate holds
 
 **Question.** Why does this character move now, and what ends the pause?
@@ -221,6 +243,19 @@ The full run kept all three switch lows. Peak point separation across 11 declare
 **Exit test.** The base remains attached, the tip finishes after the base where requested, and the last pose settles within the authored envelope. A cycle between drivers is rejected. The same seek gives the same result from either direction. Prefer the offset take if it reads equally well.
 
 **Deliver.** Three synchronized takes, a reusable group control or recipe, an attachment report and a record of the simplest successful method.
+
+## M89.1 · Motion skill trial
+
+**Question.** Do better rigging and animation instructions reduce repeated corrections on new characters?
+
+1. Freeze M86–89 tools. Rerun the unchanged skills on this build to separate engine gains from instruction gains.
+2. Use pickup, light and heavy carries, walk and stop, reach and press, delayed secondary action and contact under a moving camera. Change the proportions, support motion and camera in separate families. Include an intentional hold.
+3. Give SkillOpt only training trajectories. Request small edits with a stated failure and expected change. Reject task answers, private helpers and weakened checks. Compare rig alone, animate alone and both together under the same author budget.
+4. Require new author sessions and independent blind review. Measure missed contacts, protected holds, time, repairs and visible regressions. Repeat across seeds. Report per-family outcomes and uncertainty. A mixed result keeps the incumbent and records the failure for M94.
+
+**Exit test.** Reproduce the decision from frozen artifacts. A reverted candidate leaves the accepted skills byte-identical. Reserve the sealed test for M94. Prepare new independent cases if validation influenced an edit.
+
+**Deliver.** Matched clips, score differences, accepted or rejected patches and a list of failures that need an engine change.
 
 ## M90 · Facial performance and dialogue
 
@@ -312,6 +347,12 @@ The full run kept all three switch lows. Peak point separation across 11 declare
 
 **Revised priority.** Teach a repeatable review loop. State the intent, block the extremes, inspect the final image, identify the smallest failing interval, repair one cause and replay the surrounding frames. Give the session an incorrect automatic warning and a visible defect with perfect numerical contact. Require an explanation for each decision and evidence of the corrected image.
 
+### Final SkillOpt pass
+
+Refresh the benchmark for facial motion, deformation, staging and revisions. Freeze the M93 engine. Run each skill alone against its unchanged control, then compare the four-skill workflow with the previous bundle. Record where a drawing or rig change transfers work to another skill. Use new families for validation. Lock the selected bundle and the decision rules before a single independent sealed evaluation. If the bundle fails, restore the incumbent and retire the exposed cases. Do not tune against the pilot or its assets.
+
+### Independent rehearsal
+
 1. Update `svg-agent-draw` for pose sheets, missing views, contour checks, grip construction and high-speed replacement art.
 2. Update `svg-agent-rig` for stable landmark IDs, pivots, moving supports, mirrored limbs, load guides and visibility ownership.
 3. Update `svg-agent-animate` for thought beats, stepped blocking, path spacing, reaction holds, secondary motion, protected intervals and frame-level diagnosis.
@@ -360,8 +401,10 @@ Use original designs. Keep the dialogue economical. Let a physical gag carry the
 | Checkpoint | Decision | If the evidence is weak |
 | --- | --- | --- |
 | M84 | Which failures repeat under controlled retakes? | Correct direction or missing art first. Drop unnecessary engine work. |
+| M85.1 | Can we trace each take to its skill and reproduce rejection? | Block promotion and repair the evidence. |
 | M86 | Can the report explain movement and intentional stillness? | Repair clock conversion and landmark ownership before adding path controls. |
 | M89 | Do contact, weight and overlap survive a second rig? | Keep the proven recipe. Isolate the failing interval and simplify the solver. |
+| M89.1 | Do the revised skills help on unfamiliar motion? | Restore the previous pair and log regressions. |
 | M91.1 | Does the joint stay closed on two different limbs? | Keep the approved manual repair and isolate the failing bend. |
 | M92 | Can an audience read the performance in the final image? | Revise the staging or draw a missing view before adding motion. |
 | M94 | Can an independent session perform the edit? | Fix the workflow and replay the rehearsal before starting the film. |
@@ -371,10 +414,12 @@ Use original designs. Keep the dialogue economical. Let a physical gag carry the
 
 Use one reviewable commit per accepted milestone. Keep the existing working changes out of those commits. Include the problem fixture, public entry point, docs, tests, evidence summary and known limitations. A no-code result can ship as a tested recipe. No milestone requires a global schema migration.
 
-Run the relevant existing suites first. These are checkout commands. The proposed performance runner and new tests are future work.
+Run the relevant existing suites first. These are checkout commands. Use new tests as each milestone lands.
 
 ```sh
 npm run typecheck
+npm test -- test/trace.test.ts
+npx playwright test e2e/trace.spec.ts
 npm test -- test/motion-principles.test.ts test/motion-evidence.test.ts test/film-review.test.ts
 npm test -- test/body.test.ts test/acting.test.ts test/dynamics.test.ts test/grip-study.test.ts
 npm test -- test/dialogue.test.ts test/eye-drawings.test.ts test/turn.test.ts test/inbetweens.test.ts

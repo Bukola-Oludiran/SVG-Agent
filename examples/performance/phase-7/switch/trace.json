@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "start": 0,
+  "end": 27,
+  "pairs": [
+    {
+      "id": "Fingertip / switch",
+      "subject": { "target": "reach", "point": [994.3376, 881.0032] },
+      "support": { "target": "skipSwitch", "point": [994.3376, 882.0032] },
+      "tolerance": 2,
+      "contacts": [
+        [8, 11],
+        [13, 16],
+        [19, 24]
+      ]
+    },
+    {
+      "id": "Shoulder / torso",
+      "subject": { "target": "reach", "point": [464, 812] },
+      "support": { "target": "$document", "point": [464, 812] },
+      "tolerance": 1,
+      "contacts": [[0, 27]]
+    }
+  ]
+}

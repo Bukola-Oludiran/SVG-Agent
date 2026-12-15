@@ -1,5 +1,7 @@
 # Film Studio
 
+Inspect final screen paths, local positions and moving contacts with [Motion paths](../../docs/M85-MOTION-PATHS.md). Run `npm run film -- trace-demo output/m85` to compare both versions of the switch press offline.
+
 `npm run film:studio` opens `/film.html` alongside Motion Studio on port 5175. `npm run studio:build` builds both pages. Film Studio loads portable film JSON, plays/scrubs across shots, and downloads the film or current shot. Downloaded shots include film visibility as ordinary motion keys and open in Motion Studio.
 
 ```ts

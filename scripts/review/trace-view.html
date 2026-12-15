@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SVG-Agent · Motion paths</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111724;color:#f3f5fa;font:15px/1.45 system-ui,-apple-system,sans-serif}
+:root{--green:#65e0c4;--yellow:#ffd477;--red:#ff937e;--line:#354054;--dim:#a8b5ca}
+main,header{max-width:1670px;margin:auto;padding:18px 3.6%}
+header,.row,.toolbar,.controls,.caption,.tags,.legend,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row,.caption,.line{justify-content:space-between}header{border-bottom:1px solid var(--line);font-size:17px}
+small,.label,#time,.chip,output,#status,.metrics,summary{font:13px/1.5 ui-monospace,monospace}
+small,.label{font-size:12px;letter-spacing:1.15px;text-transform:uppercase;color:var(--green)}h1{font-size:clamp(27px,3.1vw,40px);letter-spacing:-1.45px;margin:0;line-height:1.25}
+#time{color:#cad4e2}select,input,button,.btn{background:#202c41;color:#eef5fd;border:1px solid #3c4860;border-radius:7px;font:600 14px/1.35 system-ui;padding:8px 11px;cursor:pointer}
+select{max-width:100%}input[type=number]{cursor:text;width:84px;padding:6px 8px;font:15px ui-monospace,monospace}
+button:hover,.btn:hover,select:hover{border-color:#65e0c4}button.active,#play{background:var(--green);color:#0d2633;border-color:transparent}button:disabled{opacity:.45}
+#play{min-width:75px}.controls{margin:16px 0}.legend{gap:17px;color:#bbc7d9;font-size:13px}.legend span:before{display:inline-block;content:'';width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:7px}.legend .reference:before{border-radius:1px;background:var(--yellow)}.legend .fault:before{background:var(--red)}.legend .unknown:before{background:#a192df}
+#deck{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(435px,100%),1fr));gap:16px;margin:15px auto}#deck.solo{max-width:960px}
+.panel{border:1px solid var(--line);background:#192235;border-radius:12px;overflow:hidden}.caption{padding:11px 15px;font-weight:650;font-size:17px}.chip{font-size:12px;padding:3px 8px;background:#2b364f;border-radius:5px;color:#ced6e8}
+.miss{color:var(--red)}.contact{color:var(--green)}.unverified{color:#c7b5ff}.chip.miss{background:#442f37}.chip.contact{background:#163e3c}
+.picture{position:relative;background:#0b131e;isolation:isolate}.picture img,.picture svg{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:fill}.picture img.ghost{opacity:.21;mix-blend-mode:screen}
+.metrics{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;padding:10px 14px;font-size:12px;color:#cbd6e9}.metrics b{font-weight:500;color:#91a1b9}
+#transport{flex-wrap:nowrap;display:flex;align-items:center;gap:10px}#scrub{width:100%;min-width:0;padding:0;accent-color:var(--green);flex:1}output{font-size:14px;min-width:74px;text-align:right;color:var(--yellow)}
+#findings{margin-top:15px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr))}
+.report{border-top:1px solid var(--line);padding-top:10px}.report button{font:13px ui-monospace,monospace;padding:7px 9px}
+.report p{margin:8px 0;color:#c3d1e4;font-size:14px}.timeline{display:flex;gap:2px;margin:8px 0}.timeline button{height:16px;flex:1;border:0;border-radius:2px;padding:0;min-width:0;background:#344059}.timeline .miss{background:var(--red)}.timeline .contact{background:var(--green)}.timeline .unverified{background:#a192df}.timeline button[aria-current]{outline:2px solid white;outline-offset:1px}
+details{margin:17px 0 10px;padding:14px 18px;background:#192235;border-radius:10px}summary{cursor:pointer;color:var(--yellow)}details p{max-width:100ch;color:#c3d1e4;font-size:14px}label{font-size:13px;color:#b7c6dd;display:inline-flex;align-items:center;gap:8px}
+#status{color:var(--yellow)}.fine{color:var(--dim);font-size:13px}#numbers{white-space:pre-wrap;font:13px/1.7 ui-monospace,monospace;color:#d4e4ef}#import{display:none}
+@media(max-width:760px){header,main{padding:12px}header{font-size:15px}.toolbar,.controls{gap:7px}.legend{gap:10px}button,select,.btn{font-size:13px;padding:7px}#deck{gap:10px}#transport{gap:5px}#play{min-width:59px}#time{font-size:11px}.caption{font-size:15px;padding:8px 11px}.metrics{padding:7px 10px;gap:5px;font-size:11px}input[type=number]{width:69px}.timeline{gap:0}}
+</style></head><body>
+<header><strong>SVG-Agent　 <small>Phase 7　/　M85</small></strong>
+<div class="toolbar"><button id="undo">Reset</button><button id="open">Open settings</button><input type="file" id="import" accept=".json"><button id="save">Save settings ↓</button></div></header>
+<main>
+<div class="row"><div><span id="shot" class="label"></span><h1>Motion paths</h1></div>
+<div class="toolbar"><select id="pair" aria-label="Landmark pair"></select>
+<select id="space" aria-label="Reference frame"><option value="screen">Camera view</option><option value="document">Document view</option><option value="relative">Relative to support</option></select></div></div>
+<div class="row"><div class="controls"><button id="paths" aria-pressed="true" class="active">Paths</button><button id="ghost" aria-pressed="false">Onion skin</button><button id="markers" aria-pressed="true" class="active">Points</button></div>
+<div class="legend"><span>Subject</span><span class="reference">Support</span><span class="fault">Miss</span><span class="unknown">Unverified</span></div></div>
+<div id="deck"></div>
+<div id="transport"><button id="play">Play</button><button id="prev" aria-label="Previous frame">−1</button><input type="range" id="scrub" aria-label="Film frame"><button id="next" aria-label="Next frame">+1</button><button id="rate">1×</button><output id="frame"></output></div>
+<div class="row"><span id="time"></span><div class="toolbar"><button id="peak">Largest miss</button><button id="download">Export findings ↓</button></div></div>
+<div id="findings"></div>
+<details open><summary>Review settings</summary>
+<div class="controls"><label>First film frame<input id="start" type="number" min="0"></label><label>Last film frame<input id="end" type="number" min="0"></label><label>Tolerance (px)<input type="number" id="tol" min="0" max="8192" step=".1"></label><button id="apply">Apply</button><span role="status" id="status"></span></div>
+<div id="numbers"></div></details>
+<p class="fine">Each dot represents one frame. Gaps in the path mark cuts, hidden points or missing measurements. Gray cells fall outside contact windows. Select a colored cell to inspect it. Use ← and → to step. Press Space to play or pause.</p>
+<details><summary>How to read this trace</summary><p>Camera view shows motion in output pixels. Document view projects the same drawing through the current camera. Relative view holds the support in its current pose. The colored paths change with this setting. The gap always uses output pixels.</p><p>The white ring marks the current subject. A square marks the support. A paired drawing can cover its own support during contact. Visibility uses SVG hit testing. Masks, missing art and unsupported geometry can leave a contact unverified. Numerical alignment alone cannot certify the drawing.</p><p>Film frames start at zero. A shot can use an offset into its source project. The settings use inclusive first and last film frames and apply only to this report. Saving settings leaves the film unchanged. Captures are silent.</p></details>
+</main><script type="application/json" id="data"><!--DATA--></script><script>/*CODE*/</script></body></html>
