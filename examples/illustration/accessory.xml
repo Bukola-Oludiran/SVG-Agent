@@ -1,0 +1,9 @@
+<Document size="1200" background="#fff4df">
+  <Root>
+    <Circle center="0 .15" r=".756" fill="#ffb52b"/>
+    <Accessory id="cans" preset="headset" translate="-.066 .073" scale=".508" boom="left" touch="right" aspect=".79" handScale="1.43" handAngle="-12"/>
+    <Accessory id="wing" preset="pin" translate="-.56 -.69" scale=".17" aspect="1" emblem="bolt" level=".92"/>
+    <Accessory id="planet" preset="badge" translate="0 -.69" scale=".215" aspect="1" emblem="orbit" accent="#ff4b49" ticks="12"/>
+    <Accessory id="star" preset="earcup" translate=".56 -.69" scale=".221" accent="#27d5cf" lamp="#ffcc4f" emblem="star" level=".4"/>
+  </Root>
+</Document>

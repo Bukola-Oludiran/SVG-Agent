@@ -126,3 +126,9 @@ Build [the surface study](../examples/illustration/surface.xml) with `node --imp
 - The world-space bend angle gathers folds toward the hinge and adds a round gusset at the joint. Read `bendDegrees`, `stress` and projected fold endpoints in controls.json. Set `tension` from 0 to 1 and `pull` from −1 to 1. Use `folds` from 0 to 16 and a stable `seed`.
 - Set `seams` to one through six lateral positions, from −1 to 1. The center is 0. `hem` sets the fraction of the length covered by the end band. Zero removes it. `trim` colors piping and hem.
 - Rebuild after changing the pose. These are drawn folds, with no time-dependent cloth simulation. Arrange panels in drawing order and check foreshortened elbows.
+
+## M66 · Accessories and hand contact
+
+[The accessory sheet](../examples/illustration/accessory.xml) shows the `headset`, `earcup`, `badge` and `pin` presets. Choose a `star`, `bolt` or `orbit` emblem. The `housing`, `metal`, `ink`, `accent` and `lamp` colors are independent. Set `aspect` for the visible disc width and `level` for the illuminated fraction of up to 48 ticks.
+
+On a headset or earcup, set `boom` or `touch` to `left` or `right` in the drawing. Use `off` to hide them. `handAngle` and `handScale` rotate and scale a hand around the index pad. The compiler positions the whole hand with the pad on the earcup control. It does not solve for the elbow or wrist. Use controls.json to read the local port positions, pad and transform. Give the whole accessory a common transform to keep them aligned.
