@@ -17,7 +17,7 @@ In *Waterfront Property*, Junior's eyes have to reach the hawker before his hand
 
 **M87.** The [reach editor](M87-REACH-PATHS.md) preserves all three switch presses while the path changes. Vee's wrist still looked disconnected with matching pivots. The example now checks the overlap of the painted parts too.
 
-**[Phase 7A](PHASE-7A.md) is in progress.** The [M87.1 inspector](M87-1-COVERAGE.md) now measures painted regions. Next is M87.2 for facial coverage. Check facial coverage and joint continuity before adding weight and grip. Keep Vee's nose in position. Test the fill behind it, the jaw and collar, and both ends of the sleeve.
+**[Phase 7A](PHASE-7A.md) is in progress.** The [M87.1 inspector](M87-1-COVERAGE.md) now measures painted regions. [M87.2](M87-2-FACE-COVERAGE.md) adds reversible face patches and verifies blinks on two characters. Next is M87.3 for the jaw, collar and both ends of the sleeve.
 
 **Scope.** Keep the economy of the cutout shorts. Extend control over articulated acting, drawn transitions and high-energy effects. A still character can give the best performance in a shot. Preserve the director's choice to hold, snap, smear or move smoothly.
 

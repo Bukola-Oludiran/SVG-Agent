@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SVG-Agent · Face coverage</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #141722;
+        color: #fcf2e5;
+        font:
+          15px/1.45 system-ui,
+          sans-serif;
+        --mint: #91e7d4;
+        --line: #3b4050;
+        --gold: #ffbe88;
+        --muted: #bcc0d3;
+      }
+      main {
+        max-width: 1220px;
+        width: 94%;
+        margin: 22px auto;
+      }
+      header,
+      .row,
+      .bar,
+      .controls,
+      nav,
+      footer,
+      .head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .row,
+      header,
+      footer,
+      .head {
+        justify-content: space-between;
+      }
+      header {
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 16px;
+      }
+      h1 {
+        font: 44px/1.15 Georgia;
+        margin: 5px 0 0;
+      }
+      .mono,
+      small,
+      #counter,
+      #pose,
+      .badge {
+        font:
+          600 12px/1.5 ui-monospace,
+          monospace;
+        letter-spacing: 0.075em;
+      }
+      .mono,
+      .good {
+        color: var(--mint);
+      }
+      #pose,
+      .bad {
+        color: var(--gold);
+      }
+      button,
+      select {
+        background: #272d3e;
+        border: 1px solid #414658;
+        color: inherit;
+        font: inherit;
+        border-radius: 8px;
+        padding: 9px 14px;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      button:hover:enabled,
+      button[aria-pressed='true'] {
+        border-color: var(--mint);
+        color: var(--mint);
+        background: #20353c;
+      }
+      button:focus-visible {
+        outline: 2px solid var(--gold);
+      }
+      nav {
+        padding: 16px 0;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-bottom: 14px;
+      }
+      article {
+        overflow: hidden;
+        min-width: 0;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #202434;
+      }
+      .head {
+        padding: 11px 15px;
+      }
+      small,
+      footer,
+      #hint,
+      #edits {
+        color: var(--muted);
+      }
+      figure {
+        position: relative;
+        margin: 0;
+      }
+      img {
+        width: 100%;
+        display: block;
+      }
+      svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+      }
+      svg circle {
+        cursor: grab;
+      }
+      #metrics {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin: 14px 0 18px;
+        font-size: 14px;
+      }
+      #metrics b {
+        margin-left: 6px;
+        font:
+          600 14px ui-monospace,
+          monospace;
+      }
+      input {
+        accent-color: var(--mint);
+      }
+      #seek {
+        display: block;
+        margin: 10px 0;
+        width: 100%;
+      }
+      #track {
+        display: flex;
+        gap: 2px;
+        margin-top: 16px;
+      }
+      #track button {
+        padding: 0;
+        flex: 1;
+        min-width: 0;
+        height: 13px;
+        border: 0;
+        opacity: 0.7;
+        border-radius: 2px;
+      }
+      #track button.half {
+        background: #f5bd80;
+      }
+      #track button.open {
+        background: #7ac7b7;
+      }
+      #track button.closed {
+        background: #c3a3ff;
+      }
+      #track button.fail {
+        background: #f77670;
+      }
+      #track button.selected {
+        outline: 2px solid white;
+        opacity: 1;
+      }
+      #play,
+      #save {
+        background: var(--mint);
+        color: #101725;
+        font-weight: 650;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        padding-top: 15px;
+      }
+      #hint {
+        flex: 1;
+        min-width: 250px;
+        max-width: 580px;
+        font-size: 14px;
+      }
+      #edits {
+        font-size: 14px;
+        margin-top: 8px;
+      }
+      .legend {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .dot {
+        color: #c3a3ff;
+      }
+      @media (max-width: 760px) {
+        h1 {
+          font-size: 34px;
+        }
+        main {
+          margin: 14px auto;
+        }
+        button {
+          padding: 8px 10px;
+          font-size: 13px;
+        }
+        .grid {
+          gap: 7px;
+        }
+        .head {
+          padding: 7px 9px;
+          font-size: 13px;
+        }
+        .head small {
+          display: none;
+        }
+        .row {
+          gap: 8px;
+        }
+        #metrics {
+          gap: 9px;
+        }
+        nav {
+          gap: 5px;
+        }
+        .controls {
+          gap: 5px;
+        }
+        .grid.editing {
+          grid-template-columns: 1fr;
+        }
+        .editing article + article {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <div class="mono">SVG–AGENT　/　MOTION STUDY　87.2</div>
+          <h1>Face coverage</h1>
+        </div>
+        <span class="badge" id="result"></span>
+      </header>
+      <div class="row">
+        <nav id="shots"></nav>
+        <div class="controls">
+          <button id="edit" aria-pressed="false">Edit backing</button
+          ><button id="hidden" aria-pressed="false">Hide eyes</button>
+        </div>
+      </div>
+      <div class="grid" id="pair">
+        <article>
+          <div class="head">
+            <span id="a">Original drawing</span><small id="actor"></small>
+          </div>
+          <figure>
+            <img id="before" alt="Original face" /><svg
+              id="overlay"
+              style="display: none"
+            ></svg>
+          </figure>
+        </article>
+        <article>
+          <div class="head">
+            <span id="b">Repaired drawing</span><span id="pose"></span>
+          </div>
+          <figure><img id="after" alt="Repaired face" /></figure>
+        </article>
+      </div>
+      <div class="row">
+        <div class="controls">
+          <button id="prev" aria-label="Previous frame">−1</button
+          ><button id="play">Play</button
+          ><button id="next" aria-label="Next frame">+1</button
+          ><span id="counter"></span>
+        </div>
+        <div class="controls">
+          <button id="open"><span class="good">●</span> Open</button
+          ><button id="half"><span class="bad">●</span> Half-lidded</button
+          ><button id="closed"><span class="dot">●</span> Closed</button
+          ><button id="fail">First failure</button>
+        </div>
+      </div>
+      <div id="track"></div>
+      <input
+        type="range"
+        min="0"
+        step="1"
+        id="seek"
+        aria-label="Current pose"
+      />
+      <div id="metrics"></div>
+      <footer>
+        <div id="hint"></div>
+        <div class="controls">
+          <button id="reset">Restore shape</button
+          ><button id="save">Save patches</button>
+        </div>
+      </footer>
+      <div id="edits" role="status"></div>
+    </main>
+    <script type="application/json" id="data">
+      __DATA__
+    </script>
+    <script>
+      __SCRIPT__
+    </script>
+  </body>
+</html>

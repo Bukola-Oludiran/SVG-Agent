@@ -16,7 +16,7 @@ The first drawing needs a backing fill. Leave the nose where the artist put it. 
 
 ## M87.1 · Find the first broken frame
 
-**Implemented.** The [coverage inspector](M87-1-COVERAGE.md) found the eye leak, the loss of neck overlap from frame 438, and the cuff order error at 464. The earlier drawings failed 68 of 91 selected frames. The revised drawings passed all 91. These checks apply to the declared strips. M87.2 is next.
+**Implemented.** The [coverage inspector](M87-1-COVERAGE.md) found the eye leak, the loss of neck overlap from frame 438, and the cuff order error at 464. The earlier drawings failed 68 of 91 selected frames. The revised drawings passed all 91. These checks apply to the declared strips.
 
 1. Add a versioned inspection file beside a Film v1 project. Identify the shot, frame interval, foreground part, underlying part and local sample region. Declare which part must cover each region. Allow an intentional opening during named poses.
 2. Use M85 to project sample points through both parts and the camera. Record the pivot distance, fill overlap, uncovered width and visible layer separately. Compare a render with and without the underlying part inside the protected region. Ignore a narrow antialiasing band at a declared outer edge. Report unsupported masks, targets that cannot be resolved and fully hidden regions as unverified.
@@ -26,6 +26,8 @@ The first drawing needs a backing fill. Leave the nose where the artist put it. 
 **Exit** — recover the three reported examples from the original or articulated control. A removed backing or reversed cuff order must fail even with aligned pivots. The intentional gap passes. An unverified frame cannot produce a passing report.
 
 ## M87.2 · Protect the face during expressions
+
+**Implemented.** The [face coverage tool](M87-2-FACE-COVERAGE.md) uses a separate backing and an optional eye join. The Vee and Oz studies passed all 141 face observations in 97 frames. Undo restored the source film. M87.3 is next.
 
 1. Separate the painted coverage of an open feature from its ink line. Support an editable backing shape or a local eye clip. Keep both attached to the head. Preserve the original stroke, ornament and feature transforms.
 2. Check open, half-lidded and closed eyes, gaze extremes and the transition between each pose. Any line that belongs to the open eye must disappear with that eye. Check the hoop and nostril separately.

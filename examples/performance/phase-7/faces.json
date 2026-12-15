@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "patches": [
+    {
+      "id": "vee",
+      "shots": ["Reason", "Paywall"],
+      "head": "veeNod",
+      "feature": "nose-ink",
+      "open": "veeopen",
+      "half": "veedroop",
+      "closed": "veelids",
+      "backing": {
+        "start": [1, 17],
+        "segments": [
+          ["L", 17, 18.5],
+          ["Q", 23, 26, 30, 34.84],
+          ["L", 35, 51],
+          ["L", 24, 61],
+          ["L", 12, 52],
+          ["L", 3, 36]
+        ],
+        "color": "#bd704e"
+      },
+      "join": {
+        "start": [5.8, 11],
+        "segments": [["Q", 8, 17, 16, 19]],
+        "color": "#101333",
+        "width": 5,
+        "before": "veepupils"
+      },
+      "bounds": [-4, 5, 69, 83],
+      "protect": [
+        { "name": "Nostril", "box": [8, 62, 26, 80] },
+        { "name": "Hoop", "box": [11, 75, 48, 100] }
+      ],
+      "crop": 224,
+      "skin": [14, 25, 21, 41]
+    },
+    {
+      "id": "oz",
+      "shots": ["Paywall"],
+      "head": "ozNod",
+      "feature": "oz-nose-ink",
+      "open": "ozopen",
+      "half": "ozdroop",
+      "closed": "ozlids",
+      "backing": {
+        "start": [-13, 12],
+        "segments": [
+          ["Q", -22.2, 20.4, -37.64, 30.08],
+          ["L", -22, 43],
+          ["L", 2, 36],
+          ["L", 2, 10]
+        ],
+        "color": "#f5bb8d"
+      },
+      "join": {
+        "start": [-1, 4],
+        "segments": [["Q", -3, 10, -13, 12]],
+        "color": "#101333",
+        "width": 5,
+        "before": "ozpupils"
+      },
+      "bounds": [-114, -2, 10, 96],
+      "protect": [{ "name": "Nostril", "box": [-50, 62, -12, 78] }],
+      "crop": 258,
+      "skin": [-12, 16, -6, 26]
+    }
+  ]
+}
