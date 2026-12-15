@@ -1,3 +1,4 @@
+import { gripCommand } from './grip-review'
 import { perspectiveCommand } from './perspective-review'
 import { shadeCommand } from './shade-review'
 import { contourCommand } from './contour-review'
@@ -52,6 +53,7 @@ export function illustrationCommand(args: string[], flags: Record<string, string
     return import('./exposures-cli').then(({ exposuresCommand }) => exposuresCommand(args.slice(1), flags))
   if (action === 'layers')
     return import('./layers-cli').then(({ layersCommand }) => layersCommand(args.slice(1), flags))
+  if (action === 'grip') return gripCommand(file, flags)
   if (action === 'perspective' && file) return perspectiveCommand(file, flags)
   if (action === 'shade' && file) return shadeCommand(file, flags)
   if (action === 'edit' && file && (flags.recipe || flags.preview || flags.undo))

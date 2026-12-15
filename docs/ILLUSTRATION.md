@@ -770,3 +770,7 @@ These checks require authored IDs, landmarks and limits. An occluded drawing can
 ## M82 · Skill rehearsal and late revisions
 
 Use the [single-shot handoff](SHOT-HANDOFF.md) to turn named SVG artwork, motion keys and optional drawing exposures into an editable film. The signal lamp example includes a contact test, a color edit and a timing change. See the [glassblower rehearsal](M82-REHEARSAL.md) for evidence and remaining portrait risks.
+
+## M83.1 · Hand construction and grip review
+
+Use [the grip guide](GRIP-STUDY.md) to plan a hand with a palm and articulated digits. Check foreshortening, thumb opposition and contact with a named prop in a static SVG. The Meridian example keeps the original M83 portrait and its model assessment separate.
