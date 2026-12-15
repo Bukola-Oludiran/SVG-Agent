@@ -1,0 +1,66 @@
+{
+  "words": "Why not?",
+  "speaker": "Mira",
+  "tokens": [
+    {
+      "text": "Why not?",
+      "phonemes": "w",
+      "start": 0.10017,
+      "end": 0.15017
+    },
+    {
+      "text": "Why not?",
+      "phonemes": "ˌ",
+      "start": 0.15017,
+      "end": 0.20017
+    },
+    {
+      "text": "Why not?",
+      "phonemes": "a",
+      "start": 0.20017,
+      "end": 0.25017
+    },
+    {
+      "text": "Why not?",
+      "phonemes": "ɪ",
+      "start": 0.25017,
+      "end": 0.27517
+    },
+    {
+      "text": "Why not?",
+      "phonemes": " ",
+      "start": 0.27517,
+      "end": 0.32517
+    },
+    {
+      "text": "Why not?",
+      "phonemes": "n",
+      "start": 0.32517,
+      "end": 0.37517
+    },
+    {
+      "text": "Why not?",
+      "phonemes": "ˈ",
+      "start": 0.37517,
+      "end": 0.45017
+    },
+    {
+      "text": "Why not?",
+      "phonemes": "ɑ",
+      "start": 0.45017,
+      "end": 0.52517
+    },
+    {
+      "text": "Why not?",
+      "phonemes": "ː",
+      "start": 0.52517,
+      "end": 0.60017
+    },
+    {
+      "text": "Why not?",
+      "phonemes": "t",
+      "start": 0.60017,
+      "end": 0.73375
+    }
+  ]
+}

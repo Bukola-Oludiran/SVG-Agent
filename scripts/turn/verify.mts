@@ -121,6 +121,41 @@ export async function inspectTurn(page: Page, out: string) {
                 'sleeve order',
               )
         }
+        // Validate the overlap independently of the authored stack. At
+        // shallow yaw the old stack buried the jacket under the pelvis.
+        const torso = get('mira-torso')
+        for (const id of [
+          'mira-pelvis',
+          'mira-near-thigh',
+          'mira-far-thigh',
+          'mira-far-arm',
+          'mira-far-fore',
+          'mira-far-hand',
+        ]) {
+          check(
+            Boolean(
+              get(id).compareDocumentPosition(torso) &
+              Node.DOCUMENT_POSITION_FOLLOWING,
+            ),
+            'jacket hidden by ' + id,
+          )
+        }
+        for (const id of ['mira-head', 'mira-near-arm', 'mira-near-fore']) {
+          check(
+            Boolean(
+              torso.compareDocumentPosition(get(id)) &
+              Node.DOCUMENT_POSITION_FOLLOWING,
+            ),
+            'jacket covers ' + id,
+          )
+        }
+        const shoulder = row.axes.find((a) => a.id === 'shoulders')!
+        const coats = Array.from(torso.children).filter((c) => on(c.id))
+        check(
+          coats.length === 1 &&
+            Math.abs(Number(coats[0]!.id.slice(5)) - shoulder.angle) <= 1.50001,
+          'missing shoulder inbetween',
+        )
         const head = row.axes[0]!.target,
           yaw = Number(head.slice(5))
         check(on(head + '-radio') && on(head + '-near'), 'radio or near eye')
@@ -168,7 +203,7 @@ export async function inspectTurn(page: Page, out: string) {
           )
           return selected[0]!
         })
-        return { f, head, eyes: eyes.length, mouths }
+        return { f, head, coat: coats[0]!.id, eyes: eyes.length, mouths }
       }
       const poses = samples.map((s) => read(s.frame))
       for (let f = poses.length - 1; f >= 0; f--)

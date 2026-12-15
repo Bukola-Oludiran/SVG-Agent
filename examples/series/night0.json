@@ -1,0 +1,90 @@
+{
+  "words": "You're still here?",
+  "speaker": "Mira",
+  "tokens": [
+    {
+      "text": "You're still here?",
+      "phonemes": "j",
+      "start": 0.07521,
+      "end": 0.12521
+    },
+    {
+      "text": "You're still here?",
+      "phonemes": "ʊ",
+      "start": 0.12521,
+      "end": 0.17521
+    },
+    {
+      "text": "You're still here?",
+      "phonemes": "ɹ",
+      "start": 0.17521,
+      "end": 0.22521
+    },
+    {
+      "text": "You're still here?",
+      "phonemes": " ",
+      "start": 0.22521,
+      "end": 0.27521
+    },
+    {
+      "text": "You're still here?",
+      "phonemes": "s",
+      "start": 0.27521,
+      "end": 0.32521
+    },
+    {
+      "text": "You're still here?",
+      "phonemes": "t",
+      "start": 0.32521,
+      "end": 0.35021
+    },
+    {
+      "text": "You're still here?",
+      "phonemes": "ˈ",
+      "start": 0.35021,
+      "end": 0.40021
+    },
+    {
+      "text": "You're still here?",
+      "phonemes": "ɪ",
+      "start": 0.40021,
+      "end": 0.45021
+    },
+    {
+      "text": "You're still here?",
+      "phonemes": "l",
+      "start": 0.45021,
+      "end": 0.50021
+    },
+    {
+      "text": "You're still here?",
+      "phonemes": " ",
+      "start": 0.50021,
+      "end": 0.55021
+    },
+    {
+      "text": "You're still here?",
+      "phonemes": "h",
+      "start": 0.55021,
+      "end": 0.60021
+    },
+    {
+      "text": "You're still here?",
+      "phonemes": "ˈ",
+      "start": 0.60021,
+      "end": 0.67521
+    },
+    {
+      "text": "You're still here?",
+      "phonemes": "ɪ",
+      "start": 0.67521,
+      "end": 0.75021
+    },
+    {
+      "text": "You're still here?",
+      "phonemes": "ɹ",
+      "start": 0.75021,
+      "end": 0.88846
+    }
+  ]
+}

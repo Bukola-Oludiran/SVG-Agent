@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-__HASH__'; media-src data:; base-uri 'none'; form-action 'none'">
+<title>Orbital Post · Still Here</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--mint:#70efd6;--amber:#ffb767;--rule:#353451}
+body{margin:auto;padding:2.4vw 3vw;max-width:1600px;background:#111122;color:#ffeed9;font:15px/1.45 system-ui,sans-serif}
+header,nav,footer,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+h1{font-size:clamp(32px,4vw,52px);line-height:1.1;letter-spacing:-.055em;margin:5px 0 22px}
+small,output,h2{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--mint)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 302px;gap:2vw}
+#stage{aspect-ratio:16/9;background:#201c36;border-radius:12px;overflow:hidden}
+nav,footer,.row{margin:14px 0}
+input{accent-color:var(--mint);min-width:30px;flex:1}
+select,button{font:inherit;color:inherit;border:1px solid #42415c;border-radius:8px;background:#282743;padding:9px 13px;cursor:pointer}
+select{width:100%;font-weight:600}
+button:hover,button.current{border-color:var(--mint);color:var(--mint)}
+button.current{background:#19343b}
+#play{background:var(--amber);color:#17122b;font-weight:bold;min-width:82px}
+aside{background:#1c1b32;border-radius:14px;padding:20px}
+#cuts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#cuts button{text-align:left}button span{display:block;font-size:12px;opacity:.75}
+footer,p{color:#c6c2da;font-size:14px}h2{margin:0 0 10px}
+hr{border:none;border-top:1px solid var(--rule);margin:17px 0}
+#usage button{display:flex;justify-content:space-between;align-items:center;width:100%;font-size:14px;margin-top:7px}
+#usage small{font-size:11px;color:var(--amber)}
+#owner{color:var(--amber)}
+#change{color:var(--mint)}
+@media(max-width:940px){main{display:block}#cuts{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<header><div><small>Orbital Post &nbsp; / &nbsp; Series desk</small><h1>Still Here</h1></div><small>02 reels &nbsp; · &nbsp; 04 shots &nbsp; · &nbsp; 24 fps</small></header>
+<main><section><div id="stage"></div>
+<nav><button id="play" disabled>Play</button><input aria-label="Frame" id="seek" min="0" value="0" type="range"><output id="time"></output></nav>
+<div id="cuts"></div>
+<footer><span id="owner"></span><span id="fact"></span></footer>
+<p id="status" role="status">Loading drawings…</p>
+</section><aside>
+<h2>Asset usage</h2>
+<select id="asset" aria-label="Asset"></select>
+<div id="usage"></div>
+<hr>
+<h2>Night wardrobe</h2>
+<p id="impact"></p>
+<button id="change"></button>
+<p>The handoff keeps its original jacket. Save a request to build a separate edition in SVG-Agent.</p>
+<button id="save">Save edit request</button>
+</aside></main>
+<script type="application/json" id="data">__DATA__</script><script>__SCRIPT__</script></body></html>

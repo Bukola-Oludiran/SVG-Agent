@@ -29,7 +29,7 @@ export async function playerBundle() {
   return bundle.outputFiles[0]!.text
 }
 
-export async function openRenderer(d: Delivery) {
+export async function openRenderer(d: Pick<Delivery, 'film'> & { manifest: Pick<Delivery['manifest'], 'transitions'> }) {
   const bundle = await playerBundle()
   const server = await chromium.launchServer({
     headless: true,
@@ -110,6 +110,16 @@ export async function openRenderer(d: Delivery) {
       }
       async function capture(frame: number) {
         await seek(frame)
+        // Match film capture --fresh-svg. A cached paint record can change
+        // edge pixels depending on which frames ran before a checkpoint.
+        await page.evaluate(() => {
+          for (const svg of Array.from(document.querySelectorAll('body > div svg'))) {
+            if (svg.parentElement?.closest('svg')) continue
+            const parent = svg.parentNode!, next = svg.nextSibling
+            svg.remove()
+            parent.insertBefore(svg, next)
+          }
+        })
         const { data } = await session.send('Page.captureScreenshot', {
           format: 'png',
           optimizeForSpeed: true,

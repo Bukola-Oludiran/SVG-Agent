@@ -1,0 +1,150 @@
+{
+  "words": "They couldn't deliver me.",
+  "speaker": "Pip",
+  "tokens": [
+    {
+      "text": "They couldn't deliver me.",
+      "phonemes": "ð",
+      "start": 0.05525,
+      "end": 0.08025
+    },
+    {
+      "text": "They couldn't deliver me.",
+      "phonemes": "e",
+      "start": 0.08025,
+      "end": 0.10525
+    },
+    {
+      "text": "They couldn't deliver me.",
+      "phonemes": "ɪ",
+      "start": 0.10525,
+      "end": 0.13025
+    },
+    {
+      "text": "They couldn't deliver me.",
+      "phonemes": " ",
+      "start": 0.13025,
+      "end": 0.18025
+    },
+    {
+      "text": "They couldn't deliver me.",
+      "phonemes": "k",
+      "start": 0.18025,
+      "end": 0.23025
+    },
+    {
+      "text": "They couldn't deliver me.",
+      "phonemes": "ˌ",
+      "start": 0.23025,
+      "end": 0.25525
+    },
+    {
+      "text": "They couldn't deliver me.",
+      "phonemes": "ʊ",
+      "start": 0.25525,
+      "end": 0.28025
+    },
+    {
+      "text": "They couldn't deliver me.",
+      "phonemes": "d",
+      "start": 0.28025,
+      "end": 0.30525
+    },
+    {
+      "text": "They couldn't deliver me.",
+      "phonemes": "ə",
+      "start": 0.30525,
+      "end": 0.33025
+    },
+    {
+      "text": "They couldn't deliver me.",
+      "phonemes": "n",
+      "start": 0.33025,
+      "end": 0.35525
+    },
+    {
+      "text": "They couldn't deliver me.",
+      "phonemes": "t",
+      "start": 0.35525,
+      "end": 0.38025
+    },
+    {
+      "text": "They couldn't deliver me.",
+      "phonemes": " ",
+      "start": 0.38025,
+      "end": 0.43025
+    },
+    {
+      "text": "They couldn't deliver me.",
+      "phonemes": "d",
+      "start": 0.43025,
+      "end": 0.48025
+    },
+    {
+      "text": "They couldn't deliver me.",
+      "phonemes": "ᵻ",
+      "start": 0.48025,
+      "end": 0.53025
+    },
+    {
+      "text": "They couldn't deliver me.",
+      "phonemes": "l",
+      "start": 0.53025,
+      "end": 0.58025
+    },
+    {
+      "text": "They couldn't deliver me.",
+      "phonemes": "ˈ",
+      "start": 0.58025,
+      "end": 0.60525
+    },
+    {
+      "text": "They couldn't deliver me.",
+      "phonemes": "ɪ",
+      "start": 0.60525,
+      "end": 0.65525
+    },
+    {
+      "text": "They couldn't deliver me.",
+      "phonemes": "v",
+      "start": 0.65525,
+      "end": 0.73025
+    },
+    {
+      "text": "They couldn't deliver me.",
+      "phonemes": "ɚ",
+      "start": 0.73025,
+      "end": 0.78025
+    },
+    {
+      "text": "They couldn't deliver me.",
+      "phonemes": " ",
+      "start": 0.78025,
+      "end": 0.83025
+    },
+    {
+      "text": "They couldn't deliver me.",
+      "phonemes": "m",
+      "start": 0.83025,
+      "end": 0.88025
+    },
+    {
+      "text": "They couldn't deliver me.",
+      "phonemes": "ˌ",
+      "start": 0.88025,
+      "end": 0.93025
+    },
+    {
+      "text": "They couldn't deliver me.",
+      "phonemes": "i",
+      "start": 0.93025,
+      "end": 1.03025
+    },
+    {
+      "text": "They couldn't deliver me.",
+      "phonemes": "ː",
+      "start": 1.03025,
+      "end": 1.13538
+    }
+  ]
+}

@@ -7,7 +7,7 @@ import { foley } from '../body/foley.mts'
 import { voice } from '../dialogue/demo.mts'
 import { shapes, type VoiceTake } from '../../src/film/voice'
 import { parseFilm } from '../../src/film/core'
-import { turnArt, angles, bodyAngles, lips } from './art.mts'
+import { turnArt, angles, bodyAngles, shoulderAngles, lips } from './art.mts'
 type Beats = [number, number][]
 const axis = (
   id: string,
@@ -20,12 +20,9 @@ const axis = (
   views: views.map((yaw) => ({
     yaw,
     target: prefix + yaw,
-    stack:
-      id !== 'shoulders'
-        ? []
-        : yaw < 30
-          ? ['mira-torso', 'mira-far-arm', 'mira-far-fore', 'mira-far-hand']
-          : ['mira-far-arm', 'mira-far-fore', 'mira-far-hand', 'mira-torso'],
+    // The far arm stays behind the jacket. Trading its slot with the
+    // torso also puts the hips and legs in front of the waist.
+    stack: [],
   })),
 })
 function speech(t: VoiceTake, first: number) {
@@ -113,19 +110,24 @@ export function speakingTurn(edit?: unknown) {
         ],
         angles,
       ),
-      axis('shoulders', 'coat-', [
-        [0, 45],
-        [18, 45],
-        [43, 8],
-        [61, 8],
-        [80, 23],
-        [98, 23],
-        [106, 36],
-        [129, 78],
-        [147, 75],
-        [168, 50],
-        [215, 48],
-      ]),
+      axis(
+        'shoulders',
+        'coat-',
+        [
+          [0, 45],
+          [18, 45],
+          [43, 8],
+          [61, 8],
+          [80, 23],
+          [98, 23],
+          [106, 36],
+          [129, 78],
+          [147, 75],
+          [168, 50],
+          [215, 48],
+        ],
+        shoulderAngles,
+      ),
       axis('hips', 'belt-', [
         [0, 45],
         [55, 45],
@@ -195,15 +197,19 @@ export function speakingTurn(edit?: unknown) {
         drawings,
       })),
     })
-  // The original M50 demo saved all view and mouth bindings in each
-  // edit. Upgrade only that exact drawing inventory. Keep every cue,
-  // including any user-edited angle, easing or mouth timing.
-  if (
-    turn.artHash ===
-      '2450e775454e3fb70f0d6d3a63032cb772ca5f55e71636c9f7e12f8d0114c3c6' &&
-    bindings(turn) ===
-      '177c6d12e80d288c50b2fd54ba01fc14893b6d0484058332d252389f26bcf774'
-  ) {
+  // Only migrate the two known demo inventories. Preserve timing edits
+  // while replacing the old head or shoulder drawings and layer order.
+  const previous = new Map([
+    [
+      '2450e775454e3fb70f0d6d3a63032cb772ca5f55e71636c9f7e12f8d0114c3c6',
+      '177c6d12e80d288c50b2fd54ba01fc14893b6d0484058332d252389f26bcf774',
+    ],
+    [
+      '25758220240ea41931c570d106e08f9a151c00d5f59e19d8f8ea132a6b11dea0',
+      '4d9e7d6869373c6581cbd29f155c04d95da328a72697497b2ea578f226b15c1a',
+    ],
+  ])
+  if (previous.get(turn.artHash) === bindings(turn)) {
     turn = parseTurn({
       ...turn,
       artHash: template.artHash,

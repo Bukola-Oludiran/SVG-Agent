@@ -23,6 +23,7 @@ export const angles = inbetweenViews([0, 30, 60, 68, 76, 90, 106], 3).map(
   Math.round,
 )
 export const bodyAngles = [0, 15, 30, 45, 60, 75, 90]
+export const shoulderAngles = inbetweenViews(bodyAngles, 3)
 export const lips = [...shapes, 'smile', 'gasp', 'soft'] as const
 const skin = '#b85a3a',
   shade = '#893d3a',
@@ -292,17 +293,14 @@ export function turnArt(views = angles, blinks = [18, 91, 158, 198]) {
       0.925,
     )
   })
-  const torso = bank(bodyAngles, 'coat-', (a) => {
-    const u = a / 90,
-      k = a < 30 ? 0 : a < 75 ? 1 : 2
-    const cargo = pack(k, -62 * u, 0.88 - 0.38 * u * u)
-    const suit = jacket(
-      k,
-      1,
-      1 - 0.28 * u * u,
-      49 * Math.sin((Math.PI * u) / 2),
-      -19 + 42 * u,
-    )
+  // Rotate the same jacket and pack through the entire shot. Swapping
+  // model-sheet poses would relocate the straps and remove the buckle.
+  const torso = bank(shoulderAngles, 'coat-', (a) => {
+    const u = a / 90
+    const turn = Math.sin((Math.PI * u) / 2)
+    const cargo = pack(1, -62 * u, 0.88 - 0.38 * u * u)
+    // Keep the buckle inside the hem and project the tag with the zipper.
+    const suit = jacket(1, 1, 1 - 0.28 * u * u, 33 * turn, -19 + 36 * turn)
     return place(-6 * u, -249, 0.87, cargo + suit, 0.8)
   })
   const pelvis = bank(bodyAngles, 'belt-', (a) => {

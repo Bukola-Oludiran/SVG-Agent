@@ -15,9 +15,18 @@ export async function movie(
   frames: Frame[],
   out: string,
 ) {
+  return encodeMovie(d, cache, frames, out, mixStems(root, d))
+}
+
+export async function encodeMovie(
+  d: Pick<Delivery, 'length' | 'film'>,
+  cache: string,
+  frames: Frame[],
+  out: string,
+  mix?: { bytes: Buffer },
+) {
   validateFrames(frames, d.length)
   mkdirSync(out)
-  const mix = mixStems(root, d)
   const audio = resolve(out, 'mix.wav'),
     video = resolve(out, 'film.mp4')
   if (mix) atomic(audio, mix.bytes)

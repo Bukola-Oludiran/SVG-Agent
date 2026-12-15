@@ -18,6 +18,7 @@ export default defineConfig({
     'spatial-editor.spec.ts',
     'turn.spec.ts',
     'hybrid.spec.ts',
+    'series.spec.ts',
     'catch.spec.ts',
     'blender.spec.ts',
     'transitions.spec.ts',

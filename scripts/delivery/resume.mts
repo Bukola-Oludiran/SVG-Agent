@@ -28,7 +28,7 @@ export function validateFrames(frames: Frame[], length: number) {
     throw Error('Missing or duplicate frame')
 }
 export async function resume(
-  d: Delivery,
+  d: Pick<Delivery, 'chunks' | 'length' | 'revision'>,
   cache: string,
   r: CheckpointRenderer,
   options: {

@@ -10,7 +10,7 @@ In *Return Policy*, George carries a planet to the counter, sets it down and sta
 
 **The next test** is one uninterrupted shot. A courier turns toward a customer mid-sentence, stands, steps around a counter and passes over a parcel. The camera moves. The customer changes their mind. Can an artist revise that last reaction without rebuilding the exchange?
 
-M46 provides a model sheet for Mira, the courier. [M47](FACIAL-ACTING.md) adds facial controls. [M48](DIALOGUE.md) adds dialogue editing and an offline audition. [M49](FULL-BODY.md) adds full-body actions, measured contacts and a handoff editor. [M49.1](SPATIAL.md) adds perspective, depth-aware contact and inward grips. [M50](TURNS.md) adds speaking turns, independent body timing and layer changes. The [reference map](BODY-REFERENCES.md) identifies production tools and design sources. [M51](EXPRESSIVE.md) adds retiming, pose holds, motion smears and intermediate face drawings. [M52](BLENDER.md) adds an optional Blender point exporter and offline reach playback. [M53](HYBRID.md) combines world-space set surfaces, foreground masks and editable SVG acting on one clock. M54 extends this work across scenes. **M55 updates and verifies all four SVG-Agent skills before production starts on M56**, the original five-minute pilot. The remaining milestones describe planned work and acceptance tests.
+M46 provides a model sheet for Mira, the courier. [M47](FACIAL-ACTING.md) adds facial controls. [M48](DIALOGUE.md) adds dialogue editing and an offline audition. [M49](FULL-BODY.md) adds full-body actions, measured contacts and a handoff editor. [M49.1](SPATIAL.md) adds perspective, depth-aware contact and inward grips. [M50](TURNS.md) adds speaking turns, independent body timing and layer changes. The [reference map](BODY-REFERENCES.md) identifies production tools and design sources. [M51](EXPRESSIVE.md) adds retiming, pose holds, motion smears and intermediate face drawings. [M52](BLENDER.md) adds an optional Blender point exporter and offline reach playback. [M53](HYBRID.md) combines world-space set surfaces, foreground masks and editable SVG acting on one clock. [M54](SERIES.md) pins recurring assets and tracks custody across cuts and reels. **M55 updates and verifies all four SVG-Agent skills before production starts on M56**, the original five-minute pilot. The remaining milestones describe planned work and acceptance tests.
 
 ### Delivery order
 
@@ -106,7 +106,7 @@ See [First Light](BLENDER.md) for the Blender scene, projection format, saved ca
 
 ### M54 · Recurring cast, locations and props
 
-Pin model, costume, voice, prop and location versions for each scene. Carry story state across cuts and reels. Show which shots use each asset before replacing it. Test an optional OpenTimelineIO export if separate editorial tools need the cut.
+[Still Here](SERIES.md) pins models, costumes, voice presets, props and locations. The offline review shows shot usage and previews a jacket change. The two reels share the cast and terminal, carry story facts and check parcel ownership against the body plans. The renderer can resume from verified checkpoints. OpenTimelineIO remains optional if a separate editor needs the cut.
 
 **Acceptance test.** Build a second scene from the same cast and set. Change the courier’s jacket for only that scene. Check that the original scene keeps its costume and that the parcel remains with its last owner. Interrupt the export, resume it and compare with a clean run.
 

@@ -1,0 +1,96 @@
+{
+  "words": "I wasn't home.",
+  "speaker": "Pip",
+  "tokens": [
+    {
+      "text": "I wasn't home.",
+      "phonemes": "a",
+      "start": 0.05892,
+      "end": 0.10892
+    },
+    {
+      "text": "I wasn't home.",
+      "phonemes": "ɪ",
+      "start": 0.10892,
+      "end": 0.13392
+    },
+    {
+      "text": "I wasn't home.",
+      "phonemes": " ",
+      "start": 0.13392,
+      "end": 0.15892
+    },
+    {
+      "text": "I wasn't home.",
+      "phonemes": "w",
+      "start": 0.15892,
+      "end": 0.18392
+    },
+    {
+      "text": "I wasn't home.",
+      "phonemes": "ˈ",
+      "start": 0.18392,
+      "end": 0.20892
+    },
+    {
+      "text": "I wasn't home.",
+      "phonemes": "ʌ",
+      "start": 0.20892,
+      "end": 0.25892
+    },
+    {
+      "text": "I wasn't home.",
+      "phonemes": "z",
+      "start": 0.25892,
+      "end": 0.30892
+    },
+    {
+      "text": "I wasn't home.",
+      "phonemes": "n",
+      "start": 0.30892,
+      "end": 0.33392
+    },
+    {
+      "text": "I wasn't home.",
+      "phonemes": "t",
+      "start": 0.33392,
+      "end": 0.35892
+    },
+    {
+      "text": "I wasn't home.",
+      "phonemes": " ",
+      "start": 0.35892,
+      "end": 0.40892
+    },
+    {
+      "text": "I wasn't home.",
+      "phonemes": "h",
+      "start": 0.40892,
+      "end": 0.45892
+    },
+    {
+      "text": "I wasn't home.",
+      "phonemes": "ˈ",
+      "start": 0.45892,
+      "end": 0.50892
+    },
+    {
+      "text": "I wasn't home.",
+      "phonemes": "o",
+      "start": 0.50892,
+      "end": 0.58392
+    },
+    {
+      "text": "I wasn't home.",
+      "phonemes": "ʊ",
+      "start": 0.58392,
+      "end": 0.68392
+    },
+    {
+      "text": "I wasn't home.",
+      "phonemes": "m",
+      "start": 0.68392,
+      "end": 0.88858
+    }
+  ]
+}

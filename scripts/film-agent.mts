@@ -16,6 +16,10 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const hash = (s: string | Buffer) => createHash('sha256').update(s).digest('hex');
 async function main() {
     const [mode, input, output, ...args] = process.argv.slice(2);
+    if (mode === 'series') {
+        const { command } = await import('./series/cli.mts');
+        return command(process.argv.slice(3));
+    }
     if (mode === 'hybrid') {
         const { command } = await import('./hybrid/cli.mts');
         return command(process.argv.slice(3));
@@ -65,7 +69,7 @@ async function main() {
         return command(mode,input,output,args);
     }
     if (!mode || !input || !['review','review-undo','sound','align','particles', 'light', 'camera', 'depth', 'preview', 'validate', 'inspect', 'capture', 'render', 'package', 'hyperframes','hold','portable'].includes(mode))
-        throw Error('Usage: film-agent.mts hybrid demo|inspect|bake|check | blender demo|export|inspect|bake|replay | acting demo|bake|inspect | turn demo|bake|inspect | spatial demo|bake|inspect | body demo|bake|inspect | review <film.json> <new-output-dir> <review.json> [--repair <finding-id|first>] | review-undo <repaired.json> <new.json> <undo.json> | sound <film.json> <new-output-dir> <recipe.json> | align <film.json> <new.json> <shot-id> <hold-frame> <action-frame> <cue-id> | particles <film.json> <new-output-dir> <recipe.json> <shot-id> | light <film.json> <new-output-dir> <lighting.json> | camera <film.json> <new-output-dir> <plan.json> | depth <film.json> <new-output-dir> <plan.json> | preview <film.json> <new-output-dir> <requests.json> | hold <film.json> <new.json> <shot-id> <local-frame> <frames> | portable <film.json> <new.json> | validate|inspect <film.json> | capture|render|package <film.json> <new-output-dir> [--frames 0,191,192] [--fresh-svg] [--verify-all] | hyperframes <film.json> <new-output-dir> [--start 0]');
+        throw Error('Usage: film-agent.mts series demo|inspect|preview|apply|render|compare | hybrid demo|inspect|bake|check | blender demo|export|inspect|bake|replay | acting demo|bake|inspect | turn demo|bake|inspect | spatial demo|bake|inspect | body demo|bake|inspect | review <film.json> <new-output-dir> <review.json> [--repair <finding-id|first>] | review-undo <repaired.json> <new.json> <undo.json> | sound <film.json> <new-output-dir> <recipe.json> | align <film.json> <new.json> <shot-id> <hold-frame> <action-frame> <cue-id> | particles <film.json> <new-output-dir> <recipe.json> <shot-id> | light <film.json> <new-output-dir> <lighting.json> | camera <film.json> <new-output-dir> <plan.json> | depth <film.json> <new-output-dir> <plan.json> | preview <film.json> <new-output-dir> <requests.json> | hold <film.json> <new.json> <shot-id> <local-frame> <frames> | portable <film.json> <new.json> | validate|inspect <film.json> | capture|render|package <film.json> <new-output-dir> [--frames 0,191,192] [--fresh-svg] [--verify-all] | hyperframes <film.json> <new-output-dir> [--start 0]');
     const source = await readFile(resolve(input), 'utf8'), film = parseFilm(JSON.parse(source)), count = totalFrames(film);
     if (mode === 'review' || mode === 'review-undo') {
         if (!args[0] || !output) throw Error('Supply an output and a review plan or undo record');
