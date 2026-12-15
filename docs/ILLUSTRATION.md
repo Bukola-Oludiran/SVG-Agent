@@ -60,3 +60,19 @@ For a patch, add a named ClipPath to Defs. Use a simple circle, ellipse, rectang
 - Set a unique brush ID and positive size in local units. Use 1–256 marks per brush and at most 4,096 per drawing. Count defaults to 24. Density multiplies count, rounded to the nearest integer with a minimum of one.
 - Set variation from 0 to 1 to control scale and rotation. The unsigned 32-bit seed defaults to a hash of the ID. Keep the region shape and seed fixed to repeat the scatter. For animation, move the completed group so the distribution stays fixed.
 - Each mark has an explicit fill and stable ID such as `spots-mark-1`. Edit the compiled SVG with the project tools for individual adjustments. Recompiling the recipe regenerates those marks.
+
+## M60 · Facial features
+
+Build [the face study](../examples/illustration/face.xml) from the repository root.
+
+```sh
+node --import tsx cli.ts illustration build examples/illustration/face.xml --out face-study
+```
+
+Open `out.png` for review. Use `out.svg` for editing and `source.json` for regeneration. The design tags use normal MoonXML transforms. Assign each a unique ID starting with a letter. The eye, brow and mouth span two local units. Translate and scale each socket independently. Choose six-digit hex colors.
+
+- Eye accepts openness (0–1), gaze (two signed fractions), tilt, curvature, irisColor, irisSize, pupilShape (round, slit, diamond), pupilSize, rays, lashes, reflection (studio, soft, none), lightSide and glint. Reverse lightSide on a mirrored eye to keep reflections on the same screen side.
+- Set poses to 3–24 to build a bank for M47. Use the socket and drawings in `controls.json` with the view's brow, cheek and motion limits. The aperture closes over an unchanged pupil. Only the seam and lashes remain at full closure. The default single pose uses continuous openness.
+- Mouth accepts smile, teeth and openness. With 2–12 poses the controls file lists the exposure targets from closed to fully open. Assign dialogue cues to those drawings. Brow supports tilt, arch and weight. Nose has a turn control. Ear supports skin and shadow. Cheek has blush strength.
+
+The controls file contains bindings for the features in the drawing. A full actor still needs views, a jaw pivot, motion limits and a performance.

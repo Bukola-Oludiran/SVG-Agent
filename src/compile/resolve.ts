@@ -1,4 +1,5 @@
 import { surfaces, surfaceGradient, type Surface } from '../ir/lighting'
+import { buildDesign } from '../illustration/design'
 import { expandBrushes } from '../illustration/brush'
 import { expandScenery } from '../components/scenery'
 // Authoring IR → resolved SVG element tree.
@@ -2415,7 +2416,7 @@ function buildShapeEl(
     case 'group':
       return {
         tag: 'g',
-        attrs: { ...id, ...transformAttr(shape.transform), ...paint },
+        attrs: { ...id, ...transformAttr(shape.transform), ...paint, ...(shape.documentUnits ? { 'data-motion-units': 'document' } : {}) },
         children: shape.children.map((c) => emitShape(c, palette, warnings, rasterAssets)),
       }
 
@@ -2734,7 +2735,7 @@ function fitMatrix(box: AABB, marginIn: number): Mat {
 export function resolve(doc: Document): ResolvedDoc {
   const warnings: string[] = []
   const palette = doc.palette ?? {}
-  doc = expandBrushes(expandScenery(doc, warnings))
+  doc = expandBrushes(buildDesign(expandScenery(doc, warnings)).doc)
   const rasterAssets = validateGovernedRasterDocument(doc)
   // Pinned pass order:
   //   applyConstraints → applyConstruction → applyMaterials → expandConics → applyImperfection → defEl

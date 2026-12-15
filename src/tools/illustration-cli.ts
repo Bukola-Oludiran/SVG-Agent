@@ -4,6 +4,9 @@ import type { Element } from '@xmldom/xmldom'
 import { inspectSvg, shapes } from '../project/artwork'
 import { renderIsolated } from '../raster/isolated'
 import { reviewSvg, transform } from '../illustration/review'
+import { buildDesign } from '../illustration/design'
+import { xmlToDocument } from '../ir/xml'
+import { compileToSvg } from '../compile/resolve'
 import { IDENT } from '../coords/mat'
 
 type Mode = 'outline' | 'flat' | 'shadow' | 'shine'
@@ -38,6 +41,22 @@ export function proof(svg: string, mode: Mode) {
 
 export function illustrationCommand(args: string[], flags: Record<string, string>) {
   const [action, file] = args
+  if (action === 'build' && file) {
+    const width = Number(flags.width ?? 1024)
+    if (!Number.isInteger(width) || width < 64 || width > 4096) throw Error('Choose a width from 64 to 4096')
+    const source = xmlToDocument(readFileSync(file, 'utf8'), { allowEmbeddedRasterAssets: false })
+    const { doc, controls } = buildDesign(source)
+    const { svg, warnings } = compileToSvg(doc)
+    const png = renderIsolated(svg, { width }).bytes
+    const dir = resolve(flags.out ?? 'illustration')
+    mkdirSync(dir, { recursive: true })
+    writeFileSync(join(dir, 'out.svg'), svg)
+    writeFileSync(join(dir, 'out.png'), png)
+    writeFileSync(join(dir, 'controls.json'), JSON.stringify(controls, null, 2))
+    writeFileSync(join(dir, 'source.json'), JSON.stringify(source, null, 2))
+    console.log(JSON.stringify({ directory: dir, warnings, controls: Object.keys(controls) }))
+    return
+  }
   if (action !== 'review' || !file)
     throw Error('Use illustration review drawing.svg --out directory [--width 960]')
   const svg = readFileSync(file, 'utf8')

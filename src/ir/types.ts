@@ -164,6 +164,9 @@ export interface KineticTextAnim extends AnimBase {
 export type Anim = DrawOnAnim | FadeInAnim | SlideInAnim | KineticTextAnim
 
 export interface Group extends Base {
+  /** Generated rig groups use document-space offsets in the player. */
+  documentUnits?: boolean
+  design?: import('../illustration/design').Design
   /** A live recipe stores only detached instances in children. */
   scenery?: import('./scenery').SceneryRecipe
   kind: 'group'

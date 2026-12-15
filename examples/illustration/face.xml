@@ -1,0 +1,15 @@
+<Document size="1024" background="#ffeddb">
+  <Root>
+    <Ear id="ear" scale=".22" translate="-.84 -.08"/>
+    <Cheek id="near-blush" translate="-.42 -.18" scale=".372"/>
+    <Cheek id="far-blush" translate=".48 -.18" scale=".308"/>
+    <Brow id="near-brow" translate="-.38 .39" scale=".343" arch=".67"/>
+    <Brow id="far-brow" translate=".48 .398" scale="-.28 .29"/>
+    <Eye id="near" translate="-.38 .13" scale=".362" poses="7" gaze=".13 0"/>
+    <Eye id="far" translate=".48 .14" scale="-.29 .344" poses="7" gaze="-.13 0" lightSide="right"/>
+    <Nose id="nose" translate=".11 -.21" scale=".081"/>
+    <Mouth id="mouth" translate=".087 -.42" scale=".314" openness=".93" poses="6"/>
+    <DetailBrush id="cheek" preset="blush-hatching" count="9" size=".064" angle="-17" color="#e16e72"><M to="-.62 -.18"/><L to="-.22 -.18"/></DetailBrush>
+    <DetailBrush id="far-cheek" preset="blush-hatching" count="7" size=".058" angle="-17" color="#e16e72"><M to=".37 -.18"/><L to=".63 -.18"/></DetailBrush>
+  </Root>
+</Document>

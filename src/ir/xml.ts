@@ -1,3 +1,4 @@
+import { parseDesign } from '../illustration/design'
 import { sceneryKinds, type SceneryOverride } from './scenery'
 // XML authoring surface for the SVG IR — a "visual medium" for the LLM, inspired by
 // PCBPnR's .grx: structure carries meaning (containment = parent/child + z-order),
@@ -521,6 +522,14 @@ function emitShape(w: Writer, s: Shape): void {
     w.close(name)
     return
   }
+  if (s.kind === 'group' && s.design) {
+    const { type, ...params } = s.design
+    w.open(type, { ...base, ...Object.fromEntries(Object.entries(params)
+      .filter(([, v]) => v != null).map(([k, v]) => [k, Array.isArray(v) ? v.join(' ') : String(v)])) })
+    emitAnimations(w, s.animate)
+    w.close(type)
+    return
+  }
   if (s.kind === 'group' && s.scenery) {
     const { type, center, overrides, ...params } = s.scenery
     w.open(type, {
@@ -1001,6 +1010,11 @@ const splitIds = (s: string | undefined): string[] => (s ?? '').split(',').map((
 
 function parseShape(node: PoNode): Shape {
   const tag = tagOf(node)
+  const design = parseDesign(tag, attrsOf(node))
+  if (design) {
+    if (!attrsOf(node).id || shapeChildren(node).length) throw new XmlError('A design requires an id and no child shapes')
+    return {kind:'group', ...applyBase(attrsOf(node)), design, children:[], animate:parseAnimations(node)}
+  }
   const type = sceneryKinds.find((name) => name === tag)
   if (type) {
     const at = attrsOf(node)
