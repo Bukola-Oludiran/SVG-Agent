@@ -30,7 +30,7 @@ function iris(x: number) {
 // Fixed canthi; the upper and lower contours travel towards a common seam.
 // Every opening gets its own clipping path. There is no eye content in the
 // last drawing. The pupil never scales as the eyelids move.
-function aperture(socket: string, cx: number) {
+export function aperture(socket: string, cx: number, levels?: number[]) {
   const poses = Array.from({ length: 9 }, (_, i) => {
     const target = socket + '-lid-' + i
     return {
@@ -48,6 +48,7 @@ function aperture(socket: string, cx: number) {
   })
   const svg = poses
     .map(({ target, closure: t, interior, pupil }, index) => {
+      if (levels && !levels.includes(index)) return ''
       const p = (a: number, b: number) => round(a + (b - a) * t)
       const upper = `M-18 -2C-12 ${p(-22, 8)} 13 ${p(-21, 10)} 16 2`
       const lower = `C13 ${p(18, 10)} -12 ${p(19, 8)} -18 -2`
@@ -85,7 +86,7 @@ function aperture(socket: string, cx: number) {
 // Lip contours in local space. The three projections share pronunciation
 // names but use different centers and widths. A high near corner on the
 // smirk reads differently from the symmetrical smile.
-function mouths() {
+export function mouths() {
   const crease = (d: string) => line(d, shadow, 2.1)
   const gloss = (d: string) => line(d, '#ef976a', 1.6)
   const lips = (d: string) => path(d, ink, outline(1.65))

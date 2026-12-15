@@ -88,7 +88,7 @@ const gradient = (id: string, ...colors: string[]) =>
 
 // The two grip sockets sit at x = ±60 and y = 0. The central chamber stays
 // clear of the hinges so the little passenger is visible between the hands.
-function sprout() {
+function sprout(speech?: string) {
   const rose = '#fa6883',
     peach = '#ffc2a2'
   const gills =
@@ -128,7 +128,7 @@ function sprout() {
         oval(-9, 11, 3.5, 3, peach, 1.5),
     ) +
     star(0, -10, 3, paper) +
-    arc(m(-2.5, 2) + q(0, 5, 2.5, 2), ink, 1.6)
+    (speech ?? arc(m(-2.5, 2) + q(0, 5, 2.5, 2), ink, 1.6))
   return part(
     'box-sprout',
     body +
@@ -136,7 +136,7 @@ function sprout() {
       part('box-blink', both(arc(m(-10, -1) + q(-7, 2, -4, -1), ink, 2)), true),
   )
 }
-function cargo() {
+function cargo(speech?: string) {
   const handle =
     rect(-64, -17, 18, 34, 'none', 4, 10) +
     rect(-60, -16, 16, 32, 'none', 3, 6, honey) +
@@ -164,7 +164,7 @@ function cargo() {
     dot(20, 10, 2, ice) +
     star(22, -14, 4, ice) +
     dot(24, -8, 1.2, paper) +
-    at(0, 1, sprout()) +
+    at(0, 1, sprout(speech)) +
     arc(m(-25, -14) + q(-23, -20, -15, -20) + l(1, -20), ice, 2.3) +
     rect(-13, -35, 26, 10, blue, 3, 2) +
     part('box-beacon', rect(-9, -32, 18, 4, mint, 1.7)) +
@@ -172,8 +172,11 @@ function cargo() {
     repeat(3, (i) => star(-8 + i * 8, 29, 4, ink))
   )
 }
-export function parcel() {
-  return layer(cargo(), gradient('box-water', '#0d3b67', '#158f9d', '#6efcd4'))
+export function parcel(speech?: string) {
+  return layer(
+    cargo(speech),
+    gradient('box-water', '#0d3b67', '#158f9d', '#6efcd4'),
+  )
 }
 function stool() {
   const base =

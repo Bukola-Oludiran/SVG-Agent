@@ -302,9 +302,17 @@ async function sheet(page: Page, out: string, rows: Rows, fps: number) {
   await page.locator('main').screenshot({ path: join(out, 'grips.png') })
 }
 
-export async function verify(page: Page, out: string) {
-  const { base, rig, plan, stage } = spatialExample()
-  const { project, report } = bakeStage(base, rig, plan, stage)
+type Performance = ReturnType<typeof spatialExample> & {
+  project: ReturnType<typeof bakeStage>['project']
+  report: { revision: string }
+}
+export async function verify(
+  page: Page,
+  out: string,
+  performance?: Performance,
+) {
+  const { base, rig, plan, stage } = performance ?? spatialExample()
+  const { project, report } = performance ?? bakeStage(base, rig, plan, stage)
   assert.equal(project.asset.kind, 'svg')
   assert.equal(plan.frames, 216)
   assert.equal(plan.fps, 24)

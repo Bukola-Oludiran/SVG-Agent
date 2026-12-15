@@ -57,7 +57,7 @@ function puff(x: number) {
   )
 }
 
-function ear(x: number, y: number, dir: number, radio: boolean) {
+export function ear(x: number, y: number, dir: number, radio: boolean) {
   const e =
     shape('M4 -8 C-8 -21 -22 -6 -12 7 Q-6 16 4 9', face, 3) +
     line('M-9 -4 Q-3 -7 -1 1', shadow, 2.5)
@@ -138,8 +138,7 @@ type FaceArtist = (
   features: string
   foreground: string
 }
-function head(k: number, mirror: number, artist?: FaceArtist) {
-  const px = [0, -22, -34, -22, 0][k]!
+export function hairBase(px: number, shift: number) {
   const curlBase =
     shape(
       'M-47 154 Q-65 148 -62 131 C-80 124 -76 106 -69 101 Q-75 83 -55 76 C-53 63 -39 56 -25 61 C-10 49 6 48 19 58 Q37 50 50 67 Q69 71 66 89 Q80 102 66 117 Q72 139 54 145 Q36 171 -4 167 Q-38 167 -47 154',
@@ -155,7 +154,11 @@ function head(k: number, mirror: number, artist?: FaceArtist) {
     shape('M-42 66Q-6 43 38 64L34 84Q-6 70 -37 86Z', orange, 2.6) +
       line('M-37 66Q-13 51 15 59', amber, 3),
   )
-  const base = puff(px) + band + at([0, -5, -7, -3, 0][k]!, 0, curlBase)
+  return puff(px) + band + at(shift, 0, curlBase)
+}
+function head(k: number, mirror: number, artist?: FaceArtist) {
+  const px = [0, -22, -34, -22, 0][k]!
+  const base = hairBase(px, [0, -5, -7, -3, 0][k]!)
   if (k === 4)
     return (
       base +
@@ -251,10 +254,13 @@ function head(k: number, mirror: number, artist?: FaceArtist) {
   )
 }
 
-function pack(k: number) {
-  const width = [0.88, 0.85, 0.5, 0.85, 1][k]!
+export function pack(
+  k: number,
+  offset?: number,
+  width = [0.88, 0.85, 0.5, 0.85, 1][k]!,
+) {
   return at(
-    [0, -32, -62, -39, 0][k]!,
+    offset ?? [0, -32, -62, -39, 0][k]!,
     197,
     line('M-22 3L-20 -9Q0 -16 20 -9L21 3', ink, 12) +
       line('M-22 3L-20 -9Q0 -16 20 -9L21 3', amber, 6) +
@@ -293,11 +299,15 @@ function pack(k: number) {
   )
 }
 
-function jacket(k: number, mirror: number) {
-  const w = [1, 0.93, 0.72, 0.93, 1][k]!
-  const zip = [0, 31, 49, 60, 60][k]!
+export function jacket(
+  k: number,
+  mirror: number,
+  w = [1, 0.93, 0.72, 0.93, 1][k]!,
+  zip = [0, 31, 49, 60, 60][k]!,
+  tagX?: number,
+) {
   const badge = at(
-    [mirror > 0 ? -19 : 19, mirror > 0 ? -5 : 41, 23, 0, 0][k]!,
+    tagX ?? [mirror > 0 ? -19 : 19, mirror > 0 ? -5 : 41, 23, 0, 0][k]!,
     235,
     shape('M-14 -8H14V7H-14Z', navy, 2) +
       line('M-1 -3H10 M-1 1H6', pearl, 1.7) +

@@ -60,7 +60,12 @@ function camera(
 const at = (frame: number, z: number, yaw = 0) => ({ frame, z, yaw })
 const depth = (frame: number, z: number) => ({ frame, z })
 
-export function spatialExample() {
+export function spatialExample(turn?: {
+  head: string
+  body: Parameters<typeof character>[5]
+  speech: string
+  tracks: PropertyTrack[]
+}) {
   const plan = planExample()
   // The hips settle before each landing. Each ankle must reach the
   // ground while the trailing boot still carries the character.
@@ -76,7 +81,9 @@ export function spatialExample() {
       1,
       1,
       (ink) =>
+        turn?.head ??
         `<g id="turned" opacity="0">${turnHead()}</g><g id="three-quarter">${ink}</g>`,
+      turn?.body,
     ),
     sol = character('sol', [665, 332], -1, 0.8)
   const layers = depot()
@@ -92,7 +99,8 @@ export function spatialExample() {
         (s, i) =>
           `<g id="${s.target}" data-motion-units="document">${casing(i + 1)}</g>`,
       )
-      .join('') + `<g id="crate" data-motion-units="document">${parcel()}</g>`
+      .join('') +
+    `<g id="crate" data-motion-units="document">${parcel(turn?.speech)}</g>`
   const shadow = shadows(plan, 0)
   const svg = `<svg width="960" height="540" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg">${set}${shadow}${mira.body}${sol.body}${box}${bank('mira', 1)}${bank('sol', -0.8)}</svg>`
   const rig = parseBodyRig({
@@ -123,22 +131,28 @@ export function spatialExample() {
     (t) => t.target === 'set-shuttle' && t.property === 'y',
   )!
   climb.keys[1]!.value = 98
-  for (const t of [...tracks])
-    if (t.target.startsWith('mira-face-'))
-      tracks.push({ ...t, id: 'turn-' + t.id, target: 'turn-' + t.target })
-  for (const target of ['turned', 'three-quarter']) {
-    const on = Number(target === 'turned')
-    tracks.push({
-      id: 'view-' + target,
-      target,
-      property: 'visible',
-      steps: 0,
-      keys: [0, 21, 102].map((frame, i) => ({
-        time: frame / plan.fps,
-        value: i === 1 ? on : 1 - on,
-        ease: 'hold',
-      })),
-    })
+  if (turn) {
+    for (let i = tracks.length - 1; i >= 0; i--)
+      if (tracks[i]!.target.startsWith('mira-face-')) tracks.splice(i, 1)
+    tracks.push(...turn.tracks)
+  } else {
+    for (const t of [...tracks])
+      if (t.target.startsWith('mira-face-'))
+        tracks.push({ ...t, id: 'turn-' + t.id, target: 'turn-' + t.target })
+    for (const target of ['turned', 'three-quarter']) {
+      const on = Number(target === 'turned')
+      tracks.push({
+        id: 'view-' + target,
+        target,
+        property: 'visible',
+        steps: 0,
+        keys: [0, 21, 102].map((frame, i) => ({
+          time: frame / plan.fps,
+          value: i === 1 ? on : 1 - on,
+          ease: 'hold',
+        })),
+      })
+    }
   }
   const base = parseProject({
     version: 1,

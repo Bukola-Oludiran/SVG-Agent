@@ -957,6 +957,7 @@ export function actor(who: 'mira' | 'sol') {
 // additional views in the spatial handoff.
 export {
   compile,
+  box,
   g,
   oval,
   join,

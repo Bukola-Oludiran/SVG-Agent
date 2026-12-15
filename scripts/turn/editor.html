@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-__HASH__'; media-src data:; base-uri 'none'; form-action 'none'">
+<title>Just a Box · Turn studio</title>
+<style>
+*{box-sizing:border-box}
+:root{--mint:#84ead1;--gold:#ffdc8a;--paper:#fff5e0;--line:#49425e;--mono:ui-monospace,Menlo,monospace}
+body{background:#141128;color:var(--paper);max-width:1480px;margin:0 auto;padding:26px 3%;font:15px/1.45 system-ui,sans-serif}
+header,.row,.controls,.section{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.section{justify-content:space-between}
+header{margin-bottom:20px}
+small,#time,.meta,output{font:600 12px/1.4 var(--mono);color:var(--mint)}
+small{letter-spacing:1.7px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(23px,3vw,33px);letter-spacing:-1px}
+h2{font-size:20px;letter-spacing:-.4px}
+button,select,input{font:inherit;color:inherit;border-radius:9px}
+button,input[type=number],select{padding:10px 13px;border:1px solid #615679;background:#302949;font-size:14px;font-weight:600}
+button{cursor:pointer}
+button:hover{border-color:var(--gold)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold)}
+button:disabled{opacity:.45;cursor:default}
+.primary{background:var(--mint);color:#14243a;border-color:var(--mint)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 308px;align-items:start;gap:20px}
+section,aside{min-width:0}
+.panel,aside{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#211d38}
+aside{padding:20px}
+#stage{overflow:hidden;aspect-ratio:16/9;background:#19162d}
+#stage svg{display:block;width:100%;height:100%}
+.controls{padding:14px}
+#seek{flex:1;min-width:50px;width:60px;accent-color:var(--mint);cursor:pointer}
+#time{min-width:47px}
+#play{min-width:69px}
+.meta{color:var(--gold)}
+#cue{padding:14px 18px;border-top:1px solid var(--line);min-height:53px}
+#jumps{margin:14px 0}
+label{display:block;color:#d9cee7;font-size:13px;margin:14px 0}
+select,input[type=number]{width:100%;margin-top:5px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pair label{margin:0 0 15px}
+#status{color:var(--mint);font-size:13px;min-height:40px;margin-top:14px}
+#live{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+#live div{display:flex;justify-content:space-between;gap:5px;padding:4px 0;font-size:13px}
+#apply{flex:1}
+#chart{display:block;width:100%;cursor:crosshair}
+footer{margin-top:18px;color:#c2b8d9;font-size:12px}
+@media(max-width:880px){main{grid-template-columns:1fr}body{padding:14px}aside{padding:16px}button{font-size:13px;padding:9px}#play{min-width:54px}.controls,.row{gap:6px}.controls{padding:10px}}
+</style></head><body>
+<header><div><small>ORBITAL POST &nbsp; / &nbsp; TURN STUDIO</small><h1>Just a Box</h1></div>
+<div class="row"><button id="save">Save turn</button><button id="film" class="primary">Save film</button></div></header>
+<main><section><div class="panel">
+<div id="stage"></div><div class="controls"><button class="primary" id="play">Play</button>
+<button id="prev" aria-label="Previous frame">‹</button><input type="range" id="seek" aria-label="Frame" value="0" min="0" step="1"><button id="next" aria-label="Next frame">›</button><span id="time"></span></div><div id="cue"></div></div>
+<div id="jumps" class="row"><button data-f="72">Step</button><button data-f="111">Turn</button><button data-f="122">Profile</button><button data-f="146">Handoff</button><button data-f="174">Reply</button></div>
+<div class="panel"><canvas id="chart" aria-label="Turn angles and layer changes"></canvas></div></section>
+<aside><div class="section"><h2>Direct the turn</h2><span class="meta">24 FPS</span></div>
+<label>Body part<select id="axis"></select></label><label>Keyframe<select id="key"></select></label>
+<div class="pair"><label>Frame<input id="frame" type="number" step="1" required></label><label>Yaw (°)<input id="yaw" type="number" step="any" required></label></div>
+<div class="row"><button id="apply" class="primary">Apply change</button><button id="reset">Reset</button></div>
+<p id="status" role="status"></p><div id="live"></div></aside></main>
+<footer>SVG-Agent · M50 &nbsp; / &nbsp; The diamond marks a keyframe. Each line shows the angle of one body part. Select a point on the chart to inspect that frame.</footer>
+<script type="application/json" id="data">__DATA__</script><script>__SCRIPT__</script></body></html>

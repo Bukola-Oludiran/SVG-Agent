@@ -9,7 +9,8 @@ The [Phase 4 roadmap](PHASE-4.md) covers both design research and tools that run
 | M48 · Dialogue | The [audition](DIALOGUE-AUDITIONS.md) ran Kokoro, Rhubarb and Qwen3-TTS. The [importer](../src/film/voice.ts) reads timings and recordings. The [example](../examples/dialogue/voices) stores the results so playback can run without the generators or recognizer. |
 | M49 · Full-body acting | The [body compiler](../src/characters/body.ts) uses SVG-Agent’s [two-bone solver](../src/motion/ik.ts). The checks below draw on the OpenToonz and Frite sources. Neither application runs inside the player. |
 | M49.1 · Perspective | The [calibration test](PROJECTION.md#optional-blender-reference) compared the SVG-Agent camera against Blender 3.4.1 for 360 projected points. The [stage](SPATIAL.md) solves the actual handoff and bakes editable SVG motion locally. Playback works without Blender. |
-| M50–M52 · Planned work | M50 extends turns and visibility. M51 targets expressive inbetweens. M52 plans optional Blender projection of 3D points to 2D targets. |
+| M50 · Turns and overlap | The [turn compiler](../src/characters/turn.ts) separates angle selection, exposure timing and layer order. The OpenToonz and Frite designs below inform these controls. Both remain design references. The [demo](TURNS.md) reuses the two local Kokoro recordings from M48. |
+| M51–M52 · Planned work | M51 targets expressive inbetweens. M52 plans optional Blender projection of 3D points to 2D targets. |
 
 ## Applying the references to a handoff
 

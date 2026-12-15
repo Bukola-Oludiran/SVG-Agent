@@ -25,7 +25,7 @@ const words = {
   long: "It's just a box. It definitely can't hear us.",
   reply: 'Then why are we whispering?',
 }
-function voice(dir: string, id: keyof typeof words) {
+export function voice(dir: string, id: keyof typeof words) {
   const source =
     'Kokoro v1.0 int8 · ' + (id === 'reply' ? 'am_puck 0.96' : 'af_heart 1.01')
   const t = importTake(

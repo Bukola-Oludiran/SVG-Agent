@@ -29,8 +29,11 @@ export function character(
   facing: 1 | -1,
   scale: number,
   drawHead: (ink: string) => string = (ink) => ink,
+  views: Partial<
+    Pick<ReturnType<typeof actor>, 'torso' | 'boot' | 'farBoot' | 'pelvis'>
+  > = {},
 ) {
-  const art = actor(id)
+  const art = { ...actor(id), ...views }
   const model: BodyRig['actors'][number] = {
     id,
     facing,

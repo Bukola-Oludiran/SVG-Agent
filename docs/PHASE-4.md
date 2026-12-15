@@ -10,7 +10,7 @@ In *Return Policy*, George carries a planet to the counter, sets it down and sta
 
 **The next test** is one uninterrupted shot. A courier turns toward a customer mid-sentence, stands, steps around a counter and passes over a parcel. The camera moves. The customer changes their mind. Can an artist revise that last reaction without rebuilding the exchange?
 
-M46 provides a model sheet for Mira, the courier. [M47](FACIAL-ACTING.md) adds facial controls. [M48](DIALOGUE.md) adds dialogue editing and an offline audition. [M49](FULL-BODY.md) adds full-body actions, measured contacts and a handoff editor. [M49.1](SPATIAL.md) adds perspective, depth-aware contact and inward grips. The [reference map](BODY-REFERENCES.md) identifies production tools and design sources. M50–M54 extend these tools. **M55 updates and verifies all four SVG-Agent skills before production starts on M56**, the original five-minute pilot. The remaining milestones describe planned work and acceptance tests.
+M46 provides a model sheet for Mira, the courier. [M47](FACIAL-ACTING.md) adds facial controls. [M48](DIALOGUE.md) adds dialogue editing and an offline audition. [M49](FULL-BODY.md) adds full-body actions, measured contacts and a handoff editor. [M49.1](SPATIAL.md) adds perspective, depth-aware contact and inward grips. [M50](TURNS.md) adds speaking turns, independent body timing and layer changes. The [reference map](BODY-REFERENCES.md) identifies production tools and design sources. M51–M54 extend these tools. **M55 updates and verifies all four SVG-Agent skills before production starts on M56**, the original five-minute pilot. The remaining milestones describe planned work and acceptance tests.
 
 ### Delivery order
 
@@ -80,7 +80,7 @@ Use one camera for the set, floor, bodies and parcel. Solve reaches in three dim
 
 ### M50 · Turns and changing visibility
 
-Plan head, shoulder, hip and foot turns separately. Select intermediate drawings when a contour changes. Control which surfaces cover others as a sleeve crosses the chest or a hand wraps around a parcel. Use OpenToonz and Frite as design references for joints and visibility.
+See [Just a Box](TURNS.md) for the speaking turn, editor and verification commands. The turn compiler selects artwork independently for each body part. It changes sleeve order as Mira turns, preserves the spatial grip and keeps speech on the same frame clock. The [reference map](BODY-REFERENCES.md) explains the design sources.
 
 **Acceptance test.** Turn through profile during a spoken word. Check the frames around each change of view for duplicate eyes, reversed costume details and broken grips. Play both directions. Listen for lost syllables.
 

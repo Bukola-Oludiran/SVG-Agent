@@ -16,6 +16,7 @@ export default defineConfig({
     'paint-order.spec.ts',
     'spatial.spec.ts',
     'spatial-editor.spec.ts',
+    'turn.spec.ts',
     'transitions.spec.ts',
     'storyboard.spec.ts',
   ],
