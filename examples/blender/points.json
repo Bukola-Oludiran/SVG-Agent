@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "start": 1,
+  "end": 72,
+  "points": [
+    {"id":"handle","object":"Mug","local":[-0.5625,0,0],"occluders":["Medallion"]},
+    {"id":"rim","object":"Mug","local":[0,0.320625,0]},
+    {"id":"sign","object":"Medallion","local":[0,0,0]},
+    {"id":"window","object":"Vista","local":[0,0,0]},
+    {"id":"lamp","object":"Pendant","local":[0,0,0]}
+  ]
+}

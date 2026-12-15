@@ -160,6 +160,9 @@ el('save').onclick = () => save('edit', current.edit)
 el('film').onclick = () =>
   save('film', { ...film, projects: { stage: current.project } })
 window.onresize = () => {
+  // Measure the rest drawing. Measuring a posed arm applies the pose twice.
+  left.restore()
+  right.restore()
   left.resize?.()
   right.resize?.()
   show(f)

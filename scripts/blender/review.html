@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-__HASH__'; media-src data:; base-uri 'none'; form-action 'none'">
+<title>First Light · Projection review</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#abf7d3;--gold:#ffc364;--ink:#12272b;--paper:#fff3d7;--line:#395257}
+body{margin:auto;background:#0e2024;color:var(--paper);font:15px/1.45 system-ui,sans-serif;max-width:1540px;padding:26px 3vw}
+header,nav,.row,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer{justify-content:space-between}
+header{margin-bottom:16px}
+code,output{font:600 13px ui-monospace,Menlo,monospace;letter-spacing:.035em;color:var(--mint)}
+h1{font-size:clamp(32px,3.3vw,56px);letter-spacing:-.055em;line-height:1;margin:6px 0}
+main{display:grid;grid-template-columns:minmax(0,1fr) 282px;gap:16px}
+section,aside{border:1px solid var(--line);border-radius:16px;background:var(--ink);overflow:hidden}
+#viewport{position:relative;overflow:hidden}
+#stage svg{display:block;width:100%;height:auto}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+aside{padding:20px}
+h2{font-size:20px;margin:0 0 15px}
+label{display:flex;align-items:center;gap:10px;cursor:pointer;margin:10px 0}
+input{accent-color:var(--gold);cursor:pointer;margin:0}
+input[type=checkbox]{width:17px;height:17px}
+dl{display:grid;grid-template-columns:1fr auto;gap:12px 4px;margin:20px 0;border-top:1px solid var(--line);padding-top:20px}
+dt{font-size:14px;color:#c2d7d5}dd{margin:0;text-align:right}
+p{font-size:14px;color:#bfcecb;margin:10px 0 0}
+button{cursor:pointer;background:#1f393e;border:1px solid var(--line);border-radius:8px;padding:9px 13px;color:var(--paper);font:600 14px system-ui}
+button:hover{border-color:var(--mint)}
+#play{background:var(--gold);color:var(--ink);width:82px}
+nav{padding:12px 16px}
+#seek{flex:1;min-width:60px}
+#time,#state{color:var(--gold)}
+#time{min-width:55px}
+#jumps{padding:2px 16px 14px}
+#jumps button{font-size:13px;border-radius:16px;padding:6px 11px}
+#state{margin-left:auto}
+footer{margin-top:18px;color:#a1bfbd;font-size:13px}
+@media(max-width:950px){main{grid-template-columns:1fr}aside{padding:14px}h2{font-size:17px}label{display:inline-flex;margin:0 12px 0 0}dl{gap:6px;margin:10px 0;padding-top:10px}}
+@media(max-width:600px){body{padding-top:15px}button{padding:7px 11px}nav{padding:10px}#seek{order:2;flex-basis:100%}#state{margin:0}#jumps{padding:4px 10px 10px;gap:6px}}
+</style></head><body>
+<header><div><code>SVG-AGENT &nbsp; / &nbsp; BLENDER</code><h1>First Light</h1></div>
+<div class="row"><button id="cache">Save projection</button><button id="save">Save project</button></div></header>
+<main><section>
+<div id="viewport"><div id="stage"></div><canvas id="overlay" width="1280" height="720"></canvas></div>
+<nav><button id="play">Play 1×</button><button id="prev" aria-label="Previous frame">‹</button><input aria-label="Frame" id="seek" type="range" min="0" max="71" value="0"><button id="next" aria-label="Next frame">›</button><output id="time"></output></nav>
+<div id="jumps" class="row"><button data-f="0">Start</button><button data-f="35">Lift</button><button data-f="51">Before</button><button data-f="54">Overlap</button><button data-f="57">After</button><output id="state"></output></div>
+</section>
+<aside><h2>Mug handle</h2>
+<label><input id="obstacle" type="checkbox" checked>Foreground sign</label>
+<label><input id="guide" type="checkbox">Show handle path</label>
+<dl><dt>Camera orbit</dt><dd><output id="yaw"></output></dd>
+<dt>Focal length</dt><dd><output id="lens"></output></dd>
+<dt>Handle depth</dt><dd><output id="depth"></output></dd>
+<dt>Wrist error</dt><dd><output id="error"></output></dd>
+<dt>Blender ray</dt><dd><output id="ray"></output></dd>
+<dt>SVG coverage</dt><dd><output id="paint"></output></dd></dl>
+<p>Toggle the sign at frame 54. The wrist stays on the handle while the sign covers it.</p>
+<p>The gold circle marks the projected handle. The mint cross marks the rendered wrist.</p>
+</aside></main>
+<footer><span>72 frames &nbsp; · &nbsp; 24 fps &nbsp; · &nbsp; 1280 × 720</span><span id="version"></span></footer>
+<script type="application/json" id="data">__DATA__</script><script>__SCRIPT__</script></body></html>

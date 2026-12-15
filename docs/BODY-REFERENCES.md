@@ -11,7 +11,7 @@ The [Phase 4 roadmap](PHASE-4.md) covers both design research and tools that run
 | M49.1 · Perspective | The [calibration test](PROJECTION.md#optional-blender-reference) compared the SVG-Agent camera against Blender 3.4.1 for 360 projected points. The [stage](SPATIAL.md) solves the actual handoff and bakes editable SVG motion locally. Playback works without Blender. |
 | M50 · Turns and overlap | The [turn compiler](../src/characters/turn.ts) separates angle selection, exposure timing and layer order. The OpenToonz and Frite designs below inform these controls. Both remain design references. The [demo](TURNS.md) reuses the two local Kokoro recordings from M48. |
 | M51 · Expressive inbetweens | The [acting compiler](../src/characters/expressive.ts) uses native pose intervals, drawing exposures and spatial constraints. The [catch](EXPRESSIVE.md) uses an original synthesized score. The pin and breakdown concepts below remain design references. |
-| M52 · Planned work | Optional Blender projection of 3D points to 2D targets. |
+| M52 · Blender integration | [First Light](BLENDER.md) uses Blender during authoring. The [exporter](../scripts/blender/export.py) uses evaluated object transforms, `world_to_camera_view` and mesh ray casts. The [saved projection](../examples/blender/cafe.json) supports offline playback and repeatable tests without Blender. |
 
 ## Applying the references to a handoff
 

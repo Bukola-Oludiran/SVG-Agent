@@ -10,7 +10,7 @@ In *Return Policy*, George carries a planet to the counter, sets it down and sta
 
 **The next test** is one uninterrupted shot. A courier turns toward a customer mid-sentence, stands, steps around a counter and passes over a parcel. The camera moves. The customer changes their mind. Can an artist revise that last reaction without rebuilding the exchange?
 
-M46 provides a model sheet for Mira, the courier. [M47](FACIAL-ACTING.md) adds facial controls. [M48](DIALOGUE.md) adds dialogue editing and an offline audition. [M49](FULL-BODY.md) adds full-body actions, measured contacts and a handoff editor. [M49.1](SPATIAL.md) adds perspective, depth-aware contact and inward grips. [M50](TURNS.md) adds speaking turns, independent body timing and layer changes. The [reference map](BODY-REFERENCES.md) identifies production tools and design sources. [M51](EXPRESSIVE.md) adds retiming, pose holds, motion smears and intermediate face drawings. M52–M54 extend these tools. **M55 updates and verifies all four SVG-Agent skills before production starts on M56**, the original five-minute pilot. The remaining milestones describe planned work and acceptance tests.
+M46 provides a model sheet for Mira, the courier. [M47](FACIAL-ACTING.md) adds facial controls. [M48](DIALOGUE.md) adds dialogue editing and an offline audition. [M49](FULL-BODY.md) adds full-body actions, measured contacts and a handoff editor. [M49.1](SPATIAL.md) adds perspective, depth-aware contact and inward grips. [M50](TURNS.md) adds speaking turns, independent body timing and layer changes. The [reference map](BODY-REFERENCES.md) identifies production tools and design sources. [M51](EXPRESSIVE.md) adds retiming, pose holds, motion smears and intermediate face drawings. [M52](BLENDER.md) adds an optional Blender point exporter and offline reach playback. M53 and M54 extend these tools. **M55 updates and verifies all four SVG-Agent skills before production starts on M56**, the original five-minute pilot. The remaining milestones describe planned work and acceptance tests.
 
 ### Delivery order
 
@@ -94,7 +94,7 @@ See [Night Shift](EXPRESSIVE.md) for the two takes and offline editor. Mark anti
 
 ### M52 · Optional Blender integration
 
-Use Blender to project named points on props and sets into the camera frame. Record lens, resolution, frame rate, units, camera transform and depth with the projection. Convert those points to SVG-Agent reach targets. Save the projected data so playback can run without Blender.
+See [First Light](BLENDER.md) for the Blender scene, projection format, saved café example and offline viewer. Export named points on props and sets together with lens settings, camera transforms, frame rate, units, resolution and optical depth. Bake a projected point into native reach keys. Check the rendered wrist and foreground coverage separately.
 
 **Acceptance test.** Repeat the 72-frame mug study with a 30-degree camera move. Compare the projected handle with the rendered wrist. Then place an obstacle between the hand and camera. Check the visible overlap separately from the coordinate error. Report invalid points and camera mismatches.
 
