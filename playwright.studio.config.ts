@@ -5,6 +5,7 @@ export default defineConfig({
   testMatch: [
     'motion-studio.spec.ts',
     'layers.spec.ts',
+    'exposures.spec.ts',
     'path-studio.spec.ts',
     'swim.spec.ts',
     'secondary.spec.ts',

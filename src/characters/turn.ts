@@ -225,22 +225,7 @@ export function bakeTurn(input: StudioProject, raw: unknown) {
       })
     }
   }
-  const generated = new Map<string, PropertyTrack>()
-  function emit(
-    target: string,
-    property: 'visible' | 'paintOrder',
-    frame: number,
-    value: number,
-  ) {
-    const id = 'turn:' + property + ':' + target
-    let t = generated.get(id)
-    if (!t) {
-      t = { id, target, property, steps: 0, keys: [] }
-      generated.set(id, t)
-    }
-    if (t.keys.at(-1)?.value !== value)
-      t.keys.push({ time: frame / plan.fps, value, ease: 'hold' })
-  }
+  const { generated, emit } = swapWriter('turn', plan.fps)
   const samples = Array.from({ length: plan.frames }, (_, f) => {
     const axes = plan.axes.map((a) => {
       const { angle, view } = turnAt(a, f)
@@ -291,4 +276,25 @@ export function bakeTurn(input: StudioProject, raw: unknown) {
     plan,
     report: { revision: fingerprint([base, plan]), switches, samples },
   }
+}
+
+// Exposure sheets and turns share the same stepped visibility channels.
+export function swapWriter(prefix: string, fps: number) {
+  const generated = new Map<string, PropertyTrack>()
+  function emit(
+    target: string,
+    property: 'visible' | 'paintOrder',
+    frame: number,
+    value: number,
+  ) {
+    const id = prefix + ':' + property + ':' + target
+    let t = generated.get(id)
+    if (!t) {
+      t = { id, target, property, steps: 0, keys: [] }
+      generated.set(id, t)
+    }
+    if (t.keys.at(-1)?.value !== value)
+      t.keys.push({ time: frame / fps, value, ease: 'hold' })
+  }
+  return { generated, emit }
 }

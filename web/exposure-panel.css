@@ -1,0 +1,283 @@
+* {
+  box-sizing: border-box;
+}
+dialog {
+  background: #101721;
+  color: #f1f4f5;
+  color-scheme: dark;
+  border: 1px solid #374459;
+  border-radius: 14px;
+  padding: 0;
+  width: min(1420px, 98vw);
+  max-width: 98vw;
+  max-height: 96dvh;
+  font:
+    14px/1.35 system-ui,
+    sans-serif;
+}
+dialog::backdrop {
+  background: #020713e6;
+}
+header,
+nav,
+label,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+header,
+nav {
+  flex-wrap: wrap;
+}
+header {
+  background: #1c2636;
+  padding: 13px 18px;
+  border-bottom: 1px solid #36455a;
+}
+strong {
+  font-size: 18px;
+  letter-spacing: -0.4px;
+}
+small {
+  color: #b2c3d6;
+  font-size: 12px;
+}
+span,
+#scrub,
+select,
+.row label,
+input[type='range'] {
+  min-width: 0;
+  flex: 1;
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 314px;
+}
+section {
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+  gap: 12px;
+}
+#exposure-stage {
+  display: grid;
+  place-items: center;
+  container-type: size;
+  position: relative;
+  background: #080d17;
+  overflow: hidden;
+  min-height: 320px;
+  flex: 1;
+  border-radius: 7px;
+}
+#exposure-stage > div {
+  position: absolute;
+  aspect-ratio: var(--ratio);
+  width: min(100cqw, calc(100cqh * var(--ratio)));
+  overflow: hidden;
+}
+#exposure-stage > div:not(#art) {
+  pointer-events: none;
+}
+aside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 9px;
+  padding: 14px;
+  background: #182335;
+  overflow: auto;
+  max-height: 62dvh;
+}
+h3 {
+  color: #c4d4ea;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  margin: 0;
+}
+label {
+  min-width: 0;
+  color: #c4d4ea;
+  font-size: 13px;
+  justify-content: space-between;
+}
+button,
+input,
+select {
+  font: inherit;
+  font-size: 13px;
+  color: #f1f5fa;
+  background: #243248;
+  border: 1px solid #42536a;
+  border-radius: 6px;
+  padding: 6px 10px;
+  accent-color: #75e0c2;
+}
+input[type='color'] {
+  width: 32px;
+  height: 27px;
+  padding: 1px;
+}
+input[type='number'] {
+  width: 60px;
+  padding: 6px;
+}
+input[type='range'] {
+  padding: 0;
+}
+button,
+select {
+  cursor: pointer;
+}
+#setup button {
+  margin-top: 4px;
+}
+#ids {
+  width: 62%;
+}
+.actions button {
+  padding: 6px 4px;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button:enabled:hover {
+  background: #364f69;
+}
+button.primary {
+  background: #70dec3;
+  color: #10212d;
+  border-color: #70dec3;
+  font-weight: 650;
+}
+button.primary:enabled:hover {
+  background: #a5f5de;
+}
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1.18fr;
+  gap: 6px;
+}
+#active,
+#note {
+  color: #81ebce;
+  overflow-wrap: anywhere;
+}
+#note:empty,
+#error:empty,
+[hidden] {
+  display: none !important;
+}
+#count {
+  font:
+    14px ui-monospace,
+    monospace;
+}
+article {
+  grid-column: 1/-1;
+  padding: 12px 16px 17px;
+  border-top: 1px solid #354254;
+}
+article > .row {
+  margin-bottom: 9px;
+  flex-wrap: wrap;
+}
+#timeline {
+  overflow: auto;
+  max-height: 27dvh;
+}
+#timeline > div {
+  display: grid;
+  grid-template-columns: 125px minmax(420px, 1fr);
+  gap: 7px;
+  margin: 3px 0;
+}
+#timeline button {
+  font:
+    12px ui-monospace,
+    monospace;
+  min-width: 0;
+  text-align: left;
+  overflow: hidden;
+  white-space: nowrap;
+}
+#timeline > div > div {
+  display: flex;
+  min-width: 0;
+  position: relative;
+}
+#timeline > div > div:after {
+  position: absolute;
+  content: '';
+  background: #ffd27a;
+  left: var(--cursor);
+  width: 2px;
+  inset-block: -1px;
+  pointer-events: none;
+}
+#timeline > div > div button {
+  border-radius: 3px;
+  padding: 0;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #101721;
+  text-align: center;
+}
+#timeline .selected > button {
+  background: #8fe3cd;
+  color: #0d2231;
+}
+#timeline .correction {
+  outline: 2px solid #ffcd70;
+  outline-offset: -2px;
+}
+#error {
+  color: #ffb193;
+  overflow-wrap: anywhere;
+  max-height: 100px;
+  overflow: auto;
+  padding: 12px;
+}
+form {
+  max-width: 540px;
+  padding: 32px;
+}
+form label {
+  margin-bottom: 12px;
+}
+@media (max-width: 820px) {
+  main {
+    display: flex;
+    flex-direction: column;
+  }
+  article {
+    order: 1;
+    min-width: 0;
+  }
+  aside {
+    order: 2;
+    max-height: none;
+  }
+  header,
+  section,
+  article {
+    padding: 9px;
+  }
+  #exposure-stage {
+    flex: none;
+    height: 49vw;
+    min-height: 0;
+  }
+  #timeline > div {
+    grid-template-columns: 82px minmax(230px, 1fr);
+  }
+  #scrub {
+    min-width: 72px;
+  }
+  button {
+    padding: 6px 8px;
+  }
+}

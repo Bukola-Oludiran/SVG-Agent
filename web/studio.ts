@@ -916,6 +916,11 @@ async function openFile(file: File) {
   let warnings: string[] = []
   if (file.name.endsWith('.json')) {
     const json: unknown = JSON.parse(text)
+    if ((json as {format?:string})?.format === 'svg-agent-exposures-v1') {
+      const { compileExposures } = await import('../src/characters/exposures')
+      await showExposures(compileExposures(json).book)
+      return
+    }
     if ((json as { asset?: unknown }).asset) next = parseProject(json)
     else if ((json as { paths?: unknown }).paths) {
       const pathRig = compilePathRig(json).rig
@@ -997,6 +1002,30 @@ const download = (name: string, value: unknown) => {
   a.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
+type ExposureBook = import('../src/characters/exposures').ExposureBook
+let exposureCache: { project: string; book: ExposureBook } | undefined
+let exposureEditor: ReturnType<typeof import('./exposure-panel').exposurePanel> | undefined
+async function showExposures(opened?: ExposureBook) {
+  stop()
+  const { exposurePanel } = await import('./exposure-panel')
+  exposureEditor ??= exposurePanel({
+    save: download,
+    apply: async (next, book, at) => {
+      if (project && (JSON.stringify(project) === JSON.stringify(book.base) ||
+        exposureCache?.project === JSON.stringify(project) && JSON.stringify(exposureCache.book.base) === JSON.stringify(book.base))) {
+        await edit(() => { project = next })
+      } else {
+        await openFile(new File([JSON.stringify(next)], 'exposure.project.json'))
+      }
+      input('rest-mode').checked = false
+      player?.seek(at)
+      exposureCache = { project: JSON.stringify(project), book }
+    },
+  })
+  const book = opened ?? (exposureCache && exposureCache.project === JSON.stringify(project) ? exposureCache.book : undefined)
+  exposureEditor(project, book, opened ? 0 : time)
+}
+listen('exposures-open', 'click', () => showExposures())
 let layerCache: { project: string; history: unknown } | undefined
 let openLayers: ReturnType<typeof import('./layer-panel').layerPanel> | undefined
 listen('layers-open', 'click', async () => {

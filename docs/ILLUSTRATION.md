@@ -597,3 +597,73 @@ Use a fresh directory. Each study writes its rest mesh, editable marks, bindings
 The runner checks 96 frames at 24 fps per study. It compares SVG hashes across forward, reverse and seeded random seeks. At each visible seam landmark it compares both the weight interpolation and the serialized outline vertex with an independent interpolation along the posed grid edge. Errors use 1920 × 1080 drawing coordinates. They measure geometry before raster antialiasing or video compression.
 
 The study adds an authored projected tuck to the M70 simulation. The wrist side covers the returning fold. This planar model needs a depth decision from the artist. It does not simulate cloth self-collision. The M72 comparison uses the same camera, fabric silhouette, illumination and sampled marks. Only the paint mapping changes.
+
+## M79 · Drawing exposures
+
+An exposure sheet selects one drawing or a blank for each layer on each frame. Use it for a blink, a turn, or a short accent. Draw the alternatives first. The compiler switches between them without blending their shapes.
+
+### Try Ember
+
+Run this command from the repository root with a new output directory.
+
+```sh
+node --import tsx scripts/exposure-trial.mts ember-trial
+```
+
+1. Open **Exposures** in Studio.
+2. Select **Open sheet** and load `ember-trial/ember.exposures.json`.
+3. Select the `near` layer and step through frames 11–19. The lids are half closed on 12–13 and 17–18. Both eyes are closed on 14–16. The open drawing returns on frame 19.
+4. Step through the turn from 24 to 32. The far eye goes blank at 30. Select `head` to inspect the five head drawings.
+5. Compare frames 34–37. The accent appears on 35 and 36 only. The corrected fringe remains visible on 37.
+6. Select **Save sheet** to keep the base project, drawing ranges and correction data.
+7. Select **Export project** to save a Studio project with stepped drawing swaps. **Use in Studio** loads this playback project onto the timeline. Keep the sheet for future edits.
+
+For comparison, enable the previous and next onion skins. Set their frame offsets, tints and opacities separately. At frame 27, try offsets 4 and 5. World registration shows the path of the movement. An anchor translates each overlay until the specified point lines up with the current pose. It preserves scale and rotation. Overlays stop at shot cuts. They stay out of the exported project.
+
+### Prepare the artwork
+
+Put each set of alternatives in an independent SVG group. Give each direct child drawing its own `<g id="…">`. Keep fixed art outside the layer. Set `opacity="0"` on all but the initial drawing. To start blank, set all alternatives to zero. Avoid separate visibility or opacity tracks on groups that the sheet controls.
+
+Open the SVG in Studio and enter the layer IDs, frame rate and frame count in **Exposures**. Select **Create sheet**. For a custom initial plan, pass a sheet to the CLI. This example uses the SVG group `eyes` and two child groups.
+
+```json
+{
+  "version": 1,
+  "fps": 24,
+  "frames": 48,
+  "anchors": [{ "id": "brow", "target": "eyes", "x": 100, "y": 80 }],
+  "layers": [{
+    "id": "eyes",
+    "drawings": ["open", "shut"],
+    "gap": { "fallback": "open" },
+    "ranges": [{ "start": 14, "end": 17, "drawing": "shut" }]
+  }]
+}
+```
+
+Frame numbers start at zero. A range includes its start and excludes its end. Order ranges by start. Overlaps fail validation. Use `"drawing": null` for an explicit blank. For gaps, choose `"hold"`, `"blank"` or a fallback drawing. A hold needs a preceding value in the same shot. The optional `cuts` array lists the first frame of each new shot in increasing order. Anchor coordinates are local to their SVG target.
+
+### Edit timing
+
+Select a cell or set **Start** and **End**. Use **Undo** and **Redo** to compare edits.
+
+- **Replace** assigns a drawing or blank to the range.
+- **Duplicate** copies the same number of frames from **Copy from**.
+- **Extend hold** repeats the frame before the range.
+- **Draw on twos** repeats the first drawing of each pair. Pairing restarts at each cut.
+- **Insert correction** replaces a single held drawing with an authored alternative. The sheet records the rest drawing ID, its hash, the start frame and a hash of the sampled pose. If the source drawing or pose changes, review and reapply the correction against the new base.
+
+### Compile without Studio
+
+Use a fresh directory for each output. Choose one of the two initialization methods. The last two commands use the files from the Ember trial.
+
+```sh
+node --import tsx cli.ts illustration exposures init artwork.svg --layers head,eyes,fringe --fps 24 --frames 96 --out fresh
+node --import tsx cli.ts illustration exposures init base.project.json --sheet plan.json --out planned
+node --import tsx cli.ts illustration exposures edit ember-trial/original.exposures.json --operation ember-trial/correction.json --out revised
+node --import tsx cli.ts illustration exposures compile revised/source.exposures.json --out compiled
+```
+
+Each command writes `source.exposures.json`, `playback.project.json` and `report.json`. The source wraps the base and sheet in `svg-agent-exposures-v1`. The report lists the resolved ranges and revision. Compare the revised and compiled playback files to verify a round trip.
+
+An operation file contains a single edit, for example `{"kind":"correct","layer":"fringe","start":35,"end":38,"drawing":"hair-flick"}`. Use `replace` with a drawing ID or null, `duplicate` with a source frame in `from`, or `extend` or `twos` with just the layer and bounds.
