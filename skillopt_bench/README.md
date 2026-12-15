@@ -1,5 +1,7 @@
 # SkillOpt × Bench composition
 
+For motion work, use the separate [M85.1 evaluator](../docs/M85-1-SKILLOPT.md). Run `python3 -m skillopt_bench.motion_smoke out/m851-controls` to test the renderer, visibility checks and rollback offline.
+
 Pinned upstream: Microsoft SkillOpt commit `61735e3922efc2b90c6d6cab561e62e98452ca90`
 (MIT), installed only in `.venv-skillopt`.
 

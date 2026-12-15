@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Motion studies • Blind review</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      padding: 26px 5vw 60px;
+      max-width: 1320px;
+      color: #172836;
+      background: #f7f5ee;
+      font: 16px/1.45 system-ui;
+    }
+    header,
+    nav,
+    .controls,
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    header {
+      border-bottom: 1px solid #b0b9b4;
+      padding-bottom: 20px;
+    }
+    h1 {
+      font: normal clamp(30px, 4vw, 58px)/1.1 Georgia;
+      margin: 10px 0 0;
+      letter-spacing: -0.04em;
+    }
+    small {
+      font: 600 12px monospace;
+      letter-spacing: 0.13em;
+      color: #386059;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 4vw;
+      margin: 32px 0;
+    }
+    img {
+      width: 100%;
+      display: block;
+      border-radius: 8px;
+    }
+    button,
+    select,
+    input,
+    textarea {
+      border: 1px solid #b5bfba;
+      background: white;
+      color: inherit;
+      font: inherit;
+      border-radius: 7px;
+      padding: 9px;
+    }
+    button {
+      cursor: pointer;
+      padding: 10px 16px;
+    }
+    button.primary,
+    button[aria-current='true'] {
+      color: white;
+      background: #18564d;
+      border-color: #18564d;
+    }
+    .controls {
+      margin: 14px 0;
+    }
+    input[type='range'] {
+      min-width: 80px;
+      flex: 1;
+      accent-color: #18564d;
+    }
+    textarea {
+      width: 100%;
+      resize: vertical;
+      margin-top: 10px;
+    }
+    fieldset {
+      padding: 0;
+      border: none;
+      margin: 0;
+    }
+    #scores label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid #d9dbd3;
+      padding: 6px 0;
+    }
+    select {
+      padding: 5px 16px;
+    }
+    footer {
+      border-top: 1px solid #b0b9b4;
+      padding: 22px 0;
+    }
+    p {
+      font-size: 14px;
+      color: #455b60;
+    }
+    #msg {
+      color: #8d2610;
+    }
+    @media (max-width: 850px) {
+      main {
+        display: block;
+      }
+      aside {
+        margin-top: 30px;
+      }
+    }
+  </style>
+  <header>
+    <div>
+      <small>SVG-AGENT　/　PERFORMANCE LAB</small>
+      <h1>Blind motion review</h1>
+    </div>
+    <nav></nav>
+  </header>
+  <main>
+    <section>
+      <img alt="Anonymous animated study" id="screen" />
+      <div class="controls">
+        <button class="primary" id="play">Play</button
+        ><input
+          aria-label="Frame"
+          type="range"
+          min="0"
+          max="31"
+          value="0"
+          id="scrub"
+        /><output id="f"></output>
+      </div>
+      <p>
+        Watch once at normal speed. Then step through the motion with the slider
+        or arrow keys.
+      </p>
+      <label
+        >What happened? Which detail gave it away?<textarea
+          rows="3"
+          id="reading"
+          placeholder="Describe your first impression."
+        ></textarea>
+      </label>
+      <label><input type="checkbox" id="unsure" /> I need more evidence</label>
+    </section>
+    <aside>
+      <small>INDEPENDENT RATING　/　0–5</small>
+      <p>
+        Use 0 for a failure, 3 for adequate work and 5 for excellent work. Mark
+        uncertainty if you cannot judge.
+      </p>
+      <fieldset id="scores"></fieldset>
+      <p id="work"></p>
+    </aside>
+  </main>
+  <footer>
+    <input aria-label="Reviewer" id="name" placeholder="Reviewer ID" /><label
+      ><input id="ind" type="checkbox" /> I did not author these takes or know
+      the variants.</label
+    ><button class="primary" id="save">Export ballot ↓</button>
+  </footer>
+  <div role="alert" id="msg"></div>
+  <script>
+    const pack = __PACK__,
+      $ = (s) => document.querySelector(s),
+      answers = {},
+      labels = [
+        'Acting and emotion',
+        'Timing and spacing',
+        'Drawing consistency',
+        'Physical credibility',
+        'Staging and continuity',
+        'Workflow efficiency',
+      ]
+    let selected, pictures, timer
+    const dims = [
+      'acting',
+      'timing',
+      'drawing',
+      'physics',
+      'staging',
+      'efficiency',
+    ]
+    function frame(n) {
+      $('#screen').src = pictures[n].src
+      $('#scrub').value = n
+      $('#f').textContent = 'F ' + String(n).padStart(2, '0') + ' / 31'
+    }
+    function stop() {
+      cancelAnimationFrame(timer)
+      timer = null
+      $('#play').textContent = 'Play'
+    }
+    function choose(i) {
+      stop()
+      const clip = pack.clips[i]
+      selected = answers[clip.code] ??= {
+        reading: '',
+        uncertain: false,
+        scores: {},
+      }
+      document
+        .querySelectorAll('nav button')
+        .forEach((b, j) => b.setAttribute('aria-current', i === j))
+      pictures = clip.frames.map((data) => {
+        let img = new Image()
+        img.src = 'data:image/png;base64,' + data
+        return img
+      })
+      frame(0)
+      $('#reading').value = selected.reading
+      $('#unsure').checked = selected.uncertain
+      $('#scores').replaceChildren()
+      dims.forEach((k, j) => {
+        const row = document.createElement('label'),
+          s = document.createElement('select')
+        row.textContent = labels[j] + ' · ' + pack.weights[k] + '%'
+        s.add(new Option('–', ''))
+        for (let n = 0; n <= 5; n++) s.add(new Option(n, n))
+        s.value = selected.scores[k] ?? ''
+        s.onchange = () => {
+          if (s.value === '') delete selected.scores[k]
+          else selected.scores[k] = +s.value
+        }
+        row.append(s)
+        $('#scores').append(row)
+      })
+      $('#work').textContent =
+        (clip.seconds === null ? 'Assisted study. Timing unavailable.' : 'Recorded turnaround ' + clip.seconds + ' s') +
+        '  ·  Reported corrections ' +
+        clip.fixes +
+        '. Turnaround includes any waiting time.'
+    }
+    pack.clips.forEach((c, i) => {
+      const b = document.createElement('button')
+      b.textContent = 'Take ' + (i + 1)
+      b.onclick = () => choose(i)
+      $('nav').append(b)
+    })
+    $('#scrub').oninput = (e) => {
+      stop()
+      frame(+e.target.value)
+    }
+    $('#reading').oninput = (e) => (selected.reading = e.target.value)
+    $('#unsure').onchange = (e) => (selected.uncertain = e.target.checked)
+    $('#play').onclick = () => {
+      if (timer) return stop()
+      let start = performance.now()
+      $('#play').textContent = 'Pause'
+      function tick() {
+        const n = Math.floor((performance.now() - start) * 0.024)
+        frame(Math.min(31, n))
+        if (n >= 32) stop()
+        else timer = requestAnimationFrame(tick)
+      }
+      tick()
+    }
+    $('#save').onclick = () => {
+      const reviewer = $('#name').value.trim(),
+        independent = $('#ind').checked
+      if (
+        !reviewer ||
+        pack.clips.some(
+          (c) =>
+            !answers[c.code]?.reading.trim() ||
+            Object.keys(answers[c.code].scores).length !== 6,
+        )
+      ) {
+        $('#msg').textContent =
+          'Enter your ID, a reading and all six ratings for each take.'
+        return
+      }
+      const a = document.createElement('a')
+      a.href = URL.createObjectURL(
+        new Blob(
+          [
+            JSON.stringify({
+              token: pack.token,
+              answers,
+              reviewer,
+              independent,
+            }),
+          ],
+          { type: 'application/json' },
+        ),
+      )
+      a.download = 'ballot.json'
+      a.click()
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000)
+    }
+    choose(0)
+  </script>
+</html>

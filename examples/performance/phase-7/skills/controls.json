@@ -1,0 +1,472 @@
+{
+  "draw": {
+    "edit": [
+      [
+        "plume",
+        "#17223c",
+        "M245 69Q212 41 151 54Q200 56 212 69Q167 56 133 77Q186 64 216 84Z"
+      ],
+      [
+        "leg",
+        "#f4a453",
+        "M217 154L225 158L225 194L244 198L248 201L214 201L207 199L220 195Z"
+      ],
+      [
+        "heel",
+        "#994644",
+        "M219 159L224 160L225 184L220 186Z"
+      ],
+      [
+        "tail",
+        "#111f38",
+        "M173 125Q145 149 129 182L175 164L153 187L215 164Z"
+      ],
+      [
+        "mantle",
+        "#121f38",
+        "M263 89Q260 102 279 126Q299 164 244 174C187 187 148 164 161 130Q170 108 211 99C198 37 281 41 288 82Z"
+      ],
+      [
+        "breast",
+        "#f7e0b0",
+        "M220 100Q225 110 217 126Q202 159 177 159C206 178 280 182 280 142Q277 123 256 97Z"
+      ],
+      [
+        "ruff",
+        "#fff1d3",
+        "M252 93Q257 111 273 133L259 124L267 147L241 129L245 144L218 116L227 90Z"
+      ],
+      [
+        "wing",
+        "#416383",
+        "M148 160C164 117 183 99 216 107C256 117 223 171 148 160Z"
+      ],
+      [
+        "wing-edge",
+        "#6b9aab",
+        "M155 149Q180 92 223 110Q187 108 155 149Z"
+      ],
+      [
+        "primaries",
+        "#203854",
+        "M152 158Q186 159 216 131Q206 148 186 154Q209 151 222 140Q202 166 152 158Z"
+      ],
+      [
+        "secondaries",
+        "#94c8ba",
+        "M179 139Q190 122 207 121Q189 129 179 139ZM198 136Q208 123 219 124Q208 128 198 136Z"
+      ],
+      [
+        "crest",
+        "#386082",
+        "M201 79Q229 33 275 64Q235 52 201 79Z"
+      ],
+      [
+        "mask",
+        "#fff2d6",
+        "M215 83C226 84 243 61 270 70Q279 73 283 83L263 99L231 101Q218 96 215 83Z"
+      ],
+      [
+        "eyelid",
+        "#0f1c32",
+        "M241 80Q256 89 268 77Q259 96 241 80Z"
+      ],
+      [
+        "cheek",
+        "#e18a59",
+        "M234 90Q240 86 248 91Q240 97 234 90Z"
+      ],
+      [
+        "bill-shadow",
+        "#85343e",
+        "M266 90L279 79L369 105L288 106Z"
+      ],
+      [
+        "bill",
+        "#ed8242",
+        "M267 88L280 79L368 104L284 102Z"
+      ],
+      [
+        "bill-ridge",
+        "#ffca61",
+        "M268 87L279 78L370 104L294 91Z"
+      ],
+      [
+        "tip",
+        "#192439",
+        "M345 97L370 104L346 104L357 103Z"
+      ]
+    ],
+    "decisions": [
+      "Use one dark silhouette against the moon. Set the closed eye in the lightest plane.",
+      "Keep the curled neck tucked in. Separate the folded wing from its shadow. Plant one amber leg on the pier through the camera move."
+    ],
+    "corrections": [
+      "Renamed bill-ridge after a collision with the hill layer."
+    ]
+  },
+  "rig": {
+    "edit": [
+      240,
+      135
+    ],
+    "decisions": [
+      "Pivot the complete fish on the dark center of the brass bolt. Preserve the axle under both rotation extremes."
+    ],
+    "corrections": []
+  },
+  "animate": {
+    "edit": {
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          9,
+          -9.0
+        ],
+        [
+          10,
+          10.167
+        ],
+        [
+          11,
+          29.333
+        ],
+        [
+          12,
+          48.5
+        ],
+        [
+          13,
+          67.667
+        ],
+        [
+          14,
+          86.833
+        ],
+        [
+          15,
+          106.0
+        ],
+        [
+          16,
+          125.167
+        ],
+        [
+          17,
+          144.333
+        ],
+        [
+          18,
+          163.5
+        ],
+        [
+          19,
+          182.667
+        ],
+        [
+          20,
+          201.833
+        ],
+        [
+          21,
+          221.0
+        ],
+        [
+          31,
+          221
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          9,
+          -2
+        ],
+        [
+          10,
+          26.889
+        ],
+        [
+          11,
+          48.889
+        ],
+        [
+          12,
+          66.0
+        ],
+        [
+          13,
+          78.222
+        ],
+        [
+          14,
+          85.556
+        ],
+        [
+          15,
+          88.0
+        ],
+        [
+          16,
+          85.556
+        ],
+        [
+          17,
+          78.222
+        ],
+        [
+          18,
+          66.0
+        ],
+        [
+          19,
+          48.889
+        ],
+        [
+          20,
+          26.889
+        ],
+        [
+          21,
+          0.0
+        ],
+        [
+          31,
+          0
+        ]
+      ],
+      "rotation": [
+        [
+          0,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          12,
+          -22
+        ],
+        [
+          16,
+          -7
+        ],
+        [
+          19,
+          15
+        ],
+        [
+          21,
+          6
+        ],
+        [
+          23,
+          -4
+        ],
+        [
+          26,
+          0
+        ],
+        [
+          31,
+          0
+        ]
+      ]
+    },
+    "decisions": [
+      "Wait for six frames. Draw back before launch and pitch forward on descent.",
+      "Lock the foot at the second pad from frame 21. Rock about the foot before holding from frame 26."
+    ],
+    "corrections": [
+      "Corrected the vertical axis and replaced eased midair stops with a sampled parabolic arc."
+    ]
+  },
+  "direct": {
+    "edit": [
+      [
+        0,
+        151,
+        111,
+        1.97
+      ],
+      [
+        10,
+        151,
+        111,
+        1.97
+      ],
+      [
+        24,
+        240,
+        135,
+        1.0
+      ],
+      [
+        31,
+        240,
+        135,
+        1.0
+      ]
+    ],
+    "decisions": [
+      "Isolate the bright lamp on the left third. Delay the pullback until the beam stops at frame 10.",
+      "Keep the tower in view. Hold the boat and its reflection for the last eight frames."
+    ],
+    "corrections": []
+  },
+  "bad-rig": {
+    "edit": [
+      207,
+      135
+    ],
+    "decisions": [
+      "Deliberate regression."
+    ],
+    "corrections": []
+  },
+  "bad-animate": {
+    "edit": {
+      "rotation": [
+        [
+          0,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          12,
+          -22
+        ],
+        [
+          16,
+          -7
+        ],
+        [
+          19,
+          15
+        ],
+        [
+          21,
+          6
+        ],
+        [
+          23,
+          -4
+        ],
+        [
+          26,
+          0
+        ],
+        [
+          31,
+          0
+        ]
+      ],
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          9,
+          -9
+        ],
+        [
+          12,
+          40
+        ],
+        [
+          15,
+          108
+        ],
+        [
+          18,
+          177
+        ],
+        [
+          21,
+          221
+        ],
+        [
+          31,
+          221
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          11,
+          -46
+        ],
+        [
+          13,
+          -82
+        ],
+        [
+          15,
+          -94
+        ],
+        [
+          17,
+          -84
+        ],
+        [
+          19,
+          -54
+        ],
+        [
+          21,
+          0
+        ],
+        [
+          31,
+          0
+        ]
+      ]
+    },
+    "decisions": [
+      "Deliberate regression."
+    ],
+    "corrections": []
+  }
+}

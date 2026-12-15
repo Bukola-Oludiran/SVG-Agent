@@ -1,5 +1,15 @@
-"""Quarantined SkillOpt adapter for Bench composition-author skills."""
+"""Quarantined SkillOpt adapters. Local capture does not require the trainer."""
 
-from .adapter import BenchCompositionReplayAdapter
+__all__ = ["BenchCompositionReplayAdapter", "MotionAdapter"]
 
-__all__ = ["BenchCompositionReplayAdapter"]
+
+def __getattr__(name):
+    if name == "BenchCompositionReplayAdapter":
+        from .adapter import BenchCompositionReplayAdapter
+
+        return BenchCompositionReplayAdapter
+    if name == "MotionAdapter":
+        from .motion_adapter import MotionAdapter
+
+        return MotionAdapter
+    raise AttributeError(name)
