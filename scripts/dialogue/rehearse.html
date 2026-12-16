@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>Waterfront Property · Dialogue rehearsal</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #111a20;
+      color: #fcf7e6;
+      font:
+        15px/1.45 system-ui,
+        sans-serif;
+      --gold: #ffcb4c;
+      --mint: #8be4cb;
+      --muted: #b0c1c6;
+    }
+    main {
+      max-width: 1460px;
+      padding: 24px 3.4vw;
+      margin: auto;
+    }
+    header,
+    .row,
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+    header,
+    nav {
+      justify-content: space-between;
+    }
+    h1 {
+      font-size: clamp(24px, 3vw, 40px);
+      letter-spacing: -0.045em;
+      margin: 1px 0 16px;
+    }
+    h2 {
+      font-size: 19px;
+      margin: 0 0 14px;
+    }
+    small,
+    summary {
+      letter-spacing: 0.13em;
+      color: var(--mint);
+      font-size: 12px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    section,
+    aside {
+      min-width: 0;
+    }
+    article {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(342px, 33%);
+      gap: 1.6rem;
+    }
+    aside,
+    details {
+      background: #1b2931;
+      padding: 20px;
+      border-radius: 14px;
+    }
+    label,
+    p,
+    td,
+    output {
+      color: var(--muted);
+    }
+    p {
+      margin: 9px 0;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+    }
+    button,
+    select,
+    .file,
+    textarea,
+    input[type='number'] {
+      padding: 9px 13px;
+      border: 1px solid #48595e;
+      color: inherit;
+      background: #22343d;
+      border-radius: 7px;
+      font: inherit;
+      max-width: 100%;
+    }
+    button,
+    .file,
+    summary,
+    select {
+      cursor: pointer;
+    }
+    button:hover,
+    .file:hover {
+      border-color: var(--mint);
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    .primary {
+      background: var(--gold);
+      color: #131d24;
+      border-color: transparent;
+      font-weight: 650;
+    }
+    #play {
+      min-width: 84px;
+    }
+    select {
+      width: 100%;
+      margin: 4px auto 10px;
+      color: white;
+    }
+    input {
+      accent-color: var(--gold);
+    }
+    input[type='range'] {
+      min-width: 60px;
+      flex: auto;
+    }
+    input[type='file'] {
+      max-width: 100%;
+    }
+    #stage {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: #0d151a;
+      overflow: hidden;
+      position: relative;
+      border-radius: 12px;
+    }
+    #caption {
+      min-height: 49px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      font-size: 17px;
+    }
+    #clock {
+      font: 14px monospace;
+      color: var(--mint);
+    }
+    #beat {
+      color: var(--gold);
+      min-height: 25px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+    td {
+      border-top: 1px solid #39474c;
+      padding: 5px 0;
+    }
+    td + td {
+      text-align: right;
+      color: white;
+    }
+    #result {
+      color: var(--mint);
+      overflow-wrap: anywhere;
+    }
+    #status {
+      font-size: 14px;
+      color: var(--gold);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      max-height: 150px;
+      overflow: auto;
+    }
+    details {
+      margin: 16px 0;
+    }
+    summary {
+      cursor: pointer;
+    }
+    textarea {
+      font: 13px/1.55 monospace;
+      width: 100%;
+      height: 280px;
+      color: #ffebba;
+    }
+    #meta {
+      height: 140px;
+    }
+    #lane,
+    #actor,
+    #shot {
+      width: auto;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid #3b4b51;
+      margin: 15px 0;
+    }
+    @media (max-width: 980px) {
+      article {
+        grid-template-columns: 100%;
+      }
+      aside,
+      details {
+        padding: 14px;
+      }
+      nav {
+        margin-bottom: 16px;
+      }
+      button,
+      .file {
+        padding: 8px;
+      }
+      main {
+        padding: 15px;
+      }
+      #caption {
+        font-size: 15px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <div>
+        <small>SVG-Agent &nbsp; / &nbsp; Dialogue rehearsal</small>
+        <h1>Waterfront Property</h1>
+      </div>
+      <nav>
+        <button id="undo">Undo</button><button id="reset">Restore</button
+        ><label class="file"
+          >Open cues<input hidden type="file" id="load" accept=".json" /></label
+        ><button id="save">Save cues</button>
+      </nav>
+    </header>
+    <article>
+      <section>
+        <div id="stage"></div>
+        <div id="caption"></div>
+        <div class="row">
+          <button class="primary" id="play">Play</button
+          ><button id="prev" aria-label="Previous frame">−1</button
+          ><button id="next" aria-label="Next frame">+1</button
+          ><input
+            id="seek"
+            aria-label="Frame"
+            type="range"
+            min="0"
+            value="0"
+          /><output id="clock"></output>
+        </div>
+        <nav>
+          <p id="beat"></p>
+          <label><input type="checkbox" id="silent" /> Silent blocking</label>
+        </nav>
+        <details>
+          <summary>Acting cues &amp; mouth corrections</summary>
+          <p>
+            Choose a track. Use local frames or {"end": 3} for three frames
+            after speech. Mouth holds use take frames, with the end excluded.
+          </p>
+          <div class="row">
+            <select aria-label="Shot" id="shot">
+              <option>question</option>
+              <option>response</option></select
+            ><select id="actor" aria-label="Actor">
+              <option>Hawker</option>
+              <option>Junior</option></select
+            ><select aria-label="Track" id="lane"></select>
+          </div>
+          <label id="hint" for="keys"></label
+          ><textarea spellcheck="false" id="keys"></textarea
+          ><button id="edit">Preview track</button>
+        </details>
+        <details>
+          <summary>Import a voice take</summary>
+          <p>
+            Choose a 48 kHz PCM16 WAV. Enter the transcript and source. Use a
+            new take ID. Remove cues for amplitude timing.
+          </p>
+          <input
+            id="wav"
+            type="file"
+            accept=".wav"
+            aria-label="Recording"
+          /><textarea id="meta" aria-label="Take metadata" spellcheck="false">
+{"id":"local","speaker":"Junior","words":"","language":"en","source":"","terms":"","cues":[{"frame":0,"shape":"rest"},{"frame":1,"shape":"open"}]}</textarea>
+          <button id="import">Preview recording</button>
+        </details>
+        <p id="notice"></p>
+      </section>
+      <aside>
+        <h2>Take &amp; reaction</h2>
+        <label>Junior · call<select id="call"></select></label>
+        <label>Hawker · answer<select id="reply"></select></label>
+        <label
+          ><input type="checkbox" id="lock" /> Protect the current cut</label
+        >
+        <hr />
+        <small>Hawker’s first look</small>
+        <p id="suggest"></p>
+        <div class="row">
+          <button data-at="19">19</button><button data-at="25">25</button
+          ><button data-at="31">31</button
+          ><button data-at="fixed">Fixed stare</button>
+        </div>
+        <p id="result"></p>
+        <table aria-label="Changes in film frames">
+          <tbody id="diff"></tbody>
+        </table>
+        <p role="status" id="status"></p>
+        <div class="row">
+          <button id="preview">Preview</button
+          ><button class="primary" id="apply" disabled>Apply</button
+          ><button id="cancel">Discard</button>
+        </div>
+      </aside>
+    </article>
+  </main>
+  <script type="application/json" id="data">
+    BOOT_JSON
+  </script>
+  <script>
+    PLAYER_JS
+  </script>
+</html>

@@ -1,0 +1,422 @@
+[
+  {
+    "start": 0.074125,
+    "end": 0.124125,
+    "text": "Hey!",
+    "phonemes": "h"
+  },
+  {
+    "start": 0.124125,
+    "end": 0.174125,
+    "text": "Hey!",
+    "phonemes": "ˈ"
+  },
+  {
+    "start": 0.174125,
+    "end": 0.274125,
+    "text": "Hey!",
+    "phonemes": "e"
+  },
+  {
+    "start": 0.274125,
+    "end": 0.324125,
+    "text": "Hey!",
+    "phonemes": "ɪ"
+  },
+  {
+    "start": 0.324125,
+    "end": 0.349125,
+    "text": "Hey!",
+    "phonemes": "!"
+  },
+  {
+    "start": 0.349125,
+    "end": 0.399125,
+    "text": "",
+    "phonemes": " "
+  },
+  {
+    "start": 0.399125,
+    "end": 0.424125,
+    "text": "We've",
+    "phonemes": "w"
+  },
+  {
+    "start": 0.424125,
+    "end": 0.449125,
+    "text": "We've",
+    "phonemes": "i"
+  },
+  {
+    "start": 0.449125,
+    "end": 0.474125,
+    "text": "We've",
+    "phonemes": "ː"
+  },
+  {
+    "start": 0.474125,
+    "end": 0.499125,
+    "text": "We've",
+    "phonemes": "v"
+  },
+  {
+    "start": 0.499125,
+    "end": 0.549125,
+    "text": "",
+    "phonemes": " "
+  },
+  {
+    "start": 0.549125,
+    "end": 0.574125,
+    "text": "been",
+    "phonemes": "b"
+  },
+  {
+    "start": 0.574125,
+    "end": 0.599125,
+    "text": "been",
+    "phonemes": "ˌ"
+  },
+  {
+    "start": 0.599125,
+    "end": 0.624125,
+    "text": "been",
+    "phonemes": "ɪ"
+  },
+  {
+    "start": 0.624125,
+    "end": 0.649125,
+    "text": "been",
+    "phonemes": "n"
+  },
+  {
+    "start": 0.649125,
+    "end": 0.674125,
+    "text": "",
+    "phonemes": " "
+  },
+  {
+    "start": 0.674125,
+    "end": 0.699125,
+    "text": "on",
+    "phonemes": "ˌ"
+  },
+  {
+    "start": 0.699125,
+    "end": 0.724125,
+    "text": "on",
+    "phonemes": "ɔ"
+  },
+  {
+    "start": 0.724125,
+    "end": 0.749125,
+    "text": "on",
+    "phonemes": "n"
+  },
+  {
+    "start": 0.749125,
+    "end": 0.774125,
+    "text": "",
+    "phonemes": " "
+  },
+  {
+    "start": 0.774125,
+    "end": 0.799125,
+    "text": "this",
+    "phonemes": "ð"
+  },
+  {
+    "start": 0.799125,
+    "end": 0.849125,
+    "text": "this",
+    "phonemes": "ɪ"
+  },
+  {
+    "start": 0.849125,
+    "end": 0.899125,
+    "text": "this",
+    "phonemes": "s"
+  },
+  {
+    "start": 0.899125,
+    "end": 0.949125,
+    "text": "",
+    "phonemes": " "
+  },
+  {
+    "start": 0.949125,
+    "end": 0.999125,
+    "text": "bridge",
+    "phonemes": "b"
+  },
+  {
+    "start": 0.999125,
+    "end": 1.024125,
+    "text": "bridge",
+    "phonemes": "ɹ"
+  },
+  {
+    "start": 1.024125,
+    "end": 1.074125,
+    "text": "bridge",
+    "phonemes": "ˈ"
+  },
+  {
+    "start": 1.074125,
+    "end": 1.124125,
+    "text": "bridge",
+    "phonemes": "ɪ"
+  },
+  {
+    "start": 1.124125,
+    "end": 1.174125,
+    "text": "bridge",
+    "phonemes": "d"
+  },
+  {
+    "start": 1.174125,
+    "end": 1.224125,
+    "text": "bridge",
+    "phonemes": "ʒ"
+  },
+  {
+    "start": 1.224125,
+    "end": 1.274125,
+    "text": "",
+    "phonemes": " "
+  },
+  {
+    "start": 1.274125,
+    "end": 1.299125,
+    "text": "for",
+    "phonemes": "f"
+  },
+  {
+    "start": 1.299125,
+    "end": 1.324125,
+    "text": "for",
+    "phonemes": "ɔ"
+  },
+  {
+    "start": 1.324125,
+    "end": 1.349125,
+    "text": "for",
+    "phonemes": "ː"
+  },
+  {
+    "start": 1.349125,
+    "end": 1.374125,
+    "text": "for",
+    "phonemes": "ɹ"
+  },
+  {
+    "start": 1.374125,
+    "end": 1.449125,
+    "text": "",
+    "phonemes": " "
+  },
+  {
+    "start": 1.449125,
+    "end": 1.499125,
+    "text": "three",
+    "phonemes": "θ"
+  },
+  {
+    "start": 1.499125,
+    "end": 1.524125,
+    "text": "three",
+    "phonemes": "ɹ"
+  },
+  {
+    "start": 1.524125,
+    "end": 1.574125,
+    "text": "three",
+    "phonemes": "ˈ"
+  },
+  {
+    "start": 1.574125,
+    "end": 1.599125,
+    "text": "three",
+    "phonemes": "i"
+  },
+  {
+    "start": 1.599125,
+    "end": 1.624125,
+    "text": "three",
+    "phonemes": "ː"
+  },
+  {
+    "start": 1.624125,
+    "end": 1.674125,
+    "text": "",
+    "phonemes": " "
+  },
+  {
+    "start": 1.674125,
+    "end": 1.749125,
+    "text": "hours.",
+    "phonemes": "ˈ"
+  },
+  {
+    "start": 1.749125,
+    "end": 1.799125,
+    "text": "hours.",
+    "phonemes": "a"
+  },
+  {
+    "start": 1.799125,
+    "end": 1.899125,
+    "text": "hours.",
+    "phonemes": "ʊ"
+  },
+  {
+    "start": 1.899125,
+    "end": 1.999125,
+    "text": "hours.",
+    "phonemes": "ɚ"
+  },
+  {
+    "start": 1.999125,
+    "end": 2.149125,
+    "text": "hours.",
+    "phonemes": "z"
+  },
+  {
+    "start": 2.149125,
+    "end": 2.199125,
+    "text": "hours.",
+    "phonemes": "."
+  },
+  {
+    "start": 2.199125,
+    "end": 2.224125,
+    "text": "",
+    "phonemes": " "
+  },
+  {
+    "start": 2.224125,
+    "end": 2.249125,
+    "text": "Do",
+    "phonemes": "d"
+  },
+  {
+    "start": 2.249125,
+    "end": 2.274125,
+    "text": "Do",
+    "phonemes": "ˈ"
+  },
+  {
+    "start": 2.274125,
+    "end": 2.299125,
+    "text": "Do",
+    "phonemes": "u"
+  },
+  {
+    "start": 2.299125,
+    "end": 2.324125,
+    "text": "Do",
+    "phonemes": "ː"
+  },
+  {
+    "start": 2.324125,
+    "end": 2.349125,
+    "text": "",
+    "phonemes": " "
+  },
+  {
+    "start": 2.349125,
+    "end": 2.374125,
+    "text": "you",
+    "phonemes": "j"
+  },
+  {
+    "start": 2.374125,
+    "end": 2.399125,
+    "text": "you",
+    "phonemes": "u"
+  },
+  {
+    "start": 2.399125,
+    "end": 2.424125,
+    "text": "you",
+    "phonemes": "ː"
+  },
+  {
+    "start": 2.424125,
+    "end": 2.499125,
+    "text": "",
+    "phonemes": " "
+  },
+  {
+    "start": 2.499125,
+    "end": 2.549125,
+    "text": "sell",
+    "phonemes": "s"
+  },
+  {
+    "start": 2.549125,
+    "end": 2.599125,
+    "text": "sell",
+    "phonemes": "ˈ"
+  },
+  {
+    "start": 2.599125,
+    "end": 2.649125,
+    "text": "sell",
+    "phonemes": "ɛ"
+  },
+  {
+    "start": 2.649125,
+    "end": 2.699125,
+    "text": "sell",
+    "phonemes": "l"
+  },
+  {
+    "start": 2.699125,
+    "end": 2.749125,
+    "text": "",
+    "phonemes": " "
+  },
+  {
+    "start": 2.749125,
+    "end": 2.774125,
+    "text": "houses?",
+    "phonemes": "h"
+  },
+  {
+    "start": 2.774125,
+    "end": 2.849125,
+    "text": "houses?",
+    "phonemes": "ˈ"
+  },
+  {
+    "start": 2.849125,
+    "end": 2.924125,
+    "text": "houses?",
+    "phonemes": "a"
+  },
+  {
+    "start": 2.924125,
+    "end": 2.999125,
+    "text": "houses?",
+    "phonemes": "ʊ"
+  },
+  {
+    "start": 2.999125,
+    "end": 3.099125,
+    "text": "houses?",
+    "phonemes": "z"
+  },
+  {
+    "start": 3.099125,
+    "end": 3.249125,
+    "text": "houses?",
+    "phonemes": "ᵻ"
+  },
+  {
+    "start": 3.249125,
+    "end": 3.411791666666667,
+    "text": "houses?",
+    "phonemes": "z"
+  }
+]

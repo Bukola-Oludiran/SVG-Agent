@@ -7,6 +7,7 @@ const metadata = z
   .object({
     id: voiceId,
     speaker: voiceId,
+    language: z.string().trim().min(1).max(80).optional(),
     words: detail.regex(/^[^\r\n]+$/),
     source: detail,
     gain: z.number().finite().min(0).max(4).optional(),

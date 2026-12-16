@@ -1,0 +1,278 @@
+{
+  "version": 1,
+  "call": "short",
+  "reply": "answer",
+  "protectCut": false,
+  "rigs": {
+    "Junior": {
+      "prefix": "j",
+      "pivot": [911, 607],
+      "preferred": { "pose": "Lean forward, then lift chin", "look": [4, 10] },
+      "bounds": {
+        "front": [
+          [35, 29],
+          [35, 29]
+        ],
+        "turned": [
+          [35, 28],
+          [30, 27]
+        ]
+      }
+    },
+    "Hawker": {
+      "prefix": "agent",
+      "pivot": [1500, 484],
+      "preferred": {
+        "pose": "Watch the road, then look down at Junior",
+        "look": [19, 31]
+      },
+      "bounds": {
+        "front": [
+          [34, 29],
+          [34, 29]
+        ],
+        "turned": [
+          [29, 27],
+          [34, 30]
+        ]
+      }
+    }
+  },
+  "question": {
+    "Hawker": {
+      "thought": [
+        [0, "Watch the traffic"],
+        [18, "Someone called"],
+        [{ "end": 2 }, "A customer!"]
+      ],
+      "look": [
+        [0, [28, -8]],
+        [25, [-31, 17]]
+      ],
+      "blinks": [[22, 3]],
+      "brow": [
+        [0, 0],
+        [22, 0],
+        [28, 10],
+        [35, 4],
+        [{ "end": 1 }, 4],
+        [{ "end": 6 }, 17]
+      ],
+      "head": [
+        [0, -2],
+        [27, -2],
+        [34, 9],
+        [38, 6],
+        [{ "end": 3 }, 6],
+        [{ "end": 10 }, -3]
+      ],
+      "turn": [
+        [0, 9],
+        [27, 9],
+        [35, -13]
+      ],
+      "posture": [
+        [0, 0],
+        [29, 0],
+        [37, -6],
+        [{ "end": 2 }, -6],
+        [{ "end": 7 }, 7],
+        [{ "end": 12 }, 1]
+      ],
+      "jaw": [[0, 0]]
+    },
+    "Junior": {
+      "thought": [
+        [0, "Think it over"],
+        [6, "Ask him"]
+      ],
+      "look": [
+        [0, [-23, 14]],
+        [6, [34, -16]]
+      ],
+      "blinks": [[3, 1]],
+      "brow": [
+        [0, -2],
+        [8, -2],
+        [14, 12],
+        [22, 4],
+        [{ "end": -12 }, 4],
+        [{ "end": -6 }, 14],
+        [{ "end": 4 }, 8]
+      ],
+      "head": [
+        [0, 2],
+        [8, 2],
+        [16, -10],
+        [22, -6],
+        [{ "end": -11 }, -6],
+        [{ "end": -5 }, -12],
+        [{ "end": 3 }, -8]
+      ],
+      "turn": [
+        [0, -6],
+        [8, -6],
+        [15, 12]
+      ],
+      "posture": [
+        [0, -2],
+        [10, -2],
+        [15, 9],
+        [21, -1],
+        [{ "end": -12 }, -1],
+        [{ "end": -7 }, 8],
+        [{ "end": 1 }, 1]
+      ],
+      "jaw": [
+        [0, 0],
+        [16, 0],
+        [19, 2],
+        [22, 0],
+        [{ "end": -10 }, 0],
+        [{ "end": -7 }, 3],
+        [{ "end": -3 }, 0]
+      ]
+    }
+  },
+  "response": {
+    "Hawker": {
+      "thought": [[0, "Close the deal"]],
+      "look": [
+        [0, [-31, 17]],
+        [{ "end": -10 }, [-28, 12]]
+      ],
+      "blinks": [[17, 1]],
+      "brow": [
+        [0, 11],
+        [12, 5],
+        [20, 0],
+        [{ "end": -12 }, 0],
+        [{ "end": -4 }, 13],
+        [{ "end": 5 }, 8]
+      ],
+      "head": [
+        [0, -3],
+        [7, 5],
+        [14, 1],
+        [21, 2],
+        [{ "end": -12 }, 2],
+        [{ "end": -6 }, 10],
+        [{ "end": 4 }, 6]
+      ],
+      "turn": [
+        [0, -13],
+        [13, -5],
+        [22, -5],
+        [{ "end": -7 }, -13]
+      ],
+      "posture": [
+        [0, 1],
+        [9, -8],
+        [15, 1],
+        [{ "end": -13 }, 1],
+        [{ "end": -7 }, -11],
+        [{ "end": 1 }, -4]
+      ],
+      "jaw": [
+        [0, 0],
+        [6, 0],
+        [9, 3],
+        [13, 0],
+        [{ "end": -11 }, 0],
+        [{ "end": -8 }, 2],
+        [{ "end": -4 }, 0]
+      ]
+    },
+    "Junior": {
+      "thought": [
+        [0, "Wait for the price"],
+        [{ "end": 3 }, "Check with Mum"]
+      ],
+      "look": [
+        [0, [34, -16]],
+        [{ "end": 4 }, [-34, -8]]
+      ],
+      "blinks": [[10, 2]],
+      "brow": [
+        [0, 8],
+        [8, 14],
+        [20, 6],
+        [{ "end": 3 }, 6],
+        [{ "end": 11 }, -3]
+      ],
+      "head": [
+        [0, -8],
+        [9, -11],
+        [17, -7],
+        [{ "end": 9 }, -7],
+        [{ "end": 15 }, 4]
+      ],
+      "turn": [
+        [0, 12],
+        [{ "end": 8 }, 12],
+        [{ "end": 15 }, -9]
+      ],
+      "posture": [
+        [0, 1],
+        [9, 8],
+        [16, 3],
+        [{ "end": 9 }, 3],
+        [{ "end": 16 }, -5]
+      ],
+      "jaw": [[0, 0]]
+    }
+  },
+  "corrections": {
+    "short": [
+      [1, 4, "open", "Hold Hey"],
+      [6, 10, "round", "Join do you"],
+      [16, 21, "open", "Open houses"],
+      [21, 23, "round", "Finish the diphthong"],
+      [25, 28, "open", "Separate the two s sounds"],
+      [31, 33, "rest", "Release"]
+    ],
+    "long": [
+      [2, 8, "open", "Hold Hey"],
+      [12, 14, "seal", "Close before been"],
+      [22, 24, "seal", "Close before bridge"],
+      [40, 43, "open", "Stress hours"],
+      [54, 59, "round", "Join do you"],
+      [66, 70, "open", "Open houses"],
+      [74, 78, "open", "Separate the two s sounds"],
+      [81, 82, "rest", "Release"]
+    ],
+    "answer": [
+      [1, 4, "open", "Start of course"],
+      [6, 12, "round", "Hold course"],
+      [14, 16, "rest", "Pause"],
+      [22, 25, "seal", "Close before budget"],
+      [25, 27, "open", "Release b"],
+      [35, 36, "rest", "Release"]
+    ]
+  },
+  "accents": {
+    "long": [
+      [8, 0],
+      [16, 6],
+      [21, 2],
+      [26, 9],
+      [32, 2],
+      [40, -5],
+      [44, 11],
+      [50, 3],
+      [58, 0]
+    ],
+    "short": [
+      [9, 0],
+      [18, 6],
+      [26, 0]
+    ],
+    "answer": [
+      [7, -7],
+      [15, 0],
+      [24, -8],
+      [31, -2]
+    ]
+  },
+  "extra": []
+}

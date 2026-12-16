@@ -35,6 +35,10 @@ async function deliver(dir: string, r: DialogueResult, editor = true) {
 export async function command(args: string[]) {
   const [op, ...values] = args
   const [input, a, b, c, d] = values
+  if (op === 'rehearse') {
+    const { rehearsalCommand } = await import('./rehearse.mts')
+    return rehearsalCommand(values)
+  }
   let result: DialogueResult
   if (op === 'demo' && values.length === 1) {
     result = bakeDialogue(demo())
@@ -93,7 +97,7 @@ export async function command(args: string[]) {
     await deliver(c!, result)
   } else
     throw Error(
-      'Use dialogue demo OUT | bake SESSION OUT | replace SESSION LINE TAKE OUT [PAUSE] | undo SESSION UNDO OUT | import SESSION METADATA WAV OUT [TIMING]',
+      'Use dialogue rehearse OUT [PLAN [METADATA WAV]] | demo OUT | bake SESSION OUT | replace SESSION LINE TAKE OUT [PAUSE] | undo SESSION UNDO OUT | import SESSION METADATA WAV OUT [TIMING]',
     )
   const { revision, frames, fps, mix } = result.report
   console.log(
