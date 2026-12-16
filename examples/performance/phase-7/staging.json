@@ -1,0 +1,682 @@
+{
+  "version": 1,
+  "film": "film",
+  "question": "When did you first understand what was being offered?",
+  "beats": [
+    {
+      "shot": "Oga",
+      "title": "The wave",
+      "primary": "Junior",
+      "range": [237, 294],
+      "marks": [
+        {
+          "id": "Junior",
+          "target": "jlooks",
+          "range": [237, 294],
+          "overlap": 0.26,
+          "rect": [33, 0, 24, 24],
+          "exceptions": [
+            {
+              "range": [237, 239],
+              "kind": "blink",
+              "witness": "jshut",
+              "reason": "Closed eyelid replaces the pupils"
+            }
+          ]
+        },
+        {
+          "id": "Hand",
+          "target": "hail",
+          "range": [262, 294],
+          "overlap": 0.26,
+          "rect": [1030, 460, 160, 170]
+        },
+        {
+          "id": "EyeEdge",
+          "target": "jopenEyes",
+          "range": [262, 294],
+          "rect": [73, 5, 39, 57],
+          "overlap": 0.18
+        }
+      ],
+      "secondary": "Hand"
+    },
+    {
+      "shot": "CareerChange",
+      "title": "The return",
+      "primary": "Suit",
+      "range": [359, 431],
+      "marks": [
+        {
+          "id": "Suit",
+          "target": "realtor",
+          "range": [359, 431],
+          "overlap": 0.26,
+          "reveal": 380
+        },
+        {
+          "id": "Glasses",
+          "target": "agentlooks",
+          "range": [380, 431],
+          "overlap": 0.26,
+          "rect": [36, 0, 24, 24],
+          "exceptions": [
+            {
+              "range": [411, 414],
+              "kind": "blink",
+              "witness": "agentshut",
+              "reason": "Closed eyelid replaces the pupils"
+            }
+          ]
+        }
+      ],
+      "secondary": "Glasses"
+    },
+    {
+      "shot": "Waterfront",
+      "title": "The sign",
+      "primary": "Listing",
+      "range": [668, 751],
+      "marks": [
+        {
+          "id": "Listing",
+          "target": "listing",
+          "range": [668, 751],
+          "overlap": 0.26,
+          "rect": [936, 576, 430, 297],
+          "reveal": 672,
+          "textHeight": 24
+        }
+      ]
+    },
+    {
+      "shot": "Silence",
+      "title": "The stare",
+      "primary": "JuniorHold",
+      "range": [947, 974],
+      "marks": [
+        {
+          "id": "JuniorHold",
+          "target": "jlooks",
+          "range": [947, 974],
+          "overlap": 0.26,
+          "rect": [-57, 0, 24, 24],
+          "exceptions": [
+            {
+              "range": [955, 958],
+              "kind": "blink",
+              "witness": "jshut",
+              "reason": "Closed eyelid replaces the pupils"
+            }
+          ]
+        },
+        {
+          "id": "Mum",
+          "target": "mlooks",
+          "range": [947, 974],
+          "overlap": 0.26,
+          "rect": [33, 0, 24, 24],
+          "exceptions": [
+            {
+              "range": [957, 960],
+              "kind": "blink",
+              "witness": "mshut",
+              "reason": "Closed eyelid replaces the pupils"
+            }
+          ]
+        },
+        {
+          "id": "Agent",
+          "target": "agentlooks",
+          "range": [947, 974],
+          "overlap": 0.26,
+          "rect": [36, 0, 24, 24],
+          "exceptions": []
+        }
+      ],
+      "secondary": "Mum"
+    }
+  ],
+  "cuts": [
+    {
+      "frame": 29,
+      "scene": "Bridge",
+      "outgoing": "HoldUp",
+      "incoming": "ColdWater",
+      "before": {
+        "gaze": "hawker",
+        "owner": "hawker",
+        "direction": "right",
+        "costume": "street",
+        "light": "day",
+        "wind": "left",
+        "weather": "bridge-day",
+        "phase": 28,
+        "layer": "lagoon/tradeWind"
+      },
+      "after": {
+        "gaze": "hawker",
+        "owner": "hawker",
+        "direction": "right",
+        "costume": "street",
+        "light": "day",
+        "wind": "left",
+        "weather": "bridge-day",
+        "phase": 29,
+        "layer": "bus/tradeWind"
+      },
+      "changes": []
+    },
+    {
+      "frame": 87,
+      "scene": "Bridge",
+      "outgoing": "ColdWater",
+      "incoming": "ThreeHours",
+      "before": {
+        "gaze": "hawker",
+        "owner": "hawker",
+        "direction": "right",
+        "costume": "street",
+        "light": "day",
+        "wind": "left",
+        "weather": "bridge-day",
+        "phase": 86,
+        "layer": "bus/tradeWind"
+      },
+      "after": {
+        "gaze": "hawker",
+        "owner": "hawker",
+        "direction": "right",
+        "costume": "street",
+        "light": "day",
+        "wind": "left",
+        "weather": "bridge-day",
+        "phase": 87,
+        "layer": "bus/tradeWind"
+      },
+      "changes": []
+    },
+    {
+      "frame": 141,
+      "scene": "Bridge",
+      "outgoing": "ThreeHours",
+      "incoming": "Mum",
+      "before": {
+        "gaze": "hawker",
+        "owner": "hawker",
+        "direction": "right",
+        "costume": "street",
+        "light": "day",
+        "wind": "left",
+        "weather": "bridge-day",
+        "phase": 140,
+        "layer": "bus/tradeWind"
+      },
+      "after": {
+        "gaze": "hawker",
+        "owner": "hawker",
+        "direction": "right",
+        "costume": "street",
+        "light": "day",
+        "wind": "left",
+        "weather": "bridge-day",
+        "phase": 141,
+        "layer": "bus/tradeWind"
+      },
+      "changes": []
+    },
+    {
+      "frame": 237,
+      "scene": "Bridge",
+      "outgoing": "Mum",
+      "incoming": "Oga",
+      "before": {
+        "gaze": "hawker",
+        "owner": "hawker",
+        "direction": "right",
+        "costume": "street",
+        "light": "day",
+        "wind": "left",
+        "weather": "bridge-day",
+        "phase": 236,
+        "layer": "bus/tradeWind"
+      },
+      "after": {
+        "gaze": "hawker",
+        "owner": "hawker",
+        "direction": "right",
+        "costume": "street",
+        "light": "day",
+        "wind": "left",
+        "weather": "bridge-day",
+        "phase": 237,
+        "layer": "bus/tradeWind"
+      },
+      "changes": []
+    },
+    {
+      "frame": 294,
+      "scene": "Bridge",
+      "outgoing": "Oga",
+      "incoming": "Why",
+      "before": {
+        "gaze": "hawker",
+        "owner": "hawker",
+        "direction": "right",
+        "costume": "street",
+        "light": "day",
+        "wind": "left",
+        "weather": "bridge-day",
+        "phase": 293,
+        "layer": "bus/tradeWind"
+      },
+      "after": {
+        "gaze": "Mum",
+        "owner": "hawker",
+        "direction": "right",
+        "costume": "street",
+        "light": "day",
+        "wind": "left",
+        "weather": "bridge-day",
+        "phase": 294,
+        "layer": "bus/tradeWind"
+      },
+      "changes": [
+        {
+          "field": "gaze",
+          "kind": "change",
+          "reason": "Scripted change of attention"
+        }
+      ]
+    },
+    {
+      "frame": 335,
+      "scene": "Bridge",
+      "outgoing": "Why",
+      "incoming": "LiveHere",
+      "before": {
+        "gaze": "Mum",
+        "owner": "hawker",
+        "direction": "right",
+        "costume": "street",
+        "light": "day",
+        "wind": "left",
+        "weather": "bridge-day",
+        "phase": 334,
+        "layer": "bus/tradeWind"
+      },
+      "after": {
+        "gaze": "Mum",
+        "owner": "hawker",
+        "direction": "right",
+        "costume": "street",
+        "light": "day",
+        "wind": "left",
+        "weather": "bridge-day",
+        "phase": 335,
+        "layer": "bus/tradeWind"
+      },
+      "changes": []
+    },
+    {
+      "frame": 359,
+      "scene": "Bridge",
+      "outgoing": "LiveHere",
+      "incoming": "CareerChange",
+      "before": {
+        "gaze": "Mum",
+        "owner": "hawker",
+        "direction": "right",
+        "costume": "street",
+        "light": "day",
+        "wind": "left",
+        "weather": "bridge-day",
+        "phase": 358,
+        "layer": "bus/tradeWind"
+      },
+      "after": {
+        "gaze": "agent",
+        "owner": "hawker",
+        "direction": "right",
+        "costume": "street",
+        "light": "day",
+        "wind": "left",
+        "weather": "bridge-day",
+        "phase": 359,
+        "layer": "bus/tradeWind"
+      },
+      "changes": [
+        {
+          "field": "gaze",
+          "kind": "change",
+          "reason": "Scripted change of attention"
+        }
+      ]
+    },
+    {
+      "frame": 431,
+      "scene": "Bridge",
+      "outgoing": "CareerChange",
+      "incoming": "Budget",
+      "before": {
+        "gaze": "agent",
+        "owner": "agent",
+        "direction": "right",
+        "costume": "suit",
+        "light": "day",
+        "wind": "left",
+        "weather": "bridge-day",
+        "phase": 430,
+        "layer": "bus/tradeWind"
+      },
+      "after": {
+        "gaze": "agent",
+        "owner": "agent",
+        "direction": "right",
+        "costume": "suit",
+        "light": "day",
+        "wind": "left",
+        "weather": "bridge-day",
+        "phase": 431,
+        "layer": "bus/tradeWind"
+      },
+      "changes": []
+    },
+    {
+      "frame": 476,
+      "scene": "Bridge",
+      "outgoing": "Budget",
+      "incoming": "Wait",
+      "before": {
+        "gaze": "agent",
+        "owner": "agent",
+        "direction": "right",
+        "costume": "suit",
+        "light": "day",
+        "wind": "left",
+        "weather": "bridge-day",
+        "phase": 475,
+        "layer": "bus/tradeWind"
+      },
+      "after": {
+        "gaze": "agent",
+        "owner": "agent",
+        "direction": "right",
+        "costume": "suit",
+        "light": "day",
+        "wind": "left",
+        "weather": "bridge-day",
+        "phase": 476,
+        "layer": "bus/tradeWind"
+      },
+      "changes": []
+    },
+    {
+      "frame": 526,
+      "scene": "Bridge",
+      "outgoing": "Wait",
+      "incoming": "SideHustle",
+      "before": {
+        "gaze": "agent",
+        "owner": "agent",
+        "direction": "right",
+        "costume": "suit",
+        "light": "day",
+        "wind": "left",
+        "weather": "bridge-day",
+        "phase": 525,
+        "layer": "bus/tradeWind"
+      },
+      "after": {
+        "gaze": "agent",
+        "owner": "agent",
+        "direction": "right",
+        "costume": "suit",
+        "light": "day",
+        "wind": "left",
+        "weather": "bridge-day",
+        "phase": 526,
+        "layer": "bus/tradeWind"
+      },
+      "changes": []
+    },
+    {
+      "frame": 618,
+      "scene": "Bridge",
+      "outgoing": "SideHustle",
+      "incoming": "FinePlace",
+      "before": {
+        "gaze": "agent",
+        "owner": "agent",
+        "direction": "right",
+        "costume": "suit",
+        "light": "day",
+        "wind": "left",
+        "weather": "bridge-day",
+        "phase": 617,
+        "layer": "bus/tradeWind"
+      },
+      "after": {
+        "gaze": "agent",
+        "owner": "agent",
+        "direction": "right",
+        "costume": "suit",
+        "light": "day",
+        "wind": "left",
+        "weather": "bridge-day",
+        "phase": 618,
+        "layer": "bus/tradeWind"
+      },
+      "changes": []
+    },
+    {
+      "frame": 668,
+      "scene": "Bridge",
+      "outgoing": "FinePlace",
+      "incoming": "Waterfront",
+      "before": {
+        "gaze": "agent",
+        "owner": "agent",
+        "direction": "right",
+        "costume": "suit",
+        "light": "day",
+        "wind": "left",
+        "weather": "bridge-day",
+        "phase": 667,
+        "layer": "bus/tradeWind"
+      },
+      "after": {
+        "gaze": "agent",
+        "owner": "agent",
+        "direction": "right",
+        "costume": "suit",
+        "light": "day",
+        "wind": "left",
+        "weather": "bridge-day",
+        "phase": 668,
+        "layer": "lagoon/tradeWind"
+      },
+      "changes": []
+    },
+    {
+      "frame": 751,
+      "scene": "Bridge",
+      "outgoing": "Waterfront",
+      "incoming": "OurBus",
+      "before": {
+        "gaze": "agent",
+        "owner": "agent",
+        "direction": "right",
+        "costume": "suit",
+        "light": "day",
+        "wind": "left",
+        "weather": "bridge-day",
+        "phase": 750,
+        "layer": "lagoon/tradeWind"
+      },
+      "after": {
+        "gaze": "agent",
+        "owner": "agent",
+        "direction": "right",
+        "costume": "suit",
+        "light": "day",
+        "wind": "left",
+        "weather": "bridge-day",
+        "phase": 751,
+        "layer": "bus/tradeWind"
+      },
+      "changes": []
+    },
+    {
+      "frame": 785,
+      "scene": "Bridge",
+      "outgoing": "OurBus",
+      "incoming": "MovedIn",
+      "before": {
+        "gaze": "agent",
+        "owner": "agent",
+        "direction": "right",
+        "costume": "suit",
+        "light": "day",
+        "wind": "left",
+        "weather": "bridge-day",
+        "phase": 784,
+        "layer": "bus/tradeWind"
+      },
+      "after": {
+        "gaze": "agent",
+        "owner": "agent",
+        "direction": "right",
+        "costume": "suit",
+        "light": "day",
+        "wind": "left",
+        "weather": "bridge-day",
+        "phase": 785,
+        "layer": "bus/tradeWind"
+      },
+      "changes": []
+    },
+    {
+      "frame": 852,
+      "scene": "Bridge",
+      "outgoing": "MovedIn",
+      "incoming": "Stationary",
+      "before": {
+        "gaze": "agent",
+        "owner": "agent",
+        "direction": "right",
+        "costume": "suit",
+        "light": "day",
+        "wind": "left",
+        "weather": "bridge-day",
+        "phase": 851,
+        "layer": "bus/tradeWind"
+      },
+      "after": {
+        "gaze": "agent",
+        "owner": "agent",
+        "direction": "right",
+        "costume": "suit",
+        "light": "day",
+        "wind": "left",
+        "weather": "bridge-day",
+        "phase": 852,
+        "layer": "bus/tradeWind"
+      },
+      "changes": []
+    },
+    {
+      "frame": 889,
+      "scene": "Bridge",
+      "outgoing": "Stationary",
+      "incoming": "House",
+      "before": {
+        "gaze": "agent",
+        "owner": "agent",
+        "direction": "right",
+        "costume": "suit",
+        "light": "day",
+        "wind": "left",
+        "weather": "bridge-day",
+        "phase": 888,
+        "layer": "bus/tradeWind"
+      },
+      "after": {
+        "gaze": "agent",
+        "owner": "agent",
+        "direction": "right",
+        "costume": "suit",
+        "light": "day",
+        "wind": "left",
+        "weather": "bridge-day",
+        "phase": 889,
+        "layer": "bus/tradeWind"
+      },
+      "changes": []
+    },
+    {
+      "frame": 947,
+      "scene": "Bridge",
+      "outgoing": "House",
+      "incoming": "Silence",
+      "before": {
+        "gaze": "agent",
+        "owner": "agent",
+        "direction": "right",
+        "costume": "suit",
+        "light": "day",
+        "wind": "left",
+        "weather": "bridge-day",
+        "phase": 946,
+        "layer": "bus/tradeWind"
+      },
+      "after": {
+        "gaze": "held",
+        "owner": "agent",
+        "direction": "right",
+        "costume": "suit",
+        "light": "day",
+        "wind": "left",
+        "weather": "bridge-day",
+        "phase": 947,
+        "layer": "bus/tradeWind"
+      },
+      "changes": [
+        {
+          "field": "gaze",
+          "kind": "change",
+          "reason": "Scripted change of attention"
+        }
+      ]
+    },
+    {
+      "frame": 974,
+      "scene": "Bridge",
+      "outgoing": "Silence",
+      "incoming": "Credits",
+      "before": {
+        "gaze": "held",
+        "owner": "agent",
+        "direction": "right",
+        "costume": "suit",
+        "light": "day",
+        "wind": "left",
+        "weather": "bridge-day",
+        "phase": 973,
+        "layer": "bus/tradeWind"
+      },
+      "after": {
+        "gaze": "held",
+        "owner": "agent",
+        "direction": "right",
+        "costume": "suit",
+        "light": "day",
+        "wind": "left",
+        "weather": "bridge-day",
+        "phase": 974,
+        "layer": "lagoon/tradeWind"
+      },
+      "changes": []
+    }
+  ]
+}

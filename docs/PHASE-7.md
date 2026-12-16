@@ -33,7 +33,9 @@ In *Waterfront Property*, Junior's eyes have to reach the hawker before his hand
 
 **M91.** In [Last Stop](M91-BREAKDOWNS.md), the speaking turn changes drawings at the nose crossing. Three recoil strengths and two exposure rates retain the brake impact at frame 61.
 
-**M91.1.** [Joint studies](M91-1-JOINTS.md) transfers the sleeve binding to a mirrored knee. A wider check caught small gaps in the M84 wedges on six frames. A continuous rim closed the press across all 27 frames. Keep M84 as a control. Use the surface binding for changing contours, folds and stripes. M92 checks staging and continuity.
+**M91.1.** [Joint studies](M91-1-JOINTS.md) transfers the sleeve binding to a mirrored knee. A wider check caught small gaps in the M84 wedges on six frames. A continuous rim closed the press across all 27 frames. Keep M84 as a control. Use the surface binding for changing contours, folds and stripes.
+
+**M92.** [Shot review](M92-STAGING.md) checks the wave, costume, listing and stare across 18 cuts. The suit changes offscreen at 366 and appears at 380. The sign vanishes at 675. A separate preview holds it through that frame. The night test rejects transparent or covered weather. First-view audience feedback remains open. M93 connects these findings to timing and drawing edits.
 
 ### Decisions after the retakes
 
