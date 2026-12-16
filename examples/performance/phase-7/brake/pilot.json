@@ -1,0 +1,248 @@
+[
+  {
+    "start": 0.0755,
+    "end": 0.1255,
+    "text": "Relax.",
+    "phonemes": "ɹ"
+  },
+  {
+    "start": 0.1255,
+    "end": 0.2005,
+    "text": "Relax.",
+    "phonemes": "ᵻ"
+  },
+  {
+    "start": 0.2005,
+    "end": 0.2505,
+    "text": "Relax.",
+    "phonemes": "l"
+  },
+  {
+    "start": 0.2505,
+    "end": 0.3755,
+    "text": "Relax.",
+    "phonemes": "ˈ"
+  },
+  {
+    "start": 0.3755,
+    "end": 0.4505,
+    "text": "Relax.",
+    "phonemes": "æ"
+  },
+  {
+    "start": 0.4505,
+    "end": 0.5255,
+    "text": "Relax.",
+    "phonemes": "k"
+  },
+  {
+    "start": 0.5255,
+    "end": 0.6505,
+    "text": "Relax.",
+    "phonemes": "s"
+  },
+  {
+    "start": 0.6505,
+    "end": 0.7005,
+    "text": "Relax.",
+    "phonemes": "."
+  },
+  {
+    "start": 0.7005,
+    "end": 0.7505,
+    "text": "",
+    "phonemes": " "
+  },
+  {
+    "start": 0.7505,
+    "end": 0.7755,
+    "text": "I",
+    "phonemes": "a"
+  },
+  {
+    "start": 0.7755,
+    "end": 0.8005,
+    "text": "I",
+    "phonemes": "ɪ"
+  },
+  {
+    "start": 0.8005,
+    "end": 0.8255,
+    "text": "",
+    "phonemes": " "
+  },
+  {
+    "start": 0.8255,
+    "end": 0.8505,
+    "text": "know",
+    "phonemes": "n"
+  },
+  {
+    "start": 0.8505,
+    "end": 0.8755,
+    "text": "know",
+    "phonemes": "ˈ"
+  },
+  {
+    "start": 0.8755,
+    "end": 0.9005,
+    "text": "know",
+    "phonemes": "o"
+  },
+  {
+    "start": 0.9005,
+    "end": 0.9255,
+    "text": "know",
+    "phonemes": "ʊ"
+  },
+  {
+    "start": 0.9255,
+    "end": 0.9755,
+    "text": "",
+    "phonemes": " "
+  },
+  {
+    "start": 0.9755,
+    "end": 1.0255,
+    "text": "exactly",
+    "phonemes": "ɛ"
+  },
+  {
+    "start": 1.0255,
+    "end": 1.1005,
+    "text": "exactly",
+    "phonemes": "ɡ"
+  },
+  {
+    "start": 1.1005,
+    "end": 1.1755,
+    "text": "exactly",
+    "phonemes": "z"
+  },
+  {
+    "start": 1.1755,
+    "end": 1.2505,
+    "text": "exactly",
+    "phonemes": "ˈ"
+  },
+  {
+    "start": 1.2505,
+    "end": 1.3005,
+    "text": "exactly",
+    "phonemes": "æ"
+  },
+  {
+    "start": 1.3005,
+    "end": 1.3505,
+    "text": "exactly",
+    "phonemes": "k"
+  },
+  {
+    "start": 1.3505,
+    "end": 1.3755,
+    "text": "exactly",
+    "phonemes": "t"
+  },
+  {
+    "start": 1.3755,
+    "end": 1.4255,
+    "text": "exactly",
+    "phonemes": "l"
+  },
+  {
+    "start": 1.4255,
+    "end": 1.4755,
+    "text": "exactly",
+    "phonemes": "i"
+  },
+  {
+    "start": 1.4755,
+    "end": 1.5255,
+    "text": "",
+    "phonemes": " "
+  },
+  {
+    "start": 1.5255,
+    "end": 1.5505,
+    "text": "where",
+    "phonemes": "w"
+  },
+  {
+    "start": 1.5505,
+    "end": 1.6005,
+    "text": "where",
+    "phonemes": "ˌ"
+  },
+  {
+    "start": 1.6005,
+    "end": 1.6505,
+    "text": "where",
+    "phonemes": "ɛ"
+  },
+  {
+    "start": 1.6505,
+    "end": 1.6755,
+    "text": "where",
+    "phonemes": "ɹ"
+  },
+  {
+    "start": 1.6755,
+    "end": 1.7005,
+    "text": "",
+    "phonemes": " "
+  },
+  {
+    "start": 1.7005,
+    "end": 1.7255,
+    "text": "to",
+    "phonemes": "t"
+  },
+  {
+    "start": 1.7255,
+    "end": 1.7505,
+    "text": "to",
+    "phonemes": "ə"
+  },
+  {
+    "start": 1.7505,
+    "end": 1.8005,
+    "text": "",
+    "phonemes": " "
+  },
+  {
+    "start": 1.8005,
+    "end": 1.8505,
+    "text": "stop.",
+    "phonemes": "s"
+  },
+  {
+    "start": 1.8505,
+    "end": 1.9005,
+    "text": "stop.",
+    "phonemes": "t"
+  },
+  {
+    "start": 1.9005,
+    "end": 1.9755,
+    "text": "stop.",
+    "phonemes": "ˈ"
+  },
+  {
+    "start": 1.9755,
+    "end": 2.0505,
+    "text": "stop.",
+    "phonemes": "ɑ"
+  },
+  {
+    "start": 2.0505,
+    "end": 2.1255,
+    "text": "stop.",
+    "phonemes": "ː"
+  },
+  {
+    "start": 2.1255,
+    "end": 2.1976666666666667,
+    "text": "stop.",
+    "phonemes": "p"
+  }
+]

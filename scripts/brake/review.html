@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Last Stop · Turn desk</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #171426;
+      color: #fff1d2;
+      font:
+        15px/1.45 system-ui,
+        sans-serif;
+      margin: 0;
+    }
+    main {
+      max-width: 1500px;
+      padding: 24px 3.4vw;
+      margin: auto;
+    }
+    header,
+    nav,
+    .row {
+      display: flex;
+      gap: 9px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    header {
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 37px;
+      line-height: 1.12;
+      margin: 4px 0;
+      letter-spacing: -1px;
+    }
+    small,
+    summary {
+      font-weight: 650;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: #78dfd3;
+      text-transform: uppercase;
+    }
+    article {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 26%);
+      gap: 22px;
+    }
+    aside,
+    details {
+      background: #262138;
+      padding: 18px;
+      border-radius: 14px;
+    }
+    details {
+      margin-top: 14px;
+    }
+    button,
+    .file,
+    input,
+    select,
+    textarea {
+      font: inherit;
+      border: 1px solid #5a5264;
+      background: #362d49;
+      border-radius: 7px;
+      padding: 8px 12px;
+      color: #fff1d2;
+      max-width: 100%;
+    }
+    input[type='number'] {
+      width: 83px;
+    }
+    input[type='range'] {
+      padding: 0;
+      flex: 1;
+      min-width: 48px;
+      accent-color: #ffb457;
+    }
+    button,
+    .file,
+    select,
+    summary {
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.55;
+    }
+    button:hover {
+      border-color: #78dfd3;
+    }
+    .primary {
+      background: #ffbf63;
+      color: #281937;
+      border-color: transparent;
+      font-weight: bold;
+    }
+    button[aria-pressed='true'] {
+      color: #122239;
+      background: #78dfd3;
+    }
+    #stage {
+      position: relative;
+      aspect-ratio: 16/9;
+      overflow: hidden;
+      background: #151325;
+      border-radius: 12px;
+    }
+    #stage > div,
+    #ink {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    #ink {
+      cursor: crosshair;
+      touch-action: none;
+      z-index: 1;
+    }
+    nav {
+      margin: 12px 0;
+    }
+    p,
+    label,
+    output {
+      color: #cebed3;
+    }
+    p {
+      margin: 9px 0;
+    }
+    label {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin: 8px 0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid #544466;
+      margin: 15px 0;
+    }
+    #result,
+    #status {
+      color: #ffbf63;
+      overflow-wrap: anywhere;
+      max-height: 126px;
+      overflow: auto;
+    }
+    #compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    textarea {
+      height: 250px;
+      width: 100%;
+      font: 13px/1.5 monospace;
+    }
+    #edit {
+      display: none;
+    }
+    body.drawing #edit {
+      display: block;
+    }
+    @media (max-width: 940px) {
+      article {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      main {
+        padding: 14px;
+      }
+      button {
+        padding: 7px 9px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <div>
+        <small>SVG-Agent · Drawn transitions</small>
+        <h1>Last Stop</h1>
+      </div>
+      <div class="row">
+        <button id="undo">Undo</button><button id="restore">Restore</button>
+        <label class="file"
+          >Open plan<input type="file" hidden id="open" accept=".json" /></label
+        ><button id="save">Save plan</button>
+      </div>
+    </header>
+    <article>
+      <section>
+        <div id="stage"><svg id="ink" viewBox="0 0 1280 720"></svg></div>
+        <nav>
+          <button id="play" class="primary">Play</button
+          ><button id="prev">−1</button><button id="next">+1</button
+          ><input
+            type="range"
+            aria-label="Frame"
+            id="seek"
+            min="0"
+            max="119"
+            value="36"
+          /><output id="clock"></output>
+        </nav>
+        <nav id="jump">
+          <button data-f="24">Hesitate</button><button data-f="36">Turn</button
+          ><button data-f="61">Impact</button><button data-f="64">Smear</button
+          ><button data-f="66">Peak</button><button data-f="82">Settle</button>
+        </nav>
+        <p id="status" role="status">Loading drawings…</p>
+        <div id="compare">
+          <div>
+            <small>Approved · 61</small
+            ><img id="before" alt="Approved contact" />
+          </div>
+          <div>
+            <small>Preview · 61</small><img id="after" alt="Preview contact" />
+          </div>
+        </div>
+      </section>
+      <aside>
+        <small>Recoil</small>
+        <nav id="takes"></nav>
+        <label
+          >Exposure<select id="cadence">
+            <option value="1">On ones</option>
+            <option value="2">On twos</option>
+          </select></label
+        >
+        <div id="weights"></div>
+        <label
+          >Hesitation frame<input
+            type="number"
+            id="interrupt"
+            min="17"
+            max="29"
+        /></label>
+        <label
+          >Smear ends before<input type="number" id="end" min="63" max="66"
+        /></label>
+        <div class="row">
+          <button id="preview">Preview</button
+          ><button class="primary" id="accept">Approve</button
+          ><button id="cancel">Discard</button>
+        </div>
+        <hr />
+        <small>Replace a frame</small>
+        <p id="result"></p>
+        <button id="draw">Draw on this frame</button>
+        <div id="edit">
+          <p>
+            Select a view. Add ink to the face with the pointer. Preview before
+            approval.
+          </p>
+          <select aria-label="Replacement view" id="view"></select>
+          <nav>
+            <button id="erase">Undo stroke</button
+            ><button id="replace">Preview drawing</button>
+          </nav>
+        </div>
+        <details>
+          <summary>Interval decisions</summary>
+          <p>
+            Each run includes its start and excludes its end. Use a free run for
+            distinct drawings. Interpolation requires matching silhouettes.
+          </p>
+          <textarea
+            aria-label="Intervals"
+            id="intervals"
+            spellcheck="false"
+          ></textarea
+          ><button id="apply">Preview intervals</button>
+        </details>
+      </aside>
+    </article>
+  </main>
+  <script id="data" type="application/json">
+    BOOT_JSON
+  </script>
+  <script>
+    PLAYER_JS
+  </script>
+</html>

@@ -71,7 +71,7 @@ export function keyOutline(part: Part, key: Key) {
   return measure(part, key).d
 }
 const unique = (ids: string[]) => new Set(ids).size === ids.length
-function match(p: Part, a: Key, b: Key, plan: DrawingPlan): Issue | undefined {
+function match(p: Part, a: Key, b: Key, plan: {sheet: {cuts: number[]}, confirmations: string[]}): Issue | undefined {
   const issue = (code: string, message: string, token?: string) => ({
     part: p.id,
     start: a.frame,
@@ -419,4 +419,24 @@ export function reviseDrawing(review: DrawingReview, revision: string, edit: Dra
     }
   }
   return inspectDrawings(plan, review.cache)
+}
+
+// Sample a stand-alone approved contour with the same correspondence checks
+// as a drawing sheet. View changes require an authored breakdown.
+export function contourSpan(input: unknown) {
+  const p = part.parse(input)
+  const last = p.keys.at(-1)!.frame
+  validate(p, last)
+  if (p.kind === 'attachment' || p.keys.length !== 2 || p.keys[0]!.swap)
+    throw Error('Expected two matched contour keys')
+  const [a, b] = p.keys as [Key, Key]
+  const problem = match(p, a, b, { sheet: { cuts: [] }, confirmations: [] })
+  if (problem) throw Error('Draw a breakdown. ' + problem.message)
+  const initialArea = measure(p, a).area
+  return sampleSpan(undefined, fingerprint(p), 0, last, (f) => {
+    const pose = between(p, a, b, f)
+    if (pose.crossed || (p.kind === 'closed' && pose.area * initialArea <= 0))
+      throw Error('Draw a breakdown. Invalid silhouette at ' + f)
+    return pose.d!
+  }).frames
 }
