@@ -19,15 +19,36 @@ ROLES = ("draw", "rig", "animate", "direct")
 SPLITS = ("train", "validation", "sealed")
 WEIGHTS = dict(acting=25, timing=20, drawing=20, physics=15, staging=10, efficiency=10)
 PIN = "61735e3922efc2b90c6d6cab561e62e98452ca90"
-RULES = """One editable field. Send response.json with ticket, author, session, decisions
-(nonempty list of short production notes), corrections (list), and edit (replacement
-value of scene[role]). No code. No other changes. Work at 480x270, 24 fps, 32 frames.
-Paint back, support then draw. Layers contain [unique-lowercase-id,#rrggbb,path-data].
+LIMITS = json.loads((ROOT / "skillopt_bench/motion-contract.json").read_bytes())
+
+
+def instructions(ensemble=False):
+    fields = (
+        "Supply exactly draw, rig, animate and direct in edit. Record handoffs in decisions."
+        if ensemble
+        else "Replace only scene[role]. Put its new value in edit."
+    )
+    return f"""{fields}
+Send response.json with exactly ticket, author, session, decisions (nonempty list
+of short production notes), corrections (list), and edit. No code.
+Work at 480x270, 24 fps, frames 0 to {LIMITS["frames"] - 1} inclusive. Paint back, support then draw.
+Each layer has 1 to {LIMITS["maxPaths"]} [unique-id,#rrggbb,path-data] entries. Use a lowercase
+letter then up to 50 lowercase letters, digits or hyphens. Reserve subject, support
+and back. Start each path with M or m. Use standard SVG path commands, decimal
+numbers without exponents, spaces and commas. Limit each path to {LIMITS["maxPathLength"]} characters.
 rig is the subject pivot [x,y]. animate contains x,y offsets and rotation in degrees
 as [frame,value] keys. Positive motion y is UP. SVG points and camera y are down.
-Keep the subject tip visible throughout. direct is [frame,centerX,centerY,zoom] keys. Start keys
-at 0. Use sine.inOut. Keep tip on mark in [start,end), tolerance 0.5 screen px.
+direct uses [frame,centerX,centerY,zoom] keys. Zoom range {LIMITS["minZoom"]} to {LIMITS["maxZoom"]} inclusive.
+Limit absolute pivot, point, camera center, offset and rotation values to {LIMITS["maxMagnitude"]}.
+Start each channel at frame 0. Use strictly increasing integer frames and sine.inOut.
+Keep the subject tip visible throughout. Paint a solid square extending {LIMITS["inset"]} unit in each direction
+around tip in draw and mark in support. Never place a landmark on an edge.
+Keep mark in frame during contact.
+Keep tip on mark in [start,end), tolerance {LIMITS["tolerance"]} screen px.
 State visible decisions only. Report actual fixes and any limitations."""
+
+
+RULES = instructions()
 
 
 def check(ok, message):
@@ -64,6 +85,10 @@ def fingerprint():
             "package-lock.json",
             "scripts/performance/skill-capture.mts",
             "scripts/performance/switch.mts",
+            "scripts/performance/skill-scene.mts",
+            "scripts/performance/skill-check.mts",
+            "skillopt_bench/motion-contract.json",
+            "skillopt_bench/ensemble.py",
             "scripts/review/trace-cli.mts",
             "skillopt_bench/motion.py",
             "skillopt_bench/motion_adapter.py",
@@ -122,7 +147,7 @@ def freeze(root, packs, model, budget):
     for split in SPLITS:
         write(root / (split + ".json"), packs[split])
     policy = dict(
-        version=1,
+        version=LIMITS["version"],
         revision=revision.stdout.strip() or "snapshot",
         upstream=PIN,
         build=fingerprint(),
@@ -146,6 +171,43 @@ def context(root, split, role):
     tasks = read(root / (split + ".json"))
     check(digest(tasks) == policy["splits"][split], "Split drift")
     return policy, [t for t in tasks if t["role"] == role]
+
+
+def preflight(tasks, *, ensemble=False, response=None):
+    """Use the capture schema before allocating a ticket or rendering a draft."""
+    cases = [dict(task=t, ensemble=ensemble) for t in tasks]
+    if response is not None:
+        check(len(cases) == 1, "Expected a single response")
+        cases[0]["edit"] = response["edit"]
+    result = subprocess.run(
+        ["node", "--import", "tsx", "scripts/performance/skill-check.mts"],
+        input=encode(cases),
+        cwd=ROOT,
+        capture_output=True,
+        timeout=60,
+    )
+    if result.returncode:
+        if not result.stdout:
+            raise RuntimeError(result.stderr.decode())
+        issue = json.loads(result.stdout)
+        kind = "Invalid fixture" if response is None else "Invalid edit"
+        raise ValueError(f"{kind} {issue['id']}: {issue['details']}")
+
+
+_ABSENT = object()
+
+
+def check_draft(req, response=_ABSENT):
+    check(req["limits"] == LIMITS, "Contract drift")
+    if response is not _ABSENT:
+        validate(req, response)
+    else:
+        response = None
+    preflight(
+        [req["task"]],
+        ensemble="skills" in req,
+        response=response,
+    )
 
 
 def request(root, split, role, skill=None, mode="assisted", selected=None):
@@ -174,6 +236,8 @@ def request(root, split, role, skill=None, mode="assisted", selected=None):
             and mode == "independent",
             "Final skill not locked",
         )
+    preflight(tasks)
+    if split == "sealed":
         write(root / (role + ".opened"), uid)
     run.mkdir()
     hashes = {}
@@ -185,6 +249,7 @@ def request(root, split, role, skill=None, mode="assisted", selected=None):
             task=task,
             skill=raw.decode(),
             instructions=RULES,
+            limits=LIMITS,
             model=policy["model"],
             budgetSeconds=policy["budgetSeconds"],
         )
@@ -226,7 +291,9 @@ def verify(run):
 
 def validate(req, res):
     check(
-        set(res) == {"ticket", "author", "session", "decisions", "corrections", "edit"}
+        isinstance(res, dict)
+        and set(res)
+        == {"ticket", "author", "session", "decisions", "corrections", "edit"}
         and res["ticket"] == req["ticket"],
         "Stale or malformed response",
     )
@@ -237,7 +304,11 @@ def validate(req, res):
             "Invalid evidence log",
         )
     check(res["decisions"], "Missing decision")
-    check(res["edit"] != req["task"]["scene"][req["task"]["role"]], "Unchanged answer")
+    scene = req["task"]["scene"]
+    original = (
+        {k: scene[k] for k in ROLES} if "skills" in req else scene[req["task"]["role"]]
+    )
+    check(res["edit"] != original, "Unchanged answer")
 
 
 def evidence(folder):
@@ -246,13 +317,21 @@ def evidence(folder):
     take = trace["take"]
     film = (folder / "film.json").read_bytes()
     check(digest(film) == take["sourceHash"], "Film drift")
-    hashes = [digest((folder / f"{f}.png").read_bytes()) for f in range(32)]
+    frames = range(LIMITS["frames"])
+    hashes = [digest((folder / f"{f}.png").read_bytes()) for f in frames]
     check(
         hashes == trace["hashes"]
-        and [r["frame"] for r in take["frames"]] == list(range(32)),
+        and [r["frame"] for r in take["frames"]] == list(frames),
         "Incomplete or changed frames",
     )
-    a, b = read(folder / "request.json")["task"]["scene"]["contact"]
+    req = read(folder / "request.json")
+    a, b = req["task"]["scene"]["contact"]
+    support_lost = [
+        r["frame"]
+        for r in take["frames"]
+        if a <= r["frame"] < b
+        and r["measurements"][0]["support"]["visibility"] not in ("visible", "overlap")
+    ]
     lost = [
         r["frame"]
         for r in take["frames"]
@@ -260,23 +339,42 @@ def evidence(folder):
     ]
     ok = (
         not lost
+        and not support_lost
         and metrics["ok"]
         and not trace["mismatch"]
         and not metrics["runs"]
         and metrics["checked"] == b - a
-        and len(metrics["samples"]) == 32
-        and metrics["peak"] <= 0.5
+        and len(metrics["samples"]) == len(frames)
+        and metrics["peak"] <= LIMITS["tolerance"]
     )
     return dict(
         hard=bool(ok),
         lost=lost,
+        supportLost=support_lost,
         checked=metrics["checked"],
         peak=metrics.get("peak"),
         renderer=[trace["chromium"], trace["node"]],
         trace=digest(trace),
         film=take["sourceHash"],
+        pixels=digest(hashes),
         response=digest(read(folder / "response.json")),
     )
+
+
+def render(folder):
+    subprocess.run(
+        [
+            "node",
+            "--import",
+            "tsx",
+            "scripts/performance/skill-capture.mts",
+            str(folder.resolve()),
+        ],
+        cwd=ROOT,
+        check=True,
+        timeout=120,
+    )
+    return evidence(folder)
 
 
 def capture(run):
@@ -288,24 +386,20 @@ def capture(run):
         if (folder / "receipt.json").exists():
             receipt(folder)
             continue
-        validate(req, read(answer))
+        raw = answer.read_bytes()
+        if meta["split"] == "sealed":
+            # Bind even a malformed final submission. Dry runs use check_draft.
+            attempt = folder / "attempt.json"
+            if not attempt.exists():
+                write(attempt, digest(raw))
+            check(read(attempt) == digest(raw), "Sealed submission changed")
+        response = json.loads(raw)
+        check_draft(req, response)
         elapsed = answer.stat().st_mtime - meta["issued"]
         check(0 <= elapsed <= req["budgetSeconds"], "Response outside budget")
-        before = digest(read(answer))
+        before = digest(response)
         start = time.monotonic()
-        subprocess.run(
-            [
-                "node",
-                "--import",
-                "tsx",
-                "scripts/performance/skill-capture.mts",
-                str(folder.resolve()),
-            ],
-            cwd=ROOT,
-            check=True,
-            timeout=120,
-        )
-        row = evidence(folder)
+        row = render(folder)
         check(before == row["response"], "Answer changed while capturing")
         write(
             folder / "receipt.json",
@@ -348,7 +442,7 @@ def blind(out, runs):
                     fixes=len(res["corrections"]),
                     frames=[
                         base64.b64encode((folder / f"{f}.png").read_bytes()).decode()
-                        for f in range(32)
+                        for f in range(LIMITS["frames"])
                     ],
                 )
             )
@@ -406,7 +500,7 @@ def score(row):
     return sum(row["scores"][k] * w for k, w in WEIGHTS.items()) / 500
 
 
-def gate(a, b, rows):
+def gate(a, b, rows, *, archived_m94=False):
     # Only matched, independently authored validation trials can select a sandbox candidate.
     if a["mode"] != "independent" or b["mode"] != "independent":
         return "Assisted or replay evidence"
@@ -428,9 +522,16 @@ def gate(a, b, rows):
             return "Unmatched renderer or reused session"
         if old["film"] == new["film"]:
             return "Unchanged render source"
+        if not archived_m94 and old["pixels"] == new["pixels"]:
+            return "Unchanged pixels"
         if any(new["scores"][k] < old["scores"][k] for k in WEIGHTS):
             return "Regression"
-        gain += score(new) - score(old)
+        # Queue time can affect elapsed scores. Require a visual improvement.
+        gain += sum(
+            (new["scores"][k] - old["scores"][k]) * w
+            for k, w in WEIGHTS.items()
+            if archived_m94 or k != "efficiency"
+        )
     return None if gain > 0 else "No gain"
 
 
@@ -511,6 +612,11 @@ def decide(out, before, after):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     subs = parser.add_subparsers(dest="op", required=True)
+    p = subs.add_parser(
+        "check", help="Check a request or draft without rendering or submitting"
+    )
+    p.add_argument("request", type=Path)
+    p.add_argument("draft", type=Path, nargs="?")
     p = subs.add_parser("freeze")
     p.add_argument("root", type=Path)
     p.add_argument(
@@ -535,7 +641,13 @@ def main():
         p.add_argument("out", type=Path)
         p.add_argument("runs", type=Path, nargs=n)
     args = parser.parse_args()
-    if args.op == "freeze":
+    if args.op == "check":
+        try:
+            check_draft(read(args.request), read(args.draft) if args.draft else _ABSENT)
+        except (KeyError, ValueError) as err:
+            parser.error(str(err))
+        print("Preflight passed. Capture still checks motion, visibility and contact.")
+    elif args.op == "freeze":
         print(
             freeze(
                 args.root,

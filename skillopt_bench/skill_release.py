@@ -118,7 +118,7 @@ def replay(record):
         reason = (
             "Unresolved review"
             if any(r["uncertain"] for r in pair)
-            else gate(a, b, [pair])
+            else gate(a, b, [pair], archived_m94=True)
         )
         check(reason == entry["reason"], "Verdict drift for " + role)
     selected = "incumbent" if any(t["reason"] for t in results.values()) else "proposal"

@@ -51,16 +51,24 @@ def fake_render(run, hard=True):
         (folder / "film.json").write_bytes(raw)
         frames = []
         for f in range(32):
-            (folder / f"{f}.png").write_bytes(b"frame")
+            (folder / f"{f}.png").write_bytes(raw)
             frames.append(
-                dict(frame=f, measurements=[dict(subject=dict(visibility="visible"))])
+                dict(
+                    frame=f,
+                    measurements=[
+                        dict(
+                            subject=dict(visibility="visible"),
+                            support=dict(visibility="overlap"),
+                        )
+                    ],
+                )
             )
         m.write(
             folder / "trace.json",
             dict(
                 take=dict(sourceHash=m.digest(raw), frames=frames),
                 metrics=dict(ok=hard, checked=32, peak=0, runs=[], samples=[0] * 32),
-                hashes=[m.digest(b"frame")] * 32,
+                hashes=[m.digest(raw)] * 32,
                 mismatch=[],
                 chromium="A",
                 node="B",
@@ -96,6 +104,11 @@ class Protocol(unittest.TestCase):
         stub = patch.object(m, "fingerprint", return_value="build")
         stub.start()
         self.addCleanup(stub.stop)
+        guard = patch.object(
+            m, "preflight"
+        )  # Synthetic protocol records have no artwork.
+        guard.start()
+        self.addCleanup(guard.stop)
         self.policy = m.freeze(self.root, corpus(), "author", 60)
 
     def pair(self, mode="independent", hard=True):
@@ -178,6 +191,20 @@ class Protocol(unittest.TestCase):
         a, b = self.pair(hard=False)
         self.assertEqual(m.decide(self.out, a, b)["reason"], "Technical failure")
 
+    def test_missing_support_overrides_a_perfect_gap(self):
+        a, _ = self.pair()
+        folder = a / "draw-1"
+        trace = m.read(folder / "trace.json")
+        trace["take"]["frames"][17]["measurements"][0]["support"]["visibility"] = (
+            "unknown"
+        )
+        (folder / "trace.json").write_bytes(m.encode(trace))
+        result = m.evidence(folder)
+        self.assertFalse(result["hard"])
+        self.assertEqual(result["supportLost"], [17])
+        self.assertEqual(result["lost"], [])
+        self.assertEqual(result["peak"], 0)
+
     def test_sandbox_only(self):
         a, b = self.pair()
         ballot(self.out, b.name)
@@ -200,11 +227,12 @@ class Protocol(unittest.TestCase):
             renderer="same",
             hard=True,
             film="a",
+            pixels="A",
             session="a",
             scores=dict.fromkeys(m.WEIGHTS, 2),
         )
         new = copy.deepcopy(old)
-        new.update(film="b", session="b")
+        new.update(film="b", pixels="B", session="b")
         self.assertEqual(m.gate(m.verify(a), m.verify(b), [(old, new)]), "No gain")
         new["scores"].update(acting=5, drawing=1)
         self.assertGreater(m.score(new), m.score(old))
@@ -221,8 +249,9 @@ class Protocol(unittest.TestCase):
 
         with self.assertRaises(ValueError):
             adapter.build_eval_env(1, "valid_unseen", 42)
-        with patch.object(adapter, "wait", side_effect=respond), patch.object(
-            m, "capture", side_effect=fake_render
+        with (
+            patch.object(adapter, "wait", side_effect=respond),
+            patch.object(m, "capture", side_effect=fake_render),
         ):
             rows = adapter.rollout(
                 adapter.build_eval_env(1, "valid_seen", 42), "candidate", self.out

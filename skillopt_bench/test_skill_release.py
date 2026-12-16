@@ -71,5 +71,9 @@ class ReleaseTests(TestCase):
             case = read(CASES / "ensemble.json")
             with self.assertRaises(ValueError):
                 issue(root / "copy", store, {**case, "family": " SEALED-DRAW "}, skills)
+            with self.assertRaisesRegex(ValueError, "support.mark"):
+                issue(root / "old", store, case, skills)
+            self.assertFalse((root / "old").exists())
+            case = read(CASES.parent / "reliability/ensemble.json")
             issue(root / "fresh", store, case, skills)
             self.assertEqual(read(root / "fresh/request.json")["skills"], skills)

@@ -5,13 +5,15 @@ accepts only the four editable fields. It shares their capture and gate.
 """
 
 import secrets
-import subprocess
 import time
 
 from .motion import (
-    ROOT,
+    render,
     ROLES,
-    RULES,
+    LIMITS,
+    instructions,
+    preflight,
+    check_draft,
     WEIGHTS,
     check,
     digest,
@@ -42,6 +44,7 @@ def issue(root, store, case, skills):
         and all(isinstance(x, str) and x.strip() for x in skills.values()),
         "Need the four roles",
     )
+    preflight([case], ensemble=True)
     root.mkdir()
     request = dict(
         ticket=secrets.token_hex(24),
@@ -49,10 +52,8 @@ def issue(root, store, case, skills):
         skills=skills,
         model=policy["model"],
         budgetSeconds=policy["budgetSeconds"],
-        instructions="Use all four roles. In edit supply an object with exactly draw, rig, animate, direct. Record handoffs in decisions. "
-        + RULES[RULES.index("Send response") :].replace(
-            "replacement\nvalue of scene[role]", "four replacement scene fields"
-        ),
+        instructions=instructions(ensemble=True),
+        limits=LIMITS,
     )
     write(root / "request.json", request)
     write(
@@ -75,34 +76,25 @@ def capture(root):
     )
     answer = root / "response.json"
     row = read(answer)
-    validate(req, row)
+    check_draft(req, row)
     check(set(row["edit"]) == set(ROLES), "Expected all roles")
     elapsed = answer.stat().st_mtime - meta["issued"]
     check(0 <= elapsed <= req["budgetSeconds"], "Response outside budget")
     # Run the same renderer after binding the four decisions to the fixed scene.
     folder = root / "render"
     folder.mkdir()
-    task = req["task"]
-    scene = {**task["scene"], **row["edit"]}
-    write(folder / "request.json", dict(task={**task, "scene": scene}))
-    write(folder / "response.json", dict(edit=scene["draw"]))
+    write(folder / "request.json", req)
+    write(folder / "response.json", row)
     start = time.monotonic()
-    subprocess.run(
-        [
-            "node",
-            "--import",
-            "tsx",
-            "scripts/performance/skill-capture.mts",
-            str(folder.resolve()),
-        ],
-        cwd=ROOT,
-        check=True,
-        timeout=120,
+    observed = render(folder)
+    check(
+        read(answer) == row and observed["response"] == digest(row),
+        "Answer changed while capturing",
     )
     write(
         root / "receipt.json",
         dict(
-            evidence=evidence(folder),
+            evidence=observed,
             response=digest(row),
             elapsed=elapsed,
             render=time.monotonic() - start,
@@ -129,11 +121,9 @@ def decision(before, after, rows):
         )
         check(meta["build"] == fingerprint(), "Changed renderer")
         check(set(answer["edit"]) == set(ROLES), "Expected all roles")
-        scene = {**req["task"]["scene"], **answer["edit"]}
         check(
-            read(root / "render/request.json")
-            == dict(task={**req["task"], "scene": scene})
-            and read(root / "render/response.json") == dict(edit=scene["draw"]),
+            read(root / "render/request.json") == req
+            and read(root / "render/response.json") == answer,
             "Wrong captured edit",
         )
         check(rec["evidence"] == evidence(root / "render"), "Stale capture")

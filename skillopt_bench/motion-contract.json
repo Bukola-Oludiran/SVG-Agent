@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "frames": 32,
+  "minZoom": 1,
+  "maxZoom": 3,
+  "maxMagnitude": 2000,
+  "maxPaths": 96,
+  "maxPathLength": 4096,
+  "idPattern": "^[a-z][a-z0-9-]{0,50}$",
+  "pathPattern": "^[Mm][0-9MmLlHhVvCcSsQqTtAaZz., +-]+$",
+  "reservedIds": ["subject", "support", "back"],
+  "inset": 1,
+  "tolerance": 0.5
+}

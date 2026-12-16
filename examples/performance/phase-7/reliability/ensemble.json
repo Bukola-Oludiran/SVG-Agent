@@ -1,0 +1,149 @@
+{
+  "id": "lantern-visitor",
+  "family": "lantern-visitor",
+  "source": "original-lantern-visitor",
+  "role": "draw",
+  "brief": "A jewel-colored nocturnal moth notices a warm garden lantern, hesitates in flight, then settles lightly on the lid. Draw a striking moth with readable antennae and wing markings. Show the thought through its flight and attitude. The supplied placeholder is at the landing position. Stage the approach from the left and keep the light and silhouette readable. Its foot must stay planted for frames 24 through 31.",
+  "scene": {
+    "back": [
+      [
+        "sky",
+        "#191836",
+        "M0 0H480V270H0Z"
+      ],
+      [
+        "dusk",
+        "#393261",
+        "M0 12Q200 132 480 36V270H0Z"
+      ],
+      [
+        "haze",
+        "#905180",
+        "M0 93Q280 188 480 90V270H0Z"
+      ],
+      [
+        "horizon",
+        "#f68975",
+        "M0 138Q180 181 480 119V270H0Z"
+      ],
+      [
+        "stars",
+        "#fff2b4",
+        "M26 51a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM57 18a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM109 35a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM174 72a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM118 92a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM214 39a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM189 22a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM300 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM461 95a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM417 16a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM203 105a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM25 105a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM256 23a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z"
+      ],
+      [
+        "branches",
+        "#352344",
+        "M0 146Q100 103 169 210Q97 161 0 202ZM480 82Q398 113 386 184Q456 127 480 135Z"
+      ],
+      [
+        "water",
+        "#302950",
+        "M0 175H480V270H0Z"
+      ],
+      [
+        "reflections",
+        "#795179",
+        "M0 183H223L70 188ZM210 213H473L325 218ZM30 242H220L125 246Z"
+      ],
+      [
+        "lantern-light",
+        "#bc6054",
+        "M254 199a58 58 0 1 0 116 0a58 58 0 1 0 -116 0Z"
+      ],
+      [
+        "post",
+        "#20182e",
+        "M302 192H322L328 270H296Z"
+      ],
+      [
+        "lantern",
+        "#2b1d3d",
+        "M271 172H354L345 226H281Z"
+      ],
+      [
+        "pane",
+        "#ffc34e",
+        "M280 178H345L337 217H288Z"
+      ],
+      [
+        "flame",
+        "#fff5b4",
+        "M312 184Q338 215 312 216Q288 214 312 184Z"
+      ],
+      [
+        "struts",
+        "#673450",
+        "M289 177H294L300 218H295ZM329 220L332 177H337L334 220Z"
+      ],
+      [
+        "ivy",
+        "#131730",
+        "M0 192Q60 198 70 239Q73 208 116 192Q117 229 90 249Q163 217 193 270H0ZM480 143Q416 190 435 233Q406 212 377 205L415 270H480Z"
+      ]
+    ],
+    "support": [
+      [
+        "lid",
+        "#1c1430",
+        "M265 166H359L362 178H262Z"
+      ],
+      [
+        "lip",
+        "#ef965d",
+        "M268 168H356V171H268Z"
+      ]
+    ],
+    "draw": [
+      [
+        "dummy",
+        "#ffefaf",
+        "M305 172a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"
+      ]
+    ],
+    "rig": [
+      312,
+      172
+    ],
+    "tip": [
+      312,
+      172
+    ],
+    "mark": [
+      312,
+      172
+    ],
+    "contact": [
+      24,
+      32
+    ],
+    "animate": {
+      "x": [
+        [
+          0,
+          0
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ]
+      ],
+      "rotation": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "direct": [
+      [
+        0,
+        240,
+        135,
+        1
+      ]
+    ]
+  }
+}

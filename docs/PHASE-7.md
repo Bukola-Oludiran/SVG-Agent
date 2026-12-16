@@ -1,6 +1,6 @@
 # SVG-Agent Phase 7
 
-**Character performance and direction · M84–M95 including M85.1, M89.1 and M91.1**
+**Character performance and direction · M84–M95 including M85.1, M89.1, M91.1 and M94.1**
 Fourth edition after M87 · 15 December 2026 · branch `motion-studio` · M86 baseline `0fc0faf`
 
 ## The goal
@@ -41,6 +41,8 @@ In *Waterfront Property*, Junior's eyes have to reach the hawker before his hand
 
 **M94.** [Loose Ends](M94-REHEARSAL.md) passed the independent eight-second rehearsal. The second take moves the pupil keys four frames and changes the cuff stripe. The sealed evaluation failed on camera scale. Keep the existing skills, retire the exposed cases and retain the decision record. No pilot material entered the evaluation.
 
+**M94.1.** The [benchmark corrections](M94-1-RELIABILITY.md) publish the camera limits and check reference paint before issue. The two new studies are public development controls. Keep the M94 decision and current skills.
+
 ### Decisions after the retakes
 
 **Keep the existing solvers.** Try a change to timing or a replacement drawing first. Build a new solver only when a repeatable test shows a constraint that the current tools cannot maintain. Record the counterexample and compare the alternative on the same shot.
@@ -77,7 +79,8 @@ These are planning priorities. Revisit them after M89 and M91.1 using measured e
 | M92 · Staging and continuity | M85–91.1 | The reveal stays hidden until the intended frame |
 | M93 · Editing and late revisions | M86–92 | Local edits survive save, reopen and undo |
 | M94 · Skills and independent rehearsal | M89.1, M93 | A fresh session directs and revises a new shot |
-| M95 · Original pilot | M94 | A 60-second film, a second cut and a production report |
+| M94.1 · Skill reliability and benchmark corrections | M94 | Detect faulty input, check drafts and replay fresh captures |
+| M95 · Original pilot | M94.1 | A 60-second film, a second cut and a production report |
 
 Follow the numbers for the default build. M89 can start once M86 is stable. M90 can begin with the face tests while M88 finishes. If an experiment solves a problem with existing controls, close that part with a documented recipe and a regression case. Keep the milestone number and record why its scope changed.
 
@@ -386,6 +389,17 @@ Refresh the benchmark for facial motion, deformation, staging and revisions. Fre
 
 **Deliver.** Four aligned skills, example inputs, a version check, a rehearsal recording and a list of residual friction. Complete this before the pilot.
 
+## M94.1 · Skill reliability and benchmark corrections
+
+**Question.** Can an author see the same limits that the renderer enforces? Can a custodian detect a bad landmark before releasing a case?
+
+1. Publish one versioned contract for single-role and ensemble work. Check camera range, channel order, frame bounds, layer IDs and landmark ownership.
+2. Reject defective supplied paint before issuing a ticket. Check replacement drawings after authoring. Preserve the final measured contact tolerance and reverse seek.
+3. Allow a read-only draft check. Bind the first sealed submission even when it fails. Keep the published M94 outcome reproducible.
+4. Require a visible gain. Ignore a speed-only advantage and reject identical frames. Give fresh directing and ensemble scenes to separate authors and inspect the anonymous sequences independently.
+
+**Exit test.** Bad fixtures leave no open ticket. The checker diagnoses an invalid zoom and an exposed landmark. The fresh cases replay with all required contacts and consistent frames in both directions. Record limits of the visual reading. Retire both public cases from future selection.
+
 ## M95 · Original pilot
 
 **Working title — Exact Change.** A Lagos conductor gets an interdimensional passenger who insists on exact change. The conductor feeds a tiny coin into a fare machine. It drops a parcel so heavy that the whole danfo tilts. Inside is the same coin, neatly wrapped. The conductor looks up. “You get smaller one?”
@@ -431,6 +445,7 @@ Use original designs. Keep the dialogue economical. Let a physical gag carry the
 | M91.1 | Does the joint stay closed on two different limbs? | Keep the approved manual repair and isolate the failing bend. |
 | M92 | Can an audience read the performance in the final image? | Revise the staging or draw a missing view before adding motion. |
 | M94 | Can an independent session perform the edit? | Fix the workflow and replay the rehearsal before starting the film. |
+| M94.1 | Can we distinguish a bad fixture from an invalid submission? | Correct the contract and use fresh cases. Keep the published M94 result. |
 | M95 | Did the new controls improve the film and reduce rework? | Keep the accepted cut. Report the failed comparison and cost. |
 
 ### Test and commit routine
