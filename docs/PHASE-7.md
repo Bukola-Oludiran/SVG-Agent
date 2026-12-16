@@ -17,7 +17,9 @@ In *Waterfront Property*, Junior's eyes have to reach the hawker before his hand
 
 **M87.** The [reach editor](M87-REACH-PATHS.md) preserves all three switch presses while the path changes. Vee's wrist still looked disconnected with matching pivots. The example now checks the overlap of the painted parts too.
 
-**[Phase 7A](PHASE-7A.md) is in progress.** The [M87.1 inspector](M87-1-COVERAGE.md) now measures painted regions. [M87.2](M87-2-FACE-COVERAGE.md) adds reversible face patches and verifies blinks on two characters. [M87.3](M87-3-JOINT-COVERAGE.md) keeps the jaw, collar, sleeve and hand connected. [M87.4](M87-4-MOTION-INSPECTION.md) combines face, joint and handoff checks. The reviewer accepted the corrected connections and acting. Drawing quality remains open as M88 begins.
+**[Phase 7A](PHASE-7A.md) is in progress.** The [M87.1 inspector](M87-1-COVERAGE.md) now measures painted regions. [M87.2](M87-2-FACE-COVERAGE.md) adds reversible face patches and verifies blinks on two characters. [M87.3](M87-3-JOINT-COVERAGE.md) keeps the jaw, collar, sleeve and hand connected. [M87.4](M87-4-MOTION-INSPECTION.md) combines face, joint and handoff checks. The reviewer accepted the corrected connections and acting. Drawing quality remains open.
+
+**M88.** In [Last ferry](M88-WEIGHT.md), one viewer picked the heavy take before lift-off and cited the lifter's face. The same viewer picked it again with matched expressions and reversed positions. Both couriers can lead the lift.
 
 **Scope.** Keep the economy of the cutout shorts. Extend control over articulated acting, drawn transitions and high-energy effects. A still character can give the best performance in a shot. Preserve the director's choice to hold, snap, smear or move smoothly.
 

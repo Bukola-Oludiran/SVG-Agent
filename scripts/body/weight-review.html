@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last ferry · Motion review</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:3vw;background:#181629;color:#fff5e0;max-width:1450px;font:16px/1.55 system-ui}h1{font:italic 600 clamp(34px,5vw,68px) Georgia;margin:0}header,nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:12px}header,.row{justify-content:space-between}strong,summary{color:#ffbf68}button,select,.open{font:inherit;cursor:pointer;color:inherit;background:#342e4c;border:1px solid #605471;border-radius:8px;padding:6px 12px}button:hover,select:hover,.open:hover{background:#594066}#play{min-width:84px;background:#fdb759;color:#20152d;font-weight:700}input{accent-color:#ffc663}#stage{display:grid;gap:12px;margin:16px auto}article{max-width:980px;margin:auto;width:100%;min-width:0}svg{display:block;width:100%;height:auto;border-radius:10px}.row{margin-bottom:8px}#scrub{flex:1;min-width:80px}nav{margin:14px 0}small{letter-spacing:.14em;font-weight:650;color:#73e6d2}label{cursor:pointer}#legend{color:#ccff95}output,pre,textarea{font:14px/1.65 monospace}pre{white-space:pre-wrap;color:#c7c6ed}details{border-top:1px solid #46405e;padding:16px 0}summary{cursor:pointer}textarea{background:#241f37;border:1px solid #655a77;border-radius:10px;color:inherit;padding:12px;width:100%;height:320px}#open{max-width:220px}#status{overflow-wrap:anywhere}
+</style>
+<header><div><small>SVG-AGENT &nbsp; / &nbsp; 88 &nbsp; · &nbsp; 24 FPS</small><h1>Last ferry</h1></div>
+<nav><select id="mode" aria-label="Take"><option value="both">Compare</option><option value="0">Take A</option><option value="1">Take B</option></select>
+<label><input type="checkbox" id="reverse"> Swap roles</label><label><input type="checkbox" id="match"> Match faces</label>
+<label><input type="checkbox" id="close"> Grip detail</label>
+<label><input type="checkbox" id="guide"> Guides</label></nav></header>
+<main id="stage">
+<article id="take0"><div class="row"><strong>Take A</strong><span>Owner · <span id="ownership0"></span></span></div><div id="image0"></div><pre id="detail0"></pre></article>
+<article id="take1"><div class="row"><strong>Take B</strong><span>Owner · <span id="ownership1"></span></span></div><div id="image1"></div><pre id="detail1"></pre></article>
+</main>
+<nav><button id="play">Play</button><button id="before" aria-label="Previous frame">−1</button><button id="after" aria-label="Next frame">+1</button><input type="range" id="scrub" aria-label="Frame" min="0" max="143" value="0"><output id="time"></output></nav>
+<nav><button data-frame="0">Start</button><button data-frame="55">Before lift</button><button data-frame="68">Rise</button><button data-frame="85">Step</button><button id="pass">Transfer</button><button data-frame="125">Release</button></nav>
+<p id="legend">Green shows support, body mass and wrist width. Blue traces limbs. Gold marks the load point. Pink marks a free hand or foot. The vertical guide does not enforce balance.</p>
+<details><summary>Edit and reopen direction</summary>
+<p>Set the brace and hip drop in drawing units. Set shoulder delay and lift duration in frames. The two takes share the load point and handoff timing. Apply checks both takes. Save exports the last valid direction.</p>
+<textarea id="source" aria-label="Direction" spellcheck="false">PLAN_INPUT</textarea>
+<nav><button id="apply">Apply</button><button id="restore">Restore original</button><button id="save">Save direction</button><input type="file" id="open" aria-label="Reopen direction" accept=".json"></nav>
+<p id="status" role="status"></p></details>
+<script>REVIEW_SCRIPT</script></html>

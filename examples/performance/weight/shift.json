@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "load": [0, 12],
+  "receiverScale": 0.84,
+  "meet": 99,
+  "pass": 110,
+  "letGo": 116,
+  "takes": [
+    {"brace": 34, "drop": 20, "delay": 7, "lift": 30, "settle": 12, "lean": -8},
+    {"brace": 0, "drop": 2, "delay": 0, "lift": 15, "settle": 3, "lean": 6}
+  ]
+}
