@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "frames": 120,
+  "fps": 24,
+  "preRoll": 18,
+  "release": 18,
+  "settle": 117,
+  "recovery": 10,
+  "frequency": 0.52,
+  "damping": 0.63,
+  "limit": 13,
+  "parts": [
+    {
+      "id": "armL0",
+      "driver": "reveal",
+      "sign": -1,
+      "delay": 0,
+      "stop": 89
+    },
+    {
+      "id": "armL1",
+      "driver": "reveal",
+      "sign": -1,
+      "delay": 8,
+      "stop": 89
+    },
+    {
+      "id": "armL2",
+      "driver": "reveal",
+      "sign": -1,
+      "delay": 15,
+      "stop": 89
+    },
+    {
+      "id": "armL3",
+      "driver": "reveal",
+      "sign": -1,
+      "delay": 4,
+      "stop": 89
+    },
+    {
+      "id": "armR0",
+      "driver": "reveal",
+      "sign": 1,
+      "delay": 11,
+      "stop": 89
+    },
+    {
+      "id": "armR1",
+      "driver": "reveal",
+      "sign": 1,
+      "delay": 2,
+      "stop": 89
+    },
+    {
+      "id": "armR2",
+      "driver": "reveal",
+      "sign": 1,
+      "delay": 18,
+      "stop": 89
+    },
+    {
+      "id": "armR3",
+      "driver": "reveal",
+      "sign": 1,
+      "delay": 6,
+      "stop": 89
+    }
+  ]
+}

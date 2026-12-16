@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revelation · Timing review</title>
+<style>
+*{box-sizing:border-box}body{background:#101127;color:#fff7e4;max-width:1680px;margin:auto;padding:2.5vw;font:16px/1.5 system-ui}
+main{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}section{min-width:0}article{aspect-ratio:16/9;background:#080624;position:relative;overflow:hidden;border-radius:8px}
+h1{font:600 clamp(30px,4vw,54px) Georgia;margin:0}header,nav,.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header,.row{justify-content:space-between}small{font-weight:650;letter-spacing:.13em;color:#90eadb}h3{font-size:17px;margin:14px 0 8px;font-weight:600}
+nav{margin:16px 0}button,select,.open{border:1px solid #665382;font-size:15px;background:#292745;color:inherit;padding:9px 14px;border-radius:8px;cursor:pointer}
+button:hover,select:hover,.open:hover{background:#52466b}input{accent-color:#8de6db}#play{background:#8de6db;color:#17182a;font-weight:600;min-width:85px}#scrub{flex:1;min-width:80px}
+#delays{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}#delays label{background:#22203c;border-radius:10px;padding:12px 16px}#delays input{width:100%}output,.time{font:14px monospace;color:#87e3d8}
+p{color:#c5c3e1}details{border-top:1px solid #3d365b;padding:16px 0}summary{color:#ffc682;cursor:pointer}textarea{font:14px/1.4 monospace;color:#fbf4e0;background:#211e36;border:1px solid #65527e;padding:12px;border-radius:10px;margin-top:12px;width:100%;height:290px}#file{max-width:220px}
+article>div{position:absolute;inset:0}#stage.single{grid-template-columns:1fr;max-width:1040px;margin:auto}#status{overflow-wrap:anywhere}
+@media(max-width:760px){main,#delays{grid-template-columns:1fr 1fr}section:last-child{grid-column:1/-1}header{gap:0}}
+</style>
+<header><div><small>SVG-AGENT &nbsp; / &nbsp; 89 &nbsp; · &nbsp; 24 FPS</small><h1>Revelation</h1></div>
+<nav><select id="mode" aria-label="View"><option value="all">Compare three takes</option><option value="0">A · Linked</option><option value="1">B · Offset keys</option><option value="2">C · Jointed spring</option></select>
+<label><input type="checkbox" id="guides"> Arm guides</label>
+<select id="speed" aria-label="Speed"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option></select></nav></header>
+<main id="stage"></main>
+<nav><button id="play">Play</button><button id="prev" aria-label="Previous frame">−1</button><button id="next" aria-label="Next frame">+1</button><input id="scrub" type="range" min="0" max="119" value="0" aria-label="Frame"><output id="time"></output></nav>
+<nav><button data-frame="0">Reveal</button><button data-frame="76">First reversal</button><button data-frame="94">Late reversal</button><button id="end">Settle</button></nav>
+<div class="row"><h3>Delay in frames</h3><small>LEFT AND RIGHT FROM THE VIEWER’S SEAT</small></div>
+<p>Each row of four controls runs from the top arm to the lowest. Apply changes updates B and C. A keeps the original timing.</p>
+<div id="delays"></div>
+<nav><button id="apply">Apply changes</button><button id="restore">Restore original</button><button id="save">Save timing</button><input type="file" id="file" accept=".json" aria-label="Open timing"></nav>
+<p id="status" role="status">Preview uses the Film player. Run overlap-build on saved timing to check all attachments at both scales.</p>
+<details><summary>Spring, stop and driver settings</summary><p>All times are local frames. The first local frame is film frame 87. Frequency is in hertz. Travel limits are in degrees. Save exports the last applied timing.</p><textarea id="recipe" spellcheck="false" aria-label="Timing recipe"></textarea></details>
+<script type="application/json" id="input">SCENE_JSON</script><script>PLAYER_JS</script></html>

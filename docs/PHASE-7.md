@@ -25,6 +25,8 @@ In *Waterfront Property*, Junior's eyes have to reach the hawker before his hand
 
 **Numbering.** The Phase 6 draft put an original short at M84. This plan gives that number to the first Phase 7 milestone. *The Sky That Answered* already supplies a 45-second Meridian film. Reuse it as a control. Test the proposed six-frame delay and cuff edit in M93. Carry the moving grip, fold, weather and delivery requirements into M95. The existing film alone does not close those tests.
 
+**M89.** [Revelation](M89-OVERLAP.md) keeps offset keys for the eight arms. The reviewer found the offset and jointed takes visually equivalent during speech. A separate cuff, hair and badge test verifies follow-through after a hard stop. Use these cases for M89.1.
+
 ### Decisions after the retakes
 
 **Keep the existing solvers.** Try a change to timing or a replacement drawing first. Build a new solver only when a repeatable test shows a constraint that the current tools cannot maintain. Record the counterexample and compare the alternative on the same shot.
