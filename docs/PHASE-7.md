@@ -31,7 +31,9 @@ In *Waterfront Property*, Junior's eyes have to reach the hawker before his hand
 
 **M90.** The [dialogue rehearsal](M90-DIALOGUE.md) preserves the hawker's first glance and the 14-frame pause when Junior's call grows by 49 frames. A three-frame blink hides half of an early glance. Nigerian Pidgin phrasing, stress and pronunciation still need fluent review.
 
-**M91.** In [Last Stop](M91-BREAKDOWNS.md), the speaking turn changes drawings at the nose crossing. Three recoil strengths and two exposure rates retain the brake impact at frame 61. M91.1 will compare the shaped sleeve with a reusable bend.
+**M91.** In [Last Stop](M91-BREAKDOWNS.md), the speaking turn changes drawings at the nose crossing. Three recoil strengths and two exposure rates retain the brake impact at frame 61.
+
+**M91.1.** [Joint studies](M91-1-JOINTS.md) transfers the sleeve binding to a mirrored knee. A wider check caught small gaps in the M84 wedges on six frames. A continuous rim closed the press across all 27 frames. Keep M84 as a control. Use the surface binding for changing contours, folds and stripes. M92 checks staging and continuity.
 
 ### Decisions after the retakes
 

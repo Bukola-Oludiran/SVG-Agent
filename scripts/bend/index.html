@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Joint studies · SVG-Agent</title>
+<style>
+*{box-sizing:border-box}body{color:#e3f2f1;background:#091829;margin:0 auto;padding:3vw;font:15px system-ui;max-width:1480px}
+header,nav,label,.pair{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header,label,.pair{justify-content:space-between}
+h1{font:normal clamp(28px,4vw,50px) Georgia;margin:6px 0 18px}small,output,#status{color:#89e0d5;font:14px monospace}
+main{display:grid;grid-template-columns:1fr 300px;gap:22px;margin-top:14px}aside,article{min-width:0}aside{background:#142942;padding:18px;border-radius:15px}
+button,select,.file{font:inherit;background:#24425a;color:inherit;border:none;border-radius:7px;padding:10px 13px;cursor:pointer}button:hover,.file:hover{background:#325874}button:disabled{opacity:.46;cursor:default}#save,#play{background:#89e0d5;color:#092235;font-weight:650}
+label{margin:10px 0}input[type=range]{accent-color:#8ee1d6;width:100%;margin:0;cursor:pointer}
+svg,img{display:block;width:100%;height:auto;border-radius:12px}#screen{touch-action:none}circle[data-node]{cursor:grab}p{line-height:1.5;color:#adbdcb}summary{cursor:pointer;margin:16px 0}hr{border:1px solid #29435d;margin:16px 0}#status{margin:16px 0;display:block;overflow-wrap:anywhere}
+@media(max-width:900px){main{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr;gap:8px}aside>*:last-child{grid-column:1/-1}}
+</style>
+<header><div><small>SVG-AGENT  /  M91.1</small><h1>Joint studies</h1></div>
+<nav><button id="undo">Undo</button><button id="reset">Restore</button><label class="file">Open plan<input hidden id="load" type="file" accept=".json"></label><button id="save">Save plan</button></nav></header>
+<main><article><div id="screen"></div>
+<label>Frame <output id="read"></output><input aria-label="Frame" type="range" id="frame" min="0"></label>
+<nav><button id="play">Play</button><button id="rest">Rest</button><button id="peak">Deep bend</button><button id="reverse">Reverse</button><button id="film">Export film</button></nav>
+<span id="status" role="status"></span>
+<details><summary>Compare the three switch presses</summary><img alt="Deep bend at 461, elbow at 464 and switch at 478" src="data:image/png;base64,PLATE_DATA"><p>The open seam uses the M84 motion with its wedges removed. Both repairs keep the original hand motion. Rebuild the plan for new press evidence.</p></details></article>
+<aside><div><div class="pair"><strong>Binding</strong><select id="part" aria-label="Binding"><option value="elbow">Sleeve</option><option value="knee">Knee</option></select></div>
+<div id="controls"></div><label>Fold above stripe<input id="front" type="checkbox"></label></div>
+<div><hr><label>Show sections<input id="guide" type="checkbox"></label><label>Correct outer edge<input id="edit" type="checkbox"></label>
+<p id="help">Pause at a bend. Enable the outer edge control and drag a white point. The adjustment fades on either side of that angle.</p><button id="clear">Clear correction</button><hr><label>Draw fold on this frame<input id="ink" type="checkbox"></label><button id="erase">Remove frame override</button></div>
+<p id="metric"></p></aside></main>
+<script type="application/json" id="data">BOOT_JSON</script><script>PLAYER_JS</script></html>

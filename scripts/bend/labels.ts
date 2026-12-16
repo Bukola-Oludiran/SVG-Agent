@@ -1,0 +1,33 @@
+// Single stroke lettering keeps the study independent of system fonts.
+const alphabet: Record<string, string> = {
+  '0': 'M1 0H5L6 1V9L5 10H1L0 9V1ZM0 8L6 2',
+  '1': 'M0 2L3 0V10M0 10H6',
+  '2': 'M0 2L2 0H5L6 1V4L0 10H6',
+  '3': 'M0 0H5L6 1V4L5 5H2M5 5L6 6V9L5 10H0',
+  '4': 'M5 10V0L0 7H6',
+  '5': 'M6 0H0V5H5L6 6V9L5 10H0',
+  '6': 'M5 0L0 5V9L1 10H5L6 9V6L5 5H0',
+  '7': 'M0 0H6L1 10',
+  '8': 'M1 0H5L6 1V4L5 5H1L0 4V1ZM1 5L0 6V9L1 10H5L6 9V6L5 5',
+  '9': 'M1 10L6 5V1L5 0H1L0 1V4L1 5H6',
+  '°': 'M1 0H4V3H1Z',
+  '-': 'M0 5H6',
+  '/': 'M0 10L6 0',
+  B: 'M0 0H5L6 1V4L5 5H0M5 5L6 6V9L5 10H0V0',
+  D: 'M0 0H4L6 2V8L4 10H0Z',
+  E: 'M6 0H0V10H6M0 5H5',
+  I: 'M1 0H5M3 0V10M1 10H5',
+  J: 'M1 0H6V8L4 10H1L0 9',
+  K: 'M0 0V10M6 0L0 6M2 4L6 10',
+  L: 'M0 0V10H6',
+  M: 'M0 10V0L3 6L6 0V10',
+  N: 'M0 10V0L6 10V0',
+  O: 'M2 0H4L6 2V8L4 10H2L0 8V2Z',
+  R: 'M0 10V0H5L6 1V4L5 5H0M2 5L6 10',
+  S: 'M6 1L5 0H1L0 1V4L1 5H5L6 6V9L5 10H1L0 9',
+  T: 'M0 0H6M3 0V10',
+  U: 'M0 0V8L2 10H4L6 8V0',
+  V: 'M0 0L3 10L6 0',
+}
+export const label = (str: string, x: number, y: number, size: number) =>
+  `<g transform="translate(${x} ${y}) scale(${size})" fill="none" stroke="#a1dfdc" stroke-width="1.4">${[...str].map((l, i) => (l === ' ' ? '' : `<path transform="translate(${i * 12 - (str.length - 1) * 6 - 3} 0)" d="${alphabet[l]}"/>`)).join('')}</g>`

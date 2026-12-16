@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "keys": [
+    [0, 0],
+    [10, -32],
+    [28, 116],
+    [35, 116],
+    [51, 0],
+    [68, -108],
+    [78, -108],
+    [95, 0]
+  ],
+  "overrides": [],
+  "elbow": {
+    "id": "elbow",
+    "pivot": [324, 348],
+    "mirror": false,
+    "influence": 130,
+    "cuff": 154,
+    "radii": [43, 46, 37, 36, 32],
+    "perspective": 1,
+    "compression": 0.12,
+    "stretch": 0.27,
+    "falloff": 0.95,
+    "guide": 0.21,
+    "foldAbove": true,
+    "correction": {
+      "from": 70,
+      "at": 116,
+      "to": 135,
+      "offsets": [0, 1, 5, 2, 0]
+    }
+  },
+  "knee": {
+    "id": "knee",
+    "pivot": [956, 348],
+    "mirror": true,
+    "influence": 144,
+    "cuff": 174,
+    "radii": [59, 52, 41, 45, 35],
+    "perspective": 0.96,
+    "compression": 0.12,
+    "stretch": 0.27,
+    "falloff": 0.95,
+    "guide": 0.21,
+    "foldAbove": true
+  },
+  "press": { "stretch": 0.06 }
+}
