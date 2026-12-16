@@ -5,6 +5,7 @@ import { resolve, join } from 'node:path'
 import { tmpdir, homedir } from 'node:os'
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
+import { skillVersion } from './release.mjs'
 import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
 
@@ -52,7 +53,7 @@ for (const directory of [source, scratch]) {
 const bundle = createHash('sha256')
   .update(JSON.stringify(manifest.map((row) => [row.name, row.sha256])))
   .digest('hex')
-assert(manifest.every((row) => row.version === 'M94' && row.bundle === bundle))
+assert(manifest.every((row) => row.version === skillVersion && row.bundle === bundle))
 // Prove a wrapper catches drift in another role, including references.
 writeFileSync(join(scratch, folder('animate'), 'references/shot.md'), 'drift')
 assert.throws(
@@ -67,7 +68,7 @@ assert.throws(
 )
 console.log(
   JSON.stringify(
-    { version: 'M94', bundle, manifest, wrappers: 8, driftRejected: true },
+    { version: skillVersion, bundle, manifest, wrappers: 8, driftRejected: true },
     null,
     2,
   ),

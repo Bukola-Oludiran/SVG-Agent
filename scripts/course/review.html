@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SVG-Agent · Motion review</title>
+<style>
+*{box-sizing:border-box}body{color:#f4f3ec;background:#111417;margin:0;font:14px system-ui,sans-serif}main{margin:20px auto 30px;width:min(1120px,95vw)}h1{font-size:clamp(16px,2.35vw,26px);margin:0;font-weight:630;letter-spacing:-.04em}header,nav,#status{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}header{justify-content:space-between;margin-bottom:16px}#viewport{width:100%;position:relative;background:#080a0c;overflow:hidden;border-radius:6px}#screen,canvas{position:absolute;inset:0;width:100%;height:100%}canvas{pointer-events:none}button,select{font:inherit;background:#22282d;color:inherit;border:1px solid #343b40;padding:8px 13px;border-radius:7px;cursor:pointer}button:hover,select:hover{border-color:#eab174}button[aria-pressed=true],#play{background:#ffbe74;color:#231e19;border-color:#ffbe74}#play{min-width:70px;font-weight:600}output,#status,header span{font:13px ui-monospace,monospace;color:#d5d8d9}#phase{color:#ffc996}#status{justify-content:space-between}#jump{display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid #383d41;margin-top:17px;padding-top:13px}#jump button{font-size:12px;background:none;padding:4px 9px}#frame{width:100%;margin:10px 0;accent-color:#ffbe74;cursor:pointer}small{color:#a5afb7;line-height:1.6;display:block;margin-top:14px}#time{margin-left:auto}#timing{font-size:12px;margin-left:auto;color:#ffc996}#error{color:#ffb1ac;white-space:pre-wrap}
+/* Keep the two active SVG surfaces separate from overlay repaints.
+   At fractional zoom a partial repaint can change antialiased edge pixels. */
+#screen div>svg{will-change:opacity}
+</style>
+<main>
+ <header><h1>Motion review</h1><span>SVG-Agent &nbsp; / &nbsp; COURSE</span></header>
+ <div id="viewport"><div id="screen"></div><canvas id="overlay"></canvas></div>
+ <input id="frame" type="range" min="0" value="0" aria-label="Current frame">
+ <div id="status"><strong id="phase"></strong><output id="touch"></output><output id="time"></output></div>
+ <nav>
+ <button id="play">Play</button><button id="previous" aria-label="Previous frame">←</button><button id="next" aria-label="Next frame">→</button>
+ <select id="rate" aria-label="Playback speed"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option></select>
+ <select id="mode" aria-label="Playback priority"><option value="drawings">Every drawing</option><option value="clock">Real time</option></select>
+ <button id="guides" aria-pressed="false">Contacts</button>
+ <button id="onion" aria-pressed="false">Onion skin</button>
+ <button id="silhouette" aria-pressed="false">Silhouette</button>
+ <output id="timing"></output>
+ </nav>
+ <div id="jump"></div>
+ <small>Space plays or pauses. Every drawing can take longer on a slow computer. Real time can skip frames. Use the arrow keys to step through each drawing. The onion skin shows the last pose in coral and the next in blue. The camera stays on this frame. The dots mark planned contacts in green and free paws in amber. At a cut the dashed line joins the two head positions on screen. Check the final paint in the clean view.</small>
+ <pre id="error"></pre>
+</main>
+<script id="data" type="application/json">__TAKE__</script>
+<script>__PLAYER__</script>
+</html>

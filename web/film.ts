@@ -67,7 +67,7 @@ const acting = actingControls(() => project, sequences.current, async (film, fra
     await player?.seek(frame / film.fps);
 }, download, pause);
 function mountPlayer(project: FilmProject) {
-    return createFilm(stage, project, { onTime(t, shot, stats) {
+    return createFilm(stage, project, { prepareSvg: true, onTime(t, shot, stats) {
         const badge = el('particles');
         el('atmosphere').hidden = !stats;
         quality.disabled = matchMedia('(prefers-reduced-motion: reduce)').matches;

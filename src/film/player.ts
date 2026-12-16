@@ -15,6 +15,8 @@ export interface FilmOptions {
     transitions?: unknown;
     transitionMode?: 'effect' | 'cut';
     maxScenes?: 1 | 2;
+    /** Prepare short SVG sequences before playback. Retains detached scenes. */
+    prepareSvg?: boolean;
     particleQuality?: ParticleQuality;
     respectReducedMotion?: boolean;
     observeVisibility?: boolean;
@@ -89,6 +91,25 @@ export async function createFilm(container: HTMLElement, input: unknown, options
         compiled: ReturnType<typeof compileMotion>;
     };
     const cache = new Map<number, Mounted>();
+    const prepared = new Map<number, Mounted>();
+    // Warm bounded, vector-only reviews off the playback clock. Detach each
+    // prepared shot before measuring the next. No WebGL contexts are parked.
+    async function prepareDrawings() {
+        if (!options.prepareSvg || program || film.shots.length < 2 || film.shots.length > 24) return;
+        let size = 0;
+        for (const shot of film.shots) {
+            const a = film.projects[shot.project]!.asset;
+            if (a.kind !== 'svg') return;
+            size += a.source.length;
+            if (size > 12 * 1024 * 1024) return;
+        }
+        for (let i = 0; i < film.shots.length; i++) {
+            const m = await mount(i);
+            m.plate.remove();
+            cache.delete(i);
+            prepared.set(i, m);
+        }
+    }
     const media = matchMedia('(prefers-reduced-motion: reduce)');
     const reduced = () => options.respectReducedMotion !== false && media.matches;
     let quality = options.particleQuality ?? 'final';
@@ -113,7 +134,7 @@ export async function createFilm(container: HTMLElement, input: unknown, options
     const resize = new ResizeObserver(fit);
     resize.observe(container);
     const remove = (index: number) => { const m = cache.get(index); if (m) {
-        m.renderer.destroy();
+        if (!prepared.has(index)) m.renderer.destroy();
         m.plate.remove();
         cache.delete(index);
     } };
@@ -125,6 +146,13 @@ export async function createFilm(container: HTMLElement, input: unknown, options
         for (const key of cache.keys())
             if (cache.size >= 2 && key !== active)
                 remove(key);
+        const ready = prepared.get(index);
+        if (ready) {
+            ready.node.style.visibility = 'hidden';
+            composition.append(ready.plate);
+            cache.set(index, ready);
+            return ready;
+        }
         const node = document.createElement('div');
         node.style.cssText = `position:absolute;width:${film.width}px;height:${film.height}px;visibility:hidden;transform-origin:0 0`;
         const plate = program ? document.createElement('div') : node;
@@ -297,10 +325,24 @@ export async function createFilm(container: HTMLElement, input: unknown, options
     document.addEventListener('visibilitychange', visibility);
     const observer = options.observeVisibility === false ? undefined : new IntersectionObserver(entries => { visible = entries[0]?.isIntersecting ?? true; visibility(); });
     observer?.observe(container);
-    function destroy() { if (dead)
-        return; dead = true; wanted = false; ++serial; stop(); sound?.destroy(); resize.disconnect(); observer?.disconnect(); media.removeEventListener('change', onReduced); document.removeEventListener('visibilitychange', visibility); for (const key of cache.keys())
-        remove(key); viewport.remove(); }
+    function destroy() {
+        if (dead) return;
+        dead = true;
+        wanted = false;
+        ++serial;
+        stop();
+        sound?.destroy();
+        resize.disconnect();
+        observer?.disconnect();
+        media.removeEventListener('change', onReduced);
+        document.removeEventListener('visibilitychange', visibility);
+        for (const key of cache.keys()) remove(key);
+        for (const m of prepared.values()) m.renderer.destroy();
+        prepared.clear();
+        viewport.remove();
+    }
     try {
+        await prepareDrawings();
         await seek(0);
     }
     catch (e) {

@@ -1,3 +1,4 @@
+import { skillVersion } from './release.mjs'
 import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, lstatSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -30,7 +31,7 @@ for (const role of ['draw', 'rig', 'animate', 'direct']) {
   )
   if (!a['SKILL.md'] || drift.length) process.exitCode = 1
   results.push({
-    version: 'M94',
+    version: skillVersion,
     name,
     sha256: createHash('sha256').update(JSON.stringify(a)).digest('hex'),
     files: Object.keys(a).length,

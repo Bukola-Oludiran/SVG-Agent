@@ -1,9 +1,11 @@
 ---
 name: svg-agent-draw
-description: Draw editable SVG or MoonXML artwork for SVG-Agent. Use for silhouettes, brushwork, materials, model sheets, named layers and motion-ready replacement art.
+description: Draw editable SVG or MoonXML artwork for SVG-Agent. Use for silhouettes, brushwork, materials, model sheets, motion-ready replacement art and animal markings.
 ---
 
 # Prepare artwork for motion
+
+For a moving side-view quadruped, first check the [course art slots](../svg-agent-direct/references/course.md#draw-the-character-and-set). Sketch a recognizable silhouette, a face, a second expression and a distinctive moving mark. Let the engine place the drawing on the solved body. Verify named groups with `film.sh course art` from the direct skill. Keep the sky and distant detail quiet along the leap. Check the muzzle, tail tip and paw separation in the final camera. For a still drawing use the tools below.
 
 Start with the silhouette, the intended focal point and three value masses. At thumbnail size, check which edge draws the eye first. Remove strokes until each remaining mark explains a plane, overlap or reflection. Read [drawing a new shot](references/shot.md) for nib choice, contour edits, lighting passes and the shared files for animation.
 

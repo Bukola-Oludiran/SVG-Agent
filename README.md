@@ -16,6 +16,10 @@ Open `pickup-player/film.html` to watch the two-shot film offline. To use Vector
 
 [Edit a reach or plant a foot](docs/CONTACTS.md) in Motion Studio. Drag targets, preview the solution, correct a missed pickup and bake ordinary keyframes. The moving leg example checks a planted foot under a mirrored, moving parent. The capture helper measures contact from the rendered SVG.
 
+## Animate a rooftop chase
+
+Run `npm run film -- course init route` and `npm run film -- course build route first-take`. Open `first-take/review.html` to step through the paws, arc and landing. The [course guide](skills/svg-agent-direct/references/course.md) covers custom drawings and timing changes. Build [Afterglow](docs/M96-COURSE.md) for the full short with sound. The [Phase 8 notes](docs/PHASE-8.md) explain the research and independent tests.
+
 ## Reuse an action
 
 Run `npm run demo:repertoire -- repertoire-demo` to transfer the pickup from a robot to a fox. [The performance guide](docs/REPERTOIRE.md) covers character profiles, shot-specific holds, cut checks and portable export.

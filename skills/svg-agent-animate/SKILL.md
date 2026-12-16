@@ -1,9 +1,11 @@
 ---
 name: svg-agent-animate
-description: Animate SVG-Agent artwork using key poses, drawing exposures, blinks, guided inbetweens and contact checks. Revise timing and inspect difficult frames.
+description: Animate SVG-Agent artwork using key poses, drawing exposures, blinks, guided inbetweens and contact checks. Time runs, jumps and climbs. Revise timing and inspect difficult frames.
 ---
 
 # Animate an existing drawing
+
+For a fast side-view quadruped, use the direct skill’s [course workflow](../svg-agent-direct/references/course.md) before writing any gait or camera code. Check the two distinct airborne shapes, last rear push, first forepaw, compression, braking step and hold. Move a landing with `course retime`. Use a short event-relative accent for an awkward free leg. For anatomy or views outside that rig, plan replacement drawings with the workflow below.
 
 For a new shot read [blocking, exposure and timing](references/shot.md). Block the extremes and the contact first. For a visible blink, use mutually exclusive eyelid drawings or a clipped opening. Keep the eye globe at its authored size. Verify closure with the full shot camera.
 

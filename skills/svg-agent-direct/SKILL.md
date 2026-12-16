@@ -1,11 +1,13 @@
 ---
 name: svg-agent-direct
-description: Direct SVG-Agent shots and films. Assemble an editable shot, retime a selected action, review continuity across cuts and deliver offline playback or MP4.
+description: Direct SVG-Agent shots and films, including animal runs, parkour and obstacle courses. Assemble an editable shot, retime a selected action, review continuity across cuts and deliver offline playback or MP4.
 ---
 
 # Direct an editable short film
 
-For new work read [the shot handoff](references/shot.md). It covers the shared files, a single-shot builder, local paint and timing revisions, and the checks before delivery. Track the camera, light, sound and weather on one film clock. Keep the editable source with the rendered result.
+For a side-view running animal, start with the [course workflow](references/course.md). Use `scripts/film.sh course` for blocking, paw contacts, the camera, editable Film v1 and the browser proof. Choose it when the cat-like four-legged anatomy fits. Draw the character and setting for the brief. Use the general shot workflow for turns, other anatomy, dialogue or independent camera axes.
+
+For general shots read [the shot handoff](references/shot.md). It covers the shared files, a single-shot builder, local paint and timing revisions, and the checks before delivery. Track the camera, light, sound and weather on one film clock. Keep the editable source with the rendered result.
 
 For the fixed cast in *The Long Way*, use the [M55 rehearsal](references/rehearsal.md) and `docs/REHEARSAL.md`. For other subjects use the general shot tools. Run this skill's wrapper with `--version` to check all four folders against the selected checkout.
 

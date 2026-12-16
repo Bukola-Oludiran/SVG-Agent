@@ -1,9 +1,11 @@
 ---
 name: svg-agent-rig
-description: Plan SVG-Agent attachments, pivots, deforming contours, surfaces, meshes and occlusion changes. Bind joints and check extreme poses and hand contacts.
+description: Plan SVG-Agent attachments, pivots, deforming contours, surfaces, meshes and occlusion changes. Bind joints and check extreme poses, hands and four-paw contacts.
 ---
 
 # Plan a rig for the drawing
+
+For a side-view cat-like animal, check the [course rig](../svg-agent-direct/references/course.md) first. Its support rectangles, four contact windows, spine, hocks and delayed tail already share one clock. Set body scale and direction before placing the ledges. Use `course check` for reach and slip, `course art` for source inspection and `course proof` for the final camera. For different anatomy, turns or a custom rig, use the methods below.
 
 For new artwork, start with [rig choices and extreme poses](references/shot.md). Mark the protected shapes, their pivots, the visible grip and what passes in front. A rigid group often suffices. Use the mesh procedure below when the surface must bend.
 
