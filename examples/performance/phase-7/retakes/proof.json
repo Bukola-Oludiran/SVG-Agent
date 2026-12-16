@@ -1,0 +1,59 @@
+{
+  "eyesChanged": [
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    177,
+    178,
+    179
+  ],
+  "otherOutsideCuff": [],
+  "identicalSourceExceptStripeAnd16Keys": true,
+  "sourceRebuildMatches": true,
+  "mix": "28f9449073bbc4acd923be66fdeb40fb653c26e5d4898d91edd286f1562b0f53",
+  "aac1": "cbcef8094e0db6181bec2419da280cef1e804eac7dfde09fc726536e0f8a93f7",
+  "aac2": "cbcef8094e0db6181bec2419da280cef1e804eac7dfde09fc726536e0f8a93f7",
+  "first": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "24/1",
+        "duration": "8.000000",
+        "nb_frames": "192"
+      },
+      {
+        "codec_name": "aac",
+        "r_frame_rate": "0/0",
+        "duration": "8.000000",
+        "nb_frames": "376"
+      }
+    ]
+  },
+  "second": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "24/1",
+        "duration": "8.000000",
+        "nb_frames": "192"
+      },
+      {
+        "codec_name": "aac",
+        "r_frame_rate": "0/0",
+        "duration": "8.000000",
+        "nb_frames": "376"
+      }
+    ]
+  }
+}

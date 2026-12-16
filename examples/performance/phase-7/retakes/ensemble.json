@@ -1,0 +1,111 @@
+{
+  "id": "night-recital",
+  "source": "original-night-recital",
+  "family": "night-recital",
+  "role": "draw",
+  "brief": "A shy concert pianist peers over a piano, dips below the music, then pops up for a surprised bow. Draw a distinctive expressive head and collar, brace the collar on the stand at the end. Frame the reaction to the empty audience chairs. Revise the return to arrive four frames later than the supplied draft return at 21. Preserve the opening beat. No translations outside the frame.",
+  "scene": {
+    "back": [
+      [
+        "sky",
+        "#172038",
+        "M0 0h480v270h-480Z"
+      ],
+      [
+        "spot",
+        "#55568c",
+        "M53 121a116 116 0 1 0 232 0a116 116 0 1 0 -232 0"
+      ],
+      [
+        "seat",
+        "#c53b65",
+        "M350 130h66v89h-66Z"
+      ],
+      [
+        "row",
+        "#a52f5b",
+        "M425 130h49v89h-49Z"
+      ]
+    ],
+    "support": [
+      [
+        "piano",
+        "#11142c",
+        "M0 187h349v83h-349Z"
+      ],
+      [
+        "trim",
+        "#ffbd57",
+        "M0 187h349v6h-349Z"
+      ],
+      [
+        "score",
+        "#fff2ce",
+        "M202 135h111v52h-111Z"
+      ]
+    ],
+    "draw": [
+      [
+        "placeholder",
+        "#ffbd57",
+        "M119 61h73v126h-73Z"
+      ]
+    ],
+    "tip": [
+      156,
+      187
+    ],
+    "mark": [
+      156,
+      187
+    ],
+    "contact": [
+      25,
+      32
+    ],
+    "rig": [
+      135,
+      179
+    ],
+    "animate": {
+      "x": [
+        [
+          0,
+          0
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ]
+      ],
+      "rotation": [
+        [
+          0,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          13,
+          42
+        ],
+        [
+          21,
+          0
+        ]
+      ]
+    },
+    "direct": [
+      [
+        0,
+        240,
+        135,
+        1
+      ]
+    ]
+  }
+}

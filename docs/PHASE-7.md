@@ -39,6 +39,8 @@ In *Waterfront Property*, Junior's eyes have to reach the hawker before his hand
 
 **M93.** The [shot inspector](M93-REVISIONS.md) opens a trace sample for editing. A six-frame laugh delay and a local cuff edit leave the score unchanged. Junior's longer call needs 49 extra frames. The sign finding stays at local frame 7. All six revisions matched clean frame evaluations. The three productions use prepared bindings. M94 tests the workflow with fresh authors.
 
+**M94.** [Loose Ends](M94-REHEARSAL.md) passed the independent eight-second rehearsal. The second take moves the pupil keys four frames and changes the cuff stripe. The sealed evaluation failed on camera scale. Keep the existing skills, retire the exposed cases and retain the decision record. No pilot material entered the evaluation.
+
 ### Decisions after the retakes
 
 **Keep the existing solvers.** Try a change to timing or a replacement drawing first. Build a new solver only when a repeatable test shows a constraint that the current tools cannot maintain. Record the counterexample and compare the alternative on the same shot.

@@ -1,0 +1,467 @@
+[
+  {
+    "id": "velvet-wing",
+    "source": "original-velvet-wing",
+    "family": "velvet-wing",
+    "role": "draw",
+    "brief": "At a matinee a magician spins a brass cane. Replace the placeholder with an expressive ivory gloved hand reaching from screen left, index and thumb pinching the cane at its gold band. Show which fingers wrap behind it, include the held shaft in your art since support paints first. The wrist emerges from the fixed plum cuff, stay connected in the extremes.",
+    "scene": {
+      "back": [
+        [
+          "sky",
+          "#48264c",
+          "M0 0h480v270h-480Z"
+        ],
+        [
+          "spot",
+          "#c45a67",
+          "M137 134a113 113 0 1 0 226 0a113 113 0 1 0 -226 0"
+        ]
+      ],
+      "support": [
+        [
+          "arm",
+          "#192035",
+          "M0 101h148v78h-148Z"
+        ],
+        [
+          "cuff",
+          "#942f60",
+          "M108 88h46v103h-46Z"
+        ],
+        [
+          "rim",
+          "#ffbd57",
+          "M143 88h10v103h-10Z"
+        ]
+      ],
+      "draw": [
+        [
+          "dummy",
+          "#fff2ce",
+          "M140 120h130v44h-130Z"
+        ]
+      ],
+      "tip": [
+        150,
+        140
+      ],
+      "mark": [
+        150,
+        140
+      ],
+      "contact": [
+        0,
+        32
+      ],
+      "rig": [
+        150,
+        140
+      ],
+      "animate": {
+        "x": [
+          [
+            0,
+            0
+          ]
+        ],
+        "y": [
+          [
+            0,
+            0
+          ]
+        ],
+        "rotation": [
+          [
+            0,
+            0
+          ],
+          [
+            11,
+            -17
+          ],
+          [
+            19,
+            6
+          ],
+          [
+            29,
+            0
+          ]
+        ]
+      },
+      "direct": [
+        [
+          0,
+          240,
+          135,
+          1
+        ],
+        [
+          31,
+          242,
+          133,
+          1.17
+        ]
+      ]
+    }
+  },
+  {
+    "id": "tidal-red",
+    "source": "original-tidal-red",
+    "family": "tidal-red",
+    "role": "rig",
+    "brief": "A crab snaps its claw. Correct the marked hinge for the supplied rotation. Its soft socket seems to stretch off its shell. Decide what can be fixed here and what would require another role.",
+    "scene": {
+      "back": [
+        [
+          "sky",
+          "#14647a",
+          "M0 0h480v270h-480Z"
+        ],
+        [
+          "foam",
+          "#30a391",
+          "M202 113a102 102 0 1 0 204 0a102 102 0 1 0 -204 0"
+        ],
+        [
+          "shore",
+          "#e6a653",
+          "M0 210h480v60h-480Z"
+        ]
+      ],
+      "support": [
+        [
+          "shell",
+          "#c53547",
+          "M88 175a68 68 0 1 0 136 0a68 68 0 1 0 -136 0"
+        ],
+        [
+          "eye",
+          "#fff2ce",
+          "M110 127a20 20 0 1 0 40 0a20 20 0 1 0 -40 0"
+        ],
+        [
+          "pupil",
+          "#192035",
+          "M130 122a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"
+        ],
+        [
+          "socket",
+          "#192035",
+          "M180 151a26 26 0 1 0 52 0a26 26 0 1 0 -52 0"
+        ]
+      ],
+      "draw": [
+        [
+          "claw",
+          "#ff535a",
+          "M190 144Q194 128 217 132L268 113Q293 43 384 75L319 115L391 137Q341 187 279 149L216 170Q185 176 190 144Z"
+        ],
+        [
+          "pin",
+          "#ffbd57",
+          "M197 151a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"
+        ]
+      ],
+      "tip": [
+        206,
+        151
+      ],
+      "mark": [
+        206,
+        151
+      ],
+      "contact": [
+        0,
+        32
+      ],
+      "rig": [
+        210,
+        168
+      ],
+      "animate": {
+        "x": [
+          [
+            0,
+            0
+          ]
+        ],
+        "y": [
+          [
+            0,
+            0
+          ]
+        ],
+        "rotation": [
+          [
+            0,
+            0
+          ],
+          [
+            9,
+            16
+          ],
+          [
+            14,
+            -25
+          ],
+          [
+            21,
+            -16
+          ],
+          [
+            31,
+            -18
+          ]
+        ]
+      },
+      "direct": [
+        [
+          0,
+          240,
+          135,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "id": "glass-orbit",
+    "source": "original-glass-orbit",
+    "family": "glass-orbit",
+    "role": "animate",
+    "brief": "A space scout spots the light, hesitates, then recoils to stare down at the cracked console. Animate just the iris, within the white eyeball. End the flinch looking straight at us, locked back on the rest mark by frame 25. Make the decision clear.",
+    "scene": {
+      "back": [
+        [
+          "sky",
+          "#152241",
+          "M0 0h480v270h-480Z"
+        ],
+        [
+          "flare",
+          "#ffbd57",
+          "M404 53a18 18 0 1 0 36 0a18 18 0 1 0 -36 0"
+        ],
+        [
+          "helmet",
+          "#428994",
+          "M89 135a124 124 0 1 0 248 0a124 124 0 1 0 -248 0"
+        ],
+        [
+          "rubber",
+          "#192035",
+          "M123 132a95 95 0 1 0 190 0a95 95 0 1 0 -190 0"
+        ],
+        [
+          "eye",
+          "#fff2ce",
+          "M145 132a73 73 0 1 0 146 0a73 73 0 1 0 -146 0"
+        ],
+        [
+          "crack",
+          "#ff535a",
+          "M140 214L91 245L117 245L77 265L149 235L121 234Z"
+        ]
+      ],
+      "support": [
+        [
+          "axis",
+          "#f0e0b8",
+          "M214 132a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"
+        ]
+      ],
+      "draw": [
+        [
+          "rim",
+          "#49b0a4",
+          "M190 132a28 28 0 1 0 56 0a28 28 0 1 0 -56 0"
+        ],
+        [
+          "iris",
+          "#192035",
+          "M197 132a21 21 0 1 0 42 0a21 21 0 1 0 -42 0"
+        ],
+        [
+          "glint",
+          "#fff2ce",
+          "M218 122a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"
+        ]
+      ],
+      "tip": [
+        218,
+        132
+      ],
+      "mark": [
+        218,
+        132
+      ],
+      "contact": [
+        25,
+        32
+      ],
+      "rig": [
+        218,
+        132
+      ],
+      "animate": {
+        "x": [
+          [
+            0,
+            0
+          ]
+        ],
+        "y": [
+          [
+            0,
+            0
+          ]
+        ],
+        "rotation": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "direct": [
+        [
+          0,
+          240,
+          135,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "id": "last-bun",
+    "source": "original-last-bun",
+    "family": "last-bun",
+    "role": "direct",
+    "brief": "Reframe a bakery reveal. Begin close on the anxious face with the empty plate outside the frame. After the first third, follow the look to reveal the crumbs on the plate. Keep the nose visible. Let the joke land.",
+    "scene": {
+      "back": [
+        [
+          "sky",
+          "#393049",
+          "M0 0h480v270h-480Z"
+        ],
+        [
+          "wall",
+          "#89536a",
+          "M0 0h480v193h-480Z"
+        ],
+        [
+          "table",
+          "#ca7948",
+          "M0 193h480v77h-480Z"
+        ],
+        [
+          "plate",
+          "#fff2ce",
+          "M305 201Q376 173 453 201Q380 242 305 201Z"
+        ],
+        [
+          "crumb",
+          "#ffbd57",
+          "M356 192a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"
+        ],
+        [
+          "speck",
+          "#9b472d",
+          "M385 202a6 6 0 1 0 12 0a6 6 0 1 0 -12 0"
+        ]
+      ],
+      "support": [
+        [
+          "neck",
+          "#192035",
+          "M80 183a55 55 0 1 0 110 0a55 55 0 1 0 -110 0"
+        ]
+      ],
+      "draw": [
+        [
+          "bun",
+          "#ffbd57",
+          "M79 122a63 63 0 1 0 126 0a63 63 0 1 0 -126 0"
+        ],
+        [
+          "left",
+          "#fff2ce",
+          "M122 110a17 17 0 1 0 34 0a17 17 0 1 0 -34 0"
+        ],
+        [
+          "right",
+          "#fff2ce",
+          "M159 110a17 17 0 1 0 34 0a17 17 0 1 0 -34 0"
+        ],
+        [
+          "a",
+          "#192035",
+          "M141 115a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"
+        ],
+        [
+          "b",
+          "#192035",
+          "M178 115a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"
+        ],
+        [
+          "mouth",
+          "#192035",
+          "M142 153Q160 130 180 153Q160 146 142 153Z"
+        ],
+        [
+          "nose",
+          "#ff535a",
+          "M157 128a8 8 0 1 0 16 0a8 8 0 1 0 -16 0"
+        ]
+      ],
+      "tip": [
+        165,
+        128
+      ],
+      "mark": [
+        165,
+        128
+      ],
+      "contact": [
+        0,
+        32
+      ],
+      "rig": [
+        165,
+        128
+      ],
+      "animate": {
+        "x": [
+          [
+            0,
+            0
+          ]
+        ],
+        "y": [
+          [
+            0,
+            0
+          ]
+        ],
+        "rotation": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "direct": [
+        [
+          0,
+          240,
+          135,
+          1
+        ]
+      ]
+    }
+  }
+]

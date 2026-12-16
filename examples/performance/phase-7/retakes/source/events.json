@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "points": {
+    "hand": {
+      "target": "hand",
+      "local": [
+        943,
+        420
+      ]
+    },
+    "spool": {
+      "target": "spool",
+      "local": [
+        943,
+        420
+      ]
+    },
+    "winding": {
+      "target": "winding",
+      "local": [
+        943,
+        420
+      ]
+    }
+  },
+  "events": [
+    {
+      "id": "F23",
+      "time": 0.9583333333333334,
+      "pairs": [
+        [
+          "hand",
+          "spool"
+        ],
+        [
+          "hand",
+          "winding"
+        ]
+      ]
+    },
+    {
+      "id": "F24",
+      "time": 1.0,
+      "pairs": [
+        [
+          "hand",
+          "spool"
+        ],
+        [
+          "hand",
+          "winding"
+        ]
+      ]
+    },
+    {
+      "id": "F24_5",
+      "time": 1.0208333333333333,
+      "pairs": [
+        [
+          "hand",
+          "spool"
+        ],
+        [
+          "hand",
+          "winding"
+        ]
+      ]
+    },
+    {
+      "id": "F25",
+      "time": 1.0416666666666667,
+      "pairs": [
+        [
+          "hand",
+          "spool"
+        ],
+        [
+          "hand",
+          "winding"
+        ]
+      ]
+    },
+    {
+      "id": "F27",
+      "time": 1.125,
+      "pairs": [
+        [
+          "hand",
+          "spool"
+        ],
+        [
+          "hand",
+          "winding"
+        ]
+      ]
+    },
+    {
+      "id": "F33",
+      "time": 1.375,
+      "pairs": [
+        [
+          "hand",
+          "spool"
+        ],
+        [
+          "hand",
+          "winding"
+        ]
+      ]
+    },
+    {
+      "id": "F64",
+      "time": 2.6666666666666665,
+      "pairs": [
+        [
+          "hand",
+          "spool"
+        ],
+        [
+          "hand",
+          "winding"
+        ]
+      ]
+    },
+    {
+      "id": "F70",
+      "time": 2.9166666666666665,
+      "pairs": [
+        [
+          "hand",
+          "spool"
+        ],
+        [
+          "hand",
+          "winding"
+        ]
+      ]
+    },
+    {
+      "id": "F75",
+      "time": 3.125,
+      "pairs": [
+        [
+          "hand",
+          "spool"
+        ],
+        [
+          "hand",
+          "winding"
+        ]
+      ]
+    },
+    {
+      "id": "F86",
+      "time": 3.5833333333333335,
+      "pairs": [
+        [
+          "hand",
+          "spool"
+        ],
+        [
+          "hand",
+          "winding"
+        ]
+      ]
+    },
+    {
+      "id": "F191",
+      "time": 7.958333333333333,
+      "pairs": [
+        [
+          "hand",
+          "spool"
+        ],
+        [
+          "hand",
+          "winding"
+        ]
+      ]
+    }
+  ]
+}

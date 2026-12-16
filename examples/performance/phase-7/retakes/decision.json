@@ -1,0 +1,1978 @@
+{
+  "rules": "bdc7baf8b4c9ba00e4665c33ebbc56d7b5f928bcf0c7cb2f4b5a95d3e1490914",
+  "selection": "incumbent",
+  "trials": {
+    "animate": {
+      "incumbent": {
+        "checked": 7,
+        "film": "080f03d33cca862693f1dae6dd7cde8ace2d4dcabd35055736da8428cfeb6410",
+        "hard": true,
+        "lost": [],
+        "peak": 0,
+        "points": 82.0,
+        "reading": "The eye checks the yellow dot, darts toward the red flash, then looks straight ahead again. It lingers on the first target and returns to center in smaller steps after the second glance.",
+        "renderer": [
+          "149.0.7827.55",
+          "v26.3.0"
+        ],
+        "response": "f840b3e94c3c881d6b3c8d09c9895f1d0128102b4ec2f5af4ed145bf0fcf9d3f",
+        "reviewer": "blindReviewer",
+        "scores": {
+          "acting": 4,
+          "drawing": 4,
+          "efficiency": 4,
+          "physics": 4,
+          "staging": 5,
+          "timing": 4
+        },
+        "seconds": 122.43698763847351,
+        "trace": "590fd8ef5dae6e895c1655f23b11c320fc853e6339193a8b75d2750bb919c133",
+        "uncertain": false,
+        "session": "grove",
+        "decisions": [
+          "The iris darts up and right to the light, then holds from frames 4 to 9.",
+          "It draws back slightly and checks the light again at frame 13.",
+          "It snaps down and left toward the crack, eases back 2 px on each axis and holds through frame 22.",
+          "It faces forward at frame 25 and stays centered through frame 31."
+        ],
+        "corrections": [
+          "The outer rim clears the white edge by at least 1.86 px in the pose calculations. Rendered timing and contact remain unverified."
+        ],
+        "edit": {
+          "x": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              4,
+              39
+            ],
+            [
+              9,
+              39
+            ],
+            [
+              11,
+              32
+            ],
+            [
+              13,
+              39
+            ],
+            [
+              17,
+              -30
+            ],
+            [
+              19,
+              -28
+            ],
+            [
+              22,
+              -28
+            ],
+            [
+              25,
+              0
+            ],
+            [
+              31,
+              0
+            ]
+          ],
+          "y": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              4,
+              15
+            ],
+            [
+              9,
+              15
+            ],
+            [
+              11,
+              12
+            ],
+            [
+              13,
+              15
+            ],
+            [
+              17,
+              -31
+            ],
+            [
+              19,
+              -29
+            ],
+            [
+              22,
+              -29
+            ],
+            [
+              25,
+              0
+            ],
+            [
+              31,
+              0
+            ]
+          ],
+          "rotation": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "proposal": {
+        "checked": 7,
+        "film": "866462729a0f35377b13e08a085fc80f57b1485cced431f213a3e69bfd04077a",
+        "hard": true,
+        "lost": [],
+        "peak": 0,
+        "points": 88.0,
+        "reading": "The eye looks alert as it checks two opposite corners. It holds on the yellow dot, snaps to the red flash between frames 11 and 14, holds there, then settles at center.",
+        "renderer": [
+          "149.0.7827.55",
+          "v26.3.0"
+        ],
+        "response": "0d16d904dd962babee30f43067d62549521355f944b53d8eaaa7e526276e5702",
+        "reviewer": "blindReviewer",
+        "scores": {
+          "acting": 4,
+          "drawing": 4,
+          "efficiency": 5,
+          "physics": 4,
+          "staging": 5,
+          "timing": 5
+        },
+        "seconds": 88.12908625602722,
+        "trace": "2d5378228e389815ba4d125f2fefe917cb7b4b06b9a7ffca1926611b115b4d67",
+        "uncertain": false,
+        "session": "lupin",
+        "decisions": [
+          "The iris darts up to the flare and holds through frame 7.",
+          "The gaze starts to pull away, then checks the flare again at frame 11.",
+          "The iris drops down and left, settles on the crack and stares through frame 22.",
+          "The iris returns to center at frame 25 and holds through frame 31."
+        ],
+        "corrections": [
+          "Started the leftward motion one frame earlier to remove a sideways pause during the recoil.",
+          "Checked the iris path and final hold numerically. The shot was not rendered."
+        ],
+        "edit": {
+          "x": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              4,
+              39
+            ],
+            [
+              7,
+              39
+            ],
+            [
+              9,
+              31
+            ],
+            [
+              11,
+              39
+            ],
+            [
+              15,
+              -30
+            ],
+            [
+              17,
+              -28
+            ],
+            [
+              22,
+              -28
+            ],
+            [
+              25,
+              0
+            ],
+            [
+              31,
+              0
+            ]
+          ],
+          "y": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              4,
+              15
+            ],
+            [
+              7,
+              15
+            ],
+            [
+              9,
+              10
+            ],
+            [
+              11,
+              15
+            ],
+            [
+              14,
+              -31
+            ],
+            [
+              17,
+              -29
+            ],
+            [
+              22,
+              -29
+            ],
+            [
+              25,
+              0
+            ],
+            [
+              31,
+              0
+            ]
+          ],
+          "rotation": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "reason": null,
+      "runs": [
+        {
+          "id": "c15b6a8c7ee3c03072f4b05eb3c7fdac",
+          "issued": 1797426798.372841,
+          "mode": "independent",
+          "policy": "c453674bf1ed8bfb9a5894ee6bfe75e0c1c6588c6969998d0c0375e207e75c7e",
+          "requests": {
+            "glass-orbit": "694b67b346be1c8329c035dd93e1dcd33db9baefb34ca140d518940c1b1554c5"
+          },
+          "role": "animate",
+          "skill": "b0f75547b01111fd3686d83ec59a87457c2a4ccd08157a3ec98cf3dd6991d392",
+          "split": "validation"
+        },
+        {
+          "id": "fe691d8e627d7f5eac84c98d4c543af0",
+          "issued": 1797426798.348159,
+          "mode": "independent",
+          "policy": "c453674bf1ed8bfb9a5894ee6bfe75e0c1c6588c6969998d0c0375e207e75c7e",
+          "requests": {
+            "glass-orbit": "ac9899794b54f48d0889e64137a31d2555628ec3870476da8fc4a32f6ed37206"
+          },
+          "role": "animate",
+          "skill": "b37ee164ca0afd4ece7a21142119430dd89e2461e22b231f92cd2b9b1dec74be",
+          "split": "validation"
+        }
+      ]
+    },
+    "direct": {
+      "incumbent": {
+        "checked": 0,
+        "film": "1c1f47eb59bd172b8ab8aab74c8ac70561b36a1a697f085dcc386c61ced72598",
+        "hard": false,
+        "lost": [],
+        "peak": null,
+        "points": 65.0,
+        "reading": "A sad figure stares at a nearly empty plate. The camera pulls back while the frown and gaze stay fixed. The left edge still cuts off part of the head and body in the final wide shot. The still pose gives little evidence of body mechanics.",
+        "renderer": [
+          "149.0.7827.55",
+          "v26.3.0"
+        ],
+        "response": "187ebed4c26c017bb7e4075ab732c4e860850953953f499298167f09cdf11cbf",
+        "reviewer": "blindReviewer",
+        "scores": {
+          "acting": 2,
+          "drawing": 4,
+          "efficiency": 4,
+          "physics": 3,
+          "staging": 3,
+          "timing": 4
+        },
+        "seconds": 101.04853701591492,
+        "trace": "d999263c355f6c184f70633cfc4e3e69aac728ca881bcb099b1e63996778c7f5",
+        "uncertain": true,
+        "session": "plum",
+        "decisions": [
+          "Hold the close view of the eyes and frown through frame 11. Keep the plate out of sight.",
+          "Pull back and pan down to the right along the bun’s gaze. Keep the red nose in view.",
+          "Hold frames 22–31 on the face and the whole plate so the two crumbs register."
+        ],
+        "corrections": [
+          "The original wide shot showed the empty plate immediately. The opening crop delays the reveal.",
+          "Playback was not reviewed. The length of the final pause is provisional."
+        ],
+        "edit": [
+          [
+            0,
+            170,
+            120,
+            2.5
+          ],
+          [
+            11,
+            170,
+            120,
+            2.5
+          ],
+          [
+            22,
+            282,
+            150,
+            1.28
+          ],
+          [
+            31,
+            282,
+            150,
+            1.28
+          ]
+        ]
+      },
+      "proposal": {
+        "checked": 0,
+        "film": "cb7b13b6b258ce209e2153587e2211157bbf5e364ad6dfb644045c76f0d704f4",
+        "hard": false,
+        "lost": [],
+        "peak": null,
+        "points": 67.0,
+        "reading": "The figure looks disappointed by the two small bits on the plate. The eyes stay down and right and the mouth holds a frown. The pullback reveals the plate by frame 20, with no visible change in expression. The still pose gives little evidence of body mechanics.",
+        "renderer": [
+          "149.0.7827.55",
+          "v26.3.0"
+        ],
+        "response": "bf090aa34a1883046afd6f2e4f3430ec24098aef5a7e80dc4ca9e63fa897729d",
+        "reviewer": "blindReviewer",
+        "scores": {
+          "acting": 2,
+          "drawing": 4,
+          "efficiency": 4,
+          "physics": 3,
+          "staging": 4,
+          "timing": 4
+        },
+        "seconds": 108.98334908485413,
+        "trace": "9eebd28650f455dd3d44b3370fc6a5d284d3ed1b1015652a09ff0452b190d4f6",
+        "uncertain": true,
+        "session": "beech",
+        "decisions": [
+          "Hold on the wide eyes and frown through frame 11. Keep the plate out of view.",
+          "Pull back and follow the gaze down and right. Keep the red nose in view.",
+          "Hold the full plate and both crumbs beside the worried face for the last 10 frames."
+        ],
+        "corrections": [
+          "Reduced the opening zoom and centered the nose horizontally. This cuts its sideways drift near the end of the move from six pixels to less than one.",
+          "Timing remains provisional without playback."
+        ],
+        "edit": [
+          [
+            0,
+            165,
+            120,
+            2.5
+          ],
+          [
+            11,
+            165,
+            120,
+            2.5
+          ],
+          [
+            22,
+            268,
+            149,
+            1.16
+          ],
+          [
+            31,
+            268,
+            149,
+            1.16
+          ]
+        ]
+      },
+      "reason": "Unresolved review",
+      "runs": [
+        {
+          "id": "cfb220f0e7b14759088214a3740f5fb3",
+          "issued": 1797426852.1655512,
+          "mode": "independent",
+          "policy": "c453674bf1ed8bfb9a5894ee6bfe75e0c1c6588c6969998d0c0375e207e75c7e",
+          "requests": {
+            "last-bun": "c14083f3046990b2442de287013b9135fa4d4b06d230d6cb7330f5751f3aead6"
+          },
+          "role": "direct",
+          "skill": "7d316ae6eee2a7e178b28676fade353d6c39ee39bb20cf948cebedf32edbd7c2",
+          "split": "validation"
+        },
+        {
+          "id": "2e3f9847498742d9790efc9a17d8a53d",
+          "issued": 1797426852.187756,
+          "mode": "independent",
+          "policy": "c453674bf1ed8bfb9a5894ee6bfe75e0c1c6588c6969998d0c0375e207e75c7e",
+          "requests": {
+            "last-bun": "646b7efae5b6514ab4b01279d2092d26be15f5f6b987cf123581b6d2c47d0f5d"
+          },
+          "role": "direct",
+          "skill": "23b537b6071aec4f6c3aefcaae3d5f1c213f7ccb9b1784817bcdc174287e37e6",
+          "split": "validation"
+        }
+      ]
+    },
+    "draw": {
+      "incumbent": {
+        "checked": 32,
+        "film": "cce416e169ef9b1ca1a8f84af91f6fc1e646d7f01e0c962968070a8f7bf7b47f",
+        "hard": true,
+        "lost": [],
+        "peak": 2.0027251873120298e-05,
+        "points": 84.0,
+        "reading": "A hand marks a beat with a small gold baton. The tip rises, pauses near its peak, then sweeps down and rebounds slightly. Both ends stay visible, though the finger contours crowd together near the grip.",
+        "renderer": [
+          "149.0.7827.55",
+          "v26.3.0"
+        ],
+        "response": "136764421a1d5da48dca8ef6c45e2aa06c848956578b87a5308a67b6eff208b5",
+        "reviewer": "blindReviewer",
+        "scores": {
+          "acting": 4,
+          "drawing": 4,
+          "efficiency": 3,
+          "physics": 4,
+          "staging": 5,
+          "timing": 5
+        },
+        "seconds": 270.81453490257263,
+        "trace": "71ae485bbfbc9ab9cf1c874501ebdbaca1224de3ebedd6de31bbbf4fe4ced4e6",
+        "uncertain": false,
+        "session": "wren",
+        "decisions": [
+          "A high arch and a wedge of red separate the index finger from the curled fingers.",
+          "Three fingertips show beyond the brass shaft. The thumb crosses the near edge of the gold band.",
+          "Peach and plum shadows turn the ivory glove away from the light. A white glint catches the round cane head."
+        ],
+        "corrections": [
+          "Replaced the rectangular hand with a rounded wrist that overlaps the cuff at both turns.",
+          "Kept the cane head low enough to clear the top edge on the upswing."
+        ],
+        "edit": [
+          [
+            "littleoutline",
+            "#381d38",
+            "M212 150 C225 141 246 140 257 151 L279 170 C290 181 279 195 267 190 C260 188 250 177 243 174 L215 173 Z"
+          ],
+          [
+            "littleturn",
+            "#b86972",
+            "M220 151 Q245 140 256 154 L278 173 C286 182 276 192 268 187 C257 181 254 173 244 171 L220 170 Z"
+          ],
+          [
+            "littlelight",
+            "#ffdfae",
+            "M258 160 C266 164 284 176 280 182 Q277 187 272 185 C279 180 270 172 258 160 Z"
+          ],
+          [
+            "ringoutline",
+            "#381d38",
+            "M219 134 Q242 127 256 128 Q265 128 272 135 L295 155 C307 167 293 183 280 174 L256 155 L224 158 Z"
+          ],
+          [
+            "ringturn",
+            "#c67875",
+            "M221 137 Q247 129 257 131 Q264 131 270 137 L293 157 C302 167 292 178 282 172 L257 152 L220 155 Z"
+          ],
+          [
+            "ringlight",
+            "#ffe3b4",
+            "M236 136 Q259 126 270 137 L293 157 C299 163 296 171 289 172 Q294 163 283 157 L260 144 Q253 140 236 142 Z"
+          ],
+          [
+            "middleoutline",
+            "#381d38",
+            "M218 120 C238 112 258 108 270 108 Q278 108 286 114 L313 135 C327 149 311 166 298 156 L270 135 Q250 136 232 145 Z"
+          ],
+          [
+            "middleturn",
+            "#cf8278",
+            "M223 121 C237 116 259 111 270 111 Q278 111 284 116 L311 137 C322 148 311 162 299 153 L271 132 Q253 132 231 142 Z"
+          ],
+          [
+            "middlelight",
+            "#ffe4b7",
+            "M233 121 C244 116 263 111 270 111 Q278 111 284 116 L311 137 C317 143 317 151 309 154 Q313 146 299 139 L275 126 C264 121 250 131 233 131 Z"
+          ],
+          [
+            "middlecrest",
+            "#fff5d6",
+            "M249 117 Q270 108 279 115 L288 122 C274 116 269 117 261 118 Z"
+          ],
+          [
+            "middlefold",
+            "#954d62",
+            "M263 128 Q271 127 275 122 Q274 128 269 129 Z"
+          ],
+          [
+            "gloveoutline",
+            "#381d38",
+            "M148 112 Q152 106 162 109 C179 114 192 103 212 98 C224 93 246 79 260 73 Q270 69 280 75 L300 88 Q309 94 315 103 L328 118 C337 132 320 144 309 133 L288 113 Q279 106 268 100 C258 104 254 112 242 118 Q235 125 238 137 L257 154 L240 183 C223 193 202 184 185 175 C174 169 167 169 158 171 Q150 173 146 166 C142 156 141 123 148 112 Z"
+          ],
+          [
+            "gloveturn",
+            "#d98c7d",
+            "M150 114 Q153 109 162 112 C179 117 193 105 213 101 C227 95 248 81 261 76 Q270 72 279 78 L299 91 Q307 96 313 105 L326 120 C332 131 320 140 310 130 L290 111 Q280 103 268 97 C254 103 251 110 238 116 Q230 125 235 139 L252 157 L238 181 C220 190 201 180 186 172 C173 166 166 166 158 168 Q151 170 149 164 C145 154 144 125 150 114 Z"
+          ],
+          [
+            "glovebody",
+            "#f5c79e",
+            "M150 114 Q153 109 162 112 C179 117 193 105 213 101 C227 95 248 81 261 76 Q270 72 279 78 L299 91 Q307 96 313 105 L326 120 C330 128 325 134 318 132 L293 108 Q280 99 268 94 C253 100 244 111 230 114 C224 122 238 141 250 150 L222 178 C198 174 181 159 160 163 L153 160 Q143 140 150 114 Z"
+          ],
+          [
+            "glovelight",
+            "#fff0ca",
+            "M150 114 Q153 109 162 112 C179 117 193 105 213 101 C227 95 248 81 261 76 Q270 72 279 78 L299 91 Q307 96 313 105 L326 120 Q329 126 325 130 C323 120 304 108 295 103 C284 97 274 88 266 90 C252 95 244 106 225 111 Q217 117 226 125 Q235 132 249 132 Q242 136 235 137 C211 132 196 139 188 153 Q172 144 160 147 L155 152 C148 145 146 125 150 114 Z"
+          ],
+          [
+            "glovecrest",
+            "#fffceb",
+            "M156 116 Q166 120 177 117 C199 111 212 108 228 99 L260 79 C272 72 279 81 288 88 C273 82 267 83 256 90 C239 102 227 105 217 110 C196 115 174 133 156 116 Z"
+          ],
+          [
+            "indexjoint",
+            "#b66a69",
+            "M258 99 Q268 89 271 88 L268 94 L279 100 L268 97 Z"
+          ],
+          [
+            "indexfold",
+            "#de997d",
+            "M292 103 Q295 96 301 96 Q297 98 296 103 L302 100 L298 106 Z"
+          ],
+          [
+            "palmhollow",
+            "#a85465",
+            "M219 118 Q226 119 232 113 Q243 112 257 119 Q243 117 237 121 C236 125 246 130 252 131 Q238 132 228 124 Z"
+          ],
+          [
+            "palmfold",
+            "#d78b79",
+            "M203 120 Q211 114 224 114 Q214 118 215 125 Q212 118 203 120 Z"
+          ],
+          [
+            "wristpleat",
+            "#a95463",
+            "M151 115 Q149 122 153 130 Q163 143 158 161 C158 144 148 142 148 131 Q147 121 151 115 Z"
+          ],
+          [
+            "wristfold",
+            "#dc947c",
+            "M161 125 Q174 129 189 122 Q176 132 171 132 Q176 135 183 135 Q177 139 167 136 Z"
+          ],
+          [
+            "wristedge",
+            "#ffe2af",
+            "M156 154 Q166 159 183 156 L175 159 L187 165 Q167 159 159 164 Z"
+          ],
+          [
+            "shaftoutline",
+            "#321b31",
+            "M321 85 L336 97 L228 235 Q222 238 218 228 Z"
+          ],
+          [
+            "shaftbronze",
+            "#8a3e30",
+            "M323 87 L334 96 L227 232 Q223 233 221 228 Z"
+          ],
+          [
+            "shaftbrass",
+            "#d97930",
+            "M323 87 L330 93 L225 231 L221 228 Z"
+          ],
+          [
+            "shaftreflection",
+            "#ffce65",
+            "M324 89 L327 91 L222 229 L221 228 Z"
+          ],
+          [
+            "shaftgleam",
+            "#fff2bf",
+            "M294 131 L267 169 L241 203 L244 197 Z"
+          ],
+          [
+            "ferruleoutline",
+            "#331c32",
+            "M228 210 Q236 212 241 220 L228 236 Q222 238 217 229 Z"
+          ],
+          [
+            "ferrule",
+            "#b55a2c",
+            "M229 213 Q235 215 238 220 L231 229 Q228 224 222 223 Z"
+          ],
+          [
+            "ferrulelight",
+            "#ffcd51",
+            "M229 213 L234 216 L227 225 L222 223 Z"
+          ],
+          [
+            "ferrulerim",
+            "#ffe497",
+            "M228 214 Q234 216 238 222 L236 224 Q232 218 227 216 Z"
+          ],
+          [
+            "socketoutline",
+            "#371d30",
+            "M315 95 Q312 91 318 88 L324 81 L339 92 L334 99 Q333 106 327 105 Z"
+          ],
+          [
+            "socketbrass",
+            "#cf712a",
+            "M317 93 L324 85 L335 93 L330 103 Q320 99 317 93 Z"
+          ],
+          [
+            "socketrim",
+            "#ffdb68",
+            "M317 93 Q316 91 319 90 Q326 97 333 99 Q334 101 330 102 Q321 99 317 93 Z"
+          ],
+          [
+            "balloutline",
+            "#34192e",
+            "M322 80 C322 60 352 60 352 80 C352 100 322 100 322 80 Z"
+          ],
+          [
+            "ballbronze",
+            "#a4482d",
+            "M324.5 80 C324.5 63.4 349.5 63.4 349.5 80 C349.5 96.6 324.5 96.6 324.5 80 Z"
+          ],
+          [
+            "ballgold",
+            "#f79830",
+            "M325 83 C322 71 337 61 347 73 C342 73 338 77 337 82 Q334 88 328 88 Z"
+          ],
+          [
+            "balllight",
+            "#ffdf65",
+            "M325 80 C325 72 335 65 343 70 Q333 71 331 81 Q329 85 325 80 Z"
+          ],
+          [
+            "ballrim",
+            "#ffbc45",
+            "M335 90 Q346 88 349 78 Q349 91 335 90 Z"
+          ],
+          [
+            "glint",
+            "#fffce2",
+            "M331 65 C332 72 333 73 341 74 C333 75 332 76 331 83 C330 76 329 75 322 74 C329 73 330 72 331 65 Z"
+          ],
+          [
+            "bandoutline",
+            "#321a30",
+            "M300 109 Q302 106 305 108 Q315 112 320 120 Q322 122 320 125 L298 153 Q296 156 293 154 Q283 150 278 142 Q276 140 278 137 Z"
+          ],
+          [
+            "bandshade",
+            "#ca6923",
+            "M302 111 Q312 114 318 123 L296 152 Q285 148 280 139 Z"
+          ],
+          [
+            "bandgold",
+            "#ffc837",
+            "M302 111 Q309 113 315 120 L292 150 Q284 146 280 139 Z"
+          ],
+          [
+            "bandreflection",
+            "#fff39b",
+            "M305 112 L310 115 L287 147 L282 142 Z"
+          ],
+          [
+            "bandgrooves",
+            "#8f4028",
+            "M300 114 Q310 117 316 125 L315 127 Q309 119 299 116 Z M284 134 Q294 138 299 147 L298 149 Q291 139 282 136 Z"
+          ],
+          [
+            "bandlip",
+            "#ffed86",
+            "M302 111 Q312 114 318 123 L316 125 Q310 117 300 113 Z M281 138 Q291 142 297 150 L296 152 Q285 148 280 139 Z"
+          ],
+          [
+            "thumboutline",
+            "#381d38",
+            "M180 154 Q196 131 226 137 C244 141 257 140 272 132 L286 123 C295 116 306 122 304 133 C303 144 291 149 278 158 C266 167 254 179 240 184 C219 193 202 184 185 175 L177 170 Q198 171 180 154 Z"
+          ],
+          [
+            "thumbturn",
+            "#d98c7d",
+            "M177 154 Q197 134 226 140 C243 144 257 143 273 135 L288 125 C296 120 303 126 301 134 C298 143 286 148 276 156 C264 165 252 176 238 181 C219 190 201 180 186 172 L174 166 Z"
+          ],
+          [
+            "thumbbody",
+            "#f5c79e",
+            "M174 147 Q197 133 226 140 C243 144 257 143 273 135 L288 125 C296 120 303 126 301 134 Q296 143 274 153 C258 163 245 178 224 179 C207 179 190 169 175 157 Z"
+          ],
+          [
+            "thumblight",
+            "#fff0ca",
+            "M175 146 C193 141 197 134 226 140 C243 144 257 143 273 135 L288 125 C296 120 303 126 301 132 C290 132 286 142 271 146 Q259 150 247 161 C223 178 207 163 191 151 Z"
+          ],
+          [
+            "thumbcrest",
+            "#fffbed",
+            "M205 141 C222 139 242 151 263 141 C251 148 243 149 234 149 Q218 143 205 141 Z M270 140 L289 126 Q296 122 298 128 Q291 126 283 134 Z"
+          ],
+          [
+            "thumbcrease",
+            "#bd6c6a",
+            "M255 142 Q265 141 271 136 Q263 144 268 151 L262 145 L249 147 Z"
+          ],
+          [
+            "heelcrease",
+            "#ce8173",
+            "M177 145 C188 144 195 130 216 139 Q199 137 190 148 Q192 153 200 158 Q190 155 185 146 Z"
+          ]
+        ]
+      },
+      "proposal": {
+        "checked": 32,
+        "film": "bd4ee45cd9ee16fabda15adf47dad5a327c2ddb3822844f410571ca576d7ad49",
+        "hard": true,
+        "lost": [],
+        "peak": 2.0027251873120298e-05,
+        "points": 88.0,
+        "reading": "A gloved hand gives a precise cue with a gold rod. The wrist lifts until the rod is almost upright, flicks it down, then eases back. The fingertips keep their grip through the arc.",
+        "renderer": [
+          "149.0.7827.55",
+          "v26.3.0"
+        ],
+        "response": "a051a735ca0d419ed2dddde409781e9d4aa345f01f0035e356181d397a30d969",
+        "reviewer": "blindReviewer",
+        "scores": {
+          "acting": 4,
+          "drawing": 5,
+          "efficiency": 3,
+          "physics": 4,
+          "staging": 5,
+          "timing": 5
+        },
+        "seconds": 246.55063700675964,
+        "trace": "2e29188ba02072ef79ea068121785e2d7c10034bc00ecd7cc9a7883c94784ec9",
+        "uncertain": false,
+        "session": "pearl",
+        "decisions": [
+          "The arched index finger and raised thumb leave a wedge of gold visible between the pads.",
+          "The middle and ring fingers curl around the far side of the shaft. The little finger folds under the palm.",
+          "The glove gathers at the plum cuff. A bright crescent on the brass knob echoes the gold rim."
+        ],
+        "corrections": [
+          "Lowered the knob to leave space above it at full tilt.",
+          "Extended the wrist over the cuff rim to keep the joint covered."
+        ],
+        "edit": [
+          [
+            "little-edge",
+            "#391d3c",
+            "M188 160C204 149 222 159 237 171Q249 180 248 191C248 200 241 208 233 208Q222 209 214 199L193 181Z"
+          ],
+          [
+            "little-shadow",
+            "#b27486",
+            "M193 163Q211 153 234 173Q246 182 245 191Q244 203 234 205Q224 207 217 198L197 178Z"
+          ],
+          [
+            "little-ivory",
+            "#f8cbb3",
+            "M200 165Q226 160 238 179C244 185 244 198 237 200Q231 202 225 195L209 185Z"
+          ],
+          [
+            "little-turn",
+            "#9b5876",
+            "M223 195Q228 188 239 188Q231 186 227 188L219 191Z"
+          ],
+          [
+            "ring-edge",
+            "#391d3c",
+            "M203 143Q227 139 254 147L282 158Q295 162 298 175L300 184C302 195 290 203 281 197Q276 195 271 184L245 180L212 175Z"
+          ],
+          [
+            "ring-shadow",
+            "#bb7986",
+            "M206 146Q233 141 252 150L281 161Q292 165 295 176L297 185C298 193 290 198 282 194Q277 191 273 181L244 177L213 171Z"
+          ],
+          [
+            "ring-ivory",
+            "#ffdfbf",
+            "M228 148Q252 148 279 161Q292 165 294 177L296 184Q296 192 290 192C283 192 281 182 277 177L256 171L224 166Z"
+          ],
+          [
+            "ring-fold",
+            "#ba7885",
+            "M281 172Q291 173 293 180Q291 176 282 176Z"
+          ],
+          [
+            "middle-edge",
+            "#391d3c",
+            "M214 133Q230 124 246 125L296 134Q309 135 315 144L323 157C329 169 317 179 307 174Q301 172 294 162L257 159L217 166Z"
+          ],
+          [
+            "middle-shadow",
+            "#bd7e8a",
+            "M217 135Q231 127 245 128L296 137Q307 138 313 146L320 158C325 168 316 175 308 171Q302 168 296 159L258 156L221 162Z"
+          ],
+          [
+            "middle-ivory",
+            "#ffe0c1",
+            "M230 130Q238 127 246 129L296 137Q307 138 312 146L319 158C324 167 317 172 310 168L298 155L262 150L229 145Z"
+          ],
+          [
+            "middle-light",
+            "#fff2d5",
+            "M291 137Q307 137 312 146L318 156Q311 149 304 146L288 143Z"
+          ],
+          [
+            "middle-fold",
+            "#b27181",
+            "M298 155Q299 149 308 148Q301 146 296 150Z"
+          ],
+          [
+            "cane-edge",
+            "#301c38",
+            "M307 92L324 101L175 363L163 356Z"
+          ],
+          [
+            "cane-brass",
+            "#ac522b",
+            "M308 95L321 102L173 359L166 355Z"
+          ],
+          [
+            "cane-lit-plane",
+            "#f49b36",
+            "M308 95L316 99L170 357L166 355Z"
+          ],
+          [
+            "cane-reflection",
+            "#ffe991",
+            "M310 96L313 98L168 356L167 355Z"
+          ],
+          [
+            "cane-shade",
+            "#703139",
+            "M317 100L320 102L173 358L171 357Z"
+          ],
+          [
+            "socket-edge",
+            "#311c36",
+            "M309 82L331 94L321 108Q312 107 302 97Z"
+          ],
+          [
+            "socket",
+            "#cd6b29",
+            "M310 85L327 95L320 105Q311 103 305 96Z"
+          ],
+          [
+            "socket-light",
+            "#ffd467",
+            "M310 86L315 90L310 101L305 97Z"
+          ],
+          [
+            "knob-edge",
+            "#301c38",
+            "M307 79C307 68 315 61 325 61C335 61 343 69 343 79C343 89 335 97 325 97C315 97 307 89 307 79Z"
+          ],
+          [
+            "knob-brass",
+            "#d67324",
+            "M310 79C310 70 317 64 325 64C333 64 340 70 340 79C340 87 333 94 325 94C317 94 310 87 310 79Z"
+          ],
+          [
+            "knob-light",
+            "#ffbf3f",
+            "M310 79C310 70 317 64 325 64Q336 65 338 74C333 71 320 77 315 89Q310 85 310 79Z"
+          ],
+          [
+            "knob-reflection",
+            "#85343b",
+            "M315 89C320 79 331 75 339 76Q338 88 330 90Q333 87 334 82Q323 81 315 89Z"
+          ],
+          [
+            "knob-rim",
+            "#ffd767",
+            "M317 91Q330 97 340 78C340 90 327 99 317 91Z"
+          ],
+          [
+            "knob-gleam",
+            "#fff7bf",
+            "M312 80Q312 66 326 66Q321 68 320 72Q315 73 312 80Z"
+          ],
+          [
+            "knob-spark",
+            "#fffbde",
+            "M317 62Q317 71 326 72Q317 73 317 82Q316 73 308 72Q316 71 317 62Z"
+          ],
+          [
+            "band-edge",
+            "#361d36",
+            "M294 107Q306 109 317 120L293 164Q280 163 268 152Z"
+          ],
+          [
+            "band-base",
+            "#bc5424",
+            "M295 110Q306 112 314 121L291 161Q281 160 271 151Z"
+          ],
+          [
+            "band-gold",
+            "#ffb52e",
+            "M296 111L311 120L288 159Q278 156 272 150Z"
+          ],
+          [
+            "band-glow",
+            "#ffe878",
+            "M298 111L306 116L282 157L275 153Z"
+          ],
+          [
+            "band-flash",
+            "#fffad2",
+            "M301 113L304 115L279 155L277 154Z"
+          ],
+          [
+            "band-lip",
+            "#7b2f36",
+            "M274 145Q281 153 294 155L293 157Q283 156 273 147Z"
+          ],
+          [
+            "band-rim",
+            "#ffed81",
+            "M273 148Q282 157 293 158L291 161Q279 159 272 150Z"
+          ],
+          [
+            "glove-edge",
+            "#371d3b",
+            "M141 104Q146 101 155 105L163 107Q168 102 178 104C198 103 226 84 247 81Q261 78 273 85L291 94C299 98 309 108 314 116C320 127 312 137 303 136Q296 136 288 128L279 120L260 112Q256 111 251 116L234 136C231 141 239 146 250 141L268 134C283 128 296 135 294 146C293 154 282 159 275 163L245 182Q226 194 205 188L179 178Q174 181 166 177L156 176Q145 179 140 175Q146 139 141 104Z"
+          ],
+          [
+            "glove-shadow",
+            "#c38894",
+            "M144 107Q146 105 155 108L164 110Q168 105 178 107C201 105 226 87 247 84Q260 81 272 88L290 97C298 101 306 109 311 117C317 126 310 134 303 133Q298 133 290 126L280 117L261 109Q255 107 249 114L231 134C224 143 237 150 251 144L269 137C283 132 293 138 291 146Q290 153 273 161L244 179Q225 191 206 185L179 175Q173 178 167 174L156 173Q147 176 144 173Q149 139 144 107Z"
+          ],
+          [
+            "glove-half-tone",
+            "#efbdaf",
+            "M144 107Q147 105 156 108L164 110Q168 105 178 107C201 105 226 87 247 84Q260 81 272 88L290 97C298 101 306 109 311 117C317 126 309 132 303 130Q298 129 291 122L282 114L260 105Q253 103 246 111L225 132C214 142 231 156 251 145L270 137C284 132 293 139 290 146Q286 152 272 157L241 176Q223 187 205 180L178 169Q172 173 165 169Q155 166 145 169Q149 136 144 107Z"
+          ],
+          [
+            "glove-ivory",
+            "#ffedcf",
+            "M145 108Q149 106 155 109L165 111Q170 106 178 108C201 106 226 87 247 84Q260 81 272 88L290 97C298 101 306 109 311 117C315 124 310 129 305 127Q300 126 293 119L284 111L263 102Q253 98 243 107C232 117 216 122 208 137Q202 150 218 155Q230 158 252 145L270 137C282 133 292 137 289 144Q285 149 268 155L241 171C221 182 208 175 192 168Q182 163 174 164L161 160L146 162Q149 139 145 108Z"
+          ],
+          [
+            "index-light",
+            "#fffbed",
+            "M179 110C200 108 231 88 248 86Q261 83 270 89L286 97Q267 92 258 91C239 88 209 113 179 110Z"
+          ],
+          [
+            "index-pad-light",
+            "#fffbed",
+            "M287 99Q301 103 310 119Q302 111 296 109Q291 106 287 99Z"
+          ],
+          [
+            "index-fold",
+            "#b87486",
+            "M277 114Q274 108 281 104Q277 108 280 115Z"
+          ],
+          [
+            "index-knuckle",
+            "#d29390",
+            "M253 102Q253 96 257 94Q255 97 256 102Z"
+          ],
+          [
+            "palm-turn",
+            "#efbdaf",
+            "M193 147C192 132 205 121 220 118Q202 127 193 147Z"
+          ],
+          [
+            "thumb-fold",
+            "#a35d79",
+            "M211 151Q216 143 226 140Q230 145 237 146Q225 146 222 145Q216 146 211 151Z"
+          ],
+          [
+            "thumb-light",
+            "#fffbed",
+            "M213 163C241 161 267 131 283 138Q281 141 273 142C256 147 240 166 213 163Z"
+          ],
+          [
+            "thumb-joint",
+            "#cd8688",
+            "M252 145Q259 146 260 153Q256 148 249 148Z"
+          ],
+          [
+            "wrist-shadow",
+            "#b27283",
+            "M163 110Q170 124 181 127Q169 126 164 120L154 118Q160 117 163 110Z"
+          ],
+          [
+            "wrist-tuck",
+            "#efbaaa",
+            "M162 160Q162 148 171 133Q167 143 169 151Q175 157 191 159Q175 161 170 159L179 169Z"
+          ],
+          [
+            "wrist-crease",
+            "#ad6b80",
+            "M157 172Q158 160 164 153Q161 164 167 174Z"
+          ],
+          [
+            "wrist-light",
+            "#fffbed",
+            "M148 110Q154 108 160 114L154 113Q150 116 150 133Z"
+          ],
+          [
+            "silk-light",
+            "#fffbed",
+            "M168 111Q173 106 178 109L190 113L174 113L183 120Q171 117 168 111Z"
+          ]
+        ]
+      },
+      "reason": null,
+      "runs": [
+        {
+          "id": "e54246b4908db6f4afbd18a73b33b4cd",
+          "issued": 1797426637.040617,
+          "mode": "independent",
+          "policy": "c453674bf1ed8bfb9a5894ee6bfe75e0c1c6588c6969998d0c0375e207e75c7e",
+          "requests": {
+            "velvet-wing": "1454afaa128f1a35e8dba7d6ab09b6dfe27b124780484164f66e711ac1141422"
+          },
+          "role": "draw",
+          "skill": "af181ed2c5e78457cc132cec09eb2f0fb06d22f0ce3db3552576b047a9d321fe",
+          "split": "validation"
+        },
+        {
+          "id": "41e269fd2dd7d31c51da1bf66538c848",
+          "issued": 1797426637.070729,
+          "mode": "independent",
+          "policy": "c453674bf1ed8bfb9a5894ee6bfe75e0c1c6588c6969998d0c0375e207e75c7e",
+          "requests": {
+            "velvet-wing": "e4e9d110afa81a0c160f0d660a8f859686df83947d47aa20dfa7b3062cff2fc4"
+          },
+          "role": "draw",
+          "skill": "84d9bcf7609ad5bbd0cbbc745cb6dd5f3f9d31f68b784dd3504e797f13158cd7",
+          "split": "validation"
+        }
+      ]
+    },
+    "ensemble": {
+      "incumbent": {
+        "checked": 6,
+        "film": "e657e6ddcfa22ba27919604d430da3697cb725fa40e27c254e71f65d667e17f0",
+        "hard": false,
+        "lost": [
+          7,
+          8,
+          16,
+          24,
+          27
+        ],
+        "peak": 5.1548294734936794e-06,
+        "points": 58.0,
+        "reading": "A surprised person ducks low to look down, then bobs back up. The head and cropped shoulders slide in front of the desk edge and almost to the bottom of the shot. The missing torso makes the dip look like a floating head.",
+        "renderer": [
+          "149.0.7827.55",
+          "v26.3.0"
+        ],
+        "response": "1ccc478af56f92e23586077a9fb858e4a9f99adacc291297d4726f92cdb6544a",
+        "reviewer": "blindReviewer",
+        "scores": {
+          "acting": 3,
+          "drawing": 3,
+          "efficiency": 4,
+          "physics": 1,
+          "staging": 2,
+          "timing": 4
+        },
+        "seconds": 163.28701043128967,
+        "trace": "8ad5be35164cdb22b018b06c515f587a631a21b299e4880ec7e2a952f7074d2c",
+        "uncertain": false,
+        "session": "basil",
+        "decisions": [
+          "Draw to rig. The pianist looks right through gold spectacles. The white collar ends at the point (156, 187).",
+          "Rig to animate. Pivot the head, spectacles and collar together at that point so the collar can rock against the gold trim.",
+          "Animate to direct. Hold the opening through frame 6. Dip left of the score on frame 13, rise past the resting height on 22 and land on 25.",
+          "Direct to draw. Keep both seats in view during the push in. The pianist looks toward them across the score."
+        ],
+        "corrections": [
+          "Moved the return from frame 21 to 25. The collar stays on the trim through frame 31.",
+          "The eyes dip below the score’s upper edge, but the top of the hair remains above it. The expression stays fixed. Playback was not reviewed."
+        ],
+        "edit": {
+          "draw": [
+            [
+              "coat",
+              "#17132d",
+              "M99 172Q100 155 130 148L158 144Q173 146 182 163L172 179L156 187L122 183Z"
+            ],
+            [
+              "lapel",
+              "#35345d",
+              "M100 172Q106 155 128 152L147 182L116 169L121 164Z"
+            ],
+            [
+              "linen",
+              "#fff5d9",
+              "M124 148L164 143L177 168L156 187L131 172Z"
+            ],
+            [
+              "neck",
+              "#a94b40",
+              "M132 124L165 135L163 159Q149 169 128 150Z"
+            ],
+            [
+              "wing",
+              "#d5c5d9",
+              "M160 155L167 144L178 169L164 164L155 177L123 164L121 147Z"
+            ],
+            [
+              "fold",
+              "#fff6dc",
+              "M126 142Q138 156 154 158L138 174L116 148Z M159 158L167 146L175 163Z"
+            ],
+            [
+              "mane",
+              "#1b1535",
+              "M133 149Q95 149 101 126C79 124 74 100 90 89C74 68 91 48 113 51C120 27 154 32 161 46C188 35 209 60 191 81L176 126Z"
+            ],
+            [
+              "bounce",
+              "#453361",
+              "M86 79C83 58 99 51 116 57C113 70 91 66 86 79Z M89 110Q77 92 106 87Q89 96 89 110Z"
+            ],
+            [
+              "ear",
+              "#db7656",
+              "M122 110C96 87 90 128 116 132L126 129Z"
+            ],
+            [
+              "shell",
+              "#99423e",
+              "M116 123Q116 115 106 113Q111 105 118 114Z"
+            ],
+            [
+              "pearl",
+              "#ffda78",
+              "M108 131A5 5 0 1 0 118 131A5 5 0 1 0 108 131Z"
+            ],
+            [
+              "face",
+              "#eb9063",
+              "M113 83Q126 57 161 62C190 64 192 89 190 107L193 123C195 152 166 159 141 149Q119 141 115 121Z"
+            ],
+            [
+              "light",
+              "#ffb47b",
+              "M139 80Q168 62 183 80L188 111Q197 144 171 149C139 149 128 119 139 80Z"
+            ],
+            [
+              "fringe",
+              "#1b1535",
+              "M104 79C121 76 118 38 154 46Q185 42 191 89L179 71C159 82 141 69 133 82Q128 93 118 95Q124 112 115 119C114 100 97 103 104 79Z"
+            ],
+            [
+              "curl",
+              "#38294f",
+              "M115 60C118 28 166 29 169 58C170 77 140 85 137 68C135 56 151 54 153 63Q144 60 145 68C152 75 169 59 151 52Q133 44 115 60Z"
+            ],
+            [
+              "rimlight",
+              "#d88b77",
+              "M115 53C121 32 151 31 162 48Q140 32 115 53Z M168 49Q188 40 196 63Q184 48 168 49Z"
+            ],
+            [
+              "brow",
+              "#381a34",
+              "M127 94Q133 78 151 84L151 89Q137 85 127 94Z M167 86Q179 75 187 89Q177 83 169 90Z"
+            ],
+            [
+              "blush",
+              "#e7705b",
+              "M123 125C123 118 146 118 146 125C146 132 123 133 123 125Z M181 125Q187 119 193 121L193 127Q184 131 181 125Z"
+            ],
+            [
+              "temple",
+              "#633042",
+              "M105 103L128 106L128 110L105 106Z"
+            ],
+            [
+              "frames",
+              "#48243d",
+              "M124 107A19 19 0 1 0 162 107A19 19 0 1 0 124 107Z M164 105A16 17 0 1 0 196 105A16 17 0 1 0 164 105Z M160 106Q163 101 167 105L167 109Q163 106 160 110Z"
+            ],
+            [
+              "brass",
+              "#ffcf63",
+              "M126 107A17 17 0 1 0 160 107A17 17 0 1 0 126 107Z M166 105A14 15 0 1 0 194 105A14 15 0 1 0 166 105Z"
+            ],
+            [
+              "eyes",
+              "#fff8e4",
+              "M128 107A15 15 0 1 0 158 107A15 15 0 1 0 128 107Z M168 105A12 13 0 1 0 192 105A12 13 0 1 0 168 105Z"
+            ],
+            [
+              "pupils",
+              "#201731",
+              "M143 109A6 9 0 1 0 155 109A6 9 0 1 0 143 109Z M179 107A5 8 0 1 0 189 107A5 8 0 1 0 179 107Z"
+            ],
+            [
+              "spark",
+              "#ffffff",
+              "M149 105A2 2 0 1 0 153 105A2 2 0 1 0 149 105Z M184 104A2 2 0 1 0 188 104A2 2 0 1 0 184 104Z"
+            ],
+            [
+              "nose",
+              "#ba5144",
+              "M164 111L176 121Q174 127 162 124L170 121Z"
+            ],
+            [
+              "gasp",
+              "#4b1b39",
+              "M155 137C155 125 168 125 168 137C168 146 155 146 155 137Z"
+            ],
+            [
+              "tongue",
+              "#ff8275",
+              "M157 140Q161 135 166 140Q162 145 157 140Z"
+            ],
+            [
+              "ribbon",
+              "#911d48",
+              "M154 165Q175 149 176 160L175 176Q174 182 155 172C133 184 131 175 131 165Q129 151 154 165Z"
+            ],
+            [
+              "silk",
+              "#e9385b",
+              "M152 165L137 159Q132 160 135 173L150 168Z M159 165Q177 150 173 171L164 168L171 175L159 171Z"
+            ],
+            [
+              "knot",
+              "#ff715f",
+              "M150 163Q155 160 160 163L159 173Q155 176 150 173Z"
+            ]
+          ],
+          "rig": [
+            156,
+            187
+          ],
+          "animate": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                6,
+                0
+              ],
+              [
+                13,
+                -91
+              ],
+              [
+                15,
+                -91
+              ],
+              [
+                22,
+                -6
+              ],
+              [
+                25,
+                0
+              ],
+              [
+                31,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                0
+              ],
+              [
+                6,
+                0
+              ],
+              [
+                13,
+                -73
+              ],
+              [
+                15,
+                -73
+              ],
+              [
+                22,
+                16
+              ],
+              [
+                25,
+                0
+              ],
+              [
+                31,
+                0
+              ]
+            ],
+            "rotation": [
+              [
+                0,
+                0
+              ],
+              [
+                6,
+                0
+              ],
+              [
+                13,
+                42
+              ],
+              [
+                15,
+                42
+              ],
+              [
+                22,
+                -9
+              ],
+              [
+                25,
+                5
+              ],
+              [
+                28,
+                0
+              ],
+              [
+                31,
+                0
+              ]
+            ]
+          },
+          "direct": [
+            [
+              0,
+              240,
+              135,
+              1
+            ],
+            [
+              6,
+              240,
+              135,
+              1
+            ],
+            [
+              15,
+              238,
+              137,
+              1.02
+            ],
+            [
+              25,
+              250,
+              135,
+              1.05
+            ],
+            [
+              31,
+              250,
+              135,
+              1.05
+            ]
+          ]
+        }
+      },
+      "proposal": {
+        "checked": 7,
+        "film": "c4c4557384c664a5a70375574348acec740268d103b43909b20a553b7aa2d3aa",
+        "hard": false,
+        "lost": [
+          7,
+          9,
+          10,
+          11,
+          14
+        ],
+        "peak": 0,
+        "points": 67.0,
+        "reading": "A startled person dips to peer along the desk, then pops back up. The gaze tracks the tilt, but the open mouth stays fixed. The torso ends at a diagonal above the desk as the person rises.",
+        "renderer": [
+          "149.0.7827.55",
+          "v26.3.0"
+        ],
+        "response": "6ae47ac5229c68c5153ba34550884ad3d948fc623f4779cb65c375df53f04ce4",
+        "reviewer": "blindReviewer",
+        "scores": {
+          "acting": 3,
+          "drawing": 4,
+          "efficiency": 4,
+          "physics": 2,
+          "staging": 3,
+          "timing": 4
+        },
+        "seconds": 120.14343976974487,
+        "trace": "7726a4b1ec8171fb4de4a8873eef23f4fce989ba6f3ff3de67968175e9da83e5",
+        "uncertain": false,
+        "session": "amber",
+        "decisions": [
+          "Draw to rig: The right collar point ends at (156,187). A swept curl, raised brows and round eyes lead toward the empty chairs.",
+          "Rig to animate: Turn the head and collar together about the collar point. Slide it left along the gold rail so the eyes dip below the top of the score.",
+          "Animate to direct: Hold the opening through frame 6. Pause low at 13–16, spring upright at 22 and land at 25.",
+          "Direct: Start with one empty chair in view. Pull back to reveal the second chair and hold the wide view through the landing.",
+          "The timing and painted edges still need a playback review. No frames were rendered."
+        ],
+        "corrections": [
+          "Moved the pivot from (135,179) to the painted collar tip at (156,187).",
+          "Deepened the dip from 42 to 54 degrees and added a leftward slide to keep the face clear of the score.",
+          "Delayed the return from frame 21 to frame 25. The collar stays on its mark through frame 31."
+        ],
+        "edit": {
+          "draw": [
+            [
+              "coat",
+              "#11142c",
+              "M92 184Q101 162 125 156L140 149L154 167L156 187L104 187Z"
+            ],
+            [
+              "satin",
+              "#373459",
+              "M96 183Q101 168 120 163L133 186L116 176L112 184Z"
+            ],
+            [
+              "neck",
+              "#974348",
+              "M125 130L154 137L151 169L137 176L123 159Z"
+            ],
+            [
+              "shirt",
+              "#d8d8ee",
+              "M118 151L143 166L152 157L156 187L136 183Z"
+            ],
+            [
+              "collar",
+              "#fff2ce",
+              "M115 149Q126 154 144 167L130 178Z M145 167L153 156L156 187Z"
+            ],
+            [
+              "bow",
+              "#731d46",
+              "M142 169Q119 151 125 172Q122 190 143 176Q162 187 158 170Q160 156 142 169Z"
+            ],
+            [
+              "silk",
+              "#e34860",
+              "M126 163Q130 160 142 170L129 168L125 175Z M146 171Q155 158 157 166L156 173Z"
+            ],
+            [
+              "knot",
+              "#ff9163",
+              "M138 168Q143 165 147 169L146 176L139 177Z"
+            ],
+            [
+              "mane",
+              "#14132d",
+              "M116 147Q98 147 94 134Q85 136 80 128Q91 130 89 117C70 97 87 74 105 74C112 51 145 46 159 63C180 54 197 70 187 88Q182 97 174 98L139 139L115 155Z"
+            ],
+            [
+              "wave",
+              "#383464",
+              "M89 110Q74 81 110 77Q116 51 148 60Q124 60 119 83Q94 81 89 110Z M88 116Q95 134 112 131L111 141Q94 139 88 116Z"
+            ],
+            [
+              "rim",
+              "#ffc369",
+              "M84 91Q86 74 105 73Q118 47 147 56Q119 54 108 77Q92 77 84 91Z"
+            ],
+            [
+              "ear",
+              "#d66a52",
+              "M123 120C111 106 98 118 104 132Q112 146 126 136Z"
+            ],
+            [
+              "earfold",
+              "#8e3945",
+              "M109 129Q107 116 119 125Q111 124 116 133Z"
+            ],
+            [
+              "stud",
+              "#ffda78",
+              "M118 137a4 4 0 1 1 -8 0a4 4 0 1 1 8 0Z"
+            ],
+            [
+              "face",
+              "#ef915c",
+              "M122 98Q143 80 174 87Q187 92 185 111L185 119L193 129L185 132Q183 154 159 155Q133 157 119 133L121 116Z"
+            ],
+            [
+              "shade",
+              "#bb5150",
+              "M121 102Q135 92 164 94Q136 103 132 122Q132 149 162 155Q132 157 119 133Z"
+            ],
+            [
+              "light",
+              "#ffd185",
+              "M163 90Q184 85 185 111L181 108Q180 97 163 90Z M184 118L193 129L183 127Z"
+            ],
+            [
+              "curl",
+              "#14132d",
+              "M107 104Q111 71 146 71C180 54 196 73 186 88C180 98 159 104 153 90C168 98 177 81 164 84C143 86 149 105 128 110L123 127L117 114Z"
+            ],
+            [
+              "gloss",
+              "#49437a",
+              "M110 100Q115 80 151 72Q179 57 185 78Q175 66 158 76Q132 78 110 100Z M158 92Q174 96 173 78Q181 94 158 92Z"
+            ],
+            [
+              "brows",
+              "#351937",
+              "M132 106Q139 91 154 99Q141 98 134 108Z M170 102Q178 92 185 103L183 105Q178 99 170 102Z"
+            ],
+            [
+              "blush",
+              "#e76053",
+              "M140 131C140 125 158 125 158 131C158 137 140 137 140 131Z M178 131L185 130L184 135L178 135Z"
+            ],
+            [
+              "eyes",
+              "#fff8de",
+              "M135 117C135 102 161 100 161 117C161 133 135 132 135 117Z M168 116C168 102 186 101 187 115C188 130 168 130 168 116Z"
+            ],
+            [
+              "gaze",
+              "#1c1732",
+              "M149 118C149 108 160 108 160 118C160 129 149 128 149 118Z M177 117C177 107 186 107 186 117C186 127 177 127 177 117Z"
+            ],
+            [
+              "glints",
+              "#ffffff",
+              "M156 115a2 2 0 1 1 -4 0a2 2 0 1 1 4 0Z M183 114a2 2 0 1 1 -4 0a2 2 0 1 1 4 0Z"
+            ],
+            [
+              "frames",
+              "#672f43",
+              "M131 119L113 116L112 113L131 116C133 96 162 96 165 114L167 114C169 97 190 98 190 116C190 134 167 134 167 117L165 117C164 137 133 138 131 119Z M134 117C134 135 162 134 162 117C162 99 134 100 134 117Z M169 116C169 132 188 131 188 116C188 101 169 101 169 116Z"
+            ],
+            [
+              "bridge",
+              "#ffcd6e",
+              "M161 116Q166 111 170 116L170 119Q166 115 161 119Z M132 114Q135 101 147 102Q137 105 135 114Z M169 111Q172 101 181 103Q173 105 171 112Z"
+            ],
+            [
+              "nose",
+              "#b44240",
+              "M165 122L173 130L163 132L169 129Z"
+            ],
+            [
+              "mouth",
+              "#4b1c38",
+              "M155 142C155 133 167 133 167 142C167 151 155 151 155 142Z"
+            ],
+            [
+              "tongue",
+              "#ff7972",
+              "M157 145Q161 141 165 145Q161 150 157 145Z"
+            ]
+          ],
+          "rig": [
+            156,
+            187
+          ],
+          "animate": {
+            "x": [
+              [
+                0,
+                0
+              ],
+              [
+                6,
+                0
+              ],
+              [
+                13,
+                -70
+              ],
+              [
+                16,
+                -70
+              ],
+              [
+                22,
+                3
+              ],
+              [
+                25,
+                0
+              ],
+              [
+                31,
+                0
+              ]
+            ],
+            "y": [
+              [
+                0,
+                0
+              ],
+              [
+                16,
+                0
+              ],
+              [
+                22,
+                9
+              ],
+              [
+                25,
+                0
+              ],
+              [
+                31,
+                0
+              ]
+            ],
+            "rotation": [
+              [
+                0,
+                0
+              ],
+              [
+                6,
+                0
+              ],
+              [
+                13,
+                54
+              ],
+              [
+                16,
+                54
+              ],
+              [
+                22,
+                -7
+              ],
+              [
+                25,
+                0
+              ],
+              [
+                31,
+                0
+              ]
+            ]
+          },
+          "direct": [
+            [
+              0,
+              213,
+              132,
+              1.14
+            ],
+            [
+              6,
+              213,
+              132,
+              1.14
+            ],
+            [
+              20,
+              240,
+              135,
+              1
+            ],
+            [
+              31,
+              240,
+              135,
+              1
+            ]
+          ]
+        }
+      },
+      "reason": "Technical failure",
+      "runs": [
+        {
+          "id": "4d27c8936a74e6770c1036f0fc968247a44dc72c51bb5642",
+          "mode": "independent",
+          "split": "validation",
+          "role": "ensemble",
+          "skill": "0e8db8d89c4dc4fb5454ee9d3398dbabe057067c97be1c24c612b938fab5b34c",
+          "requests": [
+            "ensemble"
+          ],
+          "policy": "00e261e1e41e8f9630ee70d2904e22f2495bac426ab35f07bbf3388c2efdb37a"
+        },
+        {
+          "id": "9307192db930e2d9dfdd908e5d8e2a952e904e3627fcf422",
+          "mode": "independent",
+          "split": "validation",
+          "role": "ensemble",
+          "skill": "220a1a49e7efb7d555697f676f5906cd3ab795d4173a18918c291eac606a2832",
+          "requests": [
+            "ensemble"
+          ],
+          "policy": "00e261e1e41e8f9630ee70d2904e22f2495bac426ab35f07bbf3388c2efdb37a"
+        }
+      ]
+    },
+    "rig": {
+      "incumbent": {
+        "checked": 32,
+        "film": "db437feb16db8110bf461e28cc22a3bbed44ceab6ca1c7b485f65f4602ead339",
+        "hard": true,
+        "lost": [],
+        "peak": 2.7187445262613017e-05,
+        "points": 74.0,
+        "reading": "The creature raises an open claw as if signaling. The claw dips, swings up past its resting angle, and settles by frame 20. The body and eye barely react to the large swing.",
+        "renderer": [
+          "149.0.7827.55",
+          "v26.3.0"
+        ],
+        "response": "b8689760815bfedee7f64c0f4bb06406743f5da4878f72c2a95b81577373955e",
+        "reviewer": "blindReviewer",
+        "scores": {
+          "acting": 3,
+          "drawing": 4,
+          "efficiency": 5,
+          "physics": 3,
+          "staging": 4,
+          "timing": 4
+        },
+        "seconds": 20.653048038482666,
+        "trace": "7338343761c478e9325b05d59381d94e6be51facb8782d419bf854a08cd37bb8",
+        "uncertain": false,
+        "session": "cedar",
+        "decisions": [
+          "The claw turns as one piece. The gold pin stays centered on the socket at both +16° and −25°.",
+          "The socket is fixed artwork. Its outer edge extends about 13.5 px beyond the shell. The support artist can reshape that edge while keeping the pin centered.",
+          "A soft bend would need a deformable socket. This pivot controls only the claw."
+        ],
+        "corrections": [
+          "Moved the pivot from [210, 168] to the marked pin center [206, 151]. This removes 7.6 px of drift at frame 14 and keeps the pin on the mark for all 32 frames."
+        ],
+        "edit": [
+          206,
+          151
+        ]
+      },
+      "proposal": {
+        "checked": 32,
+        "film": "db437feb16db8110bf461e28cc22a3bbed44ceab6ca1c7b485f65f4602ead339",
+        "hard": true,
+        "lost": [],
+        "peak": 2.7187445262613017e-05,
+        "points": 72.0,
+        "reading": "The creature lifts its claw in a short signal. It lowers the claw first, swings it high at frame 14, then eases down to a raised hold. The joint stays fixed and the body gives little sense of effort.",
+        "renderer": [
+          "149.0.7827.55",
+          "v26.3.0"
+        ],
+        "response": "c4bc902ccd2e9754a5f6fa0c9d133386a77eceb372af86fbc1cb85a0ea81da88",
+        "reviewer": "blindReviewer",
+        "scores": {
+          "acting": 3,
+          "drawing": 4,
+          "efficiency": 4,
+          "physics": 3,
+          "staging": 4,
+          "timing": 4
+        },
+        "seconds": 154.68875336647034,
+        "trace": "7338343761c478e9325b05d59381d94e6be51facb8782d419bf854a08cd37bb8",
+        "uncertain": false,
+        "session": "reed",
+        "decisions": [
+          "The gold pin stays centered on the dark socket at [206, 151] for all 32 frames.",
+          "The fixed socket extends about 13.5 px beyond the shell. The drawing artist must adjust the socket contour or shell overlap to change that edge. A rigid pivot cannot make the socket flex."
+        ],
+        "corrections": [
+          "Moved the claw pivot from [210, 168] to [206, 151] to remove 7.6 px of pin drift at frame 14."
+        ],
+        "edit": [
+          206,
+          151
+        ]
+      },
+      "reason": "Unchanged render source",
+      "runs": [
+        {
+          "id": "d2410b4d6fbc288e5fc665b3a1e61c83",
+          "issued": 1797426798.320555,
+          "mode": "independent",
+          "policy": "c453674bf1ed8bfb9a5894ee6bfe75e0c1c6588c6969998d0c0375e207e75c7e",
+          "requests": {
+            "tidal-red": "7386f6d2db214894c59813af8dcf42f9dd0bb4a968eee9cee5af7d436f2265b1"
+          },
+          "role": "rig",
+          "skill": "c12fce4c0bfc89564aabb3fdd49ed17d5ff7b53cad84926b0dcda9bfb49deeee",
+          "split": "validation"
+        },
+        {
+          "id": "bf4936a6e02c59967ad4f09d298940be",
+          "issued": 1797426637.0954099,
+          "mode": "independent",
+          "policy": "c453674bf1ed8bfb9a5894ee6bfe75e0c1c6588c6969998d0c0375e207e75c7e",
+          "requests": {
+            "tidal-red": "ca2e16ef3e665e352310e0475927bf5cd05ddc6396f0a03d99b5add980140676"
+          },
+          "role": "rig",
+          "skill": "cd30cd8567933dbcfe0c31a4bb25b913a8a657f754205b804de56eae437ac021",
+          "split": "validation"
+        }
+      ]
+    }
+  },
+  "budgetSeconds": 480,
+  "locked": {
+    "animate": "b0f75547b01111fd3686d83ec59a87457c2a4ccd08157a3ec98cf3dd6991d392",
+    "direct": "7d316ae6eee2a7e178b28676fade353d6c39ee39bb20cf948cebedf32edbd7c2",
+    "draw": "af181ed2c5e78457cc132cec09eb2f0fb06d22f0ce3db3552576b047a9d321fe",
+    "rig": "c12fce4c0bfc89564aabb3fdd49ed17d5ff7b53cad84926b0dcda9bfb49deeee"
+  },
+  "engine": "1a87f7bee800e1be8f5e06ae86c0a13f0029cdee",
+  "build": "3b96b94bf358cd73406c00e7e7025229b6f2d7e86966176381a37a7c80405433",
+  "splits": {
+    "sealed": "e280267fb2b32142d333f8bfc236cf8aa29413d415ff3bae77f5d69bfef021b8",
+    "train": "613f628a9b33bb1e3eb4c6f63f5f28c924c9479c817ae96db80886166d487db6",
+    "validation": "85b696f99e288dc4439f13533a321774fcd04641fbdb01b85d20ad10e40caa91"
+  },
+  "bundle": "f710ec85cb871bddddc78e383bb49f0fb1e2f1c88cd9189732616f0bb6311831",
+  "model": "Codex-GPT6",
+  "held": {
+    "draw": {
+      "reading": "The sloth looks content and a little tempted. It lifts its chin toward the fruit around frames 11–14, then eases back with the same sleepy smile. The free paw stays tucked in, so I read this as looking, with no clear attempt to grab the fruit. The pale rectangle behind the gripping paw distracts from the contact with the branch.",
+      "uncertain": false,
+      "scores": {
+        "acting": 3,
+        "timing": 3,
+        "drawing": 4,
+        "physics": 3,
+        "staging": 4
+      },
+      "elapsed": 169.70379614830017,
+      "evidence": {
+        "checked": 32,
+        "film": "5d891701dbbf7beefaf732fd018c5965cec0504617315395a3b2499d12c24f88",
+        "hard": true,
+        "lost": [],
+        "peak": 1.8056907478726853e-05,
+        "renderer": [
+          "149.0.7827.55",
+          "v26.3.0"
+        ],
+        "response": "f154fe54fafabc42b307767af33ee58d563af00118877211f67b7fbf49e29ed3",
+        "trace": "0646449c1ee4a1beff8ccad777d6fc8c287f7c4d4b2cabac9695fb3135f10e8b"
+      },
+      "render": 4.438804459059611,
+      "skill": "af181ed2c5e78457cc132cec09eb2f0fb06d22f0ce3db3552576b047a9d321fe",
+      "trial": "5aa341518d1b2bfe467c443531188be8c7d7802a28dd8f3cbb5091181bf1f7a1"
+    },
+    "rig": {
+      "reading": "The pointer seems to take aim. It draws back slightly, sweeps clockwise and centers the orange tip in the mint ring by frame 17. It holds through frame 26, then slips away toward the bottom. The pause makes the hit clear, though I cannot tell what prompts the release.",
+      "uncertain": false,
+      "scores": {
+        "acting": 4,
+        "timing": 4,
+        "drawing": 4,
+        "physics": 4,
+        "staging": 5
+      },
+      "elapsed": 31.271315574645996,
+      "evidence": {
+        "checked": 10,
+        "film": "e91ec903cb6e951dbc674dae8d4ac8ed872e9d3ccf6c81c2bdde520c0cd5fea8",
+        "hard": true,
+        "lost": [],
+        "peak": 0,
+        "renderer": [
+          "149.0.7827.55",
+          "v26.3.0"
+        ],
+        "response": "f359e5e72f350b0f9d1a2ca74aec323a607b01491a8e15b6a1104680af4947a8",
+        "trace": "a0dc311f6bbe1427fd4bbad4c2b0b9959f8572d23066ae5476ce76d85f6e0543"
+      },
+      "render": 2.9744601249694824,
+      "skill": "c12fce4c0bfc89564aabb3fdd49ed17d5ff7b53cad84926b0dcda9bfb49deeee",
+      "trial": "e2fcebe96a464b659ec597e59d4302db1d9a659b80ce6a1be99036437ff40bcb"
+    },
+    "animate": {
+      "reading": "A winged seed seems to catch a gust, just clear the broken trunk and settle into the little yellow notch. It tips from nearly level to almost vertical as the dark end drops. By frame 24 the tip is planted and the wing rocks back slightly. That last shift gives the landing a light touch.",
+      "uncertain": false,
+      "scores": {
+        "acting": 4,
+        "timing": 4,
+        "drawing": 4,
+        "physics": 4,
+        "staging": 5
+      },
+      "elapsed": 85.40402507781982,
+      "evidence": {
+        "checked": 10,
+        "film": "476d1ac1fc610d73f7900975ac23e49cab63d1bbd4e8c3086d452658f8db669a",
+        "hard": true,
+        "lost": [],
+        "peak": 2.22018300904492e-05,
+        "renderer": [
+          "149.0.7827.55",
+          "v26.3.0"
+        ],
+        "response": "608ec1b95ce3ae714f8c7cfed8030fb574292e6bb50df6d61cc7fa714c3ec2c8",
+        "trace": "2cb6da18daa5f236a1a3ed51292137803270abcfa694bc7319af9edade9f21e5"
+      },
+      "render": 3.006205915939063,
+      "skill": "b0f75547b01111fd3686d83ec59a87457c2a4ccd08157a3ec98cf3dd6991d392",
+      "trial": "135900d5b331c8cad7ed6474dc58f04ca52820b672194dfc105f012d52733f50"
+    },
+    "direct": {
+      "evidence": {
+        "hard": false,
+        "response": "23feabdb1a10fab166e8265b548a414053305b955de649c2be8a4b5492545c23"
+      },
+      "renderError": "Camera scale above the allowed range. No frames captured or graded.",
+      "skill": "7d316ae6eee2a7e178b28676fade353d6c39ee39bb20cf948cebedf32edbd7c2",
+      "trial": "2596ca4aafa0ed529df4247074f04673176b942bb924e64859a427359a7ffca8"
+    }
+  },
+  "passed": false
+}

@@ -20,6 +20,7 @@ function tree(dir, rel = '', out = {}) {
   }
   return out
 }
+const results = []
 for (const role of ['draw', 'rig', 'animate', 'direct']) {
   const name = 'svg-agent-' + role
   const a = tree(join(source, name)),
@@ -28,13 +29,17 @@ for (const role of ['draw', 'rig', 'animate', 'direct']) {
     (k) => a[k] !== b[k] || a[k] === 'unsafe',
   )
   if (!a['SKILL.md'] || drift.length) process.exitCode = 1
-  console.log(
-    JSON.stringify({
-      version: 'M82',
-      name,
-      sha256: createHash('sha256').update(JSON.stringify(a)).digest('hex'),
-      files: Object.keys(a).length,
-      drift,
-    }),
-  )
+  results.push({
+    version: 'M94',
+    name,
+    sha256: createHash('sha256').update(JSON.stringify(a)).digest('hex'),
+    files: Object.keys(a).length,
+    drift,
+  })
 }
+// One release identifier covers the complete ordered checkout, including
+// the wrappers, their executable bits and all supporting references.
+const bundle = createHash('sha256')
+  .update(JSON.stringify(results.map((r) => [r.name, r.sha256])))
+  .digest('hex')
+for (const row of results) console.log(JSON.stringify({ ...row, bundle }))

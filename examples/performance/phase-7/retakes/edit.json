@@ -1,0 +1,11 @@
+{
+  "paint": [
+    {"id": "cuffStripe", "attribute": "fill", "from": "#ffb635", "to": "#ff5b57"}
+  ],
+  "shift": {
+    "tracks": ["look-Leftx", "look-Lefty", "look-Rightx", "look-Righty"],
+    "start": 162,
+    "end": 177,
+    "frames": 4
+  }
+}

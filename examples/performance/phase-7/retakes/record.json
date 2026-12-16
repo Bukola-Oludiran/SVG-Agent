@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "revision": "db91c1b1e2cf05c28dec33a3971c12ce5719630408a235a7bdf3fe819a6275ad",
+  "parent": "3f296c53e8417cffd4fa3c2c53b775bcfccfc5bd10751617fcc368af0f6a7dc0",
+  "edit": {
+    "paint": [
+      {
+        "id": "cuffStripe",
+        "attribute": "fill",
+        "from": "#ffb635",
+        "to": "#ff5b57"
+      }
+    ],
+    "shift": {
+      "tracks": [
+        "look-Leftx",
+        "look-Lefty",
+        "look-Rightx",
+        "look-Righty"
+      ],
+      "start": 162,
+      "end": 177,
+      "frames": 4
+    }
+  },
+  "moves": [
+    {
+      "track": "look-Leftx",
+      "from": 162,
+      "to": 166
+    },
+    {
+      "track": "look-Leftx",
+      "from": 165,
+      "to": 169
+    },
+    {
+      "track": "look-Leftx",
+      "from": 174,
+      "to": 178
+    },
+    {
+      "track": "look-Leftx",
+      "from": 176,
+      "to": 180
+    },
+    {
+      "track": "look-Lefty",
+      "from": 162,
+      "to": 166
+    },
+    {
+      "track": "look-Lefty",
+      "from": 165,
+      "to": 169
+    },
+    {
+      "track": "look-Lefty",
+      "from": 174,
+      "to": 178
+    },
+    {
+      "track": "look-Lefty",
+      "from": 176,
+      "to": 180
+    },
+    {
+      "track": "look-Rightx",
+      "from": 162,
+      "to": 166
+    },
+    {
+      "track": "look-Rightx",
+      "from": 165,
+      "to": 169
+    },
+    {
+      "track": "look-Rightx",
+      "from": 174,
+      "to": 178
+    },
+    {
+      "track": "look-Rightx",
+      "from": 176,
+      "to": 180
+    },
+    {
+      "track": "look-Righty",
+      "from": 162,
+      "to": 166
+    },
+    {
+      "track": "look-Righty",
+      "from": 165,
+      "to": 169
+    },
+    {
+      "track": "look-Righty",
+      "from": 174,
+      "to": 178
+    },
+    {
+      "track": "look-Righty",
+      "from": 176,
+      "to": 180
+    }
+  ],
+  "timingFrames": [
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    175,
+    176,
+    177,
+    178,
+    179,
+    180
+  ]
+}

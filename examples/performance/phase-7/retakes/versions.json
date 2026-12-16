@@ -1,0 +1,40 @@
+{
+  "version": "M94",
+  "bundle": "f710ec85cb871bddddc78e383bb49f0fb1e2f1c88cd9189732616f0bb6311831",
+  "manifest": [
+    {
+      "version": "M94",
+      "name": "svg-agent-draw",
+      "sha256": "63eac424af7e9d38852736aaeed19dc57d8341f2757e6528ad5186ef1c340837",
+      "files": 7,
+      "drift": [],
+      "bundle": "f710ec85cb871bddddc78e383bb49f0fb1e2f1c88cd9189732616f0bb6311831"
+    },
+    {
+      "version": "M94",
+      "name": "svg-agent-rig",
+      "sha256": "7ca5a13d574b5c8d91519901b807eea21f6ac57143fbe7aba7ac3db081ee0531",
+      "files": 6,
+      "drift": [],
+      "bundle": "f710ec85cb871bddddc78e383bb49f0fb1e2f1c88cd9189732616f0bb6311831"
+    },
+    {
+      "version": "M94",
+      "name": "svg-agent-animate",
+      "sha256": "90d19db33fb85308787f0094bed9726e65bd938df33195d31799ae6c02898d39",
+      "files": 10,
+      "drift": [],
+      "bundle": "f710ec85cb871bddddc78e383bb49f0fb1e2f1c88cd9189732616f0bb6311831"
+    },
+    {
+      "version": "M94",
+      "name": "svg-agent-direct",
+      "sha256": "adde06a8def8704a5163ef3711d250f47f9e2268375c7d7d827e1285a93205ff",
+      "files": 7,
+      "drift": [],
+      "bundle": "f710ec85cb871bddddc78e383bb49f0fb1e2f1c88cd9189732616f0bb6311831"
+    }
+  ],
+  "wrappers": 8,
+  "driftRejected": true
+}
