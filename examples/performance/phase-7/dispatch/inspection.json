@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "faces": {
+    "version": 1,
+    "patches": [
+      {
+        "id": "nico",
+        "shots": ["Night post"],
+        "head": "head",
+        "feature": "nose",
+        "open": "eyes",
+        "half": "half",
+        "closed": "closed",
+        "backing": {
+          "start": [318, 195],
+          "segments": [
+            ["L", 322, 195],
+            ["Q", 335, 217, 353, 223],
+            ["L", 346, 240],
+            ["L", 316, 240],
+            ["L", 310, 224]
+          ],
+          "color": "#cc7350"
+        },
+        "bounds": [302, 189, 360, 248],
+        "skin": [318, 215, 330, 227],
+        "crop": 190,
+        "protect": [
+          { "name": "Nostril", "box": [321, 231, 335, 238] },
+          { "name": "Far pupil", "box": [353, 184, 378, 218] }
+        ]
+      }
+    ]
+  },
+  "joints": {
+    "version": 1,
+    "jobs": [
+      {
+        "shot": "Night post",
+        "neck": {
+          "target": "neck",
+          "jaw": "head",
+          "collar": "collar",
+          "top": [
+            [235, 245],
+            [327, 248]
+          ],
+          "base": [
+            [235, 366],
+            [336, 367]
+          ],
+          "tip": [284, 393],
+          "skin": "#cc7350",
+          "shadow": "#994443",
+          "ink": "#191b37",
+          "width": 5,
+          "pinch": 7,
+          "shade": 0.64,
+          "drop": 27
+        },
+        "arm": {
+          "upper": "arm",
+          "upperPath": "upper",
+          "forearm": "fore",
+          "cuff": "cuff",
+          "hand": "glove",
+          "palmPath": "palm",
+          "seat": "seat",
+          "seatPath": "M193 377A40 40 0 1 0 273 377A40 40 0 1 0 193 377Z",
+          "sleeve": "M337 541L200 411A47 47 0 1 1 266 343L402 477A45 45 0 1 1 337 541Z",
+          "outline": "M337 541L200 411A47 47 0 1 1 266 343L402 477",
+          "replace": "M561 389",
+          "extension": "M561 430L515 432L512 393Q555 395 565 387",
+          "cloth": "#287e7d",
+          "ink": "#191b37",
+          "skin": "#cc7350",
+          "width": 5,
+          "breadth": [
+            [569, 408],
+            [655, 408]
+          ],
+          "depth": [
+            [589, 357],
+            [589, 460]
+          ],
+          "thumb": "thumb"
+        },
+        "strips": [
+          {
+            "name": "Jaw",
+            "front": "jaw",
+            "under": "neck",
+            "from": [265, 282],
+            "to": [309, 282],
+            "count": 15,
+            "minimum": 15,
+            "middle": 5
+          },
+          {
+            "name": "Collar",
+            "front": "jacket",
+            "under": "neck",
+            "from": [256, 360],
+            "to": [315, 360],
+            "count": 15,
+            "minimum": 15,
+            "middle": 5
+          },
+          {
+            "name": "Shoulder",
+            "front": "upper",
+            "under": "seat",
+            "from": [212, 377],
+            "to": [254, 377],
+            "count": 3,
+            "minimum": 3
+          },
+          {
+            "name": "Elbow",
+            "front": "lower",
+            "under": "hinge",
+            "from": [366, 499],
+            "to": [366, 517],
+            "count": 9,
+            "minimum": 9,
+            "middle": 3
+          },
+          {
+            "name": "Wrist",
+            "front": "cuff",
+            "under": "glove",
+            "from": [537, 398],
+            "to": [548, 421],
+            "count": 17,
+            "minimum": 14,
+            "middle": 5,
+            "ends": 4
+          }
+        ]
+      }
+    ]
+  },
+  "handoff": {
+    "shot": "Night post",
+    "prop": "letter",
+    "sender": { "target": "pinch", "point": [608, 397], "onProp": [608, 397] },
+    "receiver": {
+      "target": "clasp",
+      "point": [746, 380],
+      "onProp": [746, 380]
+    },
+    "catch": 42,
+    "release": 48,
+    "tolerance": 0.1
+  }
+}

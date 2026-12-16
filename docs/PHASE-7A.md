@@ -49,6 +49,8 @@ The first drawing needs a backing fill. Leave the nose where the artist put it. 
 
 ## M87.4 · Review, reuse and release
 
+**Implemented and reviewed.** The [motion inspector](M87-4-MOTION-INSPECTION.md) checked 84 frames of Night Post. The courier and robot share the envelope on frames 42–47. The automated checks, replay and undo passed. The reviewer marked all three axes for rework on the original take. The correction passed connection and acting. Drawing quality still needs work. Continue to M88 with that finding open. The take remains unapproved.
+
 1. Add a joint and face view to the motion inspector. Toggle the original, corrected drawing and coverage overlay. Preview at normal speed and quarter speed. Save, undo, reopen and verify the same frames.
 2. Run a second character through a nod, blink, reach and prop handoff. Have another viewer review the takes without labels. Record a separate verdict on connection, drawing quality and acting. Keep rejected takes.
 3. Test both CLI and browser output. Include deliberately broken fixtures in continuous integration. Save a short comparison, inspection file, corrective recipe and before/after report. Keep source artwork and recordings outside the test suite unless already approved as fixtures.

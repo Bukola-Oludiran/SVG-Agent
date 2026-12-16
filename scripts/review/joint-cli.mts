@@ -68,24 +68,7 @@ export async function jointCommand(mode: string, args: string[]) {
       ),
     })),
   }
-  const data = JSON.stringify(proof).replaceAll('<', '\\u003c')
-  const script = (
-    await build({
-      entryPoints: [fileURLToPath(new URL('./joint-view.ts', import.meta.url))],
-      bundle: true,
-      platform: 'browser',
-      format: 'iife',
-      write: false,
-      minify: true,
-    })
-  ).outputFiles[0]!.text
-  const html = readFileSync(
-    new URL('./joint-view.html', import.meta.url),
-    'utf8',
-  )
-    .replace('__DATA__', () => data)
-    .replace('__SCRIPT__', () => script.replace(/<\/script/gi, '<\\/script'))
-  writeFileSync(join(out, 'index.html'), html)
+  await writeReview(join(out, 'index.html'), proof)
   write(join(out, 'source.json'), source)
   write(join(out, 'report.json'), report)
   writeFileSync(join(out, 'joints.json'), JSON.stringify(plan, null, 2) + '\n')
@@ -120,4 +103,31 @@ export async function jointCommand(mode: string, args: string[]) {
       frames: proof.shots.reduce((n, s) => n + s.frames.length, 0),
     }),
   )
+}
+
+export async function writeReview(
+  file: string,
+  payload: unknown,
+  entry: 'joint-view' | 'blind-view' = 'joint-view',
+) {
+  const data = JSON.stringify(payload).replaceAll('<', '\\u003c')
+  const script = (
+    await build({
+      entryPoints: [
+        fileURLToPath(new URL('./' + entry + '.ts', import.meta.url)),
+      ],
+      bundle: true,
+      platform: 'browser',
+      format: 'iife',
+      write: false,
+      minify: true,
+    })
+  ).outputFiles[0]!.text
+  const html = readFileSync(
+    new URL('./' + entry + '.html', import.meta.url),
+    'utf8',
+  )
+    .replace('__DATA__', () => data)
+    .replace('__SCRIPT__', () => script.replace(/<\/script/gi, '<\\/script'))
+  writeFileSync(file, html)
 }

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Take review</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: auto;
+        padding: 3vw;
+        max-width: 1450px;
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+        background: #111528;
+        color: #f9f6e7;
+      }
+      h1 {
+        font: normal 40px Georgia;
+        margin: 0.3em 0;
+      }
+      p {
+        color: #bec4da;
+      }
+      small {
+        color: #95decc;
+        letter-spacing: 0.17em;
+      }
+      main {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+      article {
+        min-width: 0;
+      }
+      h2 {
+        font-size: 16px;
+        font-weight: 550;
+      }
+      img {
+        width: 100%;
+        border-radius: 12px;
+      }
+      label,
+      section {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      label {
+        justify-content: space-between;
+        border-bottom: 1px solid #30364d;
+        padding: 7px 0;
+      }
+      section {
+        margin: 18px 0;
+      }
+      input {
+        flex: 1;
+        accent-color: #9ae4ce;
+      }
+      button,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+        background: #20263e;
+        border: 1px solid #4d5674;
+        border-radius: 8px;
+        padding: 6px 12px;
+      }
+      button {
+        background: #9ae4ce;
+        color: #122436;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      textarea {
+        width: 100%;
+        margin: 14px 0;
+      }
+      @media (max-width: 740px) {
+        body {
+          font-size: 13px;
+        }
+        label {
+          display: block;
+        }
+        select {
+          width: 100%;
+          margin-top: 3px;
+          padding: 6px;
+        }
+        main {
+          gap: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <small>INDEPENDENT REVIEW</small>
+    <h1>Two takes</h1>
+    <p>
+      Watch at normal speed first. Check whether the parts stay connected,
+      whether the drawing looks right and whether the acting feels convincing.
+      Rate each separately.
+    </p>
+    <section>
+      <button id="play">Play</button
+      ><input
+        id="frame"
+        aria-label="Frame"
+        type="range"
+        min="0"
+        value="0"
+      /><output id="time"></output
+      ><select id="speed" aria-label="Playback speed">
+        <option value="1">1×</option>
+        <option value=".25">¼×</option>
+      </select>
+    </section>
+    <form>
+      <main></main>
+      <textarea
+        aria-label="Notes"
+        maxlength="3000"
+        placeholder="Optional notes and frame numbers"
+      ></textarea
+      ><button>Save ballot</button>
+    </form>
+    <script type="application/json" id="data">
+      __DATA__
+    </script>
+    <script>
+      __SCRIPT__
+    </script>
+  </body>
+</html>

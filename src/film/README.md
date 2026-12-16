@@ -81,3 +81,5 @@ See [Review and repair an SVG shot](../../docs/REVIEW.md) for explicit constrain
 [Edit and verify a facial backing](../../docs/M87-2-FACE-COVERAGE.md) through a blink, compare protected features and reverse the patch.
 
 [Repair a neck and sleeve](../../docs/M87-3-JOINT-COVERAGE.md) with local anchors, a separate hand view and checks for contact and palm size.
+
+[Inspect the face, joints and prop handoff together](../../docs/M87-4-MOTION-INSPECTION.md). Save a view, reproduce the frames, undo both edits and collect an independent ballot.

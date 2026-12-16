@@ -1,7 +1,10 @@
+import { inspectionControls, type InspectionData } from './inspection-controls'
 import type { JointReview } from './joint-check.mts'
 const el = (id: string) => document.getElementById(id)!
 const select = (id: string) => el(id) as HTMLSelectElement
-const proof: JointReview = JSON.parse(el('data').textContent!)
+const proof: JointReview & { inspection?: InspectionData } = JSON.parse(
+  el('data').textContent!,
+)
 const frame = el('frame') as HTMLInputElement,
   dots = el('dots') as HTMLInputElement,
   zoom = select('zoom')
@@ -34,14 +37,25 @@ function go(n: number) {
   stop()
   draw(n)
 }
+const panel = proof.inspection
+  ? inspectionControls(
+      proof.inspection,
+      proof,
+      () => ({ shot: shot.id, index: i }),
+      loadShot,
+      go,
+      stop,
+    )
+  : undefined
 function picture(key: string, take: Take) {
   const img = new Image()
   img.src = 'data:image/jpeg;base64,' + take.image
   return img.decode().then(() => {
     const c = (el(key) as HTMLCanvasElement).getContext('2d')!
     const s = take.strips[Number(zoom.value)]
-    const focus = s?.points[Math.floor(s.points.length / 2)]
-    const factor = focus?.length ? 2.6 : 1
+    const detail = panel?.detail()
+    const focus = detail?.focus ?? s?.points[Math.floor(s.points.length / 2)]
+    const factor = detail?.factor ?? (focus?.length ? 2.6 : 1)
     const w = proof.width / factor,
       h = proof.height / factor
     const left = Math.min(
@@ -53,6 +67,10 @@ function picture(key: string, take: Take) {
       sy = img.naturalHeight / proof.height
     return () => {
       c.drawImage(img, left * sx, top * sy, w * sx, h * sy, 0, 0, 960, 540)
+      if (dots.checked && panel) {
+        panel.overlay(c, left, top, w, h)
+        if (detail) return
+      }
       if (dots.checked)
         for (const strip of s ? [s] : take.strips) {
           strip.points.forEach(([x, y], j) => {
@@ -91,6 +109,7 @@ function draw(n: number) {
       (shot.id === 'Small turn'
         ? 'Separate take with reduced head movement on both sides.'
         : 'Both drawings use the same motion keys.')
+    panel?.update()
     shot.summary.stripCounts.forEach((s, j) => {
       const b = el('stats').children[j] as HTMLButtonElement
       b.setAttribute('aria-pressed', String(Number(zoom.value) === j))
@@ -139,6 +158,7 @@ function loadShot(k: number) {
     info.textContent = 'Min ' + strip.after + ' / ' + strip.count
     b.append(info)
   })
+  panel?.load(k)
   go(0)
 }
 proof.shots.forEach((s, k) => button('tabs', s.id, () => loadShot(k)))

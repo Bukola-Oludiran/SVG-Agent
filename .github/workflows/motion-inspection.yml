@@ -1,0 +1,21 @@
+name: Motion inspection
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  inspection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run typecheck
+      - run: npx vitest run test/face-coverage.test.ts test/joint-coverage.test.ts test/motion-inspection.test.ts
+      - run: npx playwright test e2e/face-coverage.spec.ts e2e/joint-coverage.spec.ts e2e/motion-inspection.spec.ts --workers=1

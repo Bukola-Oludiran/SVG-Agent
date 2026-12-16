@@ -169,6 +169,46 @@
           gap: 6px;
         }
       }
+      [hidden] {
+        display: none !important;
+      }
+      #tools {
+        margin-top: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      #details {
+        margin: 12px 0;
+        gap: 10px;
+      }
+      #details button {
+        text-align: left;
+        flex: auto;
+      }
+      #details small {
+        display: block;
+      }
+      #details button[aria-pressed='true'] small {
+        color: #0b554f;
+      }
+      #notice {
+        color: var(--gold);
+        font-size: 13px;
+      }
+      main[data-mode='after'] figure:first-child,
+      main[data-mode='before'] figure:last-child {
+        display: none;
+      }
+      main[data-mode='before'],
+      main[data-mode='after'] {
+        grid-template-columns: minmax(0, 900px);
+        justify-content: center;
+      }
+      #undo:disabled {
+        opacity: 0.5;
+      }
     </style>
   </head>
   <body>
@@ -180,6 +220,17 @@
       <div id="result"></div>
     </header>
     <nav id="tabs" aria-label="Shots"></nav>
+    <div id="tools" hidden>
+      <select id="mode" aria-label="Drawing">
+        <option value="both">Compare</option>
+        <option value="before">Original only</option>
+        <option value="after">Corrected only</option>
+      </select>
+      <button id="undo" disabled>Undo view</button>
+      <button id="save">Save view</button><button id="open">Reopen</button>
+      <input id="upload" type="file" accept=".json" hidden />
+      <span id="notice" role="status"></span>
+    </div>
     <main>
       <figure>
         <figcaption>01 &nbsp; Original drawing</figcaption>
@@ -215,6 +266,7 @@
       <span id="lows"></span>
     </footer>
     <p id="status"></p>
+    <section id="details" hidden></section>
     <section id="stats"></section>
     <p>
       Select a joint to zoom in. Counts show the original and revised overlap at
