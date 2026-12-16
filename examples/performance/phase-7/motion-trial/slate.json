@@ -1,0 +1,492 @@
+{
+  "clip01": {
+    "reading": "A robot reaches for a floating box and walks with it held out in front.",
+    "scores": [
+      [
+        3,
+        3,
+        4,
+        2,
+        3
+      ],
+      [
+        3,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        3,
+        3,
+        4,
+        2,
+        3
+      ],
+      [
+        4,
+        4,
+        4,
+        3,
+        4
+      ]
+    ],
+    "uncertain": false,
+    "note": "Rows 1 and 3 stay tipped forward after contact. Row 4 rocks back as the case rises. Rows 2 and 4 keep the case clear of the sun longer. The case has no visible support before contact in any row."
+  },
+  "clip02": {
+    "reading": "A robot takes a few steps, reaches forward and rocks back.",
+    "scores": [
+      [
+        2,
+        2,
+        3,
+        1,
+        3
+      ],
+      [
+        3,
+        3,
+        4,
+        2,
+        3
+      ],
+      [
+        2,
+        2,
+        3,
+        2,
+        3
+      ],
+      [
+        4,
+        4,
+        4,
+        3,
+        4
+      ]
+    ],
+    "uncertain": true,
+    "note": "Row 4 has visible knee lifts and a larger rise and fall. In row 1 the feet often appear planted as the body travels. Row 2 shows a clearer passing pose. The straight arm draws attention away from the feet in all four. The samples may miss short steps."
+  },
+  "clip03": {
+    "reading": "A robot reaches for a red button, pushes it, holds and releases.",
+    "scores": [
+      [
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        3,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        3,
+        4
+      ]
+    ],
+    "uncertain": false,
+    "note": "The button travel and rebound read well. Row 2 stays more upright on release. Row 3 gives a clear knee lift on the way back. Row 4 bends both knees. The arm stays straight under load, and the claw nearly covers the pressed button."
+  },
+  "clip04": {
+    "reading": "The robot leans in to inspect something, then recoils or peers upward.",
+    "scores": [
+      [
+        4,
+        4,
+        4,
+        4,
+        3
+      ],
+      [
+        3,
+        4,
+        4,
+        3,
+        3
+      ],
+      [
+        4,
+        3,
+        4,
+        3,
+        3
+      ],
+      [
+        3,
+        3,
+        4,
+        3,
+        3
+      ]
+    ],
+    "uncertain": true,
+    "note": "Row 1 shows the scarf hanging down after the head tips back, then lifting again. Row 2 has a smaller return tilt. Row 3 holds the forward lean longer. Row 4 resets to neutral early. The scarf is small, so its exact delay is hard to establish."
+  },
+  "clip05": {
+    "reading": "The orange robot crouches to lift a gift and carries it away at arm’s length.",
+    "scores": [
+      [
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        4,
+        3,
+        4,
+        3,
+        4
+      ],
+      [
+        3,
+        3,
+        4,
+        2,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        3,
+        4
+      ]
+    ],
+    "uncertain": false,
+    "note": "Rows 1 and 4 sustain a backward brace through the carry. Row 2 relaxes that brace sooner. Row 3 pitches forward almost immediately after the lift. The long straight arm and high knee at lift make the parcel seem lighter than the crouch suggests."
+  },
+  "clip06": {
+    "reading": "A robot approaches a floating case, takes hold and walks with it.",
+    "scores": [
+      [
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        3,
+        3,
+        4,
+        2,
+        3
+      ],
+      [
+        3,
+        3,
+        4,
+        2,
+        3
+      ],
+      [
+        3,
+        4,
+        4,
+        3,
+        3
+      ]
+    ],
+    "uncertain": false,
+    "note": "Row 1 gives the raised case more space above it and leaves room below the feet. The soles nearly touch the bottom in row 4. Rows 2 and 3 keep the head tipped over the outstretched arm during the lift. All start with a floating case."
+  },
+  "clip07": {
+    "reading": "The robot lifts a present, raises a knee and settles with the present lower.",
+    "scores": [
+      [
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      [
+        3,
+        3,
+        4,
+        3,
+        4
+      ]
+    ],
+    "uncertain": false,
+    "note": "Row 3 has the clearest planted crouch, rise and settle. Rows 1 and 2 lift a foot even at the low point, which makes the grip look less stable. Row 4 shows less head movement as the parcel settles. The yellow claw blends into the ribbon."
+  },
+  "clip08": {
+    "reading": "A teal robot bends for a parcel, leans back to lift it and walks on.",
+    "scores": [
+      [
+        3,
+        3,
+        4,
+        3,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        3,
+        3,
+        4,
+        2,
+        4
+      ]
+    ],
+    "uncertain": false,
+    "note": "Rows 2 and 3 keep more backward tilt while carrying. Row 1 rises almost upright before bracing. Row 4 tips forward again and loses the sense of resistance. The extended grip gives the box little support from below."
+  },
+  "clip09": {
+    "reading": "The robot picks up a parcel easily and carries it forward.",
+    "scores": [
+      [
+        3,
+        3,
+        4,
+        3,
+        4
+      ],
+      [
+        3,
+        3,
+        4,
+        3,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        3,
+        4,
+        4,
+        3,
+        4
+      ]
+    ],
+    "uncertain": false,
+    "note": "The short dip and quick rise suggest an easy lift. Row 3 adds a head tilt before the lift and another as the box settles. Row 4 has a more upright carry. Rows 1 and 2 differ little at this scale. The claw merges with the lid."
+  },
+  "clip10": {
+    "reading": "A stationary robot tips its head toward its claw and then looks up.",
+    "scores": [
+      [
+        4,
+        4,
+        4,
+        4,
+        3
+      ],
+      [
+        3,
+        3,
+        4,
+        3,
+        3
+      ],
+      [
+        3,
+        3,
+        4,
+        3,
+        3
+      ],
+      [
+        4,
+        4,
+        4,
+        3,
+        3
+      ]
+    ],
+    "uncertain": true,
+    "note": "Row 1 has a clear downward scarf swing after the head changes direction. Row 4 has a similar swing with a smaller head tilt. Row 2 spends the last several samples upright. Row 3 holds the first tilt longer. The small scarf and sampling interval limit timing comparisons."
+  },
+  "clip11": {
+    "reading": "The orange robot reaches down a little, lifts a gift and moves with it.",
+    "scores": [
+      [
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        3,
+        3,
+        4,
+        3,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        3,
+        4,
+        4,
+        3,
+        4
+      ]
+    ],
+    "uncertain": false,
+    "note": "Rows 1 and 3 show a small backward head tilt as the parcel comes up, then a forward nod. Row 2 has less visible preparation. Row 4 lifts with a level head. The box stays rigidly aligned with the claw even during the high step."
+  },
+  "clip12": {
+    "reading": "The teal robot bends to lift a box, rises high, then settles into a hold.",
+    "scores": [
+      [
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        3,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      [
+        3,
+        3,
+        4,
+        3,
+        4
+      ]
+    ],
+    "uncertain": false,
+    "note": "Row 3 plants both feet before rising and leans back at the top. Rows 1 and 2 show a raised foot at the lowest reach. Row 4 straightens abruptly and stays almost vertical at the top. The matching claw and ribbon colors obscure the grip."
+  },
+  "clip13": {
+    "reading": "The robot leans into a red push button and draws its hand back.",
+    "scores": [
+      [
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        3,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        3,
+        4
+      ]
+    ],
+    "uncertain": false,
+    "note": "All rows show a distinct press and release. Row 3 moves into the lean later and shows less preparation. Rows 2 and 4 lift a knee as they move away. Little elbow motion shows the resistance of the button."
+  },
+  "clip14": {
+    "reading": "A robot steps to the right, checks its movement and stops with its arm extended.",
+    "scores": [
+      [
+        2,
+        2,
+        3,
+        1,
+        3
+      ],
+      [
+        3,
+        3,
+        4,
+        3,
+        3
+      ],
+      [
+        2,
+        2,
+        3,
+        2,
+        3
+      ],
+      [
+        2,
+        2,
+        3,
+        1,
+        3
+      ]
+    ],
+    "uncertain": true,
+    "note": "Row 2 has the clearest lifted foot and leg separation. Rows 1 and 4 seem to slide between similar stances. Row 3 dips a little more near the stop. The locked arm suggests reaching and the claw nearly touches the right edge. Exact foot contact is hard to judge at this interval."
+  }
+}

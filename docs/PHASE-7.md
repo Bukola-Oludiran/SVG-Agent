@@ -27,6 +27,8 @@ In *Waterfront Property*, Junior's eyes have to reach the hawker before his hand
 
 **M89.** [Revelation](M89-OVERLAP.md) keeps offset keys for the eight arms. The reviewer found the offset and jointed takes visually equivalent during speech. A separate cuff, hair and badge test verifies follow-through after a hard stop. Use these cases for M89.1.
 
+**M89.1.** The [motion skill trial](M89-1-MOTION-TRIAL.md) retained both current skills. All three proposed treatments had mixed results. The separate planted-foot correction fixed the automatic runner stride. Keep the trial cases out of M94.
+
 ### Decisions after the retakes
 
 **Keep the existing solvers.** Try a change to timing or a replacement drawing first. Build a new solver only when a repeatable test shows a constraint that the current tools cannot maintain. Record the counterexample and compare the alternative on the same shot.

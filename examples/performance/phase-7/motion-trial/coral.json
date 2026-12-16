@@ -1,0 +1,492 @@
+{
+  "clip01": {
+    "reading": "The blue robot steps toward a floating green box and appears to push it.",
+    "scores": [
+      [
+        3,
+        3,
+        4,
+        2,
+        3
+      ],
+      [
+        3,
+        3,
+        4,
+        2,
+        3
+      ],
+      [
+        3,
+        3,
+        4,
+        2,
+        3
+      ],
+      [
+        4,
+        4,
+        4,
+        2,
+        3
+      ]
+    ],
+    "uncertain": true,
+    "note": "Row 4 leans back just after contact. Row 2 stays straighter and row 3 dips again. The background shifts under the action and the moon nearly touches the box. The last raised foot and the box's support are unclear."
+  },
+  "clip02": {
+    "reading": "The blue robot walks right with its arm out, then stops.",
+    "scores": [
+      [
+        2,
+        2,
+        3,
+        2,
+        4
+      ],
+      [
+        3,
+        3,
+        3,
+        2,
+        4
+      ],
+      [
+        3,
+        3,
+        3,
+        2,
+        4
+      ],
+      [
+        3,
+        4,
+        4,
+        3,
+        4
+      ]
+    ],
+    "uncertain": true,
+    "note": "Row 1 appears to glide for several samples with the feet close together. Rows 2 and 3 show a small preparatory tilt. Row 4 shows the clearest alternating foot heights. The extended arm stays stiff. Exact foot plants are hard to judge."
+  },
+  "clip03": {
+    "reading": "The blue robot approaches the red button, pushes it in and backs away.",
+    "scores": [
+      [
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        3,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        3,
+        4
+      ]
+    ],
+    "uncertain": false,
+    "note": "The red face moves toward the post while the claw stays on it. Rows 1 and 4 show a strong forward lean and a distinct recoil. Row 3 has a quieter approach. The feet almost merge during the hardest push, which weakens the brace."
+  },
+  "clip04": {
+    "reading": "The blue robot leans toward its hand, then tilts its head up as if puzzled. The last take returns to neutral.",
+    "scores": [
+      [
+        3,
+        3,
+        4,
+        3,
+        4
+      ],
+      [
+        3,
+        3,
+        4,
+        3,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    ],
+    "uncertain": true,
+    "note": "Row 1 holds the forward tilt longer. Row 2 lifts less sharply. Row 3 has a pronounced backward tilt and row 4 settles upright. The streamer changes angle, but the samples give little evidence of its delay relative to the head."
+  },
+  "clip05": {
+    "reading": "The orange robot bends to grab a parcel, hoists it and rocks back as if it is heavy.",
+    "scores": [
+      [
+        4,
+        4,
+        4,
+        2,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        4,
+        3,
+        4,
+        2,
+        4
+      ],
+      [
+        3,
+        3,
+        4,
+        2,
+        4
+      ]
+    ],
+    "uncertain": false,
+    "note": "Row 1 sustains the backward lean. Row 2 shows a clear pull, dip and recovery. Row 3 tips farther forward after the lift. Row 4 has less recoil. The parcel stays level at full reach even as the feet draw together. The body shows more effort than the arm."
+  },
+  "clip06": {
+    "reading": "The orange robot walks up to a floating green square and seems to push it along.",
+    "scores": [
+      [
+        4,
+        4,
+        4,
+        2,
+        3
+      ],
+      [
+        3,
+        3,
+        4,
+        2,
+        3
+      ],
+      [
+        3,
+        3,
+        4,
+        2,
+        3
+      ],
+      [
+        3,
+        3,
+        4,
+        2,
+        3
+      ]
+    ],
+    "uncertain": true,
+    "note": "Row 1 straightens quickly after the reach. Rows 2 and 3 tip forward again. Row 4 stays inclined longer before rising. The shifting skyline and road compete with the small steps. The moon crowds the square near the end. The samples leave the source of the movement unclear."
+  },
+  "clip07": {
+    "reading": "The orange robot bends down, raises a parcel past waist height and steadies it.",
+    "scores": [
+      [
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        3,
+        3,
+        4,
+        3,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        3,
+        4
+      ]
+    ],
+    "uncertain": false,
+    "note": "Rows 1 and 4 dip slightly after the parcel comes up. Row 2 has a distinct lean back at the top. Row 3 has a quieter finish. The raised foot during the lift and the rigid arm make the balance less convincing."
+  },
+  "clip08": {
+    "reading": "The blue robot crouches to lift a parcel, rocks back with effort and wobbles.",
+    "scores": [
+      [
+        4,
+        4,
+        4,
+        2,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        3,
+        3,
+        4,
+        2,
+        4
+      ],
+      [
+        4,
+        3,
+        4,
+        2,
+        4
+      ]
+    ],
+    "uncertain": false,
+    "note": "Row 2 starts leaning back as the box leaves the ground. Row 1 comes upright first. Row 3 has a smaller forward dip after the lift. Row 4 pitches forward and ends more upright. The straight arm and narrow final stance make the load look lighter than the deep bend suggests."
+  },
+  "clip09": {
+    "reading": "The blue robot dips slightly and picks up a parcel with little effort.",
+    "scores": [
+      [
+        3,
+        3,
+        4,
+        3,
+        4
+      ],
+      [
+        3,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        3,
+        3,
+        4,
+        3,
+        4
+      ],
+      [
+        3,
+        4,
+        4,
+        3,
+        4
+      ]
+    ],
+    "uncertain": false,
+    "note": "The parcel rises with little change in torso angle. Rows 2 and 4 show a small rise and return to upright. Rows 1 and 3 tip forward a little longer. The gripper meets the top edge cleanly, but the legs overlap as the robot settles."
+  },
+  "clip10": {
+    "reading": "The orange robot peers down and then looks up. The second take returns to a level gaze.",
+    "scores": [
+      [
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      [
+        3,
+        3,
+        4,
+        3,
+        4
+      ],
+      [
+        3,
+        3,
+        4,
+        3,
+        4
+      ]
+    ],
+    "uncertain": true,
+    "note": "Row 3 holds the downward look longer. Row 4 has a smaller change of angle. Row 1 keeps the upward pose while row 2 settles upright. The tail of the headband dips after the tilt, but the samples cannot resolve the precise delay."
+  },
+  "clip11": {
+    "reading": "The orange robot bends a little and lifts the parcel easily.",
+    "scores": [
+      [
+        3,
+        3,
+        4,
+        3,
+        4
+      ],
+      [
+        3,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        3,
+        3,
+        4,
+        3,
+        4
+      ],
+      [
+        3,
+        4,
+        4,
+        3,
+        4
+      ]
+    ],
+    "uncertain": false,
+    "note": "Rows 1 and 3 keep a slight forward tilt after the high point. Rows 2 and 4 recover sooner. The shallow bend and quick rise suggest a light parcel. The arm hardly changes shape and the feet nearly coincide at the finish."
+  },
+  "clip12": {
+    "reading": "The blue robot bends, lifts a parcel high and lowers it a little to hold it steady.",
+    "scores": [
+      [
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        3,
+        3,
+        4,
+        3,
+        4
+      ]
+    ],
+    "uncertain": false,
+    "note": "Rows 1 and 2 lean back as the box peaks. Row 3 has a distinct preparatory head dip and a strong pull. Row 4 stays straighter at the top. The box follows the hand clearly, but the feet partly overlap as it settles."
+  },
+  "clip13": {
+    "reading": "The orange robot pushes a red button on a post, holds it and withdraws.",
+    "scores": [
+      [
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        3,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        3,
+        4
+      ]
+    ],
+    "uncertain": false,
+    "note": "Rows 1 and 2 build into the press with an early tilt. Row 3 has a restrained approach. Row 4 starts the step later and recoils visibly. The button travel is clear. The feet come very close together at peak force, with little visible bracing."
+  },
+  "clip14": {
+    "reading": "The orange robot takes a few steps right, bobs and stops with its hand extended.",
+    "scores": [
+      [
+        3,
+        3,
+        4,
+        2,
+        4
+      ],
+      [
+        3,
+        3,
+        4,
+        2,
+        4
+      ],
+      [
+        2,
+        2,
+        3,
+        2,
+        4
+      ],
+      [
+        3,
+        3,
+        3,
+        2,
+        4
+      ]
+    ],
+    "uncertain": true,
+    "note": "Rows 1 and 2 show a wider step near the middle. Row 3 has several nearly identical low poses and seems to slide. Row 4 leans in earlier. The arm stays out throughout. Sparse samples make the transfer of weight between feet hard to verify."
+  }
+}
