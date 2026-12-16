@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Joint continuity · SVG-Agent</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: #10151f;
+        color: #ecece9;
+        margin: auto;
+        max-width: 1440px;
+        padding: 3vw 4vw;
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+        --mint: #83e0c9;
+        --gold: #ffcd83;
+        --line: #343948;
+      }
+      header,
+      nav,
+      section,
+      footer {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      header,
+      footer {
+        justify-content: space-between;
+      }
+      small,
+      figcaption,
+      output {
+        font:
+          600 12px/1.5 ui-monospace,
+          monospace;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--mint);
+      }
+      h1 {
+        font: normal clamp(30px, 4vw, 54px) Georgia;
+        margin: 6px 0 16px;
+        letter-spacing: -0.025em;
+      }
+      button,
+      select {
+        border: 1px solid var(--line);
+        background: #1a2130;
+        color: inherit;
+        border-radius: 8px;
+        padding: 8px 13px;
+        font: inherit;
+        cursor: pointer;
+      }
+      button:hover,
+      select:hover {
+        border-color: var(--mint);
+      }
+      button[aria-pressed='true'],
+      #play {
+        color: #0f2426;
+        background: var(--mint);
+        border-color: var(--mint);
+      }
+      nav {
+        border-top: 1px solid var(--line);
+        padding-top: 18px;
+      }
+      main {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin: 22px 0 12px;
+      }
+      figure {
+        margin: 0;
+        min-width: 0;
+      }
+      figcaption {
+        margin-bottom: 7px;
+      }
+      figure:first-child figcaption,
+      output,
+      .warn {
+        color: var(--gold);
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        border-radius: 9px;
+        background: #070a0f;
+      }
+      input {
+        accent-color: var(--mint);
+      }
+      #frame {
+        flex: 1;
+        min-width: 130px;
+        cursor: pointer;
+      }
+      #play {
+        min-width: 82px;
+      }
+      footer {
+        margin-top: 14px;
+      }
+      #lows {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      #lows button {
+        padding: 4px 11px;
+      }
+      p,
+      label,
+      footer {
+        color: #b7bfd0;
+      }
+      #result {
+        max-width: 480px;
+      }
+      #stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+        gap: 8px;
+      }
+      #stats button {
+        text-align: left;
+        line-height: 1.65;
+      }
+      #stats span {
+        display: block;
+        font-size: 12px;
+        opacity: 0.81;
+      }
+      #stats b {
+        display: block;
+        font:
+          16px/1.6 ui-monospace,
+          monospace;
+      }
+      @media (max-width: 680px) {
+        body {
+          padding: 20px 4vw;
+          font-size: 13px;
+        }
+        main {
+          grid-template-columns: 1fr;
+          margin-top: 12px;
+        }
+        button,
+        select {
+          padding: 5px 8px;
+        }
+        #frame {
+          order: 3;
+          flex-basis: 100%;
+        }
+        nav,
+        section {
+          gap: 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <small>SVG-Agent &nbsp; / &nbsp; Motion study 87.3</small>
+        <h1>Joint continuity</h1>
+      </div>
+      <div id="result"></div>
+    </header>
+    <nav id="tabs" aria-label="Shots"></nav>
+    <main>
+      <figure>
+        <figcaption>01 &nbsp; Original drawing</figcaption>
+        <canvas id="before" width="960" height="540"></canvas>
+      </figure>
+      <figure>
+        <figcaption>02 &nbsp; Revised drawing</figcaption>
+        <canvas id="after" width="960" height="540"></canvas>
+      </figure>
+    </main>
+    <section>
+      <button id="play">Play</button
+      ><button id="prev" aria-label="Previous frame">←</button
+      ><button id="next" aria-label="Next frame">→</button>
+      <input
+        type="range"
+        id="frame"
+        aria-label="Frame"
+        min="0"
+        value="0"
+      /><output id="time"></output>
+      <select id="speed" aria-label="Playback speed">
+        <option value="1">1×</option>
+        <option value=".5">½×</option>
+        <option value=".25">¼×</option>
+      </select>
+    </section>
+    <footer>
+      <section>
+        <select id="zoom" aria-label="Detail"></select
+        ><label><input id="dots" type="checkbox" /> Show samples</label>
+      </section>
+      <span id="lows"></span>
+    </footer>
+    <p id="status"></p>
+    <section id="stats"></section>
+    <p>
+      Select a joint to zoom in. Counts show the original and revised overlap at
+      this frame. The minimum is the lowest revised count in the shot. Green
+      dots show overlap. Orange dots show a miss. Hidden and offscreen samples
+      still count.
+    </p>
+    <script type="application/json" id="data">
+      __DATA__
+    </script>
+    <script>
+      __SCRIPT__
+    </script>
+  </body>
+</html>

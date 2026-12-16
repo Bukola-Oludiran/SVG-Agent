@@ -1,0 +1,147 @@
+{
+  "neck": {
+    "neck": {
+      "target": "neck",
+      "jaw": "veeNod",
+      "collar": "collar",
+      "top": [
+        [-109, 94],
+        [79, 105]
+      ],
+      "base": [
+        [-115, 258],
+        [101, 255]
+      ],
+      "tip": [8, 333],
+      "pinch": 10,
+      "shade": 0.66,
+      "drop": 32,
+      "skin": "#bd704e",
+      "shadow": "#994737",
+      "ink": "#101333",
+      "width": 6
+    },
+    "strips": [
+      {
+        "name": "Jaw",
+        "front": "jaw-line",
+        "under": "neck",
+        "from": [34, 190],
+        "to": [62, 190],
+        "count": 15,
+        "minimum": 15,
+        "middle": 5
+      },
+      {
+        "name": "Collar",
+        "front": "torso-fill",
+        "under": "neck",
+        "from": [-32, 301],
+        "to": [34, 301],
+        "count": 15,
+        "minimum": 15,
+        "middle": 5
+      }
+    ]
+  },
+  "arm": {
+    "arm": {
+      "upper": "sleeve",
+      "upperPath": "upper-fill",
+      "forearm": "forearm",
+      "cuff": "cuff",
+      "hand": "palm",
+      "palmPath": "palm-fill",
+      "seat": "shoulder-seat",
+      "thumb": "thumb",
+      "seatPath": "M247 810A60 60 0 1 0 367 810A60 60 0 1 0 247 810Z",
+      "sleeve": "M529 1010Q506 1010 487 998Q382 941 267 878A79 79 0 0 1 347 742Q442 793 569 877L562 903Z",
+      "outline": "M529 1010Q506 1010 487 998Q382 941 267 878A79 79 0 0 1 347 742Q442 793 569 877",
+      "replace": "L807 871L791 877L766 790",
+      "extension": "Q819 873 796 873L751 878L726 813Q752 804 775 787",
+      "bridge": "M955 818L967 832L970 832L989 799L985 794L950 807Z",
+      "crease": { "target": "crease", "d": "M978 852Q989 846 1002 849" },
+      "cloth": "#da472e",
+      "skin": "#c77650",
+      "ink": "#101333",
+      "width": 8,
+      "breadth": [
+        [802, 825],
+        [951, 825]
+      ],
+      "depth": [
+        [875, 735],
+        [875, 908]
+      ],
+      "seatParent": "living",
+      "elbow": { "target": "elbow", "rx": 46, "ry": 61 },
+      "dorsal": {
+        "contour": "M963 833L940 823L945 833Q941 854 919 840Q912 861 887 861Q872 885 848 869L807 871L791 877L766 790Q824 737 876 735.4Q952 734 990 793",
+        "thumb": "M814 797Q836 763 876 763L929 791Q943 817 924 824L870 805L843 833",
+        "seams": "folds",
+        "folds": "M826 799Q838 788 847 791M853 795Q864 806 874 831Q874 850 861 860M861 780Q876 774 889 792L904 822Q907 842 887 861M897 772Q910 765 922 784L933 807Q936 828 919 840",
+        "shade": "M853 868Q871 862 875 839Q894 842 902 825Q925 832 932 810L943 830Q941 852 919 840Q912 860 887 861Q873 883 853 868Z",
+        "tone": "#a8553c",
+        "index": "index-fill",
+        "tip": "M990 793Q1003 821 1013 859Q1015 879 994.3376 881.0032Q978 883 975 870L963 833"
+      },
+      "lower": {
+        "target": "lower-fill",
+        "d": "M562 872Q660 830 770 793L803 868L567 1000Q547 1010 529 1010"
+      }
+    },
+    "strips": [
+      {
+        "name": "Shoulder",
+        "front": "upper-fill",
+        "under": "shoulder-seat",
+        "from": [279, 824],
+        "to": [335, 824],
+        "count": 3,
+        "minimum": 3
+      },
+      {
+        "name": "Elbow",
+        "front": "lower-fill",
+        "under": "elbow",
+        "from": [557, 919],
+        "to": [557, 957],
+        "count": 9,
+        "minimum": 9,
+        "middle": 3
+      },
+      {
+        "name": "Wrist",
+        "front": "cuff",
+        "under": "palm",
+        "from": [757.7, 791.5],
+        "to": [795.3, 875.5],
+        "count": 17,
+        "minimum": 14,
+        "middle": 5,
+        "ends": 4
+      },
+      {
+        "name": "Thumb",
+        "front": "palm-fill",
+        "under": "thumb",
+        "from": [860, 793],
+        "to": [919, 799],
+        "count": 9,
+        "minimum": 9,
+        "middle": 3
+      },
+      {
+        "name": "Knuckle",
+        "front": "index-fill",
+        "under": "knuckle",
+        "from": [983, 809],
+        "to": [984, 817],
+        "count": 7,
+        "minimum": 7,
+        "middle": 3
+      }
+    ],
+    "shoulder": [307, 810]
+  }
+}

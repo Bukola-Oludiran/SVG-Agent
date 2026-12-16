@@ -37,6 +37,8 @@ The first drawing needs a backing fill. Leave the nose where the artist put it. 
 
 ## M87.3 · Keep the jaw on the collar and the hand in the sleeve
 
+**Implemented.** The [joint study](M87-3-JOINT-COVERAGE.md) passed 195 frames. Both costumes retain the full reach, all 11 contacts and three button lows. The green costume exposed a thumb on the wrong side of the hand. The new hand view puts the thumb behind the palm. Independent review follows in M87.4.
+
 1. Define two jaw anchors and two collar anchors in their own drawing spaces. Rebuild the neck sides and shadow between them. Keep the top behind the jaw and the lower edge under the collar. Draw a replacement pose if the contour crosses itself.
 2. Test the original movement first. Compare a smaller head turn separately. Never reduce motion automatically to pass a coverage test.
 3. Give the upper sleeve a fixed shoulder backing. Extend the wrist inside the cuff. Draw the cuff lip above the palm. Inspect the elbow, thumb and first knuckle through the full bend. Keep wrist rotation independent from the cuff.

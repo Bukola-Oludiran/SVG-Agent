@@ -1,5 +1,6 @@
 import type { Element } from '@xmldom/xmldom'
 import { z } from 'zod'
+import { undoSchema } from '../film/patch-undo'
 import { parseFilm } from '../film/core'
 import { fingerprint } from '../film/continuity/schema'
 import { inspectSvg } from '../project/artwork'
@@ -123,14 +124,6 @@ function paint(svg: string, p: FacePatch) {
     svg = svg.slice(0, e.offset) + e.value + svg.slice(e.offset)
   return svg
 }
-const undoSchema = z
-  .object({
-    version: z.literal(1),
-    source: z.string(),
-    edited: z.string(),
-    links: z.array(z.object({ shot: label, from: z.string(), to: z.string() })),
-  })
-  .strict()
 export function applyFaces(input: unknown, recipe: unknown) {
   const film = parseFilm(input),
     plan = facePlan.parse(recipe),
@@ -185,19 +178,4 @@ export function applyFaces(input: unknown, recipe: unknown) {
     undo: { version: 1 as const, source, edited: fingerprint(revised), links },
   }
 }
-export function undoFaces(input: unknown, record: unknown) {
-  const film = parseFilm(input),
-    undo = undoSchema.parse(record)
-  if (fingerprint(film) !== undo.edited)
-    throw Error('Film has changed since the patch')
-  for (const link of undo.links) {
-    const s = film.shots.find((s) => s.id === link.shot)
-    if (!s || s.project !== link.to || !Object.hasOwn(film.projects, link.from))
-      throw Error('Invalid face reversal')
-    s.project = link.from
-    delete film.projects[link.to]
-  }
-  if (fingerprint(film) !== undo.source)
-    throw Error('Reversal does not restore the source')
-  return parseFilm(film)
-}
+export { undoPatch as undoFaces } from '../film/patch-undo'

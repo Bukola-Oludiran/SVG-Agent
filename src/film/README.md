@@ -79,3 +79,5 @@ See [Review and repair an SVG shot](../../docs/REVIEW.md) for explicit constrain
 [Find the first broken frame](../../docs/M87-1-COVERAGE.md) by comparing the foreground and underlying fills, paint order and projected pivot distance.
 
 [Edit and verify a facial backing](../../docs/M87-2-FACE-COVERAGE.md) through a blink, compare protected features and reverse the patch.
+
+[Repair a neck and sleeve](../../docs/M87-3-JOINT-COVERAGE.md) with local anchors, a separate hand view and checks for contact and palm size.
