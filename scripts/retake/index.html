@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Retakes · SVG-Agent</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #101217;
+      color: #f7f6ee;
+      font:
+        14px/1.45 system-ui,
+        sans-serif;
+      --mint: #86efd4;
+      --line: #333946;
+    }
+    main {
+      max-width: 1400px;
+      margin: auto;
+      padding: 18px 3vw;
+    }
+    header,
+    nav,
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    header {
+      justify-content: space-between;
+    }
+    b {
+      font-weight: 640;
+    }
+    header b {
+      font-size: 21px;
+      letter-spacing: -0.6px;
+    }
+    em {
+      color: var(--mint);
+      font-style: normal;
+    }
+    small,
+    h2,
+    output {
+      font:
+        12px/1.5 ui-monospace,
+        monospace;
+      letter-spacing: 0.5px;
+      color: #b1b9c9;
+    }
+    h2 {
+      text-transform: uppercase;
+      margin: 0 0 10px;
+    }
+    output {
+      color: var(--mint);
+    }
+    button,
+    select,
+    input {
+      background: #232834;
+      color: inherit;
+      border: 1px solid #394151;
+      padding: 8px 12px;
+      font: inherit;
+      border-radius: 6px;
+    }
+    input {
+      max-width: 100%;
+      accent-color: var(--mint);
+    }
+    input[type='number'] {
+      width: 78px;
+    }
+    button,
+    select,
+    input[type='range'] {
+      cursor: pointer;
+    }
+    button:hover {
+      border-color: var(--mint);
+    }
+    [aria-pressed='true'],
+    .primary {
+      background: var(--mint);
+      color: #0c2322;
+      border-color: transparent;
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    nav {
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      margin: 16px 0;
+      gap: 6px;
+      padding-bottom: 4px;
+    }
+    nav button {
+      white-space: nowrap;
+      text-align: left;
+      font-size: 13px;
+    }
+    nav span {
+      display: block;
+      opacity: 0.72;
+      font: 11px monospace;
+      margin-top: 4px;
+    }
+    section {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 334px;
+      gap: 20px;
+    }
+    aside,
+    .card {
+      border-radius: 10px;
+      background: #1b1f28;
+      border: 1px solid var(--line);
+      padding: 16px;
+      min-width: 0;
+    }
+    article {
+      min-width: 0;
+    }
+    #desk-stage {
+      position: relative;
+      aspect-ratio: 16/9;
+      overflow: hidden;
+      background: black;
+      border-radius: 9px;
+    }
+    #desk-movie,
+    #desk-path {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    #desk-path {
+      pointer-events: none;
+    }
+    .bar {
+      margin: 10px 0;
+    }
+    #desk-slider {
+      flex: 1;
+      min-width: 60px;
+      padding: 0;
+    }
+    canvas {
+      width: 100%;
+      height: 136px;
+      display: block;
+      cursor: crosshair;
+    }
+    label {
+      display: block;
+      margin: 10px 0;
+    }
+    label input,
+    select {
+      vertical-align: middle;
+    }
+    #desk-reason,
+    #desk-voice {
+      width: 100%;
+      margin-top: 5px;
+    }
+    #desk-info {
+      font-size: 17px;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+    #desk-detail,
+    #desk-deps {
+      overflow-wrap: anywhere;
+      font:
+        12px/1.65 ui-monospace,
+        monospace;
+      color: #b8c2d3;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid var(--line);
+      margin: 18px 0;
+    }
+    #desk-status {
+      color: var(--mint);
+      margin-top: 12px;
+      white-space: pre-line;
+    }
+    #desk-status.bad {
+      color: #ffa681;
+    }
+    #desk-deps {
+      max-height: 170px;
+      overflow: auto;
+      margin-top: 10px;
+    }
+    footer {
+      margin: 18px 0;
+      color: #a0acc0;
+      font-size: 12px;
+    }
+    #caption {
+      margin-left: auto;
+    }
+    #desk-flag {
+      font-size: 12px;
+      letter-spacing: 1px;
+      color: #ffcc86;
+    }
+    #desk-path circle {
+      cursor: pointer;
+      pointer-events: auto;
+    }
+    #desk-tools button {
+      padding: 7px 9px;
+    }
+    #desk-tools {
+      gap: 6px;
+    }
+    #desk-readout {
+      margin-left: auto;
+    }
+    @media (max-width: 920px) {
+      section {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <b><em>◈</em> &nbsp; SVG-Agent &nbsp; <small> / &nbsp; RETAKES</small></b>
+      <div class="row">
+        <select id="desk-production" aria-label="Production"></select
+        ><button id="desk-save">Save journal</button
+        ><button id="desk-open">Reopen</button
+        ><input type="file" accept=".json" hidden id="desk-file" />
+      </div>
+    </header>
+    <nav id="desk-strip" aria-label="Shots"></nav>
+    <section>
+      <article>
+        <div id="desk-stage">
+          <div id="desk-movie"></div>
+          <svg id="desk-path" viewBox="0 0 1920 1080"></svg>
+        </div>
+        <div class="row bar">
+          <button id="desk-play">Play</button
+          ><button id="desk-prev" aria-label="Previous frame">‹</button
+          ><input
+            type="range"
+            min="0"
+            id="desk-slider"
+            aria-label="Shot frame"
+          /><button id="desk-next" aria-label="Next frame">›</button
+          ><output id="desk-time"></output>
+        </div>
+        <div class="card">
+          <div class="row">
+            <h2 id="desk-lane"></h2>
+            <h2 id="desk-readout"></h2>
+          </div>
+          <canvas
+            id="desk-sheet"
+            height="272"
+            aria-label="Beat, exposure, audio and motion lanes"
+          ></canvas>
+        </div>
+      </article>
+      <aside>
+        <div class="row">
+          <small id="desk-index"></small><span id="desk-flag"></span>
+        </div>
+        <div id="desk-info"></div>
+        <div id="desk-detail"></div>
+        <div id="desk-jumps" class="row bar"></div>
+        <hr />
+        <form id="desk-fields">
+          <div id="desk-press">
+            <label
+              ><input id="desk-solve" type="checkbox" /> Bind fingertip to
+              switch</label
+            ><label
+              ><input type="checkbox" id="desk-overlay" checked /> Show path and
+              contact points</label
+            >
+          </div>
+          <div id="desk-sky">
+            <label
+              >Laugh offset &nbsp;<input
+                id="desk-delay"
+                type="number"
+                value="0"
+                min="-12"
+                max="12"
+                required
+              />
+              frames</label
+            >
+            <label
+              ><input type="checkbox" id="desk-paint" /> Cuff stripe &nbsp;
+              <input id="desk-color" value="#22d2cd" type="color" /></label
+            ><label
+              ><input type="checkbox" id="desk-shared" /> Edit all Meridian
+              shots</label
+            >
+          </div>
+          <div id="desk-water">
+            <label
+              >Junior’s call<select id="desk-voice">
+                <option value="original">Original · Oga!</option>
+                <option value="short">Short · Do you sell houses?</option>
+                <option value="long">Long · Three hours on this bridge</option>
+              </select></label
+            >
+            <label
+              ><input type="checkbox" id="desk-ripple" /> Move following cuts if
+              needed</label
+            >
+          </div>
+          <label
+            >Reason<input id="desk-reason" maxlength="240" required
+          /></label>
+        </form>
+        <div class="row" id="desk-tools">
+          <button class="primary" id="desk-preview">Preview</button
+          ><button id="desk-compare">Compare</button
+          ><button id="desk-apply">Apply</button
+          ><button id="desk-undo">Undo</button>
+        </div>
+        <div role="status" id="desk-status"></div>
+        <div id="desk-deps"></div>
+      </aside>
+    </section>
+    <footer>
+      24 fps &nbsp; · &nbsp; Local playback &nbsp; · &nbsp; Save the journal
+      before closing. Open it with the same production.
+      <span id="desk-terms"></span>
+    </footer>
+  </main>
+  <script id="desk-data" type="application/json">
+    INSPECTOR_DATA
+  </script>
+  <script>
+    INSPECTOR_SCRIPT
+  </script>
+</html>

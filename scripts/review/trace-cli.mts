@@ -93,7 +93,7 @@ async function collect(page: Page, { label, film, request }: Input) {
     await page.evaluate(() => window.traceSession.destroy())
   }
 }
-export async function writeViewer(out: string) {
+export async function writeViewer(out: string, retake = false) {
   const report = read(join(out, 'trace.json'))
   const pictures = read(join(out, 'pictures.json'))
   const code = await bundle('./trace-view.ts', 'traceView')
@@ -102,6 +102,7 @@ export async function writeViewer(out: string) {
     'utf8',
   )
   const html = template
+    .replace('<!--RETAKE-->', retake ? '<a id="retake" style="color:#65e0c4" href="../index.html">Edit this sample</a>' : '')
     .replace('<!--DATA-->', () =>
       JSON.stringify({ ...report, pictures }).replaceAll('<', '\\u003c'),
     )

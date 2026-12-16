@@ -141,6 +141,8 @@ function overlay(i: number, m: Observation) {
 function paint(f: number) {
   current = Math.max(view.start, Math.min(view.end - 1, f))
   const row = get(takes[0]!, current)
+  const link = el<HTMLAnchorElement>('retake')
+  if (link) link.href = '../index.html#press/' + current
   text('shot', row.shot + '　/　' + fps + ' FPS')
   text('frame', 'P ' + row.projectFrame)
   text(

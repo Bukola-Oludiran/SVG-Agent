@@ -35,7 +35,9 @@ In *Waterfront Property*, Junior's eyes have to reach the hawker before his hand
 
 **M91.1.** [Joint studies](M91-1-JOINTS.md) transfers the sleeve binding to a mirrored knee. A wider check caught small gaps in the M84 wedges on six frames. A continuous rim closed the press across all 27 frames. Keep M84 as a control. Use the surface binding for changing contours, folds and stripes.
 
-**M92.** [Shot review](M92-STAGING.md) checks the wave, costume, listing and stare across 18 cuts. The suit changes offscreen at 366 and appears at 380. The sign vanishes at 675. A separate preview holds it through that frame. The night test rejects transparent or covered weather. First-view audience feedback remains open. M93 connects these findings to timing and drawing edits.
+**M92.** [Shot review](M92-STAGING.md) checks the wave, costume, listing and stare across 18 cuts. The suit changes offscreen at 366 and appears at 380. The sign vanishes at 675. A separate preview holds it through that frame. The night test rejects transparent or covered weather. First-view audience feedback remains open.
+
+**M93.** The [shot inspector](M93-REVISIONS.md) opens a trace sample for editing. A six-frame laugh delay and a local cuff edit leave the score unchanged. Junior's longer call needs 49 extra frames. The sign finding stays at local frame 7. All six revisions matched clean frame evaluations. The three productions use prepared bindings. M94 tests the workflow with fresh authors.
 
 ### Decisions after the retakes
 
