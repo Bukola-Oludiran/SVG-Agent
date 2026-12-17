@@ -10,7 +10,7 @@ fi
 permissions=(--permission --allow-addons --allow-fs-read='*')
 root="$repo/out/image-to-rig"
 case "${1:-}" in
-  init|reserve|ingest|accept|trace|parts|repair)
+  init|reserve|ingest|accept|trace|parts|repair|bind)
     if [[ ! -e "$repo/out" ]]; then permissions+=(--allow-fs-write="$repo/out"); fi
     permissions+=(--allow-fs-write="$root" --allow-fs-write="$root/*")
     ;;

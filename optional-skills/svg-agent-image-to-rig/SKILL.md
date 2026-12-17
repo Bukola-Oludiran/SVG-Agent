@@ -1,13 +1,13 @@
 ---
 name: svg-agent-image-to-rig
-description: Import a PNG or generate a design, trace SVG curves, separate parts and repair hidden artwork in a separate SVG-Agent job. Use only on explicit request. Episode edits, normal drawing, and reference images alone stay in their existing workflows.
+description: Import a PNG or generate a design, trace SVG curves, separate parts, repair hidden artwork and export an editable shot in a separate SVG-Agent job. Use only on explicit request. Episode edits, normal drawing, and reference images alone stay in their existing workflows.
 ---
 
 # Image intake, tracing and repair
 
 Require an explicit `$svg-agent-image-to-rig` request and a separate asset study. A request for an episode, an acting change, or an approved asset import belongs to the existing production skills. Keep the series, cast, releases and native art untouched. Never infer permission to upload reference material.
 
-Stop after intake for PNG-only work. For a static vector request, continue through trace review. For independent controls, continue to part separation. For movement studies, check the surfaces that the controls uncover. This workflow ends at editable drawings and pose samples.
+Stop after intake for PNG-only work. For a static vector request, continue through trace review. For independent controls, continue to part separation. For movement studies, check the surfaces that the controls uncover. For an editable shot, bind the repaired parts and verify playback with the standard production tools.
 
 ## Prepare the job
 
@@ -79,3 +79,13 @@ Use [the repair guide](references/repair.md) after a passing parts run. Inspect 
 ```
 
 Open `review.html` and inspect `coverage.json`. Check the outline, exposed paint and overlap at each pose. Report failed samples and limit the motion if the missing surface is uncertain. Keep each reconstruction marked as inferred until an artist accepts it. A passing measurement cannot establish artistic approval.
+
+## Hand off an editable shot
+
+Read [the binding guide](references/bind.md). Start with a passing repair and an explicit shot brief. Write the hierarchy, exposure banks and pivots in a binding plan.
+
+```sh
+"$S" bind lamp/v1 --repair first --plan "$BINDING_PLAN" --run shot-v1
+```
+
+Build from the returned `source/` in a fresh production workspace. Inspect the rendered extremes and each visible attachment. Reopen the film without this skill. Check the timing edit against the original frame by frame. Keep generator inputs outside the runtime files and preserve earlier revisions.

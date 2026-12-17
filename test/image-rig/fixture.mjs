@@ -14,7 +14,7 @@ export function fixture(t) {
   const repo = join(dir, 'checkout')
   const root = join(repo, 'out/image-to-rig')
   for (const p of [profile, production, repo]) mkdirSync(p)
-  for (const path of ['package.json', 'scripts/image-rig', 'optional-skills/' + skill])
+  for (const path of ['package.json', 'scripts/shot-handoff.mts', 'scripts/image-rig', 'optional-skills/' + skill])
     cpSync(join(checkout, path), join(repo, path), { recursive: true })
   symlinkSync(join(checkout, 'node_modules'), join(repo, 'node_modules'), 'dir')
   symlinkSync(realpathSync(join(checkout, 'src')), join(repo, 'src'), 'dir')
