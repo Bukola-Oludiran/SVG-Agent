@@ -9,6 +9,8 @@ For a side-view running animal, start with the [course workflow](references/cour
 
 For general shots read [the shot handoff](references/shot.md). It covers the shared files, a single-shot builder, local paint and timing revisions, and the checks before delivery. Track the camera, light, sound and weather on one film clock. Keep the editable source with the rendered result.
 
+For a comedy scene, visual gag or dialogue reveal, use [comic staging and editing](references/comedy.md). Choose who learns what first. Test the listener, the action and the caption against that choice on the same clock.
+
 For the fixed cast in *The Long Way*, use the [M55 rehearsal](references/rehearsal.md) and `docs/REHEARSAL.md`. For other subjects use the general shot tools. Run this skill's wrapper with `--version` to check all four folders against the selected checkout.
 
 For the legacy pickup trial, follow `docs/TRIAL.md`. Inspect both sides of the cut, the sampled grip and the two exported shot projects. Check the video row in `results.json` before reporting delivery. A skipped encoder or backend does not count as a pass.
@@ -27,7 +29,7 @@ Before animating replacement anatomy, compare it with the source at the closest 
 4. Assemble the film. Use one film clock and the existing renderer. Define pose visibility at frame zero; do not animate opacity on those same targets. Bake held-prop offsets from an evaluated anchor with `bakeAttachment` when needed, and inspect handoffs. Check planted feet rather than accepting a sliding character.
 5. Validate and capture the film with this skill's helper. Inspect the contact sheet, both sides of cuts, pose swaps, and interactions at composition resolution. Mesh evidence alone does not include all part/group motion. Revise the cause of a defect and use a new capture directory.
 
-Stage each moment so there is one thing to look at. Give one character or action the stage at a time and let it finish before a competing action starts. Place the main action at the centre or on a third of the frame, with more space ahead of a character in the direction it faces. Frame wide for big physical actions and close for expressions. Hold a pause after anything the viewer must process. Keep on-screen text up long enough to read it aloud three times. Push setting and props to support the idea, and remove what competes with it.
+Guide attention to the decisive action. Leave space in the direction of gaze. A wide view can show a cause and its consequence together. Move closer if a look, hand or small prop carries the turn. Let the listener take focus under continuing dialogue when their choice matters more. Test pauses, overlapping action and text readability at playback speed and delivery size. Remove distracting movement.
 
 Keep motion continuous across cuts (adapted from HeyGen's HyperFrames motion doctrine). Give the film one dominant screen direction of travel and keep it at ordinary cuts; reverse it only for a visible cause, such as a character turning or an impact. When cutting on action, cut while the action is still moving on both sides, with the same direction and a similar speed. A cut from a settled pose to another settled pose is a dead beat unless the stillness is itself the joke or the thought.
 

@@ -13,7 +13,7 @@ A transition connects shots or scenes and shapes how the viewer understands cont
 | Motivated reveal | Foreground occlusion or camera movement motivates a scene change. Preserve the visual logic of the covering and revealing action. |
 | Morph | Shapes progressively change into other shapes. Requires planned correspondence and intermediate geometry; an opacity blend is a dissolve. |
 
-Within a shot, a **pose transition** connects acting states through authored motion. A discrete replacement-drawing exposure is a **pose swap**. Neither automatically supplies a shot transition or the physical action between prop states. J-cuts and L-cuts concern audio leading or trailing a picture cut; audio is outside the current silent-film workflow.
+Within a shot, a **pose transition** connects acting states through authored motion. A discrete replacement-drawing exposure is a **pose swap**. Neither automatically supplies a shot transition or the physical action between prop states. For a J-cut, begin the incoming sound before the picture changes. For an L-cut, let outgoing sound continue over the next image. Author these on the film audio clock while the picture shots still abut. Silent projects can use a look or movement to lead the cut.
 
 ## Planning and current support
 

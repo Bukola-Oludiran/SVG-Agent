@@ -34,11 +34,15 @@ These values only demonstrate the format; use real targets, authored pivots and 
 
 Timing also sets how long an action or pause lasts. Play the stepped animatic at its intended speed to judge whether the audience can notice, anticipate and understand the change. Move pose times or adjust the pose itself when the beat is unclear. A long pause is useful only if it lets a thought, effort or result read; do not use repeated holds to conceal an unfinished action.
 
-Three timing rules, adapted from HeyGen's HyperFrames motion doctrine:
+## Time contact and recognition
 
-- **Keep acting.** Pause the clip at any second: something meaningful should be mid-action, such as a look, a reaction, a prop in flight or a settle landing. Breathing, blinking and follow-through keep a character alive but do not count, and neither does action out of frame. The report's `principles.holds` lists every stretch of a second or more in which no keyed or sequenced channel travels visibly (2 px, 2°, 2%). Start the clip on an action or on its first cause, not on a waiting character.
-- **Pause before the payoff.** Put a 0.3–0.75 s beat between an action and its result, for example the drink and then the sour face, or the reach and then the flip. The pause lets the audience expect the result. Longer than that reads as the clip waiting; shorter loses the expectation.
-- **React on the cause's frame.** A reaction such as a face swap, recoil, squash or prop response starts on the same key time as its cause, not a few frames after. Scale it by mass: small parts snap, big ones take longer to respond. Delay is for a deliberate double take, and then it should be long enough to read as a choice.
+For a physical effect, honor the actual constraint. A striking finger and button must meet on the contact frame. A delayed mechanism needs its own cause. Keep the contact stable through the press. A character may anticipate a sound, notice it, conceal their response or deliberately let someone else react first. Choose each action from the evidence available to that character.
+
+For example, on frame 40 a bell plunger bottoms out. The clerk keeps stamping. On 47 the stamp stops in the air. On 56 the clerk quietly turns the bell upside down. Compare a version where the hand stops on 40. The first suggests a choice to ignore the customer. The second suggests the clerk was waiting. These example frames are alternatives to test, not defaults.
+
+Use the smallest readable change for a listener. Let the eyes find the new subject, a hand abandon a task or an expression stay deliberately fixed while the other actor tries harder. Suppress an idle blink or secondary gesture that anticipates the reveal. For a deadpan hold, check what changed immediately before and after it. Treat `principles.holds` as a list to inspect. A useful held drawing can stay still. If the shot feels empty, test a shorter hold before adding motion.
+
+For a disputed beat, keep the contact and voice fixed. Shift one recognition key or change who is visible. Compare at speed and inspect the frames around the cue. If a reaction now looks disconnected, restore the cause in view or add a motivated cue. A planned delay does not excuse drift in contacts, gaze or mouth timing.
 
 ## Design spacing and movement
 
