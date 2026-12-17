@@ -1,13 +1,13 @@
 ---
 name: svg-agent-image-to-rig
-description: Import a PNG or generate a design, trace SVG curves and separate editable parts in a separate SVG-Agent job. Use only on explicit request. Episode edits, normal drawing, and reference images alone stay in their existing workflows.
+description: Import a PNG or generate a design, trace SVG curves, separate parts and repair hidden artwork in a separate SVG-Agent job. Use only on explicit request. Episode edits, normal drawing, and reference images alone stay in their existing workflows.
 ---
 
-# Image intake, tracing and parts
+# Image intake, tracing and repair
 
 Require an explicit `$svg-agent-image-to-rig` request and a separate asset study. A request for an episode, an acting change, or an approved asset import belongs to the existing production skills. Keep the series, cast, releases and native art untouched. Never infer permission to upload reference material.
 
-Stop after intake for PNG-only work. For a static vector request, continue through trace review. For independent controls, continue to part separation. M99 produces registered SVG groups and sample edits. A rig and complete hidden surfaces still require further work.
+Stop after intake for PNG-only work. For a static vector request, continue through trace review. For independent controls, continue to part separation. For movement studies, check the surfaces that the controls uncover. This workflow ends at editable drawings and pose samples.
 
 ## Prepare the job
 
@@ -69,3 +69,13 @@ Choose the minimum parts needed for the intended edits. Read [the parts guide](r
 ```
 
 Review `parts.json`, `review.html` and `rest.svg`. Try each independent edit at full size. Check the exploded view for borrowed outlines. Treat `pass: false` as a draft. Resolve pending assignments and rerun before delivery. Keep a log of corrections and report any provisional fills.
+
+## Check hidden artwork
+
+Use [the repair guide](references/repair.md) after a passing parts run. Inspect the original with the moving groups hidden. Choose bounds for each repair. Plan the extremes and intermediate poses before drawing new surfaces.
+
+```sh
+"$S" repair lamp/v1 --parts study --plan "$REPAIR_PLAN" --run first
+```
+
+Open `review.html` and inspect `coverage.json`. Check the outline, exposed paint and overlap at each pose. Report failed samples and limit the motion if the missing surface is uncertain. Keep each reconstruction marked as inferred until an artist accepts it. A passing measurement cannot establish artistic approval.

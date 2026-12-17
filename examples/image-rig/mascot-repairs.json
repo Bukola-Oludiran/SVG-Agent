@@ -1,0 +1,59 @@
+{
+ "version":1,
+ "geometry":"a092770abc8f1ea1fcdbdfe2705429ae4d2021cd258d5c5f98909ce7b0c6a39c",
+ "patches":[
+  {"id":"shell-top","op":"behind","target":"case","box":[400,478,441,90],"paths":[
+    {"fill":"#220b10","d":"M396 495 Q620 493 828 510 L827 550 L397 539 Z"},
+    {"fill":"#fa4e2c","d":"M416 509 Q630 510 822 520 L824 545 L423 537 Z"}
+  ]},
+  {"id":"crest","op":"front","target":"case","box":[524,487,310,54],"paths":[
+    {"fill":"#220b10","d":"M535 499 Q621 500 694 505 L691 517 Q620 512 535 509 Z M760 508 Q798 509 814 509 L811 517 L760 514Z"},
+    {"fill":"#fa4e2c","d":"M757 517 Q790 516 818 520 L819 531 Q786 523 758 523Z"}
+  ]},
+  {"id":"screen-backing","op":"front","target":"screen","box":[324,583,438,280],"paths":[
+    {"fill":"#fbda77","d":"M336 697 Q373 604 478 600 L621 591 Q756 587 761 676 L757 741 L708 788 Q665 830 592 836 L462 831 Q331 811 336 697Z"}
+  ]},
+  {"id":"flame-contour","op":"replace","target":"flame","box":[396,172,451,372],"paths":[
+    {"d":"M439 515 Q434 465 481 445 Q519 431 496 399 C469 333 552 276 634 266 Q592 302 587 339 Q606 311 649 303 C724 289 731 195 653 211 C734 144 855 246 766 352 Q731 397 781 370 Q796 360 804 346 Q821 382 786 417 Q765 450 795 474 Q814 492 799 535Z","fill":"#fb4d00","stroke":"#391117","width":8},
+    {"d":"M461 518 Q454 485 485 458 C526 450 545 424 535 403 Q523 370 557 345 Q550 381 575 396 L590 423 Q609 352 674 335 Q729 319 744 267 Q767 311 709 374 Q678 408 691 446 Q712 407 760 408 Q716 466 745 481 Q761 498 764 486 Q782 511 762 533 L582 523 Q599 451 637 417 Q545 463 542 519Z","fill":"#fcc403"}
+  ]},
+  {"id":"left-stem","op":"replace","target":"left-antenna","box":[372,302,153,216],"paths":[
+    {"d":"M505 493L475 419L449 422L414 349","fill":"none","stroke":"#300c13","width":21},
+    {"d":"M387 346C388 315 439 315 436 344C434 375 384 377 387 346Z","fill":"#fbda85","stroke":"#300c13","width":9}
+  ]},
+  {"id":"right-stem","op":"replace","target":"right-antenna","box":[676,295,248,230],"paths":[
+    {"d":"M726 507L772 439L815 435L875 340","fill":"none","stroke":"#300c13","width":21},
+    {"d":"M852 340C855 307 904 309 901 342C898 373 849 368 852 340Z","fill":"#fbda85","stroke":"#300c13","width":9}
+  ]},
+  {"id":"left-eye","op":"eye","white":"left-white","pupil":"left-pupil","lid":"left-lid","box":[320,594,231,232],
+   "ink":"#220b10","cream":"#fbe7ba","gold":"#fbb502","width":8,
+   "globe":"M331 729 C334 632 463 572 518 651 C566 725 499 811 420 810 C359 810 326 773 331 729 Z",
+   "open":[320,711,391,707,475,713,551,720],"closed":[320,733,368,793,479,806,551,744],"iris":[365,715],"radii":[23,24]},
+  {"id":"right-eye","op":"eye","white":"right-white","pupil":"right-pupil","lid":"right-lid","box":[503,584,265,261],
+   "ink":"#220b10","cream":"#fbe7ba","gold":"#fbb502","width":8,
+   "globe":"M519 725 C539 625 675 545 735 645 C790 743 701 831 608 825 C542 821 507 781 519 725 Z",
+   "open":[503,718,585,713,679,719,768,733],"closed":[503,753,558,820,694,820,768,749],"iris":[557,722],"radii":[23,24]}
+ ],
+ "plate":{
+  "hide":["flame","ember","left-antenna","right-antenna","left-white","right-white","left-pupil","right-pupil","left-lid","right-lid","mouth","upper-knob","lower-knob"],
+  "regions":[
+   {"id":"fire","box":[400,180,508,285],"color":"#24eacf"},
+   {"id":"shell","box":[562,504,108,4],"color":"#220b10"},
+   {"id":"left-eye","box":[380,660,146,110],"color":"#fbda77"},
+   {"id":"right-eye","box":[620,610,130,112],"color":"#fbda77"},
+   {"id":"mouth","box":[464,870,135,14],"color":"#fbda77"},
+   {"id":"top-dial","box":[817,623,67,44],"color":"#fa4e2c"},
+   {"id":"bottom-dial","box":[799,739,67,46],"color":"#fa4e2c"}
+  ]
+ },
+ "sweeps":[
+  {"id":"blink","kind":"blink","targets":["left-lid","right-lid"],"support":["screen"],"values":[0,0.2,0.45,0.7,0.9,1]},
+  {"id":"look","kind":"gaze","targets":["left-pupil","right-pupil"],"support":["left-white","right-white"],"axis":[1,-0.30],"lidLift":1,"values":[0,24,50,85,120,143]},
+  {"id":"smirk","kind":"shift","targets":["mouth"],"support":["screen"],"axis":[0,1],"values":[-9,-4,0,5,10],"color":"#fbda77"},
+  {"id":"top-dial","kind":"turn","targets":["upper-knob"],"support":["case"],"values":[-38,-19,0,19,38],"color":"#fa4e2c"},
+  {"id":"bottom-dial","kind":"turn","targets":["lower-knob"],"support":["case"],"values":[-38,-19,0,19,38],"color":"#fa4e2c"},
+  {"id":"left-rod","kind":"turn","targets":["left-antenna"],"support":["flame","background"],"values":[-20,-10,0,10,20],"anchors":[[500,482]]},
+  {"id":"right-rod","kind":"turn","targets":["right-antenna"],"support":["flame","background"],"values":[-20,-10,0,10,20],"anchors":[[734,494]]},
+  {"id":"extinguish","kind":"remove","targets":["flame","ember"],"support":["background"],"values":[0,0.25,0.5,0.75,1],"color":"#24eacf"}
+ ]
+}

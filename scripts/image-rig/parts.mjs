@@ -149,7 +149,6 @@ export function parts(key,flags) {
   const [dx,dy]=items[0].part.offset
   const report={schema:1,version,key,run:flags.run,backend,source:hash,width,height,size,
     wholeGeometry:sha256(job.whole),geometry:sha256(assembled),
-    wholeGeometry:sha256(job.whole),geometry:sha256(assembled),
     toViewBox:[1,0,0,1,dx,dy],toSource:[1,0,0,1,-dx,-dy],trace:flags.trace,
     parts:items.map(i=>i.part),overlaps,gaps,pending,tests,whole,segmented,pass,
     interventions:plan.log,correctionSeconds:plan.log.reduce((sum,item)=>sum+item.seconds,0),edits:plan.edits}

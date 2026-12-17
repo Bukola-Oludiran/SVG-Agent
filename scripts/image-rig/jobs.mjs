@@ -16,7 +16,7 @@ const settings = z.object({
   schemaVersion: z.literal(1), project: id, revision: z.string().regex(/^v[1-9][0-9]{0,5}$/),
   parent: keySchema.nullable(), intendedUse: z.enum(['static', 'prop', 'character']),
   mode: z.enum(['import', 'generate']), budget: z.number().int().min(0).max(10),
-  skillVersion: z.enum(['M97.1', 'M98.1', version]), engineVersion: z.literal(engine),
+  skillVersion: z.enum(['M97.1', 'M98.1', 'M99.1', version]), engineVersion: z.literal(engine),
   outputRoot: z.literal('out/image-to-rig'), usage: z.literal('local-study'),
 }).strict().refine(v => v.mode === 'import' ? v.budget === 0 : v.budget > 0, 'Invalid mode/budget')
 const attemptSchema = z.object({
@@ -192,4 +192,19 @@ function runInput(key, run, kind) {
     mkdirSync(path, { mode: 0o700 })
     directory(path)
   } }
+}
+
+export function repairInput(key, run, parts) {
+  id.parse(parts)
+  const job = runInput(key, run, 'repairs')
+  const base = join(job.dir, 'parts')
+  directory(base)
+  const folder = join(base, parts)
+  directory(folder)
+  const manifest = JSON.parse(read(join(folder, 'parts.json'), 8*1024*1024))
+  const svg = read(join(folder, 'rest.svg'), 64*1024*1024)
+  if (!manifest.pass || manifest.pending.length || manifest.key !== key || manifest.run !== parts ||
+      manifest.source !== job.accepted.source.sha256 || manifest.geometry !== sha256(svg))
+    throw new Error('Expected a reviewed parts run for this source')
+  return { ...job, manifest, svg: svg.toString('utf8') }
 }
