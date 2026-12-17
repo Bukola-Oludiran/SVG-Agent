@@ -93,3 +93,5 @@ Build from the returned `source/` in a fresh production workspace. Inspect the r
 ## Test a character across views
 
 For a requested multi-view study with a handled prop, read [the performance guide](references/performance.md). Freeze one design. Author the views, contact poses and timing against that design. Use `perform` with a passing reference trace and a registered drawing plan. This route requires explicit replacement drawings for changes in overlap. Test the close view, the wide view and a smaller standalone viewport. Keep the original and the revision separate.
+
+Before timing a turn, use the [view and revision checks](references/continuity.md). Draw each new silhouette and overlap first. Stop at the last supported angle if a required drawing is missing.

@@ -1,0 +1,10 @@
+{
+  "version": "019af2b8df1fbcda0fd5d6103e69e30e47fc72b4432ac9b7c82ffb1fb97f9d1a",
+  "cuts": "60b79ccee2acef34f74ae22ebb92ddd4aaad3141f6a3e5fc0b67d022e4c095d1",
+  "views": ["front","early","quarter","late","profile"],
+  "headRollDegrees": [-5,8],
+  "chromium": "149.0.7827.55",
+  "frameHashes": "f37ac4253b7a237db991db524a1fdf7c51e0c51573b17ef77f68ce6df105876e",
+  "status": "Candidate for artist review",
+  "exceptions": []
+}
