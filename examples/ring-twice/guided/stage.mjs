@@ -43,8 +43,8 @@ function head(f){
 }
 const reaction=[[0,'asleep'],[70,'slit'],[73,'peek'],[80,'dozy'],[88,'tired'],[121,'slit'],[124,'tired'],[167,'look'],[175,'slit'],[178,'tired'],[189,'asleep'],[193,'slit'],[196,'tired'],[209,'glare'],[217,'squint'],[229,'glare'],[259,'squint'],[265,'glare'],[282,'look'],[289,'tired'],[308,'slit'],[311,'asleep'],[406,'slit'],[412,'asleep'],[422,'slit'],[432,'tired'],[437,'look'],[442,'up'],[461,'squint'],[466,'wide'],[486,'smile'],[502,'squint'],[505,'smile']]
 const lips=[[0,'small'],[11,'snore'],[41,'small'],[57,'snore'],[71,'small'],[78,'flat'],[175,'fedup'],[206,'grit'],[225,'fedup'],[257,'grit'],[281,'flat'],[316,'small'],[336,'snore'],[364,'small'],[384,'snore'],[406,'small'],[428,'flat'],[443,'small'],[461,'grit'],[464,'gasp'],[467,'yell'],[482,'gasp'],[485,'small'],[487,'grin']]
-const lean=f=>sample([[0,0],[245,0],[258,-21],[266,14],[271,104],[277,133],[287,75],[304,0],[460,0],[464,-22],[477,0]],f)
-export function stage(late=false){
+export const lean=f=>sample([[0,0],[245,0],[258,-21],[266,14],[271,104],[277,133],[287,75],[304,0],[460,0],[464,-22],[477,0]],f)
+export function stage(late=false, anatomy){
  const layers=[],tracks=[]
  const F=f=>late&&f>=457?Math.max(456,f-4):f
  function channel(target,property,values,pivot){
@@ -85,11 +85,16 @@ export function stage(late=false){
  rot('earR',598,316,f=>pulse(f,[[0,0],[2,9],[6,0]])+kick(f)*23)
  track('tail','x',f=>15*Math.sin(f*.045)+kick(f)*25)
  rot('tail',142,770,f=>8*Math.sin(.045*f)+sample([[244,0],[265,-18],[278,18],[308,0],[460,0],[465,-27],[485,0]],f))
+ if(anatomy){
+   xy('body',f=>anatomy.posture(f).shift)
+   rot('tilt',490,720,f=>anatomy.posture(f).rotation)
+ } else {
  track('body','x',lean)
  track('body','y',f=>Math.max(0,head(f)[1]-40)*.72+Math.sin(f*.08)*3+sample([[458,0],[466,-31],[476,-22],[527,-22]],f))
+ }
  xy('bow',f=>[head(f)[0]*.8,head(f)[1]*.95])
  rot('bow',579,576,f=>head(f)[2]*.74+kick(f)*9)
- track('nearArm','x',f=>lean(f)*.12)
+ if(!anatomy) track('nearArm','x',f=>lean(f)*.12)
  for(const [id,x,y,i] of [['seven',865,171,1],['fourteen',1012,298,2],['lastKey',842,431,3]]){
   rot(id,x,y,f=>Math.sin(f*.05+i)*2+Math.sin(f*.55)*boom(f)*(38+i*7))
  }
@@ -97,9 +102,11 @@ export function stage(late=false){
  track('wake','x',f=>7*Math.sin(f*.063))
  opacity('beacon',f=>.09+.67*Math.pow((Math.cos(f*.054)+1)*.5,5))
  opacity('lantern',f=>.99-.02*Math.sin(.3*f)-.34*Math.abs(kick(f)))
- const back=bank('sleeve',swatKey,f=>limb(f,lean(f)).sleeve)
- const hand=bank('swat',swatKey,f=>limb(f,lean(f)).front)
- const near=g('nearArm',bank('plant',nearKey,f=>{
+ const part=(name,near,side)=>bank(name,anatomy.exposure,f=>anatomy.drawArm(f,near)[side])
+ const back=anatomy?part('sleeve',false,'outer'):bank('sleeve',swatKey,f=>limb(f,lean(f)).sleeve)
+ const hand=anatomy?part('swat',false,'front'):bank('swat',swatKey,f=>limb(f,lean(f)).front)
+ const shoulder=anatomy?part('shoulder',true,'outer'):''
+ const near=anatomy?part('plant',true,'front'):g('nearArm',bank('plant',nearKey,f=>{
    const a=limb(f,0,true)
    return a.sleeve+a.front
  }))
@@ -130,7 +137,8 @@ export function stage(late=false){
   g('hit',b(-20,-20,1750,1000,'#fff3b6'))
  opacity('hit',f=>f===461?.44:f===462?.12:0)
  opacity('impact',f=>sample([[460,0],[461,.96],[463,.4],[466,0]],f))
- const room=H.room()+C.tail()+clip('below',b(-100,-100,1900,852,ink),back+C.torso()+C.bow())+H.desk()+clerk+near+hand
+ const torso=anatomy?g('body',g('tilt',C.torso(true).replace('id="body"','id="uniform"'))):C.torso()
+ const room=H.room()+C.tail()+clip('below',b(-100,-100,1900,852,ink),back+torso+C.bow())+H.desk()+shoulder+clerk+near+hand
  const marks=g('tap',at(1167,611,p('M0 0Q-17 -39 -11 -53Q-1 -40 0 0ZM9 1Q22 -40 39 -35Q34 -24 9 1ZM24 8Q50 -9 64 -4Q63 3 24 8Z','#fff0ae')))+
   g('trail',l('M1303 630Q1353 648 1412 638M1327 657Q1354 663 1385 662','#ffda9f',4))
  opacity('tap',f=>sample([[269,0],[270,1],[271,1],[274,0]],f))

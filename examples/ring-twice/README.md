@@ -56,3 +56,7 @@ Use generated art to explore the cast and environment. Draw faces, contact poses
 ## Second take
 
 The [image-guided study](guided/README.md) uses twelve pose references for the same edit. It records the arm defect found after the render checks.
+
+## Articulated take
+
+Use the [M106 instructions](../../docs/M106-ANATOMY.md) for the connected arm study and the per-frame SVG audit. Pass `anatomy` to the builder and verifier.

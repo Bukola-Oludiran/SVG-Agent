@@ -144,7 +144,13 @@ export function limb(f,lean,near=false){
  const root='M'+sx+' '+sy+' Q'+r((sx+ex)/2+(near?-30:9))+' '+r((sy+ey)/2-21)+' '+ex+' '+ey
  const arm='M'+ex+' '+ey+' Q'+r(x-78*Math.cos(rot))+' '+r(y-78*Math.sin(rot))+' '+r(x-41*Math.cos(rot))+' '+r(y-41*Math.sin(rot))
  const sleeve=l(root,ink,129)+l(arm,ink,110)+l(root,u('coat'),118)+l(arm,navy,99)+l('M'+(ex-33)+' '+(ey-31)+'q30 -30 68 -14',dark,3)
- const paw=(near?jolt[Math.max(460,f-1)]:jolt[f])??swat[f]??swat[242]
+ const paw=pawAt(f,near)
  const shadow=fade(r(Math.min(.6,Math.max(0,(y-651)/120))),o(x+42,761,111,11,'#440d1c'))
  return {sleeve,front:shadow+at(x,y,cuff+paw,a)}
+}
+
+// M106 reuses the approved paw exposures without the independent elbow path.
+export { route, right, left }
+export function pawAt(f, near) {
+  return (near ? jolt[Math.max(460,f-1)] : jolt[f]) ?? swat[f] ?? swat[242]
 }

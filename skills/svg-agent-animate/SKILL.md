@@ -9,6 +9,8 @@ For a fast side-view quadruped, use the direct skill’s [course workflow](../sv
 
 For a new shot read [blocking, exposure and timing](references/shot.md). Block the extremes and the contact first. For a visible blink, use mutually exclusive eyelid drawings or a clipped opening. Keep the eye globe at its authored size. Verify closure with the full shot camera.
 
+For articulated limbs, check every frame from anticipation through recovery. Verify the shoulder follows the torso, segment lengths agree with the planned depth, and the elbow keeps its bend side. Test planted hands and feet against their supports. If a goal is unreachable, restage the body or redraw the view. Inspect the exported drawing anchors and the visible contact. Use `scripts/limb.mts check` as described in `docs/M106-ANATOMY.md` for two-segment limbs.
+
 For the fixed cast in *The Long Way*, use the [M55 rehearsal](references/rehearsal.md) and `docs/REHEARSAL.md`. For other subjects use the general shot tools. Run this skill's wrapper with `--version` to check all four folders against the selected checkout.
 
 For the production trial, run `npm run trial -- local-trial` from the checkout. Check `results.json` for forward and reverse hand contact, seek drift and six-frame hold results. Inspect the cut and full-speed action before approval. See `docs/TRIAL.md`.

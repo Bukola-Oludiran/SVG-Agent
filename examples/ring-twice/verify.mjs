@@ -4,7 +4,7 @@ import {join} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
-const {N,K,strikes}=await import(process.argv[3]==='guided'?'./guided/stage.mjs':'./stage.mjs')
+const {N,K,strikes}=await import(['guided','anatomy'].includes(process.argv[3])?'./guided/stage.mjs':'./stage.mjs')
 const {compileMotion,parseFilm}=await import(pathToFileURL(join(process.env.SVG_AGENT_DIR,'scripts/image-rig/handoff.mjs')))
 const totalFrames=film=>film.shots.reduce((n,s)=>n+s.durationFrames,0)
 const read=file=>JSON.parse(readFileSync(file))

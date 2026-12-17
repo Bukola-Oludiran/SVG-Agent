@@ -9,6 +9,8 @@ For a side-view cat-like animal, check the [course rig](../svg-agent-direct/refe
 
 For new artwork, start with [rig choices and extreme poses](references/shot.md). Mark the protected shapes, their pivots, the visible grip and what passes in front. A rigid group often suffices. Use the mesh procedure below when the surface must bend.
 
+For an articulated reach, anchor the shoulder to the moving torso. Record fixed segment lengths, the elbow bend side and the wrist socket. Plan the depth of each joint before drawing. Use the two-bone solver or an equivalent constrained rig. Check both sides of every sleeve and cuff seam. See `docs/M106-ANATOMY.md` in the checkout for the depth solver, coordinate system and example.
+
 For the fixed cast in *The Long Way*, use the [M55 rehearsal](references/rehearsal.md) and `docs/REHEARSAL.md`. For other subjects use the general shot tools. Run this skill's wrapper with `--version` to check all four folders against the selected checkout.
 
 The `docs/TRIAL.md` pickup example uses rigid SVG groups. Keep the shoulder and elbow pivots, hand marker, prop handle and named parent groups when updating its art. For a mesh, run separate skinning and texture checks. The SVG paint trial does not verify mesh rebinding.
