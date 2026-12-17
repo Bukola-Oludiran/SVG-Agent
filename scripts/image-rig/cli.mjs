@@ -1,0 +1,36 @@
+import { parseArgs } from 'node:util'
+import { checkRelease } from './release.mjs'
+import { init, reserve, ingest, accept, status, root } from './jobs.mjs'
+
+const commands = new Map([
+  ['init', [init, ['mode', 'use', 'budget', 'parent']]],
+  ['reserve', [reserve, ['provider', 'prompt']]],
+  ['ingest', [ingest, ['candidate', 'file']]],
+  ['accept', [accept, ['candidate', 'hash', 'crop']]],
+  ['status', [status, []]],
+])
+
+async function run([skill, action, key, ...args]) {
+  const release = checkRelease(skill)
+  if (action === '--version' || action === 'doctor') {
+    if (key) throw new Error('Unexpected arguments')
+    if (action === '--version') return release
+    let vtracer = 'available'
+    try { await import('@neplex/vectorizer') } catch { vtracer = 'unavailable (optional until M98)' }
+    return { ...release, node: process.version, root, vtracer, provider: 'external host only', next: 'init' }
+  }
+  if (!commands.has(action) || !key) throw new Error('Use doctor, --version or init|reserve|ingest|accept|status project/v1')
+  const [handler, names] = commands.get(action)
+  const options = Object.fromEntries(names.map(name => [name, { type: 'string' }]))
+  const { values, tokens } = parseArgs({ args, options, strict: true, tokens: true })
+  const flags = tokens.filter(t => t.kind === 'option').map(t => t.name)
+  if (new Set(flags).size !== flags.length) throw new Error('Duplicate option')
+  return handler(key, values)
+}
+
+try {
+  console.log(JSON.stringify({ ok: true, ...await run(process.argv.slice(2)) }))
+} catch (error) {
+  console.log(JSON.stringify({ ok: false, error: error.message, next: 'inspect-inputs' }))
+  process.exitCode = 1
+}

@@ -1,0 +1,10 @@
+[
+  { "request": "Make Spin Cycle Episode 11." },
+  { "request": "Fix the fitted sheet." },
+  { "request": "Improve Gloria's arm." },
+  { "request": "Here's a PNG for reference. Make Jo look surprised.", "reference": true },
+  { "request": "Use the approved lamp in an episode." },
+  { "request": "$svg-agent-image-to-rig Turn this mascot PNG into a rig using VTracer.", "mode": "import", "project": "mascot", "use": "character" },
+  { "request": "$svg-agent-image-to-rig Generate a new cartoon lamp and prepare it for animation.", "mode": "generate", "project": "lamp", "use": "prop" },
+  { "request": "$svg-agent-image-to-rig Try this process on Cal.", "mode": "import", "project": "study", "use": "character" }
+]

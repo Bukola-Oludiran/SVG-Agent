@@ -1,0 +1,6 @@
+interface:
+  display_name: "SVG-Agent Image to Rig"
+  short_description: "Prepare a PNG in an isolated SVG-Agent image job"
+  default_prompt: "Use $svg-agent-image-to-rig to import my PNG for a new character study."
+policy:
+  allow_implicit_invocation: false
