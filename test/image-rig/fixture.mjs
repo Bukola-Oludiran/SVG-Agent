@@ -17,6 +17,7 @@ export function fixture(t) {
   for (const path of ['package.json', 'scripts/image-rig', 'optional-skills/' + skill])
     cpSync(join(checkout, path), join(repo, path), { recursive: true })
   symlinkSync(join(checkout, 'node_modules'), join(repo, 'node_modules'), 'dir')
+  symlinkSync(realpathSync(join(checkout, 'src')), join(repo, 'src'), 'dir')
   const png = join(production, 'reference.png')
   const artwork = '<svg xmlns="http://www.w3.org/2000/svg" width="6" height="3">' +
     '<rect width="2" height="3" fill="red" opacity=".5"/><rect x="3" width="3" height="3" fill="blue"/></svg>'

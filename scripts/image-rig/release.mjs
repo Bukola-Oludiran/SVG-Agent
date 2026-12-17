@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 
 export const checkout = fileURLToPath(new URL('../..', import.meta.url))
 export const skill = 'svg-agent-image-to-rig'
-export const version = 'M97.1'
+export const version = 'M98.1'
 export const sha256 = bytes => createHash('sha256').update(bytes).digest('hex')
 export const engine = JSON.parse(readFileSync(join(checkout, 'package.json'), 'utf8')).version
 

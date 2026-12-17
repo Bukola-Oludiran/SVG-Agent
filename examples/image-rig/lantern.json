@@ -1,0 +1,12 @@
+{
+  "background": "#c8fcdc",
+  "source": "6abd9426e5c7e316cfe7411b625154a8e6504c045d5f4494078524d7bb5c845d",
+  "parts": [
+    {"id":"left-pupil","box":[544,678,60,77]},
+    {"id":"right-pupil","box":[747,680,60,78]},
+    {"id":"mouth","box":[575,787,112,67]},
+    {"id":"handle","box":[542,14,194,62]},
+    {"id":"left-hinge","box":[280,455,105,115]},
+    {"id":"right-hinge","box":[843,451,100,124]}
+  ]
+}

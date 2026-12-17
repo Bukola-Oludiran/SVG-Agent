@@ -31,10 +31,7 @@ export function inspectPng(bytes, crop) {
   const [x, y, w, h] = crop ?? [0, 0, width, height]
   if (x < 0 || y < 0 || w < 1 || h < 1 || x + w > width || y + h > height)
     throw new Error('Reference crop outside image')
-  const svg = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="' +
-    width + '" height="' + height + '"><image width="' + width + '" height="' + height +
-    '" xlink:href="data:image/png;base64,' + bytes.toString('base64') + '"/></svg>'
-  const pixels = new Resvg(svg, { font: { loadSystemFonts: false } }).render().pixels
+  const pixels = decode(bytes, width, height)
   // Cluster the visible reference colors into 4-bit bins. Resvg uses premultiplied RGBA.
   const bins = new Map()
   let transparent = false
@@ -56,4 +53,12 @@ export function inspectPng(bytes, crop) {
     .map(bin => '#' + bin.slice(0, 3).map(v => Math.round(255 * v / bin[3]).toString(16).padStart(2, '0')).join(''))
   return { sha256: sha256(bytes), bytes: bytes.length, width, height, colorSpace,
     alpha: transparent ? 'preserved' : 'opaque', crop: [x, y, w, h], palette }
+}
+
+// Input dimensions and CRCs were checked on intake. Return premultiplied RGBA.
+export function decode(bytes, width, height) {
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="' +
+    width + '" height="' + height + '"><image width="' + width + '" height="' + height +
+    '" xlink:href="data:image/png;base64,' + bytes.toString('base64') + '"/></svg>'
+  return new Resvg(svg, { font: { loadSystemFonts: false } }).render().pixels
 }

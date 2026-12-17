@@ -1,0 +1,16 @@
+{
+  "background": "#24ead0",
+  "source": "672ae8e997db8e3155f5dc68954257238671740f6faaf4732a6e0d456d9675e3",
+  "parts": [
+    {"id":"left-pupil","box":[339,701,56,44]},
+    {"id":"right-pupil","box":[529,707,58,46]},
+    {"id":"smirk","box":[437,832,192,57]},
+    {"id":"upper-dial","box":[814,597,61,62]},
+    {"id":"lower-dial","box":[802,713,59,57]},
+    {"id":"left-tip","box":[376,312,70,67]},
+    {"id":"right-tip","box":[839,305,73,70]},
+    {"id":"flame-tip","box":[812,200,75,84]},
+    {"id":"left-rod","box":[412,368,63,78]},
+    {"id":"right-rod","box":[794,370,70,80]}
+  ]
+}

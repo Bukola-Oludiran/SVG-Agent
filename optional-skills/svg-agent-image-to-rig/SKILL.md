@@ -1,13 +1,13 @@
 ---
 name: svg-agent-image-to-rig
-description: Prepare a supplied or newly generated PNG in a separate SVG-Agent job for later vector tracing and rigging. Use only on explicit request. Episode edits, normal drawing, and reference images alone stay in their existing workflows.
+description: Import a PNG or generate a design, trace editable SVG curves and inspect static artwork in a separate SVG-Agent job. Use only on explicit request. Episode edits, normal drawing, and reference images alone stay in their existing workflows.
 ---
 
-# Image intake
+# Image intake and tracing
 
 Require an explicit `$svg-agent-image-to-rig` request and a separate asset study. A request for an episode, an acting change, or an approved asset import belongs to the existing production skills. Keep the series, cast, releases and native art untouched. Never infer permission to upload reference material.
 
-M97 stops at a reviewed PNG and an intake record. Do not claim to have traced, separated or rigged it.
+Stop after intake for PNG-only work. For a static vector request, continue through trace review. M98 creates one group of paths. Independent moving parts and rigs are outside this release.
 
 ## Prepare the job
 
@@ -39,7 +39,7 @@ Only a fresh successful reservation permits one host call. Use its prompt. Save 
 
 Stop after a failed call or exhausted budget. A reservation consumes one attempt even if the tool fails. Never replay a reservation. If interrupted, recover the saved PNG and ingest it under the same number. If there is no file, report the missing image. Never switch providers or create a replacement job to evade the budget.
 
-## Review and finish
+## Review the PNG
 
 View the saved candidate inside the directory returned by `status`. Check silhouette, occlusion, and visible detail. For a choice between designs, use the user's selection. Set `HASH` to the reviewed candidate's SHA-256. Optionally add `--crop x,y,width,height` in top-left source pixels to limit palette sampling. The entire original stays intact.
 
@@ -49,3 +49,13 @@ View the saved candidate inside the directory returned by `status`. Check silhou
 ```
 
 Check for `ready-for-trace`. Report the accepted PNG, `job.json`, generation attempts, and any unsuitable features. No series adoption follows from acceptance.
+
+## Trace an accepted study
+
+Use the same accepted source for all settings. Read [the tracing guide](references/trace.md) for region selection, repairs and quality checks. Define small regions for the features that communicate the idea. Use a fresh run name for each comparison.
+
+```sh
+"$S" trace lamp/v1 --run first --plan "$PLAN"
+```
+
+Inspect `review.html` and the small previews before delivering `static.svg`. If no pass qualifies, report the affected features. Keep the source intact and revise the local plan. Never substitute a different tracer silently or regenerate a picture to fix a tracing error.

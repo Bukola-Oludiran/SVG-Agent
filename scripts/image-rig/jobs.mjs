@@ -16,7 +16,7 @@ const settings = z.object({
   schemaVersion: z.literal(1), project: id, revision: z.string().regex(/^v[1-9][0-9]{0,5}$/),
   parent: keySchema.nullable(), intendedUse: z.enum(['static', 'prop', 'character']),
   mode: z.enum(['import', 'generate']), budget: z.number().int().min(0).max(10),
-  skillVersion: z.literal(version), engineVersion: z.literal(engine),
+  skillVersion: z.enum(['M97.1', version]), engineVersion: z.literal(engine),
   outputRoot: z.literal('out/image-to-rig'), usage: z.literal('local-study'),
 }).strict().refine(v => v.mode === 'import' ? v.budget === 0 : v.budget > 0, 'Invalid mode/budget')
 const attemptSchema = z.object({
@@ -47,13 +47,13 @@ function location(key, create = false) {
   directory(dir)
   return dir
 }
-function read(path, limit = 65536) {
+export function read(path, limit = 65536) {
   const s = lstatSync(path)
   if (!s.isFile() || s.size > limit || realpathSync(path) !== path) throw new Error('Invalid file, size or link')
   return readFileSync(path)
 }
 // Publish only complete files. An interrupted write can leave an unused private temp file.
-function publish(path, value) {
+export function publish(path, value) {
   const tmp = path + '.' + randomUUID() + '.tmp'
   const bytes = Buffer.isBuffer(value) ? value : JSON.stringify(value, null, 2) + '\n'
   writeFileSync(tmp, bytes, { flag: 'wx', mode: 0o600 })
@@ -155,4 +155,22 @@ export function accept(key, { candidate, hash, crop }) {
   if (result.source.sha256 !== digest.parse(hash)) throw new Error('Reviewed image hash does not match')
   publish(join(job.dir, 'job.json'), result)
   return status(key)
+}
+
+// Trace runs are append-only siblings of inputs. Only read an accepted candidate.
+export function traceInput(key, run) {
+  id.parse(run)
+  const { dir, accepted } = load(key)
+  if (!accepted) throw new Error('Accept a candidate before tracing')
+  const bytes = read(join(dir, accepted.input), maxBytes)
+  if (sha256(bytes) !== accepted.source.sha256) throw new Error('Source changed during intake')
+  const traces = join(dir, 'traces')
+  const path = join(traces, run)
+  if (stat(traces)) directory(traces)
+  if (stat(path)) throw new Error('Trace run exists. Choose another --run name.')
+  return { bytes, accepted, path, start() {
+    directory(traces, true)
+    mkdirSync(path, { mode: 0o700 })
+    directory(path)
+  } }
 }

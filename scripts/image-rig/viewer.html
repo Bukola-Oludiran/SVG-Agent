@@ -1,0 +1,201 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trace review · SVG-Agent</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3ea;color:#231b2a;font:15px/1.46 system-ui,sans-serif}
+header{background:#211a2a;color:#fff8de}header>div,main{width:min(1160px,94%);margin:auto}
+header>div,.row,nav,.foot{display:flex;align-items:center;justify-content:space-between;gap:12px}header>div{padding:20px 0}
+header strong{font-size:19px;letter-spacing:-1px}small,label,.mono,th{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.055em}
+header small{color:#75eed0}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4vw,52px);letter-spacing:-.054em;line-height:1.08}
+h2{font-size:23px;letter-spacing:-.04em}main{padding:30px 0 48px}.intro{margin-bottom:24px}
+.grid{display:grid;grid-template-columns:1.36fr 1fr;gap:30px}article,aside{min-width:0}
+figure{--pos:50%;position:relative;margin:0;border-radius:17px;overflow:hidden;aspect-ratio:1;cursor:ew-resize;touch-action:none;background:#eee}
+canvas{position:absolute;width:100%;height:100%}figure:after{content:"";position:absolute;top:0;bottom:0;left:var(--pos);width:2px;background:#fff9eb;box-shadow:0 0 4px #22162c88;pointer-events:none}
+figure span{position:absolute;top:13px;background:#211a2aed;color:#fff8de;padding:6px 11px;border-radius:6px;pointer-events:none;font:600 11px ui-monospace,monospace}
+#left{left:13px}#right{right:13px}input[type=range]{width:100%;min-width:0;accent-color:#087967;display:block;margin:14px 0}
+button,select,input[type=color]{font:600 14px system-ui;border:1px solid #c9c4be;border-radius:8px;color:inherit;background:#fffdf6;padding:10px;cursor:pointer;min-width:0}
+button:hover,select:hover{border-color:#087967}button:disabled{opacity:.55;cursor:auto}
+nav{gap:5px;background:#e7e2d9;border-radius:12px;padding:5px;flex-wrap:wrap}nav button{flex:1;border:0;background:none;font-size:13px}
+button[aria-pressed=true],.primary{background:#261b30;color:#fff8de}.primary{padding:12px 18px;border:none;white-space:nowrap}.primary:hover{background:#075e52}
+#variants{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}
+#variants button{text-align:left;padding:13px 14px;font-size:16px}#variants small{display:block;margin-top:4px;font-weight:500;letter-spacing:0}
+#variants b{float:right;color:#18856c}#variants button[aria-pressed=true] b{color:#69efce}
+section{border-top:1px solid #ccc5ba;margin-top:20px;padding-top:18px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:6px 3px;text-align:right}th:first-child,td:first-child{text-align:left}th{font-size:11px;color:#635d66}td{border-top:1px solid #ded9d1}
+p{margin:8px 0;color:#605767;font-size:14px}label{display:block;margin:6px 0;color:#514759}.good{color:#006a53}.bad{color:#ae2d21}
+#part{width:100%}#view{margin-top:13px}.foot{margin-top:25px;border-top:1px solid #ccc5ba;padding-top:14px;flex-wrap:wrap}
+#tools{margin-top:14px}#tools .row{justify-content:start;flex-wrap:wrap}#tools select{flex:1}#ink{padding:3px;height:40px}
+#sizes{display:flex;gap:14px;align-items:center;flex-wrap:wrap}#sizes img{max-width:100%;height:auto}
+summary{cursor:pointer;font-weight:700}details{margin-top:14px}#hint{min-height:42px}.sub{margin-top:8px}
+@media(max-width:850px){.grid{grid-template-columns:1fr;gap:16px}main{max-width:640px}.intro{flex-wrap:wrap}.primary{font-size:13px}header small{font-size:10px}nav button{padding:9px 4px;font-size:12px}.row{gap:7px}#variants button{font-size:14px;padding:11px}header>div{padding:14px 0}}
+</style></head><body>
+<header><div><strong>SVG-Agent</strong><small>PHASE 09 &nbsp; / &nbsp; TRACE REVIEW</small></div></header>
+<main>
+<div class="row intro"><div><h1 id="title"></h1><p id="source"></p></div><button class="primary" id="save">Save SVG ↓</button></div>
+<div class="grid"><article>
+<figure><canvas></canvas><span id="left">SOURCE</span><span id="right">TRACE</span></figure>
+<input type="range" min="0" max="100" value="50" aria-label="Original image share" id="wipe">
+<nav aria-label="Comparison mode"></nav>
+<div class="row" id="view"><label for="zoom">Zoom</label><input type="range" id="zoom" min="1" max="8" value="1" step=".25"><select id="mat" aria-label="Backdrop"><option value="#fffcf4">Light</option><option value="#201829">Dark</option></select></div>
+<p id="hint"></p>
+</article>
+<aside>
+<div class="row"><h2>Trace settings</h2><small id="engine"></small></div>
+<div id="variants"></div>
+<p id="summary"></p>
+<section><h2>Inspect a detail</h2><label for="part">Region</label><select id="part"></select>
+<p id="result"></p>
+<table><thead><tr><th>Size</th><th>Full</th><th>Subject</th><th>Detail</th><th>Check</th></tr></thead><tbody></tbody></table>
+<p>Mean channel error out of 255. Lower is closer. The full image uses the worse of light and dark backgrounds.</p>
+<p id="exception"></p>
+<div id="tools" hidden><label for="mode">Next local pass</label><div class="row"><select id="mode"><option value="keep">Keep original curves</option><option value="simplify">Simplify small shapes</option><option value="redraw">Redraw with a polygon</option></select><input id="ink" type="color" value="#270e1b" aria-label="Polygon fill"><button id="undo">Undo point</button></div>
+<p id="edit"></p></div>
+<button id="recipe">Save review plan ↓</button>
+</section>
+<details><summary>Check actual sizes</summary><div id="sizes"><img width="64" alt="64 pixels"><img width="256" alt="256 pixels"></div></details>
+<details><summary>How to read this review</summary>
+<p>The three numeric passes use minimum region settings of 6, 64 and 225. Local starts at zero, protects marked details and reduces other small shapes. The check mark identifies the exported file. A failed sample still needs work.</p>
+<p>Inspect eyes, lines and gaps at actual size. Use the region menu to center a detail. In redraw mode click points around a correction. The colored polygon shows the proposed paint. Save the review plan, run trace with that file and select local to apply and test the change. The SVG download always contains the measured variant.</p></details>
+</aside></div>
+<div class="foot"><small id="meta"></small><small>SVG-AGENT &nbsp; / &nbsp; M98</small></div>
+</main>
+<script>
+const {report:r,images,png,unfiltered}=/*PAYLOAD*/
+const $=s=>document.querySelector(s), canvas=$('canvas'), ctx=canvas.getContext('2d'), side=r.size
+const plan=structuredClone(r.plan), dx=(side-r.width)/2, dy=(side-r.height)/2
+const display=s=>s.replaceAll('-',' ').replace(/(^| )\w/g,c=>c.toUpperCase())
+const names={'6':'Fine','64':'Balanced','225':'Compact',local:'Local'}
+let v=r.variants.find(a=>a.label===r.selected)||r.variants[0], view='Wipe', box, region, epoch=0
+$('#title').textContent=display(r.key.split('/')[0])
+$('#source').textContent=r.width+' × '+r.height+' px  /  '+r.key+'  /  '+r.run
+$('#engine').textContent=r.backend.toUpperCase()
+$('#meta').textContent='Node '+r.versions.node+' · '+r.backend+' '+r.versions.tracer+' · '+r.versions.platform+' '+r.versions.arch
+const src='data:image/png;base64,'+png
+const url=label=>'data:image/svg+xml;base64,'+btoa(images[label])
+function image(uri){const im=new Image();im.src=uri;return im}
+const original=image(src), raw=image('data:image/png;base64,'+unfiltered), traces={}
+for(const t of r.variants){
+ const btn=document.createElement('button')
+ btn.innerHTML='<b>'+(t.label===r.selected?'✓':'')+'</b>'+names[t.label]+'<small>'+t.paths.toLocaleString()+' paths · '+Math.round(t.bytes/1000)+' KB</small>'
+ btn.onclick=()=>{v=t;update()}
+ $('#variants').append(btn)
+}
+$('#part').add(new Option('Whole image',''))
+for(const p of plan.parts)$('#part').add(new Option(display(p.id),p.id))
+const hints={Wipe:'Drag to compare the source and trace. Choose a detail to focus the view.',Silhouette:'Compare the foreground outlines against the selected backdrop.',Difference:'Brighter coral marks larger differences between the source and the selected trace.',Cleanup:'Compare the unfiltered trace on the left with the selected pass on the right. Coral marks changed pixels.'}
+for(const mode of Object.keys(hints)){
+ const b=document.createElement('button');b.textContent=mode;b.onclick=()=>{view=mode;update()};$('nav').append(b)
+}
+const bg=plan.background?.slice(1).match(/../g).map(s=>parseInt(s,16))
+const ink=()=>region?.mode==='redraw'?region.paint.at(-1):null
+function buffer(im,source){
+ const c=document.createElement('canvas');c.width=c.height=canvas.width
+ const g=c.getContext('2d',{willReadFrequently:true}), f=c.width/box.w
+ g.imageSmoothingQuality='high'
+ g.drawImage(im,((source?dx:0)-box.x)*f,((source?dy:0)-box.y)*f,(source?r.width:side)*f,(source?r.height:side)*f)
+ if(view==='Silhouette'){
+  const a=g.getImageData(0,0,c.width,c.width),p=a.data
+  for(let i=0;i<p.length;i+=4){
+   const visible=p[i+3]>=128&&(!bg||bg.some((v,k)=>Math.abs(p[i+k]-v)>plan.tolerance))
+   p[i]=p[i+1]=p[i+2]=$('#mat').selectedIndex?245:35;p[i+3]=visible?255:0
+  }
+  g.putImageData(a,0,0)
+ }
+ g.globalCompositeOperation='destination-over';g.fillStyle=$('#mat').value;g.fillRect(0,0,c.width,c.width)
+ return c
+}
+let layers
+async function render(){
+ const token=++epoch, a=view==='Cleanup'?raw:original, b=traces[v.label]??=image(url(v.label))
+ await Promise.all([a.decode(),b.decode()]);if(token!==epoch)return
+ const [x,y,w,h]=region?.box||[0,0,r.width,r.height]
+ const extent=Math.min(side,Math.max(w,h)*1.8)/Number($('#zoom').value)
+ const clamp=n=>Math.min(side-extent,Math.max(0,n-extent/2))
+ box={x:clamp(x+w/2+dx),y:clamp(y+h/2+dy),w:extent}
+ canvas.width=canvas.height=Math.min(1400,Math.max(640,Math.round(canvas.clientWidth*devicePixelRatio)))
+ const left=buffer(a,a===original),right=buffer(b,false)
+ if(view==='Difference'||view==='Cleanup'){
+  const data=c=>c.getContext('2d').getImageData(0,0,c.width,c.width)
+  const ref=data(left).data,d=data(right),p=d.data
+  for(let i=0;i<p.length;i+=4){
+   const delta=Math.min(1,(Math.abs(p[i]-ref[i])+Math.abs(p[i+1]-ref[i+1])+Math.abs(p[i+2]-ref[i+2]))/180)
+   if(view==='Difference'){p[i]=35;p[i+1]=25;p[i+2]=44}
+   p[i]+=delta*(255-p[i]);p[i+1]+=delta*(73-p[i+1]);p[i+2]+=delta*(61-p[i+2])
+  }
+  right.getContext('2d').putImageData(d,0,0)
+ }
+ layers=[left,right];paint()
+}
+function paint(){
+ if(!layers)return
+ const n=canvas.width,pos=$('#wipe').value
+ $('figure').style.setProperty('--pos',pos+'%')
+ ctx.drawImage(layers[0],0,0)
+ ctx.save();ctx.beginPath();ctx.rect(n*pos/100,0,n,n);ctx.clip();ctx.drawImage(layers[1],0,0);ctx.restore()
+ const patch=ink()
+ if(patch?.points.length){
+  ctx.beginPath()
+  for(const [x,y] of patch.points)ctx.lineTo((x+dx-box.x)*n/box.w,(y+dy-box.y)*n/box.w)
+  ctx.closePath();ctx.fillStyle=patch.fill;ctx.fill();ctx.strokeStyle='#ff5643';ctx.lineWidth=3;ctx.stroke()
+ }
+}
+function update(){
+ const s=v.scores
+ ;[...$('#variants').children].forEach((b,i)=>b.setAttribute('aria-pressed',v===r.variants[i]))
+ for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.textContent===view)
+ $('#save').disabled=!v.pass
+ $('#save').textContent=v.pass?'Save '+names[v.label]+' SVG ↓':'Needs review'
+ $('#summary').textContent=v.commands.toLocaleString()+' path commands · '+v.renderMs+' ms render · '+(v.label==='local'?v.removed+' layers removed':'minimum region '+v.label)
+ $('#hint').textContent=hints[view]
+ $('#left').textContent=view==='Cleanup'?'UNFILTERED':'SOURCE'
+ $('#right').textContent=view==='Difference'||view==='Cleanup'?'CHANGES':names[v.label].toUpperCase()
+ $('#result').textContent=v.pass?'All measured checks passed.':'Inspect failed sizes or regions before export.'
+ $('#result').className=v.pass?'good':'bad'
+ const rows=$('tbody');rows.replaceChildren()
+ for(const m of s){
+  const detail=m.regions.find(t=>t.id===region?.id)
+  const pass=detail?.pass??m.pass
+  const tr=rows.insertRow()
+  for(const value of [m.size+' px',Math.max(m.dark,m.light).toFixed(2),m.foreground?.toFixed(2)??'—',detail?.mean.toFixed(2)??'—',pass?'Pass':'Review'])tr.insertCell().textContent=value
+  tr.lastChild.className=pass?'good':'bad'
+ }
+ const exceptions=s.flatMap(m=>m.regions.filter(p=>p.edgeException&&(!region||p.id===region.id)).map(p=>display(p.id)+' ('+p.filteredMean.toFixed(1)+')'))
+ $('#exception').textContent=exceptions.length?'64 px edge check passed after 4× sampling. '+exceptions.join(', '):''
+ for(const im of document.querySelectorAll('#sizes img'))im.src=url(v.label)
+ render()
+}
+function tools(){
+ $('#tools').hidden=!region
+ if(region){
+  $('#mode').value=region.mode;$('#ink').hidden=$('#undo').hidden=!ink()
+  $('#edit').textContent=ink()?'Click at least three points inside this region. Save the plan to apply the edit.':'Save the plan and rerun the local pass to apply changes.'
+ }
+ $('figure').style.cursor=ink()?'crosshair':'ew-resize'
+}
+$('#part').onchange=e=>{region=plan.parts.find(t=>t.id===e.target.value);$('#zoom').value=1;tools();update()}
+$('#mode').onchange=e=>{region.mode=e.target.value;region.paint=region.mode==='redraw'?[{fill:$('#ink').value,points:[]}]:[];tools();paint()}
+$('#ink').oninput=e=>{ink().fill=e.target.value;paint()}
+$('#undo').onclick=()=>{ink().points.pop();paint()}
+$('#zoom').oninput=$('#mat').onchange=render
+$('#wipe').oninput=paint
+const fig=$('figure')
+function pointer(e){
+ const rect=fig.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width,y=(e.clientY-rect.top)/rect.height
+ if(ink()){
+  const [l,t,w,h]=region.box
+  ink().points.push([Math.round(Math.min(l+w,Math.max(l,box.x+x*box.w-dx))),Math.round(Math.min(t+h,Math.max(t,box.y+y*box.w-dy)))])
+ }else $('#wipe').value=x*100
+ paint()
+}
+fig.onpointerdown=e=>{if(!box)return;fig.setPointerCapture(e.pointerId);pointer(e)}
+fig.onpointermove=e=>{if(!ink()&&fig.hasPointerCapture(e.pointerId))pointer(e)}
+function save(name,data,type){
+ const a=document.createElement('a');a.download=r.key.replace('/','-')+'-'+name
+ a.href=URL.createObjectURL(new Blob([data],{type}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+$('#save').onclick=()=>save(v.label+'.svg',images[v.label],'image/svg+xml')
+$('#recipe').onclick=()=>{
+ if(plan.parts.some(p=>p.paint.some(path=>path.points.length<3||path.points.length>512)))return alert('Use 3 to 512 points in each correction.')
+ save('plan.json',JSON.stringify(plan,null,2),'application/json')
+}
+update()
+</script></body></html>

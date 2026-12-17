@@ -8,6 +8,8 @@ const commands = new Map([
   ['ingest', [ingest, ['candidate', 'file']]],
   ['accept', [accept, ['candidate', 'hash', 'crop']]],
   ['status', [status, []]],
+  ['trace', [async (key, options) => (await import('./trace.mjs')).trace(key, options),
+    ['run', 'backend', 'plan', 'select', 'compare']]],
 ])
 
 async function run([skill, action, key, ...args]) {
@@ -16,10 +18,10 @@ async function run([skill, action, key, ...args]) {
     if (key) throw new Error('Unexpected arguments')
     if (action === '--version') return release
     let vtracer = 'available'
-    try { await import('@neplex/vectorizer') } catch { vtracer = 'unavailable (optional until M98)' }
+    try { await import('@neplex/vectorizer') } catch { vtracer = 'unavailable (select --backend reference)' }
     return { ...release, node: process.version, root, vtracer, provider: 'external host only', next: 'init' }
   }
-  if (!commands.has(action) || !key) throw new Error('Use doctor, --version or init|reserve|ingest|accept|status project/v1')
+  if (!commands.has(action) || !key) throw new Error('Use doctor, --version or init|reserve|ingest|accept|status|trace project/v1')
   const [handler, names] = commands.get(action)
   const options = Object.fromEntries(names.map(name => [name, { type: 'string' }]))
   const { values, tokens } = parseArgs({ args, options, strict: true, tokens: true })
