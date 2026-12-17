@@ -12,7 +12,8 @@ const packageVersion = name => JSON.parse(readFileSync(join(checkout, 'node_modu
 
 export function trace(key, flags) {
   const backend = z.enum(['vtracer','reference']).parse(flags.backend ?? 'vtracer')
-  const select = z.enum(['auto','6','64','225','local']).parse(flags.select ?? 'auto')
+  const preset = new Map([['fine','6'],['balanced','64'],['compact','225']])
+  const select = z.enum(['auto','6','64','225','local']).parse(preset.get(flags.select) ?? flags.select ?? 'auto')
   const { accepted, bytes, path, start } = traceInput(key, flags.run)
   const { width, height, sha256: hash } = accepted.source
   const plan = readPlan(flags.plan ? JSON.parse(read(resolve(flags.plan), 512*1024)) : {}, width, height, hash)

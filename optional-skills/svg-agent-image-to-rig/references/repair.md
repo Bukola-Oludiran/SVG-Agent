@@ -15,7 +15,7 @@ For `op` equal to `eye`, give the three existing IDs in `white`, `pupil` and `li
 
 ## Define a sweep
 
-Set `targets` to moving group IDs. Set `support` to the groups that must cover the revealed area. Set `values` to 2–32 distinct numbers. Set `kind` according to the control.
+Set `targets` to moving group IDs. Set `support` to the groups behind the moving part that must cover the revealed area. Keep a stationary front cap above the target. Exclude it from support. Set `values` to 2–32 distinct numbers. Set `kind` according to the control.
 
 | Kind | Values and options |
 | --- | --- |
@@ -30,3 +30,9 @@ Use optional `color` and `tolerance` to check fully uncovered paint. Inspect map
 ## Restore or revise
 
 Keep `history.json`, `layers.json` and `plan.json` with the SVG. The command checks the hashes during reverse replay and writes the exact original to `restored.svg`. To omit one edit, remove it from a copy of the plan and replay the remaining patches against the original parts run with a new run name. Check the resulting coverage again. Never overwrite an accepted source or an earlier run.
+
+## Check the drawing after repair
+
+For failed poses, inspect `issues` and the corresponding frame in `coverage.json`. Check whether the failure comes from an empty sweep, a gap in the backing, a detached pivot, a patch outside its box or a leaking lid. Preserve the original check when revising the art.
+
+Compare the open eye with the input at full resolution. A coverage pass can still lose a catchlight or cover a strip of the eye at rest. Check the pupil highlights, eye rim, both lid edges and lid color at rest, full closure and reopening. If they change, draw the affected eye interiors in the copied native exposure bank. Keep the approved exterior and rerun the closed-eye and timing checks on the final drawings. Draw a visible lower seam if the pupil appears cut off during partial closure. Record post-bind redraws separately.

@@ -24,3 +24,22 @@ Copy `brief.md` and `source/` into an empty workspace. Use only the standard rig
 ```
 
 For pinned joints, run `"$A/events.sh" original/project.json - source/events.json contacts 512`. Check measured gaps, the captured art, the smallest delivery crop and both sides of each swap. Save a timing-only edit in a fresh copy of the source. Rebuild into a separate directory. Verify the camera, all unrelated channels and lossless pixels outside the edited area. Report any unresolved issue before handoff.
+
+## Minimal binding example
+
+Use the real layer names from `layers.json` in paint order. This example turns a needle behind a fixed cap. Replace the hash, size, pivot, IDs and timing for your own asset.
+
+```json
+{
+  "version":1,
+  "geometry":"<coverage.repaired>",
+  "brief":"Turn the needle. Keep the cap and glass fixed.",
+  "shot":{"title":"Indicator","width":240,"height":240,"frames":24,"fps":24,"background":"#fef8e2"},
+  "tree":["case","needle","cap"],
+  "motion":{"version":1,"seed":1,"presets":[],"sequences":[],"tracks":[
+    {"id":"swing","target":"needle","property":"rotation",
+     "pivot":{"kind":"point","space":"document","x":120,"y":150},
+     "keys":[{"time":0,"value":0},{"time":0.5,"value":25},{"time":0.9,"value":0}]}
+  ]}
+}
+```

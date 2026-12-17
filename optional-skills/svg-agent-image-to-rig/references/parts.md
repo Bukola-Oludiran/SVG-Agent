@@ -40,3 +40,9 @@ Review `pending` parts in isolation. Trace leaks often need a tighter polygon or
 The split retains the original ID for the remainder. A merge keeps the target ID and paint settings. Merge compatible masks only. Recheck all child links, overlap declarations and check targets. Use the top-level `edits` array for these operations.
 
 Record corrections in `log` as objects with a short `note` and elapsed `seconds`. After inspection, set the part's `review` to `approved`. For split, merge or reorder results, put objects with `id` and the verified `geometry` hash from the latest manifest in the top-level `approvals` array. A changed geometry needs a fresh review. No approval promotes an asset to production.
+
+## Diagnose a rejected composite
+
+Check the command result before starting repairs. `ok` means the command ran. Only `pass` means the composite cleared review and measurement. The `issues` list distinguishes pending reviews, failed edits, composite differences and local regions. Read `parts.json` for the full scores.
+
+For a region failure, isolate the affected edge at the reported size. Check which part owns its antialiased pixels. Compare the mask with the source at full size. A one-pixel change to a pupil radius can restore a missing rim. Keep the original inspection boxes. Approving a part cannot fix a pixel failure.

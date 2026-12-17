@@ -1,3 +1,4 @@
+import { repairIssues } from './diagnostics.mjs'
 import { mkdirSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { repairInput, publish, read } from './jobs.mjs'
@@ -81,6 +82,6 @@ export async function repair(key,flags) {
   report.pass=report.edits.every(e=>e.pass)&&panels.every(p=>p.pass)
   save('review.html',reviewPage(report,panels))
   save('coverage.json',report)
-  return {path:job.path,pass:report.pass,status:report.status,geometry:report.repaired,
+  return {path:job.path,pass:report.pass,status:report.status,geometry:report.repaired,issues:repairIssues(report),
     next:report.pass?'artist-review':'inspect-failures'}
 }

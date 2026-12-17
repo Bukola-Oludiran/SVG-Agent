@@ -22,6 +22,12 @@ const commands = new Map([
 
 async function run([skill, action, key, ...args]) {
   const release = checkRelease(skill)
+  if (action === '--help') {
+    if (key) throw new Error('Use --help without a job key')
+    return { ...release, usage:'image-rig.sh COMMAND project/v1 [options]', standalone:['doctor','--version','--help'],
+      options:Object.fromEntries([...commands].map(([name,[,flags]])=>[name,flags.map(f=>'--'+f)])),
+      review:'Check pass, pending and issues before continuing. Read SKILL.md for command requirements.' }
+  }
   if (action === '--version' || action === 'doctor') {
     if (key) throw new Error('Unexpected arguments')
     if (action === '--version') return release

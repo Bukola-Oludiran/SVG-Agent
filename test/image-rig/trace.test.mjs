@@ -113,3 +113,15 @@ test('an erased pupil fails local review despite a small global error', () => {
     assert.equal(damaged.pass,false)
   }
 })
+
+test('named whole-image settings match the same numeric settings',t=>{
+  const {trace}=study(t)
+  for(const [name,number] of [['fine','6'],['balanced','64'],['compact','225']]){
+    const a=trace(name,'--select',name)
+    const b=trace('numeric-'+number,'--select',number)
+    assert.equal(a.selected,b.selected)
+    const variant=p=>read(join(p.path,'report.json')).variants.find(v=>v.label===number)
+    assert.equal(variant(a).geometry,variant(b).geometry)
+    if(a.selected)assert.equal(a.selected,number)
+  }
+})

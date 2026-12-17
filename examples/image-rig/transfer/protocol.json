@@ -1,0 +1,14 @@
+{
+  "version":1,
+  "frames":36,"fps":24,"size":320,"delay":4,
+  "subjects":{
+    "meter":{"action":"Keep the meter still. Sweep the red needle clockwise from vertical at frame 6 to 40 degrees right at frame 12. Hold through frame 16. Ease back to vertical at frame 24. The hub must stay fixed.","region":[105,99,218,193],"first":6,"last":24,"peaks":[12,16]},
+    "owl":{"action":"Hold the owl still. Blink both eyes together with natural eyelids. Start open on frame 8, close fully on frames 11 through 13, reopen fully on frame 17. Keep the eye rims and the rest of the face fixed.","region":[63,100,257,190],"first":8,"last":17,"peaks":[11,13]}
+  },
+  "methods":["native","whole","optional"],
+  "rubric":"Score identity, natural and readable movement, and revision fidelity separately. 1 broken, 2 major corrections, 3 readable with visible corrections, 4 convincing with minor flaws, 5 ready for this style. Flag any critical defect. Give an independent preference and rationale.",
+  "minimum":4,"veto":["critical defect","missing or unbuildable source","incorrect delay","protected pixel change","missing required method"],
+  "timeSaving":"Median active author time at most 80% of native with no lower median quality.",
+  "qualityGain":"At least one median quality point over native with active time within 10%.",
+  "scope":"One independent result per method and subject is exploratory. Never pool subjects for a speed claim. Report blocked attempts, retries, manual work, generator calls, unknown costs and unmeasured time separately."
+}

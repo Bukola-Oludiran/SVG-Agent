@@ -1,0 +1,15 @@
+{
+  "candidate": "M104.1",
+  "replication": "M104.2",
+  "scales": ["identity","motion","revision"],
+  "review": "One independent reviewer per subject. Each saw the reference, anonymous full-size rest poses, and ten sampled frames per take. Lower rank is better.",
+  "cost": {"generationCalls":0,"generationCharges":0,"authoringCost":null},
+  "runs": {
+    "meter-native": {"seconds":171,"interruption":147,"label":"B","rank":1,"scores":[5,5,5],"critical":false,"finding":"Rounded corners and clean ticks."},
+    "meter-whole": {"seconds":197,"interruption":123,"label":"C","rank":3,"scores":[2,5,5],"critical":true,"finding":"Gaps and spikes in case and window outlines. Buttons lost their round shape."},
+    "meter-optional": {"seconds":267,"interruption":0,"label":"A","rank":2,"scores":[4,5,5],"critical":false,"finding":"Uneven ticks and indicators."},
+    "owl-native": {"seconds":242,"interruption":0,"label":"B","rank":1,"scores":[5,5,5],"critical":false,"finding":"Smooth blink and clear intermediate lid shapes."},
+    "owl-whole": {"seconds":230,"interruption":141,"label":"A","rank":3,"scores":[4,3,5],"critical":false,"finding":"Angular glints and uneven edges. Appears open one frame early."},
+    "owl-optional": {"seconds":288,"interruption":0,"label":"C","rank":2,"scores":[5,4,5],"critical":false,"finding":"The partial lids cut across the pupils at frames 10 and 14."}
+  }
+}

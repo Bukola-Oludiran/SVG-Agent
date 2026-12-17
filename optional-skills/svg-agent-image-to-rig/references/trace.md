@@ -18,7 +18,7 @@ Replace the example coordinates. Mark pupils, mouth corners, dial strokes, small
 
 The default backend is VTracer. If the native library is unavailable, explain why. Offer `--backend reference` as a separate, labeled study. Never compare geometry hashes across backends.
 
-- **Fine, Balanced and Compact** use minimum region settings 6, 64 and 225. Compare at the final use size. A small global error can hide a missing pupil.
+- **Fine, Balanced and Compact** use minimum region settings 6, 64 and 225. Use `--select fine`, `--select balanced` or `--select compact`. The numeric values still work. Inspect corners, circles and thin marks at the final use size. A small global error can hide a missing pupil.
 - **Local** starts at zero. Keep protects intersecting contours. Simplify permits removal of small shapes. Redraw adds closed polygons above the original ink. Use a background-colored patch before drawing a replacement on a flat opaque surface. For actual transparent holes, repair the underlying curve separately.
 - **Cleanup** shows changes against the unfiltered trace. **Difference** compares with the source. Inspect the silhouette on light and dark backgrounds. Review tiny openings at both 64 and 256 pixels.
 

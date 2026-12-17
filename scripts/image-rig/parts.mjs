@@ -1,3 +1,4 @@
+import { partIssues } from './diagnostics.mjs'
 import { join, resolve, dirname } from 'node:path'
 import { mkdirSync, readFileSync } from 'node:fs'
 import { z } from 'zod'
@@ -176,5 +177,5 @@ export function parts(key,flags) {
   save('rest.png',rest.asPng())
   save('rest.svg',assembled)
   save('review.html',template.replace('/*PAYLOAD*/',()=>payload))
-  return {path:job.path,pass,count:items.length,pending,tests,next:pass?'review-rest-pose':'inspect-parts'}
+  return {path:job.path,pass,count:items.length,pending,tests,issues:partIssues(report),next:pass?'review-rest-pose':'inspect-parts'}
 }
