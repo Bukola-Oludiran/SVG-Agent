@@ -19,7 +19,20 @@ Start a physical exchange with a useful master shot. Test whether the viewer can
 
 Give each actor a playable task directed at someone. Example for a clerk who says “I didn't see you sign.” Try to make the customer start over. Then try to get them to look at the clock. Keep the words fixed. The second take may need only an eye movement. Show the listener's change of plan at the instant it becomes interesting. An actor who refuses to react may own the shot.
 
+For Spin Cycle and Adult Swim-inspired comedy, give the actors a chance to surprise the script. Try a conversational take where one person is busy, distracted or already answering the wrong question. Then try one oddly intense choice, such as sudden professional urgency in a ridiculous emergency. A scratch voice or a board is enough to compare. Keep the rough inflection, interruption or awkward breath if it sounds like someone actually reacting. Preserve important words when voices overlap.
+
 The speaker can continue offscreen. Carry the voice across the cut on the master clock. Use a sound bridge for continuity, an abrupt sound change for a consequence, or a missing expected sound for a refusal. Check whether an anticipatory sound gives the surprise away. In a silent commission, stage the same information visually.
+
+## Review the comedy in the cut
+
+Start with the writer’s proposed laugh or pick the strongest moment in the scene. Play the rough cut once at speed without introductory notes. What actually dominates that instant? In a production review, put the intended moment, what plays instead and the chosen change in the existing review notes. Scale the review to the scene.
+
+- **A clear story with no bite.** If the only pleasure is seeing how the pieces fit, try a more embarrassing decision, a stranger image or a response that makes someone complicit. Return to the writer before polishing a pause. With a locked script, try another performance or staging within scope.
+- **A sweet scene where the laugh should be.** Listen without the score. Compare the shared smile with someone exploiting the situation immediately. Keep tenderness when it belongs. In *Waiting*, the look between Jo and Cal takes on a different meaning when she needs him to back up her lie.
+- **A funny idea that disappears on screen.** Let one element get out of hand while the rest stay ordinary. Try an uncomfortably close drawing, one sudden burst of movement in a locked wide shot or a painfully recognizable sound from out of frame. Choose the one that makes the behavior impossible to miss. Remove the competing cut, wink or music sting. Preserve a genuinely funny still pose.
+- **A payoff the audience can recite early.** Check the cue that gave it away. Protect intentional anticipation. For a surprise, try interrupting the setup, withholding the reverse angle or splitting the caption. When everyone sees it coming anyway, let someone make a worse choice.
+
+Compare the revision at speed. Keep the earlier cut if the new accent buries the joke. In the delivery version, check that the actual take, score, crop, cover and subtitles preserve the winning moment. If feedback is available, ask “What stuck with you?” and “Did anything make you laugh? Where?” before explaining. A good retelling proves clarity. Record a laugh only if reported or observed.
 
 ## Test the smallest edit that answers the question
 
@@ -37,4 +50,4 @@ Use the film's integer frames. Inspect the frame before the evidence, the first 
 
 Play at speed first. Check the staging muted with captions hidden, then listen for unintended advance cues. Finally watch with captions at the intended display size. For wordplay, the muted pass tests the speaker, target and change of intent. It cannot prove the verbal joke works. For a vertical version, inspect the caption area and the cover independently. Preserve the two-shot if cropping breaks the cause and result.
 
-If a fresh viewer is available, ask “What did you expect?” and “What changed your mind?” before sharing the intended gag. Record what they actually report. Keep untested timing, audience response and technical checks distinct.
+Keep untested timing, audience response and technical checks distinct. If only stills are available, limit the verdict to what the drawings show.

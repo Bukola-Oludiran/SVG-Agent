@@ -24,11 +24,18 @@ Read only each character's lines. Identify the habit that gives them away under 
 
 For a weak ending, keep the setup fixed and try a different **cause** of the laugh. One candidate can be a spoken turn, one an action that makes the line unnecessary, one a response that shifts who wins. Compare them against the same relationship, continuity, clarity and drawing budget. Show the strongest finished version unless the user wants alternatives.
 
-Example for an original short. A clerk must witness a signature. The customer wants to finish before closing.
+## Review the comedy
 
-- First pass. The clerk says, “I have to witness you signing it.” The customer says, “You just did.” Repeating the rule leaves the power intact.
-- Change the behavior. The clerk turns around while the pen is moving. “I didn't see you sign.” The customer tries again. The clerk turns again.
-- Change who controls it. The customer slides the paper under the counter mirror. The clerk slowly turns the mirror to the wall. End on that small decision. A complaint afterward would explain what the mirror already proved.
+Put the outline away. Read the scene once as a conversation, including the actions. Listen for a moment you would replay or act out for a friend. For a silent gag, use the drawings. Keep the review short. If you can hear the writer setting up the answer, let the speaker dodge, interrupt or volunteer something much too personal. Read it again in plain speech.
+
+1. **Where might someone laugh?** Quote the exact words or describe the particular sound, image or behavior. What would a viewer expect instead? In a predictable disaster, what makes watching it happen worth the wait? A tidy explanation of the premise is weak evidence.
+2. **What else does the scene do?** Separate understanding, affection, discomfort and surprise. If the intended laugh only works after a synopsis, repair the missing clue. If the viewer understands perfectly and shrugs, change what someone does. If all the fun is in the last second, try giving the setup a pleasure of its own.
+3. **What would you miss if you cut it?** Try ending on the strongest moment. Then let the other person make things worse. Read both in character. Keep the version with the more memorable consequence. Lose the knowing comment, meaningful look or sentimental cue when it tells us how to feel.
+4. **Decide.** Keep a specific playable laugh, revise a weak choice, or rebuild a premise that offers only an observation. Test the replacement once in context. If it still depends on an explanation, change the situation before spending time on delivery. Respect locked lines and deliberate quiet scenes. Flag the limitation if changes are out of scope.
+
+In the handoff, name the moment to protect and what could spoil it. A self-review predicts an effect. Only report audience reactions that actually occurred.
+
+For example, a clerk who argues about a pen can sound like the author making a point. Let a customer slide the pen under the window. The clerk slides a tiny visitor badge back for it. Try cutting there.
 
 ## Give the director a choice
 

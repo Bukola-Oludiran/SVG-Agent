@@ -9,7 +9,7 @@ For a fast side-view quadruped, use the direct skill’s [course workflow](../sv
 
 For a new shot read [blocking, exposure and timing](references/shot.md). Block the extremes and the contact first. For a visible blink, use mutually exclusive eyelid drawings or a clipped opening. Keep the eye globe at its authored size. Verify closure with the full shot camera.
 
-For comedy and dialogue, distinguish the physical event from a character noticing it and choosing a response. See [timing the response](references/acting-workflow.md#time-contact-and-recognition). Give a held reaction a purpose and preserve it through the final pass.
+For comedy and dialogue, distinguish the physical event from a character noticing it and choosing a response. See [timing the response](references/acting-workflow.md#time-contact-and-recognition). For comedy, [test the performance](references/acting-workflow.md#test-the-comic-performance) in blocking and check that the funniest pose or pause survives smoothing.
 
 For articulated limbs, check every frame from anticipation through recovery. Verify the shoulder follows the torso, segment lengths agree with the planned depth, and the elbow keeps its bend side. Test planted hands and feet against their supports. If a goal is unreachable, restage the body or redraw the view. Inspect the exported drawing anchors and the visible contact. Use `scripts/limb.mts check` as described in `docs/M106-ANATOMY.md` for two-segment limbs.
 

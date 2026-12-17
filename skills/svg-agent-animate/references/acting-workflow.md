@@ -40,9 +40,17 @@ For a physical effect, honor the actual constraint. A striking finger and button
 
 For example, on frame 40 a bell plunger bottoms out. The clerk keeps stamping. On 47 the stamp stops in the air. On 56 the clerk quietly turns the bell upside down. Compare a version where the hand stops on 40. The first suggests a choice to ignore the customer. The second suggests the clerk was waiting. These example frames are alternatives to test, not defaults.
 
-Use the smallest readable change for a listener. Let the eyes find the new subject, a hand abandon a task or an expression stay deliberately fixed while the other actor tries harder. Suppress an idle blink or secondary gesture that anticipates the reveal. For a deadpan hold, check what changed immediately before and after it. Treat `principles.holds` as a list to inspect. A useful held drawing can stay still. If the shot feels empty, test a shorter hold before adding motion.
+For a restrained listener, try the smallest readable change. Let the eyes find the new subject, a hand abandon a task or an expression stay deliberately fixed while the other actor tries harder. Suppress an idle blink or secondary gesture that anticipates the reveal. For a deadpan hold, check what changed immediately before and after it. Treat `principles.holds` as a list to inspect. A useful held drawing can stay still. If the shot feels empty, test a shorter hold before adding motion.
 
 For a disputed beat, keep the contact and voice fixed. Shift one recognition key or change who is visible. Compare at speed and inspect the frames around the cue. If a reaction now looks disconnected, restore the cause in view or add a motivated cue. A planned delay does not excuse drift in contacts, gaze or mouth timing.
+
+## Test the comic performance
+
+Identify the action or sound the writer and director expect to get a laugh. If none is specified, pick a concrete behavior. At blocking, play the scene at speed. Can you spot it without the notes? Does the performance add anything you could not get from reading the line?
+
+For Spin Cycle or an Adult Swim-inspired short that feels too polite, try a more committed version of the same intent. Keep the audio and framing fixed. Push one contrast. An actor can continue folding a towel with absurd care through a crisis, or go from idle to a full-body rescue in one decisive move. Try an unexpected silhouette or an authored close-up drawing if permitted. An extreme face on every syllable quickly becomes the ordinary face.
+
+Keep the strongest drawing long enough to read. Suppress a blink, head bob or camera move that takes focus from it. Check the pose before, the accent and the first pose after at delivery size. Preserve weight, grip and the path of the limb. Redraw a changed view when the rig cannot express it. Play the polished version against the block. Restore the sharp change or held exposure if easing has made the acting generic. If both versions communicate the action clearly and the gag still feels thin, flag the choice for the director instead of piling on motion.
 
 ## Design spacing and movement
 

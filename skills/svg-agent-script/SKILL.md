@@ -1,13 +1,13 @@
 ---
 name: svg-agent-script
-description: Write, punch up and time original animated comedy sketches, short pilots and recurring-character episodes. Use for a screenplay, dialogue revision, timed read or production script for SVG-Agent.
+description: Write, review, punch up and time original animated comedy, short pilots and recurring series. Use for screenplay drafts, joke reviews, Adult Swim-style shorts, dialogue revisions and production scripts for SVG-Agent.
 ---
 
 # Write a short that plays
 
 For a script request deliver a readable screenplay. For a production request keep the script, takes and frame plan together. Use the existing cast, tone and approved drawings where supplied. Keep working titles and new continuity choices reversible.
 
-For a new comedy scene, a recurring cast or a punch-up, use [the comedy writing guide](references/comedy.md) to choose what the audience should expect, how each person changes tactics and which ending earns the cut. Skip story development for a timing-only request.
+For comedy, use [the writing guide](references/comedy.md). For Spin Cycle or a brief that asks for Adult Swim humor, start with [the adult animation references](references/adult-animation.md). Follow the requested tone for other work. Skip rewrites for timing-only requests.
 
 ## Find the turn
 
@@ -15,6 +15,10 @@ For a new comedy scene, a recurring cast or a punch-up, use [the comedy writing 
 - Try a different last image before polishing the first line. Prefer the ending that makes an earlier detail funny a second time. Plant its prop, rule or phrase where the audience can see it. If the gag still needs explanation after that image, move the information earlier.
 - For a cutaway, ask what new evidence it supplies. Establish the change of viewpoint in one readable drawing or sound. Let the return to the original situation prove or contradict that evidence. Drop a detour that only repeats the dialogue.
 - For a pilot show how the relationship could generate another story. Avoid spending the opening on biographies. For a revision preserve the user's chosen beats and identify which setup a proposed cut would break.
+
+## Review the comedy before recording
+
+For a comedy draft or punch-up, run the [comedy review](references/comedy.md#review-the-comedy) before committing to takes or boards. Point to the exact laugh you are betting on. If the best you can say is “clever,” “relatable” or “sweet,” try a riskier choice and read it again. Keep a requested emotional landing. For a review alone, give the diagnosis and the most useful fix. For a writing request, deliver the revised scene without the checklist.
 
 ## Read it aloud
 

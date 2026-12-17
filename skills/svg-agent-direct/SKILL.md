@@ -9,7 +9,7 @@ For a side-view running animal, start with the [course workflow](references/cour
 
 For general shots read [the shot handoff](references/shot.md). It covers the shared files, a single-shot builder, local paint and timing revisions, and the checks before delivery. Track the camera, light, sound and weather on one film clock. Keep the editable source with the rendered result.
 
-For a comedy scene, visual gag or dialogue reveal, use [comic staging and editing](references/comedy.md). Choose who learns what first. Test the listener, the action and the caption against that choice on the same clock.
+For a comedy scene, visual gag or dialogue reveal, use [comic staging and editing](references/comedy.md). For comedy, run the [comedy review](references/comedy.md#review-the-comedy-in-the-cut) on the rough board before polish and check the chosen moment in the delivery cut. Preserve the intended surprise across acting, image, sound and captions.
 
 For the fixed cast in *The Long Way*, use the [M55 rehearsal](references/rehearsal.md) and `docs/REHEARSAL.md`. For other subjects use the general shot tools. Run this skill's wrapper with `--version` to check all four folders against the selected checkout.
 
