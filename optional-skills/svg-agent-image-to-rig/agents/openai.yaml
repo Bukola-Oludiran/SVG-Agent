@@ -1,6 +1,6 @@
 interface:
   display_name: "SVG-Agent Image to Rig"
-  short_description: "Trace and inspect SVG artwork in an isolated job"
+  short_description: "Trace and separate SVG parts in an isolated job"
   default_prompt: "Use $svg-agent-image-to-rig to import my PNG for a new character study."
 policy:
   allow_implicit_invocation: false

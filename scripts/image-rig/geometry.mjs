@@ -10,7 +10,7 @@ const hooks = registerHooks({
     return next(specifier, context)
   },
 })
-const { vectorizeParts, vtracerTracer, layeredTracer, signedArea } = await import('../../src/vectorize/index.ts')
+const { vectorizeParts, vtracerTracer, layeredTracer, signedArea, traceContours, simplifyClosed } = await import('../../src/vectorize/index.ts')
 const { compileToSvg } = await import('../../src/compile/resolve.ts')
 hooks.deregister()
 
@@ -97,3 +97,6 @@ export function compile(layers, cutout, name) {
   const { svg, warnings } = compileToSvg(doc)
   return { svg, warnings, paths: paths.length, commands: paths.reduce((n,p) => n + p.commands.length, 0) }
 }
+
+// Use the same contour implementation as the reference tracer for editable masks.
+export { traceContours, simplifyClosed }

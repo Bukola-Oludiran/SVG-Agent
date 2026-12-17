@@ -1,0 +1,590 @@
+{
+  "source": "672ae8e997db8e3155f5dc68954257238671740f6faaf4732a6e0d456d9675e3",
+  "parts": [
+    {
+      "id": "background",
+      "mask": {
+        "full": true
+      },
+      "pivot": [
+        627,
+        627
+      ],
+      "parent": null,
+      "over": [],
+      "movement": "fixed",
+      "review": "approved",
+      "solid": "#24eacf"
+    },
+    {
+      "id": "shadow",
+      "mask": {
+        "path": "M302 1025C302 997 920 991 921 1025C916 1052 303 1052 302 1025Z"
+      },
+      "pivot": [
+        610,
+        1024
+      ],
+      "parent": null,
+      "over": [
+        "background"
+      ],
+      "movement": "fixed",
+      "review": "approved",
+      "solid": "#1d0a0f",
+      "key": {
+        "color": "#24ead0",
+        "tolerance": 110
+      }
+    },
+    {
+      "id": "flame",
+      "mask": {
+        "path": "M427 506L429 456L492 434L472 312L610 200L702 159L793 181L815 306L761 378L800 329L838 362L826 416L777 430L779 453L821 493L809 531L423 510Z"
+      },
+      "pivot": [
+        633,
+        510
+      ],
+      "parent": "case",
+      "over": [
+        "background"
+      ],
+      "movement": "deform",
+      "review": "approved",
+      "underpaint": "#fa4d00",
+      "protect": [
+        "flame-tip"
+      ],
+      "key": {
+        "color": "#24ead0",
+        "tolerance": 110
+      },
+      "palette": [
+        "#391117",
+        "#fb4d00",
+        "#fcc403"
+      ]
+    },
+    {
+      "id": "ember",
+      "mask": {
+        "polygon": [
+          [
+            814,
+            280
+          ],
+          [
+            816,
+            226
+          ],
+          [
+            874,
+            193
+          ],
+          [
+            897,
+            207
+          ],
+          [
+            888,
+            280
+          ]
+        ]
+      },
+      "pivot": [
+        854,
+        248
+      ],
+      "parent": "flame",
+      "over": [
+        "background"
+      ],
+      "movement": "shift",
+      "review": "approved",
+      "minRegionPx": 6,
+      "key": {
+        "color": "#24ead0",
+        "tolerance": 110
+      },
+      "palette": [
+        "#391117",
+        "#fb4d00",
+        "#fcc403"
+      ]
+    },
+    {
+      "id": "left-antenna",
+      "mask": {
+        "path": "M367 306H448L446 359L461 397L481 406L496 443L512 485L489 489L466 430L445 437L396 379L371 375Z"
+      },
+      "pivot": [
+        500,
+        482
+      ],
+      "parent": "case",
+      "over": [
+        "background",
+        "flame"
+      ],
+      "movement": "turn",
+      "review": "approved",
+      "minRegionPx": 10,
+      "protect": [
+        "left-tip",
+        "left-rod"
+      ],
+      "key": {
+        "color": "#24ead0",
+        "tolerance": 110
+      },
+      "palette": [
+        "#300c13",
+        "#fbda85"
+      ]
+    },
+    {
+      "id": "right-antenna",
+      "mask": {
+        "path": "M722 499L766 430L807 423L840 365L829 301H920L925 389L839 458L778 448L742 504Z"
+      },
+      "pivot": [
+        734,
+        494
+      ],
+      "parent": "case",
+      "over": [
+        "background",
+        "flame"
+      ],
+      "movement": "turn",
+      "review": "approved",
+      "minRegionPx": 10,
+      "protect": [
+        "right-tip",
+        "right-rod"
+      ],
+      "key": {
+        "color": "#24ead0",
+        "tolerance": 110
+      },
+      "palette": [
+        "#300c13",
+        "#fbda85"
+      ]
+    },
+    {
+      "id": "case",
+      "mask": {
+        "path": "M256 742L277 510L370 483L427 481L434 498L473 500C474 474 531 472 537 504L686 514C693 482 757 486 761 521L800 527L809 506L956 519L1003 593L949 933L870 993L822 1039L748 1039L748 994Q590 995 416 979L399 1029L331 1026L332 977L245 922Z"
+      },
+      "pivot": [
+        628,
+        768
+      ],
+      "parent": null,
+      "over": [
+        "background",
+        "shadow",
+        "flame",
+        "left-antenna",
+        "right-antenna"
+      ],
+      "movement": "fixed",
+      "review": "approved",
+      "underpaint": "#fa4e2c",
+      "minRegionPx": 100,
+      "key": {
+        "color": "#24ead0",
+        "tolerance": 110
+      },
+      "palette": [
+        "#220b10",
+        "#fa4e2c",
+        "#b30e20",
+        "#94293c",
+        "#fddb89"
+      ]
+    },
+    {
+      "id": "screen",
+      "mask": {
+        "path": "M296 766C309 630 321 569 386 542C480 534 655 545 738 565Q804 580 765 838Q750 949 646 947C432 951 300 922 302 857Z"
+      },
+      "pivot": [
+        534,
+        740
+      ],
+      "parent": "case",
+      "over": [
+        "background",
+        "case"
+      ],
+      "movement": "fixed",
+      "review": "approved",
+      "underpaint": "#fbda77",
+      "palette": [
+        "#220b10",
+        "#fbda77",
+        "#feedc7"
+      ],
+      "key": {
+        "color": "#fa4e2c",
+        "tolerance": 80,
+        "edgeOnly": true
+      }
+    },
+    {
+      "id": "left-white",
+      "mask": {
+        "path": "M325 713Q338 685 533 691L520 758C498 819 393 831 351 794Q320 770 325 713Z"
+      },
+      "pivot": [
+        427,
+        736
+      ],
+      "parent": "screen",
+      "over": [
+        "background",
+        "case",
+        "screen"
+      ],
+      "movement": "shift",
+      "review": "approved",
+      "underpaint": "#fbe7b9",
+      "minRegionPx": 18,
+      "key": {
+        "color": "#fbda77",
+        "tolerance": 50
+      },
+      "palette": [
+        "#220b10",
+        "#fbe7ba"
+      ]
+    },
+    {
+      "id": "right-white",
+      "mask": {
+        "path": "M511 717Q574 684 756 717C746 820 631 855 555 813Q507 791 511 717Z"
+      },
+      "pivot": [
+        630,
+        742
+      ],
+      "parent": "screen",
+      "over": [
+        "background",
+        "case",
+        "screen",
+        "left-white"
+      ],
+      "movement": "shift",
+      "review": "approved",
+      "underpaint": "#fbe7ba",
+      "minRegionPx": 18,
+      "key": {
+        "color": "#fbda77",
+        "tolerance": 50
+      },
+      "palette": [
+        "#220b10",
+        "#fbe7ba"
+      ]
+    },
+    {
+      "id": "left-pupil",
+      "mask": {
+        "path": "M342 710H390C390 726 378 740 363 740C348 740 342 725 342 710Z"
+      },
+      "pivot": [
+        365,
+        722
+      ],
+      "parent": "left-white",
+      "over": [
+        "background",
+        "case",
+        "screen",
+        "left-white"
+      ],
+      "movement": "shift",
+      "review": "approved",
+      "solid": "#200b11",
+      "minRegionPx": 0,
+      "protect": [
+        "left-pupil"
+      ]
+    },
+    {
+      "id": "right-pupil",
+      "mask": {
+        "path": "M535 717L583 718C581 737 568 748 553 747C541 746 533 730 535 717Z"
+      },
+      "pivot": [
+        557,
+        727
+      ],
+      "parent": "right-white",
+      "over": [
+        "background",
+        "case",
+        "screen",
+        "right-white"
+      ],
+      "movement": "shift",
+      "review": "approved",
+      "solid": "#200b11",
+      "minRegionPx": 0,
+      "protect": [
+        "right-pupil"
+      ]
+    },
+    {
+      "id": "left-lid",
+      "mask": {
+        "path": "M327 715C344 605 487 565 535 652L541 696L520 721Q420 711 327 715Z"
+      },
+      "pivot": [
+        431,
+        714
+      ],
+      "parent": "left-white",
+      "over": [
+        "background",
+        "case",
+        "screen",
+        "left-white",
+        "right-white",
+        "left-pupil"
+      ],
+      "movement": "swap",
+      "review": "approved",
+      "underpaint": "#fbb502",
+      "minRegionPx": 15,
+      "key": {
+        "color": "#fbda77",
+        "tolerance": 50
+      },
+      "palette": [
+        "#220b10",
+        "#fbb502",
+        "#fbe7ba"
+      ]
+    },
+    {
+      "id": "right-lid",
+      "mask": {
+        "path": "M513 722C550 604 666 548 726 633Q767 682 753 735Q624 719 513 721Z"
+      },
+      "pivot": [
+        628,
+        722
+      ],
+      "parent": "right-white",
+      "over": [
+        "background",
+        "case",
+        "screen",
+        "left-white",
+        "right-white",
+        "left-lid",
+        "right-pupil"
+      ],
+      "movement": "swap",
+      "review": "approved",
+      "minRegionPx": 15,
+      "key": {
+        "color": "#fbda77",
+        "tolerance": 50
+      },
+      "palette": [
+        "#220b10",
+        "#fbb502",
+        "#fbe7ba"
+      ]
+    },
+    {
+      "id": "mouth",
+      "mask": {
+        "seed": [
+          510,
+          863
+        ],
+        "box": [
+          437,
+          832,
+          192,
+          57
+        ],
+        "tolerance": 105
+      },
+      "pivot": [
+        532,
+        861
+      ],
+      "parent": "screen",
+      "over": [
+        "background",
+        "case",
+        "screen"
+      ],
+      "movement": "swap",
+      "review": "approved",
+      "solid": "#240a0e",
+      "minRegionPx": 0,
+      "protect": [
+        "smirk"
+      ]
+    },
+    {
+      "id": "upper-knob",
+      "mask": {
+        "polygon": [
+          [
+            794,
+            581
+          ],
+          [
+            902,
+            581
+          ],
+          [
+            902,
+            693
+          ],
+          [
+            794,
+            693
+          ]
+        ]
+      },
+      "pivot": [
+        845,
+        636
+      ],
+      "parent": "case",
+      "over": [
+        "background",
+        "case"
+      ],
+      "movement": "tint",
+      "review": "approved",
+      "minRegionPx": 8,
+      "protect": [
+        "upper-dial"
+      ],
+      "palette": [
+        "#220b10",
+        "#fbda77",
+        "#a86350"
+      ],
+      "key": {
+        "color": "#fa4e2c",
+        "tolerance": 80,
+        "edgeOnly": true
+      }
+    },
+    {
+      "id": "lower-knob",
+      "mask": {
+        "polygon": [
+          [
+            780,
+            693
+          ],
+          [
+            889,
+            693
+          ],
+          [
+            889,
+            800
+          ],
+          [
+            780,
+            800
+          ]
+        ]
+      },
+      "pivot": [
+        831,
+        748
+      ],
+      "parent": "case",
+      "over": [
+        "background",
+        "case"
+      ],
+      "movement": "tint",
+      "review": "approved",
+      "minRegionPx": 8,
+      "protect": [
+        "lower-dial"
+      ],
+      "palette": [
+        "#220b10",
+        "#fbda77",
+        "#a86350"
+      ],
+      "key": {
+        "color": "#fa4e2c",
+        "tolerance": 80,
+        "edgeOnly": true
+      }
+    }
+  ],
+  "checks": [
+    {
+      "op": "hide",
+      "id": "left-pupil",
+      "probe": [
+        366,
+        724
+      ],
+      "expected": "#fbe7ba"
+    },
+    {
+      "op": "hide",
+      "id": "right-pupil",
+      "probe": [
+        557,
+        732
+      ],
+      "expected": "#fbe7ba"
+    },
+    {
+      "op": "turn",
+      "id": "left-antenna",
+      "degrees": -14
+    },
+    {
+      "op": "tint",
+      "id": "upper-knob",
+      "from": "#fbdb78",
+      "to": "#77e5ec",
+      "tolerance": 40
+    }
+  ],
+  "log": [
+    {
+      "note": "Tightened the flame boundary after the initial overlap check found 887 pixels inside the screen mask.",
+      "seconds": 17
+    },
+    {
+      "note": "Limited colors by part. Refined the pupils and rods and assigned the eye seam to the lids.",
+      "seconds": 55
+    },
+    {
+      "note": "Trimmed screen and dial fringes. Moved the antenna mounts onto the case so they stay fixed during rotation.",
+      "seconds": 41
+    },
+    {
+      "note": "Restricted color removal to the outside of the dial and screen. Adjusted the left pivot and the flame edge.",
+      "seconds": 38
+    },
+    {
+      "note": "Removed the last strip of flame color from the rotating rod. Reviewed the source, masks, isolated layers and edited composite.",
+      "seconds": 17
+    }
+  ]
+}

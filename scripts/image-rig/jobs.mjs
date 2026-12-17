@@ -16,7 +16,7 @@ const settings = z.object({
   schemaVersion: z.literal(1), project: id, revision: z.string().regex(/^v[1-9][0-9]{0,5}$/),
   parent: keySchema.nullable(), intendedUse: z.enum(['static', 'prop', 'character']),
   mode: z.enum(['import', 'generate']), budget: z.number().int().min(0).max(10),
-  skillVersion: z.enum(['M97.1', version]), engineVersion: z.literal(engine),
+  skillVersion: z.enum(['M97.1', 'M98.1', version]), engineVersion: z.literal(engine),
   outputRoot: z.literal('out/image-to-rig'), usage: z.literal('local-study'),
 }).strict().refine(v => v.mode === 'import' ? v.budget === 0 : v.budget > 0, 'Invalid mode/budget')
 const attemptSchema = z.object({
@@ -159,16 +159,35 @@ export function accept(key, { candidate, hash, crop }) {
 
 // Trace runs are append-only siblings of inputs. Only read an accepted candidate.
 export function traceInput(key, run) {
+  return runInput(key, run, 'traces')
+}
+
+export function partsInput(key, run, trace) {
+  id.parse(trace)
+  const input = runInput(key, run, 'parts')
+  const traces = join(input.dir, 'traces')
+  directory(traces)
+  const folder = join(traces, trace)
+  directory(folder)
+  const report = JSON.parse(read(join(folder, 'report.json'), 8*1024*1024))
+  const chosen = report.variants.find(v => v.label === report.selected)
+  const svg = read(join(folder, 'static.svg'), 64*1024*1024)
+  if (report.source !== input.accepted.source.sha256 || !chosen?.pass || chosen.geometry !== sha256(svg))
+    throw new Error('Mismatched whole-image trace')
+  return { ...input, report, whole: svg.toString('utf8') }
+}
+
+function runInput(key, run, kind) {
   id.parse(run)
   const { dir, accepted } = load(key)
   if (!accepted) throw new Error('Accept a candidate before tracing')
   const bytes = read(join(dir, accepted.input), maxBytes)
   if (sha256(bytes) !== accepted.source.sha256) throw new Error('Source changed during intake')
-  const traces = join(dir, 'traces')
+  const traces = join(dir, kind)
   const path = join(traces, run)
   if (stat(traces)) directory(traces)
-  if (stat(path)) throw new Error('Trace run exists. Choose another --run name.')
-  return { bytes, accepted, path, start() {
+  if (stat(path)) throw new Error('Output run exists. Choose another --run name.')
+  return { dir, bytes, accepted, path, start() {
     directory(traces, true)
     mkdirSync(path, { mode: 0o700 })
     directory(path)

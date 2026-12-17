@@ -1,13 +1,13 @@
 ---
 name: svg-agent-image-to-rig
-description: Import a PNG or generate a design, trace editable SVG curves and inspect static artwork in a separate SVG-Agent job. Use only on explicit request. Episode edits, normal drawing, and reference images alone stay in their existing workflows.
+description: Import a PNG or generate a design, trace SVG curves and separate editable parts in a separate SVG-Agent job. Use only on explicit request. Episode edits, normal drawing, and reference images alone stay in their existing workflows.
 ---
 
-# Image intake and tracing
+# Image intake, tracing and parts
 
 Require an explicit `$svg-agent-image-to-rig` request and a separate asset study. A request for an episode, an acting change, or an approved asset import belongs to the existing production skills. Keep the series, cast, releases and native art untouched. Never infer permission to upload reference material.
 
-Stop after intake for PNG-only work. For a static vector request, continue through trace review. M98 creates one group of paths. Independent moving parts and rigs are outside this release.
+Stop after intake for PNG-only work. For a static vector request, continue through trace review. For independent controls, continue to part separation. M99 produces registered SVG groups and sample edits. A rig and complete hidden surfaces still require further work.
 
 ## Prepare the job
 
@@ -59,3 +59,13 @@ Use the same accepted source for all settings. Read [the tracing guide](referenc
 ```
 
 Inspect `review.html` and the small previews before delivering `static.svg`. If no pass qualifies, report the affected features. Keep the source intact and revise the local plan. Never substitute a different tracer silently or regenerate a picture to fix a tracing error.
+
+## Separate parts for a performance
+
+Choose the minimum parts needed for the intended edits. Read [the parts guide](references/parts.md) before assigning ink or accepting assisted masks. Start from a passing whole-image trace. Use the same source and a new output run.
+
+```sh
+"$S" parts lamp/v1 --trace first --plan "$PARTS_PLAN" --run study
+```
+
+Review `parts.json`, `review.html` and `rest.svg`. Try each independent edit at full size. Check the exploded view for borrowed outlines. Treat `pass: false` as a draft. Resolve pending assignments and rerun before delivery. Keep a log of corrections and report any provisional fills.
