@@ -8,6 +8,8 @@ const commands = new Map([
   ['ingest', [ingest, ['candidate', 'file']]],
   ['accept', [accept, ['candidate', 'hash', 'crop']]],
   ['status', [status, []]],
+  ['perform', [async (key, options) => (await import('./performance.mjs')).perform(key, options),
+    ['run', 'trace', 'plan']]],
   ['bind', [async (key, options) => (await import('./bind.mjs')).bind(key, options),
     ['run', 'repair', 'plan']]],
   ['repair', [async (key, options) => (await import('./repair.mjs')).repair(key, options),
@@ -27,7 +29,7 @@ async function run([skill, action, key, ...args]) {
     try { await import('@neplex/vectorizer') } catch { vtracer = 'unavailable (select --backend reference)' }
     return { ...release, node: process.version, root, vtracer, provider: 'external host only', next: 'init' }
   }
-  if (!commands.has(action) || !key) throw new Error('Use doctor, --version or init|reserve|ingest|accept|status|trace|parts|repair|bind project/v1')
+  if (!commands.has(action) || !key) throw new Error('Use doctor, --version or init|reserve|ingest|accept|status|trace|parts|repair|bind|perform project/v1')
   const [handler, names] = commands.get(action)
   const options = Object.fromEntries(names.map(name => [name, { type: 'string' }]))
   const { values, tokens } = parseArgs({ args, options, strict: true, tokens: true })

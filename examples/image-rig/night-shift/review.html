@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; media-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Night Shift · Nia</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbefd5;color:#30203a;font:16px/1.45 system-ui,sans-serif}
+header,section{padding:38px max(4%, (100% - 1160px)/2)}header{background:#221a34;color:#fbefd5}
+nav,.row,.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bar{justify-content:space-between}
+b,small,figcaption{font:bold 13px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+strong{color:#ffb22d}article{display:grid;grid-template-columns:1fr 1.3fr;gap:6%;align-items:center;margin-top:32px}
+h1,h2{margin:0;font-weight:900;line-height:.94;letter-spacing:-.055em}h1{font-size:clamp(64px,9vw,129px)}
+h2{font-size:clamp(34px,5vw,62px);margin:12px 0 24px}
+p{max-width:670px}aside p{max-width:360px;font-size:18px;margin:25px 0}
+button{cursor:pointer;border-radius:30px;padding:10px 17px;background:transparent;color:inherit;border:1px solid #a89289;font:650 14px system-ui}
+button[aria-pressed=true],#play{background:#ffb22d;color:#241833;border-color:#ffb22d}
+button:hover{border-color:#ef672c}video,img{width:100%;display:block;border-radius:18px}video{aspect-ratio:1}
+figure{margin:0;min-width:0}.row{margin-top:15px;flex-wrap:nowrap}input{min-width:40px;flex:1;accent-color:#ffb22d}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:16px auto}.grid img{background:#85d8ca}
+figcaption{margin:12px 0 4px}#colors{display:flex;gap:4px;flex-wrap:wrap;margin-top:24px}
+#colors span{border-radius:8px;flex:1;min-width:70px;padding:7px;text-align:center;font:12px monospace}
+#grip{background:#372641;color:#fbefd5}#grip .grid{grid-template-columns:repeat(4,1fr)}
+#grip .grid img{background:#604765}#grip figcaption{font-size:12px}#ref{width:106px}
+summary{cursor:pointer}details img{max-width:330px;margin-top:12px}#foot{color:#88dacf}#stage{position:relative}#stage video+video{position:absolute;inset:0}
+@media(max-width:730px){
+header,section{padding:20px 4%}article{grid-template-columns:1fr;gap:16px;margin-top:24px}
+h1{font-size:15vw}h1 br{display:none}aside p{font-size:15px;margin:12px 0}
+b,small,figcaption,#grip figcaption{font-size:10px}button{padding:7px 10px;font-size:13px}.grid{gap:6px}.grid img{border-radius:10px}
+#grip .grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+<header><div class="bar"><b>SVG-Agent &nbsp; / &nbsp; M102</b><small id="foot">Acting study &nbsp; • &nbsp; 06 s</small></div>
+<article><aside><h1>Night <br>Shift<strong>.</strong></h1>
+<p>Nia hears a request in her headset. One last coffee before sunrise.</p>
+<nav><button id="a" aria-pressed="true">Original</button><button id="b" aria-pressed="false">Late turn + hook</button></nav>
+<p>Compare frame 21 for the turn and frame 97 for the grip.</p></aside>
+<figure><div id="stage"><video muted playsinline preload="auto"></video><video muted playsinline preload="auto" style="opacity:0"></video></div>
+<div class="row"><button id="play">Play</button><input aria-label="Frame" type="range" min="0" max="143" value="0"><b id="clock">000 / 143</b></div>
+</figure></article></header>
+<section id="model"><b>01 &nbsp; / &nbsp; Nia · Booth technician</b><h2>One face, five angles</h2>
+<nav id="moods"></nav><div id="views" class="grid"></div>
+<div id="colors"></div><p>The far eye narrows behind the nose. In profile, the nose takes over the outside edge of the jaw. The headset slides with the ear while the neck stays under the collar.</p>
+<details><summary>Compare the selected M100 drawing</summary><img id="source" alt="Nia in the original booth study"></details></section>
+<section id="grip"><b>02 &nbsp; / &nbsp; Contact sheet</b><h2>Wait for the weight</h2>
+<nav><button id="ga" aria-pressed="true">Original grip</button><button id="gb" aria-pressed="false">Hooked thumb</button></nav>
+<div class="grid" id="contacts"></div><p>Both hands support the mug from frames 97 through 105. Nia opens her fingers on frame 106. The other hand carries the mug away.</p>
+<div class="grid" id="hands"></div></section>
+<script>
+const data=/*payload*/
+const get=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)]
+const clips=all('video'),range=document.querySelector('input')
+let active=0,tick=0
+clips.forEach((v,i)=>{v.src=data.videos[i];v.muted=true;v.onended=()=>{if(active===i){pause();label(143)}}})
+function pause(){clips.forEach(v=>v.pause());cancelAnimationFrame(tick);get('play').textContent='Play'}
+function label(f){range.value=f;get('clock').textContent=String(f).padStart(3,'0')+' / 143'}
+function run(){
+ const v=clips[active]
+ if(v.ended||+range.value===143)v.currentTime=0
+ v.play();get('play').textContent='Pause'
+ function update(){label(Math.min(143,Math.floor(v.currentTime*24)));tick=requestAnimationFrame(update)}
+ update()
+}
+get('play').onclick=()=>clips[active].paused?run():pause()
+range.oninput=()=>{pause();const f=+range.value;label(f);clips[active].currentTime=(f+.25)/24}
+function toggle(a,b,i){get(a).setAttribute('aria-pressed',i===0);get(b).setAttribute('aria-pressed',i===1)}
+function choose(i){
+ const playing=!clips[active].paused
+ pause();active=i;toggle('a','b',i)
+ clips.forEach((v,j)=>v.style.opacity=j===i?'1':'0')
+ clips[i].currentTime=(+range.value+.25)/24
+ if(playing)run()
+}
+get('a').onclick=()=>choose(0);get('b').onclick=()=>choose(1)
+document.onvisibilitychange=()=>{if(document.hidden)pause()}
+function tile(parent,url,text){
+ const fig=document.createElement('figure'),cap=document.createElement('figcaption'),img=new Image()
+ img.alt=cap.textContent=text;img.src=url;fig.append(img,cap);get(parent).append(fig)
+}
+const names=['Front','Early turn','Three-quarter','Late turn','Profile']
+for(const key of Object.keys(data.heads.front)){
+ const button=document.createElement('button')
+ button.textContent=key[0].toUpperCase()+key.slice(1)
+ button.onclick=()=>{
+  get('views').replaceChildren()
+  all('#moods button').forEach(b=>b.setAttribute('aria-pressed',button===b))
+  for(const i of [0,2,4,1,3])tile('views',Object.values(data.heads)[i][key],names[i])
+  tile('views',data.selected,'Original drawing')
+ }
+ get('moods').append(button)
+}
+get('moods').firstChild.click()
+get('source').src=data.selected
+for(const hex of Object.values(data.palette)){
+ const s=document.createElement('span');s.textContent=hex;s.style.background=hex
+ s.style.color=parseInt(hex.slice(3,5),16)>105?'#27192f':'#fff1cb';get('colors').append(s)
+}
+function contact(i){
+ toggle('ga','gb',i);get('contacts').replaceChildren()
+ const labels=['Approach','Wrap','Lift','Contact','Shared','Release','Withdraw','Carry']
+ data.samples.forEach((p,j)=>tile('contacts',i?p.b:p.a,'F'+p.f+' / '+labels[j]))
+}
+get('ga').onclick=()=>contact(0);get('gb').onclick=()=>contact(1);contact(0)
+for(const [k,v] of Object.entries(data.hands))tile('hands',v,k)
+</script></html>

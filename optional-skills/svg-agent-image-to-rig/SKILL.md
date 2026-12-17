@@ -89,3 +89,7 @@ Read [the binding guide](references/bind.md). Start with a passing repair and an
 ```
 
 Build from the returned `source/` in a fresh production workspace. Inspect the rendered extremes and each visible attachment. Reopen the film without this skill. Check the timing edit against the original frame by frame. Keep generator inputs outside the runtime files and preserve earlier revisions.
+
+## Test a character across views
+
+For a requested multi-view study with a handled prop, read [the performance guide](references/performance.md). Freeze one design. Author the views, contact poses and timing against that design. Use `perform` with a passing reference trace and a registered drawing plan. This route requires explicit replacement drawings for changes in overlap. Test the close view, the wide view and a smaller standalone viewport. Keep the original and the revision separate.

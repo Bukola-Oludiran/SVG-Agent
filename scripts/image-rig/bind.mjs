@@ -19,6 +19,7 @@ const node=z.lazy(()=>z.union([
 const schema=z.object({
   version:z.literal(1),geometry:z.string().regex(/^[a-f0-9]{64}$/),brief:z.string().min(1),
   shot:z.object({width:z.number().int().positive(),height:z.number().int().positive()}).passthrough(),
+  motionUnits:z.enum(['screen','document']).optional(),
   tree:z.array(node).min(1),motion:z.object({tracks:z.array(z.object({target:id}).passthrough())}).passthrough(),
   exposures:z.object({layers:z.array(z.object({id}).passthrough())}).passthrough().optional(),
   pins:z.array(z.object({target:id,base:id,point:pos}).strict()).max(64).default([]),
@@ -31,7 +32,9 @@ export function assemble(groups,size,recipe) {
     throw Error('Mismatched registration or repair geometry')
   const original=new Map(groups.map(g=>[g.id,g.body]))
   const order=[],banks=[]
-  const group=(id,body,opacity='')=>'<g id="'+id+'"'+opacity+'>'+body+'</g>'
+  const offsets=new Set(plan.motion.tracks.filter(t=>['x','y'].includes(t.property)).map(t=>t.target))
+  const units=id=>plan.motionUnits==='document'&&offsets.has(id)?' data-motion-units="document"':''
+  const group=(id,body,opacity='')=>'<g id="'+id+'"'+units(id)+opacity+'>'+body+'</g>'
   function part(id) {
     if(!original.has(id))throw Error('Unknown source part '+id)
     order.push(id)

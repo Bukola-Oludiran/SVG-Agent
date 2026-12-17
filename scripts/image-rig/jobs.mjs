@@ -16,7 +16,7 @@ const settings = z.object({
   schemaVersion: z.literal(1), project: id, revision: z.string().regex(/^v[1-9][0-9]{0,5}$/),
   parent: keySchema.nullable(), intendedUse: z.enum(['static', 'prop', 'character']),
   mode: z.enum(['import', 'generate']), budget: z.number().int().min(0).max(10),
-  skillVersion: z.enum(['M97.1', 'M98.1', 'M99.1', 'M100.1', version]), engineVersion: z.literal(engine),
+  skillVersion: z.enum(['M97.1', 'M98.1', 'M99.1', 'M100.1', 'M101.1', version]), engineVersion: z.literal(engine),
   outputRoot: z.literal('out/image-to-rig'), usage: z.literal('local-study'),
 }).strict().refine(v => v.mode === 'import' ? v.budget === 0 : v.budget > 0, 'Invalid mode/budget')
 const attemptSchema = z.object({
@@ -163,8 +163,16 @@ export function traceInput(key, run) {
 }
 
 export function partsInput(key, run, trace) {
+  return registeredInput(key, run, trace, 'parts')
+}
+
+export function performanceInput(key, run, trace) {
+  return registeredInput(key, run, trace, 'performances')
+}
+
+function registeredInput(key, run, trace, kind) {
   id.parse(trace)
-  const input = runInput(key, run, 'parts')
+  const input = runInput(key, run, kind)
   const traces = join(input.dir, 'traces')
   directory(traces)
   const folder = join(traces, trace)
