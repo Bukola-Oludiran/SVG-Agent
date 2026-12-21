@@ -1,4 +1,4 @@
 interface:
   display_name: "SVG-Agent Script"
-  short_description: "Write, review and time short animated comedy"
+  short_description: "Write scenes and time boards, takes and captions"
   default_prompt: "Use $svg-agent-script to write a short animated comedy, test where the laugh lands and revise the scene before timing it."

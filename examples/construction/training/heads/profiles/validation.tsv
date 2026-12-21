@@ -1,0 +1,4 @@
+# The block has a forehead guide but no finished nose. The side plane in the red drawing is at an angle.
+M93-block 83 91 77 63 43 34 56 - - - - -
+H84-A 91 94 - - 39 20 61 20 6 0 -1 -5
+H84-study - - - - - - 55 - 8 2 0 -3

@@ -1,0 +1,6 @@
+# Side landmarks, facing right. Top at y=25, base y=225. Each row is a local drawing box.
+# id    page    x-center top base   back25 front25 back50 front50 back75 front75
+H72-plane H72 170 784 948 79 168 85 168 97 167
+H85-C H85 357 175 270 68 184 76 182 96 182
+H85-D H85 718 299 394 85 186 102 188 120 192
+H85-E H85 439 647 749 47 149 55 156 78 160

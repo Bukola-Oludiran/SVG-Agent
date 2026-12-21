@@ -1,4 +1,4 @@
 interface:
   display_name: "SVG-Agent Direct"
-  short_description: "Direct shots, revise beats and deliver offline films"
+  short_description: "Stage camera moves, review retakes and deliver films"
   default_prompt: "Use $svg-agent-direct to assemble the film and verify the revision, audio and offline export."

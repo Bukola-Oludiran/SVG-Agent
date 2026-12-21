@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: blob: data:; worker-src blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline' blob:; base-uri 'none'">
+<title>A Song for Six · Drawing notebook</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+  <a class="identity" href="#light">
+    <svg aria-hidden="true" viewBox="0 0 40 40" width="40" height="40">
+      <g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="20" cy="20" r="15.8"/><circle cx="20" cy="20" r="12.5" stroke-dasharray="1.25 5.295"/>
+      <path stroke-width="2.2" d="M20 10v10l8 4" stroke-linecap="round"/></g>
+      <path d="M8 33 29 9" stroke="#b54028" stroke-width="1.4"/><circle cx="20" cy="20" r="2.7" fill="#b54028"/>
+    </svg>
+    <span>A Song for Six</span>
+  </a>
+  <nav aria-label="Notebook">
+    <a href="#light" data-view="light">Light table</a>
+    <a href="#studies" data-view="studies">Studies</a>
+    <a href="#results" data-view="results">Test notes</a>
+  </nav>
+  <span class="tag">SVG AGENT &nbsp; / &nbsp; 01–06</span>
+</header>
+<main>
+<section id="light" aria-label="Light table">
+ <div class="workspace">
+  <div id="viewer" class="viewer">
+    <div class="workhead">
+      <button id="prev" title="Previous drawing" aria-label="Previous drawing">‹</button>
+      <select aria-label="Drawing" id="picker"></select>
+      <button id="next" title="Next drawing" aria-label="Next drawing">›</button>
+      <button id="compare" aria-pressed="false" title="Drag the divider to compare">Compare</button>
+    </div>
+    <div id="stage" tabindex="0" aria-label="Drawing. Use plus and minus to zoom. Drag a magnified drawing to pan.">
+       <div id="frames">
+        <div class="frame"><img id="picture" draggable="false" alt=""></div>
+        <div class="frame" id="curtain" hidden><img id="earlier" draggable="false" alt="Comparison drawing"></div>
+       </div>
+       <div id="split" hidden>
+         <span id="refLabel">Earlier</span><span id="nowLabel">Current</span>
+         <button id="hold" aria-pressed="false" title="Keep the current drawing on the left while you edit the right">Hold current on left</button>
+         <div id="divider" tabindex="0" role="slider" aria-label="Earlier drawing" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span>‹ ›</span></div>
+       </div>
+       <div id="busy" role="status" hidden><i></i><span>Drawing…</span><button id="stop">Cancel</button></div>
+    </div>
+    <div class="foot">
+      <span id="caption"></span>
+      <div class="zoom">
+       <button id="smaller" aria-label="Zoom out">−</button><button id="actual" title="Fit drawing">100%</button><button id="bigger" aria-label="Zoom in">+</button>
+      </div>
+    </div>
+  </div>
+  <aside aria-label="Drawing controls">
+    <div class="bar"><h1>Line &amp; shadow</h1><button class="reset" id="reset">Reset</button></div>
+    <fieldset><legend>Drawing</legend>
+      <div class="seg" id="mode">
+       <button data-value="line">Line</button><button data-value="single" title="The earlier shadow rule uses a single flat tone">Single</button><button data-value="form">Form</button><button data-value="cast">Cast</button><button data-value="both">Both</button>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Line weight</legend>
+      <div class="seg" id="pressure">
+        <button data-value="previous" title="The earlier brush">Original</button>
+        <button data-value="first" title="Vary pressure at the outline, the overlaps and the fine marks">Pass 1</button>
+        <button data-value="trained" title="Vary the nib angle through overlaps, curves and seams">Pass 2</button>
+        <button data-value="light" title="A manual change for fine lines on a hat, hair or clothing">Lighter</button>
+      </div>
+      <label class="slider" for="weight"><span>Pen size</span><output id="weightValue"></output>
+      <input id="weight" type="range" min="0.25" max="2.5" step="0.01"></label>
+      <label class="check"><input id="adaptive" type="checkbox"> Simplify small hand lines</label>
+    </fieldset>
+    <fieldset><legend>Light direction</legend>
+      <div class="sun">
+        <canvas id="sphere" aria-label="Light direction. Drag or use the arrow keys to move the light." tabindex="0" width="216" height="216"></canvas>
+        <div><div class="presets"><button data-key="left">High left</button><button data-key="right">High right</button><button data-key="behind">Behind</button></div>
+          <p>Drag the dot across the sphere. Press B to switch sides.</p>
+        </div>
+      </div>
+      <label class="slider" for="amount"><span>Shadow strength</span><output id="amountValue"></output>
+       <input id="amount" type="range" min="0" max="1.7" step="0.01"></label>
+      <label class="check"><input id="deep" type="checkbox"> Darker cast shadow</label>
+      <label class="check" id="floorRow"><input id="floor" type="checkbox"> Cast onto the floor</label>
+    </fieldset>
+    <p id="help"></p>
+    <p id="message" role="status"></p>
+    <div class="actions">
+      <a download id="saveSvg">Save SVG</a>
+      <button id="savePng" title="Save a PNG at the drawing’s original size" disabled>Save PNG</button>
+      <a download id="savePlan">Save plan</a>
+    </div>
+  </aside>
+ </div>
+</section>
+<section id="studies" hidden aria-label="Studies">
+ <div class="plates">
+   <div class="index">
+     <div class="bar"><h1>Studies</h1><span class="tag" id="pages"></span></div>
+     <select id="studySelect" aria-label="Choose study"></select>
+     <div id="index"></div>
+   </div>
+   <div id="plate">
+     <div class="workhead">
+       <button id="prevStudy" aria-label="Previous study">‹</button>
+       <strong id="plateTitle"></strong>
+       <button id="nextStudy" aria-label="Next study">›</button>
+       <button id="try">Try this drawing</button>
+     </div>
+     <a href="#" target="_blank" id="large" title="Open the full size study"><img id="sheet" alt=""></a>
+     <div class="foot"><span>Open the study at full size.</span>
+       <div class="files"><button id="sheetPng">PNG</button><a id="sheetSvg" download>SVG</a></div>
+     </div>
+   </div>
+ </div>
+</section>
+<section id="results" hidden aria-label="Test notes">
+ <div class="summary">
+  <div><span class="kicker">06 &nbsp; / &nbsp; THE REFERENCE</span>
+    <h1>What changed?</h1>
+    <p>I measured ink and character paint in David Revoy’s original Krita files for <a href="https://www.peppercarrot.com/en/webcomic/ep06_The-Potion-Contest.html" target="_blank" rel="noreferrer">Pepper &amp; Carrot, episode 6</a>. The drawings here use the cast of <em>A Song for Six</em>. No artwork from the comic appears in the drawings.</p>
+    <p>SkillOpt selected drawing rules. For line and shadow, the first five pages supplied examples. The next two guided selection. The last two supplied the final measurements. These two tests use the same ten reserved drawings.</p>
+    <p>For the second pass, I saved the selected pressure rule before measuring <a href="https://www.peppercarrot.com/en/webcomic/ep05_Special-holiday-episode.html" target="_blank" rel="noreferrer">episode 5</a>. The first three pages have separate ink and character paint. I compared all three brushes on 12 new views. Lighter is a manual choice for seams and hair.</p>
+    <button id="openProof">Compare the drawings →</button>
+  </div>
+  <div id="scores"></div>
+ </div>
+ <h2>Six lessons, in order</h2>
+ <p>The table counts drawings that passed each exercise. A row can reuse a pose from an earlier exercise. Each exercise has its own test, so the counts stay separate. Open a row for its measurements. The last row compares Pass 1 with Pass 2 on the 12 new views. The original brush passed none of those views.</p>
+ <div class="rows" id="rows"></div>
+ <p class="note">Darker cast shadow is a separate manual option. On the 12 new views I measured local contrast again after rendering the final SVGs. The darker setting was closer to episode 5 on 12 of 12 large views and 11 of 11 smaller views with enough samples. I excluded the flat selection layer on page 2. The single-tone drawing seldom had enough visible edges for this check.</p>
+ <p class="note">The reference estimates relative stroke widths and local contrast. A change of paint colour helps locate overlapping forms. I chose how to divide contrast between form and cast shadows. The adjustment for small hands is separate from these tests. These tests measure technical targets. They cannot score appeal, originality or character likeness.</p>
+ <p class="note">Reference measurements adapted from <em>The Potion Contest</em> and <em>Special Holiday Episode</em> by David Revoy, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer" target="_blank">CC BY 4.0</a>. All calculations and drawing controls work offline.</p>
+</section>
+</main>
+<noscript>Please enable JavaScript for live drawing. The Studies and Drawings folders also open directly.</noscript>
+/*BITS*/
+<script id="data" type="application/json">/*DATA*/</script>
+<script>/*APP*/</script>
+</body>
+</html>

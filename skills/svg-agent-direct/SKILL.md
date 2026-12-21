@@ -1,9 +1,27 @@
 ---
 name: svg-agent-direct
-description: Direct SVG-Agent shots and films, including animal runs, parkour and obstacle courses. Assemble an editable shot, retime a selected action, review continuity across cuts and deliver offline playback or MP4.
+description: Direct editable SVG-Agent shots, animal courses and films. Stage reveals, control camera projection, hybrid 2D and 3D shots, lighting, particles, sound, continuity and transitions. Review coverage, retakes, offline playback and MP4. Check a separate OpenToonz handoff when used.
 ---
 
 # Direct an editable short film
+
+## Check the drawing in the shot
+
+Establish the support, major forms and perspective in one camera. Compare the strongest foreshortening at two camera distances with the target scale held fixed. Inspect the silhouette, crop, overlap, light and contact at delivery size. Repeat the check through camera moves. For a Film v1 project, run `scripts/film.sh bounds FILM.json`. Inspect the [edges of the camera view](references/shot.md#check-the-edges-of-the-camera-view) at the reported frames.
+
+Use `../svg-agent-draw/draw.sh study NEW_FOLDER plan.json` for an actual perspective construction. Follow the [drawing practice](../svg-agent-draw/references/practice.md).
+
+## Choose the production system
+
+Search the [engine guide](../svg-agent-draw/references/engine.md) or run `scripts/film.sh systems "jaw collar gap"` from this skill. Confirm the input format and work on a separate revision.
+
+- Use `board`, `shot`, `stage`, `frame`, `parallax` and `hybrid` for blocking and camera work. Use `light`, `weather` and `sound` for the composite.
+- Use `transition`, `continuity` and `series` to protect the cut. For a defect start with `coverage`. Compare `facepatch`, `jointpatch`, `inspect` and `retake` against the source.
+- Use `validate`, `capture`, `render`, `package` and `delivery` for release checks. The `toonz` entry covers the separate [OpenToonz bridge](../svg-agent-draw/references/engine.md#check-an-opentoonz-handoff).
+
+## Direct the shot
+
+For a new cast, [choose the construction method](../svg-agent-draw/references/working-methods.md) before animation. Compare the reference, construction and production drawing at the same angle. A study of the eyes alone cannot verify the whole face. Keep work in progress in the production review. Keep reusable skill examples independent of unapproved character designs. Check the gaze and silhouette again after the final composite.
 
 For a side-view running animal, start with the [course workflow](references/course.md). Use `scripts/film.sh course` for blocking, paw contacts, the camera, editable Film v1 and the browser proof. Choose it when the cat-like four-legged anatomy fits. Draw the character and setting for the brief. Use the general shot workflow for turns, other anatomy, dialogue or independent camera axes.
 

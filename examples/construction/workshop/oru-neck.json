@@ -1,0 +1,119 @@
+{
+  "items": [
+    {
+      "type": "figure",
+      "id": "oru",
+      "color": "#bc6c49",
+      "face": {
+        "hair": "none",
+        "expressive": 0.972,
+        "jaw": 0.98,
+        "nose": 0.908,
+        "eye": 0.935,
+        "smile": 0.91,
+        "mouth": 0.388,
+        "freckles": true,
+        "brow": 0.422,
+        "gaze": [
+          -0.394,
+          0.105
+        ],
+        "iris": "#a94d24",
+        "hairColor": "#472f46",
+        "roundness": 0.592,
+        "browTilt": -0.381,
+        "eyeModel": "sphere",
+        "mouthTilt": -0.12,
+        "lids": {
+          "right": 0.092,
+          "left": 0.136
+        },
+        "planes": {
+          "earAdvance": 0.103,
+          "dome": 1.058,
+          "chinLead": 0.028,
+          "chinSeat": 0.032,
+          "muzzle": 0.017,
+          "lipLead": 0,
+          "eyeWrap": -0.033,
+          "cheekLead": 0.015,
+          "chinWidth": 0.786,
+          "jawDepth": 1.08,
+          "noseWidth": 0.92,
+          "earLift": 0.019,
+          "eyeOpening": 1.07,
+          "eyeSweep": 1.045,
+          "irisSize": 1.077,
+          "eyeLevel": -0.031,
+          "eyeSpacing": 1.02,
+          "socketInset": 0.033,
+          "temple": 1.035,
+          "cheek": 0.972,
+          "mouthWidth": 0.803,
+          "lipVolume": 0.97,
+          "lowerFullness": 1.03,
+          "jawTurn": 0.974,
+          "tipLift": 0.002,
+          "cornerLift": 0.92,
+          "dentalWidth": 0.868,
+          "lipLine": "diagonal",
+          "chinRound": 0.704,
+          "jawSweep": 0
+        }
+      },
+      "faceDetail": "portrait",
+      "heads": 7.24,
+      "build": 0.912,
+      "hips": 1.274,
+      "shoulders": 1.57,
+      "neck": {
+        "width": 0.982
+      },
+      "handSize": 0.786,
+      "story": "Follow the turn of the head from the notch up to the base of the skull.",
+      "leftArm": {
+        "spread": 14
+      },
+      "rightArm": {
+        "spread": 14
+      },
+      "head": [
+        45,
+        -17,
+        2
+      ],
+      "twist": -7,
+      "ribTilt": 6
+    }
+  ],
+  "layers": [
+    "ink"
+  ],
+  "paper": "#ffffff",
+  "ink": "#191724",
+  "camera": {
+    "projection": "orthographic",
+    "target": [
+      0.3679682132932995,
+      -0.02697668086307081,
+      0.3232334972234322
+    ],
+    "azimuth": -23,
+    "elevation": 6,
+    "roll": 0,
+    "distance": 8.28367244258823,
+    "fov": 40,
+    "span": 8.28367244258823,
+    "shift": [
+      0,
+      0
+    ]
+  },
+  "size": 3150,
+  "spot": {
+    "pass": "contour",
+    "features": "portrait",
+    "line": "brush"
+  },
+  "weight": 0.72
+}

@@ -1,0 +1,94 @@
+{
+  "items": [
+    {
+      "type": "figure",
+      "id": "model",
+      "heads": 7.72,
+      "shoulders": 1.68,
+      "hips": 1.316,
+      "build": 1,
+      "physique": {
+        "template": "female"
+      },
+      "neck": {},
+      "faceDetail": "compact",
+      "face": {
+        "hair": "none",
+        "planes": {},
+        "eyeModel": "sphere",
+        "smile": 0.3
+      },
+      "story": "Turn the radius over a steady ulna. Follow the thumb to the wrist.",
+      "leftArm": {
+        "spread": 18,
+        "bend": 94,
+        "swing": -17,
+        "swivel": -71,
+        "pronation": 96,
+        "hand": {
+          "cup": 0.224,
+          "spread": 0.426
+        }
+      },
+      "rightArm": {
+        "spread": 20,
+        "bend": 14
+      },
+      "leftLeg": {
+        "stance": -1,
+        "swing": 3,
+        "bend": 6,
+        "foot": [
+          7,
+          0,
+          0
+        ]
+      },
+      "rightLeg": {
+        "stance": -1,
+        "swing": 3,
+        "bend": 6,
+        "foot": [
+          -7,
+          0,
+          0
+        ]
+      },
+      "head": [
+        17,
+        11,
+        -4
+      ]
+    }
+  ],
+  "layers": [
+    "ink"
+  ],
+  "paper": "#ffffff",
+  "ink": "#191724",
+  "camera": {
+    "projection": "orthographic",
+    "target": [
+      0.5497805694815227,
+      -0.07448483329226861,
+      0.30956407398572544
+    ],
+    "azimuth": -17,
+    "elevation": 12,
+    "roll": 0,
+    "distance": 8.761615797656432,
+    "fov": 40,
+    "span": 8.761615797656432,
+    "shift": [
+      0,
+      0
+    ]
+  },
+  "size": 3150,
+  "spot": {
+    "pass": "contour",
+    "features": "portrait",
+    "line": "brush"
+  },
+  "weight": 0.755
+}

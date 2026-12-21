@@ -1,0 +1,10 @@
+# y down from top, equal ear height. H73 left-facing ink reflected around local x=125.
+# H86 measures the black oval. M85 uses the termination of the construction line, not the jaw below.
+H73-A H73 724 1067 1275 73 170 80 169 104 168
+H73-draft H73 578 576 931 75 172 78 153 101 165
+H73-reversed H73 390 282 639 71 160 80 150 113 170
+H73-ink H73 815 479 755 72 177 88 163 81 143
+H82-root H82 393 1189 1288 68 157 76 155 91 152
+H86-plane H86 392 382 529 75 182 83 194 113 211
+M85-square M85 330 333 445 73 183 72 189 93 193
+M93-block M93 810 1198 1309 65 171 75 173 99 178

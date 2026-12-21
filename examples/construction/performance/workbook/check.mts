@@ -1,0 +1,283 @@
+/** Open only the local workbook. Stop on any web request. */
+import {chromium,type Page} from 'playwright'
+import {readFileSync,writeFileSync,mkdirSync,copyFileSync,mkdtempSync} from 'node:fs'
+import {join,resolve,dirname} from 'node:path'
+import {pathToFileURL} from 'node:url'
+import assert from 'node:assert/strict'
+import {Resvg} from '@resvg/resvg-js'
+import {compileToSvg} from '../../../../src/compile/resolve'
+import {constructDrawing} from '../../../../src/construction'
+
+const file=resolve(process.argv[2]??'out/drawing-notebook/Start Here.html')
+const dest=resolve(process.argv[3]??'out/check-drawing-notebook')
+const full=process.argv.includes('--all')
+mkdirSync(dest,{recursive:true})
+const portable=process.argv.includes('--standalone')
+const local=portable?join(mkdtempSync(join(dest,'alone-')),'book.html'):file
+if(portable)copyFileSync(file,local)
+const problems:string[]=[]
+const browser=await chromium.launch({headless:true})
+async function verify(page:Page){
+  page.setDefaultTimeout(16000)
+  page.on('pageerror',e=>problems.push('page '+e.message))
+  page.on('console',m=>{if(m.type()==='error')problems.push('console '+m.text().slice(0,226))})
+  page.on('requestfailed',q=>{if(q.failure()?.errorText!=='net::ERR_ABORTED')problems.push('request '+q.url().slice(0,125))})
+  await page.route(/^https?:/,r=>{problems.push('network '+r.request().url());return r.abort()})
+  await page.setViewportSize({width:1424,height:884})
+  const target=pathToFileURL(local).href
+  page.on('request',r=>{
+     const link=r.url().split('#')[0]!
+     if(link.startsWith('file:')&&link!==target)problems.push('unexpected file '+link.slice(0,128))
+  })
+  await page.goto(target)
+  if(portable)console.log('Opened a copy with no companion files')
+  const shot=(name:string,fullPage=false)=>page.screenshot({path:join(dest,name+'.png'),animations:'disabled',fullPage})
+  const click=(selector:string)=>page.locator(selector).click()
+  const painted=(id='picture')=>page.waitForFunction(id=>{
+    const i=document.getElementById(id) as HTMLImageElement
+    if(id==='sheet'&&i.dataset.index!==(document.getElementById('studySelect') as HTMLSelectElement).value)return false
+    return i.complete&&i.naturalWidth>0&&i.getBoundingClientRect().width>0
+  },id)
+  const ready=async()=>{
+     await page.waitForFunction(()=>document.getElementById('stage')!.dataset.ready==='yes',undefined,{timeout:90000})
+     await painted()
+     assert.equal((await page.locator('#message').innerText()).trim(),'')
+  }
+  const screen=async()=>{
+    const width=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)
+    if(width>1){
+       const elements=await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).map(e=>e.tagName+'#'+e.id+'.'+e.className).slice(0,7))
+       throw Error('Horizontal scroll of '+width+' at '+page.viewportSize()?.width+' on '+page.url().split('#').pop()+' '+elements.join(', '))
+    }
+  }
+  const path=()=>page.locator('#picture').getAttribute('src')
+  const assetFile=()=>page.locator('#picture').getAttribute('data-file')
+  await ready()
+  await shot('table')
+  await screen()
+  assert((await assetFile())?.includes('Before the Sixth Bell'))
+  await click('#compare')
+  await painted('earlier')
+  await page.locator('#divider').press('ArrowLeft')
+  assert.equal(await page.locator('#divider').getAttribute('aria-valuenow'),'45')
+  await click('#bigger')
+  await shot('comparison')
+  await click('#actual')
+  await click('#compare')
+  for(const key of ['line','form','cast','both']){
+     await click('#mode button[data-value='+key+']')
+     await ready()
+     assert((await assetFile())?.endsWith(' - '+key),String(await assetFile()))
+  }
+  for(const [id,caption] of [['first','first'],['light','light'],['trained','both']] as const){
+    await click('#pressure button[data-value='+id+']')
+    await ready()
+    assert((await assetFile())?.endsWith(' - '+caption),String(await assetFile()))
+  }
+  await click('#adaptive')
+  await ready()
+  assert((await assetFile())?.endsWith(' - full'))
+  await click('#reset')
+  await click('nav a[href="#studies"]')
+  await painted('sheet')
+  await click('#prevStudy')
+  await painted('sheet')
+  await shot('plates')
+  await click('#try')
+  await ready()
+  assert.equal(await page.locator('#compare').getAttribute('aria-pressed'),'true')
+  assert.equal(await page.locator('#refLabel').innerText(),'Both · Pass 2')
+  assert.equal(await page.locator('#nowLabel').innerText(),'Darker · Pass 2')
+  await click('nav a[href="#results"]')
+  await page.locator('.rows summary').first().click()
+  assert.equal(await page.locator('#scores article').count(),3)
+  assert(await page.locator('#scores').innerText().then(t=>t.includes('57%')&&t.includes('62%')&&t.includes('71%')))
+  if(portable)assert((await page.locator('#rows details a').first().getAttribute('href'))?.startsWith('blob:'))
+  await shot('scores',true)
+  await click('#openProof')
+  await painted('earlier')
+  await click('#compare')
+  await page.setViewportSize({width:375,height:812})
+  await screen()
+  await shot('phone',true)
+  await click('nav a[href="#studies"]')
+  await painted('sheet')
+  await screen()
+  await shot('phone-studies',true)
+  await click('nav a[href="#results"]')
+  await screen()
+  await shot('phone-results',true)
+  await page.setViewportSize({width:1090,height:733})
+  await click('nav a[href="#light"]')
+  await screen()
+  await ready()
+  await page.locator('#light').waitFor({state:'visible'})
+  await shot('short',true)
+  if(!full)return
+  const download=async(id:string,filename:string)=>{
+    const done=page.waitForEvent('download')
+    await click('#'+id)
+    const d=await done
+    await d.saveAs(join(dest,filename))
+    return readFileSync(join(dest,filename),'utf8')
+  }
+  await click('#reset')
+  await ready()
+  const original=await download('saveSvg','original.svg')
+  assert.equal(original,readFileSync(join(dirname(file),'Before the Sixth Bell.svg'),'utf8'))
+  await download('savePng','cover.png')
+  const cover=readFileSync(join(dest,'cover.png'))
+  assert.equal(cover.readUInt32BE(16),3200)
+  assert.equal(cover.readUInt32BE(20),3200)
+  assert(cover.length>60000)
+  await click('nav a[href="#studies"]')
+  await painted('sheet')
+  const plate=await download('sheetSvg','plate.svg')
+  assert(plate.startsWith('<svg'))
+  await download('sheetPng','plate.png')
+  assert.equal(readFileSync(join(dest,'plate.png'))[0],137)
+  await click('nav a[href="#results"]')
+  await page.locator('#scores button').nth(1).click()
+  await painted('sheet')
+  assert.equal(await page.locator('#plateTitle').innerText(),'Measured shadows')
+  await click('#try')
+  await ready()
+  assert((await assetFile())?.endsWith('Sena - both'))
+  const portrait=await path()
+  const sourcePlan=JSON.parse(await download('savePlan','portrait.json'))
+  await click('#mode button[data-value=single]')
+  await ready()
+  const single=JSON.parse(await download('savePlan','single.json'))
+  assert.deepEqual(single.spot.shadows.recipe,{turn:'edge',plane:'single',cast:'off'})
+  assert.deepEqual(single.spot.weights,sourcePlan.spot.weights)
+  assert.deepEqual(single.spot.key,sourcePlan.spot.key)
+  assert.deepEqual(single.camera,sourcePlan.camera)
+  assert.deepEqual(single.items,sourcePlan.items)
+  assert.equal(single.weight,sourcePlan.weight)
+  assert(await page.locator('#floor').isDisabled())
+  const singlePicture=await path()
+  assert(singlePicture&&singlePicture!==portrait)
+  await click('#compare')
+  await click('#hold')
+  await painted('earlier')
+  assert.equal(await page.locator('#earlier').getAttribute('src'),singlePicture)
+  await click('#mode button[data-value=both]')
+  await ready()
+  assert.equal(await path(),portrait)
+  assert.equal(await page.locator('#earlier').getAttribute('src'),singlePicture)
+  assert.equal(await page.locator('#refLabel').innerText(),'Single · Pass 1')
+  await shot('single-vs-both')
+  await click('#deep')
+  await ready()
+  assert((await assetFile())?.endsWith('Sena - deep'))
+  const deep=JSON.parse(await download('savePlan','deep.json'))
+  assert.equal(deep.spot.shadows.recipe.cast,'dark')
+  assert.equal(deep.spot.shadows.recipe.plane,sourcePlan.spot.shadows.recipe.plane)
+  assert.deepEqual(deep.spot.key,sourcePlan.spot.key)
+  assert.equal(await page.locator('#earlier').getAttribute('src'),singlePicture)
+  await click('#mode button[data-value=form]')
+  await ready()
+  assert.equal(await page.locator('#deep').isChecked(),false)
+  assert.equal(await page.locator('#deep').isDisabled(),true)
+  await click('#mode button[data-value=both]')
+  await ready()
+  assert(await page.locator('#deep').isChecked())
+  assert((await assetFile())?.endsWith('Sena - deep'))
+  await click('#deep')
+  await ready()
+  assert.equal(await path(),portrait)
+  await click('#hold')
+  assert.equal(await page.locator('#hold').getAttribute('aria-pressed'),'false')
+  assert.equal(await page.locator('#refLabel').innerText(),'Single · Pass 1')
+  await click('#compare')
+  await click('nav a[href="#studies"]')
+  await painted('sheet')
+  const locateCap=await page.locator('#studySelect option').evaluateAll(s=>s.findIndex(e=>e.textContent?.includes('The seam on the cap')))
+  assert(locateCap>=0)
+  await page.locator('#index button').nth(locateCap).click()
+  await painted('sheet')
+  await click('#try')
+  await page.locator('#light').waitFor({state:'visible'})
+  await ready()
+  for(const [id,caption] of [['light','light'],['first','first'],['trained','second']] as const){
+    await click('#pressure button[data-value='+id+']')
+    await ready()
+    assert((await assetFile())?.endsWith('Sena - cap - '+caption))
+  }
+  const cap=JSON.parse(await download('savePlan','seam.json'))
+  assert.equal(cap.spot.touch.loop,'deep')
+  assert.equal(cap.spot.touch.fine,'same')
+  await page.selectOption('#picker','2')
+  await ready()
+  const range=page.locator('#weight')
+  const before=await range.inputValue()
+  await range.press('ArrowRight')
+  await click('#stop')
+  await ready()
+  assert.equal(await range.inputValue(),before)
+  assert.equal(await page.locator('#savePlan').getAttribute('aria-disabled'),null)
+  await range.press('ArrowRight')
+  await ready()
+  assert((await path())?.startsWith('blob:'))
+  assert.equal(await assetFile(),null)
+  await click('#mode button[data-value=cast]')
+  await ready()
+  await click('#deep')
+  await ready()
+  await page.locator('#sphere').press('ArrowLeft')
+  await ready()
+  const svg=await download('saveSvg','new.svg')
+  await download('savePng','new.png')
+  const plan=JSON.parse(await download('savePlan','new.json'))
+  assert.equal(plan.spot.shadows.mode,'cast')
+  assert.equal(plan.spot.shadows.recipe.cast,'dark')
+  assert.equal(readFileSync(join(dest,'new.png')).readUInt32BE(16),plan.size)
+  assert.notDeepEqual(plan.spot.key,[-.68,.98,.916])
+  assert(svg.includes('<svg')&&!svg.match(/<filter|<image|NaN|Infinity/))
+  const reopened=compileToSvg(constructDrawing(plan).document)
+  assert(!reopened.warnings.length)
+  // Chrome and Node can retain different collinear vertices on a
+  // curve. Compare the two paths as pixels at the same resolution.
+  const pixels=(s:string)=>new Resvg(s,{fitTo:{mode:'width',value:1024}}).render().pixels
+  const a=pixels(svg),b=pixels(reopened.svg)
+  assert.equal(a.length,b.length)
+  let changed=0,max=0
+  for(let i=0;i<a.length;i+=4){
+    let error=0
+    for(let j=0;j<4;j++)error=Math.max(error,Math.abs(a[i+j]!-b[i+j]!))
+    if(error>0)changed++
+    max=Math.max(error,max)
+  }
+  console.log('Reopened at 1024 px',changed,'pixels differ. Max channel difference',max)
+  assert(changed/(a.length/4)<=.0001&&max<=32,'Check the reopened drawing.')
+  await shot('worked')
+  await click('#bigger')
+  await click('#compare')
+  await painted('earlier')
+  await shot('worked-wipe')
+  await click('#compare')
+  const total=await page.locator('#picker option').count()
+  const sheets=await page.locator('#studySelect option').count()
+  assert(total>=200&&sheets>=34)
+  assert.equal(await page.locator('.rows details').count(),13)
+  for(const width of [320,390,600,768,841,970,1152,1640]){
+    await page.setViewportSize({width,height:866})
+    for(const id of ['light','results','studies']){
+      await click('nav a[href="#'+id+'"]')
+      await page.locator('#'+id).waitFor({state:'visible'})
+      await screen()
+    }
+  }
+  console.log('Checked',total,'drawings',sheets,'studies, 13 result rows')
+}
+try{
+ await verify(await browser.newPage({acceptDownloads:true}))
+ assert.deepEqual(problems,[])
+ console.log('Offline checks passed')
+}catch(e){
+ console.error(problems.slice(0,7))
+ const page=browser.contexts()[0]?.pages()[0]
+ if(page){await page.screenshot({path:join(dest,'failure.png')}).catch(()=>{})
+   writeFileSync(join(dest,'failure.txt'),(await page.locator('body').innerText({timeout:1500}).catch(()=>page.url())).slice(0,600))}
+ throw e
+}finally{await browser.close()}

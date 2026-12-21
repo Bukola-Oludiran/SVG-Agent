@@ -1,4 +1,4 @@
 interface:
   display_name: "SVG-Agent Draw"
-  short_description: "Draw SVG art and plan character views and grips"
-  default_prompt: "Use $svg-agent-draw to plan the required views and inspect the artwork."
+  short_description: "Construct faces, figures, poses, light and editable art"
+  default_prompt: "Use $svg-agent-draw to construct the main forms, check perspective, foreshortening and contact, and verify the final editable SVG."

@@ -1,0 +1,9 @@
+# Profiles (the two books use both simplified guides and finished contours).
+# The H82 angle falls in a soft transition. The M87 neck line crosses it.
+# H86 uses the dark construction. Only one of the M99 stages is included.
+H82-root H82 90 68 125 167 222 241
+H86-bones H86 102 68 140 168 284 239
+M85-square M85 98 68 139 174 270 204
+M93-block M93 94 68 143 177 249 210
+M99-middle M99 90 72 145 164 230 197
+M87-border M87 85 90 135 223 260 266

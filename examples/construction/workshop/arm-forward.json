@@ -1,0 +1,118 @@
+{
+  "items": [
+    {
+      "type": "figure",
+      "id": "model",
+      "heads": 7.72,
+      "shoulders": 1.68,
+      "hips": 1.316,
+      "build": 1,
+      "physique": {
+        "template": "male"
+      },
+      "neck": {},
+      "faceDetail": "compact",
+      "face": {
+        "hair": "none",
+        "planes": {},
+        "eyeModel": "sphere",
+        "smile": 0.3
+      },
+      "story": "Raise one arm and bring it around toward the front.",
+      "leftArm": {
+        "raise": {
+          "plane": 78,
+          "elevation": 111
+        },
+        "bend": 9,
+        "swivel": 19,
+        "pronation": 103,
+        "hand": {
+          "spread": 0.475,
+          "bends": [
+            [
+              7,
+              7,
+              6
+            ],
+            [
+              8,
+              13,
+              8
+            ],
+            [
+              13,
+              18,
+              7
+            ],
+            [
+              18,
+              21,
+              12
+            ]
+          ]
+        }
+      },
+      "rightArm": {
+        "spread": 16,
+        "swing": -4,
+        "bend": 23
+      },
+      "leftLeg": {
+        "stance": -1,
+        "swing": 3,
+        "bend": 6,
+        "foot": [
+          7,
+          0,
+          0
+        ]
+      },
+      "rightLeg": {
+        "stance": -1,
+        "swing": 3,
+        "bend": 6,
+        "foot": [
+          -7,
+          0,
+          0
+        ]
+      },
+      "head": [
+        -16,
+        0,
+        -2
+      ]
+    }
+  ],
+  "layers": [
+    "ink"
+  ],
+  "paper": "#ffffff",
+  "ink": "#191724",
+  "camera": {
+    "projection": "orthographic",
+    "target": [
+      0.46047678679719317,
+      0.1782499375351315,
+      0.9285069864883904
+    ],
+    "azimuth": 135,
+    "elevation": 9,
+    "roll": 0,
+    "distance": 9.32290468205099,
+    "fov": 40,
+    "span": 9.32290468205099,
+    "shift": [
+      0,
+      0
+    ]
+  },
+  "size": 3150,
+  "spot": {
+    "pass": "contour",
+    "features": "portrait",
+    "line": "brush"
+  },
+  "weight": 0.78
+}

@@ -1,0 +1,87 @@
+{
+  "items": [
+    {
+      "type": "figure",
+      "id": "model",
+      "heads": 7.72,
+      "shoulders": 1.68,
+      "hips": 1.316,
+      "build": 1,
+      "physique": {
+        "template": "neutral"
+      },
+      "neck": {},
+      "faceDetail": "compact",
+      "face": {
+        "hair": "none",
+        "planes": {},
+        "eyeModel": "sphere",
+        "smile": 0.3
+      },
+      "story": "Look down into the rim and locate the leg sockets beneath it.",
+      "leftArm": {
+        "spread": 18,
+        "bend": 14,
+        "pronation": 58
+      },
+      "rightArm": {
+        "spread": 18,
+        "bend": 14,
+        "pronation": 58
+      },
+      "leftLeg": {
+        "stance": -1,
+        "swing": 3,
+        "bend": 6,
+        "foot": [
+          7,
+          0,
+          0
+        ]
+      },
+      "rightLeg": {
+        "stance": -1,
+        "swing": 3,
+        "bend": 6,
+        "foot": [
+          -7,
+          0,
+          0
+        ]
+      },
+      "hipTilt": 11,
+      "pelvicPitch": 14,
+      "twist": -15
+    }
+  ],
+  "layers": [
+    "ink"
+  ],
+  "paper": "#ffffff",
+  "ink": "#191724",
+  "camera": {
+    "projection": "orthographic",
+    "target": [
+      0.12273115621272306,
+      -0.14487438603729444,
+      0.24415149144581327
+    ],
+    "azimuth": -32,
+    "elevation": 21,
+    "roll": 0,
+    "distance": 8.601114249743452,
+    "fov": 40,
+    "span": 8.601114249743452,
+    "shift": [
+      0,
+      0
+    ]
+  },
+  "size": 3150,
+  "spot": {
+    "pass": "contour",
+    "features": "portrait",
+    "line": "brush"
+  },
+  "weight": 0.735
+}

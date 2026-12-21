@@ -1,0 +1,248 @@
+{
+  "camera": {
+    "projection": "perspective",
+    "target": [
+      0.3167008948427297,
+      -0.6454788386746166,
+      0.5787352478958643
+    ],
+    "azimuth": 33,
+    "elevation": -8,
+    "roll": 0,
+    "distance": 13.868702300696032,
+    "fov": 29,
+    "span": 9,
+    "shift": [
+      0,
+      0
+    ]
+  },
+  "items": [
+    {
+      "id": "runner",
+      "at": [
+        0,
+        -1.130144214332204,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "type": "figure",
+      "story": "Hold a steady base against the wind",
+      "phase": "held",
+      "support": "both",
+      "balance": true,
+      "heads": 7.42,
+      "build": 1.16,
+      "shoulders": 1.8,
+      "hips": 1.49,
+      "hipTilt": 0,
+      "pelvicPitch": 3,
+      "lean": -11,
+      "forward": 13,
+      "twist": 8,
+      "ribTilt": -9,
+      "head": [
+        7,
+        -12.2,
+        -10
+      ],
+      "faceDetail": "portrait",
+      "face": {
+        "jaw": 1.054,
+        "nose": 0.82,
+        "eyeModel": "surface",
+        "roundness": 0,
+        "browTilt": 0.64,
+        "eye": 1,
+        "gaze": [
+          0,
+          0
+        ],
+        "brow": -0.28,
+        "smile": -0.34,
+        "purse": 0,
+        "mouthTilt": 0,
+        "blink": 0,
+        "mouth": 0.27,
+        "expressive": 0.67,
+        "freckles": true,
+        "hair": "swept",
+        "hairColor": "#463334",
+        "iris": "#49787a"
+      },
+      "color": "#ddb593",
+      "leftArm": {
+        "spread": 31,
+        "swing": 39,
+        "bend": 123,
+        "swivel": -39,
+        "pronation": 55,
+        "shrug": 0,
+        "wrist": [
+          0,
+          0,
+          0
+        ],
+        "hand": {
+          "spread": 1,
+          "cup": 0.3,
+          "bends": [
+            [
+              8,
+              14,
+              6
+            ],
+            [
+              12,
+              17,
+              8
+            ],
+            [
+              16,
+              24,
+              12
+            ],
+            [
+              21,
+              27,
+              14
+            ]
+          ],
+          "thumb": [
+            19,
+            36,
+            17,
+            13
+          ]
+        }
+      },
+      "rightArm": {
+        "spread": 101,
+        "swing": 3,
+        "bend": 1,
+        "swivel": -5,
+        "pronation": 55,
+        "shrug": 0,
+        "wrist": [
+          0,
+          0,
+          0
+        ],
+        "hand": {
+          "spread": 1,
+          "cup": 0.3,
+          "bends": [
+            [
+              8,
+              14,
+              6
+            ],
+            [
+              12,
+              17,
+              8
+            ],
+            [
+              16,
+              24,
+              12
+            ],
+            [
+              21,
+              27,
+              14
+            ]
+          ],
+          "thumb": [
+            19,
+            36,
+            17,
+            13
+          ]
+        }
+      },
+      "leftLeg": {
+        "stance": 4,
+        "swing": 4,
+        "bend": 8,
+        "swivel": 0,
+        "reach": {
+          "target": [
+            2.8566999999999996,
+            -2.30808391056609,
+            0.33423588705841756
+          ],
+          "pole": [
+            0.8282243945608361,
+            -1.7534759252630423,
+            1.5226149812733416
+          ]
+        },
+        "foot": [
+          0,
+          0,
+          0
+        ],
+        "toes": [
+          0,
+          9,
+          12,
+          15,
+          19
+        ]
+      },
+      "rightLeg": {
+        "stance": 4,
+        "swing": 4,
+        "bend": 8,
+        "swivel": 0,
+        "reach": {
+          "target": [
+            -2.8566999999999996,
+            -2.30808391056609,
+            -0.3257641129415825
+          ],
+          "pole": [
+            -0.8282243945608361,
+            -1.7534759252630423,
+            1.5226149812733416
+          ]
+        },
+        "foot": [
+          0,
+          0,
+          0
+        ],
+        "toes": [
+          0,
+          9,
+          12,
+          15,
+          19
+        ]
+      },
+      "muscleView": "surface",
+      "muscles": "shape",
+      "finish": "figure",
+      "garment": "unitard",
+      "fabric": "#327682",
+      "sockets": [],
+      "handSize": 0.79,
+      "footSize": 1
+    }
+  ],
+  "spot": {
+    "pass": "finish"
+  },
+  "paper": "#ffffff",
+  "ink": "#16141a",
+  "weight": 0.92,
+  "layers": [
+    "ink"
+  ]
+}

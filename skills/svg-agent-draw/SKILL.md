@@ -1,9 +1,46 @@
 ---
 name: svg-agent-draw
-description: Draw editable SVG or MoonXML artwork for SVG-Agent. Use for silhouettes, brushwork, materials, model sheets, motion-ready replacement art and animal markings.
+description: Draw and revise editable SVG or MoonXML art in SVG-Agent. Use the construction engine for anatomy, spherical eyes, face and body turns, foreshortening, character design, perspective, surfaces, clothing, scenery, vehicles, pressure strokes, line weight, shadows and model sheets. Find methods for flat features or skewed poses.
 ---
 
-# Prepare artwork for motion
+# Draw in SVG Agent
+
+## Construct the drawing first
+
+For original representational art, start with the gesture and support. Draw through the main forms. Use cross sections and one camera to project both ends of each form. Check foreshortening, overlap and contact before detailing. Compare the final paths to the same construction in plain ink, silhouette and light. Repair an error at its earliest cause.
+
+Use `./draw.sh study NEW_FOLDER plan.json` to inspect the actual construction. In the study, turn the cylinder to compare the projected axis, end sizes and hidden sections. Follow the [drawing practice](references/practice.md).
+
+## Find and apply the drawing system
+
+Start with the actual subject. Read the [engine guide](references/engine.md) or run `draw.sh systems "whole face"` from this skill. Open the matching study, adapt the plan and use its geometry in the final drawing. Keep the approved design. Named examples supply techniques and test inputs.
+
+- **Face.** Use `eyes`, `nose`, `mouth`, `teeth`, `ear`, `jaw` and `skull` in the [head workflow](references/head-construction.md). Turn the globe, lids, bridge and dental arches together. Check which parts of the far eye disappear.
+- **Body.** Use `neck`, `shoulder`, `axilla`, `arm`, `pelvis`, `legs`, `feet` and `grasp` in [figure construction](references/figure-construction.md). Fit the costume to the posed volumes.
+- **Action and design.** Use the [six drawing lessons](references/six-lessons.md) for dynamic poses, depth, expression, silhouette, exchanges, line weight and shadows. Search `skew`, `angle`, `boots` or `fabric` for common failures.
+- **Finish.** Search `nib`, `sculpt`, `shade`, `rulers`, `scenery` and `surface` for the MoonXML and illustration tools. Check silhouette, line weight and cast shadows at the final size.
+
+## Carry the construction into the art
+
+For a face or figure, [construct the whole head](references/working-methods.md#construct-the-whole-head) before isolating a feature. Run `draw.sh head NEW_FOLDER plan.json [actor-id]`. Use the same head surface, jaw motion and camera for the silhouette, cheek, nose, lips and chin. A few measured landmarks leave the contours between them unconstrained. Compare native ink and final art at the same angle. Use `draw.sh eyes NEW_FOLDER` to diagnose gaze or lid travel.
+
+For a new representational drawing or a construction exercise, use the [drawing systems](references/drawing-systems.md) in the local engine. Start from the brief. Retrieve the relevant methods with `draw.sh construct learn "topic"`. Combine the figure and perspective methods when a person touches an object or stands in a scene. Keep the user’s viewpoint, character design and art restrictions. If the view is open, test an oblique turn. Reserve exact front and profile views for a reason, such as measurement or a deliberate silhouette.
+
+Establish the gesture or major axis. Block the forms in one camera. Resolve near and far contours and contacts in plain ink. Compare a second view. Read the measurements and apply the lesson correction where needed. Revise geometry before using color or light. Keep a reusable JSON plan or MoonXML source with the final vectors. For figure staging, the optional [trained camera rule](references/oblique-views.md) selects a starting view. Inspect the drawing at its final size.
+
+For a face, use [head construction](references/head-construction.md). Check the skull and jaw junction, ear bowl, eye spheres, nose-to-chin line and two moving dental arches in a true profile and an oblique turn. Treat a previous drawing as a candidate for review. Keep the features the user has approved.
+
+For a body, use [figure construction](references/figure-construction.md). Mount the skull behind the jaw. Let the collarbone carry the shoulder blade and socket. In a reach, check the front and rear folds from below. Choose proportions for this character and verify the grip and supporting foot. Use the [six drawing lessons](references/six-lessons.md) for action, foreshortening, expression, character design, staging, line weight and shadows. Apply them with `construct draw --perform` or `drawing_method`. For comic-specific black shapes or strokes attached to a moving surface, see [action and ink](references/action-and-ink.md).
+
+For character design, start at rest. Choose a role, distinct masses and a tool. Judge the outline without the costume. For Ama, carry the pear shape from the lower ribs through the belly and hips into strong legs. Keep the apron clear of the waist.
+
+For a line or shadow study, use the *Pepper & Carrot* measurements in the six lessons. Start with `finish.mode` set to `line`. Keep the same pose and camera for `form`, `cast` and `both`. Check the eye corners, the chin over the collar, seams, fingers and the shadow under a brim. Use a single light. Leave out hatching unless requested.
+
+If a character looks skewed, run `draw.sh construct diagnose plan.json` or use `drawing_method` with `diagnose`. Compare a longer lens at the same target before changing proportions. Read `controls[id].alignment` and compare wrist scale, shoulder separation and the eye line. Turn the rib cage, pelvis and head separately. Keep contacts fixed. See the [projection and contact tests](references/drawing-systems.md#correct-a-skewed-figure).
+
+In the illustration agent, use `drawing_method` to find methods, outline a study and prepare a customized plan. Insert the Study with the committed element ID. Preview a revision with `measure`. Apply that revision with `patch_design` and `editStudy`. Render and inspect the composition after every revision. The methods, controls and studies run locally.
+
+## Prepare artwork for motion
 
 For a moving side-view quadruped, first check the [course art slots](../svg-agent-direct/references/course.md#draw-the-character-and-set). Sketch a recognizable silhouette, a face, a second expression and a distinctive moving mark. Let the engine place the drawing on the solved body. Verify named groups with `film.sh course art` from the direct skill. Keep the sky and distant detail quiet along the leap. Check the muzzle, tail tip and paw separation in the final camera. For a still drawing use the tools below.
 

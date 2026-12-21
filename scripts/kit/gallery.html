@@ -21,6 +21,22 @@ section,aside{padding:18px;background:white;border-radius:16px;border:1px solid 
 .tools{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}#quality{grid-row:2;grid-column:1/3}.tools select{font-size:13px;flex:1;min-width:0;padding:8px 4px}
 footer{margin:16px 2px}a{color:#125f5b}#frame{min-width:79px;text-align:right}
 @media(max-width:900px){.grid{grid-template-columns:1fr}#clips{max-height:290px}main{margin-top:16px}.controls{gap:6px}section,aside{padding:12px}nav button{padding:7px 10px}#frame{min-width:58px}.controls input{min-width:65px}.controls #rate{font-size:12px;padding:7px 3px}#play{min-width:54px}.controls button{padding:7px 9px}}
+#screen{position:relative}
+#overlay{position:absolute;inset:0;pointer-events:none;overflow:visible}
+#overlay circle{pointer-events:auto;cursor:grab;touch-action:none}
+#panel{border:1px solid #c7dfd9;background:#f3f8f7;border-radius:10px;padding:12px;margin-top:10px}
+#panel [hidden],[hidden]{display:none!important}
+#panel input[type=number]{width:74px;min-width:0;padding:6px;border:1px solid #b3ccc6;border-radius:6px;font:inherit}
+#panel select{max-width:100%}
+#panel .buttons{margin-bottom:6px;gap:6px;font-size:13px}
+#panel button,#panel select,#repair-tools button{padding:6px 9px;font-size:13px}
+#panel p,#feedback{font-size:13px}
+#feedback:empty{display:none}
+#repair-tools{gap:7px}
+#timeline .pin{background:#5142b5}
+#clips button[data-edited]::before{content:'●';color:#9579ff}
+#edit-gap{border-color:#157467}
+#feedback{color:#873608;overflow-wrap:anywhere}
 </style>
 <main>
 <header><div><small>SVG-AGENT &nbsp; / &nbsp; KIT Bimanual Actions</small><h1>Motion library</h1></div>
@@ -28,12 +44,28 @@ footer{margin:16px 2px}a{color:#125f5b}#frame{min-width:79px;text-align:right}
 <div class="grid">
 <section>
 <div class="title"><h2 id="name"></h2><span id="stats"></span></div>
-<div id="stage"></div>
+<div id="screen"><div id="stage"></div><svg id="overlay" viewBox="0 0 1280 720" aria-hidden="true"></svg></div>
 <div class="controls"><button id="play">Play</button><button id="previous" aria-label="Previous frame">‹</button><button id="next" aria-label="Next frame">›</button>
 <input id="seek" aria-label="Frame" type="range" min="0" value="0"><output id="frame"></output>
 <select id="rate" aria-label="Speed"><option value="1">1×</option><option value=".5">0.5×</option><option value=".25">0.25×</option></select></div>
 <div id="timeline" aria-hidden="true"></div>
 <p id="note" role="status"></p>
+<div class="buttons" id="repair-tools">
+<button id="edit-gap" aria-pressed="false">Review gaps</button>
+<button id="save-pins">Save edits</button>
+<button id="load-pins">Load edits</button>
+<input id="pin-file" type="file" accept=".json" hidden>
+</div>
+<div id="panel" hidden>
+<div class="buttons"><strong>Active gaps</strong><select id="gap-list" aria-label="Active gap"></select>
+<button id="next-gap">Next gap</button><button id="compare" aria-pressed="false">Show original</button></div>
+<p id="hint"></p>
+<div class="buttons"><label>X <input id="target-x" type="number" step="any"></label>
+<label>Y <input id="target-y" type="number" step="any"></label>
+<button id="apply-pin">Pin wrist</button><button id="unpin">Remove pin</button><button id="undo-pin">Undo</button></div>
+<p id="pin-count"></p>
+</div>
+<p id="feedback" role="status"></p>
 <hr>
 <div class="buttons"><strong>Save</strong><button id="recipe">Recipe</button><button id="action">Action</button><button id="project">Project</button><button id="reference">Landmarks</button><button id="rest">Rest project</button><button id="profile">Profile</button></div>
 </section>

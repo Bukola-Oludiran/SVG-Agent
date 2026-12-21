@@ -1,9 +1,29 @@
 ---
 name: svg-agent-rig
-description: Plan SVG-Agent attachments, pivots, deforming contours, surfaces, meshes and occlusion changes. Bind joints and check extreme poses, hands and four-paw contacts.
+description: Rig SVG-Agent artwork with moving sockets, joint limits, inverse kinematics, planted supports, grip and depth checks. Bind pivots, paths, textured meshes and moving paint. Plan turns, overlap, projected contacts and changes in visibility.
 ---
 
 # Plan a rig for the drawing
+
+## Keep the constructed forms
+
+Set bone lengths, sockets, cross sections and supports on the constructed volumes. Preserve these lengths through a turn. Check foreshortening, overlap and contact in the actual camera before binding paint. Compare the visible contours at the shortest projected reach and at full extension.
+
+Use `../svg-agent-draw/draw.sh study NEW_FOLDER plan.json` on a matching construction plan. Follow the [drawing practice](../svg-agent-draw/references/practice.md).
+
+## Choose a rig from the engine
+
+Search the [engine guide](../svg-agent-draw/references/engine.md) before building a new solver. From this skill, try `scripts/rig.sh systems "feet sliding"`. Use the source and inspection named by the result.
+
+- Use `joint` for a moving shoulder or hip, `plant` for a held foot and `pads` for a wrapped grip. Check both sides of the joint in the rendered art.
+- Use `paths` for weighted curves, `mesh` for deforming textures and `wind` for paint on a moving surface. Compare the undeformed drawing with the rest pose.
+- Use `space`, `turn`, `projection` or `blender` for depth and occlusion. Check the first and last visible frame of a far feature.
+
+## Fit the rig to the drawing
+
+For a [whole-body spin](../svg-agent-animate/references/whole-body-turns.md), keep the pivot on the support. Allow the heel to swivel. Carry both hip sockets and knee directions through depth. Check the order of the hips against the shoulders through both profiles.
+
+For a constructed character, reuse the [head, limb, hand and cloth methods](../svg-agent-draw/references/working-methods.md). Attach the drawings to the measured joints. For a [turning head](../svg-agent-draw/references/working-methods.md#construct-the-whole-head), keep the ear on the skull. Move the chin, lower lip and lower dental arch around one hinge. Check the back of the skull against the neck at each extreme. For an eyeball, keep the globe fixed and turn the gaze about its center.
 
 For a side-view cat-like animal, check the [course rig](../svg-agent-direct/references/course.md) first. Its support rectangles, four contact windows, spine, hocks and delayed tail already share one clock. Set body scale and direction before placing the ledges. Use `course check` for reach and slip, `course art` for source inspection and `course proof` for the final camera. For different anatomy, turns or a custom rig, use the methods below.
 

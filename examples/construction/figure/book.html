@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Action and Ink · An SVG Agent sketchbook</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div>
+<a class="brand" href="#top">
+ <svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="15.5" stroke="currentColor" stroke-width="1.2"/><ellipse cx="18" cy="18" rx="15.5" ry="7" transform="rotate(-32 18 18)" stroke="currentColor"/><path d="M3 30 17 4 31 30H3Z" stroke="currentColor" stroke-width="1.4"/><circle cx="18" cy="18" r="3" fill="currentColor"/></svg>Action and Ink</a>
+ <span class="label by">SVG Agent</span>
+ <nav aria-label="Sections"><a href="#reach">The Clock Key</a><a href="#plates">Studies</a><a href="#sources">Files</a></nav>
+ <a class="studio" href="Figure Studio.html">Figure Studio <span aria-hidden="true">↗</span></a>
+</div></header>
+<main id="top">
+<section class="chapter">
+<div class="intro">
+ <div><p class="label red">Shoulder study <b>/</b> 12 poses</p><h1>The raised arm</h1></div>
+ <p class="lede">Watch how the arm joins the chest and back. Both drawings use the same pose settings, camera, crop and pen.</p>
+</div>
+<div class="paper">
+ <div class="topline">
+  <div id="poses" role="group" aria-label="View and lift angle"></div>
+  <div class="pager"><button id="prev" aria-label="Previous pose">←</button><span id="count">04 / 12</span><button id="next" aria-label="Next pose">→</button></div>
+ </div>
+ <div id="comparison" data-mode="pair">
+  <figure class="old"><figcaption><i></i><span id="label-old">Before</span></figcaption><img id="old" alt=""></figure>
+  <figure class="new"><figcaption><i></i><span id="label-new">After</span></figcaption><img id="new" alt=""></figure>
+  <div class="wipe"><div id="divider"><span aria-hidden="true">↔</span></div>
+   <input type="range" min="0" max="100" value="50" id="split" aria-label="Portion of the earlier drawing"></div>
+ </div>
+ <div class="keyline" id="legend" hidden><span>Folds <strong>Chest</strong> and <em>back</em></span><span>Bones <strong>Collarbone</strong> and <em>blade</em> · Dashed lines show rest</span></div>
+ <div class="toolbar">
+   <div class="seg" role="group" aria-label="Compare drawings">
+   <button data-mode="pair">Pair</button><button data-mode="overlay">Overlay</button><button data-mode="split">Wipe</button><button data-mode="forms">Forms</button></div>
+   <div class="seg" role="group" aria-label="Crop"><button data-size="tight">Shoulder</button><button data-size="wide">Torso</button></div>
+ </div>
+</div>
+<div class="note" aria-live="polite">
+ <div><p id="meta" class="label"></p><h2 id="caption"></h2></div>
+ <p id="note"></p>
+ <div class="save"><a id="svg" download>Save SVG ↓</a><a id="save-bones" download hidden>Save bones ↓</a><a id="plan" download>Save plan ↓</a></div>
+</div>
+<noscript>Enable local JavaScript to compare the drawings. You can also <a href="Studies/11D Where the arm meets the torso.png">open the comparison sheet</a>.</noscript>
+</section>
+<section id="tools">
+ <p class="label red">Drawing tools <b>/</b> Offline</p>
+ <div class="links">
+  <a href="Figure Studio.html"><h2>Figure Studio <span>↗</span></h2><p>Raise the arm. Turn the figure. Select <strong>Armpit</strong> to look between the folds or <strong>Ribs</strong> to follow the blade.</p></a>
+  <a href="Oru.html"><h2>Oru <span>↗</span></h2><p>Turn the head. Study the mouth, ear and jaw in section. Compare five expressions and inspect the eyes.</p></a>
+  <a href="Drawing Lab.html"><h2>Drawing Lab <span>↗</span></h2><p>Choose from 135 studies. Use <strong>Open plan</strong> to draw a saved pose again. Change the camera or edit the figure.</p></a>
+ </div>
+</section>
+<section id="reach">
+ <div class="art"><img id="key" src="The Clock Key/flat.svg" alt="Oru leaps toward a tiny key carried by Pip." loading="lazy"></div>
+ <div class="story">
+  <p class="label red">A Song for Six <b>/</b> Oru &amp; Pip</p>
+  <h2>The Clock Key</h2>
+  <p>The key hangs just beyond Oru’s fingertip. Follow the reach from the hip through the shoulder to the hand.</p>
+  <div id="passes" role="group" aria-label="Drawing pass"><button data-pass="build">Structure</button><button data-pass="shoulder">Shoulder</button><button data-pass="figure">Figure</button><button data-pass="ink">Ink</button><button data-pass="flat">Flat color</button></div>
+  <p id="pass-text" aria-live="polite"></p>
+  <div class="save"><a id="pass-svg" href="The Clock Key/flat.svg">Open SVG ↗</a><a id="pass-plan" href="The Clock Key/flat.json" download>Save plan ↓</a></div>
+ </div>
+</section>
+<section id="plates">
+ <div class="intro">
+ <div><p class="label red">The studies <b>/</b> 18 sheets</p><h2>From head to toe</h2></div>
+ <div class="seg" role="group" aria-label="Topics"><button data-tag="all">All</button><button data-tag="head">Head</button><button data-tag="body">Figure</button><button data-tag="lift">Shoulder</button></div></div>
+ <div id="gallery"></div>
+</section>
+<section id="sources">
+ <p class="label red">Materials <b>/</b> Editable files</p>
+ <div class="files">
+ <div><h2>Draw it again</h2><p>Choose a study. Save its plan and open it in Drawing Lab. Each project folder also includes the SVG, MoonXML, PNG, vector tree and report.</p></div>
+ <div><label for="choose">Editable project</label><select id="choose"></select><div class="save">
+ <a id="file-plan" download>Save plan ↓</a><a id="file-svg">SVG ↗</a><a id="file-xml" download>MoonXML ↓</a><a id="file-report">Report ↗</a></div></div>
+ </div>
+ <div class="ref"><a href="Methods/DRAWING-METHODS.md">242 drawing methods</a><a href="Evidence/Results.html">Training results &amp; limits</a><a href="Evidence/Sources.md">Sources &amp; credits</a></div>
+</section>
+</main>
+<footer>SVG Agent <b>/</b> Action and Ink <a href="#top">Back to the top ↑</a></footer>
+<dialog id="enlarge" aria-label="Study sheet">
+ <div class="toolbar"><button id="back" aria-label="Previous sheet">←</button><span id="sheet-no"></span><button id="forward" aria-label="Next sheet">→</button>
+ <a id="sheet-full">PNG ↗</a><a id="sheet-svg" download>SVG ↓</a><button id="close">Close</button></div>
+ <img id="plate" alt="">
+</dialog>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>/*CLIENT*/</script>
+</body></html>

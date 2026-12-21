@@ -1,0 +1,1855 @@
+{
+  "size": 1560,
+  "weight": 1.47,
+  "paper": "#fffbf0",
+  "ink": "#322436",
+  "layers": [
+    "values",
+    "ink"
+  ],
+  "light": {
+    "mode": "flat"
+  },
+  "camera": {
+    "distance": 4.732,
+    "target": [
+      0.466,
+      0.047,
+      0.128
+    ],
+    "fov": 24,
+    "azimuth": 32,
+    "elevation": -8,
+    "roll": 0
+  },
+  "items": [
+    {
+      "type": "hand",
+      "id": "hand",
+      "color": "#bf714c",
+      "side": "right",
+      "cup": 0.28,
+      "grasp": {
+        "radius": 0.084
+      },
+      "rotate": [
+        0,
+        0,
+        -52
+      ]
+    },
+    {
+      "type": "loft",
+      "id": "rod",
+      "color": "#963b31",
+      "sections": [
+        {
+          "x": -6.51,
+          "low": -1,
+          "high": 1,
+          "halfWidth": 1
+        },
+        {
+          "x": 6.51,
+          "low": -1,
+          "high": 1,
+          "halfWidth": 1
+        }
+      ],
+      "around": 84,
+      "along": 9,
+      "mount": {
+        "item": "hand",
+        "pin": "grip-axis"
+      },
+      "contours": [
+        -4.913,
+        -5.188,
+        -5.61,
+        4.913,
+        5.188,
+        5.61
+      ],
+      "details": [
+        {
+          "id": "lower-0",
+          "fill": "#ce4528",
+          "mode": "wrap",
+          "outline": false,
+          "points": [
+            [
+              -4.64,
+              -3.141
+            ],
+            [
+              -4.913,
+              -3.141
+            ],
+            [
+              -4.913,
+              3.141
+            ],
+            [
+              -4.64,
+              3.141
+            ]
+          ]
+        },
+        {
+          "id": "lower-1",
+          "fill": "#ffbc3f",
+          "mode": "wrap",
+          "outline": false,
+          "points": [
+            [
+              -4.913,
+              -3.141
+            ],
+            [
+              -5.188,
+              -3.141
+            ],
+            [
+              -5.188,
+              3.141
+            ],
+            [
+              -4.913,
+              3.141
+            ]
+          ]
+        },
+        {
+          "id": "lower-2",
+          "fill": "#196373",
+          "mode": "wrap",
+          "outline": false,
+          "points": [
+            [
+              -5.188,
+              -3.141
+            ],
+            [
+              -5.61,
+              -3.141
+            ],
+            [
+              -5.61,
+              3.141
+            ],
+            [
+              -5.188,
+              3.141
+            ]
+          ]
+        },
+        {
+          "id": "lower-3",
+          "fill": "#ffbc3f",
+          "mode": "wrap",
+          "outline": false,
+          "points": [
+            [
+              -5.61,
+              -3.141
+            ],
+            [
+              -5.87,
+              -3.141
+            ],
+            [
+              -5.87,
+              3.141
+            ],
+            [
+              -5.61,
+              3.141
+            ]
+          ]
+        },
+        {
+          "id": "upper-0",
+          "fill": "#ce4528",
+          "mode": "wrap",
+          "outline": false,
+          "points": [
+            [
+              4.64,
+              -3.141
+            ],
+            [
+              4.913,
+              -3.141
+            ],
+            [
+              4.913,
+              3.141
+            ],
+            [
+              4.64,
+              3.141
+            ]
+          ]
+        },
+        {
+          "id": "upper-1",
+          "fill": "#ffbc3f",
+          "mode": "wrap",
+          "outline": false,
+          "points": [
+            [
+              4.913,
+              -3.141
+            ],
+            [
+              5.188,
+              -3.141
+            ],
+            [
+              5.188,
+              3.141
+            ],
+            [
+              4.913,
+              3.141
+            ]
+          ]
+        },
+        {
+          "id": "upper-2",
+          "fill": "#196373",
+          "mode": "wrap",
+          "outline": false,
+          "points": [
+            [
+              5.188,
+              -3.141
+            ],
+            [
+              5.61,
+              -3.141
+            ],
+            [
+              5.61,
+              3.141
+            ],
+            [
+              5.188,
+              3.141
+            ]
+          ]
+        },
+        {
+          "id": "upper-3",
+          "fill": "#ffbc3f",
+          "mode": "wrap",
+          "outline": false,
+          "points": [
+            [
+              5.61,
+              -3.141
+            ],
+            [
+              5.87,
+              -3.141
+            ],
+            [
+              5.87,
+              3.141
+            ],
+            [
+              5.61,
+              3.141
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pommel",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "type": "lathe",
+      "profile": [
+        [
+          0.23,
+          6.41
+        ],
+        [
+          1.05,
+          6.41
+        ],
+        [
+          1.16,
+          6.45
+        ],
+        [
+          1.2,
+          6.6
+        ],
+        [
+          1.17,
+          6.76
+        ],
+        [
+          0.89,
+          6.81
+        ],
+        [
+          0.76,
+          6.99
+        ],
+        [
+          0.79,
+          7.12
+        ],
+        [
+          1.12,
+          7.33
+        ],
+        [
+          1.32,
+          7.65
+        ],
+        [
+          1.33,
+          7.86
+        ],
+        [
+          1.25,
+          8.11
+        ],
+        [
+          0.93,
+          8.37
+        ],
+        [
+          0.73,
+          8.45
+        ],
+        [
+          0.81,
+          8.52
+        ],
+        [
+          0.87,
+          8.65
+        ],
+        [
+          0.71,
+          8.75
+        ],
+        [
+          0.25,
+          8.78
+        ]
+      ],
+      "bands": [
+        "#9d4f2d",
+        "#f8ae31",
+        "#ffe699",
+        "#f8ae31",
+        "#9d4f2d",
+        "#f8ae31",
+        "#f8ae31",
+        "#206276",
+        "#206276",
+        "#206276",
+        "#206276",
+        "#206276",
+        "#206276",
+        "#f8ae31",
+        "#f8ae31",
+        "#ffe699",
+        "#f8ae31"
+      ],
+      "seams": [
+        1,
+        4,
+        7,
+        13,
+        15
+      ],
+      "rotate": [
+        -90,
+        0,
+        0
+      ],
+      "color": "#f8ae31",
+      "weight": 0.84,
+      "segments": 48,
+      "crease": 69
+    },
+    {
+      "id": "crown",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "type": "lathe",
+      "profile": [
+        [
+          0.27,
+          6.27
+        ],
+        [
+          1.2,
+          6.27
+        ],
+        [
+          1.29,
+          6.34
+        ],
+        [
+          1.31,
+          6.5
+        ],
+        [
+          1.28,
+          6.65
+        ],
+        [
+          1.13,
+          6.77
+        ],
+        [
+          1.14,
+          6.92
+        ],
+        [
+          1.2,
+          7.08
+        ],
+        [
+          1.29,
+          7.12
+        ],
+        [
+          1.28,
+          7.27
+        ],
+        [
+          1.19,
+          7.33
+        ],
+        [
+          0.91,
+          7.41
+        ],
+        [
+          0.96,
+          7.69
+        ],
+        [
+          1.44,
+          7.92
+        ],
+        [
+          1.54,
+          8.11
+        ],
+        [
+          1.56,
+          8.33
+        ],
+        [
+          1.33,
+          8.49
+        ]
+      ],
+      "bands": [
+        "#9d4f2d",
+        "#f8ae31",
+        "#ffe699",
+        "#f8ae31",
+        "#9d4f2d",
+        "#206276",
+        "#206276",
+        "#f8ae31",
+        "#ffe699",
+        "#f8ae31",
+        "#9d4f2d",
+        "#ce3a27",
+        "#ce3a27",
+        "#f8ae31",
+        "#ffe699",
+        "#f8ae31"
+      ],
+      "seams": [
+        1,
+        4,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "rotate": [
+        90,
+        0,
+        0
+      ],
+      "color": "#f8ae31",
+      "weight": 0.84,
+      "segments": 48,
+      "crease": 69
+    },
+    {
+      "id": "bell",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "type": "lathe",
+      "profile": [
+        [
+          0.1,
+          8.32
+        ],
+        [
+          1.45,
+          8.32
+        ],
+        [
+          1.79,
+          8.45
+        ],
+        [
+          2.12,
+          8.67
+        ],
+        [
+          2.29,
+          8.91
+        ],
+        [
+          2.4,
+          9.25
+        ],
+        [
+          2.45,
+          9.58
+        ],
+        [
+          2.54,
+          9.98
+        ],
+        [
+          2.63,
+          10.33
+        ],
+        [
+          2.79,
+          11.03
+        ],
+        [
+          3.08,
+          11.8
+        ],
+        [
+          3.36,
+          12.23
+        ],
+        [
+          3.47,
+          12.36
+        ],
+        [
+          3.65,
+          12.51
+        ],
+        [
+          3.89,
+          12.74
+        ],
+        [
+          4.23,
+          13.06
+        ],
+        [
+          4.41,
+          13.14
+        ],
+        [
+          4.47,
+          13.32
+        ],
+        [
+          4.42,
+          13.45
+        ],
+        [
+          4.23,
+          13.48
+        ],
+        [
+          4.08,
+          13.41
+        ],
+        [
+          3.72,
+          13.15
+        ],
+        [
+          3.24,
+          12.72
+        ],
+        [
+          2.81,
+          12.02
+        ],
+        [
+          2.44,
+          11.07
+        ],
+        [
+          2.04,
+          9.57
+        ],
+        [
+          1.63,
+          9.31
+        ],
+        [
+          0.1,
+          9.22
+        ]
+      ],
+      "bands": [
+        "#9d4f2d",
+        "#f8ae31",
+        "#f8ae31",
+        "#f8ae31",
+        "#ffe699",
+        "#f8ae31",
+        "#f8ae31",
+        "#f8ae31",
+        "#f8ae31",
+        "#f8ae31",
+        "#f8ae31",
+        "#ffe699",
+        "#f8ae31",
+        "#206276",
+        "#206276",
+        "#f8ae31",
+        "#ffe699",
+        "#f8ae31",
+        "#9d4f2d",
+        "#653344",
+        "#653344",
+        "#653344",
+        "#653344",
+        "#653344",
+        "#653344",
+        "#653344",
+        "#653344"
+      ],
+      "seams": [
+        1,
+        5,
+        10,
+        12,
+        13,
+        15,
+        18,
+        20
+      ],
+      "rotate": [
+        90,
+        0,
+        0
+      ],
+      "color": "#f8ae31",
+      "weight": 0.84,
+      "segments": 68,
+      "crease": 69
+    },
+    {
+      "id": "clapper",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "type": "lathe",
+      "profile": [
+        [
+          0.32,
+          9.16
+        ],
+        [
+          0.2,
+          11.72
+        ],
+        [
+          0.325,
+          12.49
+        ],
+        [
+          0.55,
+          12.74
+        ],
+        [
+          0.95,
+          13.03
+        ],
+        [
+          1.04,
+          13.34
+        ],
+        [
+          0.96,
+          13.7
+        ],
+        [
+          0.71,
+          14.03
+        ],
+        [
+          0.355,
+          14.29
+        ],
+        [
+          0.12,
+          14.35
+        ]
+      ],
+      "bands": [
+        "#493445",
+        "#493445",
+        "#9d4f2d",
+        "#ce3a27",
+        "#ce3a27",
+        "#ce3a27",
+        "#ce3a27",
+        "#ce3a27",
+        "#ce3a27",
+        "#ce3a27"
+      ],
+      "seams": [
+        2,
+        3
+      ],
+      "rotate": [
+        90,
+        0,
+        0
+      ],
+      "color": "#ce3a27",
+      "weight": 0.84,
+      "segments": 48,
+      "crease": 69
+    },
+    {
+      "id": "cuff",
+      "type": "lathe",
+      "mount": {
+        "item": "hand",
+        "pin": "wrist"
+      },
+      "rotate": [
+        0,
+        90,
+        0
+      ],
+      "color": "#553244",
+      "profile": [
+        [
+          0.125,
+          -0.062
+        ],
+        [
+          0.163,
+          -0.064
+        ],
+        [
+          0.171,
+          -0.049
+        ],
+        [
+          0.18,
+          -0.028
+        ],
+        [
+          0.182,
+          -0.007
+        ],
+        [
+          0.162,
+          0.004
+        ],
+        [
+          0.17,
+          0.095
+        ],
+        [
+          0.187,
+          0.116
+        ],
+        [
+          0.195,
+          0.142
+        ],
+        [
+          0.183,
+          0.169
+        ],
+        [
+          0.142,
+          0.188
+        ],
+        [
+          0.087,
+          0.195
+        ],
+        [
+          0.006,
+          0.196
+        ]
+      ],
+      "bands": [
+        "#553244",
+        "#ffbc3f",
+        "#ffbc3f",
+        "#932e2a",
+        "#932e2a",
+        "#c83c28",
+        "#932e2a",
+        "#ffbc3f",
+        "#ffbc3f",
+        "#c83c28",
+        "#c83c28",
+        "#932e2a"
+      ],
+      "segments": 48,
+      "aspect": 0.673,
+      "seams": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10
+      ]
+    },
+    {
+      "id": "rivet",
+      "type": "solid",
+      "mount": {
+        "item": "hand",
+        "pin": "wrist"
+      },
+      "color": "#ffbc3f",
+      "shape": "ellipsoid",
+      "at": [
+        0.04,
+        -0.055,
+        0.108
+      ],
+      "size": [
+        0.07,
+        0.07,
+        0.028
+      ],
+      "facets": 14
+    },
+    {
+      "id": "inlay-0",
+      "type": "solid",
+      "shape": "ellipsoid",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "color": "#1e7482",
+      "at": [
+        10.33,
+        0,
+        2.622
+      ],
+      "rotate": [
+        -13,
+        0,
+        0
+      ],
+      "size": [
+        1.522,
+        0.573,
+        0.148
+      ],
+      "facets": 12
+    },
+    {
+      "id": "inlay-1",
+      "type": "solid",
+      "shape": "ellipsoid",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "color": "#1e7482",
+      "at": [
+        10.33,
+        1.311,
+        2.270718609
+      ],
+      "rotate": [
+        -13,
+        -30,
+        0
+      ],
+      "size": [
+        1.522,
+        0.573,
+        0.148
+      ],
+      "facets": 12
+    },
+    {
+      "id": "inlay-2",
+      "type": "solid",
+      "shape": "ellipsoid",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "color": "#1e7482",
+      "at": [
+        10.33,
+        2.270718609,
+        1.311
+      ],
+      "rotate": [
+        -13,
+        -60,
+        0
+      ],
+      "size": [
+        1.522,
+        0.573,
+        0.148
+      ],
+      "facets": 12
+    },
+    {
+      "id": "inlay-3",
+      "type": "solid",
+      "shape": "ellipsoid",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "color": "#1e7482",
+      "at": [
+        10.33,
+        2.622,
+        0
+      ],
+      "rotate": [
+        -13,
+        -90,
+        0
+      ],
+      "size": [
+        1.522,
+        0.573,
+        0.148
+      ],
+      "facets": 12
+    },
+    {
+      "id": "inlay-4",
+      "type": "solid",
+      "shape": "ellipsoid",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "color": "#1e7482",
+      "at": [
+        10.33,
+        2.270718609,
+        -1.311
+      ],
+      "rotate": [
+        -13,
+        -120,
+        0
+      ],
+      "size": [
+        1.522,
+        0.573,
+        0.148
+      ],
+      "facets": 12
+    },
+    {
+      "id": "inlay-5",
+      "type": "solid",
+      "shape": "ellipsoid",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "color": "#1e7482",
+      "at": [
+        10.33,
+        1.311,
+        -2.270718609
+      ],
+      "rotate": [
+        -13,
+        -150,
+        0
+      ],
+      "size": [
+        1.522,
+        0.573,
+        0.148
+      ],
+      "facets": 12
+    },
+    {
+      "id": "inlay-6",
+      "type": "solid",
+      "shape": "ellipsoid",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "color": "#1e7482",
+      "at": [
+        10.33,
+        0,
+        -2.622
+      ],
+      "rotate": [
+        -13,
+        -180,
+        0
+      ],
+      "size": [
+        1.522,
+        0.573,
+        0.148
+      ],
+      "facets": 12
+    },
+    {
+      "id": "inlay-7",
+      "type": "solid",
+      "shape": "ellipsoid",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "color": "#1e7482",
+      "at": [
+        10.33,
+        -1.311,
+        -2.270718609
+      ],
+      "rotate": [
+        -13,
+        -210,
+        0
+      ],
+      "size": [
+        1.522,
+        0.573,
+        0.148
+      ],
+      "facets": 12
+    },
+    {
+      "id": "inlay-8",
+      "type": "solid",
+      "shape": "ellipsoid",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "color": "#1e7482",
+      "at": [
+        10.33,
+        -2.270718609,
+        -1.311
+      ],
+      "rotate": [
+        -13,
+        -240,
+        0
+      ],
+      "size": [
+        1.522,
+        0.573,
+        0.148
+      ],
+      "facets": 12
+    },
+    {
+      "id": "inlay-9",
+      "type": "solid",
+      "shape": "ellipsoid",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "color": "#1e7482",
+      "at": [
+        10.33,
+        -2.622,
+        0
+      ],
+      "rotate": [
+        -13,
+        -270,
+        0
+      ],
+      "size": [
+        1.522,
+        0.573,
+        0.148
+      ],
+      "facets": 12
+    },
+    {
+      "id": "inlay-10",
+      "type": "solid",
+      "shape": "ellipsoid",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "color": "#1e7482",
+      "at": [
+        10.33,
+        -2.270718609,
+        1.311
+      ],
+      "rotate": [
+        -13,
+        -300,
+        0
+      ],
+      "size": [
+        1.522,
+        0.573,
+        0.148
+      ],
+      "facets": 12
+    },
+    {
+      "id": "inlay-11",
+      "type": "solid",
+      "shape": "ellipsoid",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "color": "#1e7482",
+      "at": [
+        10.33,
+        -1.311,
+        2.270718609
+      ],
+      "rotate": [
+        -13,
+        -330,
+        0
+      ],
+      "size": [
+        1.522,
+        0.573,
+        0.148
+      ],
+      "facets": 12
+    },
+    {
+      "id": "pearl-0",
+      "type": "solid",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "shape": "ellipsoid",
+      "color": "#fff0ba",
+      "size": [
+        0.289,
+        0.289,
+        0.136
+      ],
+      "rotate": [
+        -13,
+        0,
+        0
+      ],
+      "at": [
+        10.573,
+        0,
+        2.728
+      ],
+      "facets": 12
+    },
+    {
+      "id": "stud-0",
+      "type": "solid",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "shape": "box",
+      "color": "#b93927",
+      "size": [
+        0.412,
+        0.412,
+        0.093
+      ],
+      "rotate": [
+        -14,
+        -15,
+        45
+      ],
+      "at": [
+        10.868,
+        0.711234736,
+        2.654364171
+      ]
+    },
+    {
+      "id": "pearl-1",
+      "type": "solid",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "shape": "ellipsoid",
+      "color": "#fff0ba",
+      "size": [
+        0.289,
+        0.289,
+        0.136
+      ],
+      "rotate": [
+        -13,
+        -30,
+        0
+      ],
+      "at": [
+        10.573,
+        1.364,
+        2.362517302
+      ],
+      "facets": 12
+    },
+    {
+      "id": "stud-1",
+      "type": "solid",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "shape": "box",
+      "color": "#b93927",
+      "size": [
+        0.412,
+        0.412,
+        0.093
+      ],
+      "rotate": [
+        -14,
+        -45,
+        45
+      ],
+      "at": [
+        10.868,
+        1.943129435,
+        1.943129435
+      ]
+    },
+    {
+      "id": "pearl-2",
+      "type": "solid",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "shape": "ellipsoid",
+      "color": "#fff0ba",
+      "size": [
+        0.289,
+        0.289,
+        0.136
+      ],
+      "rotate": [
+        -13,
+        -60,
+        0
+      ],
+      "at": [
+        10.573,
+        2.362517302,
+        1.364
+      ],
+      "facets": 12
+    },
+    {
+      "id": "stud-2",
+      "type": "solid",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "shape": "box",
+      "color": "#b93927",
+      "size": [
+        0.412,
+        0.412,
+        0.093
+      ],
+      "rotate": [
+        -14,
+        -75,
+        45
+      ],
+      "at": [
+        10.868,
+        2.654364171,
+        0.711234736
+      ]
+    },
+    {
+      "id": "pearl-3",
+      "type": "solid",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "shape": "ellipsoid",
+      "color": "#fff0ba",
+      "size": [
+        0.289,
+        0.289,
+        0.136
+      ],
+      "rotate": [
+        -13,
+        -90,
+        0
+      ],
+      "at": [
+        10.573,
+        2.728,
+        0
+      ],
+      "facets": 12
+    },
+    {
+      "id": "stud-3",
+      "type": "solid",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "shape": "box",
+      "color": "#b93927",
+      "size": [
+        0.412,
+        0.412,
+        0.093
+      ],
+      "rotate": [
+        -14,
+        -105,
+        45
+      ],
+      "at": [
+        10.868,
+        2.654364171,
+        -0.711234736
+      ]
+    },
+    {
+      "id": "pearl-4",
+      "type": "solid",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "shape": "ellipsoid",
+      "color": "#fff0ba",
+      "size": [
+        0.289,
+        0.289,
+        0.136
+      ],
+      "rotate": [
+        -13,
+        -120,
+        0
+      ],
+      "at": [
+        10.573,
+        2.362517302,
+        -1.364
+      ],
+      "facets": 12
+    },
+    {
+      "id": "stud-4",
+      "type": "solid",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "shape": "box",
+      "color": "#b93927",
+      "size": [
+        0.412,
+        0.412,
+        0.093
+      ],
+      "rotate": [
+        -14,
+        -135,
+        45
+      ],
+      "at": [
+        10.868,
+        1.943129435,
+        -1.943129435
+      ]
+    },
+    {
+      "id": "pearl-5",
+      "type": "solid",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "shape": "ellipsoid",
+      "color": "#fff0ba",
+      "size": [
+        0.289,
+        0.289,
+        0.136
+      ],
+      "rotate": [
+        -13,
+        -150,
+        0
+      ],
+      "at": [
+        10.573,
+        1.364,
+        -2.362517302
+      ],
+      "facets": 12
+    },
+    {
+      "id": "stud-5",
+      "type": "solid",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "shape": "box",
+      "color": "#b93927",
+      "size": [
+        0.412,
+        0.412,
+        0.093
+      ],
+      "rotate": [
+        -14,
+        -165,
+        45
+      ],
+      "at": [
+        10.868,
+        0.711234736,
+        -2.654364171
+      ]
+    },
+    {
+      "id": "pearl-6",
+      "type": "solid",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "shape": "ellipsoid",
+      "color": "#fff0ba",
+      "size": [
+        0.289,
+        0.289,
+        0.136
+      ],
+      "rotate": [
+        -13,
+        -180,
+        0
+      ],
+      "at": [
+        10.573,
+        0,
+        -2.728
+      ],
+      "facets": 12
+    },
+    {
+      "id": "stud-6",
+      "type": "solid",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "shape": "box",
+      "color": "#b93927",
+      "size": [
+        0.412,
+        0.412,
+        0.093
+      ],
+      "rotate": [
+        -14,
+        -195,
+        45
+      ],
+      "at": [
+        10.868,
+        -0.711234736,
+        -2.654364171
+      ]
+    },
+    {
+      "id": "pearl-7",
+      "type": "solid",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "shape": "ellipsoid",
+      "color": "#fff0ba",
+      "size": [
+        0.289,
+        0.289,
+        0.136
+      ],
+      "rotate": [
+        -13,
+        -210,
+        0
+      ],
+      "at": [
+        10.573,
+        -1.364,
+        -2.362517302
+      ],
+      "facets": 12
+    },
+    {
+      "id": "stud-7",
+      "type": "solid",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "shape": "box",
+      "color": "#b93927",
+      "size": [
+        0.412,
+        0.412,
+        0.093
+      ],
+      "rotate": [
+        -14,
+        -225,
+        45
+      ],
+      "at": [
+        10.868,
+        -1.943129435,
+        -1.943129435
+      ]
+    },
+    {
+      "id": "pearl-8",
+      "type": "solid",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "shape": "ellipsoid",
+      "color": "#fff0ba",
+      "size": [
+        0.289,
+        0.289,
+        0.136
+      ],
+      "rotate": [
+        -13,
+        -240,
+        0
+      ],
+      "at": [
+        10.573,
+        -2.362517302,
+        -1.364
+      ],
+      "facets": 12
+    },
+    {
+      "id": "stud-8",
+      "type": "solid",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "shape": "box",
+      "color": "#b93927",
+      "size": [
+        0.412,
+        0.412,
+        0.093
+      ],
+      "rotate": [
+        -14,
+        -255,
+        45
+      ],
+      "at": [
+        10.868,
+        -2.654364171,
+        -0.711234736
+      ]
+    },
+    {
+      "id": "pearl-9",
+      "type": "solid",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "shape": "ellipsoid",
+      "color": "#fff0ba",
+      "size": [
+        0.289,
+        0.289,
+        0.136
+      ],
+      "rotate": [
+        -13,
+        -270,
+        0
+      ],
+      "at": [
+        10.573,
+        -2.728,
+        0
+      ],
+      "facets": 12
+    },
+    {
+      "id": "stud-9",
+      "type": "solid",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "shape": "box",
+      "color": "#b93927",
+      "size": [
+        0.412,
+        0.412,
+        0.093
+      ],
+      "rotate": [
+        -14,
+        -285,
+        45
+      ],
+      "at": [
+        10.868,
+        -2.654364171,
+        0.711234736
+      ]
+    },
+    {
+      "id": "pearl-10",
+      "type": "solid",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "shape": "ellipsoid",
+      "color": "#fff0ba",
+      "size": [
+        0.289,
+        0.289,
+        0.136
+      ],
+      "rotate": [
+        -13,
+        -300,
+        0
+      ],
+      "at": [
+        10.573,
+        -2.362517302,
+        1.364
+      ],
+      "facets": 12
+    },
+    {
+      "id": "stud-10",
+      "type": "solid",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "shape": "box",
+      "color": "#b93927",
+      "size": [
+        0.412,
+        0.412,
+        0.093
+      ],
+      "rotate": [
+        -14,
+        -315,
+        45
+      ],
+      "at": [
+        10.868,
+        -1.943129435,
+        1.943129435
+      ]
+    },
+    {
+      "id": "pearl-11",
+      "type": "solid",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "shape": "ellipsoid",
+      "color": "#fff0ba",
+      "size": [
+        0.289,
+        0.289,
+        0.136
+      ],
+      "rotate": [
+        -13,
+        -330,
+        0
+      ],
+      "at": [
+        10.573,
+        -1.364,
+        2.362517302
+      ],
+      "facets": 12
+    },
+    {
+      "id": "stud-11",
+      "type": "solid",
+      "mount": {
+        "item": "rod",
+        "pin": "origin"
+      },
+      "shape": "box",
+      "color": "#b93927",
+      "size": [
+        0.412,
+        0.412,
+        0.093
+      ],
+      "rotate": [
+        -14,
+        -345,
+        45
+      ],
+      "at": [
+        10.868,
+        -0.711234736,
+        2.654364171
+      ]
+    },
+    {
+      "id": "cuff-jewel",
+      "type": "solid",
+      "mount": {
+        "item": "hand",
+        "pin": "wrist"
+      },
+      "color": "#226077",
+      "shape": "box",
+      "size": [
+        0.025,
+        0.025,
+        0.012
+      ],
+      "at": [
+        0.041,
+        -0.054,
+        0.122
+      ],
+      "rotate": [
+        6,
+        -9,
+        45
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "grip-index",
+      "kind": "cylinder",
+      "from": "hand/index-pad",
+      "to": "rod/station-0",
+      "end": "rod/station-1",
+      "rim": "rod/station-0-near",
+      "max": 0.00001
+    },
+    {
+      "id": "grip-middle",
+      "kind": "cylinder",
+      "from": "hand/middle-pad",
+      "to": "rod/station-0",
+      "end": "rod/station-1",
+      "rim": "rod/station-0-near",
+      "max": 0.00001
+    },
+    {
+      "id": "grip-ring",
+      "kind": "cylinder",
+      "from": "hand/ring-pad",
+      "to": "rod/station-0",
+      "end": "rod/station-1",
+      "rim": "rod/station-0-near",
+      "max": 0.00001
+    },
+    {
+      "id": "grip-little",
+      "kind": "cylinder",
+      "from": "hand/little-pad",
+      "to": "rod/station-0",
+      "end": "rod/station-1",
+      "rim": "rod/station-0-near",
+      "max": 0.00001
+    },
+    {
+      "id": "grip-thumb",
+      "kind": "cylinder",
+      "from": "hand/thumb-pad",
+      "to": "rod/station-0",
+      "end": "rod/station-1",
+      "rim": "rod/station-0-near",
+      "max": 0.00001
+    }
+  ]
+}

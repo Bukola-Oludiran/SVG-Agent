@@ -8,8 +8,16 @@ fi
 export SVG_AGENT_DIR
 loader="$SVG_AGENT_DIR/node_modules/tsx/dist/loader.mjs"
 if [[ ! -f "$loader" ]]; then echo "Set SVG_AGENT_DIR to a checkout with npm ci dependencies." >&2; exit 1; fi
+if [[ "${1:-}" == systems ]]; then
+  shift
+  exec node --import "$loader" "$skill_dir/../../svg-agent-draw/scripts/systems.mjs" "$@"
+fi
 if [[ "${1:-}" == --version ]]; then
   exec node "$SVG_AGENT_DIR/scripts/rehearsal/skills.mjs" "$skill_dir/../.."
+fi
+if [[ "${1:-}" == bounds ]]; then
+  shift
+  exec node --import "$loader" "$skill_dir/bounds.mjs" "$@"
 fi
 if [[ "${1:-}" == shot ]]; then
   shift

@@ -1,0 +1,158 @@
+{
+  "paper": "#fffdf6",
+  "weight": 1.076,
+  "ink": "#302335",
+  "layers": [
+    "values",
+    "ink"
+  ],
+  "light": {
+    "mode": "flat"
+  },
+  "camera": {
+    "azimuth": 58,
+    "elevation": 3,
+    "target": [
+      0,
+      0.24,
+      0.461
+    ],
+    "fov": 20,
+    "distance": 23.43,
+    "roll": 0
+  },
+  "size": 1600,
+  "checks": [
+    {
+      "id": "plant",
+      "kind": "distance",
+      "from": "oru/leftPlant",
+      "to": "oru/leftBall",
+      "max": 0.0001
+    },
+    {
+      "id": "back-sole",
+      "kind": "offset",
+      "from": "oru/leftPlant",
+      "to": "oru/left-leg-foot-back-tread",
+      "min": -0.0001,
+      "max": 0.0001
+    },
+    {
+      "id": "front-sole",
+      "kind": "offset",
+      "from": "oru/leftPlant",
+      "to": "oru/left-leg-foot-front-tread",
+      "min": -0.0001,
+      "max": 0.0001
+    },
+    {
+      "id": "badge",
+      "kind": "distance",
+      "from": "left-uniform/socket-badge",
+      "to": "starboard-insignia/origin",
+      "max": 0.01
+    }
+  ],
+  "guides": [
+    {
+      "item": "oru",
+      "layers": [
+        "gesture"
+      ]
+    },
+    {
+      "item": "oru",
+      "layers": [
+        "landmarks"
+      ],
+      "marks": [
+        "center",
+        "spine",
+        "right-arm-bones",
+        "left-arm-bones",
+        "left-leg-bones",
+        "right-leg-bones",
+        "right-girdle",
+        "left-girdle",
+        "left-shoulder",
+        "right-shoulder",
+        "head-eyes",
+        "head-nose",
+        "head-brow",
+        "head-chin"
+      ]
+    },
+    {
+      "item": "oru",
+      "layers": [
+        "forms"
+      ],
+      "marks": [
+        "section",
+        "left-leg-wrap",
+        "right-leg-wrap",
+        "left-arm-wrap",
+        "right-arm-wrap",
+        "head-skull",
+        "head-cranium",
+        "gathers"
+      ],
+      "repeat": 3
+    },
+    {
+      "item": "left-uniform",
+      "layers": [
+        "forms"
+      ],
+      "repeat": 3
+    },
+    {
+      "item": "right-uniform",
+      "layers": [
+        "forms"
+      ],
+      "repeat": 3
+    },
+    {
+      "item": "scarf",
+      "layers": [
+        "gesture"
+      ]
+    }
+  ],
+  "items": [
+    {"type":"figure","id":"oru","story":"Oru runs along the pier and signals the incoming plane","phase":"travel","lean":1,"forward":22,"hipTilt":3,"ribTilt":-5,"twist":9,"head":[20.8,-26,3],"garment":"tunic","leftArm":{"swing":-58,"pronation":96,"reach":{"target":[1.107,0.413,-0.986],"pole":[1.648,1.17,-1.697]},"wrist":[0,-13,-2],"hand":{"bends":[[16,20,12],[22,28,14],[23,32,11],[16,28,12]],"thumb":[33,14,15,14]}},"rightArm":{"swing":48,"pronation":116,"reach":{"target":[-0.398,2.729,2.69],"pole":[-1.21,-0.43,1.63]},"wrist":[0,6,7],"hand":{"spread":1.13,"thumb":[16,36,18,15],"bends":[[1,3,4],[4,7,5],[7,14,8],[13,21,7]]},"shrug":0.036},"leftLeg":{"plant":{"pad":"ball","at":[0.117,-2.84,2.287],"pole":[0.249,-1,2.098]},"foot":[-3,0,0]},"rightLeg":{"swing":-34,"bend":71,"stance":6,"swivel":-3,"foot":[-9,62,4]},"face":{"hair":"coils","expressive":0.99,"jaw":0.981,"nose":0.57,"eye":0.951,"smile":0.958,"mouth":0.841,"freckles":true,"brow":0.35,"gaze":[-0.104,0.19],"iris":"#a94d24","hairColor":"#472f46","eyeModel":"sphere","roundness":0.796,"browTilt":0.25},"color":"#bc6c49","heads":7.08,"build":1.01,"shoulders":1.62,"hips":1.31,"fabric":"#bd3327","shoes":{"color":"#593648","trim":"#ffb638","sole":"#241d34","height":0.514,"laces":3},"footSize":0.96,"trim":"#ffba42","sockets":[{"id":"lapel","level":0.841,"turn":0},{"id":"button","level":0.517,"turn":0}],"belt":{"color":"#472d42","trim":"#ffc15c","width":0.113},"support":"left","handSize":0.782,"faceDetail":"portrait","tunic":{"flare":0.22,"trail":0.583},"facings":{"inset":"#24384e","lapel":"#c83826","trim":"#ffc744","point":0.558}},
+    {"type":"lathe","id":"headband","mount":{"item":"oru","pin":"head-base"},"at":[0,0.239,-0.054],"rotate":[0,88,0],"aspect":1.15,"profile":[[0.395,-0.045],[0.435,-0.043],[0.44,-0.03],[0.441,0.03],[0.435,0.043],[0.398,0.045]],"loop":true,"seams":[2,3],"segments":20,"color":"#803832","weight":0.69,"bands":[null,null,"#ffb940",null]},
+    {"type":"lathe","id":"right-ring","mount":{"item":"oru","pin":"head-base"},"at":[-0.153,0.294,0.394],"rotate":[-19,-12,0],"segments":20,"profile":[[0.121,-0.055],[0.149,-0.042],[0.154,-0.012],[0.143,0.006],[0.138,0.045],[0.143,0.052],[0.143,0.078],[0.132,0.085],[0.117,0.085],[0.111,0.069],[0.109,-0.023]],"seams":[3,6,8],"loop":true,"color":"#ffb940","crease":67,"weight":0.92,"bands":[null,"#b9612c","#ffb940","#af6c38","#ffe5ae","#ffb940","#e28132","#ffb940","#7c3e2a"]},
+    {"type":"lathe","id":"right-glass","mount":{"item":"right-ring","pin":"origin"},"profile":[[0.121,0.053],[0.113,0.075],[0.089,0.089],[0.069,0.094],[0.042,0.098],[0.01,0.099]],"segments":20,"color":"#267889","weight":0.52},
+    {"type":"solid","id":"right-strap-end","shape":"rounded-box","mount":{"item":"oru","pin":"head-base"},"at":[-0.3345,0.265,0.286],"size":[0.061,0.102,0.219],"rotate":[37,0,0],"facets":12,"color":"#af5835"},
+    {"type":"solid","id":"right-fastener","shape":"cylinder","mount":{"item":"oru","pin":"head-base"},"at":[-0.3818,0.265,0.306],"size":[0.044,0.03,0.044],"rotate":[38,0,90],"facets":14,"color":"#ffbf46"},
+    {"type":"lathe","id":"right-earring","mount":{"item":"oru","pin":"head-right-ear"},"profile":[[0.016,-0.007],[0.027,-0.006],[0.027,0.01],[0.016,0.009]],"loop":true,"segments":20,"at":[-0.043,-0.115,0.046],"rotate":[-34,0,0],"color":"#e0a951","weight":0.72},
+    {"type":"solid","id":"right-pendant","mount":{"item":"oru","pin":"head-right-ear"},"shape":"box","size":[0.072,0.072,0.014],"rotate":[-34,0,-45],"at":[-0.046,-0.181,0.047],"color":"#ffb939"},
+    {"type":"lathe","id":"left-ring","mount":{"item":"oru","pin":"head-base"},"at":[0.153,0.294,0.394],"rotate":[19,-12,0],"segments":20,"profile":[[0.121,-0.055],[0.149,-0.042],[0.154,-0.012],[0.143,0.006],[0.138,0.045],[0.143,0.052],[0.143,0.078],[0.132,0.085],[0.117,0.085],[0.111,0.069],[0.109,-0.023]],"seams":[3,6,8],"loop":true,"color":"#ffb940","crease":67,"weight":0.92,"bands":[null,"#b9612c","#ffb940","#af6c38","#ffe5ae","#ffb940","#e28132","#ffb940","#7c3e2a"]},
+    {"type":"lathe","id":"left-glass","mount":{"item":"left-ring","pin":"origin"},"profile":[[0.121,0.053],[0.113,0.075],[0.089,0.089],[0.069,0.094],[0.042,0.098],[0.01,0.099]],"segments":20,"color":"#267889","weight":0.52},
+    {"type":"solid","id":"left-strap-end","shape":"rounded-box","mount":{"item":"oru","pin":"head-base"},"at":[0.3345,0.265,0.286],"size":[0.061,0.102,0.219],"rotate":[-37,0,0],"facets":12,"color":"#af5835"},
+    {"type":"solid","id":"left-fastener","shape":"cylinder","mount":{"item":"oru","pin":"head-base"},"at":[0.3818,0.265,0.306],"size":[0.044,0.03,0.044],"rotate":[-38,0,-90],"facets":14,"color":"#ffbf46"},
+    {"type":"lathe","id":"left-earring","mount":{"item":"oru","pin":"head-left-ear"},"profile":[[0.016,-0.007],[0.027,-0.006],[0.027,0.01],[0.016,0.009]],"loop":true,"segments":20,"at":[0.043,-0.115,0.046],"rotate":[34,0,0],"color":"#e0a951","weight":0.72},
+    {"type":"solid","id":"left-pendant","mount":{"item":"oru","pin":"head-left-ear"},"shape":"box","size":[0.072,0.072,0.014],"rotate":[34,0,-45],"at":[0.046,-0.181,0.047],"color":"#ffb939"},
+    {"type":"stroke","id":"bridge","mount":{"item":"oru","pin":"head-base"},"points":[[-0.06,0.293,0.458],[-0.03,0.308,0.493],[0,0.317,0.5],[0.03,0.308,0.493],[0.06,0.293,0.458]],"thickness":0.016,"color":"#452e32"},
+    {"type":"patch","id":"tail-ribbon","mount":{"item":"oru","pin":"head-base"},"steps":6,"rails":[[[-0.284,0.182,-0.341],[-0.313,0.138,-0.5],[-0.384,0.152,-0.734],[-0.46,0.078,-0.994],[-0.483,0.155,-1.13]],[[-0.246,0.182,-0.341],[-0.275,0.138,-0.5],[-0.346,0.203,-0.734],[-0.422,0.153,-0.994],[-0.445,0.2095,-1.196]],[[-0.284,0.182,-0.341],[-0.313,0.138,-0.5],[-0.384,0.254,-0.734],[-0.46,0.228,-0.994],[-0.483,0.264,-1.13]]],"color":"#d24332","bands":[{"direction":"across","start":0.073,"end":0.17,"color":"#ffb539"},{"direction":"across","start":0.815,"end":0.93,"color":"#ffb539"}],"seams":[0.163,0.833]},
+    {"type":"patch","id":"lower-ribbon","mount":{"item":"oru","pin":"head-base"},"steps":6,"rails":[[[-0.284,0.153,-0.341],[-0.313,0.109,-0.5],[-0.384,0.123,-0.734],[-0.391,-0.093,-0.994],[-0.4105,-0.095,-1.13]],[[-0.246,0.153,-0.341],[-0.275,0.109,-0.5],[-0.346,0.174,-0.734],[-0.353,-0.018,-0.994],[-0.3725,-0.0405,-1.196]],[[-0.284,0.153,-0.341],[-0.313,0.109,-0.5],[-0.384,0.225,-0.734],[-0.391,0.057,-0.994],[-0.4105,0.014,-1.13]]],"color":"#d24332","bands":[{"direction":"across","start":0.073,"end":0.17,"color":"#ffb539"},{"direction":"across","start":0.815,"end":0.93,"color":"#ffb539"}],"seams":[0.163,0.833]},
+    {"id":"bow","type":"solid","mount":{"item":"oru","pin":"head-base"},"at":[-0.301,0.146,-0.396],"shape":"rounded-box","rotate":[-31,0,-13],"size":[0.133,0.126,0.12],"color":"#ffc353","facets":12},
+    {"type":"drape","id":"right-uniform","fold":"pinch","crown":0.313,"radius":0.341,"endRadius":0.179,"hemTilt":-5,"color":"#d83e23","hem":"#ffbb47","bind":{"figure":"oru","a":"rightShoulder","b":"rightWrist","elbow":"rightElbow"},"fullness":0.787},
+    {"type":"drape","id":"left-uniform","fold":"pinch","crown":0.311,"radius":0.33,"endRadius":0.186,"hemTilt":-5,"color":"#d83e23","hem":"#ffbb47","bind":{"figure":"oru","a":"leftShoulder","b":"leftWrist","elbow":"leftElbow"},"sockets":[{"id":"badge","across":0.946,"along":0.134}],"fullness":0.896},
+    {"type":"lathe","id":"collar","at":[0,-0.073,-0.026],"rotate":[0,97,-3],"aspect":1.06,"profile":[[0.2311,-0.151],[0.3236,-0.133],[0.3386,-0.118],[0.3526,-0.05],[0.3643,0.036],[0.3613,0.108],[0.3289,0.156],[0.2216,0.151]],"loop":true,"seams":[2,5],"color":"#c6362c","bands":[null,"#ffb940","#dc4930"],"mount":{"item":"oru","pin":"neck-frame"},"scale":1.061,"segments":30},
+    {"type":"lathe","id":"neckerchief","at":[0,0.057,0.016],"rotate":[0,95,4],"aspect":1.08,"profile":[[0.204,-0.109],[0.241,-0.128],[0.268,-0.106],[0.28,-0.084],[0.26,-0.043],[0.269,-0.024],[0.281,0.032],[0.308,0.078],[0.313,0.097],[0.291,0.123],[0.221,0.149]],"loop":true,"seams":[3,5,7],"color":"#fff2d4","bands":[null,"#ffe5ae",null,null,"#ffb940"],"mount":{"item":"oru","pin":"neck-frame"},"scale":1.12,"segments":28},
+    {"type":"lathe","id":"brooch","profile":[[0.043,-0.014],[0.091,-0.01],[0.101,0.002],[0.104,0.031],[0.092,0.042],[0.078,0.042],[0.073,0.037],[0.051,0.037],[0.021,0.052]],"at":[0,0,0.037],"rotate":[0,0,0],"color":"#ffb940","seams":[4,5,7],"ribs":8,"segments":18,"bands":[null,null,null,"#ffe5ae","#ffb940",null,"#267889","#263b59"],"mount":{"item":"oru","pin":"socket-lapel"},"scale":1.29},
+    {"type":"solid","id":"inlay","mount":{"item":"brooch","pin":"origin"},"shape":"box","at":[0,0,0.056],"rotate":[0,0,45],"size":[0.057,0.057,0.02],"color":"#2c575f"},
+    {"type":"solid","shape":"box","size":[0.18,0.23,0.08],"id":"buckle","mount":{"item":"oru","pin":"buckle"},"at":[0,0,0.018],"rotate":[0,0,0],"color":"#fba739"},
+    {"type":"lathe","id":"button","mount":{"item":"oru","pin":"socket-button"},"profile":[[0.048,-0.011],[0.054,0.023],[0.04,0.046]],"segments":14,"color":"#ffbe42"},
+    {"type":"lathe","id":"starboard-insignia","at":[0,0,0.006],"rotate":[0,0,0],"profile":[[0.075,-0.031],[0.095,-0.026],[0.096,0.005],[0.091,0.017],[0.078,0.017],[0.074,0.011],[0.02,0.011]],"seams":[3,4],"color":"#263b59","segments":24,"weight":0.76,"mount":{"item":"left-uniform","pin":"socket-badge"},"bands":[null,null,"#ffb940","#ffb940","#dc4930"],"scale":1.62},
+    {"type":"stroke","mount":{"item":"starboard-insignia","pin":"origin"},"id":"starboard-star","points":[[0,0.064,0.023],[0.013,0.0225,0.023],[0.0554,0.032,0.023],[0.026,0,0.023],[0.0554,-0.032,0.023],[0.013,-0.0225,0.023],[0,-0.064,0.023],[-0.013,-0.0225,0.023],[-0.0554,-0.032,0.023],[-0.026,0,0.023],[-0.0554,0.032,0.023],[-0.013,0.0225,0.023]],"closed":true,"path":"polyline","width":1.61,"color":"#ffb940"},
+    {"type":"patch","id":"scarf","mount":{"item":"oru","pin":"neck-frame"},"rails":[[[0.053,0.152,-0.21],[0.197,0.166,-0.738],[0.373,0.015,-1.33],[0.25,-0.078,-1.89],[0.324,-0.05,-2.51],[0.368,-0.296,-3.44],[0.56,-0.295,-4.006]],[[0.133,-0.106,-0.21],[0.277,-0.114,-0.738],[0.453,-0.261,-1.33],[0.33,-0.384,-1.89],[0.404,-0.3,-2.51],[0.448,-0.574,-3.44],[0.418,-0.641,-3.794]]],"bands":[{"color":"#ffba42","direction":"across","start":0.74,"end":1}],"color":"#ffecab","weight":1,"steps":6},
+    {"type":"patch","id":"scarf-tail","mount":{"item":"oru","pin":"neck-frame"},"rails":[[[-0.08,0.153,-0.18],[-0.20216666666666666,-0.036,-0.62],[-0.18333333333333335,-0.161,-1.27],[-0.0665,-0.603,-1.867],[0.04733333333333334,-0.811,-2.45],[0.01016666666666663,-1.168,-2.947],[0.16599999999999998,-0.999,-3.522]],[[0,-0.071,-0.18],[-0.12216666666666667,-0.276,-0.62],[-0.10333333333333335,-0.399,-1.27],[0.013499999999999984,-0.833,-1.867],[0.12733333333333333,-1.065,-2.45],[0.09016666666666664,-1.424,-2.947],[0.08799999999999997,-1.279,-3.344]]],"bands":[{"direction":"across","start":0.65,"end":1,"color":"#ffebad"}],"color":"#f4a123","weight":1,"steps":6},
+    {"id":"right-drop","type":"solid","mount":{"item":"right-pendant","pin":"origin"},"shape":"box","at":[0,0,0.0076],"size":[0.046,0.046,0.0087],"color":"#267889"},
+    {"id":"left-drop","type":"solid","mount":{"item":"left-pendant","pin":"origin"},"shape":"box","at":[0,0,0.0076],"size":[0.046,0.046,0.0087],"color":"#267889"}
+  ]
+}

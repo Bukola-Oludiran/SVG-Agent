@@ -1,0 +1,66 @@
+{
+  "items": [
+    {
+      "type": "hand",
+      "id": "hand",
+      "rotate": [
+        0,
+        0,
+        -52
+      ],
+      "cup": 0.41,
+      "side": "left",
+      "spread": 0.89,
+      "thumb": [
+        25,
+        41,
+        13,
+        11
+      ],
+      "bends": [
+        [
+          4,
+          6,
+          2
+        ],
+        [
+          12,
+          14,
+          4
+        ],
+        [
+          23,
+          27,
+          13
+        ],
+        [
+          30,
+          38,
+          23
+        ]
+      ]
+    }
+  ],
+  "camera": {
+    "projection": "orthographic",
+    "azimuth": 24,
+    "elevation": 12,
+    "target": [
+      0.3515523081193335,
+      0.22897810955628314,
+      0.11700000000000002
+    ],
+    "span": 1.62
+  },
+  "size": 1856,
+  "weight": 0.897,
+  "ink": "#211e2b",
+  "paper": "#ffffff",
+  "layers": [
+    "ink"
+  ],
+  "spot": {
+    "pass": "contour",
+    "line": "brush"
+  }
+}

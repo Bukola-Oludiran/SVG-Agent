@@ -43,6 +43,8 @@ In *Waterfront Property*, Junior's eyes have to reach the hawker before his hand
 
 **M94.1.** The [benchmark corrections](M94-1-RELIABILITY.md) publish the camera limits and check reference paint before issue. The two new studies are public development controls. Keep the M94 decision and current skills.
 
+**M95.** [Exact Change](M95-EXACT-CHANGE.md) runs for 60 seconds. The main cut and the later blink use the same soundtrack. The frame review led to a clearer handoff, a tighter impact cut and a new coin reveal. The report distinguishes technical checks from the viewer’s reading.
+
 ### Decisions after the retakes
 
 **Keep the existing solvers.** Try a change to timing or a replacement drawing first. Build a new solver only when a repeatable test shows a constraint that the current tools cannot maintain. Record the counterexample and compare the alternative on the same shot.

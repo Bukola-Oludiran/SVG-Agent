@@ -46,6 +46,8 @@ Use the [paired motion trial](docs/REFERENCE-TRIAL.md) to measure cleanup time a
 
 Run `npm run kit:library -- examples/kit/sample.json kit-demo`. Open `kit-demo/index.html` offline to preview three recorded motions on the robot or fox and save reusable recipes. [The KIT guide](docs/KIT.md) explains how to build all 120 clips from CC0 landmarks, check the rendered contacts and run a blind comparison. Playback assumes 30 fps.
 
+To try the wrist editor, run `npm run kit:library -- examples/kit/gap.json gap-demo` and open `gap-demo/index.html`. Select **Review gaps** to place a pin, compare with the original and save the edits. [The repair instructions](docs/KIT.md#repair-a-gap) include a repeatable reconstruction test.
+
 ## Logo generation
 
 ```

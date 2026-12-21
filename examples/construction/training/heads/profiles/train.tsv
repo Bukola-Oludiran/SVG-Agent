@@ -1,0 +1,6 @@
+# Hand measurements as percentages of crown-to-chin height. Behind the brow is positive for the rear, ear and canthus. Projection beyond the brow is positive on the lips, nose and chin. The dashes mark missing points.
+# key  back20 back50 back70 back75 jaw85 jaw95 ear eye nose upper lower chin
+M85-square 86 96 85 79 44 28 57 20 9 - - 3
+H85-C 84 87 - - 29 11 62 17 10 2 0 -3
+H85-D 89 83 - - 39 15 65 9 15 6 4 6
+H85-E 86 83 - - 44 23 69 18 9 0 -1 -5

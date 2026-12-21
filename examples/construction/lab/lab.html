@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Drawing Lab · SVG Agent</title>
+<style>/*STYLE*/</style></head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 6 6"/></symbol>
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+ <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></symbol>
+ <symbol id="prev" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol>
+ <symbol id="next" viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></symbol>
+ <symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+ <symbol id="browse-tiles" viewBox="0 0 24 24"><path d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z"/></symbol>
+ <symbol id="reset" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 .5 5"/></symbol>
+ <symbol id="fit-icon" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/><rect x="8" y="8" width="8" height="8"/></symbol>
+ <symbol id="undo" viewBox="0 0 24 24"><path d="M9 4 3 10l6 6m-6-6h11a6 6 0 0 1 6 6v4"/></symbol>
+ <symbol id="book" viewBox="0 0 24 24"><path d="M12 6q-4-3-10-1v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+ <symbol id="turn" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4.7"/><ellipse cx="12" cy="12" rx="4.7" ry="10"/><circle cx="20" cy="15" r="1.6" fill="currentColor"/></symbol>
+ <symbol id="max" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+</svg>
+<header>
+ <button id="menu" class="icon mobile" aria-label="Browse library"><svg><use href="#browse-tiles"/></svg></button>
+ <div class="brand"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="15.5" stroke="currentColor" stroke-width="1.2"/><ellipse cx="18" cy="18" rx="15.5" ry="7" transform="rotate(-32 18 18)" stroke="currentColor"/><path d="M3 30 17 4 31 30H3Z" stroke="currentColor" stroke-width="1.4"/><circle cx="18" cy="18" r="3" fill="currentColor"/></svg><span>Drawing Lab</span></div>
+ <div class="brand-meta">SVG AGENT <span>/</span> <b>FIELD STUDIES</b></div>
+ <div class="grow"></div>
+ <button class="quiet" id="help" title="About the lab"><svg><use href="#book"/></svg><span>Guide</span></button>
+ <button class="quiet" id="open" title="Open a drawing plan"><svg><use href="#upload"/></svg><span>Open plan</span></button>
+ <input id="file" type="file" accept=".json,application/json" hidden>
+ <div class="exports"><button id="export" class="primary" aria-expanded="false" aria-controls="formats"><svg><use href="#download"/></svg>Export<svg class="small"><use href="#chev"/></svg></button>
+ <div id="formats" hidden><button data-format="svg">SVG drawing</button><button data-format="json">Editable plan</button><button data-format="xml">MoonXML source</button><button data-format="report">Check report</button><button data-format="png">PNG preview</button></div></div>
+</header>
+<main>
+ <button id="shade" class="mobile" hidden aria-label="Close library"></button>
+ <aside id="library-pane">
+  <nav class="tabs" id="browse" aria-label="Browse"><button data-tab="studies" aria-pressed="true">Studies <b id="nstudies"></b></button><button data-tab="methods" aria-pressed="false">Methods <b id="nmethods"></b></button><button id="close-menu" class="icon mobile" aria-label="Close library"><svg><use href="#close"/></svg></button></nav>
+  <div class="filters">
+   <label class="search"><svg><use href="#search"/></svg><input type="search" id="term" aria-label="Search the library" placeholder="Find a study"></label>
+   <label class="selector"><select id="subject" aria-label="Filter by subject"></select><svg><use href="#chev"/></svg></label>
+  </div>
+  <div id="library" class="scroll" aria-label="Library results"></div>
+ </aside>
+ <section id="desk" aria-label="Drawing">
+  <div class="desk-head">
+   <div class="grow"><div class="caps" id="family"></div><h1 id="title">The handoff</h1></div>
+   <div class="pair"><button id="earlier" class="icon" aria-label="Previous study"><svg><use href="#prev"/></svg></button><button id="later" class="icon" aria-label="Next study"><svg><use href="#next"/></svg></button></div>
+  </div>
+  <div id="workarea">
+   <div id="paper" tabindex="0" aria-label="Study. Drag to turn or use the arrow keys.">
+    <img id="underlay-image" hidden draggable="false" alt="Local perspective reference">
+    <img id="art" draggable="false" alt="Oru reaches for a key carried by Pip">
+    <img id="tracing" draggable="false" hidden alt="">
+    <canvas id="attempt" hidden></canvas>
+    <div id="busy" role="status" hidden>Drawing…</div>
+   </div>
+   <button id="expand" class="icon" title="Expand drawing" aria-label="Expand drawing"><svg><use href="#max"/></svg></button>
+   <div id="fail" role="alert" hidden><span></span><button id="dismiss" class="icon" aria-label="Dismiss"><svg><use href="#close"/></svg></button></div>
+  </div>
+  <div class="desk-foot"><span id="instructions"></span><span id="stats"></span></div>
+  <div class="tools">
+   <div id="looks" role="group" aria-label="Drawing passes"><button data-look="structure">Structure</button><button data-look="ink">Ink</button><button data-look="flat">Flat color</button><button data-look="tone">Light</button></div>
+   <div class="grow"></div>
+   <button class="icon" id="backstep" title="Undo last change" aria-label="Undo last change"><svg><use href="#undo"/></svg></button>
+   <button class="icon" id="home" title="Restore original plan" aria-label="Restore original plan"><svg><use href="#reset"/></svg></button>
+  </div>
+ </section>
+ <aside id="inspector">
+  <nav class="tabs" id="tabs" aria-label="Inspector"><button data-tab="edit" aria-pressed="true">Controls</button><button data-tab="read">Method</button><button data-tab="check">Checks</button><button data-tab="source">Plan</button></nav>
+  <div id="panel" class="scroll"></div>
+ </aside>
+</main>
+<dialog id="about" aria-label="Guide"><div class="dialog-body"><button id="finish-help" class="icon" aria-label="Close guide"><svg><use href="#close"/></svg></button>
+ <div class="caps">SVG Agent &nbsp; / &nbsp; A local studio</div><h2>Learn by changing one thing</h2>
+ <p>Choose a study. Compare <strong>Structure</strong> and <strong>Ink</strong>. Turn the view or move a joint. Look for a change in the silhouette before adding color.</p>
+ <h3>Find a method</h3><p>Search the Methods tab by topic, method ID or PDF page. Try <strong>H69</strong> for the face, <strong>R53</strong> for distant vanishing points or <strong>M61</strong> for a forceful run. Each card gives an exercise, a check and a correction. Some share the same study.</p>
+ <h3>Compare projections</h3><p>For a spatial study, choose <strong>Draft sheet</strong> under Views. Change a measurement once to update all four projections. Choose <strong>Four turns</strong> to inspect hidden shapes. Measurements use the primary view unless the report gives a view name.</p>
+ <h3>Change one thing</h3><p>Under Views, choose <strong>Compare variants</strong>. The original stays at the top left. Each of the other three drawings starts from that same plan. Select a preset or edit the three choices in Plan. Adjust a shared dimension and compare all four at one scale.</p>
+ <h3>Match a photograph</h3><p>Open <strong>Camera from an underlay</strong>. Choose a local image. Trace two edges along one horizontal direction. Trace two along the perpendicular direction. Enter the true length of the first edge. Use an upright as a separate check. Apply the camera. The image stays local and all exports omit it.</p>
+ <h3>Test a grip</h3><p>Choose <strong>The navigator</strong>. Select the dial. Move it with the three position sliders. Check each fingertip error and the two distances to the center. Rotate the view to inspect the pads.</p>
+ <h3>Test your lines</h3><p>Choose <strong>Point-to-point strokes</strong>, <strong>Compound curves</strong> or <strong>Minor-axis drills</strong>. Select a guide. Draw on it with a pointer. The engine measures your departure from the guide and how much you missed.</p>
+ <h3>Keep a version</h3><p>Export a plan before you change studies. Open the JSON again to continue. SVG and PNG save the drawing as seen. MoonXML keeps the procedural recipe. Files stay on this device. Reloading clears your changes.</p>
+ <h3>Check a character</h3><p>Open <strong>The signal</strong>. Select <strong>Checks</strong> and choose <strong>Show axes</strong> to compare Oru’s eyes, shoulders, hips and wrists. Use <strong>Locate</strong> to see the points behind a measurement. These overlays stay out of the exported drawing. A very small shoulder span may hide the chest. For strong perspective, open <strong>Lens and roll</strong> and choose <strong>Lengthen lens</strong>. It keeps the scale at the camera target.</p>
+ <p>Use <strong>Face and gaze</strong> to adjust one eyelid or aim both eyes. In <strong>The handoff</strong>, change the target from the key to Pip’s near eye. In <strong>The signal</strong>, adjust the left foot pitch and check the sole.</p>
+ <h3>When a figure looks skewed</h3><p>Select one perspective view. Open <strong>Checks</strong>. Choose <strong>Show axes</strong>, then <strong>Compare lens distances</strong>. The second column of numbers predicts how the same landmarks would project from twice as far away. Choose <strong>Try this lens</strong> to redraw. Undo restores the original. If the shoulder centers still overlap, inspect the rib cage turn.</p>
+ <h3>What the checks mean</h3><p>Measurements refer to defined points and sampled outlines. A point gap does not guarantee that two surfaces are clear. Artistic intent, likeness, appeal and physical pen handling still need your judgment. The optional SkillOpt camera ranks oblique views of figures for visibility. Some poses work better from other angles.</p>
+ <h3>Sources</h3><p>Michael Hampton, <em>Figure Drawing — Design and Invention</em>. Scott Robertson with Thomas Bertling, <em>How to Draw — Drawing and Sketching Objects and Environments from Your Imagination</em>. Stan Lee and John Buscema, <em>How to Draw Comics the Marvel Way</em>. Page numbers refer to the supplied copies. All diagrams are new SVG Agent constructions.</p>
+ </div></dialog>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>/*APP*/</script>
+</body></html>

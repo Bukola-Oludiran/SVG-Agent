@@ -181,4 +181,8 @@ export function adaptClip(clip: Clip) {
 }
 export type Entry = ReturnType<typeof adaptClip>
 export type Rig = { profile: unknown; rest: StudioProject }
-export type Library = { entries: Entry[]; rigs: Record<'robot' | 'fox', Rig> }
+export type Library = {
+  corrections?: unknown
+  entries: Entry[]
+  rigs: Record<'robot' | 'fox', Rig>
+}

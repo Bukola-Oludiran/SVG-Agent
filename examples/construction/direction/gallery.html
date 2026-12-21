@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Oru · A Song for Six · Head studies</title>
+<style>%%CSS%%</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="stamp" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><path d="M4 16q16 17 36-1M6 31q23-8 32 0M14 4q17 15 10 37M4 26Q26 20 39 14"/></svg></span><div>Oru<span>A Song for Six</span></div></div>
+  <nav aria-label="Drawing studies">
+   <button data-tab="turn">Turn the head</button><button data-tab="map">Shape maps</button><button data-tab="pages">Study sheets</button><button data-tab="fit">SkillOpt</button><button data-tab="scene">Full scene</button>
+  </nav>
+  <a href="./Drawing%20Lab.html#study=oru-head" target="_blank" rel="noopener" class="edit" title="Open the companion Drawing Lab at Oru’s starting portrait">Drawing Lab ↗</a>
+</header>
+<main>
+<section id="turn" aria-label="Head turn">
+  <div class="canvas">
+    <div id="pose" class="art" aria-label="Oru’s head" role="img"></div>
+    <div class="ruler">
+      <button type="button" id="prev" aria-label="Turn one step toward the right">←</button>
+      <div class="track"><label class="sr" for="yaw">Head turn</label><input id="yaw" type="range" min="0" max="20" step="1" value="7">
+      <div class="minor"><span>135° R</span><span>Front</span><span>135° L</span></div></div>
+      <button type="button" id="next" aria-label="Turn one step toward the left">→</button>
+    </div>
+  </div>
+  <aside>
+    <div class="kicker" id="view-title">Oru &nbsp; / &nbsp; three-quarter view</div>
+    <h1 id="degree" aria-live="polite"></h1>
+    <div id="presets" class="quick" aria-label="View shortcuts">
+     <button data-y="0">Front</button><button data-y="36">36°</button><button data-y="90">Profile</button><button data-y="135">Behind</button>
+    </div>
+    <h2>Expression</h2><div id="act" class="group"></div>
+    <h2>Camera height</h2><div id="elev" class="group"></div>
+    <h2>Detail</h2><div id="detail" class="group"></div>
+    <label class="toggle"><input type="checkbox" id="guides">Show construction</label>
+    <p class="tip" id="observation"></p>
+    <div class="buttons"><button id="savePose" class="primary">Save SVG</button><button id="savePlan">Save plan</button><button id="reset" title="Restore the hand-set 36 degree view">Reset</button></div>
+  </aside>
+</section>
+<section id="map" hidden>
+  <div class="head"><div><div class="kicker">Same points · three projections</div><h1 id="mapTitle">The mouth</h1></div><div id="part" class="group"></div></div>
+  <p id="direction"></p>
+  <div class="mapart" id="mapart" role="img" aria-label="Corresponding positions in the front, turned and side views, with a magnified cross section."></div>
+  <div class="bar">
+    <div class="legend"><span id="red"></span><span id="blue"></span></div>
+    <div class="track"><label for="probe" id="where">Section</label><input id="probe" type="range" min="0" max="36" step="1" value="18"><div class="minor"><span id="first"></span><button id="center">Center</button><span id="last"></span></div></div>
+    <div class="value"><span id="stat"></span><strong id="number"></strong><small>of head height</small></div>
+  </div>
+  <div class="row"><p id="cutHelp"></p><button class="primary" id="saveSection">Save map SVG</button></div>
+</section>
+<section id="pages" hidden>
+ <div class="head"><div id="pageChoice" class="group"></div><div class="buttons"><button id="openSheet">Enlarge</button><button id="saveSheet" class="primary">Save sheet SVG</button></div></div>
+ <div id="plate" class="plate" role="img"></div>
+</section>
+<section id="fit" hidden>
+ <div class="head"><div><div class="kicker">SkillOpt · mouth controls</div><h1>Five expressions</h1></div><div id="cue" class="group"></div></div>
+ <div class="columns">
+  <div>
+    <div class="pair">
+      <figure><div class="art" id="seed"></div><figcaption>Starting rule</figcaption></figure>
+      <figure><div class="art" id="fitted"></div><figcaption>Fitted rule</figcaption></figure>
+    </div>
+    <div class="buttons"><button id="zoomFit">Show mouths</button><button id="saveCue">Save fitted plan</button><button id="saveFit" class="primary">Save fitted SVG</button></div>
+  </div>
+  <aside>
+   <h2>What changed</h2>
+   <p>SkillOpt tested 1,200 settings for width, opening, height, depth and corner lift. It used 26 drawings for practice and 8 for selection.</p>
+   <p id="case" class="tip"></p>
+   <h2>Average error on separate drawings</h2>
+   <div id="results"></div>
+   <p>Each score combines the mouth center, width and opening. The unit is the distance between the eyes. Lower is closer. The scores do not measure artistic quality.</p>
+   <p class="credit">The same test head appears on both sides. Oru’s grin was set by hand. Measurements came from earlier studies of <a href="https://www.peppercarrot.com/" target="_blank" rel="noopener">Pepper &amp; Carrot</a> by David Revoy, CC BY 4.0.</p>
+  </aside>
+ </div>
+</section>
+<section id="scene" hidden>
+ <div id="second" class="art" role="img" aria-label="Second Hand, a full action drawing of Oru and Pip"></div>
+ <aside>
+  <div class="kicker">A Song for Six · action study</div><h1>Second Hand</h1>
+  <p>Look at the gesture and the space between the limbs. Switch to line art to see the construction of the costume. Use the silhouette to check the pose at a small size.</p>
+  <div id="stage" class="group"></div>
+  <p class="tip">This earlier scene uses the same camera in all three passes. The head studies above isolate the later work on the lips and ears.</p>
+  <div class="buttons"><button class="primary" id="saveScene">Save SVG</button><button id="saveAction">Save plan</button></div>
+ </aside>
+</section>
+</main>
+<dialog id="zoom"><form method="dialog"><button>Close</button></form><div id="fullPlate"></div></dialog>
+<footer><span>SVG Agent &nbsp; / &nbsp; Construction studies</span><span>To edit a saved plan, open its JSON file in the companion Drawing Lab.</span></footer>
+<noscript>Enable JavaScript to turn the drawings. The Studies folder includes static versions.</noscript>
+<script type="application/json" id="stock">%%PACK%%</script>
+<script>%%APP%%</script>
+</body>
+</html>

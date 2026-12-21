@@ -1,0 +1,89 @@
+{
+  "frames": 1440,
+  "retakeFrames": 192,
+  "reverseChecks": 1632,
+  "changedQuestionFrames": 59,
+  "reaction": [
+    1277,
+    1283
+  ],
+  "aac": "ce208c56bf897f93f985ec99cbc212639df47de0564aa7fc2e04e49ba92a9874",
+  "mix": {
+    "samples": 2880000,
+    "sampleRate": 48000,
+    "peak": 0.810150146484375,
+    "clipped": 0,
+    "cues": [
+      {
+        "id": "head",
+        "frame": 0
+      }
+    ],
+    "clips": [
+      {
+        "id": "master",
+        "start": 0,
+        "count": 2880000,
+        "mute": false
+      }
+    ]
+  },
+  "contacts": [
+    {
+      "first": 336,
+      "end": 421,
+      "front": "violet-thumb",
+      "back": "token",
+      "peak": 0,
+      "miss": []
+    },
+    {
+      "first": 420,
+      "end": 504,
+      "front": "thumb",
+      "back": "token",
+      "peak": 0,
+      "miss": []
+    },
+    {
+      "first": 782,
+      "end": 794,
+      "front": "nearhand",
+      "back": "parcel",
+      "peak": 0,
+      "miss": []
+    },
+    {
+      "first": 782,
+      "end": 794,
+      "front": "farhand",
+      "back": "parcel",
+      "peak": 0,
+      "miss": []
+    },
+    {
+      "first": 860,
+      "end": 936,
+      "front": "nearhand",
+      "back": "parcel",
+      "peak": 0,
+      "miss": []
+    },
+    {
+      "first": 860,
+      "end": 936,
+      "front": "farhand",
+      "back": "parcel",
+      "peak": 6.596183374329852e-05,
+      "miss": []
+    }
+  ],
+  "delivery": {
+    "Exact-Change-Compare.mp4": "edbd6b07c4cabfe79cbdf0b823ec2a24776b599853047619c8089c0f01f7c072",
+    "Exact-Change-Retake.mp4": "1630283df872d3a290da146966016182ff46c11822793cbfd2926e4bf2cc2928",
+    "Exact-Change-Silent.mp4": "dc3f1b526c4d9ab8feab16315c23c6318be0ae7d97e02c96e541c164f7b31a0b",
+    "Exact-Change.mp4": "0d311e04b4dfaf00b75b2b570e4c4e401f93c29e05dfbceb86815c30c982584a",
+    "Exact-Change.png": "9aa455c1c28074006155b146362d950a4dd6c6cfeda3b05d9ac8159e21ffabb9",
+    "Exact-Change.srt": "9ae5e39b60c0d996af68ad7bed9a1ebefa714fa1d25e6815d73bce16541db180"
+  }
+}

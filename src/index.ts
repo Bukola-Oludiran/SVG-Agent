@@ -8,6 +8,10 @@ export { contourIndex, editDrawing, editContour, editPath, interpolateContour, t
 export type { InkProfile, InkRecipe } from './illustration/brush'
 export { buildDesign, designSchema, type Design } from './illustration/design'
 export { prepareIllustration, illustrationTimeline, type IllustrationTimeline } from './illustration/timeline'
+export * as construction from './construction'
+export { constructDrawing, constructionSchema, editPlan, expandRecipe, type StudyRecipe, type ConstructionPlan, type ConstructionItem, type StudyReport } from './construction'
+export { studyNode } from './construction/native'
+export { studySource, planSchema, operations as constructionOperations } from './construction/source'
 // Public package surface.
 
 export { SvgAgent, type SvgAgentOptions } from './engine'

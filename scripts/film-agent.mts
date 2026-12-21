@@ -341,7 +341,20 @@ async function main() {
         await page.goto(`http://127.0.0.1:${address.port}/film.html`);
         await page.waitForFunction(() => !!(window as any).filmCapture);
         await page.addStyleTag({ content: `body{margin:0}main{padding:0;margin:0;max-width:none}main>*:not(#stage){display:none!important}#stage{width:${film.width}px;height:${film.height}px;aspect-ratio:auto;border:0;box-shadow:none}` });
-        await page.evaluate(f => (window as any).filmCapture.load(f), {...film, audio:undefined});
+        // A long drawing reel can exceed Chromium's message size when all of
+        // its SVGs travel in one evaluate(). Transfer inert JSON in bounded
+        // pieces. Parse and validate once, without exposing media on a URL.
+        const payload = JSON.stringify({ ...film, audio: undefined });
+        const chunks = await page.evaluateHandle((): string[] => []);
+        try {
+            const partSize = 2 * 1024 * 1024;
+            for (let start = 0; start < payload.length; start += partSize) {
+                await chunks.evaluate((parts, part) => { parts.push(part); }, payload.slice(start, start + partSize));
+            }
+            await chunks.evaluate(parts => (window as any).filmCapture.load(JSON.parse(parts.join(''))));
+        } finally {
+            await chunks.dispose();
+        }
         if (freshSvg) manifest.freshSvg = true;
         if (verifyAll) manifest.verifyAll = true;
         const snapshot = async () => {

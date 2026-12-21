@@ -1,0 +1,224 @@
+{
+  "camera": {
+    "projection": "perspective",
+    "target": [
+      -0.609410983610557,
+      -0.6875755610702485,
+      -2.1212777259361615
+    ],
+    "azimuth": -48,
+    "elevation": 21,
+    "roll": 0,
+    "distance": 13.704761997386749,
+    "fov": 36,
+    "span": 9,
+    "shift": [
+      0,
+      0
+    ]
+  },
+  "items": [
+    {
+      "id": "runner",
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "type": "figure",
+      "story": "A gust catches the climber off guard",
+      "phase": "airborne",
+      "support": "none",
+      "balance": false,
+      "heads": 8.17,
+      "build": 1.09,
+      "shoulders": 1.92,
+      "hips": 1.29,
+      "hipTilt": 3,
+      "pelvicPitch": 3,
+      "lean": -6,
+      "forward": -58,
+      "twist": -21,
+      "ribTilt": 5,
+      "head": [
+        -5,
+        17.700000000000003,
+        -5
+      ],
+      "faceDetail": "portrait",
+      "face": {
+        "jaw": 1.054,
+        "nose": 0.82,
+        "eyeModel": "surface",
+        "roundness": 0,
+        "browTilt": -0.57,
+        "eye": 1,
+        "gaze": [
+          0,
+          0
+        ],
+        "brow": 0.56,
+        "smile": -0.34,
+        "purse": 0,
+        "mouthTilt": 0,
+        "blink": 0,
+        "mouth": 0.68,
+        "expressive": 0.67,
+        "freckles": true,
+        "hair": "crop",
+        "hairColor": "#463334",
+        "iris": "#49787a"
+      },
+      "color": "#ddb593",
+      "leftArm": {
+        "spread": 26,
+        "swing": -21.9,
+        "bend": 30,
+        "swivel": -71,
+        "pronation": 55,
+        "shrug": 0,
+        "wrist": [
+          0,
+          0,
+          0
+        ],
+        "hand": {
+          "spread": 1,
+          "cup": 0.3,
+          "bends": [
+            [
+              8,
+              14,
+              6
+            ],
+            [
+              12,
+              17,
+              8
+            ],
+            [
+              16,
+              24,
+              12
+            ],
+            [
+              21,
+              27,
+              14
+            ]
+          ],
+          "thumb": [
+            19,
+            36,
+            17,
+            13
+          ]
+        }
+      },
+      "rightArm": {
+        "spread": 100,
+        "swing": 30.1,
+        "bend": 7,
+        "swivel": -22,
+        "pronation": 55,
+        "shrug": 0,
+        "wrist": [
+          0,
+          0,
+          0
+        ],
+        "hand": {
+          "spread": 1,
+          "cup": 0.3,
+          "bends": [
+            [
+              8,
+              14,
+              6
+            ],
+            [
+              12,
+              17,
+              8
+            ],
+            [
+              16,
+              24,
+              12
+            ],
+            [
+              21,
+              27,
+              14
+            ]
+          ],
+          "thumb": [
+            19,
+            36,
+            17,
+            13
+          ]
+        }
+      },
+      "leftLeg": {
+        "stance": 17,
+        "swing": -7,
+        "bend": 75,
+        "swivel": 0,
+        "foot": [
+          0,
+          14,
+          0
+        ],
+        "toes": [
+          0,
+          9,
+          12,
+          15,
+          19
+        ]
+      },
+      "rightLeg": {
+        "stance": 2,
+        "swing": 36,
+        "bend": 66,
+        "swivel": 0,
+        "foot": [
+          0,
+          -9,
+          0
+        ],
+        "toes": [
+          0,
+          9,
+          12,
+          15,
+          19
+        ]
+      },
+      "muscleView": "surface",
+      "muscles": "shape",
+      "finish": "figure",
+      "garment": "unitard",
+      "fabric": "#327682",
+      "sockets": [],
+      "handSize": 0.79,
+      "footSize": 1
+    }
+  ],
+  "spot": {
+    "pass": "finish"
+  },
+  "paper": "#ffffff",
+  "ink": "#16141a",
+  "weight": 0.92,
+  "layers": [
+    "ink"
+  ]
+}

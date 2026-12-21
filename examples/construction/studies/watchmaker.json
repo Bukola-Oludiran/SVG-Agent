@@ -1,0 +1,182 @@
+{
+  "camera": {
+    "azimuth": -29,
+    "elevation": 2,
+    "target": [
+      -0.142,
+      -0.19,
+      0.01
+    ],
+    "distance": 7.063,
+    "roll": 0,
+    "fov": 20
+  },
+  "layers": [
+    "ink",
+    "values"
+  ],
+  "weight": 1.34,
+  "light": {
+    "mode": "flat"
+  },
+  "ink": "#321f33",
+  "paper": "#fffdf6",
+  "checks": [
+    {
+      "id": "eyes",
+      "kind": "distance",
+      "from": "pilot/left-eye",
+      "to": "pilot/right-eye",
+      "space": "page",
+      "show": true
+    },
+    {
+      "id": "face-thirds",
+      "kind": "ratio",
+      "from": "pilot/brow",
+      "to": "pilot/nose",
+      "reference": [
+        "pilot/nose",
+        "pilot/chin"
+      ],
+      "space": "page"
+    }
+  ],
+  "guides": [
+    {
+      "item": "pilot",
+      "layers": [
+        "forms",
+        "gesture"
+      ]
+    },
+    {
+      "item": "pilot",
+      "layers": [
+        "landmarks"
+      ],
+      "repeat": 1,
+      "marks": [
+        "chin",
+        "eyes",
+        "brow",
+        "nose",
+        "lips",
+        "hairline"
+      ]
+    },
+    {
+      "item": "right-ring",
+      "layers": [
+        "forms",
+        "landmarks"
+      ],
+      "repeat": 2
+    },
+    {
+      "item": "left-ring",
+      "layers": [
+        "forms",
+        "landmarks"
+      ],
+      "repeat": 2
+    },
+    {
+      "item": "uniform",
+      "layers": [
+        "forms"
+      ],
+      "repeat": 3
+    },
+    {
+      "item": "uniform",
+      "layers": [
+        "gesture"
+      ],
+      "repeat": 3
+    },
+    {
+      "item": "throat",
+      "layers": [
+        "forms"
+      ],
+      "repeat": 3
+    },
+    {
+      "item": "throat",
+      "layers": [
+        "gesture"
+      ],
+      "repeat": 3
+    },
+    {
+      "item": "starboard-sleeve",
+      "layers": [
+        "forms"
+      ],
+      "repeat": 3
+    },
+    {
+      "item": "starboard-sleeve",
+      "layers": [
+        "gesture"
+      ],
+      "repeat": 3
+    },
+    {
+      "item": "port-sleeve",
+      "layers": [
+        "forms"
+      ],
+      "repeat": 3
+    },
+    {
+      "item": "port-sleeve",
+      "layers": [
+        "gesture"
+      ],
+      "repeat": 3
+    }
+  ],
+  "items": [
+    {"type":"head","id":"pilot","hair":"coils","expressive":0.99,"jaw":0.981,"nose":0.599,"eye":0.945,"smile":0.953,"mouth":0.857,"freckles":true,"brow":0.387,"gaze":[0.148,0.163],"rotate":[-1,-4,0],"color":"#bc6c49","iris":"#a94d24","hairColor":"#472f46","bust":false,"roundness":0.788,"browTilt":-0.289,"eyeModel":"sphere"},
+    {"type":"lathe","id":"headband","mount":{"item":"pilot","pin":"base"},"at":[0,0.239,-0.054],"rotate":[0,88,0],"aspect":1.15,"profile":[[0.395,-0.045],[0.435,-0.043],[0.44,-0.03],[0.441,0.03],[0.435,0.043],[0.398,0.045]],"loop":true,"seams":[2,3],"segments":56,"color":"#803832","weight":0.69,"bands":[null,null,"#ffb940",null]},
+    {"type":"lathe","id":"right-ring","mount":{"item":"pilot","pin":"base"},"at":[-0.153,0.294,0.394],"rotate":[-19,-12,0],"segments":48,"profile":[[0.121,-0.055],[0.149,-0.042],[0.154,-0.012],[0.143,0.006],[0.138,0.045],[0.143,0.052],[0.143,0.078],[0.132,0.085],[0.117,0.085],[0.111,0.069],[0.109,-0.023]],"seams":[3,6,8],"loop":true,"color":"#ffb940","crease":67,"weight":0.92,"bands":[null,"#b9612c","#ffb940","#af6c38","#ffe5ae","#ffb940","#e28132","#ffb940","#7c3e2a"]},
+    {"type":"lathe","id":"right-glass","mount":{"item":"right-ring","pin":"origin"},"profile":[[0.121,0.053],[0.113,0.075],[0.089,0.089],[0.069,0.094],[0.042,0.098],[0.01,0.099]],"segments":40,"color":"#267889","weight":0.52},
+    {"type":"solid","id":"right-strap-end","shape":"rounded-box","mount":{"item":"pilot","pin":"base"},"at":[-0.3345,0.265,0.286],"size":[0.061,0.102,0.219],"rotate":[37,0,0],"facets":12,"color":"#af5835"},
+    {"type":"solid","id":"right-fastener","shape":"cylinder","mount":{"item":"pilot","pin":"base"},"at":[-0.3818,0.265,0.306],"size":[0.044,0.03,0.044],"rotate":[38,0,90],"facets":14,"color":"#ffbf46"},
+    {"type":"lathe","id":"right-earring","mount":{"item":"pilot","pin":"right-ear"},"profile":[[0.016,-0.007],[0.027,-0.006],[0.027,0.01],[0.016,0.009]],"loop":true,"segments":20,"at":[-0.043,-0.115,0.046],"rotate":[-34,0,0],"color":"#e0a951","weight":0.72},
+    {"type":"solid","id":"right-pendant","mount":{"item":"pilot","pin":"right-ear"},"shape":"box","size":[0.072,0.072,0.014],"rotate":[-34,0,-45],"at":[-0.046,-0.181,0.047],"color":"#ffb939"},
+    {"type":"lathe","id":"left-ring","mount":{"item":"pilot","pin":"base"},"at":[0.153,0.294,0.394],"rotate":[19,-12,0],"segments":48,"profile":[[0.121,-0.055],[0.149,-0.042],[0.154,-0.012],[0.143,0.006],[0.138,0.045],[0.143,0.052],[0.143,0.078],[0.132,0.085],[0.117,0.085],[0.111,0.069],[0.109,-0.023]],"seams":[3,6,8],"loop":true,"color":"#ffb940","crease":67,"weight":0.92,"bands":[null,"#b9612c","#ffb940","#af6c38","#ffe5ae","#ffb940","#e28132","#ffb940","#7c3e2a"]},
+    {"type":"lathe","id":"left-glass","mount":{"item":"left-ring","pin":"origin"},"profile":[[0.121,0.053],[0.113,0.075],[0.089,0.089],[0.069,0.094],[0.042,0.098],[0.01,0.099]],"segments":40,"color":"#267889","weight":0.52},
+    {"type":"solid","id":"left-strap-end","shape":"rounded-box","mount":{"item":"pilot","pin":"base"},"at":[0.3345,0.265,0.286],"size":[0.061,0.102,0.219],"rotate":[-37,0,0],"facets":12,"color":"#af5835"},
+    {"type":"solid","id":"left-fastener","shape":"cylinder","mount":{"item":"pilot","pin":"base"},"at":[0.3818,0.265,0.306],"size":[0.044,0.03,0.044],"rotate":[-38,0,-90],"facets":14,"color":"#ffbf46"},
+    {"type":"lathe","id":"left-earring","mount":{"item":"pilot","pin":"left-ear"},"profile":[[0.016,-0.007],[0.027,-0.006],[0.027,0.01],[0.016,0.009]],"loop":true,"segments":20,"at":[0.043,-0.115,0.046],"rotate":[34,0,0],"color":"#e0a951","weight":0.72},
+    {"type":"solid","id":"left-pendant","mount":{"item":"pilot","pin":"left-ear"},"shape":"box","size":[0.072,0.072,0.014],"rotate":[34,0,-45],"at":[0.046,-0.181,0.047],"color":"#ffb939"},
+    {"type":"stroke","id":"bridge","mount":{"item":"pilot","pin":"base"},"points":[[-0.06,0.293,0.458],[-0.03,0.308,0.493],[0,0.317,0.5],[0.03,0.308,0.493],[0.06,0.293,0.458]],"thickness":0.016,"color":"#452e32"},
+    {"type":"loft","rotate":[0,0,-90],"id":"throat","sections":[{"x":0.085,"low":-0.149,"high":0.149,"halfWidth":0.14,"offset":-0.117,"power":1},{"x":0.29,"low":-0.173,"high":0.173,"halfWidth":0.19,"offset":-0.153,"power":1},{"x":0.52,"low":-0.161,"high":0.161,"halfWidth":0.188,"offset":-0.121,"power":1},{"x":0.72,"low":-0.244,"high":0.244,"halfWidth":0.213,"offset":-0.12,"power":1}],"color":"#bc6c49","along":7,"around":20},
+    {"type":"loft","id":"uniform","rotate":[0,0,-90],"color":"#dc4930","sections":[{"x":0.567,"low":-0.207,"high":0.207,"halfWidth":0.219,"offset":-0.125,"power":0.7},{"x":0.632,"low":-0.295,"high":0.295,"halfWidth":0.252,"offset":-0.14,"power":0.7},{"x":0.708,"low":-0.468,"high":0.468,"halfWidth":0.27,"offset":-0.132,"power":0.7},{"x":0.782,"low":-0.646,"high":0.646,"halfWidth":0.29,"offset":-0.128,"power":0.7},{"x":0.87,"low":-0.74,"high":0.74,"halfWidth":0.34,"offset":-0.127,"power":0.7},{"x":1.01,"low":-0.797,"high":0.797,"halfWidth":0.356,"offset":-0.113,"power":0.7},{"x":1.12,"low":-0.825,"high":0.825,"halfWidth":0.378,"offset":-0.128,"power":0.7},{"x":1.15,"low":-0.781,"high":0.781,"halfWidth":0.372,"offset":-0.11,"power":0.7}],"along":23,"around":52,"contours":[1.114],"details":[{"mode":"wrap","points":[[0.885,-0.543],[0.927,-0.476],[0.994,-0.442],[1.048,-0.471]],"pen":"crease","width":0.84},{"mode":"wrap","points":[[0.885,0.543],[0.927,0.476],[0.994,0.442],[1.048,0.471]],"pen":"crease","width":0.84}]},
+    {"type":"lathe","id":"collar","at":[0,-0.613,-0.12],"rotate":[0,96,3],"aspect":1.06,"profile":[[0.2311,-0.151],[0.3236,-0.133],[0.3386,-0.118],[0.3526,-0.05],[0.3643,0.036],[0.3613,0.108],[0.3289,0.156],[0.2216,0.151]],"loop":true,"seams":[2,5],"color":"#c6362c","bands":[null,"#ffb940","#dc4930"]},
+    {"type":"lathe","id":"neckerchief","at":[0,-0.584,-0.037],"rotate":[0,114,-5],"aspect":1.08,"profile":[[0.204,-0.109],[0.241,-0.128],[0.268,-0.106],[0.28,-0.084],[0.26,-0.043],[0.269,-0.024],[0.281,0.032],[0.308,0.078],[0.313,0.097],[0.291,0.123],[0.221,0.149]],"loop":true,"seams":[3,5,7],"color":"#fff2d4","bands":[null,"#ffe5ae",null,null,"#ffb940"]},
+    {"type":"patch","id":"starboard-lapel","rails":[[[-0.211,-0.524,0.123],[-0.245,-0.68,0.248],[-0.105,-0.898,0.283],[-0.026,-1.139,0.261]],[[-0.304,-0.514,0.061],[-0.363,-0.704,0.227],[-0.2297,-0.872,0.254],[-0.063,-1.128,0.289]],[[-0.3281,-0.516,-0.116],[-0.466,-0.737,0.181],[-0.2475,-0.939,0.239],[-0.109,-1.11,0.276]]],"steps":8,"color":"#c6362c","seams":[0.063,0.19,0.815,0.94],"weight":1.02,"bands":[{"direction":"across","start":0.064,"end":0.18,"color":"#ffb940"},{"direction":"across","start":0.818,"end":0.94,"color":"#f29b36"}]},
+    {"type":"loft","id":"starboard-sleeve","rotate":[0,0,-90],"at":[-0.674,0,-0.137],"sections":[{"x":0.81,"low":-0.069,"high":0.069,"halfWidth":0.053,"offset":0,"power":0.7},{"x":0.85,"low":-0.111,"high":0.111,"halfWidth":0.145,"offset":0,"power":0.7},{"x":0.963,"low":-0.155,"high":0.155,"halfWidth":0.226,"offset":0.002,"power":0.7},{"x":1.1,"low":-0.224,"high":0.224,"halfWidth":0.29,"offset":0.004,"power":0.7},{"x":1.134,"low":-0.204,"high":0.204,"halfWidth":0.278,"offset":0,"power":0.7}],"color":"#c6362c","contours":[0.907,1.092],"contact":true,"along":13,"around":30,"sockets":[{"id":"badge","x":1.012,"turn":-0.108}]},
+    {"type":"patch","id":"starboard-guard","rails":[[[-0.311,-0.684,-0.027],[-0.486,-0.6986,-0.027],[-0.635,-0.7538,-0.027],[-0.712,-0.823,-0.027],[-0.739,-0.874,-0.027]],[[-0.311,-0.669,-0.112],[-0.486,-0.6896,-0.112],[-0.635,-0.7468,-0.112],[-0.712,-0.823,-0.112],[-0.739,-0.874,-0.112]],[[-0.311,-0.672,-0.214],[-0.486,-0.6914,-0.214],[-0.635,-0.7482,-0.214],[-0.712,-0.823,-0.214],[-0.739,-0.874,-0.214]],[[-0.311,-0.687,-0.289],[-0.486,-0.7004,-0.289],[-0.635,-0.7552,-0.289],[-0.712,-0.823,-0.289],[-0.739,-0.874,-0.289]]],"color":"#ffb940","seams":[0.08,0.92],"steps":6,"contours":[0.9],"bands":[{"direction":"across","start":0.11,"end":0.89,"color":"#263b59"}]},
+    {"type":"patch","id":"port-lapel","rails":[[[0.211,-0.524,0.123],[0.245,-0.68,0.248],[0.105,-0.898,0.283],[0.026,-1.139,0.261]],[[0.304,-0.514,0.061],[0.363,-0.704,0.227],[0.2297,-0.872,0.254],[0.063,-1.128,0.289]],[[0.3281,-0.516,-0.116],[0.466,-0.737,0.181],[0.2475,-0.939,0.239],[0.109,-1.11,0.276]]],"steps":8,"color":"#c6362c","seams":[0.063,0.19,0.815,0.94],"weight":1.02,"bands":[{"direction":"across","start":0.064,"end":0.18,"color":"#ffb940"},{"direction":"across","start":0.818,"end":0.94,"color":"#f29b36"}]},
+    {"type":"loft","id":"port-sleeve","rotate":[0,0,-90],"at":[0.674,0,-0.137],"sections":[{"x":0.81,"low":-0.069,"high":0.069,"halfWidth":0.053,"offset":0,"power":0.7},{"x":0.85,"low":-0.111,"high":0.111,"halfWidth":0.145,"offset":0,"power":0.7},{"x":0.963,"low":-0.155,"high":0.155,"halfWidth":0.226,"offset":0.002,"power":0.7},{"x":1.1,"low":-0.224,"high":0.224,"halfWidth":0.29,"offset":0.004,"power":0.7},{"x":1.134,"low":-0.204,"high":0.204,"halfWidth":0.278,"offset":0,"power":0.7}],"color":"#c6362c","contours":[0.907,1.092],"contact":true,"along":13,"around":30,"sockets":[{"id":"badge","x":1.012,"turn":0.108}]},
+    {"type":"patch","id":"port-guard","rails":[[[0.311,-0.684,-0.027],[0.486,-0.6986,-0.027],[0.635,-0.7538,-0.027],[0.712,-0.823,-0.027],[0.739,-0.874,-0.027]],[[0.311,-0.669,-0.112],[0.486,-0.6896,-0.112],[0.635,-0.7468,-0.112],[0.712,-0.823,-0.112],[0.739,-0.874,-0.112]],[[0.311,-0.672,-0.214],[0.486,-0.6914,-0.214],[0.635,-0.7482,-0.214],[0.712,-0.823,-0.214],[0.739,-0.874,-0.214]],[[0.311,-0.687,-0.289],[0.486,-0.7004,-0.289],[0.635,-0.7552,-0.289],[0.712,-0.823,-0.289],[0.739,-0.874,-0.289]]],"color":"#ffb940","seams":[0.08,0.92],"steps":6,"contours":[0.9],"bands":[{"direction":"across","start":0.11,"end":0.89,"color":"#263b59"}]},
+    {"type":"patch","id":"bib","rails":[[[-0.168,-0.704,0.193],[-0.138,-0.879,0.236],[-0.054,-1.132,0.272]],[[0,-0.697,0.245],[0,-0.924,0.289],[0,-1.142,0.289]],[[0.169,-0.704,0.191],[0.138,-0.879,0.233],[0.054,-1.132,0.27]]],"color":"#263b59","seams":[0.45,0.56]},
+    {"type":"lathe","id":"brooch","profile":[[0.043,-0.014],[0.091,-0.01],[0.101,0.002],[0.104,0.031],[0.092,0.042],[0.078,0.042],[0.073,0.037],[0.051,0.037],[0.021,0.052]],"at":[0,-0.746,0.252],"rotate":[0,-17,0],"color":"#ffb940","seams":[4,5,7],"ribs":8,"segments":40,"bands":[null,null,null,"#ffe5ae","#ffb940",null,"#267889","#263b59"]},
+    {"type":"solid","id":"inlay","mount":{"item":"brooch","pin":"origin"},"shape":"box","at":[0,0,0.056],"rotate":[0,0,45],"size":[0.057,0.057,0.02],"color":"#2c575f"},
+    {"type":"lathe","id":"starboard-insignia","at":[0,0,0.006],"rotate":[0,0,0],"profile":[[0.075,-0.031],[0.095,-0.026],[0.096,0.005],[0.091,0.017],[0.078,0.017],[0.074,0.011],[0.02,0.011]],"seams":[3,4],"color":"#263b59","segments":33,"weight":0.76,"mount":{"item":"starboard-sleeve","pin":"socket-badge"},"bands":[null,null,"#ffb940","#ffb940","#dc4930"]},
+    {"type":"stroke","mount":{"item":"starboard-insignia","pin":"origin"},"id":"starboard-star","points":[[0,0.064,0.023],[0.013,0.0225,0.023],[0.0554,0.032,0.023],[0.026,0,0.023],[0.0554,-0.032,0.023],[0.013,-0.0225,0.023],[0,-0.064,0.023],[-0.013,-0.0225,0.023],[-0.0554,-0.032,0.023],[-0.026,0,0.023],[-0.0554,0.032,0.023],[-0.013,0.0225,0.023]],"closed":true,"path":"polyline","width":1.46,"color":"#ffb940"},
+    {"type":"solid","id":"starboard-rivet","shape":"ellipsoid","at":[-0.574,-0.709,-0.128],"size":[0.069,0.026,0.068],"rotate":[0,0,22],"facets":14,"color":"#86463d"},
+    {"type":"lathe","id":"port-insignia","at":[0,0,0.006],"rotate":[0,0,0],"profile":[[0.075,-0.031],[0.095,-0.026],[0.096,0.005],[0.091,0.017],[0.078,0.017],[0.074,0.011],[0.02,0.011]],"seams":[3,4],"color":"#263b59","segments":33,"weight":0.76,"mount":{"item":"port-sleeve","pin":"socket-badge"},"bands":[null,null,"#ffb940","#ffb940","#dc4930"]},
+    {"type":"stroke","mount":{"item":"port-insignia","pin":"origin"},"id":"port-star","points":[[0,0.064,0.023],[0.013,0.0225,0.023],[0.0554,0.032,0.023],[0.026,0,0.023],[0.0554,-0.032,0.023],[0.013,-0.0225,0.023],[0,-0.064,0.023],[-0.013,-0.0225,0.023],[-0.0554,-0.032,0.023],[-0.026,0,0.023],[-0.0554,0.032,0.023],[-0.013,0.0225,0.023]],"closed":true,"path":"polyline","width":1.46,"color":"#ffb940"},
+    {"type":"solid","id":"port-rivet","shape":"ellipsoid","at":[0.574,-0.709,-0.128],"size":[0.069,0.026,0.068],"rotate":[0,0,-22],"facets":14,"color":"#86463d"},
+    {"type":"patch","id":"tail-ribbon","mount":{"item":"pilot","pin":"base"},"steps":6,"rails":[[[-0.284,0.182,-0.341],[-0.313,0.138,-0.5],[-0.384,0.152,-0.734],[-0.46,0.078,-0.994],[-0.483,0.155,-1.13]],[[-0.246,0.182,-0.341],[-0.275,0.138,-0.5],[-0.346,0.203,-0.734],[-0.422,0.153,-0.994],[-0.445,0.2095,-1.196]],[[-0.284,0.182,-0.341],[-0.313,0.138,-0.5],[-0.384,0.254,-0.734],[-0.46,0.228,-0.994],[-0.483,0.264,-1.13]]],"color":"#d24332","bands":[{"direction":"across","start":0.073,"end":0.17,"color":"#ffb539"},{"direction":"across","start":0.815,"end":0.93,"color":"#ffb539"}],"seams":[0.163,0.833]},
+    {"type":"patch","id":"lower-ribbon","mount":{"item":"pilot","pin":"base"},"steps":6,"rails":[[[-0.284,0.153,-0.341],[-0.313,0.109,-0.5],[-0.384,0.123,-0.734],[-0.391,-0.093,-0.994],[-0.4105,-0.095,-1.13]],[[-0.246,0.153,-0.341],[-0.275,0.109,-0.5],[-0.346,0.174,-0.734],[-0.353,-0.018,-0.994],[-0.3725,-0.0405,-1.196]],[[-0.284,0.153,-0.341],[-0.313,0.109,-0.5],[-0.384,0.225,-0.734],[-0.391,0.057,-0.994],[-0.4105,0.014,-1.13]]],"color":"#d24332","bands":[{"direction":"across","start":0.073,"end":0.17,"color":"#ffb539"},{"direction":"across","start":0.815,"end":0.93,"color":"#ffb539"}],"seams":[0.163,0.833]},
+    {"id":"bow","type":"solid","mount":{"item":"pilot","pin":"base"},"at":[-0.301,0.146,-0.396],"shape":"rounded-box","rotate":[-31,0,-13],"size":[0.133,0.126,0.12],"color":"#ffc353","facets":12},
+    {"id":"right-drop","type":"solid","mount":{"item":"right-pendant","pin":"origin"},"shape":"box","at":[0,0,0.0076],"size":[0.046,0.046,0.0087],"color":"#267889"},
+    {"id":"left-drop","type":"solid","mount":{"item":"left-pendant","pin":"origin"},"shape":"box","at":[0,0,0.0076],"size":[0.046,0.046,0.0087],"color":"#267889"}
+  ]
+}

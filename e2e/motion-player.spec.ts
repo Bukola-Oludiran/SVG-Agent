@@ -79,9 +79,19 @@ test('missing targets are skipped with diagnostics and resize keeps pixel amplit
       { observeVisibility: false },
     )
     player.seek(1)
+    // Wait for layout and the player's resize handler even under load.
+    const resized = new Promise<void>((resolve) => {
+      const observer = new ResizeObserver(([entry]) => {
+        if (entry?.contentRect.width !== 256 || entry.contentRect.height !== 256)
+          return
+        observer.disconnect()
+        requestAnimationFrame(() => resolve())
+      })
+      observer.observe(svg)
+    })
     svg.style.width = '256px'
     svg.style.height = '256px'
-    await new Promise((r) => setTimeout(r, 100))
+    await resized
     const moved = el.getBoundingClientRect().top
     player.revert()
     const rest = el.getBoundingClientRect().top

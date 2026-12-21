@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "type": "foot",
+      "id": "foot",
+      "side": "left",
+      "load": 0.89,
+      "arch": 1.095
+    }
+  ],
+  "camera": {
+    "projection": "orthographic",
+    "azimuth": -61,
+    "elevation": -53,
+    "target": [
+      0,
+      -0.001,
+      0.261
+    ],
+    "span": 1.62
+  },
+  "size": 1856,
+  "weight": 0.897,
+  "ink": "#211e2b",
+  "paper": "#ffffff",
+  "layers": [
+    "ink"
+  ],
+  "spot": {
+    "pass": "contour",
+    "line": "brush"
+  }
+}

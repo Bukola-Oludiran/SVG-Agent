@@ -1,3 +1,4 @@
+import { study, drawStudy } from '../construction/native'
 import { bakePerspective } from './bake'
 import { IDENT, mul, type Mat } from '../coords/mat'
 import { matrix } from './cast'
@@ -32,6 +33,7 @@ export const designSchema = z.discriminatedUnion('type', [
   accessory,
   portrait,
   castShadow,
+  study,
 ])
 export type Design = z.infer<typeof designSchema>
 const fields = new Set(['id', 'translate', 'rotate', 'scale', 'clip', 'opacity', 'mask'])
@@ -60,6 +62,7 @@ const lists = new Set([
   'thumb',
 ])
 const words = new Set([
+  'recipe',
   'keySpace',
   'pupilShape',
   'reflection',
@@ -102,6 +105,7 @@ export function parseDesign(tag: string, attrs: Record<string, string>) {
   return designSchema.parse(params)
 }
 function construct(id: string, r: Design, joints?: Record<string, Landmark>): Drawing {
+  if (r.type === 'Study') return drawStudy(id, r)
   if (r.type === 'CastShadow') return { parts: [] }
   if (r.type === 'Portrait') return drawPortrait(id, r)
   if (r.type === 'Accessory') return drawAccessory(id, r)
@@ -212,6 +216,10 @@ function expandDesign(
       }
       const drawing = construct(s.id, parsed, joints)
       if (drawing.controls) controls[s.id] = drawing.controls
+      if (parsed.type === 'Study') {
+        const report = drawing.controls as import('../construction').StudyReport
+        warnings.push(...report.warnings)
+      }
       for (const def of drawing.defs ?? []) {
         reserve(def.id)
         defs.push(def)

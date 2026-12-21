@@ -1,4 +1,4 @@
 interface:
   display_name: "SVG-Agent Animate"
-  short_description: "Time dialogue, expressions and contact across turns"
+  short_description: "Time acting, motion paths, balance, cloth and exposures"
   default_prompt: "Use $svg-agent-animate to animate the performance and inspect speech, turns and contact."

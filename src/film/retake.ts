@@ -9,6 +9,8 @@ export type Range = [number, number]
 export type Caption = { start: number; end: number; line: string; name: string }
 export type Source = {
   film: FilmProject
+  // Older journals include the original production labels in their approval digest.
+  subjects?: { attachment: string; prop: string; weather: string }
   master?: { wav: string; terms: string }
   reaction?: { shot: string; frame: number; targets: string[] }
   paint?: { shot: string; id: string; from: string }
@@ -359,7 +361,12 @@ export function buildRetake(src: Source, raw: unknown) {
         old: [start, end],
         next: [start, end],
         keys: [],
-        links: ['paint', 'bearing: inherited', 'compass: protected', 'frames'],
+        links: [
+          'paint',
+          (src.subjects?.attachment ?? 'bearing') + ': inherited',
+          (src.subjects?.prop ?? 'compass') + ': protected',
+          'frames',
+        ],
       })
     }
   }
@@ -397,7 +404,7 @@ export function buildRetake(src: Source, raw: unknown) {
         'exposures',
         'head: protected',
         'camera: protected',
-        'snow: protected',
+        (src.subjects?.weather ?? 'snow') + ': protected',
         'score: protected',
         'frames',
       ],

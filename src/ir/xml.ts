@@ -1433,7 +1433,15 @@ function esc(s: string): string {
 }
 function attrStr(at: Record<string, string>): string {
   return Object.entries(at)
-    .map(([k, v]) => ` ${k}="${esc(v)}"`)
+    .map(([k, v]) => {
+      // Study plans are JSON. Single-quoted XML keeps the JSON quotes literal
+      // and readable, even for a large scene. Retain parser entity limits.
+      if (k === 'recipe') {
+        const value = v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/'/g, '&apos;')
+        return " recipe='" + value + "'"
+      }
+      return ` ${k}="${esc(v)}"`
+    })
     .join('')
 }
 class Writer {

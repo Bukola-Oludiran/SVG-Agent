@@ -4,6 +4,7 @@ import { compileMotion } from '../../src/motion/core'
 import { svgRenderer } from '../../src/motion/svg-player'
 import { measureContacts } from '../../src/motion/contact-evidence'
 import { sanitizeSvg } from '../../src/motion/svg-import'
+import { createEditor } from './editor'
 import type { Library, Entry } from './motion'
 
 const el = (id: string) => document.getElementById(id)!
@@ -37,13 +38,27 @@ function seek(f: number) {
   slider.value = String(f)
   player?.seek(+slider.value / current.recipe.fps / rate)
 }
+const editor = createEditor(
+  data,
+  () => {
+    const frame = +slider.value
+    show(current)
+    slider.dataset.sought = 'yes'
+    seek(frame)
+  },
+  (f) => {
+    slider.dataset.sought = 'yes'
+    seek(f)
+  },
+)
 function show(e: Entry) {
   pause()
   player?.destroy()
   delete slider.dataset.sought
   current = e
+  editor.select(e)
   const rig = data.rigs[actor]
-  mapped = retargetAction(rig.rest, rig.profile, e.recipe)
+  mapped = retargetAction(rig.rest, rig.profile, editor.recipe())
   const { action, project } = mapped
   project.motion.previewDuration = action.keys.length / action.fps
   if (project.asset.kind !== 'svg') throw Error('SVG profile required')
@@ -67,7 +82,13 @@ function show(e: Entry) {
   timeline.replaceChildren()
   for (let i = 0; i <= last; i++) {
     const bar = document.createElement('i')
-    bar.className = gap(i) ? 'gap' : i >= start && i < end ? '' : 'free'
+    bar.className = editor.pinned(i)
+      ? 'pin'
+      : gap(i)
+        ? 'gap'
+        : i >= start && i < end
+          ? ''
+          : 'free'
     bar.style.flex = '1'
     timeline.append(bar)
   }
@@ -103,6 +124,7 @@ function show(e: Entry) {
           e.longestGap +
           ' frames'
         if (playing && t * rate * fps >= last) pause()
+        editor.frame(frame, playing, mapped.action)
       },
     },
   )
@@ -146,6 +168,7 @@ function filter() {
     list.textContent = 'No matches. The preview still shows the last selection.'
   else show(options.includes(current) ? current : options[0]!)
   list.scrollTop = 0
+  editor.labels()
 }
 for (const id of ['kind', 'person', 'quality']) el(id).onchange = filter
 for (const name of ['robot', 'fox'] as const)
@@ -158,11 +181,12 @@ for (const name of ['robot', 'fox'] as const)
     seek(frame)
   }
 play.onclick = () => {
-  if (playing) return pause()
+  if (playing) return seek(+slider.value)
   if (+slider.value >= +slider.max || !slider.dataset.sought) seek(0)
   slider.dataset.sought = 'yes'
   playing = true
   play.textContent = 'Pause'
+  editor.frame(+slider.value, true, mapped.action)
   player?.play()
 }
 slider.oninput = () => {
@@ -200,7 +224,7 @@ for (const id of [
   el(id).onclick = () => {
     const rig = data.rigs[actor]
     const value = {
-      recipe: current.recipe,
+      recipe: editor.recipe(),
       reference: current.clip.reference,
       action: mapped.action,
       project: mapped.project,
@@ -218,6 +242,8 @@ for (const id of [
 }
 filter()
 access()
+editor.ready()
+if (location.hash === '#repair') el('edit-gap').click()
 
 // Verify the composed SVG at the same display size and with the same
 // renderer used by the gallery. Compare the wrist to every authored target.

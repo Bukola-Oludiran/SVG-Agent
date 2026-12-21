@@ -1,0 +1,122 @@
+{
+  "items": [
+    {
+      "type": "figure",
+      "id": "model",
+      "heads": 7.72,
+      "shoulders": 1.68,
+      "hips": 1.316,
+      "build": 1,
+      "physique": {
+        "template": "male"
+      },
+      "neck": {},
+      "faceDetail": "compact",
+      "face": {
+        "hair": "none",
+        "planes": {},
+        "eyeModel": "sphere",
+        "smile": 0.3
+      },
+      "story": "Lift both arms. Keep the two sides of the rib cage together.",
+      "leftArm": {
+        "raise": {
+          "plane": 25,
+          "elevation": 163
+        },
+        "bend": 9,
+        "swivel": 19,
+        "pronation": 103,
+        "hand": {
+          "spread": 0.475,
+          "bends": [
+            [
+              7,
+              7,
+              6
+            ],
+            [
+              8,
+              13,
+              8
+            ],
+            [
+              13,
+              18,
+              7
+            ],
+            [
+              18,
+              21,
+              12
+            ]
+          ]
+        }
+      },
+      "rightArm": {
+        "raise": {
+          "elevation": 155,
+          "plane": 14
+        },
+        "swivel": 47,
+        "bend": 33,
+        "pronation": 62
+      },
+      "leftLeg": {
+        "stance": -1,
+        "swing": 3,
+        "bend": 6,
+        "foot": [
+          7,
+          0,
+          0
+        ]
+      },
+      "rightLeg": {
+        "stance": -1,
+        "swing": 3,
+        "bend": 6,
+        "foot": [
+          -7,
+          0,
+          0
+        ]
+      },
+      "head": [
+        17,
+        -22,
+        0
+      ]
+    }
+  ],
+  "layers": [
+    "ink"
+  ],
+  "paper": "#ffffff",
+  "ink": "#191724",
+  "camera": {
+    "projection": "orthographic",
+    "target": [
+      -0.17674944366849693,
+      0.9898738890600128,
+      0.31739467271655813
+    ],
+    "azimuth": -25,
+    "elevation": -7,
+    "roll": 0,
+    "distance": 11.15073407791169,
+    "fov": 40,
+    "span": 11.15073407791169,
+    "shift": [
+      0,
+      0
+    ]
+  },
+  "size": 3150,
+  "spot": {
+    "pass": "contour",
+    "features": "portrait",
+    "line": "brush"
+  },
+  "weight": 0.851
+}

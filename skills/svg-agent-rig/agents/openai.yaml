@@ -1,4 +1,4 @@
 interface:
   display_name: "SVG-Agent Rig"
-  short_description: "Bind joints and verify grip and mesh attachments"
+  short_description: "Solve moving joints, grips, planted feet and surfaces"
   default_prompt: "Use $svg-agent-rig to check the rig, repair attachments and verify both sides of the turn."

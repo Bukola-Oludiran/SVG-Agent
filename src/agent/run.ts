@@ -1,3 +1,4 @@
+import { constructionAdvice } from '../construction/lookup'
 // The dedicated SVG-designer agent: a pi-coding-agent session whose tool surface IS the
 // svg-agent engine. The agent authors MoonXML, renders to see it, self-critiques, revises,
 // and finalizes — driving its own trajectory. The repo is the harness: .pi/SYSTEM.md is the
@@ -239,7 +240,7 @@ export async function runAgent(brief: string, opts: RunAgentOptions = {}): Promi
           `layer stack with named semantic groups. Use material, elevation, globalLight, ` +
           `boolean/offset/extrude, texture, and animation features only when the register calls for ` +
           `them. Render, explicitly inspect the composition, repair named elements with patch_design, ` +
-          `and finalize only when both the semantic plan and register commitment are visibly legible.\n\n${compileBenchArtStylePrompt(artStyle!)}\n\n` +
+          `and finalize only when both the semantic plan and register commitment are visibly legible.\n\n${constructionAdvice(brief)}\n\n${compileBenchArtStylePrompt(artStyle!)}\n\n` +
           compileBenchEngineCapabilityPrompt(artStyle!.registerId) +
           (opts.rasterAssets?.length
             ? `\n\n## Approved raster slots\n${opts.rasterAssets.map((asset) => `- ${asset.id}: ${asset.description} (${asset.width}x${asset.height}, ${asset.provenance.license}, source ${asset.provenance.sourceRef})`).join('\n')}\nReference only these ids with <RasterFragment>; never embed or invent asset payloads.`

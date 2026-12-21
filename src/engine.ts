@@ -5,6 +5,7 @@
 // This is the seam that later wraps as `tool:svg:generate` behind an
 // M-Ingress-style POST /v1/nodes/:id/call endpoint.
 
+import { constructDrawing, type ConstructionPlan, type StudyRecipe } from './construction'
 import { generate, type GenerateOptions, type GenerateResult } from './pipeline/generate'
 import { compileToSvg } from './compile/resolve'
 import { rasterize } from './raster/rasterize'
@@ -39,6 +40,13 @@ export class SvgAgent {
   }
 
   // ---- deterministic helpers (no API key) --------------------------------
+
+  /** Construct an editable drawing and its measured landmarks with no provider. */
+  construct(plan: ConstructionPlan | StudyRecipe) {
+    const result = constructDrawing(plan)
+    const { svg, warnings } = compileToSvg(result.document)
+    return { ...result, svg, warnings: [...result.report.warnings, ...warnings] }
+  }
 
   compile(doc: Document): { svg: string; warnings: string[] } {
     return compileToSvg(doc)

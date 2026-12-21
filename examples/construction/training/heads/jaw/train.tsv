@@ -1,0 +1,8 @@
+# Name, plate, mid ear x y, angle x y, base of chin x y. Image y runs down.
+# For the four constructions, scale the ear to 100, move the ear site to 95,68.
+# H81 is a tilted sketch scaled from x=744 y=1045 width 523 to 371. Use the swept underside.
+H72-plane H72 96 68 133 148 292 228
+H85-C H85 97 68 127 169 265 260
+H85-D H85 105 68 152 169 282 223
+H85-E H85 85 68 121 151 249 214
+H81-tilt H81 70 116 106 242 273 307

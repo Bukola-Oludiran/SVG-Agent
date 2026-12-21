@@ -1,9 +1,29 @@
 ---
 name: svg-agent-animate
-description: Animate SVG-Agent artwork using key poses, drawing exposures, blinks, guided inbetweens and contact checks. Time runs, jumps and climbs. Revise timing and inspect difficult frames.
+description: Animate SVG-Agent drawings with keys, exposures, guided inbetweens, acting, blinks and lip sync. Use motion paths, reach, balance, overlap, cloth, secondary motion, braking, full-body turns, runs and jumps. Review contact, timing and difficult frames.
 ---
 
 # Animate an existing drawing
+
+## Carry the forms through motion
+
+Start from the gesture, support and major volumes. Preserve model lengths as the pose and camera change. Check foreshortening, contact, overlap and the silhouette at keys, breakdowns and both sides of each visibility change. Repair the construction before smoothing the motion.
+
+Use `../svg-agent-draw/draw.sh study NEW_FOLDER plan.json` on the strongest pose. Follow the [drawing practice](../svg-agent-draw/references/practice.md).
+
+## Choose a motion system
+
+Search the [engine guide](../svg-agent-draw/references/engine.md) or run `scripts/animate.sh systems "stiff run"` from this skill. Use an existing method when it fits the action. Inspect its effect in the production take.
+
+- Use `library`, `repertoire`, `variants` and `reference` for compatible existing motion. Use `poses`, `interval` or `exposure` to author new drawings and timing.
+- Use `trace`, `event`, `reach`, `weightshift`, `bend` and `brake` for paths, support, joint shape and stops. Use `overlap`, `secondary`, `breeze` or `dynamics` to let loose parts follow the action.
+- Use `headturn`, `facebeat`, `beats` and `dialogue` for gaze, listening and speech. Play the lead, action and reaction at the intended speed.
+
+## Animate the approved construction
+
+For a [full-body turn](references/whole-body-turns.md), mark the support in stage space. Turn the pelvis, both legs and rib cage around that axis. Hide the head and costume to check the action. Search for `spin` to find this procedure.
+
+For a head turn, [build the whole head](../svg-agent-draw/references/working-methods.md#construct-the-whole-head) in its own frame. Follow each visible contour through both sides of a visibility change. Compare neighboring frames for abrupt changes in the jaw, cheek and mouth. For gaze and blinks, use the [shared eye study](../svg-agent-draw/references/working-methods.md#draw-a-turn-and-a-blink). It gives the visible lid margins and the pigment on the globe. Check the full blink and both sides of the turn in the exported frame.
 
 For a fast side-view quadruped, use the direct skill’s [course workflow](../svg-agent-direct/references/course.md) before writing any gait or camera code. Check the two distinct airborne shapes, last rear push, first forepaw, compression, braking step and hold. Move a landing with `course retime`. Use a short event-relative accent for an awkward free leg. For anatomy or views outside that rig, plan replacement drawings with the workflow below.
 
@@ -26,6 +46,8 @@ For moving SVG parents, planted feet and rotating props, read `docs/CONTACTS.md`
 For authorized 2D arm landmarks, see `docs/REFERENCE.md`. Call `motion.reference` without a grip first. Review the missing marks and contact suggestions. Apply a verified interval, correct the targets and run the reach and rendered contact checks before delivery. Keep the source landmarks, settings and corrected action together.
 
 For recorded toasts and hand sweeps, see `docs/KIT.md`. Select a recipe with adequate landmark coverage. Inspect missing intervals, use `motion.retarget` with the destination profile and check rendered contacts. The KIT arm data has no measured cup handle or verified per-take clock.
+
+To correct missing KIT wrist frames, use the gap editor described in `docs/KIT.md`. Save the edits separately, rebuild the recipes with the edits file and repeat `kit:check`. A corrected path remains an estimate of the hidden motion.
 
 To transfer a reach, use the source and destination rest projects with `motion.learn` and `motion.retarget`. See `docs/REPERTOIRE.md` for character roles and recipe examples. Check the destination hand, profile landmarks and rendered handle contact before approving timing.
 

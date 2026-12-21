@@ -1,0 +1,82 @@
+{
+  "coordinateSystem": "PDF pages, native 1228 by 1600 scan. Approximate manual readings.",
+  "actions": [
+    {
+      "pdf": 61,
+      "task": "run",
+      "measure": "skull to pelvis departure from vertical in degrees",
+      "plain": 18.43,
+      "emphatic": 60.68
+    },
+    {
+      "pdf": 62,
+      "task": "recoil",
+      "measure": "skull to pelvis departure from vertical in degrees",
+      "plain": 25.02,
+      "emphatic": 81.74
+    },
+    {
+      "pdf": 64,
+      "task": "point",
+      "measure": "ankle span divided by pelvis to skull distance",
+      "plain": 0.722,
+      "emphatic": 1.735
+    }
+  ],
+  "print": {
+    "145": {
+      "large": {
+        "field": 0.36882,
+        "local": 0.3693,
+        "core": 0.18297,
+        "fine": 0.60151,
+        "flecks": 0.00245,
+        "connected": 0.97256
+      },
+      "small": {
+        "field": 0.4111,
+        "local": 0.41159,
+        "core": 0.20311,
+        "fine": 0.5535,
+        "flecks": 0.00175,
+        "connected": 0.97256
+      }
+    },
+    "146": {
+      "large": {
+        "field": 0.53187,
+        "local": 0.53187,
+        "core": 0.22973,
+        "fine": 0.57158,
+        "flecks": 0.0064,
+        "connected": 0.9524
+      },
+      "small": {
+        "field": 0.51964,
+        "local": 0.51964,
+        "core": 0.30691,
+        "fine": 0.47414,
+        "flecks": 0.00446,
+        "connected": 0.9533
+      }
+    },
+    "147": {
+      "large": {
+        "field": 0.20725,
+        "local": 0.20892,
+        "core": 0.05662,
+        "fine": 0.87427,
+        "flecks": 0.0036,
+        "connected": 0.56839
+      },
+      "small": {
+        "field": 0.17104,
+        "local": 0.17284,
+        "core": 0.07231,
+        "fine": 0.83766,
+        "flecks": 0.0477,
+        "connected": 0.31061
+      }
+    }
+  }
+}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Raised arms · Figure Studio · SVG Agent</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+ <svg class="mark" viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="15.5" stroke="currentColor" stroke-width="1.2"/><ellipse cx="18" cy="18" rx="15.5" ry="7" transform="rotate(-32 18 18)" stroke="currentColor"/><path d="M3 30 17 4 31 30H3Z" stroke="currentColor" stroke-width="1.4"/><circle cx="18" cy="18" r="3" fill="currentColor"/></svg>
+ <h1>Figure Studio</h1><span class="eyebrow">SVG Agent <b>/</b> Form studies</span>
+ <div class="grow"></div>
+ <button id="reset" title="Return to the first study">Reset</button>
+ <button id="save-plan" title="Open the editable JSON file in Drawing Lab">Save plan</button>
+ <button id="save-svg" class="primary"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Save SVG</button>
+</header>
+<main>
+ <section class="sheet" aria-labelledby="study-name">
+  <div class="heading">
+   <div><p class="eyebrow" id="study-no">11 <b>/</b> Shoulder girdle</p>
+   <h2 id="study-name">When the arm goes up</h2></div>
+   <div class="segments" aria-label="Framing" role="group">
+    <button data-view="focus">Detail</button><button data-view="full">Whole figure</button>
+   </div>
+  </div>
+  <div class="modes" role="group" aria-label="Drawing guides">
+    <button data-mode="ink">Ink</button><button data-mode="shoulder">Shoulder</button>
+    <button data-mode="slice">Ribs</button><button data-mode="folds">Armpit</button><button data-mode="neck">Neck</button>
+    <button data-mode="structure">Elbow</button><button data-mode="rough">Structure</button>
+  </div>
+  <div class="canvas">
+   <div id="board" tabindex="0" aria-label="Drag to turn the figure. Use the arrow keys for five degree steps." aria-busy="false"></div>
+   <span id="angle"></span>
+   <div class="legend" id="legend"></div>
+   <div id="busy" role="status" hidden>Drawing…</div>
+   <div id="error" role="alert" hidden></div>
+  </div>
+  <div class="camera row">
+   <span class="hint"><svg aria-hidden="true" viewBox="0 0 30 18"><path d="M4 8c3-7 20-7 22 0M4 5v4h5M1 11c4 6 22 7 27-1M23 10h5v4"/></svg> Drag to turn</span>
+   <div class="grow"></div>
+   <div class="segments" role="group" aria-label="Camera direction">
+    <button data-lens="front">Front</button><button data-lens="turn">¾ turn</button><button data-lens="side">Side</button>
+    <button data-lens="back">Back</button><button data-lens="low">Low</button>
+   </div>
+  </div>
+  <div class="caption">
+    <span class="eyebrow" id="cue">Look for</span>
+    <p id="lesson"></p>
+  </div>
+ </section>
+ <aside aria-label="Pose">
+  <section>
+   <div class="row"><h3>Raise the arm</h3><div class="grow"></div>
+    <div class="segments" role="group" aria-label="Study side"><button data-side="left">Left</button><button data-side="right">Right</button></div>
+   </div>
+   <div class="segments preset" role="group" aria-label="Arm angle">
+    <button data-pose="rest">Rest</button><button data-pose="level">Level</button><button data-pose="high">High</button><button data-pose="over">Overhead</button>
+   </div>
+   <div id="motion"></div>
+   <div class="row checks">
+    <label><input id="both" type="checkbox">Both arms</label>
+    <label><input id="ghost" type="checkbox">Rest position</label>
+   </div>
+  </section>
+  <section class="measure">
+   <div class="row"><p class="eyebrow">At the shoulder</p><div class="grow"></div><span class="hint">H = head height</span></div>
+   <dl>
+    <div><dt>Tip rise</dt><dd id="rise"></dd></div>
+    <div><dt>Blade turn</dt><dd id="turn"></dd></div>
+    <div><dt>Collarbone</dt><dd id="length"></dd></div>
+   </dl>
+  </section>
+  <section>
+   <h3>Arm and forearm</h3>
+   <div id="joint"></div>
+  </section>
+  <section class="model">
+   <div class="row"><h3>Figure</h3><div class="grow"></div><label><input id="coat" type="checkbox">Fitted sleeves</label></div>
+   <div class="segments preset" role="group" aria-label="Adult starting proportions">
+    <button data-model="neutral">Neutral</button><button data-model="female">Female</button><button data-model="male">Male</button>
+   </div>
+   <p class="hint">Use a starting build. You can change each proportion in Drawing Lab.</p>
+  </section>
+  <details>
+    <summary>How to use the study</summary>
+    <p>Choose <strong>Level</strong>. Move the direction from 0° to 90°. The arm stays level as the blade slides around the ribs. Try the back and low views.</p>
+    <p>Turn on <strong>Rest position</strong> to compare the shoulder with a relaxed arm at 14°. The inner end of the collarbone stays in place. The measurements use the model, so turning the camera leaves them unchanged. The blade angle tracks the change in the inner border as seen from behind.</p>
+    <p>In <strong>Ribs</strong>, the dashed line passes through the blade tip. The section on the right always looks straight down the torso. Colours show the selected side, even through the far surface. These shapes are drawing guides. Extreme poses can pass through the body.</p>
+    <p><strong>Save SVG</strong> keeps this crop and its guides. <strong>Save plan</strong> keeps the complete pose and camera. In <a href="Drawing%20Lab.html">Drawing Lab</a>, select <strong>Open plan</strong> and choose the JSON file.</p>
+  </details>
+ </aside>
+</main>
+<script id="bundle" type="application/json">/*DATA*/</script>
+<script>/*APP*/</script>
+</body>
+</html>

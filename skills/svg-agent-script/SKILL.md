@@ -1,9 +1,15 @@
 ---
 name: svg-agent-script
-description: Write, review, punch up and time original animated comedy, short pilots and recurring series. Use for screenplay drafts, joke reviews, Adult Swim-style shorts, dialogue revisions and production scripts for SVG-Agent.
+description: Write, review and time original animated shorts, comedy, pilots and recurring series for SVG-Agent. Use for screenplays, timed boards, silent action, recorded takes, punch-ups, late caption reveals, dialogue revisions and production scripts.
 ---
 
 # Write a short that plays
+
+## Connect the script to the film clock
+
+Use the [engine guide](../svg-agent-draw/references/engine.md) or run `../svg-agent-draw/draw.sh systems --role script` from this skill. Use `clock` for measured takes or silent action, `captions` for a late word, `board` for a silent animatic and `audition` for recorded speech. Pass the same frame numbers to the animation and direction skills. Check the exported timing after a retake.
+
+## Develop the scene
 
 For a script request deliver a readable screenplay. For a production request keep the script, takes and frame plan together. Use the existing cast, tone and approved drawings where supplied. Keep working titles and new continuity choices reversible.
 

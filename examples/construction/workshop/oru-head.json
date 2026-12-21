@@ -1,0 +1,93 @@
+{
+  "items": [
+    {
+      "type": "head",
+      "id": "oru",
+      "hair": "none",
+      "expressive": 0.972,
+      "jaw": 0.98,
+      "nose": 0.908,
+      "eye": 0.935,
+      "smile": 0.91,
+      "mouth": 0.388,
+      "freckles": true,
+      "brow": 0.422,
+      "gaze": [
+        -0.394,
+        0.105
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "color": "#bc6c49",
+      "iris": "#a94d24",
+      "hairColor": "#472f46",
+      "bust": false,
+      "roundness": 0.592,
+      "browTilt": -0.381,
+      "eyeModel": "sphere",
+      "mouthTilt": -0.12,
+      "lids": {
+        "right": 0.092,
+        "left": 0.136
+      },
+      "planes": {
+        "earAdvance": 0.103,
+        "dome": 1.058,
+        "chinLead": 0.028,
+        "chinSeat": 0.032,
+        "muzzle": 0.017,
+        "lipLead": 0,
+        "eyeWrap": -0.033,
+        "cheekLead": 0.015,
+        "chinWidth": 0.786,
+        "jawDepth": 1.08,
+        "noseWidth": 0.92,
+        "earLift": 0.019,
+        "eyeOpening": 1.07,
+        "eyeSweep": 1.045,
+        "irisSize": 1.077,
+        "eyeLevel": -0.031,
+        "eyeSpacing": 1.02,
+        "socketInset": 0.033,
+        "temple": 1.035,
+        "cheek": 0.972,
+        "mouthWidth": 0.803,
+        "lipVolume": 0.97,
+        "lowerFullness": 1.03,
+        "jawTurn": 0.974,
+        "tipLift": 0.002,
+        "cornerLift": 0.92,
+        "dentalWidth": 0.868,
+        "lipLine": "diagonal",
+        "chinRound": 0.704,
+        "jawSweep": 0
+      }
+    }
+  ],
+  "layers": [
+    "ink"
+  ],
+  "weight": 1.08,
+  "ink": "#15141c",
+  "paper": "#ffffff",
+  "size": 1900,
+  "camera": {
+    "azimuth": -36,
+    "elevation": 8,
+    "projection": "orthographic",
+    "span": 1.283,
+    "target": [
+      0,
+      0,
+      -0.019
+    ]
+  },
+  "spot": {
+    "pass": "contour",
+    "line": "brush",
+    "features": "portrait"
+  }
+}

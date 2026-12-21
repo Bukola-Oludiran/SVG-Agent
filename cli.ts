@@ -37,6 +37,10 @@ function parseFlags(args: string[]): { positional: string[]; flags: Record<strin
 async function main() {
   const [cmd, ...rest] = process.argv.slice(2)
   const { positional, flags } = parseFlags(rest)
+  if (cmd === 'construct') {
+    const { constructionCommand } = await import('./src/tools/construction-cli')
+    return constructionCommand(positional, flags)
+  }
   if (cmd === 'illustration') {
     const { illustrationCommand } = await import('./src/tools/illustration-cli')
     return illustrationCommand(positional, flags)
@@ -207,7 +211,7 @@ async function main() {
     return
   }
 
-  console.error('commands: illustration (review static SVG), scenery (editable landscapes), project (editable artwork), agent (dedicated agent), generate (legacy pipeline), render (deterministic)')
+  console.error('commands: construct (drawing systems), illustration (review static SVG), scenery (editable landscapes), project (editable artwork), agent (dedicated agent), generate (legacy pipeline), render (deterministic)')
   process.exit(1)
 }
 

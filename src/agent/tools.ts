@@ -3,6 +3,7 @@
 // revises, and finalizes — an open-ended loop it drives itself. All deterministic
 // spatial/compile work stays in the engine; the model only authors + inspects.
 
+import { drawingMethodTool } from './drawing-method'
 import { Type } from 'typebox'
 import { defineTool, type ToolDefinition } from '@earendil-works/pi-coding-agent'
 import { xmlToDocument } from '../ir/xml'
@@ -98,7 +99,9 @@ export function makeTools(store: DesignStore, opts: ToolOptions): ToolDefinition
     name: 'author_design',
     label: 'author design',
     description:
-      'Author or REPLACE the entire logo design as a MoonXML document (see the system prompt for the grammar). ' +
+      isIllustration
+      ? 'After commit_composition, author the complete illustration as a MoonXML Document. Put each Study inside Root under its committed ID. Use normalized page coordinates with Y up. Render and inspect before revising.'
+      : 'Author or REPLACE the entire logo design as a MoonXML document (see the system prompt for the grammar). ' +
       'Coordinates are normalized, center-origin, y-up: (0,0) is the optical centre, +y is up, the canvas spans ' +
       '[-1,1]. Call this first, then render to see it, then call again with improved XML to revise. ' +
       'On a malformed/invalid document this errors with the reason — fix it and call again.',
@@ -123,6 +126,8 @@ export function makeTools(store: DesignStore, opts: ToolOptions): ToolDefinition
         rasterAssets: opts.rasterAssets ?? [],
         allowEmbeddedRasterAssets: false,
       })
+      // Validate procedural geometry before replacing a good working revision.
+      const { warnings } = compileToSvg(doc)
       store.current = doc
       store.authored++
       store.revision++
@@ -130,7 +135,6 @@ export function makeTools(store: DesignStore, opts: ToolOptions): ToolDefinition
       store.compositionJudgment = undefined
       store.lastCompositionAttemptRevision = -1
       store.lastInspectedRevision = -1
-      const { warnings } = compileToSvg(doc)
       const shapes = doc.root.children.reduce((n, c) => n + countShapes(c), 0)
       const lines = [
         `Design accepted (${shapes} top-level shape node(s), size ${doc.size}).`,
@@ -147,7 +151,7 @@ export function makeTools(store: DesignStore, opts: ToolOptions): ToolDefinition
     name: 'patch_design',
     label: 'patch design',
     description:
-      'Make focused edits to the durable current MoonXML document instead of rewriting it. Move/scale/rotate named elements, set a validated nested attribute, or remove an unnecessary element. Every operation is applied atomically through the typed IR patch validator.',
+      'Make focused edits to the durable current MoonXML document instead of rewriting it. Move/scale/rotate named elements, set a validated nested attribute, edit a Study using editStudy with JSON changes, or remove an element. All operations succeed or fail together.',
     promptSnippet: 'patch_design(operations) — correct named elements in the durable current document without regenerating it',
     parameters: Type.Object({
       operations: Type.Array(Type.Union([
@@ -170,6 +174,11 @@ export function makeTools(store: DesignStore, opts: ToolOptions): ToolDefinition
           value: Type.Union([Type.Number(), Type.String(), Type.Boolean()]),
         }),
         Type.Object({ op: Type.Literal('remove'), id }),
+        Type.Object({
+          op: Type.Literal('editStudy'),
+          id,
+          changes: Type.String({ maxLength: 131072, description: 'JSON patch for a Study, e.g. {"set":{"camera":{"azimuth":35}},"items":{"actor":{"leftArm":{"pronation":70}}}}. Fields merge, arrays replace and null removes an existing property or item.' }),
+        }),
       ]), { minItems: 1, maxItems: 12 }),
     }),
     async execute(_id, params) {
@@ -185,6 +194,7 @@ export function makeTools(store: DesignStore, opts: ToolOptions): ToolDefinition
       if (result.errors.length || result.applied !== params.operations.length) {
         throw new Error(`Patch rejected: ${result.errors.join('; ') || 'not every operation applied'}`)
       }
+      compileToSvg(result.doc)
       store.current = result.doc
       store.authored++
       store.revision++
@@ -335,6 +345,6 @@ export function makeTools(store: DesignStore, opts: ToolOptions): ToolDefinition
   })
 
   return isIllustration
-    ? [commitComposition, authorDesign, patchDesign, render, inspectComposition, finalize]
+    ? [commitComposition, drawingMethodTool(store), authorDesign, patchDesign, render, inspectComposition, finalize]
     : [authorDesign, render, finalize]
 }

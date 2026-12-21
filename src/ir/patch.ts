@@ -1,3 +1,4 @@
+import { editPlan, expandRecipe } from '../construction/recipe'
 import { editScenery, overrideScenery, type SceneryAction } from '../components/scenery'
 // Typed patch operations the critic applies to the AUTHORING IR. The critic
 // edits the design (it does not regenerate it), so each round refines the
@@ -11,6 +12,7 @@ import { validateDocument } from './schema'
 export type PatchOp =
   | SceneryAction
   | { op: 'restyle'; id: string; paint: Paint } // merge paint
+  | { op: 'editStudy'; id: string; changes: string }
   | { op: 'setAttr'; id: string; path: string[]; value: unknown } // set a nested field
   | { op: 'setTransform'; id: string; transform: Transform }
   | { op: 'replace'; id: string; shape: Shape } // swap a node wholesale
@@ -34,7 +36,7 @@ export interface PatchResult {
 
 const UNSAFE_KEYS = new Set(['__proto__', 'prototype', 'constructor'])
 
-function findById(root: Shape, id: string): Shape | undefined {
+export function findById(root: Shape, id: string): Shape | undefined {
   if (root.id === id) return root
   if (root.kind === 'group') {
     for (const c of root.children) {
@@ -115,11 +117,23 @@ function applyOne(doc: Document, op: PatchOp): void {
       node.paint = { ...node.paint, ...op.paint }
       return
     }
+    case 'editStudy': {
+      const node = findById(doc.root, op.id)
+      if (node?.kind !== 'group' || node.design?.type !== 'Study') throw new Error('Expected a Study named ' + op.id)
+      if (op.changes.length > 131072) throw new Error('Study edits exceed 128 KiB')
+      const current = expandRecipe(JSON.parse(node.design.recipe))
+      node.design.recipe = JSON.stringify(editPlan(current, JSON.parse(op.changes)))
+      return
+    }
     case 'setAttr': {
       const node = findById(doc.root, op.id)
       if (!node) throw new Error(`no node "${op.id}"`)
       if (op.path.length === 0) throw new Error('empty path')
-      setNested(node as unknown as Record<string, unknown>, op.path, op.value)
+      if (node.kind === 'group' && node.design?.type === 'Study' && op.path.length === 2 &&
+          op.path[0] === 'design' && op.path[1] === 'recipe' && typeof op.value === 'string') {
+        if (op.value.length > 131072) throw new Error('Study recipe exceeds 128 KiB')
+        node.design.recipe = JSON.stringify(expandRecipe(JSON.parse(op.value)))
+      } else setNested(node as unknown as Record<string, unknown>, op.path, op.value)
       return
     }
     case 'setTransform': {

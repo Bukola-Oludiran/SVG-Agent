@@ -1,0 +1,50 @@
+[
+  {
+    "first": 336,
+    "end": 421,
+    "front": "violet-thumb",
+    "back": "token",
+    "peak": 0,
+    "miss": []
+  },
+  {
+    "first": 420,
+    "end": 504,
+    "front": "thumb",
+    "back": "token",
+    "peak": 0,
+    "miss": []
+  },
+  {
+    "first": 782,
+    "end": 794,
+    "front": "nearhand",
+    "back": "parcel",
+    "peak": 0,
+    "miss": []
+  },
+  {
+    "first": 782,
+    "end": 794,
+    "front": "farhand",
+    "back": "parcel",
+    "peak": 0,
+    "miss": []
+  },
+  {
+    "first": 860,
+    "end": 936,
+    "front": "nearhand",
+    "back": "parcel",
+    "peak": 0,
+    "miss": []
+  },
+  {
+    "first": 860,
+    "end": 936,
+    "front": "farhand",
+    "back": "parcel",
+    "peak": 0.00006596183374329852,
+    "miss": []
+  }
+]
