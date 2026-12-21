@@ -1,0 +1,115 @@
+{
+  "frames": "OpenToonz numbers from 1. First and last refer to exposed drawings in the rotation.",
+  "distances": "Stage units before camera movement. Bone lengths use local model units.",
+  "angles": "Signed degrees from solved hip sockets and projected foot axes, including the exact push and landing times.",
+  "turns": [
+    {
+      "shot": "Solo",
+      "dancer": "Shadow",
+      "first": 1060,
+      "last": 1096,
+      "pivotX": 1309,
+      "hipRotation": 360,
+      "footRotation": 360,
+      "sideChanges": 2,
+      "maximumPivotDrift": 0,
+      "groundErrorIncludingSteps": 0,
+      "minimumFreePadHeight": 141.542614,
+      "freePadTravel": [
+        -185.925623,
+        184.172505
+      ],
+      "maximumBoneLengthError": 0
+    },
+    {
+      "shot": "Joy",
+      "dancer": "Mira",
+      "first": 1817,
+      "last": 1865,
+      "pivotX": 634,
+      "hipRotation": 360,
+      "footRotation": 360,
+      "sideChanges": 2,
+      "maximumPivotDrift": 0,
+      "groundErrorIncludingSteps": 0,
+      "minimumFreePadHeight": 138.176352,
+      "freePadTravel": [
+        -107.775783,
+        111.181715
+      ],
+      "maximumBoneLengthError": 0
+    },
+    {
+      "shot": "Counterpoint",
+      "dancer": "Mira",
+      "first": 2031,
+      "last": 2076,
+      "pivotX": 682,
+      "hipRotation": 360,
+      "footRotation": 360,
+      "sideChanges": 2,
+      "maximumPivotDrift": 0,
+      "groundErrorIncludingSteps": 0,
+      "minimumFreePadHeight": 121.558805,
+      "freePadTravel": [
+        -128.730056,
+        123.690905
+      ],
+      "maximumBoneLengthError": 0
+    },
+    {
+      "shot": "Counterpoint",
+      "dancer": "Shadow",
+      "first": 2044,
+      "last": 2079,
+      "pivotX": 1470,
+      "hipRotation": -360,
+      "footRotation": -360,
+      "sideChanges": 2,
+      "maximumPivotDrift": 0,
+      "groundErrorIncludingSteps": 0,
+      "minimumFreePadHeight": 137.700872,
+      "freePadTravel": [
+        -133.485955,
+        139.705121
+      ],
+      "maximumBoneLengthError": 0
+    },
+    {
+      "shot": "Slip",
+      "dancer": "Mira",
+      "first": 2420,
+      "last": 2455,
+      "pivotX": 512,
+      "hipRotation": -360,
+      "footRotation": -360,
+      "sideChanges": 2,
+      "maximumPivotDrift": 0,
+      "groundErrorIncludingSteps": 0,
+      "minimumFreePadHeight": 67.743743,
+      "freePadTravel": [
+        -183.92011,
+        197.710389
+      ],
+      "maximumBoneLengthError": 0
+    },
+    {
+      "shot": "Cadence",
+      "dancer": "Mira",
+      "first": 3340,
+      "last": 3381,
+      "pivotX": 783,
+      "hipRotation": 360,
+      "footRotation": 360,
+      "sideChanges": 2,
+      "maximumPivotDrift": 0,
+      "groundErrorIncludingSteps": 0,
+      "minimumFreePadHeight": 131.527992,
+      "freePadTravel": [
+        -135.558361,
+        139.343516
+      ],
+      "maximumBoneLengthError": 0
+    }
+  ]
+}
