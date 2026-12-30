@@ -11,7 +11,7 @@ import {type V,O,add,rotate} from '../space'
 import {portraitSeat} from './neck-portrait'
 import type {Stage,Aim} from './model'
 import {captain} from './company'
-import models from './portrait-models.json'
+import models from './portrait-models.json' with {type:'json'}
 
 const mood:Record<Stage['job']['expression'],[Emotion,number]>={
   listen:['question',.36],wry:['wry',.73],happy:['smile',.74],laugh:['smile',.98],

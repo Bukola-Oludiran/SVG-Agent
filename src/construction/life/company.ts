@@ -2,7 +2,7 @@
  * The build is a default for taking measurements from a pose library.
  * An explicit build or a supplied pose always wins. */
 import {z} from 'zod'
-import raw from './sena.json'
+import raw from './sena.json' with {type:'json'}
 import {headItem} from '../head'
 import {latheItem} from '../lathe'
 import {patchItem} from '../sections'

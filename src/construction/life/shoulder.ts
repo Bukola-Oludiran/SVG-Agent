@@ -4,7 +4,7 @@
 import {type V,rad,add,sub,cross,dot,mul,length,clamp,perpendicular} from '../space'
 import {reachChain} from '../pose'
 import {type LifeCues,type LifeSide,safe} from './cues'
-import coefficients from './rhythm.json'
+import coefficients from './rhythm.json' with {type:'json'}
 
 export type ShoulderMode='fixed'|'follow'|'brace'
 export function shoulderPivot(pose:LifeCues,side:LifeSide){

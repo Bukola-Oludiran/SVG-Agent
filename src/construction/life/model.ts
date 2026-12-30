@@ -8,8 +8,8 @@ import {volume} from './volume'
 import {chestFrame} from './surface'
 import {supportFrame,silk as ribbons} from './props'
 import {last} from './last'
-import selected from './selected.json'
-import basic from './basic.json'
+import selected from './selected.json' with {type:'json'}
+import basic from './basic.json' with {type:'json'}
 
 export const learned:PoseRules=selected
 export const oldForce:PoseRules={elbow:{mode:'force'},knee:{mode:'force'},forearm:{mode:'force'},calf:{mode:'force'}}

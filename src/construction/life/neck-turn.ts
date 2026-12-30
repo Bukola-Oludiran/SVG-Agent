@@ -12,7 +12,7 @@ export function basisAngles({x,y,z}:Basis):V{
   const roll=pole?0:Math.atan2(x[1],y[1])
   return [yaw/rad,pitch/rad,roll/rad]
 }
-import data from './neck-motion.json'
+import data from './neck-motion.json' with {type:'json'}
 export function linkTurn([yaw,pitch,roll]:V,index:number):V{
   const row=data.share[index]!
   return [yaw*row[1]!,pitch*row[0]!,roll*row[2]!]

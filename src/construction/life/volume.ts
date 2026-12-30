@@ -3,7 +3,7 @@
  * rest data. Neither the frame nor the action label is a feature. */
 import {dist,clamp} from '../space'
 import type {LifeCues} from './cues'
-import weights from './volume.json'
+import weights from './volume.json' with {type:'json'}
 
 export function card(input:LifeCues){
   const p=input.points

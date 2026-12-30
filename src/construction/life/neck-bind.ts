@@ -4,7 +4,7 @@
 import {dist} from '../space'
 import {decode,fitBasis,measures,type BindShape} from './bind'
 import type {LifeCues} from './cues'
-import model from './neck-shape.json'
+import model from './neck-shape.json' with {type:'json'}
 let data:ReturnType<typeof decode>|undefined
 export const neckTopology=()=>data??=decode(model)
 export const neckDrivers:readonly string[]=model.bones

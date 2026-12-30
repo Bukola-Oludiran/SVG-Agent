@@ -8,7 +8,7 @@ import {neckBind,neckTopology,neckDrivers,markers} from './neck-bind'
 import {bindShape,drivers,type Points} from './bind'
 import {apply,between,frame,mapBasis,transform,transforms,transport,type Motion} from './surface'
 import {linkTurn,basisAngles} from './neck-turn'
-import fit from './neck-motion.json'
+import fit from './neck-motion.json' with {type:'json'}
 
 const vector=(p:Points,a:string,b:string)=>sub(p[b]!,p[a]!)
 const axes=(p:Points,base:string,tip:string,pair:string)=>

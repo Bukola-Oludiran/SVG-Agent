@@ -4,7 +4,7 @@
 import {clamp, dist, type V} from '../space'
 import type {LifeCues} from './cues'
 import {card} from './volume'
-import model from './physique.json'
+import model from './physique.json' with {type:'json'}
 
 function bytes(s:string){
   return Uint8Array.from(atob(s),c=>c.charCodeAt(0))
