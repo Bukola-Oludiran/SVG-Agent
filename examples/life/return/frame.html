@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+<title>Make a take · The Return Trip</title><style>/*UI*/
+main{max-width:1570px}
+#studio{display:grid;grid-template-columns:minmax(0,1fr) 299px;gap:25px;align-items:start}
+.box{min-width:0}
+.screen img{cursor:zoom-in}
+.controls{padding:12px 15px;gap:9px;flex-wrap:wrap}
+.controls .caps{font-weight:500;color:var(--mist)}
+#transport{flex:1;gap:6px}
+#transport button{font-size:20px;padding:4px 8px}
+input[type=number]{background:#0d1826;border:1px solid var(--line);border-radius:4px;color:var(--gold);padding:7px;width:75px;text-align:center}
+#timeline{min-width:100px}
+aside section+section{border-top:1px solid var(--line);padding-top:17px;margin-top:17px}
+aside .caps{display:block;color:var(--gold);margin:1px 0 10px}
+aside .spread{align-items:center}
+aside .spread .caps{margin:0}
+#delay{margin:6px 0 0}
+aside .segments button{padding:8px 4px;font-size:13px}
+#layers label{font-size:13px;color:var(--text);line-height:1.42;cursor:pointer;display:flex;gap:7px;align-items:center}
+#layers{display:grid;grid-template-columns:1fr 1fr;gap:8px 5px}
+input[type=checkbox]{accent-color:var(--gold);width:15px;height:15px;margin:0}
+.toggle{color:var(--pale);padding:4px 2px;font-size:13px}
+#draw{width:100%;margin-top:21px}
+#shutter{box-shadow:inset 0 0 0 1px #ffffff0c;display:flex;justify-content:center;align-items:center;flex-direction:column;gap:12px;text-align:center;background:#09152572;backdrop-filter:blur(5px);padding:16px}
+#shutter>span{max-width:440px;text-shadow:0 1px 4px #000;font-weight:500}
+#shutter svg{animation:orbit 5s linear infinite;width:64px;height:64px}
+#shutter.error{background:#3f2434dd}
+#shutter.error svg{animation:none}
+@keyframes orbit{to{transform:rotate(360deg)}}
+#summary{border-top:1px solid #ffffff1a;padding:14px 20px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+#summary section+section{border-left:1px solid var(--line);padding-left:16px}
+#summary small{color:var(--soft);font-size:10px}
+#summary b{font-weight:400;display:block;margin-top:6px;color:var(--text)}
+#summary section:last-child b{color:var(--pale)}
+#save{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0 0;align-items:center}
+#save a,#save button,.beats button{border:1px solid var(--line);padding:9px 12px;border-radius:5px;color:var(--text);font-size:13px}
+#save a:hover,#save button:hover,.beats button:hover{background:var(--deck);text-decoration:none;border-color:var(--soft)}
+#save a:first-child{color:var(--gold);border-color:#8b6d50}
+#state{color:var(--gold);font-size:13px;margin:11px 0 13px;min-height:1.5em}
+.beats{display:flex;gap:8px;flex-wrap:wrap;padding:3px 0 6px}
+.beats button{padding:7px 12px;border:0;background:var(--deck)}
+.beats button b{color:var(--pale);padding-right:9px;font-size:11px;letter-spacing:.05em}
+#board{background:repeating-conic-gradient(#36465a 0 25%,#405268 0 50%) 0 0/24px 24px}
+#board:fullscreen{width:100%;height:100%;aspect-ratio:auto}
+#board:fullscreen img{cursor:zoom-out}
+#current{color:var(--gold)}
+@media(max-width:1050px){#studio{grid-template-columns:minmax(0,1fr) 247px;gap:17px}.heading>p{max-width:320px}#summary{grid-template-columns:repeat(2,1fr)}#summary section:nth-child(3){border:0;padding-left:0}#studio aside{padding:14px}#layers{gap:6px 4px}#layers label{font-size:12px}#current{display:none}}
+@media(max-width:810px){#studio{display:flex;flex-direction:column}.box,aside{width:100%}#studio aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:16px}aside section+section{border:none;margin-top:0;padding-top:0}#draw,#levelSection{grid-column:1 / -1}#layers{grid-template-columns:repeat(4,1fr);margin-top:8px}#draw{margin:0}.heading>p,.heading .eyebrow{display:none}#summary{display:none}.beats{margin-bottom:0}.beats button{font-size:12px}.controls{padding:9px 9px}#save a,#save button{padding:6px 10px;font-size:12px}}
+@media(max-width:560px){#studio aside{grid-template-columns:1fr;gap:12px}.beats button{padding:7px 8px}.beats button b{display:none}#layers{grid-template-columns:repeat(4,1fr)}#layers{grid-template-columns:repeat(2,1fr)}#layers label{font-size:12px;gap:5px}.controls .caps{display:none}#state{font-size:12px;margin-top:9px}.controls{gap:4px}}
+</style></head><body>
+<!--HEADER-->
+<main>
+<div class="spread heading"><div><div class="eyebrow">The Return Trip &nbsp; / &nbsp; Drawing desk</div><h1>Make a <i>take</i></h1></div><p>Choose who takes the key. Change the release or the view.<br>Draw a new frame on this device.</p></div>
+<div id="studio">
+<div class="box">
+  <div class="film surface">
+    <div class="screen" id="board">
+     <img id="image" alt="Detailed drawing from The Return Trip" hidden>
+     <div id="shutter" role="status"><!--SEAL--><span>Building the drawing…</span></div>
+    </div>
+    <div class="controls">
+      <label class="caps" for="row">Frame</label>
+      <input type="number" id="row" value="36" min="1" max="240">
+      <div class="row" id="transport"><button id="prev" aria-label="Previous frame">‹</button><input id="timeline" type="range" min="1" max="240" value="36" aria-label="Drawing number"><button id="next" aria-label="Next frame">›</button></div>
+      <span class="mono" id="current">036 / 240</span>
+    </div>
+    <div id="summary" hidden><section><small>In view</small><b></b></section><section><small>Loaded pads</small><b></b></section><section><small>Foot contacts</small><b></b></section><section><small>Pose check</small><b></b></section></div>
+  </div>
+  <p id="state" aria-live="polite"></p>
+  <div class="beats" aria-label="Select a frame"><button data-frame="18"><b>018</b>Catch</button><button data-frame="36"><b>036</b>Share</button><button data-frame="55"><b>055</b>Release</button><button data-frame="117"><b>117</b>Stride</button><button data-frame="125"><b>125</b>Brake</button><button data-frame="148"><b>148</b>Turn</button><button data-frame="208"><b>208</b>Offer</button><button data-frame="234"><b>234</b>Touch</button></div>
+  <div id="save" hidden>
+    <a id="vector" download="Frame.svg">Save SVG</a><button id="png">Save 4K PNG</button>
+    <a id="recipe" download="source.json">Frame settings</a><a id="take" download="Take.json">Take settings</a><a id="contacts" download="contacts.json">Contact report</a>
+  </div>
+</div>
+<aside class="surface well">
+  <section><div class="caps">Key goes to</div><div id="carrier" class="segments" role="group" aria-label="Who receives the key"><button data-value="oru">Oru</button><button data-value="ama">Ama</button></div></section>
+  <section><div class="spread"><label class="caps" for="delay">Later release</label><output id="count">+0</output></div><input id="delay" type="range" min="0" max="6" value="0"><div class="hint" id="when"></div></section>
+  <section><div class="caps">Camera</div><div id="camera" class="segments" role="group" aria-label="Camera"><button data-value="river">River</button><button data-value="tower">Tower</button><button data-value="close">Closer</button></div></section>
+  <section><div class="caps">Drawing</div><div id="pass" class="segments" role="group" aria-label="Style"><button data-value="color">Color</button><button data-value="flat">Flat</button><button data-value="lines">Lines</button><button data-value="silhouette">Shape</button></div></section>
+  <section id="levelSection"><div class="spread"><span class="caps">Levels</span><div><button class="toggle" id="whole">All</button> &nbsp; <button class="toggle" id="actors">Actors</button></div></div><div id="layers"></div></section>
+  <button class="strong" id="draw">Draw frame</button>
+</aside>
+</div>
+<footer><div><span class="caps">Local SVG engine &nbsp; · &nbsp; Detailed</span><p class="hint">The pose check covers one frame. Use the range check in SVG Agent to test the movement.</p></div><a href="Read me.md">Production notes ↗</a></footer>
+</main><script>/*SCRIPT*/</script></body></html>

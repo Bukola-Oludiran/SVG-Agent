@@ -44,6 +44,12 @@ export function bodyGuides(p:Part,pose:Pose){
     const a=balanceOf(pose,s.phase==='airborne'?'none':s.support,w)
     const page=(x:P):P=>p.cam.plot([x[0],a.floor,x[1]])
     if(a.hull.length>=3)p.page('rough-axis',close(a.hull.map(page)),{layer:'forms',pen:'bone',weight:2})
+    if(a.bearing){
+      const pad=a.bearing
+      const contact=p.cam.plot(pad.at)
+      p.dot('rough-mark',contact,'forms',pad.counts?'accent':'bone',.014)
+      if(pad.counts)p.page('rough-axis',[contact,page([pad.at[0],pad.at[2]])],{layer:'forms',pen:'accent',weight:1.68})
+    }
     if(a.active.length){
       const drop=p.cam.plot(a.drop)
       p.page('rough-axis',[p.cam.plot(a.center),drop],{layer:'forms',pen:'accent',weight:1.92})

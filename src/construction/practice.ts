@@ -12,6 +12,16 @@ export type Practice={
 export function drawingPractice(query:string):Practice|undefined{
   const q=query.slice(0,2048).toLowerCase().replace(/[-_]+/g,' ')
   const plain=/\b(line(?:s| art)? only|without (?:any )?(?:effects|shadows?|lighting|shading)|no (?:added )?(?:light|lighting|effects|shadows?|shading)|unlit|plain lines?|flat line art)\b/.test(q)
+  if(/\b(natural (?:poses?|stance|gesture|standing)|contrapposto|weight shift|one hip|standing at ease|seated|sit(?:s|ting)? (?:on\b|down\b)|listen(?:ing|s)? (?:pose|with|at)|cupp?ed? (?:a |the )?hand (?:near|at|by) (?:the )?ear|(?:oru|ama|sena|miro) (?:listen(?:s|ing)?|sit(?:s|ting)?|wait(?:s|ing)?|lean(?:s|ing)?|push(?:es|ing)?|touch(?:es|ing)?)|stiff (?:pose|figure)|(?:bench|stool|palm support)|force (?:prop|rhythm|fork|leader|torso))\b/.test(q)){
+    const beat=/\b(stool|seat|seated|sit|sitting|sits)\b/.test(q)?'sit':
+      /\bpush/.test(q)?'push':/\btouch/.test(q)?'touch':
+      /\b(lean\w*|prop|palm|bench)\b/.test(q)?'lean':/listen|hand .*ear/.test(q)?'listen':'wait'
+    const named=q.match(/\b(oru|ama|miro|sena)\b/)?.[0]
+    const example=named==='ama'||named==='miro'||named==='sena'?named:named==='oru'?'oru-ready':beat==='sit'?'ama':'oru-ready'
+    return {example,performance:{
+      force:{beat,side:/\bleft\b/.test(q)?'left':'right'},finish:{mode:'line'}},
+      check:'Find the loaded contact. Compare the rib and pelvic turns. Check the free knee and the space under the elbow in a second view.'}
+  }
   const stronger=/\b(?:stronger|deeper|darker|strong|deep|dark) (?:cast )?shadows?\b/.test(q)
   const shadows=stronger||/\b(cast shadows?|form shadows?|shadow shapes?|direction of (?:the )?light|shadow stud(?:y|ies)|shadows? and line weights?|line weights? and shadows?)\b/.test(q)
   const weights=/\b(line ?weights?|stroke widths?|brush pressure|pen pressure|pepper\s*(?:&|and)\s*carrot)\b/.test(q)

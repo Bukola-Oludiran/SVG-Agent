@@ -1,0 +1,41 @@
+{
+  "mpfb": {
+    "commit": "30c159e4632ce72a6c0c6ec9650987cf432608cc",
+    "version": "2.0.18",
+    "url": "https://github.com/makehumancommunity/mpfb2/archive/30c159e4632ce72a6c0c6ec9650987cf432608cc.zip",
+    "sha256": "baf69086f830150770a4ff4cad5e57adaf5b8be35def8daf9b962b9528acb72a"
+  },
+  "bpy": "5.1.1",
+  "skillopt": {
+    "commit": "61735e3922efc2b90c6d6cab561e62e98452ca90",
+    "version": "0.2.0",
+    "url": "https://github.com/microsoft/SkillOpt/archive/61735e3922efc2b90c6d6cab561e62e98452ca90.tar.gz",
+    "sha256": "d2e8c13b86d5b3d7a2ddfea993ac7707408be62bda361010f2c31cf313d160a1"
+  },
+  "packs": {
+    "makehuman_system_poses": {
+      "url": "https://files.makehumancommunity.org/asset_packs/makehuman_system_poses/makehuman_system_poses_cc0.zip",
+      "sha256": "c4675523714854d86b2fc1315bae152646254b0badfce8e9ad0cf624d9ef5689"
+    },
+    "poses01": {
+      "url": "https://files.makehumancommunity.org/asset_packs/poses01/poses01_cc0.zip",
+      "sha256": "67b1d14923adda85f371f81e1c529fcd058f975d0bf93848838e1a3860705b7d"
+    },
+    "poses02": {
+      "url": "https://files.makehumancommunity.org/asset_packs/poses02/poses02_cc0.zip",
+      "sha256": "2ed179f1837f4ec405074084b616d2678aec337d9538e26e5b5d1261c7fba163"
+    },
+    "poses03": {
+      "url": "https://files.makehumancommunity.org/asset_packs/poses03/poses03_cc0.zip",
+      "sha256": "9ea09bab67c99fecf35d149fcb295c2cfa998167053aad2bab566d9053a8acf8"
+    },
+    "poses04": {
+      "url": "https://files.makehumancommunity.org/asset_packs/poses04/poses04_cc0.zip",
+      "sha256": "a2e58319715d314cfe554255335240ed99b09d3144303a94ce9587ad5ac0c92b"
+    },
+    "poses05": {
+      "url": "https://files.makehumancommunity.org/asset_packs/poses05/poses05_cc0.zip",
+      "sha256": "0370c49154f00ccd7a170b8f67edfcd42ad3d0fc4ca560f35d5ed08e2d78110f"
+    }
+  }
+}

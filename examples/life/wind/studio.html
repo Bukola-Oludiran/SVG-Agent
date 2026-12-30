@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>The First Tick · A Song for Six</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 60 60" aria-hidden="true">
+        <g fill="none" stroke="currentColor">
+          <circle cx="30" cy="30" r="24" stroke-dasharray="1 5.283" stroke-width="4"/>
+          <circle cx="30" cy="30" r="20.5"/><circle cx="30" cy="30" r="14.5"/>
+          <path d="M30 0V12M30 48V60M0 30H12M48 30H60M30 12V30L38 38" stroke-width="2"/>
+          <circle cx="30" cy="30" r="4" fill="#53dbca" stroke-width="2"/>
+        </g>
+      </svg>
+      <div><div class="eyebrow">A Song for Six &nbsp; / &nbsp; Scene 03</div><h1>The First Tick</h1></div>
+    </div>
+    <nav aria-label="Movie and scene files"><a href="The%20First%20Tick%204K.mp4">4K film ↗</a><a href="Art/Movement.png">Movement sheet</a><a class="keyart" href="Art/Winding.svg" download>Key art ↓</a><a href="Read%20me.md">Guide</a></nav>
+  </header>
+  <div class="layout">
+    <section class="viewer" aria-label="Screening room">
+      <div id="stage">
+        <video id="film" playsinline preload="auto" poster="Art/Winding.png" src="The%20First%20Tick.mp4" aria-label="Ama winds the observatory clock"></video>
+        <svg id="overlay" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+        <button id="watch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3L21 12L6 21Z"/></svg>Watch the film <span>18 s</span></button>
+        <img id="drawing" alt="A new vector drawing of the selected pose" hidden>
+        <button id="return" hidden>← Back to film</button>
+        <div id="notice" role="alert" hidden>Open the <a href="The%20First%20Tick.mp4">HD film</a> in a browser with H.264 support. Keep the film beside Studio.html.</div>
+      </div>
+      <div class="transport">
+        <button id="play" class="filled" title="Play or pause (Space)" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M6 3L21 12L6 21Z"/></svg></button>
+        <button id="prev" title="Previous frame (left arrow)" aria-label="Previous frame"><svg viewBox="0 0 24 24"><path d="M4 4H6V20H4ZM19 4L7 12L19 20Z"/></svg></button>
+        <button id="next" title="Next frame (right arrow)" aria-label="Next frame"><svg viewBox="0 0 24 24"><path d="M18 4H20V20H18ZM5 4L17 12L5 20Z"/></svg></button>
+        <label class="meter"><input id="number" type="number" min="1" max="540" value="1" aria-label="Frame number"><span> / 540</span></label>
+        <time id="time">00:00</time>
+        <button id="mute" aria-pressed="false" title="Mute or restore sound">Sound on</button>
+        <select id="speed" aria-label="Playback speed"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option></select>
+        <button id="full" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M3 15V21H9M15 21H21V15" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+      </div>
+      <div class="scrub">
+        <svg id="chart" viewBox="0 0 1080 64" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <input id="seek" type="range" min="1" max="540" step="1" value="1" aria-label="Seek by frame">
+      </div>
+      <div class="key"><span><i></i>Load on the seat</span><span><i></i>Spring resistance</span><span class="guide">Drag the line or use ← →</span></div>
+    </section>
+    <aside>
+      <div id="mode" class="tabs"><button id="read" aria-pressed="true">Movement</button><button id="edit" aria-pressed="false">Draw a frame</button></div>
+      <div class="section" id="measure">
+        <div class="row"><div class="eyebrow" id="stamp">Frame 001</div><span id="angle"></span></div>
+        <h2 id="beat"></h2>
+        <p id="note"></p>
+        <div id="drive">
+          <svg id="dial" viewBox="-56 -56 112 112" aria-hidden="true"></svg>
+          <div><div class="eyebrow">Ratchet</div><strong id="count">0 of 18</strong><small id="sense">At rest</small></div>
+        </div>
+        <div class="label"><span>Key support</span><output id="bearing"></output></div>
+        <div class="bar" id="toolbar"><span></span><span></span><span></span></div>
+        <div class="legend"><span>Left</span><span>Right</span><span>Socket</span></div>
+        <div class="label"><span>Body support</span><output id="balance"></output></div>
+        <div class="bar" id="bodybar"><span></span><span></span><span></span><span></span></div>
+        <div class="legend"><span>Left boot</span><span>Right boot</span><span>Seat</span><span>Palm</span></div>
+        <div class="checks">
+          <label><input type="checkbox" id="dots"> Show contact points</label>
+          <label><input type="checkbox" id="trace"> Trace the winding wrist</label>
+        </div>
+      </div>
+      <div class="section" id="options" hidden>
+        <div class="eyebrow" id="target"></div>
+        <div class="fields">
+          <label>Camera<select id="camera">
+            <option value="film">Film</option><option value="wide">Full room</option>
+            <option value="study">Full figure</option>
+            <option value="grip">Hands only</option></select></label>
+          <label>Drawing<select id="pass">
+            <option value="color">Color</option><option value="flat">Flat color</option>
+            <option value="lines">Line art</option><option value="structure">Construction</option>
+            <option value="shadows">Shadows</option><option value="silhouette">Silhouette</option>
+          </select></label>
+        </div>
+        <div id="free" hidden>
+          <label>View angle <output id="yawOut">26°</output><input type="range" id="yaw" min="-180" max="180" value="26"></label>
+          <label>Elevation <output id="heightOut">4°</output><input type="range" id="height" min="-60" max="60" value="4"></label>
+        </div>
+        <div class="presets">
+          <button id="side">Step in profile</button><button id="other">Behind the key</button><button id="turn">Last turn</button>
+        </div>
+        <label class="effort">Spring resistance <output id="force">100%</output><input id="effort" type="range" min="0" max="110" value="100"></label>
+        <p id="hint">Use Last turn to compare how Ama braces against the spring.</p>
+        <label><input type="checkbox" id="fast"> Quick preview</label>
+        <button id="rebuild" class="filled">Draw in detail</button>
+        <p id="outcome" role="status">SVG Agent redraws this exposure locally. Each study camera shows the full key.</p>
+        <div class="saves"><button disabled id="save">Save SVG ↓</button><button disabled id="pose">Save pose ↓</button></div>
+      </div>
+    </aside>
+  </div>
+  <section id="chapters">
+    <div class="row"><div class="eyebrow">Study the movement</div><span id="cadence">30 frames per second</span><button id="inspect" aria-haspopup="dialog" hidden><svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M4 2.5L17 10L4 17.5Z"/></svg>Key close-up <span>½ speed</span></button></div>
+    <div id="stops"></div>
+  </section>
+  <footer><span>SVG Agent &nbsp; / &nbsp; OpenToonz</span><span>Support and resistance are animation cues. Contact points include the hidden pads.</span></footer>
+</main>
+<dialog id="turns" aria-labelledby="turns-title">
+  <div class="row">
+    <div><div class="eyebrow">One shot &nbsp; / &nbsp; Half speed</div><h2 id="turns-title">Three Turns</h2></div>
+    <button id="exit" autofocus aria-label="Close the key study">Close &nbsp;×</button>
+  </div>
+  <video id="detail" playsinline controls preload="none" aria-label="The three turns of the key at half speed"></video>
+  <div class="row" id="readout">
+    <div><div id="phase">Line up the key</div><span id="index">Tooth 0 of 18</span></div>
+    <div class="fine">
+      <button id="earlier" aria-label="Previous close-up drawing" title="Previous drawing (←)">←</button>
+      <button id="later" aria-label="Next close-up drawing" title="Next drawing (→)">→</button>
+      <button id="relate" class="filled" title="Find the nearest whole frame in the film">Find in film</button>
+    </div>
+  </div>
+  <div id="moments" role="group" aria-label="Show a close-up drawing">
+    <button data-at="205">Insert</button><button data-at="232">Turn 1</button><button data-at="283">Turn 2</button><button data-at="327">Turn 3</button><button data-at="378">Withdraw</button>
+  </div>
+  <p id="detailMissing" role="alert" hidden>Keep Three Turns.mp4 beside Studio.html to play the close-up.</p>
+</dialog>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><title>Hands and heels · The Return Trip</title>
+<style>/*UI*/
+#board{display:grid;grid-template-columns:minmax(0,1fr) clamp(256px,22%,330px);gap:23px;align-items:start}
+#frame{position:relative;aspect-ratio:16/9;background:#0a1721;--x:50%;isolation:isolate}
+#frame img{display:block;width:100%;height:100%;object-fit:contain}
+#frame.zoom img{transform-origin:var(--focus,50% 50%);transform:scale(2.4)}
+#frame img,#half,#split,#strip{position:absolute;inset:0}
+#half{clip-path:inset(0 0 0 var(--x))}
+#split{inset:0;appearance:none;margin:0;height:100%;opacity:0;z-index:3}
+#strip{bottom:0;right:auto;left:var(--x);width:2px;transform:translateX(-1px);background:#fff1ce;box-shadow:0 2px 5px #061c35;color:#1c2539}
+#strip::before{content:"‹ ›";display:grid;place-items:center;position:absolute;bottom:10%;left:1px;transform:translateX(-50%);height:37px;width:37px;border-radius:50%;background:#fff2d5;box-shadow:0 2px 10px #061c3577;font:600 23px/1 Georgia;white-space:pre}
+#split:focus-visible+#strip::before{outline:3px solid #5ef5df;outline-offset:3px}
+#caption{font-size:13px;color:var(--mist);margin:12px 0 0}
+#pages b{font-size:12px}
+#codes{color:var(--pale)}
+#variants{margin-top:18px}
+#variants button{padding:10px 6px}
+#compare,#zoom{display:flex;justify-content:center;align-items:center;gap:6px;font-size:14px;color:var(--pale);padding:9px 7px}
+#compare[aria-pressed=true],#zoom[aria-pressed=true]{background:#173748;color:#b6ffec}
+#work{min-width:0}
+section{padding:23px 21px}
+section+section{border-top:1px solid var(--line)}
+section h2{margin:13px 0 10px;max-width:14em}
+section p{font-size:15px}
+.files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;font-size:14px;color:var(--pale);margin:14px 0 20px}
+.strong{display:block;text-align:center;border-radius:5px;font-size:14px}
+#save{color:var(--gold)}
+#numbers{color:var(--gold);font-size:11px;padding:0 2px}
+#actions{margin-top:8px;display:flex;gap:9px;align-items:center;justify-content:space-between}
+#status{font-size:13px;color:var(--mist);text-align:right}
+footer a{color:var(--pale)}
+main{max-width:1580px}
+@media(max-width:1080px){#board{gap:16px;grid-template-columns:minmax(0,1fr) 245px}section{padding:15px}.segments button{padding:9px 8px}}
+@media(max-width:960px){#board{grid-template-columns:1fr}aside{display:grid;grid-template-columns:minmax(0,1fr) 250px}section+section{border-top:none;border-left:1px solid var(--line)}#variants{max-width:320px}.heading{align-items:start;flex-direction:column}}
+@media(max-width:600px){aside{grid-template-columns:1fr}section+section{border-top:1px solid var(--line);border-left:0}#pages{width:100%}.segments button{font-size:13px;padding:9px 4px}#compare,#zoom{font-size:13px;padding:8px 6px}#strip::before{width:27px;height:27px;font-size:19px}footer{flex-wrap:wrap}.heading{gap:15px}#status{font-size:12px}}
+</style></head><body>
+<header><a class="brand" href="../Watch.html"><!--SEAL-->A Song for Six</a><nav aria-label="Project"><a href="../Watch.html">Watch</a><a href="../Make a take.html">Make a take</a></nav></header>
+<main>
+<div class="spread heading"><div><div class="eyebrow">The Return Trip &nbsp; / &nbsp; Drawing studies</div><h1>Hands <i>and</i> heels</h1></div><div class="segments" id="pages" role="group" aria-label="Action"></div></div>
+<div id="board">
+<div id="work">
+  <div id="frame" class="film">
+    <img id="subject" alt="">
+    <div id="half" hidden><img alt="" id="second"></div>
+    <input id="split" hidden type="range" min="0" max="100" value="50" aria-label="Move the comparison line">
+    <span aria-hidden="true" hidden id="strip"></span>
+  </div>
+  <div id="actions">
+    <div class="row"><button id="zoom" aria-pressed="false">See detail</button><button id="compare" aria-pressed="false" hidden>Compare</button></div>
+    <span id="status" aria-live="polite"></span>
+  </div>
+  <p id="caption" hidden></p>
+</div>
+<aside class="surface">
+  <section>
+    <div class="spread"><div class="caps" id="codes"></div><small id="numbers"></small></div>
+    <h2 id="title"></h2>
+    <p id="text"></p>
+    <div class="segments" id="variants" role="group" aria-label="Choose a drawing"></div>
+  </section>
+  <section>
+    <div class="caps" id="save">Selected drawing</div>
+    <div class="files">
+      <a id="png" href="">4K PNG ↗</a><a id="svg" href="">Vector SVG ↗</a>
+      <a id="source" href="">Recipe ↗</a><a id="check" href="">Contacts ↗</a>
+    </div>
+    <a class="strong" id="edit" href="../Make a take.html">Redraw this frame ↗</a>
+  </section>
+</aside>
+</div>
+<footer><div class="caps">Chapter VII &nbsp; / &nbsp; SVG Agent</div><div>Use the arrow keys to change drawings.</div><a href="../Watch.html">Return to the film ↗</a></footer>
+</main>
+<script>/*SCRIPT*/</script></body></html>

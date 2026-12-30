@@ -36,6 +36,8 @@ import {
   type ConstructionPlan,
   type StudyReport,
 } from '../construction'
+import {lifeCommand} from './life-cli'
+import {forceCommand,forceReplay} from './force-cli'
 import {drawingPractice,practiceText} from '../construction/practice'
 import { planSchema, studySource, operations } from '../construction/source'
 
@@ -45,7 +47,7 @@ const print = (data: unknown) =>
 const help = `svg-agent construct
   list [terms]                 find a method by topic or PDF page, e.g. H69
   lesson <id>                  read one method and its correction
-  learn <terms>                read the best matching methods
+  learn <terms>                read the best matching methods, e.g. "Force p25"
   examples                     list the editable studies
   example <name>               print its JSON plan
   exercise <lesson-id>         print a lesson's plan including its medium
@@ -56,6 +58,66 @@ const help = `svg-agent construct
   sections <name|plan.json>    compare head and ear profiles to the mesh (--actor ID, --json for all sections)
   inspect <name|plan.json>     return the construction report
   draw <name|plan.json> --out <dir>   save editable source, SVG and previews
+  below depth --out NEW_DIR [--azimuth DEG --elevation DEG --pass flat|color --width PX]
+  below film --frame N [--take Take.json] [--source source.json]     film 1..1800
+            [--answer-delay 0..12] [--pass color|lines|flat] [--layers list] [--width PX]
+            --out NEW_DIR   or   --check [--through N]
+  umbra film --frame N [--take Take.json] [--source source.json]     film 1..1800
+               --out <new dir> [--width 1920] [--layers list]      color or an actor study
+               --pass color|lines|flat                              lantern swing 529..738
+               --check [--through N] --json                         contact and visibility
+  farewell film|silent --frame N [--direction concern|doubt] [--source source.json] [--take Take.json]
+               --out <new dir> [--width 1920] [--layers list]      film 1..1800 or silent 1..150
+               --pass color|lines|flat|silhouette                  draw one actor pass
+               --check [--through N] --json                         check contacts over an interval
+  lantern film|aisle|wing --frame N [--take Take.json] [--source source.json] [--load heavy|light]
+               --out <new dir> [--width 1920] [--layers list]      film 1..1440 in detailed color
+               --pass color|lines|flat|silhouette                   aisle or wing 1..180, film 477..656
+               --check [--through N] --json                          deck 91..1230 or either study
+  station film|turn|exchange --frame N [--take Take.json] [--arrival-delay 0..4] [--release-delay 0..6]
+               --out <new dir> [--width 1920] [--layers list]      film 1..1110 in detailed color
+               --pass color|lines|flat|silhouette                    turn 1..180 or exchange 1..306
+               --check --json                                       inspect without rendering
+  return river|tower|close --frame 1..240 [--carrier oru|ama | --owners file] [--delay 0..6]
+               [--source file] [--take file] --pass color|flat|lines|silhouette [--plain] [--layers list] --out <new dir>
+               --check [--through 240 --samples 2]    inspect support, contacts, collisions and camera registration
+  keeper dawn --frame 1..1080 [--only shot,shot] [--take main|alternate|file] [--orbit deg] [--lift deg] [--yaw deg] [--tide factor] [--wing deg] [--shoal count]
+               --quality detailed|standard --pass color|flat|lines|shadows|silhouette [--layers list] --out <new dir>
+               --source <frame.json> --check --json   inspect the grip, body, bill, clock and whale
+               --check --frame 391 --through 465 --samples 4   test bodies, clothes, key, boots and set
+               --swept all                add moving surface checks to a range
+               --swept boots,collar       select boots, collar, hem, sash, skirt or walls
+  travel kingfisher --frame 1..750 [--take main|alternate|file] [--orbit deg] [--height deg] [--bank deg] [--energy factor]
+               --quality detailed|standard --pass color|flat|lines|shadows|silhouette [--layers list] --out <new dir>
+               --source <frame.json> --check --json   inspect the key, feet and eye targets
+  response clock --frame 1..600 [--take main|alternate|file] [--hold rows] [--orbit deg] [--height deg] [--energy factor] [--layers list] --out <new dir>
+  winding clock --frame 1..540 --shot film|wide|hands|study|grip --out <new dir>
+               --pass color|flat|lines|ink|shadows|structure|silhouette|form --quality standard|detailed
+               --width 3840 --resistance 0..1.1 --plain    use --azimuth and --elevation in study or grip
+               --source <source.json>  replay a direction    --check  measure a pose and its contacts
+  handoff key --frame 1..240 --shot film|wide|hands --out <new dir>
+               --pass color|flat|lines|ink|shadows|structure|silhouette|form --quality standard|detailed
+               --plain --width 1920 --share 0..1  use --azimuth and --elevation with hands
+               --source <source.json>  replay a saved pose   --check  measure without drawing
+  life list                     list the 64 MakeHuman pose studies
+  life <oru|ama|sena> --pose <id|number|title> --view 1..7 --compare --out <new dir>
+  life <oru|ama|sena> --cues <pose.json> --azimuth <deg> --elevation <deg> --out <new dir>
+  life --source <source.json> --out <new dir>   replay an exported drawing
+  life options --body oru|ama|tall|compact --method prior|basic|trained
+               --pass color|flat|lines|ink|shadows|structure|silhouette|form --shoulders fitted|classic
+               --quality standard|detailed --blink 0..1 --mouth 0..1 --strength 0..1
+               --bust      add the head and shoulders in the requested pass and quality
+               --portrait  add an ink proof, or a colour proof with --pass color
+               --neck fitted|classic   --direct '{"neck":{"turn":[25,-12,6]}}'
+               --poles JSON --move JSON
+               --direct JSON   shift weight and fit targets to the reach limits
+  force replay --source <source.json> [--quality standard|detailed] --out <new dir>   rebuild a saved frame
+  force <name|plan.json> [--quality standard|detailed] --out <new dir>   draw a six-pass force study of one figure
+    --actor ID   --beat wait|listen|touch|lean|push|sit   --travel 0..1 for lean, push or listen
+    --frame 0..107 [--sequence bench|listen] in place of a beat   --pip [true|false]   --side left|right
+    --path auto|left-bow|right-bow|left-to-right|right-to-left   --shape even|trained
+    --material soft|canvas|leather   --azimuth 12..84   --elevation -4..24
+    --mpfb-rig rig.default.json   use wrist and ankle segment ratios from an MPFB rest rig
 
 Options for draw and inspect
   --layers gesture,landmarks,forms,anatomy,values,ink
@@ -69,7 +131,7 @@ Options for draw and inspect
   --take <id>   use a specific rough from the action report
   --step ${drawingStages.join('|')}
   --trace JSON  add one surface stroke or an array. Use schema trace for coordinates after fitting.
-  --perform JSON   set design, outline, accent, action, depth, acting, scene or finish
+  --perform JSON   set design, outline, accent, action, force, depth, acting, scene or finish
                    use schema performance for the full request
                    e.g. --perform '{"finish":{"mode":"both","key":[-0.6,1,0.9]}}'
   --spot JSON  optional two-tone settings for a finish, shadow or contour step
@@ -192,7 +254,7 @@ function getPlan(arg: string, flags: Flags) {
   if(flags.perform!==undefined){
     const request=performanceSpec.parse(JSON.parse(flags.perform))
     if(flags.actor&&request.actor&&flags.actor!==request.actor)throw Error('Choose one actor for --perform.')
-    if(flags.action&&(request.action||request.depth?.pose==='advance'))
+    if(flags.action&&(request.action||request.force||request.depth?.pose==='advance'))
       throw Error('Choose one pose with --action or --perform.')
     if((request.depth||request.scene)&&['stage','fit','match','projection','longer',...numeric].some(k=>flags[k]))
       throw Error('Depth and scene set their own camera.')
@@ -243,6 +305,23 @@ export function constructionCommand([cmd, ...args]: string[], flags: Flags) {
         return print(rows.length?rows:[{practice}])
       }
       return print([...(practice?[practiceText(practice)]:[]),...result.map(describe)].join('\n\n'))
+    }
+    case 'below': return import('./below-cli').then(async({belowCommand})=>print(await belowCommand(arg,flags)))
+    case 'umbra': return import('./umbra-cli').then(async({umbraCommand})=>print(await umbraCommand(arg,flags)))
+    case 'farewell': return import('./farewell-cli').then(async({farewellCommand})=>print(await farewellCommand(arg,flags)))
+    case 'lantern': return import('./lantern-cli').then(async({lanternCommand})=>print(await lanternCommand(arg,flags)))
+    case 'station': return import('./station-cli').then(async({stationCommand})=>print(await stationCommand(arg,flags)))
+    case 'return': return import('./return-cli').then(({returnCommand})=>print(returnCommand(arg,flags)))
+    case 'keeper': return import('./keeper-cli').then(({keeperCommand})=>print(keeperCommand(arg,flags)))
+    case 'travel': return import('./travel-cli').then(({travelCommand})=>print(travelCommand(arg,flags)))
+    case 'response': return import('./response-cli').then(({responseCommand})=>print(responseCommand(arg,flags)))
+    case 'winding': return import('./winding-cli').then(({windingCommand})=>print(windingCommand(arg,flags)))
+    case 'handoff': return import('./handoff-cli').then(({handoffCommand})=>print(handoffCommand(arg,flags)))
+    case 'life': return print(lifeCommand(arg,flags))
+    case 'force': {
+      if(arg==='replay')return print(forceReplay(flags))
+      if(!arg)throw Error('Supply a single-figure example or JSON plan.')
+      return print(forceCommand(getPlan(arg,{}).plan,flags))
     }
     case 'examples': {
       const rows = Object.entries(examples).map(([id, s]) => ({

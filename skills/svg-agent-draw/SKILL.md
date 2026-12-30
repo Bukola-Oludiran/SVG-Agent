@@ -1,6 +1,6 @@
 ---
 name: svg-agent-draw
-description: Draw and revise editable SVG or MoonXML art in SVG-Agent. Use the construction engine for anatomy, spherical eyes, face and body turns, foreshortening, character design, perspective, surfaces, clothing, scenery, vehicles, pressure strokes, line weight, shadows and model sheets. Find methods for flat features or skewed poses.
+description: Draw and revise editable SVG or MoonXML art in SVG-Agent. Use the construction engine for natural poses, MakeHuman body types, head and neck motion, weight shifts, anatomy, spherical eyes, face and body turns, foreshortening, character design, perspective, surfaces, clothing, scenery, vehicles, pressure strokes, line weight, shadows and model sheets. Choose flat art, layers or solid construction through a moving camera. Find methods for flat features or skewed poses.
 ---
 
 # Draw in SVG Agent
@@ -9,7 +9,41 @@ description: Draw and revise editable SVG or MoonXML art in SVG-Agent. Use the c
 
 For original representational art, start with the gesture and support. Draw through the main forms. Use cross sections and one camera to project both ends of each form. Check foreshortening, overlap and contact before detailing. Compare the final paths to the same construction in plain ink, silhouette and light. Repair an error at its earliest cause.
 
+When a prop looks flat or the camera shows a new side, use [depth through a turn](references/camera-depth.md). Check the most revealing view without light. Attach the paint to the visible surface. Give a lock its wall and recess. Turn each bird’s head, bill, breast, hinges and feathers together. Keep a cast shadow flat on its receiver.
+
 Use `./draw.sh study NEW_FOLDER plan.json` to inspect the actual construction. In the study, turn the cylinder to compare the projected axis, end sizes and hidden sections. Follow the [drawing practice](references/practice.md).
+
+For a turned face, construct the full bridge in depth. Use it to hide the far inner eye corner. In Oru’s design, taper the visible line at the top of the far upper lid. Check the final image after head roll. See [the head guide](references/head-construction.md).
+
+For a nod, tilt or turn, read [how the head sits on the neck](references/neck.md). Use the `neck` turn to carry the skull in the chest frame. Use `head` for a small adjustment at the new pivot. Compare the nape and the throat in profile and a rear view. Use [one head in every view](references/turn.md) for both actors. For a color close-up, add `--pass color --quality detailed --bust`. Use `--portrait` alone for the extra ink proof.
+
+For running, stairs and jumps, read [running through a moving shot](references/travel.md). Use the floor projection for the boots and the local view for the head. Draw the clothing around the moving pelvis. Try `./draw.sh construct travel kingfisher --frame 409 --out Crossing`.
+
+For Sena, a uniformed figure or a bird on a moving glove, use [Sena and the station](references/station.md). Keep the face, cap, earrings, glove size and movement limits with the character. Check the visor and far eye in lines and in detailed color at the same angle.
+
+For a round handle, use [the lantern study](references/lantern.md). Check the palm, fingers and bearings at the same depth. Inspect the glove with lines first. Keep the far elbow, thigh and swinging glass separate through the recovery.
+
+For a handoff, a recast action or two views of one action, use [The Return Trip](references/return-trip.md). Fit both hands to one rigid key. Redraw the face, fingers, shadows and hidden edges through each lens. Check the far eye and the silhouette of the free hand before you add detail.
+
+For hands, a jaw near a collar, boots, loose cloth, or contact with a tool, animal or set, read [drawing contact and follow-through](references/keeper.md). Construct both contact surfaces before you add light. Check the unsupported drawing, the supported drawing and the release. Try `./draw.sh construct keeper dawn --frame 636 --out Spark`. Inspect the whole glove and cuff against the moving garment. Construct the head with its hair and accessories. Keep the sewn edges, free edges and load points separate. Use the actual posed surfaces for every ink pass.
+
+For a close reaction, use [acting through a cut](references/reactions.md). Build both eyes from one mark in the set. Check the bridge, mouth opening, cuff and palm in the actual camera. Use `./draw.sh construct response clock --frame 354 --out Landing` for a worked example.
+
+For a rise, step or turn under load, read [movement under load](references/winding.md). Draw the heel and toe pivots. Check the full waist, coat and supporting foot in profile and three-quarter view. Use `./draw.sh construct winding clock --frame 334 --quality detailed --out WIND`.
+
+For a handoff, read [hands that take weight](references/weight.md). Seat the pads on the prop before you load the wrist. Check the hidden thumb from the palm side. Use `./draw.sh construct handoff key --frame 168 --shot hands --out GRIP`.
+
+For a reach, a raised arm, or a planted hand, read [shoulder construction](references/shoulders.md). Check the independent collar and arm pivots in `construction.svg`. Compare `form.svg` and `drawing.svg` at the same camera. Follow the neck slope into the arm and check the far fold from the back.
+
+For natural poses across builds and camera angles, use the [MakeHuman drawing study](references/life.md). Try `./draw.sh construct life oru --pose run01 --view 3 --compare --out NEW_FOLDER`. Inspect the reference joints and the silhouette. Use `--move` to create a new gesture with fixed contacts. Keep the approved character proportions and costume.
+
+For a natural pose, use [gesture and support](references/force.md). Draw the intention small. Try two paths from the leading mass to the support. Compare a touch with a load. Check the compressed side, the free limb and the negative space before fitting the costume. Use `./draw.sh construct learn "Force p25"` or `./draw.sh construct draw sprint --step rhythm --out NEW_FOLDER`.
+
+For a key hitting glass, [draw the contact from both views](references/below.md). Project the same point from the hand and window cameras. Inspect the bare tip before adding a glint.
+
+When a shadow crosses a face or glove, [follow the moving line](references/umbra.md). Use the same camera for lines, flat color and full shadow. Keep pressure tied to the whole stroke. Check the eyelid, jaw and rim at playback size.
+
+For a speaking close-up, [check the lip seam and both arches](references/farewell.md). Draw the upper teeth on the skull. Let the lower teeth turn with the chin. Compare the closed consonant and the next vowel in the final view.
 
 ## Find and apply the drawing system
 

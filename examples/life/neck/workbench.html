@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the head turns · A Song for Six</title>
+<style>/*STUDIO_STYLE*/</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 36 36" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="18" cy="18" r="16.5"/><path d="M18 5v25m-11-19 11 7 11-7M9 18l9 5 9-5M13 9l5 3 5-3"/><circle cx="18" cy="26" r="2.4" fill="#f9f5ed"/></svg><span>A Song for Six</span></div>
+ <div class="kicker">SVG Agent <span>/</span> Figure studies</div>
+ <button id="reset" class="reset">Reset view</button>
+</header>
+<main>
+ <div class="top"><h1>How the head turns</h1>
+  <nav id="modes" class="seg" aria-label="Drawing mode">
+   <button data-id="compare">Compare</button><button data-id="color">Costume</button><button data-id="form">Practice suit</button><button data-id="structure">Construction</button><button data-id="portrait">Ink portrait</button>
+  </nav>
+ </div>
+ <div class="workspace">
+  <aside>
+   <h2>Figure</h2>
+   <div id="actor" class="seg" aria-label="Character"><button data-id="oru">Oru</button><button data-id="ama">Ama</button></div>
+   <div class="field"><label for="build">Build</label><select id="build"><option value="match">Character</option><option value="oru">Oru</option><option value="ama">Ama</option><option value="tall">Tall</option><option value="compact">Compact</option></select></div>
+   <div class="field"><label for="pose">Pose</label><select id="pose"></select></div>
+   <hr>
+   <div class="section"><h2>Neck</h2><button class="small" id="neutral">Clear turns</button></div>
+   <div id="examples" aria-label="Motion examples"><button data-id="up">Lift</button><button data-id="down">Nod</button><button data-id="tilt">Tilt</button><button data-id="turn">Turn</button></div>
+   <div class="slider"><label for="turn">Turn</label><output for="turn" id="turnVal"></output>
+    <input type="range" min="-68" max="68" id="turn" value="12"></div>
+   <div class="slider"><label for="nod">Nod</label><output for="nod" id="nodVal"></output>
+    <input type="range" min="-36" max="34" id="nod" value="-22"></div>
+   <div class="slider"><label for="tilt">Side tilt</label><output for="tilt" id="tiltVal"></output>
+    <input type="range" min="-27" max="27" id="tilt" value="-4"></div>
+   <hr>
+   <h2>Camera</h2>
+   <div id="views" aria-label="Camera angles"><button data-id="three">¾ view</button><button data-id="side">Profile</button><button data-id="back">Nape</button></div>
+   <div class="slider"><label for="yaw">Orbit</label><output for="yaw" id="yawVal"></output>
+    <input type="range" min="-180" max="180" id="yaw" value="-55"></div>
+   <div class="slider"><label for="pitch">Elevation</label><output for="pitch" id="pitchVal"></output>
+    <input type="range" min="-60" max="60" id="pitch" value="1"></div>
+   <div id="framing" class="seg" aria-label="Crop"><button data-id="bust">Close-up</button><button data-id="full">Figure</button></div>
+  </aside>
+  <section class="stage">
+   <div class="sub">
+    <div class="seg" id="compare" aria-label="Comparison"><button data-id="motion">Movement</button><button data-id="surface">Same pose</button><button data-id="rig" id="rigCompare" hidden>Rig fit</button></div>
+    <div class="checks">
+     <label id="rigLabel" hidden><input id="rig" type="checkbox"> Use rig</label>
+     <label id="lineLabel"><input id="outline" type="checkbox"> Lines only</label>
+     <label id="chainLabel"><input id="guide" type="checkbox"> Joint guides</label>
+    </div>
+   </div>
+   <div class="frames" id="frames" aria-label="Drag to rotate the camera">
+    <article id="first"><div><span>01</span><h3 id="oldTitle">Fixed pivot</h3></div><div class="figure" id="old"></div></article>
+    <article><div><span id="code">02</span><h3 id="title">Moving neck</h3></div><div class="figure" id="drawing"></div></article>
+    <p id="busy" aria-live="polite" hidden>Drawing the ink portrait…</p>
+   </div>
+   <div class="shelf">
+    <p id="instruction">Drag either drawing to turn the camera.</p>
+    <div class="buttons"><button id="recipe">Save source</button><button id="art">Save SVG <span aria-hidden="true">↓</span></button></div>
+   </div>
+   <div class="legend" id="legend" hidden><span><i class="pivot"></i> Skull pivot</span><span><i class="hinge"></i> Jaw hinge</span><span><i class="mastoid"></i> Behind the ear</span></div>
+   <div class="caption">
+    <div><strong id="actionName">Look up</strong><p id="note"></p></div>
+    <div id="metric"><span>Pivot travel</span><b id="measure"></b></div>
+   </div>
+   <p id="error" role="alert"></p>
+   <details><summary>How to read this drawing</summary>
+    <p><b>Movement</b> keeps the head angle identical. On the left the pivot stays fixed. On the right the neck carries the pivot through space.</p>
+    <p><b>Same pose</b> holds the pivot still across both drawings. Compare the old band with the new skin under the chin and behind the ear.</p>
+    <p id="rigHelp" hidden><b>Rig fit</b> compares the estimate on the left with measured MakeHuman controls on the right. Clear turns to see the unedited pose. Save the right drawing or open Ink portrait. Use the <b>Use rig</b> switch in a single view to draw either version. The regular comparison starts with the estimate.</p>
+    <p><b>Pivot travel</b> measures the distance in 3D from the starting pose as a percentage of standing height. Turning the camera leaves the measurement unchanged.</p>
+    <p>Each small red ring represents a control on the MakeHuman rig. The jaw hinge sits in front of the ear. The green line runs from behind the ear towards the breastbone. Use the ink portrait for the character’s detailed jaw and glasses.</p>
+    <p>The saved source opens with <code>construct life --source</code>. Add <code>--portrait</code> to print the detailed version. The SVG includes any visible guides.</p>
+   </details>
+  </section>
+ </div>
+ <footer>Body reference from MakeHuman and MPFB. The drawings run locally.<span>Oru &amp; Ama · A Song for Six</span></footer>
+</main>
+<script id="rigData" type="application/json">/*RIG_DATA*/</script>
+<script id="worker" type="text/plain">/*WORKER_JS*/</script>
+<script>/*STUDIO_JS*/</script>
+</body>
+</html>

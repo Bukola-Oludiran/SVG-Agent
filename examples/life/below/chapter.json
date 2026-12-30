@@ -1,0 +1,29 @@
+{
+  "title":"The Bird Below",
+  "range":{"start":1,"end":1800,"fps":30},
+  "cues":{
+    "question":{"at":581},"again":{"after":"question","offset":25},
+    "answer":{"at":731},"tap":{"after":"answer","offset":59},
+    "second":{"after":"tap","offset":25},"reply":{"after":"second","offset":37},
+    "settle":{"after":"reply","offset":32},"open":{"at":943}
+  },
+  "shots":[
+    {"first":1,"part":"race","label":"One extra wingbeat"},
+    {"first":88,"part":"inversion","label":"The station below"},
+    {"first":206,"part":"look","label":"Over the rail"},
+    {"first":313,"part":"find","label":"An eye in the glass"},
+    {"first":393,"part":"shade","label":"Oru shields the light"},
+    {"first":515,"part":"question","label":"Two taps"},
+    {"first":640,"part":"listen","label":"Ama listens"},
+    {"first":781,"part":"knock","label":"The clock key"},
+    {"first":833,"part":"ripple","label":"Someone answers"},
+    {"first":928,"part":"iris","label":"The window turns"},
+    {"first":1066,"part":"hatch","label":"Copper and rose"},
+    {"first":1147,"part":"drop","label":"The long way down"},
+    {"first":1249,"part":"dive","label":"Pip dives"},
+    {"first":1387,"part":"lift","label":"A first wingbeat"},
+    {"first":1461,"part":"release","label":"A breath on deck"},
+    {"first":1573,"part":"dawn","label":"A train for morning"},
+    {"first":1669,"part":"pair","label":"Count the shadows"}
+  ]
+}

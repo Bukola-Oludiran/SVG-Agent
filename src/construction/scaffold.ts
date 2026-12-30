@@ -1,5 +1,6 @@
 /** Successive roughs in the final drawing's own camera. Guides stay
  * attached to the live joints. They never enter the visible surface set. */
+import {forceFlow} from './force/flow'
 import {box} from './ruler'
 import type {Part,Pen} from './board'
 import type {ConstructionPlan} from './index'
@@ -69,19 +70,38 @@ export function blockFigure(p:Part,s:Figure,pose:Pose){
  // If both feet are free, take the longer arc through the hip.
  const reach=(k:string)=>distance2(p.plot(j.crown!),p.plot(j[k+'Ankle']!))
  const leg=balance.active.length===1?balance.active[0]!:(reach('left')>reach('right')?'left':'right')
- const motion=spline([j.crown!,j.neck!,j.pelvis!,j[leg+'Ankle']!],10,false,.77)
+ const flow=s.rhythm||mode==='rhythm'?forceFlow(pose,s.rhythm?.path,s.rhythm?.leg):undefined
+ const motion=flow?.through??spline([j.crown!,j.neck!,j.pelvis!,j[leg+'Ankle']!],10,false,.77)
  const ring=(y:number,w:number,r:number)=>close(range(38,i=>pose.head.point([w*Math.cos(tau*i/38),y,r*Math.sin(tau*i/38)])))
  const skull=convexHull(sample(23,t=>ring(.5*Math.cos(t*Math.PI),.385*Math.sin(t*Math.PI),.424*Math.sin(t*Math.PI))).flat().map(p.plot))
  p.page('rough-head',close(skull),{layer:'forms',pen:'bone',weight:1.34})
  p.guide('rough-head',ring(-.01,.365,.413),'forms','under',1.05)
  p.guide('rough-head',sample(24,t=>pose.head.point([0,Math.cos(t*Math.PI)*.5,Math.sin(t*Math.PI)*.4])),'forms','bone')
- if(mode!=='depth')p.guide('rough-motion',motion,'forms','accent',mode==='sweep'?3.1:1.92)
- p.measure('sweep',{to:leg+'Ankle',points:motion.map(p.world)})
+ if(mode==='rhythm'&&flow){
+   p.line('rough-motion',flow.through,{layer:'forms',pen:'accent',weight:3.12,load:[.16,.92,1.18,.68,1.2,.7,.87,.04]})
+   for(const k of sides){
+     const swing=spline([j[k+'Shoulder']!,j[k+'Elbow']!,j[k+'Wrist']!],9)
+     p.line('rough-axis',swing,{layer:'forms',pen:'bone',weight:1.57,load:[.26,1.08,.65,.978,.146]})
+     p.guide('rough-foot',[j[k+'Heel']!,j[k+'Ball']!],'forms','bone',1.843)
+   }
+   for(const mass of [pose.girdle,pose.basin]){
+     const w=mass===pose.basin?s.hips*.493:pose.ribSpan*.45
+     const h=mass===pose.basin?.155:-pose.upperHeight*.36
+     const across=sample(44,t=>mass.point([w*Math.sin(tau*t),h,w*.711*Math.cos(tau*t)]))
+     p.guide('rough-map',across,'forms','under',1.04)
+   }
+ }else if(mode!=='depth')p.guide('rough-motion',motion,'forms','accent',mode==='sweep'?3.1:1.92)
+ if(flow&&mode!=='depth'){
+   if(flow.branch.length)p.guide('rough-motion',flow.branch,'forms',flow.loading?'accent':'muscle',flow.loading?2.31:1.4)
+   p.guide('rough-motion',flow.secondary,'forms','bone',1.33)
+   for(const a of [flow.turns[2]!,flow.turns[3]!])p.dot('rough-mark',p.plot(a),'forms','accent',.01)
+ }
+ p.measure('sweep',{to:flow?.destination??leg+'Ankle',points:motion.map(p.world)})
  for(const key of ['Shoulder','Hip']){
    const a=j['left'+key]!,b=j['right'+key]!
    p.guide('rough-axis',[a,b],'forms',mode==='sweep'?'bone':'muscle',1.37)
  }
- if(mode==='sweep')return
+ if(mode==='sweep'||mode==='rhythm')return
  if(mode!=='stick'){
    box(p,pose.chest.point,pose.ribSpan*.391,.34*pose.upperHeight,.427*s.build*pose.measures.chestDepth)
    box(p,pose.basin.point,s.hips*.47,.365,.378*s.build)

@@ -43,6 +43,8 @@ import { type Figure, type Pose, type Side, signOf, sides, figurePose, balanceOf
 import { ellipsoid, mass, spindle } from './forms'
 import { drawHead } from './head'
 import { drawHand, drawFoot, footStyle } from './extremities'
+import {forceFlow,turnAccents} from './force/flow'
+import {palmAxes} from './force/support'
 import {on,limbSection,type LimbSite} from './limb-section'
 
 function landmarks(p: Part, s: Figure, pose: Pose) {
@@ -50,11 +52,18 @@ function landmarks(p: Part, s: Figure, pose: Pose) {
   const weight = balanceOf(pose, s.phase === 'airborne' ? 'none' : s.support, p.world)
   p.measure('balance', weight)
   p.measure('story', { action: s.story, phase: s.phase })
-  const standing = weight.active[0] ?? 'left'
+  const flow=s.rhythm&&forceFlow(pose,s.rhythm.path,s.rhythm.leg)
+  const standing = flow?.leg??weight.active[0] ?? 'left'
   const support = a[standing].leg
   const k = support.joint
-  const action = [j.crown!, j.skull!, j.neck!, j.ribcage!, j.lumbar!, j.pelvis!, k, support.tip]
-  p.guide('action', spline(action, 6, false, 0.86), 'gesture', 'accent', 1.84)
+  const action = flow?.turns??[j.crown!, j.skull!, j.neck!, j.ribcage!, j.lumbar!, j.pelvis!, k, support.tip]
+  if(flow){
+    p.measure('rhythm',{path:flow.route,leg:flow.leg,to:flow.destination,
+      accents:turnAccents(flow.turns.map(p.world)),branch:flow.branch.map(p.world)})
+    if(flow.branch.length)p.guide('force-branch',flow.branch,'gesture',flow.loading?'accent':'muscle',1.59)
+    p.guide('force-free',flow.secondary,'gesture','bone',1.1)
+  }
+  p.guide('action', flow?.through??spline(action, 6, false, 0.86), 'gesture', 'accent', 1.84)
   p.measure('action', action.map(p.world))
   const base = (key: string) => j[key]!
   const link = (
@@ -175,6 +184,12 @@ function landmarks(p: Part, s: Figure, pose: Pose) {
   }
   if (s.balance) {
     const plot = p.cam.plot
+    const pad=weight.bearing
+    if(pad){
+      if(!pad.aligned)p.warn('The prop contact moved or tilted. Recheck the drawing before counting this support.')
+      p.dot('prop-contact',plot(pad.at),'landmarks',pad.counts?'accent':'bone',.013)
+      if(pad.counts)p.page('prop-projection',[plot(pad.at),plot([pad.at[0],weight.floor,pad.at[2]])],{layer:'landmarks',pen:'axis'})
+    }
     if (weight.hull.length >= 3)
       p.page('support', close(weight.hull.map(([x, z]) => plot([x, weight.floor, z]))), {
         layer: 'landmarks',
@@ -365,10 +380,11 @@ function limb(p: Part, s: Figure, pose: Pose, side: Side, isArm: boolean) {
     // The hand is drawn fingers-up in its own frame, then attached at its wrist.
     const rot = (q: V) => rotate(q, fore.wrist)
     const b = basis(tip, mul(norm(cross(y, z)), s.handSize), mul(y, s.handSize), mul(z, s.handSize))
+    const planted=s.bearing?.kind==='palm'&&s.bearing.side===side?palmAxes(s.bearing.yaw,s.handSize):null
     const hand = p.derived(
       'hand',
-      (q) => b.point(rot(q)),
-      (q) => b.vector(rot(q)),
+      (q) => planted?add(tip,planted.vector(q)):b.point(rot(q)),
+      (q) => planted?planted.vector(q):b.vector(rot(q)),
       s.handSize,
     )
     drawHand(hand, { ...fore.hand, side, color: fore.hand.color ?? s.color }, fore.handDetail!=='full')

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="837" viewBox="0 0 720 837" role="img" aria-labelledby="title desc">
+  <title id="title">SVG Agent • How much depth does a shot need?</title>
+  <desc id="desc">Proposed local workflow. The animator supplies the shot. Construction selects a flat drawing, depth layers or a solid for each part. The renderer holds that choice and checks it. A missing view stops the shot for review.</desc>
+  <style>
+    text{font-family:"Helvetica Neue",Arial,sans-serif;fill:#f6f8ff;font-size:22px}
+    .cap{font-size:15px;font-weight:700;letter-spacing:2px;fill:#8deede}
+    .title{font-size:31px;font-weight:700}
+    .head{font-weight:700;font-size:23px}
+    .hint{font-size:19px;fill:#d1def4}
+    .rule{font-size:19px;font-weight:700;fill:#92f1de}
+    .box{stroke-width:3;stroke-linejoin:round;fill:#11273a;stroke:#62d9c7;stroke-dasharray:10 7}
+    .connector{fill:none;stroke:#d1e8ff;stroke-linecap:round;stroke-linejoin:round;stroke-width:4}
+  </style>
+  <rect width="720" height="837" rx="14" fill="#091627"/>
+  <g id="heading">
+    <text x="34" y="37" class="cap">SVG AGENT   /   PROPOSED SHOT WORKFLOW</text>
+    <text x="33" y="80" class="title">How much depth does a shot need?</text>
+  </g>
+  <g id="animator">
+    <rect data-node="animator" x="34" y="107" width="652" height="84" rx="18" stroke="#86bcff" stroke-width="3" fill="#122b4c"/>
+    <text x="58" y="141" class="head">The animator sets the shot</text>
+    <text x="58" y="171" class="hint">Camera path, poses, contacts and output size</text>
+  </g>
+  <g class="connector" data-protocol="local" id="supply">
+    <path d="M360 193 V234 M349 223 L360 234 L371 223"/>
+  </g>
+  <g id="construction">
+    <rect class="box" data-node="construction" x="34" y="241" width="652" height="235" rx="18"/>
+    <text x="58" y="277" class="head">Construction checks each part across the shot</text>
+    <text x="58" y="308" class="hint">Use the simplest choice that keeps every visible cue.</text>
+    <path d="M58 328 H662 M58 375 H662 M58 421 H662" stroke="#36576d" stroke-width="1.5"/>
+    <text class="rule" x="58" y="359">Flat drawing</text>
+    <text x="240" y="359" class="hint">A dial mark stays on its surface.</text>
+    <text class="rule" x="58" y="405">Depth layers</text>
+    <text x="240" y="405" class="hint">Distant roofs slide past the sky.</text>
+    <text class="rule" x="58" y="451">3D construction</text>
+    <text x="240" y="451" class="hint">A rim reveals its side or a wing turns.</text>
+  </g>
+  <g class="connector" data-protocol="local" id="plan">
+    <path d="M360 478 V519 M349 508 L360 519 L371 508"/>
+  </g>
+  <g id="check">
+    <rect class="box" data-node="renderer" x="34" y="526" width="652" height="86" rx="18"/>
+    <text x="58" y="561" class="head">The renderer checks the choice and the drawing</text>
+    <text x="58" y="591" class="hint">Hold one choice per part until the cut. Check visible edges.</text>
+  </g>
+  <g class="connector" id="pass" data-protocol="local">
+    <path d="M189 614 V656 M178 645 L189 656 L200 645"/>
+  </g>
+  <g class="connector" id="stop" data-protocol="local">
+    <path d="M531 614 V656 M520 645 L531 656 L542 645"/>
+  </g>
+  <g id="ready">
+    <rect class="box" data-node="ready" x="34" y="663" width="310" height="99" rx="18"/>
+    <text x="58" y="700" class="head">All checks pass</text>
+    <text x="58" y="733" class="hint">Show the shot for review.</text>
+  </g>
+  <g id="blocked">
+    <rect class="box" data-node="blocked" x="376" y="663" width="310" height="99" rx="18" style="stroke:#ffb379;fill:#2e2631"/>
+    <text x="397" y="700" class="head" style="fill:#ffd3ad">Missing or wrong view</text>
+    <text x="397" y="733" class="hint">Stop. Show part and frame.</text>
+  </g>
+  <g id="legend">
+    <text x="34" y="806" class="hint" style="font-size:17px">Solid box = existing input    ·    Dashed boxes = proposal    ·    Local steps only</text>
+  </g>
+</svg>

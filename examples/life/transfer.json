@@ -1,0 +1,101 @@
+{
+  "bodies": [
+    "oru",
+    "ama",
+    "tall",
+    "compact"
+  ],
+  "poses": [
+    "anrico_standing10",
+    "anrico_standing11",
+    "blindsaypatten_david",
+    "callharvey3d_curious",
+    "callharvey3d_salute",
+    "callharvey3d_standingatattention",
+    "callharvey3d_standingatease",
+    "callharvey3d_standingmodest",
+    "drednicolson_arms_akimbo",
+    "elvs_epic_haute_couture_1",
+    "elvs_epic_haute_couture_2",
+    "gpedroso_peace_and_love",
+    "gpedroso_standing_posing",
+    "jjones_leaning_on_counter_hands_folded",
+    "mindfront_standing_holding_wine_glass",
+    "punkduck_hand_on_shoulder_01",
+    "punkduck_hand_on_shoulder_02",
+    "punkduck_pd_fashion01",
+    "punkduck_pd_fashion02",
+    "punkduck_pd_fashion_handbag",
+    "punkduck_train_departure",
+    "sohh_posing1",
+    "sohh_posing2",
+    "sohh_posing4",
+    "sohh_posing5",
+    "sohh_posing6",
+    "sohh_sohh_embarrassed",
+    "sohh_standing2",
+    "callharvey3d_fallinginvertedimpact",
+    "culturalibre_falling",
+    "culturalibre_neck_grab",
+    "culturalibre_wizard_with_sceptre_1",
+    "culturalibre_wizard_with_sceptre_2",
+    "culturalibre_wizard_with_sceptre_3",
+    "drednicolson_prostrate",
+    "jjones_sisyphus",
+    "mindfront_playing_guitar",
+    "spreadcore_arms_up_pose_001",
+    "spreadcore_summoning_pose",
+    "callharvey3d_archer_leap",
+    "culturalibre_cl_fight_01",
+    "culturalibre_gun_2_female",
+    "culturalibre_gun_3",
+    "culturalibre_warhammer_01",
+    "gpedroso_boxing",
+    "gpedroso_hadouken",
+    "gpedroso_ninja_focus"
+  ],
+  "cameras": [
+    [
+      -146,
+      -7
+    ],
+    [
+      -71,
+      14
+    ],
+    [
+      -41,
+      -4
+    ],
+    [
+      17,
+      21
+    ],
+    [
+      36,
+      8
+    ],
+    [
+      57,
+      -15
+    ],
+    [
+      77,
+      27
+    ]
+  ],
+  "omit": {
+    "callharvey3d_standingdefault": "near callharvey3d_standingatattention",
+    "callharvey3d_standingmodestembarrassed": "near callharvey3d_standingmodest",
+    "callharvey3d_standingnatural": "near callharvey3d_standingatattention",
+    "elvs_super_him_standing_pose_1": "near drednicolson_arms_akimbo",
+    "elvs_super_him_standing_pose_2": "near standing02",
+    "punkduck_hand_on_shoulder_03": "near gpedroso_peace_and_love",
+    "sohh_posing3": "near callharvey3d_standingatattention",
+    "sohh_standing1": "near standing02",
+    "culturalibre_spider_man_2": "named character reference",
+    "gpedroso_spider_man": "named character reference",
+    "culturalibre_gun": "near punkduck_train_departure",
+    "culturalibre_gun_2_male": "near culturalibre_gun_2_female"
+  }
+}

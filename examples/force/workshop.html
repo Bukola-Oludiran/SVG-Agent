@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The weight of a hand · SVG Agent</title>
+<style>
+:root{--navy:#212537;--paper:#faf8f2;--faint:#f2efe7;--teal:#125e5d;--amber:#b03c24;--rule:#d9d7ca;--mute:#666864;--serif:Charter,"Iowan Old Style",Palatino,Georgia,serif;--sans:"Avenir Next","Segoe UI",system-ui,sans-serif;--mono:"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--navy);font:15px var(--sans);font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit;accent-color:var(--teal)}
+button,select{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:none;border:0;padding:0;line-height:1.3}
+button:disabled{cursor:default;opacity:.47}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #26716c;outline-offset:3px}
+[hidden]{display:none!important}
+header{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:61px;max-width:1700px;padding:0 4vw;margin:auto;border-bottom:1px solid var(--rule)}
+.logo,.tag,small,.serial,.number,.plate-head,.meta,.kicker{letter-spacing:.103em;font-size:11px;font-weight:700;text-transform:uppercase}
+.logo{display:flex;gap:13px;align-items:center;letter-spacing:.17em}
+.logo svg{width:41px;height:36px}
+.logo span{font-weight:500;color:var(--mute);letter-spacing:.08em;border-left:1px solid #ccc7b5;padding-left:16px}
+nav{display:flex;gap:32px;align-items:stretch;height:61px}
+nav button{font-weight:600;font-size:14px;border-bottom:3px solid transparent;padding:3px 1px 0}
+nav button[aria-selected=true]{color:var(--teal);border-color:var(--teal)}
+nav em{font-family:var(--mono);font-weight:400;font-size:11px;font-style:normal}
+main{max-width:1700px;margin:auto;padding:0 4vw}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.06}
+h1{font-size:clamp(34px,3.6vw,58px);letter-spacing:-.038em}
+h1 i,em.brand{color:var(--teal)}
+h2{font-size:clamp(27px,2.3vw,36px);letter-spacing:-.024em}
+h3{font-size:23px;letter-spacing:-.017em}
+p{line-height:1.53}
+.tag,.kicker{color:var(--amber);margin-bottom:6px}
+.meta,.small{color:var(--mute);font-size:12px}
+.kicker{font-size:11px;letter-spacing:.145em}
+.heading{display:flex;gap:17px;justify-content:space-between;align-items:center;padding:23px 0 19px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.control,select,.chip{border:1px solid #d0cfc4;padding:10px 14px;border-radius:6px;font-weight:600;font-size:13px;background:#fff}
+.control:enabled:hover,select:hover,.chip:hover{border-color:var(--teal);color:var(--teal)}
+.control.primary,.chip.active,.control.primary:enabled:hover{color:white;background:var(--teal);border-color:var(--teal)}
+.control.primary:enabled:hover{background:#0b4848}
+.control svg{width:17px;height:17px}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:26px}
+.panes{display:grid;grid-template-columns:1fr 1fr;background:white;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.pane{position:relative;min-width:0}
+.pane+.pane{border-left:1px solid var(--rule)}
+.plate-head{display:flex;align-items:center;justify-content:space-between;gap:9px;height:47px;padding:7px 17px 0;color:var(--mute)}
+.plate-head select{font-size:14px;font-weight:650;padding:6px 0;border:none;background:none;color:var(--navy)}
+.plate-head span{font:12px var(--mono);color:var(--teal)}
+.canvas{display:flex;justify-content:center;height:clamp(335px,calc(100svh - 387px),795px);min-width:0}
+.canvas svg{width:100%;height:100%;display:block}
+.caption{font-size:13px;text-align:center;color:var(--mute);line-height:1.35;min-height:42px;padding:4px 14px 10px}
+.timeline{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;margin-top:17px}
+.play{color:white;background:var(--teal);height:42px;width:42px;border-radius:100%;font-size:17px}
+.seek{display:flex;flex-direction:column;gap:3px}
+input[type=range]{margin:0;width:100%;cursor:pointer}
+.seek input{display:block}
+.ticks{position:relative;height:16px}
+.ticks button{font-size:11px;position:absolute;top:0;color:var(--mute);padding:1px 0}
+.ticks button.current{color:var(--amber);font-weight:700}
+.clock{font-size:12px;font-family:var(--mono);color:var(--mute)}
+.step{padding:5px 9px;font-size:19px;color:var(--navy)}
+.timeBox{display:flex;align-items:center;gap:2px;white-space:nowrap}
+.readout{display:flex;align-items:baseline;gap:14px;padding:15px 0 6px;border-top:1px solid var(--rule);margin-top:14px}
+.readout strong{white-space:nowrap;font-family:var(--serif);color:var(--teal);font-size:20px;font-weight:500}
+.readout p{font-size:14px}
+.sidebar{border-top:2px solid var(--navy);display:flex;flex-direction:column;gap:16px;padding-top:12px}
+.inline{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.minor{font-size:12px;color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+fieldset{padding:0;border:0;margin:0;min-width:0}
+legend,label,.label{font-size:13px;font-weight:600;padding:0;margin-bottom:6px}
+.split{display:flex;align-items:stretch;border:1px solid #d0cfc4;border-radius:6px;overflow:hidden;background:white}
+.split button{flex:1;font-size:13px;padding:8px 5px;border-radius:0;min-height:35px}
+.split button+button{border-left:1px solid var(--rule)}
+.split button[aria-pressed=true]{color:#0a504e;background:#e0efeb;font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field label,.field select,fieldset select{display:block;width:100%}
+select{padding:8px}
+.tick{display:flex;align-items:center;gap:6px;margin:0;font-weight:500}
+.tick input{margin:0;width:16px;height:16px}
+.note{margin-top:2px;padding:15px 0 8px;border-top:1px solid var(--rule)}
+.note p{font-size:13px;line-height:1.48;margin:6px 0 9px}
+.note small{font-size:10px;color:var(--amber)}
+.equation{font:13px var(--mono);color:var(--teal)}
+footer{font-size:12px;color:var(--mute);max-width:1700px;margin:21px auto 0;padding:13px 4vw 19px;display:flex;justify-content:space-between;border-top:1px solid var(--rule);gap:14px}
+a{color:var(--teal)}
+.index{display:grid;grid-template-columns:295px minmax(0,1fr);gap:40px;border-top:1px solid var(--rule);padding-top:19px}
+#query{border:1px solid var(--rule);border-radius:6px;background:#fff;padding:11px 16px;width:100%;display:block}
+#methods{max-height:calc(100svh - 265px);overflow:auto;margin-top:12px;padding-right:6px}
+#methods .group{font-size:11px;padding:13px 7px 6px;text-transform:uppercase;letter-spacing:.09em;color:var(--teal);font-weight:bold}
+#methods button{padding:9px 8px;width:100%;text-align:left;display:flex;justify-content:flex-start;gap:12px;font-size:14px;border-bottom:1px solid #e2e0d8}
+#methods button span{font:11px var(--mono);color:var(--mute)}
+#methods button:hover{background:#f0ede3}
+#methods button.on{background:#deece8;color:var(--teal);font-weight:600}
+.article{display:grid;grid-template-columns:minmax(240px,1fr) minmax(275px,1fr);align-items:center;gap:24px}
+.article>figure{margin:0;min-width:0;border:1px solid var(--rule);background:white;border-radius:6px;overflow:hidden}
+figure img{width:100%;display:block}
+figcaption{padding:12px 17px;font-size:13px;color:var(--mute);background:#fff}
+.prose{max-width:62ch}
+.prose p{font-size:15px;line-height:1.57;margin:9px 0 15px}
+.prose .minor{margin-top:10px}
+.prose dl{margin:20px 0}
+.prose dt{font-weight:700;font-size:13px;color:var(--teal);margin-bottom:4px}
+.prose dd{margin:0 0 13px;line-height:1.48}
+#lessonTitle{font-size:clamp(26px,2.6vw,42px)}
+.evidence{display:grid;grid-template-columns:1fr 1fr;gap:49px}
+.evidence>div{border-top:2px solid var(--navy);padding:22px 0}
+.score{font:clamp(35px,3.9vw,61px) var(--serif);letter-spacing:-.045em;margin:9px 0;color:var(--teal)}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:18px 0}
+td,th{padding:10px 6px;border-bottom:1px solid var(--rule);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12px;color:var(--mute);font-weight:600}
+#chart{display:block;width:100%;height:auto;max-height:360px;border-radius:7px;background:white;margin:14px 0}
+#chart text{font:13px var(--sans);fill:var(--navy)}
+section{animation:arrive .18s ease-out}
+@keyframes arrive{from{opacity:.46;transform:translateY(2px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){section{animation:none}}
+@media(max-width:1110px){header,main{padding-left:2.6vw;padding-right:2.6vw}.workspace{gap:20px;grid-template-columns:minmax(0,1fr) 255px}.logo span{display:none}.article{grid-template-columns:1fr;gap:19px}.article figure{max-width:460px}.index{gap:24px;grid-template-columns:260px minmax(0,1fr)}}
+@media(max-width:870px){.workspace,.evidence{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:1fr 1fr;column-gap:25px}.sidebar>div:first-child,.sidebar>.note{grid-column:1/-1}.canvas{height:clamp(310px,55vw,504px)}.heading{padding:16px 0}.caption{font-size:12px}.actions{justify-content:flex-end}.index{grid-template-columns:215px 1fr}footer{flex-direction:column;gap:5px}}
+@media(max-width:635px){header{gap:5px;height:auto;flex-direction:column;align-items:stretch;padding-top:8px}.logo{justify-content:center;font-size:10px}.logo svg{height:25px;width:31px}.logo span{display:inline}nav{justify-content:space-evenly;gap:9px;height:42px}nav button{font-size:13px}h1{font-size:32px}.heading{align-items:start;flex-direction:column;gap:10px}.actions{justify-content:start}.control{padding:8px 10px;font-size:12px}.pane+.pane{border-left:1px solid var(--rule)}.plate-head{padding:4px 6px 0;height:39px;justify-content:center}.plate-head span{display:none}.plate-head select{font-size:12px;max-width:100%}.canvas{height:60vw;min-height:205px}.caption{font-size:11px;padding:7px 6px;min-height:49px}.timeline{gap:9px;grid-template-columns:auto 1fr}.timeBox{grid-column:1/-1;justify-content:center}.readout{margin:2px 0 0;gap:6px;display:block}.workspace{gap:12px}.sidebar{display:flex}.index{grid-template-columns:1fr}.article{display:flex;flex-direction:column-reverse;align-items:stretch}.article figure{max-width:100%}.prose p,.prose dd{font-size:14px}#methods{max-height:145px;border-bottom:1px solid var(--rule)}.evidence{gap:16px}.ticks button{font-size:10px}.kicker{font-size:10px}footer{margin-top:13px}.small{font-size:11px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M5 36 Q2 5 29 5 Q41 4 38 16 C34 29 12 20 19 38" fill="none" stroke="#125e5d" stroke-width="2.2"/><path d="M29 0C5 13 21 26 45 26C26 32 -4 12 29 0Z" fill="#b03c24"/><circle cx="29" cy="5" r="3.2" fill="#b03c24"/></svg>SVG AGENT <span>Life drawing</span></div>
+<nav aria-label="Workspace"><button data-page="desk" aria-selected="true">Studio</button><button data-page="library" aria-selected="false">Lessons <em>39</em></button><button data-page="results" aria-selected="false">Test results</button></nav>
+</header>
+<main>
+<section id="desk">
+<div class="heading">
+<div><div class="kicker">A Song for Six &nbsp; / &nbsp; Pose study</div><h1 id="piece">The weight of <i>a hand</i></h1></div>
+<div class="actions">
+<button id="saveLeft" class="control">Save study SVG</button>
+<button id="saveRight" class="control primary"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M11 2v12m-5-5 5 5 5-5M3 14v5h16v-5"/></svg>Save drawing SVG</button>
+</div></div>
+<div class="workspace">
+<div>
+<div class="panes">
+<div class="pane">
+<div class="plate-head"><span>01 &nbsp; / &nbsp; Study</span>
+<select id="left" aria-label="Construction view">
+<option value="flow">Gesture</option><option value="volume">Volume</option><option value="support">Support</option><option value="silhouette">Silhouette</option><option value="even">Equal curves</option><option value="other">Second angle</option><option value="cast">Other actor</option><option value="mpfb">MPFB joints</option>
+</select></div>
+<div id="a" class="canvas"></div><div id="acap" class="caption"></div>
+</div>
+<div class="pane">
+<div class="plate-head"><span>02 &nbsp; / &nbsp; Drawing</span>
+<select id="right" aria-label="Drawing view"><option value="ink">Clean line</option><option value="color">Flat color</option><option value="silhouette">Silhouette</option></select></div>
+<div id="b" class="canvas"></div><div id="bcap" class="caption"></div>
+</div>
+</div>
+<div id="transport" class="timeline">
+<button id="play" class="play" aria-label="Play study">▶</button>
+<div class="seek"><input type="range" id="time" value="44" min="0" max="107" step="1" aria-label="Frame">
+<div class="ticks"><button data-seek="0" style="left:0">Touch</button><button data-seek="44" style="left:41.1%;transform:translateX(-50%)">Lean</button><button data-seek="63" style="left:58.9%;transform:translateX(-50%)">Lift</button><button data-seek="84" style="left:78.5%;transform:translateX(-50%)">Push</button><button data-seek="107" style="right:0">Settle</button></div></div>
+<div class="timeBox"><button class="step" id="prev" aria-label="Previous frame">‹</button><span id="clock" class="clock"></span><button class="step" id="next" aria-label="Next frame">›</button></div>
+</div>
+<div class="readout"><strong id="cue"></strong><p id="prompt"></p></div>
+</div>
+<aside class="sidebar">
+<div class="inline"><div class="label">Drawing controls</div><button id="reset" class="minor">Reset</button></div>
+<fieldset><legend>Character</legend><div class="split" id="actor"><button data-value="oru" aria-pressed="true">Oru</button><button data-value="ama" aria-pressed="false">Ama</button></div></fieldset>
+<div class="field"><label for="action">Action</label><select id="action"><option value="bench">Lean on the bench</option><option value="wait">Wait on one hip</option><option value="listen">Hear a sound</option><option value="sit">Sit on the stool</option></select></div>
+<div class="field"><div class="inline"><label for="angle">Camera angle</label><output class="equation" id="degrees" for="angle"></output></div>
+<input id="angle" type="range" min="24" max="78" value="55" step="1"></div>
+<div class="grid2">
+<div class="field"><label for="side" id="sideName">Bench hand</label><select id="side"><option value="right">Right</option><option value="left">Left</option></select></div>
+<div class="field"><label for="material">Sleeve</label><select id="material"><option value="canvas">Canvas</option><option value="soft">Soft cloth</option><option value="leather">Leather</option></select></div>
+</div>
+<div class="field"><label for="route">Gesture through the torso</label><select id="route"><option value="auto">Follow the support</option><option value="left-bow">Bow to the left</option><option value="right-bow">Bow to the right</option><option value="left-to-right">Left ribs to right hip</option><option value="right-to-left">Right ribs to left hip</option></select></div>
+<div class="inline"><label id="birdOption" class="tick"><input id="pip" type="checkbox" checked>Show Pip</label><button id="savePose" class="minor" title="Native figure and prop">Pose JSON</button><button id="saveSource" class="minor" title="Replay the drawing with its costume and Pip">Source JSON</button></div>
+<div class="note" id="rigInfo" hidden>
+<div class="inline"><small>Joint shift in 3D</small><button id="saveRig" class="minor">MPFB source JSON</button></div>
+<p id="rigDistance"></p>
+<p>The MPFB rest rig gives the forearm 49.6% of the arm and the shin 50.8% of the leg. Total lengths stay fixed. H means one head length.</p>
+</div>
+<div class="note">
+<div class="inline"><small id="basis">Without the bench</small><span id="margin" class="equation"></span></div>
+<p id="observation"></p>
+<button id="learnMore" class="minor">See the lesson</button>
+</div>
+</aside>
+</div>
+</section>
+<section id="library" hidden>
+<div class="heading"><div><div class="kicker">Michael D. Mattesi &nbsp; / &nbsp; 2006 edition</div><h1>Drawing <i>exercises</i></h1></div>
+<div class="small">39 exercises &nbsp; · &nbsp; 6 chapters &nbsp; · &nbsp; Original SVG Agent studies</div></div>
+<div class="index"><aside><input type="search" id="query" aria-label="Find a lesson" placeholder="Find a topic or page, e.g. p25"><div id="methods"></div></aside>
+<div class="article"><figure><img id="example" alt=""><figcaption id="label"></figcaption></figure>
+<div class="prose">
+<div id="loc" class="kicker"></div><h2 id="lessonTitle"></h2>
+<dl><dt>Draw</dt><dd id="do"></dd><dt>Check</dt><dd id="check"></dd><dt>Revise</dt><dd id="revise"></dd></dl>
+<p class="small" id="origin"></p>
+<div class="actions"><button id="back" class="control">Previous</button><button id="forward" class="control">Next lesson</button><button id="studyPlan" class="control primary">Save plan JSON</button></div>
+<button id="goStudio" class="minor">Open a related pose in the studio</button>
+</div></div></div>
+</section>
+<section id="results" hidden>
+<div class="heading"><div><div class="kicker">SkillOpt &nbsp; / &nbsp; Contour study</div><h1>What <i>changed</i></h1></div><button class="control" id="compare">Compare both contour rules</button></div>
+<div class="evidence"><div class="prose">
+<small>Test on 11 new examples</small>
+<div class="score" id="gain"></div>
+<p id="gainText"></p>
+<h3>What the test measured</h3>
+<p>I marked the two visible edges of a lower arm or leg at three positions along its length. For each edge, I measured how far the contour moved away from a straight line between its ends. I divided that distance by the average of the two end widths.</p>
+<p>I identified the side with the larger bow by hand. The test measures how far each rule puts the strokes from these six estimates. The control gives both sides equal curves.</p>
+<table><thead><tr><th>Split</th><th>Count</th><th>Equal</th><th>Fitted</th></tr></thead><tbody id="numbers"></tbody></table>
+<p class="small">Lower mean absolute error is better. Different pages supplied the training, validation and test examples. Multiple examples can come from a single page. At a stricter cutoff of 0.15, each rule passed 3 of 11 test cases.</p>
+</div>
+<div class="prose">
+<h3>Where the rule helped</h3>
+<p>Each row is one contour pair. Green means less error. Rust means more error. Labels give the printed page and the limb.</p>
+<svg id="chart" viewBox="0 0 510 329" role="img" aria-label="Change in contour error for each test example"></svg>
+<h3>What SVG Agent learned</h3>
+<p>Give the calf more fullness. Keep the forearm shallower. Put about two thirds of the turn on the dominant side. Check the individual leg before accepting the result.</p>
+<p class="small">Microsoft SkillOpt selected drawing instructions and curve parameters with a local, deterministic adapter. The test does not measure the quality of a whole pose. No neural model weights changed.</p>
+</div></div>
+</section>
+</main>
+<footer><span>Based on Michael D. Mattesi, <i>Force: Dynamic Life Drawing for Animators</i> (2006). All studies drawn for this project.</span><span id="hint">Use the arrow keys to step through the action.</span></footer>
+<script>/*DATA*/</script>
+<script>/*APP*/</script>
+</body>
+</html>

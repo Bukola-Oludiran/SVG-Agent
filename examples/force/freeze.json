@@ -1,0 +1,586 @@
+{
+  "utc": "2026-12-21T16:39:17.535865+00:00",
+  "policy": {
+    "shin": "bold",
+    "forearm": "base",
+    "share": "moderate",
+    "time": "center",
+    "offset": "none"
+  },
+  "files": {
+    "train.json": "e99821cbde32914c5adc50bea87376520faea1eaa9fe1f9129406ab1a907daaa",
+    "validation.json": "8b8063837758cc54b67cedda93b2ff675ca1fbe68ea59e7c3e3535aec0d0456b",
+    "rules.json": "16759ce38bbf3dc39cc39229f4dad6dc34cd0291480f9a7ed445f6808117fe68",
+    "run/best_skill.md": "3aeec036e374f0d63d617214670922ab3f9500596e8e453371ed86ccaa3fb5e7"
+  },
+  "code": {
+    "fit.py": "c7c4013fab457c6a915a5fa0e3d43e8a0f3c6415783e984aa8f63cdb023e1b6a",
+    "bench.mts": "87d6f5ba457a812db613cbd33e45e18a27066c97429c0ba5310b98ad02cff9bb",
+    "../../src/construction/force/shape.ts": "b87b953fe71cb2b508d2b51e043c0c3e65e14d74ec7a38e1d8c3bdc3793f6af8",
+    "observations.json": "2b9134f1fe8f4f9376635ace1c2f2f322767aec377b56a189db3584be57f8071"
+  },
+  "trainer": "ff71a1480ee7c7c21a2574bb429eeb7dc0c88da0ea018feb22da4fa00b663a7f",
+  "skillopt": "0.2.0",
+  "trainingSteps": [
+    {
+      "clause": "share",
+      "before": "equal",
+      "after": "single",
+      "prior": {
+        "shin": "base",
+        "forearm": "base",
+        "share": "equal",
+        "time": "center",
+        "offset": "none"
+      },
+      "train": 0.8197058823529412,
+      "candidate": 0.8692156705882352,
+      "wins": 13,
+      "losses": 4
+    },
+    {
+      "clause": "share",
+      "before": "equal",
+      "after": "firm",
+      "prior": {
+        "shin": "base",
+        "forearm": "base",
+        "share": "equal",
+        "time": "center",
+        "offset": "none"
+      },
+      "train": 0.8197058823529412,
+      "candidate": 0.8670147,
+      "wins": 13,
+      "losses": 4
+    },
+    {
+      "clause": "share",
+      "before": "equal",
+      "after": "clear",
+      "prior": {
+        "shin": "base",
+        "forearm": "base",
+        "share": "equal",
+        "time": "center",
+        "offset": "none"
+      },
+      "train": 0.8197058823529412,
+      "candidate": 0.8582352882352942,
+      "wins": 14,
+      "losses": 3
+    },
+    {
+      "clause": "share",
+      "before": "equal",
+      "after": "moderate",
+      "prior": {
+        "shin": "base",
+        "forearm": "base",
+        "share": "equal",
+        "time": "center",
+        "offset": "none"
+      },
+      "train": 0.8197058823529412,
+      "candidate": 0.8421980294117647,
+      "wins": 15,
+      "losses": 2
+    },
+    {
+      "clause": "time",
+      "before": "center",
+      "after": "early",
+      "prior": {
+        "shin": "base",
+        "forearm": "base",
+        "share": "equal",
+        "time": "center",
+        "offset": "none"
+      },
+      "train": 0.8197058823529412,
+      "candidate": 0.8277058764705882,
+      "wins": 9,
+      "losses": 1
+    },
+    {
+      "clause": "time",
+      "before": "center",
+      "after": "release",
+      "prior": {
+        "shin": "base",
+        "forearm": "base",
+        "share": "equal",
+        "time": "center",
+        "offset": "none"
+      },
+      "train": 0.8197058823529412,
+      "candidate": 0.8244764647058823,
+      "wins": 9,
+      "losses": 1
+    },
+    {
+      "clause": "offset",
+      "before": "none",
+      "after": "large",
+      "prior": {
+        "shin": "base",
+        "forearm": "base",
+        "share": "equal",
+        "time": "center",
+        "offset": "none"
+      },
+      "train": 0.8197058823529412,
+      "candidate": 0.8235784294117647,
+      "wins": 4,
+      "losses": 1
+    },
+    {
+      "clause": "offset",
+      "before": "none",
+      "after": "small",
+      "prior": {
+        "shin": "base",
+        "forearm": "base",
+        "share": "equal",
+        "time": "center",
+        "offset": "none"
+      },
+      "train": 0.8197058823529412,
+      "candidate": 0.8223137235294118,
+      "wins": 4,
+      "losses": 0
+    },
+    {
+      "clause": "forearm",
+      "before": "base",
+      "after": "slim",
+      "prior": {
+        "shin": "base",
+        "forearm": "base",
+        "share": "equal",
+        "time": "center",
+        "offset": "none"
+      },
+      "train": 0.8197058823529412,
+      "candidate": 0.8204411705882353,
+      "wins": 1,
+      "losses": 2
+    },
+    {
+      "clause": "shin",
+      "before": "base",
+      "after": "slim",
+      "prior": {
+        "shin": "base",
+        "forearm": "base",
+        "share": "equal",
+        "time": "center",
+        "offset": "none"
+      },
+      "train": 0.8197058823529412,
+      "candidate": 0.8192156823529412,
+      "wins": 3,
+      "losses": 5
+    },
+    {
+      "clause": "shin",
+      "before": "base",
+      "after": "full",
+      "prior": {
+        "shin": "base",
+        "forearm": "base",
+        "share": "equal",
+        "time": "center",
+        "offset": "none"
+      },
+      "train": 0.8197058823529412,
+      "candidate": 0.8178186294117648,
+      "wins": 4,
+      "losses": 3
+    },
+    {
+      "clause": "share",
+      "before": "equal",
+      "after": "firm",
+      "prior": {
+        "shin": "full",
+        "forearm": "base",
+        "share": "equal",
+        "time": "center",
+        "offset": "none"
+      },
+      "train": 0.8178186294117648,
+      "candidate": 0.8707463235294117,
+      "wins": 13,
+      "losses": 4
+    },
+    {
+      "clause": "share",
+      "before": "equal",
+      "after": "single",
+      "prior": {
+        "shin": "full",
+        "forearm": "base",
+        "share": "equal",
+        "time": "center",
+        "offset": "none"
+      },
+      "train": 0.8178186294117648,
+      "candidate": 0.8681372588235294,
+      "wins": 13,
+      "losses": 4
+    },
+    {
+      "clause": "share",
+      "before": "equal",
+      "after": "clear",
+      "prior": {
+        "shin": "full",
+        "forearm": "base",
+        "share": "equal",
+        "time": "center",
+        "offset": "none"
+      },
+      "train": 0.8178186294117648,
+      "candidate": 0.8643725529411764,
+      "wins": 13,
+      "losses": 4
+    },
+    {
+      "clause": "share",
+      "before": "equal",
+      "after": "moderate",
+      "prior": {
+        "shin": "full",
+        "forearm": "base",
+        "share": "equal",
+        "time": "center",
+        "offset": "none"
+      },
+      "train": 0.8178186294117648,
+      "candidate": 0.847780394117647,
+      "wins": 15,
+      "losses": 0
+    },
+    {
+      "clause": "time",
+      "before": "center",
+      "after": "early",
+      "prior": {
+        "shin": "full",
+        "forearm": "base",
+        "share": "moderate",
+        "time": "center",
+        "offset": "none"
+      },
+      "train": 0.847780394117647,
+      "candidate": 0.8525343588235295,
+      "wins": 7,
+      "losses": 10
+    },
+    {
+      "clause": "time",
+      "before": "center",
+      "after": "release",
+      "prior": {
+        "shin": "full",
+        "forearm": "base",
+        "share": "moderate",
+        "time": "center",
+        "offset": "none"
+      },
+      "train": 0.847780394117647,
+      "candidate": 0.8524559588235294,
+      "wins": 10,
+      "losses": 7
+    },
+    {
+      "clause": "offset",
+      "before": "none",
+      "after": "large",
+      "prior": {
+        "shin": "full",
+        "forearm": "base",
+        "share": "moderate",
+        "time": "center",
+        "offset": "none"
+      },
+      "train": 0.847780394117647,
+      "candidate": 0.8516245117647059,
+      "wins": 6,
+      "losses": 2
+    },
+    {
+      "clause": "offset",
+      "before": "none",
+      "after": "small",
+      "prior": {
+        "shin": "full",
+        "forearm": "base",
+        "share": "moderate",
+        "time": "center",
+        "offset": "none"
+      },
+      "train": 0.847780394117647,
+      "candidate": 0.8510068588235294,
+      "wins": 6,
+      "losses": 0
+    },
+    {
+      "clause": "forearm",
+      "before": "base",
+      "after": "slim",
+      "prior": {
+        "shin": "full",
+        "forearm": "base",
+        "share": "moderate",
+        "time": "center",
+        "offset": "none"
+      },
+      "train": 0.847780394117647,
+      "candidate": 0.8475215705882353,
+      "wins": 1,
+      "losses": 3
+    },
+    {
+      "clause": "shin",
+      "before": "full",
+      "after": "bold",
+      "prior": {
+        "shin": "full",
+        "forearm": "base",
+        "share": "moderate",
+        "time": "center",
+        "offset": "none"
+      },
+      "train": 0.847780394117647,
+      "candidate": 0.8453519588235294,
+      "wins": 7,
+      "losses": 6
+    },
+    {
+      "clause": "share",
+      "before": "moderate",
+      "after": "clear",
+      "prior": {
+        "shin": "bold",
+        "forearm": "base",
+        "share": "moderate",
+        "time": "center",
+        "offset": "none"
+      },
+      "train": 0.8453519588235294,
+      "candidate": 0.8561764705882353,
+      "wins": 8,
+      "losses": 8
+    },
+    {
+      "clause": "time",
+      "before": "center",
+      "after": "early",
+      "prior": {
+        "shin": "bold",
+        "forearm": "base",
+        "share": "moderate",
+        "time": "center",
+        "offset": "none"
+      },
+      "train": 0.8453519588235294,
+      "candidate": 0.852835605882353,
+      "wins": 10,
+      "losses": 7
+    },
+    {
+      "clause": "time",
+      "before": "center",
+      "after": "release",
+      "prior": {
+        "shin": "bold",
+        "forearm": "base",
+        "share": "moderate",
+        "time": "center",
+        "offset": "none"
+      },
+      "train": 0.8453519588235294,
+      "candidate": 0.8521287882352941,
+      "wins": 10,
+      "losses": 7
+    },
+    {
+      "clause": "share",
+      "before": "moderate",
+      "after": "firm",
+      "prior": {
+        "shin": "bold",
+        "forearm": "base",
+        "share": "moderate",
+        "time": "center",
+        "offset": "none"
+      },
+      "train": 0.8453519588235294,
+      "candidate": 0.8512892235294117,
+      "wins": 8,
+      "losses": 8
+    },
+    {
+      "clause": "offset",
+      "before": "none",
+      "after": "small",
+      "prior": {
+        "shin": "bold",
+        "forearm": "base",
+        "share": "moderate",
+        "time": "center",
+        "offset": "none"
+      },
+      "train": 0.8453519588235294,
+      "candidate": 0.8487794058823529,
+      "wins": 4,
+      "losses": 1
+    },
+    {
+      "clause": "offset",
+      "before": "none",
+      "after": "large",
+      "prior": {
+        "shin": "bold",
+        "forearm": "base",
+        "share": "moderate",
+        "time": "center",
+        "offset": "none"
+      },
+      "train": 0.8453519588235294,
+      "candidate": 0.8482068588235294,
+      "wins": 4,
+      "losses": 2
+    },
+    {
+      "clause": "forearm",
+      "before": "base",
+      "after": "slim",
+      "prior": {
+        "shin": "bold",
+        "forearm": "base",
+        "share": "moderate",
+        "time": "center",
+        "offset": "none"
+      },
+      "train": 0.8453519588235294,
+      "candidate": 0.8450931352941177,
+      "wins": 1,
+      "losses": 3
+    },
+    {
+      "clause": "forearm",
+      "before": "base",
+      "after": "full",
+      "prior": {
+        "shin": "bold",
+        "forearm": "base",
+        "share": "moderate",
+        "time": "center",
+        "offset": "none"
+      },
+      "train": 0.8453519588235294,
+      "candidate": 0.8415598058823529,
+      "wins": 1,
+      "losses": 3
+    },
+    {
+      "clause": "share",
+      "before": "moderate",
+      "after": "single",
+      "prior": {
+        "shin": "bold",
+        "forearm": "base",
+        "share": "moderate",
+        "time": "center",
+        "offset": "none"
+      },
+      "train": 0.8453519588235294,
+      "candidate": 0.8411764705882353,
+      "wins": 7,
+      "losses": 9
+    },
+    {
+      "clause": "forearm",
+      "before": "base",
+      "after": "bold",
+      "prior": {
+        "shin": "bold",
+        "forearm": "base",
+        "share": "moderate",
+        "time": "center",
+        "offset": "none"
+      },
+      "train": 0.8453519588235294,
+      "candidate": 0.8360980411764706,
+      "wins": 1,
+      "losses": 3
+    },
+    {
+      "clause": "time",
+      "before": "center",
+      "after": "late",
+      "prior": {
+        "shin": "bold",
+        "forearm": "base",
+        "share": "moderate",
+        "time": "center",
+        "offset": "none"
+      },
+      "train": 0.8453519588235294,
+      "candidate": 0.8343500882352941,
+      "wins": 5,
+      "losses": 12
+    },
+    {
+      "clause": "offset",
+      "before": "none",
+      "after": "reverse",
+      "prior": {
+        "shin": "bold",
+        "forearm": "base",
+        "share": "moderate",
+        "time": "center",
+        "offset": "none"
+      },
+      "train": 0.8453519588235294,
+      "candidate": 0.833864705882353,
+      "wins": 0,
+      "losses": 10
+    },
+    {
+      "clause": "shin",
+      "before": "bold",
+      "after": "slim",
+      "prior": {
+        "shin": "bold",
+        "forearm": "base",
+        "share": "moderate",
+        "time": "center",
+        "offset": "none"
+      },
+      "train": 0.8453519588235294,
+      "candidate": 0.8338097941176471,
+      "wins": 3,
+      "losses": 10
+    },
+    {
+      "clause": "share",
+      "before": "moderate",
+      "after": "equal",
+      "prior": {
+        "shin": "bold",
+        "forearm": "base",
+        "share": "moderate",
+        "time": "center",
+        "offset": "none"
+      },
+      "train": 0.8453519588235294,
+      "candidate": 0.8123039176470588,
+      "wins": 1,
+      "losses": 14
+    }
+  ]
+}

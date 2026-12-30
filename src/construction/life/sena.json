@@ -1,0 +1,711 @@
+{
+  "format": "life-character/v1",
+  "id": "sena",
+  "name": "Sena",
+  "role": "Station chief",
+  "build": "tall",
+  "hand": 0.836,
+  "motion": {
+    "gazeLead": 5,
+    "look": 68,
+    "nod": 30,
+    "bank": 18,
+    "stride": 2.65,
+    "reach": 2.29,
+    "offer": 13,
+    "earSwing": 11
+  },
+  "uniform": {
+    "waist": 0.245,
+    "skirt": 1.069,
+    "tails": 2.24,
+    "board": 0.579,
+    "boot": 1.596,
+    "buttonRadius": 0.046,
+    "buttons": [
+      [
+        0.433,
+        0.712
+      ],
+      [
+        0.369,
+        0.986
+      ],
+      [
+        0.296,
+        1.245
+      ]
+    ]
+  },
+  "colours": {
+    "Black": ["#272139 #17152d", "#16132e", "#0c1028", "#575985", "#b5e9ff"],
+    "LeatherBoot": ["#51334c", "#2e1c3b", "#1f1730", "#905264", "#ffb55a"],
+    "Edging": ["#a83144", "#641542", "#361434", "#f86048", "#fffce0"],
+    "Hair": [
+      "#342742 #1b1934",
+      "#241834",
+      "#150f27",
+      "#625276",
+      "#bc8487"
+    ],
+    "Skin": [
+      "#ce714d #914033",
+      "#a8453b #68243a",
+      "#793043 #45203e",
+      "#f49963 #b85543",
+      "#ffe393"
+    ],
+    "Upper": [
+      "#972039",
+      "#681a32",
+      "#451632",
+      "#b63042",
+      "#f0755b"
+    ],
+    "Lower": [
+      "#e64f55",
+      "#b43d43",
+      "#7b2642",
+      "#fa815a",
+      "#ffc785"
+    ],
+    "Iris": [
+      "#268690",
+      "#17506c",
+      "#152445",
+      "#5ee4c1",
+      "#cdfef1"
+    ],
+    "Coat": [
+      "#374b81 #192742",
+      "#25305a #141c3d",
+      "#141634",
+      "#697eba #305c7c",
+      "#b4d5e1"
+    ],
+    "Panel": [
+      "#28385a #141a37",
+      "#182143",
+      "#110d26",
+      "#4e5c90",
+      "#bac5ff"
+    ],
+    "Band": [
+      "#4d6791 #223363",
+      "#182249",
+      "#141532",
+      "#667ece",
+      "#c0ddeb"
+    ],
+    "Silk": [
+      "#fef4d2 #e4b385",
+      "#e08a64",
+      "#a84947",
+      "#fffbe6",
+      "#ffffff"
+    ],
+    "Trim": [
+      "#27243e #121c35",
+      "#111633",
+      "#100e24",
+      "#515177",
+      "#958ea7"
+    ],
+    "Inlay": [
+      "#a52a40 #6e1b35",
+      "#721c3e",
+      "#461333",
+      "#ff694f",
+      "#ffda87"
+    ],
+    "Pants": [
+      "#33466b #212344",
+      "#202541",
+      "#141530",
+      "#5d73a6",
+      "#c5d5f1"
+    ],
+    "Glass": [
+      "#24c5c9 #1a71a1",
+      "#2065a4",
+      "#1d306b",
+      "#77fff1",
+      "#ffffff"
+    ],
+    "Velvet": [
+      "#28416c #253759",
+      "#222649",
+      "#191532",
+      "#6987b4",
+      "#bfd8ff"
+    ]
+  },
+  "portrait": [
+    {
+      "type": "head",
+      "id": "sena",
+      "planes": {
+        "widths": {
+          "vault": 0.664,
+          "temple": 0.749,
+          "orbit": 0.72,
+          "cheek": 0.696,
+          "ramus": 0.645,
+          "angle": 0.579,
+          "chin": 0.312
+        },
+        "character": {
+          "browArch": 0.938,
+          "browRest": 0.347,
+          "browWeight": 0.85,
+          "lowerLid": 0,
+          "underChin": 0,
+          "hairline": -0.028
+        },
+        "eyeSpacing": 0.962,
+        "eyeLevel": 0.006,
+        "eyeOpening": 0.941,
+        "irisSize": 0.942,
+        "pupilSize": 0.943,
+        "eyeSweep": 1.144,
+        "socketInset": 0.036210124999999996,
+        "eyeWrap": 0,
+        "earAdvance": 0.09757975,
+        "earLift": 0.013,
+        "earHeight": 0.871,
+        "earWidth": 0.793,
+        "earTilt": 0,
+        "rimWidth": 1,
+        "lobeWidth": 1,
+        "earFlare": 0.883,
+        "earForm": "cup",
+        "cheekLead": 0.024,
+        "jawDepth": 1,
+        "jawRule": "fitted",
+        "jawSwing": 1,
+        "hingeAdvance": 0,
+        "jawAngleHeight": 0.017,
+        "jawSweep": -0.25,
+        "angleAdvance": 0,
+        "chinSeat": 0.021,
+        "forehead": 0.009,
+        "dome": 1.023949375,
+        "skullRadius": 0.38,
+        "temple": 1.0421509,
+        "cheek": 0.98658835,
+        "jawTurn": 0.9693448,
+        "chinWidth": 0.7662540999999999,
+        "chinRound": 0.44,
+        "chinLead": 0.046,
+        "noseWidth": 0.829,
+        "tipLift": 0.001,
+        "muzzle": 0.01,
+        "lipLead": 0,
+        "lipLine": "diagonal",
+        "lowerFullness": 1.044,
+        "lipVolume": 1.08,
+        "dentalWidth": 1,
+        "mouthWidth": 0.949,
+        "mouthLevel": -0.008,
+        "cornerLift": 1,
+        "bite": "auto",
+        "eyeRise": 0.022
+      },
+      "jaw": 1.031,
+      "nose": 1.19,
+      "eyeModel": "sphere",
+      "roundness": 0.233,
+      "acting": {
+        "left": {
+          "inner": 0,
+          "arch": 0,
+          "tail": 0,
+          "upper": 0,
+          "cheek": 0
+        },
+        "right": {
+          "inner": 0,
+          "arch": 0,
+          "tail": 0,
+          "upper": 0,
+          "cheek": 0
+        },
+        "stretch": 0
+      },
+      "browTilt": 0,
+      "lids": {},
+      "eye": 0.959,
+      "gaze": [
+        0,
+        0
+      ],
+      "brow": 0,
+      "smile": 0,
+      "purse": 0,
+      "mouthTilt": 0,
+      "blink": 0,
+      "mouth": 0,
+      "expressive": 0.769,
+      "freckles": false,
+      "hair": "crop",
+      "hairColor": "#463334",
+      "iris": "#49787a",
+      "color": "#9e5937",
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "bust": false
+    },
+    {
+      "type": "solid",
+      "id": "right-stud",
+      "shape": "ellipsoid",
+      "at": [
+        -0.018,
+        -0.013,
+        0.008
+      ],
+      "size": [
+        0.053,
+        0.053,
+        0.054
+      ],
+      "facets": 18,
+      "mount": {
+        "item": "sena",
+        "pin": "right-lobe"
+      },
+      "color": "#be8230"
+    },
+    {
+      "type": "lathe",
+      "id": "right-drop",
+      "mount": {
+        "item": "sena",
+        "pin": "right-lobe"
+      },
+      "at": [
+        -0.024,
+        -0.115,
+        0.015
+      ],
+      "rotate": [
+        -44,
+        0,
+        0
+      ],
+      "profile": [
+        [
+          0.042,
+          0
+        ],
+        [
+          0.051,
+          0
+        ],
+        [
+          0.051,
+          0.012
+        ],
+        [
+          0.042,
+          0.012
+        ]
+      ],
+      "aspect": 1.683,
+      "segments": 8,
+      "loop": true,
+      "weight": 1.045,
+      "color": "#be8230"
+    },
+    {
+      "type": "solid",
+      "id": "right-hanger",
+      "mount": {"item": "sena", "pin": "right-lobe"},
+      "at": [-0.024, -0.066, 0.02],
+      "size": [0.007, 0.079, 0.007],
+      "shape": "box",
+      "rotate": [-44, 0, 0],
+      "color": "#be8230"
+    },
+    {
+      "type": "solid",
+      "id": "right-crystal",
+      "mount": {
+        "item": "sena",
+        "pin": "right-lobe"
+      },
+      "at": [
+        -0.024,
+        -0.115,
+        0.021
+      ],
+      "size": [
+        0.029,
+        0.032,
+        0.024
+      ],
+      "shape": "box",
+      "rotate": [
+        -44,
+        0,
+        45
+      ],
+      "color": "#4dcde6"
+    },
+    {
+      "type": "solid",
+      "id": "left-stud",
+      "shape": "ellipsoid",
+      "at": [
+        0.018,
+        -0.013,
+        0.008
+      ],
+      "size": [
+        0.053,
+        0.053,
+        0.054
+      ],
+      "facets": 18,
+      "mount": {
+        "item": "sena",
+        "pin": "left-lobe"
+      },
+      "color": "#be8230"
+    },
+    {
+      "type": "lathe",
+      "id": "left-drop",
+      "mount": {
+        "item": "sena",
+        "pin": "left-lobe"
+      },
+      "at": [
+        0.024,
+        -0.115,
+        0.015
+      ],
+      "rotate": [
+        44,
+        0,
+        0
+      ],
+      "profile": [
+        [
+          0.042,
+          0
+        ],
+        [
+          0.051,
+          0
+        ],
+        [
+          0.051,
+          0.012
+        ],
+        [
+          0.042,
+          0.012
+        ]
+      ],
+      "aspect": 1.683,
+      "segments": 8,
+      "loop": true,
+      "weight": 1.045,
+      "color": "#be8230"
+    },
+    {
+      "type": "solid",
+      "id": "left-hanger",
+      "mount": {"item": "sena", "pin": "left-lobe"},
+      "at": [0.024, -0.066, 0.02],
+      "size": [0.007, 0.079, 0.007],
+      "shape": "box",
+      "rotate": [44, 0, 0],
+      "color": "#be8230"
+    },
+    {
+      "type": "solid",
+      "id": "left-crystal",
+      "mount": {
+        "item": "sena",
+        "pin": "left-lobe"
+      },
+      "at": [
+        0.024,
+        -0.115,
+        0.021
+      ],
+      "size": [
+        0.029,
+        0.032,
+        0.024
+      ],
+      "shape": "box",
+      "rotate": [
+        44,
+        0,
+        45
+      ],
+      "color": "#4dcde6"
+    },
+    {
+      "type": "lathe",
+      "id": "cap",
+      "mount": {
+        "item": "sena",
+        "pin": "base"
+      },
+      "at": [
+        0,
+        0.361,
+        -0.046
+      ],
+      "rotate": [
+        0,
+        -87,
+        -11
+      ],
+      "aspect": 1.143,
+      "profile": [
+        [
+          0.387,
+          -0.083
+        ],
+        [
+          0.417,
+          -0.077
+        ],
+        [
+          0.418,
+          -0.014
+        ],
+        [
+          0.427,
+          -0.009
+        ],
+        [
+          0.449,
+          0.133
+        ],
+        [
+          0.44,
+          0.151
+        ],
+        [
+          0.312,
+          0.188
+        ],
+        [
+          0.0001,
+          0.202
+        ]
+      ],
+      "segments": 88,
+      "seams": [
+        2,
+        4
+      ],
+      "color": "#35213b",
+      "weight": 1.03,
+      "bands": [
+        "#be8230",
+        "#231d35",
+        "#edaa43",
+        "#31415c",
+        "#edaa43",
+        "#31415c",
+        "#31415c"
+      ]
+    },
+    {
+      "type": "patch",
+      "id": "visor",
+      "mount": {
+        "item": "sena",
+        "pin": "base"
+      },
+      "rails": [
+        [
+          [
+            -0.399,
+            0.32,
+            0.028
+          ],
+          [
+            -0.3,
+            0.29,
+            0.291
+          ],
+          [
+            0,
+            0.287,
+            0.427
+          ],
+          [
+            0.247,
+            0.262,
+            0.319
+          ],
+          [
+            0.411,
+            0.204,
+            0.076
+          ]
+        ],
+        [
+          [
+            -0.399,
+            0.302,
+            0.015
+          ],
+          [
+            -0.295,
+            0.258,
+            0.329
+          ],
+          [
+            0,
+            0.217,
+            0.465
+          ],
+          [
+            0.252,
+            0.214,
+            0.37
+          ],
+          [
+            0.411,
+            0.221,
+            0.04
+          ]
+        ],
+        [
+          [
+            -0.399,
+            0.286,
+            0.039
+          ],
+          [
+            -0.295,
+            0.216,
+            0.391
+          ],
+          [
+            0,
+            0.187,
+            0.536
+          ],
+          [
+            0.252,
+            0.157,
+            0.42
+          ],
+          [
+            0.411,
+            0.215,
+            0.04
+          ]
+        ]
+      ],
+      "steps": 12,
+      "seams": [
+        0.805
+      ],
+      "weight": 1.12,
+      "color": "#231d35",
+      "bands": [
+        {
+          "direction": "across",
+          "start": 0.82,
+          "end": 0.93,
+          "color": "#edaa43"
+        }
+      ]
+    },
+    {
+      "type": "solid",
+      "id": "emblem",
+      "shape": "box",
+      "size": [
+        0.099,
+        0.099,
+        0.034
+      ],
+      "mount": {
+        "item": "sena",
+        "pin": "base"
+      },
+      "at": [
+        0,
+        0.384,
+        0.452
+      ],
+      "rotate": [
+        0,
+        -14,
+        45
+      ],
+      "color": "#be8230"
+    },
+    {
+      "type": "solid",
+      "id": "jewel",
+      "shape": "box",
+      "size": [
+        0.048,
+        0.048,
+        0.034
+      ],
+      "mount": {
+        "item": "sena",
+        "pin": "base"
+      },
+      "at": [
+        0,
+        0.384,
+        0.472
+      ],
+      "rotate": [
+        0,
+        -14,
+        45
+      ],
+      "color": "#4dcde6"
+    }
+  ],
+  "grip": {
+    "size": 0.836,
+    "wrist": [
+      -0.9921255975374697,
+      -0.009303490735341487,
+      0.13384476073384338
+    ],
+    "angles": [
+      21.410229077143114,
+      19.066719752851153,
+      222.970158661713
+    ],
+    "thumb": [
+      69.03876920474625,
+      56.0171160307764,
+      17.91447046844606,
+      21.971491103812838
+    ],
+    "index": [
+      -3.533842850283591,
+      44.930175868979966,
+      104.31644551768211,
+      53.608412367400774
+    ],
+    "middle": [
+      -4.155467881689443,
+      71.17553822594878,
+      60.943871986282915,
+      40.07248831123299
+    ]
+  }
+}

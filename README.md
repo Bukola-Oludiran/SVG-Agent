@@ -36,7 +36,7 @@ We built **Moonpost Studio** to compare the drawing with the finished shot. For 
 
 The repository includes the drawing engine, Motion Studio, the film player, a [project CLI and MCP server](docs/VECTORCRAFT.md), [five agent skills](skills/) and [editable examples](examples/). The demos below run locally without a model or an API key.
 
-The films also used custom production scripts and a separate OpenToonz build. People directed the stories, selected takes and reviewed motion. The [showcase](docs/showcase/) includes previews, a layered SVG and the turn measurements. The full film projects and Moonpost Studio are separate.
+The films also used custom production scripts and a separate [OpenToonz AI Studio build](https://github.com/Bukola-Oludiran/opentoonz/tree/master/agent). People directed the stories, selected takes and reviewed motion. The [showcase](docs/showcase/) includes previews, a layered SVG and the turn measurements. The full film projects and Moonpost Studio are separate.
 
 ## Try the pickup demo
 
@@ -61,12 +61,42 @@ node --import tsx cli.ts construct inspect out/run/plan.json
 
 Open `out/run/out.svg` to see the drawing. The same folder contains the editable plan, MoonXML source, PNG previews and a measurement report. The [drawing guide](docs/DRAWING-SYSTEMS.md) explains how to change the pose and camera. The [method index](docs/DRAWING-METHODS.md) links drawing problems to worked examples.
 
+## Inspect a camera move
+
+Open [The Bird Below](examples/life/below/README.md#check-depth-through-a-camera-move) to compare the lock, Pip and the hatchling. After setup, turn the camera to see the edge of the lock.
+
+```sh
+node --import tsx cli.ts construct below depth --azimuth 90 --elevation 0 --out out/edge
+```
+
+Open the three SVG drawings in `out/edge`. The [camera depth guide](docs/features/camera-depth.md) explains how the engine selects flat artwork, layers or solid construction for each part of a shot.
+
 <details>
 <summary>More motion demos and production guides</summary>
 
 ### Edit motion and check contacts
 
 [Edit a reach or plant a foot](docs/CONTACTS.md) in Motion Studio. Drag targets, preview the solution, correct a missed pickup and bake ordinary keyframes. The moving leg example checks a planted foot under a mirrored, moving parent. The capture helper measures contact from the rendered SVG.
+
+### Direct a change of mind
+
+[The Bird Below](examples/life/below/README.md) changes one reply across three shots. Try `node --import tsx cli.ts construct below film --frame 796 --answer-delay 6 --out FirstTap`. The `glass` camera holds the cut points. One `storage retake` command adjusts the hand, key, ripples, response, sound and captions. Both performances stay in one compact project.
+
+[The Shadow Line](examples/life/umbra/README.md) follows a lantern across Sena’s face. Run `node --import tsx cli.ts construct umbra film --frame 623 --pass color --out Visor`. Use the same recipe with `--pass lines` and `--pass flat` to compare the exposed parts of a stroke. The compact camera is `shadow`.
+
+[Two Lights for Goodbye](examples/life/farewell/README.md) puts Oru and Ama on the observation deck. Run `node --import tsx cli.ts construct farewell silent --frame 99 --direction doubt --out Pause`. Change `doubt` to `concern` and draw into another folder. Compare the look, breath and fingertips. The [compact film](docs/COMPACT-TAKES.md#direct-the-offer) keeps both spoken readings and the reply.
+
+### Catch a hanging load
+
+[The Weight of a Star](examples/life/lantern/README.md) follows Oru and Ama onto a moving deck. Draw the recovery with `node --import tsx cli.ts construct lantern film --frame 548 --out Deck`. Check the same action in two cameras. Change the load on a compact study with [storage retake](docs/COMPACT-TAKES.md#render-the-lantern).
+
+### Animate the station captain
+
+[The Last Passenger](examples/life/station/README.md) brings Sena into the cast. Draw a planted turn, pass the clock key from Oru to Sena and land Pip on the moving glove. Try `node --import tsx cli.ts construct station film --frame 669 --out Perch`. Use `storage produce --scene station` for a compact take with 12 editable levels.
+
+### Keep an editable film compact
+
+Use [compact takes](docs/COMPACT-TAKES.md) for long renders and retakes. Run `node --import tsx cli.ts storage help`. You can publish each movie once, rebuild selected drawings, restore an OpenToonz project and save hand-painted changes in a new revision.
 
 ### Animate a rooftop chase
 

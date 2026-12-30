@@ -73,18 +73,18 @@ const timingSchema = z.discriminatedUnion('kind', [
     })
     .strict(),
 ])
-const voiceSchema = metadata.extend({
+const voiceSheet = metadata.extend({
   fps: z.number().int().min(1).max(120),
   frames: z.number().int().min(1).max(14400),
   samples: z.number().int().positive(),
   hash: z.string().regex(/^[a-f0-9]{64}$/),
-  wav: z
-    .string()
-    .min(1)
-    .max(32 * 1024 * 1024),
   timing: timingSchema,
   cues: z.array(cue).min(1).max(4094),
 })
+const voiceSchema = voiceSheet.extend({
+  wav: z.string().min(1).max(32 * 1024 * 1024),
+})
+export type VoiceSheet = z.infer<typeof voiceSheet>
 export type VoiceTake = z.infer<typeof voiceSchema>
 type Timing = VoiceTake['timing']
 function checkTiming(t: Timing, seconds: number) {
@@ -110,10 +110,20 @@ export function parseVoice(input: unknown): VoiceTake {
   if (mediaHash(bytes) !== t.hash)
     throw Error('Voice hash mismatch for ' + t.id)
   const sound = pcm16(bytes, 48000)
-  if (
-    t.samples !== sound.frames ||
-    t.frames !== Math.ceil((t.samples * t.fps) / 48000)
-  )
+  if (t.samples !== sound.frames)
+    throw Error('Incorrect voice duration for ' + t.id)
+  validateSheet(t)
+  return t
+}
+
+export function parseVoiceSheet(input: unknown): VoiceSheet {
+  const t = voiceSheet.strict().parse(input)
+  validateSheet(t)
+  return t
+}
+
+function validateSheet(t: VoiceSheet) {
+  if (t.frames !== Math.ceil((t.samples * t.fps) / 48000))
     throw Error('Incorrect voice duration for ' + t.id)
   checkTiming(t.timing, t.samples / 48000)
   if (
@@ -124,7 +134,6 @@ export function parseVoice(input: unknown): VoiceTake {
     )
   )
     throw Error('Mouth cues must start at zero and increase inside the take')
-  return t
 }
 function encode(bytes: Uint8Array) {
   let raw = ''

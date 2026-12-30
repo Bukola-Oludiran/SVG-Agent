@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+<title>The Return Trip · A Song for Six</title><style>/*UI*/
+main{max-width:1580px}
+.navrow{gap:12px}
+#deck{display:grid;grid-template-columns:minmax(0,1fr) minmax(256px,22%);gap:24px;align-items:start}
+#tape{min-width:0}
+#stage{cursor:pointer}
+#stage video{object-fit:cover;object-position:center top}
+#stage.tower video{object-position:center bottom}
+#stage.cut video{object-fit:contain}
+#stage.both{aspect-ratio:8/9}
+#stage.both video{object-fit:contain}
+#wide{display:none}
+#stage.both #wide{display:block;width:100%;height:100%;position:absolute;inset:0}
+#stage.both #movie{opacity:0}
+#veil{display:flex;align-items:center;justify-content:center;position:relative;border-radius:50%;width:82px;height:82px;background:#0c1b2ce0;border:1px solid #ffe4b4c9;box-shadow:0 0 0 6px #0b182c46,0 7px 34px #13152588;color:var(--gold)}
+#veil:hover{background:#172a3bf7;box-shadow:0 0 0 6px #f9c98645}
+#veil svg{width:33px;height:33px;margin-left:3px}
+#stage .guide{overflow:visible}
+#warning{z-index:1;margin:8%;padding:14px 19px;color:var(--gold)}
+#transport{padding:11px 18px 14px}
+#progress{position:relative}
+#ticks{position:absolute;top:12px;left:7px;right:7px;pointer-events:none}
+#ticks i{position:absolute;width:2px;height:4px;background:#0b1423}
+.controls{margin-top:2px;color:var(--mist)}
+.controls .row{gap:3px}
+.controls button{padding:9px 10px;min-width:36px}
+.controls svg{width:20px;height:20px;pointer-events:none}
+#play{color:var(--gold)}
+#clock{font-size:13px;letter-spacing:.01em;padding-left:10px}
+#clock strong,.clock{color:var(--text)}
+#speed{padding:6px 3px;border-radius:4px;font-size:14px;min-width:60px}
+#guides[aria-pressed=true],#loop[aria-pressed=true]{color:var(--pale);background:#25444a}
+#guides{display:flex;gap:7px;font-size:13px;align-items:center}
+aside{padding:21px 21px 22px;font-size:14px}
+aside .caps{color:var(--gold)}
+aside section+section{border-top:1px solid var(--line);margin-top:20px;padding-top:20px}
+#role{margin:11px 0 10px}
+aside p{font-size:13px;line-height:1.46}
+#meter{margin:6px 0 0}
+#dial{width:100%;height:clamp(125px,11.6vw,165px);display:block}
+#dial text{text-anchor:middle;fill:var(--text);font-family:Georgia,"Times New Roman",serif}
+#dial .caps{fill:var(--mist);font-family:"SFMono-Regular",monospace;font-size:10px;letter-spacing:.1em}
+#loadbar{stroke:var(--gold)}
+#progressText{color:var(--pale);font-size:13px;text-align:center;min-height:19px}
+#drawlink{display:block;text-align:center;border-radius:5px;margin-top:17px;padding:11px;font-weight:600;font-size:14px}
+#explain{margin-top:16px;font-size:13px;border-left:2px solid var(--pale);padding-left:15px}
+#explain strong{color:var(--text)}
+#beats{display:grid;grid-template-columns:repeat(8,1fr);gap:9px;padding:18px 0 0}
+#beats button{text-align:left;border-top:2px solid var(--line);border-radius:0 0 3px 3px;padding:12px 9px}
+#beats button[aria-current=step]{border-color:var(--gold);background:linear-gradient(#233447,transparent);color:var(--text)}
+#beats button[aria-current=step] .caps{color:var(--gold)}
+#beats button .caps{font-weight:500;display:block;font-size:11px;color:var(--soft);margin-bottom:6px}
+#beats button span:last-child{font-size:14px}
+#ticket{color:var(--text);font:15px "SFMono-Regular",monospace}
+#takeLink{color:var(--pale)}
+#media{display:grid;gap:30px;grid-template-columns:1.2fr 1fr 1fr;padding-top:27px;margin-top:30px;border-top:1px solid var(--line)}
+#media h3{margin-top:8px;line-height:1.13}
+#media p{font-size:14px}
+#media .caps{color:var(--gold)}
+#media a{color:var(--pale);font-size:14px;line-height:1.9}
+#media .links{margin-top:9px}
+#media .links > div{display:flex;flex-wrap:wrap;gap:4px 19px}
+#player:fullscreen{display:flex;flex-direction:column;justify-content:center;width:100%;height:100%;border-radius:0;border:none;background:#050b12}
+#player:fullscreen #stage{max-height:calc(100vh - 100px);width:auto;max-width:100%;margin:0 auto;flex-shrink:0;height:calc(100vw * .5625)}
+#player:fullscreen #stage.both{height:calc(100vw * 1.125)}
+#player:fullscreen #transport{position:absolute;bottom:0;left:0;right:0;background:#0d1827}
+#player:fullscreen #stage{margin-bottom:93px}
+@media(min-width:840px) and (min-aspect-ratio:1/1){#stage.both{aspect-ratio:32/9}#player:fullscreen #stage.both{height:calc(100vw * .28125)}#deck.double{grid-template-columns:1fr}#deck.double aside{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px}#deck.double aside section+section{border:0;border-left:1px solid var(--line);margin:0;padding:0 0 0 24px}#deck.double #dial{height:100px}#deck.double #meter{margin:0}}
+@media(max-width:1080px){#deck{gap:16px;grid-template-columns:minmax(0,1fr) 242px}aside{padding:16px}aside section+section{margin-top:15px;padding-top:15px}.controls{gap:5px}.controls button{padding:9px 6px;min-width:31px}#clock{padding-left:3px}.controls .row{gap:1px}#beats{gap:3px}#beats button{padding:9px 5px}}
+@media(max-width:920px){#deck{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}aside section+section{border:none;margin:0;padding:0}aside section:last-child{grid-column:1 / -1}#media{grid-template-columns:1fr 1fr;gap:21px}#media section:first-child{grid-column:1 / -1}#dial{height:103px}}
+@media(max-width:650px){#transport{padding:6px 9px 10px}.controls .row{gap:0}#beats button span:last-child{font-size:12px}#beats button .caps{font-size:10px}#ticket{font-size:13px}#guides span,#clock .total{display:none}#speed{min-width:43px;font-size:12px}#clock{font-size:12px}#beats{padding:13px 0 0;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 5px}#beats button{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line);padding:11px 3px}#beats button .caps{margin:0;font-size:10px}#veil{width:56px;height:56px}#veil svg{width:26px;height:26px}#media{grid-template-columns:1fr;margin-top:22px;padding-top:21px;gap:19px}#media h3{font-size:21px}aside{padding:14px;gap:12px}aside .caps{font-size:10px}#role button{padding:8px 2px}#dial{height:88px}#drawlink{margin-top:11px;font-size:13px}.controls button{min-width:29px;padding:7px 4px}#role{margin:8px 0}#progressText{font-size:12px}#stage.both{aspect-ratio:8/9}}
+@media(max-width:420px){#beats button{display:grid;gap:5px;padding:6px 4px}}
+</style></head><body>
+<!--HEADER-->
+<main>
+  <div class="spread heading">
+    <div><div class="eyebrow">Chapter VII &nbsp; / &nbsp; 8 seconds &nbsp; · &nbsp; 30 fps</div><h1>The <i>Return</i> Trip</h1></div>
+    <div class="segments" id="views" aria-label="View" role="group">
+      <button data-view="river"><b>01</b>River</button><button data-view="tower"><b>02</b>Tower</button>
+      <button data-view="both">Both</button><button data-view="cut">Director’s cut</button>
+    </div>
+  </div>
+  <div id="deck">
+    <div id="tape">
+      <div class="film surface" id="player">
+        <div id="stage" class="screen">
+          <video id="movie" playsinline muted preload="auto" aria-label="Oru and Ama on the last stone"></video>
+          <canvas id="wide" width="3840" height="1080"></canvas>
+          <svg id="overlay" class="guide" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+          <button id="veil" title="Play" aria-label="Play film"></button>
+          <div id="warning" class="well surface" hidden>Keep this page with the movies in The Return Trip folder. You can also use the video links below.</div>
+        </div>
+        <div id="transport">
+          <div id="progress"><input id="pos" type="range" min="1" max="240" value="1" aria-label="Film frame"><div id="ticks"></div></div>
+          <div class="controls">
+            <div class="row">
+              <button id="play" aria-label="Play" title="Play or pause (Space)"></button>
+              <button id="back" aria-label="Previous frame" title="Previous frame (Left)"></button>
+              <button id="ahead" aria-label="Next frame" title="Next frame (Right)"></button>
+              <output id="clock"><strong>001</strong><span class="total"> / 240</span></output>
+            </div>
+            <div class="row">
+              <button id="guides" title="Show or hide contact guides (G)" aria-pressed="false" aria-label="Contact guides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 19Q6 1 21 6M3 14V19H8M16 2L21 6L17 10"/><circle cx="9" cy="8.5" r="3.1" fill="#132433"/></svg><span>Guides</span></button>
+              <select id="speed" aria-label="Speed"><option value="1">1×</option><option value=".75">¾×</option><option value=".5">½×</option><option value=".25">¼×</option></select>
+              <button id="loop" aria-label="Loop" title="Loop (L)" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 2l4 4-4 4M22 6H6a4 4 0 0 0-4 4v1m4 11l-4-4 4-4m-4 4h16a4 4 0 0 0 4-4v-1"/></svg></button>
+              <button id="full" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="beats"></div>
+      <p class="hint" id="explain" hidden><strong>Contact guides</strong> &nbsp; Coral follows Oru. Mint follows Ama. Dots show load on the key and support under the boots. Rings follow the free wrists. The white star marks fingertip contact. The guides also show hidden points.</p>
+    </div>
+    <aside class="surface">
+      <section>
+        <div class="spread"><div class="caps">Performance</div><span id="ticket">001</span></div>
+        <div class="segments" id="role" role="group" aria-label="Key receiver"><button data-actor="oru">Oru</button><button data-actor="ama">Ama</button></div>
+        <p id="casting">Oru receives the key.</p>
+      </section>
+      <section>
+        <div class="spread"><span class="caps">Key weight</span><small id="phase" class="dark">Offer</small></div>
+        <div id="meter">
+          <svg viewBox="0 0 256 156" id="dial" fill="none" aria-hidden="true">
+            <g transform="translate(128 121)">
+              <path d="M-91 0A91 91 0 0 1 91 0" stroke="#365368" stroke-width="11"/>
+              <path d="M-91 0A91 91 0 0 1 91 0" stroke-width="10" id="loadbar" stroke-dasharray="0 286"/>
+              <g id="teeth"></g><path id="needle" d="M-98 0L-76 -7L-81 0L-76 7Z" fill="#fff1ce" stroke="#152335" stroke-width="1.3"/>
+              <text y="-8" id="percent" font-size="42">0%</text>
+              <text y="18" id="loadName" class="caps">ORU</text>
+            </g>
+          </svg>
+        </div>
+        <div id="progressText" aria-live="off">6 loaded pads</div>
+      </section>
+      <section>
+        <div class="spread"><span class="caps">Gate opening</span><output id="iris">100%</output></div>
+        <p>Change cameras on any frame. Turn on the guides to follow the points of contact.</p>
+        <a class="strong" id="drawlink" href="Make a take.html">Redraw this frame ↗</a>
+      </section>
+    </aside>
+  </div>
+  <section id="media">
+    <section><div class="caps">The last stone</div><h3>Two views of one decision</h3><p>Watch the scene once in silence. Who has the key? What stops the runner? Who decides to wait?</p></section>
+    <section><div class="caps">Films</div><div class="links">
+      <div><a href="River 4K.mp4">River · 4K</a><a href="Tower 4K.mp4">Tower · 4K</a></div>
+      <div><a href="River.mp4">River · HD</a><a href="Tower.mp4">Tower · HD</a></div>
+      <div><a href="The Return Trip 4K.mp4">Director’s cut · 4K</a></div>
+      <div><a href="Both angles.mp4">Both views</a><a href="Studio/Ama.mp4">Ama’s take</a></div>
+    </div></section>
+    <section><div class="caps">Studio</div><div class="links">
+      <div><a href="Make a take.html">Drawing desk</a><a href="Frames/index.html">Stills</a><a href="Studio/Source.zip">Source</a></div>
+      <div><a href="OpenToonz/river/scenes/The Return Trip - River.tnz">River Xsheet</a></div>
+      <div><a href="OpenToonz/tower/scenes/The Return Trip - Tower.tnz">Tower Xsheet</a></div>
+      <div><a href="Read me.md">Production notes</a><a href="Evidence/Results.json">Checks</a></div>
+    </div></section>
+  </section>
+  <footer><span class="caps">SVG Agent &nbsp; / &nbsp; OpenToonz</span><div>Space to play &nbsp; · &nbsp; Arrows to step &nbsp; · &nbsp; 1–4 to change the view &nbsp; · &nbsp; G for guides</div></footer>
+</main>
+<script>/*SCRIPT*/</script></body></html>

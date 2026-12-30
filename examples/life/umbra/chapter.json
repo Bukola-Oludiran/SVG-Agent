@@ -1,0 +1,24 @@
+{
+  "title": "The Shadow Line",
+  "range": {"start":1, "end":1800, "fps":30},
+  "study": {"first":529, "last":738},
+  "shots": [
+    {"first":1,"part":"parting","label":"The last two lights"},
+    {"first":49,"part":"gulf","label":"No railway"},
+    {"first":181,"part":"brake","label":"Hold fast"},
+    {"first":265,"part":"dial","label":"The empty signal"},
+    {"first":343,"part":"flash","label":"The old answer"},
+    {"first":445,"part":"refusal","label":"No reply"},
+    {"first":529,"part":"swing","label":"The swing"},
+    {"first":739,"part":"clue","label":"One click"},
+    {"first":829,"part":"steady","label":"Steady"},
+    {"first":907,"part":"aim","label":"One light"},
+    {"first":1033,"part":"between","label":"Between the two"},
+    {"first":1141,"part":"fit","label":"A perfect fit"},
+    {"first":1279,"part":"release","label":"The sixth catch"},
+    {"first":1351,"part":"span","label":"Flight feathers"},
+    {"first":1489,"part":"breath","label":"A breath"},
+    {"first":1579,"part":"cross","label":"The crossing"},
+    {"first":1705,"part":"shadow","label":"Two birds"}
+  ]
+}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shoulders in motion · A Song for Six</title>
+<style>/*STUDIO_STYLE*/</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 36 36" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="18" cy="18" r="16.5"/><path d="M18 5v25m-11-19 11 7 11-7M9 18l9 5 9-5M13 9l5 3 5-3"/><circle cx="18" cy="26" r="2.4" fill="#f9f5ed"/></svg><span>A Song for Six</span></div>
+ <div class="kicker">SVG Agent <span>/</span> Figure studies</div>
+ <button id="reset" class="reset">Reset view</button>
+</header>
+<main>
+ <div class="top"><h1>Shoulders in motion</h1>
+ <nav id="modes" class="seg" aria-label="Study view">
+  <button data-id="compare">Compare</button><button data-id="form">Practice suit</button><button data-id="structure">Construction</button><button data-id="fitted">Costume</button>
+ </nav></div>
+ <div class="workspace">
+  <aside>
+   <h2>Figure</h2>
+   <div id="actor" class="seg" aria-label="Character"><button data-id="oru">Oru</button><button data-id="ama">Ama</button></div>
+   <div class="field"><label for="build">Build</label><select id="build"><option value="match">Character</option><option value="oru">Oru</option><option value="ama">Ama</option><option value="tall">Tall</option><option value="compact">Compact</option></select></div>
+   <div class="field"><label for="pose">Action</label><select id="pose"><option value="lift">Arm raise</option></select></div>
+   <div class="field"><label for="arm">Arm</label><select id="arm"><option value="right">Right</option><option value="left">Left</option></select></div>
+   <div id="reach">
+    <div class="slider"><label for="lift">Lift</label><output for="lift" id="liftVal"></output>
+    <input aria-label="Lift the wrist around the shoulder" type="range" min="0" max="170" id="lift" value="125"></div>
+    <div class="slider"><label for="forward">Forward reach</label><output for="forward" id="forwardVal"></output>
+    <input type="range" min="0" max="76" id="forward" value="20"></div>
+   </div>
+   <hr>
+   <h2>Camera</h2>
+   <div class="slider"><label for="yaw">Turn</label><output for="yaw" id="yawVal"></output>
+   <input type="range" min="-180" max="180" value="-32" id="yaw"></div>
+   <div class="slider"><label for="pitch">Tilt</label><output for="pitch" id="pitchVal"></output>
+   <input type="range" min="-60" max="60" value="6" id="pitch"></div>
+   <div id="framing" class="seg" aria-label="Framing"><button data-id="bust">Shoulders</button><button data-id="full">Full figure</button></div>
+   <div class="checks">
+    <label><input id="guide" type="checkbox"> Joint guides</label>
+    <label><input id="outline" type="checkbox"> Line art</label>
+   </div>
+  </aside>
+  <section class="stage">
+   <div class="frames" id="frames">
+    <article id="first"><div><span>01</span><h3>Previous</h3></div><div class="figure" id="old"></div></article>
+    <article id="second"><div><span id="code">02</span><h3 id="title">Fitted</h3></div><div class="figure" id="drawing"></div></article>
+   </div>
+   <div class="shelf">
+    <p id="instruction">Drag either drawing to turn the camera.</p>
+    <div class="buttons"><button id="recipe">Save source</button><button id="art">Save fitted SVG <span aria-hidden="true">↓</span></button></div>
+   </div>
+   <div class="caption">
+    <div><strong id="actionName">Arm raise</strong><p id="note">Loading the drawing engine…</p></div>
+    <div id="metric"><span id="measureLabel">Socket movement</span><b id="measure"></b></div>
+   </div>
+   <details id="tweak">
+    <summary id="handle">Adjust the right shoulder</summary>
+    <div class="joint-grid">
+     <div class="slider"><label for="cl">Collar lift</label><output for="cl" id="clVal"></output>
+      <input type="range" min="-24" max="24" value="0" id="cl"></div>
+     <div class="slider"><label for="cf">Collar forward</label><output for="cf" id="cfVal"></output>
+      <input type="range" min="-24" max="24" value="0" id="cf"></div>
+     <div class="slider"><label for="sl">Socket lift</label><output for="sl" id="slVal"></output>
+      <input type="range" min="-35" max="35" value="0" id="sl"></div>
+     <div class="slider"><label for="sf">Socket forward</label><output for="sf" id="sfVal"></output>
+      <input type="range" min="-35" max="35" value="0" id="sf"></div>
+    </div>
+    <div class="joint-info"><p id="limit" aria-live="polite"></p><button id="neutral">Clear adjustments</button></div>
+   </details>
+   <p id="error" role="alert"></p>
+  </section>
+ </div>
+ <footer>Body reference from MakeHuman and MPFB. All figures are drawn locally. <span>Oru &amp; Ama · A Song for Six</span></footer>
+</main>
+<script>/*STUDIO_JS*/</script>
+</body>
+</html>

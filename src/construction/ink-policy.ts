@@ -39,5 +39,5 @@ export const spotInk=(settings:InkRequest={})=>spotSchema.parse(settings)
 export const faceStages=['neck-map','head-block','feature-map','face-map','mouth-map','mouth-core','dental-arch','ear-map','skull-map','jaw-map','profile-map'] as const
 export const bodyStages=['figure-map','torso-map','pelvis-map','shoulder-map','arm-map','hand-map','leg-map','foot-map','support-map'] as const
 export const isBodyStage=(stage:string)=>bodyStages.some(n=>n===stage)
-export const scaffolds=['sweep','stick','blocks','depth',...faceStages,...bodyStages] as const
+export const scaffolds=['sweep','rhythm','stick','blocks','depth',...faceStages,...bodyStages] as const
 export const isHeadStage=(stage:string)=>faceStages.some(n=>n===stage)

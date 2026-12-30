@@ -1,0 +1,337 @@
+{
+ "fight03": {
+  "name": "Guard",
+  "expression": "focus",
+  "slot": 4
+ },
+ "run01": {
+  "name": "Mid-stride",
+  "expression": "focus",
+  "scarf": "sail",
+  "gaze": [
+   0.69,
+   -0.46
+  ],
+  "slot": 2
+ },
+ "standing04": {
+  "name": "Hand on hip",
+  "expression": "wry",
+  "slot": 4
+ },
+ "standing05": {
+  "name": "Signal",
+  "expression": "happy",
+  "slot": 2
+ },
+ "anrico_sitting03": {
+  "name": "Explain",
+  "expression": "listen",
+  "seat": "stool",
+  "gaze": [
+   -0.563,
+   -0.12
+  ],
+  "slot": 4
+ },
+ "anrico_sitting10": {
+  "name": "Open palms",
+  "expression": "pensive",
+  "seat": "stool",
+  "slot": 1
+ },
+ "callharvey3d_sittingfloor2": {
+  "name": "Knees to chest",
+  "expression": "pensive",
+  "slot": 4
+ },
+ "callharvey3d_sittingnatural": {
+  "name": "Perch",
+  "expression": "happy",
+  "seat": "bench",
+  "slot": 2
+ },
+ "elvs_what_have_i_done": {
+  "name": "Disbelief",
+  "expression": "listen",
+  "slot": 4
+ },
+ "mindfront_sitting_in_armchair_holding_wine_glass": {
+  "name": "Tea break",
+  "expression": "wry",
+  "seat": "chair",
+  "prop": "cup",
+  "gaze": [
+   -0.62,
+   0.123
+  ],
+  "slot": 4
+ },
+ "callharvey3d_archer_hero": {
+  "name": "Archer in motion",
+  "expression": "focus",
+  "slot": 2
+ },
+ "callharvey3d_archer_square_stance": {
+  "name": "Archer at rest",
+  "expression": "focus",
+  "slot": 2
+ },
+ "elvs_yoga_triangle_pose_1": {
+  "name": "Triangle",
+  "expression": "focus",
+  "slot": 3
+ },
+ "joachip_tennis_serve": {
+  "name": "Toss",
+  "expression": "focus",
+  "slot": 4
+ },
+ "punkduck_tennis_forehand_volley": {
+  "name": "Volley",
+  "expression": "focus",
+  "slot": 4
+ },
+ "punkduck_tennis_serve_wind-up": {
+  "name": "Wind-up",
+  "expression": "focus",
+  "slot": 4
+ },
+ "punkduck_tennis_two-handed_backhand": {
+  "name": "Backhand",
+  "expression": "focus",
+  "slot": 4
+ },
+ "anrico_standing10": {
+  "name": "Shift weight",
+  "expression": "happy",
+  "slot": 2
+ },
+ "anrico_standing11": {
+  "name": "Fold hands",
+  "expression": "wry",
+  "slot": 4
+ },
+ "blindsaypatten_david": {
+  "name": "Look back",
+  "slot": 4
+ },
+ "callharvey3d_curious": {
+  "name": "Consider",
+  "expression": "pensive",
+  "gaze": [
+   0.53,
+   -0.46
+  ],
+  "slot": 2
+ },
+ "callharvey3d_salute": {
+  "name": "Salute",
+  "expression": "focus",
+  "slot": 4
+ },
+ "callharvey3d_standingatattention": {
+  "name": "Attention",
+  "slot": 4
+ },
+ "callharvey3d_standingatease": {
+  "name": "At ease",
+  "expression": "wry",
+  "slot": 4
+ },
+ "callharvey3d_standingmodest": {
+  "name": "Shy",
+  "expression": "pensive",
+  "slot": 4
+ },
+ "drednicolson_arms_akimbo": {
+  "name": "Arms akimbo",
+  "expression": "wry",
+  "slot": 4
+ },
+ "elvs_epic_haute_couture_1": {
+  "name": "Hold a line",
+  "expression": "listen",
+  "slot": 4
+ },
+ "elvs_epic_haute_couture_2": {
+  "name": "Hip turn",
+  "expression": "wry",
+  "slot": 4
+ },
+ "gpedroso_peace_and_love": {
+  "name": "Peace sign",
+  "expression": "happy",
+  "slot": 4
+ },
+ "gpedroso_standing_posing": {
+  "name": "Rest",
+  "slot": 4
+ },
+ "jjones_leaning_on_counter_hands_folded": {
+  "name": "Lean in",
+  "expression": "listen",
+  "slot": 2
+ },
+ "mindfront_standing_holding_wine_glass": {
+  "name": "Raise a glass",
+  "expression": "wry",
+  "slot": 4
+ },
+ "punkduck_hand_on_shoulder_01": {
+  "name": "Reach across",
+  "expression": "happy",
+  "slot": 4
+ },
+ "punkduck_hand_on_shoulder_02": {
+  "name": "Tap a shoulder",
+  "slot": 4
+ },
+ "punkduck_pd_fashion01": {
+  "name": "Shield the eyes",
+  "expression": "wry",
+  "slot": 2
+ },
+ "punkduck_pd_fashion02": {
+  "name": "Step aside",
+  "expression": "listen",
+  "slot": 4
+ },
+ "punkduck_pd_fashion_handbag": {
+  "name": "Carry",
+  "slot": 3
+ },
+ "punkduck_train_departure": {
+  "name": "Departure",
+  "expression": "happy",
+  "slot": 4
+ },
+ "sohh_posing1": {
+  "name": "Lift the collar",
+  "expression": "wry",
+  "slot": 4
+ },
+ "sohh_posing2": {
+  "name": "Reach out",
+  "expression": "happy",
+  "slot": 4
+ },
+ "sohh_posing4": {
+  "name": "Skip",
+  "expression": "happy",
+  "slot": 2
+ },
+ "sohh_posing5": {
+  "name": "Reach high",
+  "slot": 4
+ },
+ "sohh_posing6": {
+  "name": "Wave",
+  "expression": "happy",
+  "slot": 4
+ },
+ "sohh_sohh_embarrassed": {
+  "name": "Embarrassed",
+  "expression": "pensive",
+  "slot": 4
+ },
+ "sohh_standing2": {
+  "name": "Pause",
+  "slot": 4
+ },
+ "callharvey3d_fallinginvertedimpact": {
+  "name": "Tumble",
+  "expression": "focus",
+  "slot": 2
+ },
+ "culturalibre_falling": {
+  "name": "Free fall",
+  "expression": "focus",
+  "slot": 2
+ },
+ "culturalibre_neck_grab": {
+  "name": "Straight reach",
+  "expression": "focus",
+  "slot": 4
+ },
+ "culturalibre_wizard_with_sceptre_1": {
+  "name": "Beckon",
+  "expression": "focus",
+  "slot": 4
+ },
+ "culturalibre_wizard_with_sceptre_2": {
+  "name": "Turn and point",
+  "slot": 4
+ },
+ "culturalibre_wizard_with_sceptre_3": {
+  "name": "Swing",
+  "expression": "focus",
+  "slot": 4
+ },
+ "drednicolson_prostrate": {
+  "name": "Low bow",
+  "expression": "pensive",
+  "slot": 4
+ },
+ "jjones_sisyphus": {
+  "name": "Push",
+  "expression": "focus",
+  "slot": 2
+ },
+ "mindfront_playing_guitar": {
+  "name": "Play",
+  "expression": "pensive",
+  "seat": "bench",
+  "slot": 4
+ },
+ "spreadcore_arms_up_pose_001": {
+  "name": "Overhead",
+  "expression": "listen",
+  "slot": 3
+ },
+ "spreadcore_summoning_pose": {
+  "name": "Call",
+  "expression": "listen",
+  "slot": 4
+ },
+ "callharvey3d_archer_leap": {
+  "name": "Archer’s leap",
+  "expression": "focus",
+  "slot": 1
+ },
+ "culturalibre_cl_fight_01": {
+  "name": "Feint",
+  "expression": "focus",
+  "slot": 4
+ },
+ "culturalibre_gun_2_female": {
+  "name": "Aim",
+  "expression": "focus",
+  "slot": 4
+ },
+ "culturalibre_gun_3": {
+  "name": "Balance",
+  "expression": "focus",
+  "slot": 4
+ },
+ "culturalibre_warhammer_01": {
+  "name": "Lift",
+  "expression": "focus",
+  "slot": 4
+ },
+ "gpedroso_boxing": {
+  "name": "Boxing",
+  "expression": "focus",
+  "slot": 2
+ },
+ "gpedroso_hadouken": {
+  "name": "Double push",
+  "expression": "focus",
+  "slot": 4
+ },
+ "gpedroso_ninja_focus": {
+  "name": "Concentrate",
+  "expression": "focus",
+  "slot": 4
+ }
+}

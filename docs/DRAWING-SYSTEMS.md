@@ -2,7 +2,26 @@
 
 Use one editable drawing plan to work from gesture, axes and sections to visible contours. A change to the camera, proportions or purpose regenerates the drawing and its measurements. The construction engine runs locally without a provider key.
 
-The [method index](DRAWING-METHODS.md) connects 242 methods to 135 studies, with PDF and print page numbers for the supplied editions of Michael Hampton’s *Figure Drawing*, Scott Robertson and Thomas Bertling’s *How to Draw*, and Stan Lee and John Buscema’s *How to Draw Comics the Marvel Way*. The directions and worked examples are original. Use the source books for their full demonstrations. Each method has a drawing action, a check and a correction. The support label distinguishes an engine operation from an approximation, a practice exercise or a visual decision.
+The [method index](DRAWING-METHODS.md) connects 281 methods to 152 studies, with PDF and print page numbers for the supplied editions of Michael Hampton’s *Figure Drawing*, Scott Robertson and Thomas Bertling’s *How to Draw*, Stan Lee and John Buscema’s *How to Draw Comics the Marvel Way*, and Michael D. Mattesi’s *Force: Dynamic Life Drawing for Animators*. The directions and worked examples are original. Use the source books for their full demonstrations. Each method has a drawing action, a check and a correction. The support label distinguishes an engine operation from an approximation, a practice exercise or a visual decision.
+
+## Study gesture and support
+
+For measured poses across body types, use [the MakeHuman drawing study](../examples/life/README.md) and [the artist’s guide](../skills/svg-agent-draw/references/life.md). The `construct life` command draws 64 gestures, accepts new cue files and replays the studio’s editable recipes. Try `node --import tsx cli.ts construct life oru --pose run01 --view 3 --compare --out STRIDE`. Pick another build with `--body` or move a contact with `--move`.
+
+To compare arm and leg proportions in a fixed action, use the optional [MPFB joint study](../examples/force/README.md#compare-an-mpfb-rest-rig). Set `segments.forearmShare` and `segments.shinShare` on one figure. These values affect the joint locations. The existing `physique` controls set the cross sections.
+
+Use the [natural pose guide](../skills/svg-agent-draw/references/force.md) to compare an action with its support. Use [the 39 exercises and the contour experiment](../examples/force/README.md) to build the offline studio. The six illustration passes use the same projected figure. The native plan preserves the editable volumes and existing costume controls.
+
+```bash
+node --import tsx cli.ts construct learn "Force p25"
+node --import tsx cli.ts construct draw sprint --step rhythm --out RHYTHM
+node --import tsx cli.ts construct force oru-ready --beat lean --pip --out LEAN
+node --import tsx cli.ts construct force ama --frame 63 --side left --out RELEASE
+node --import tsx cli.ts construct force ama --sequence listen --frame 39 --out HEAR
+node --import tsx cli.ts construct draw ama --perform '{"force":{"beat":"sit"},"finish":{"mode":"line"}}' --out SEAT
+```
+
+Use `construct schema performance` for the accepted fields. A free upright figure can wait, listen, sit, touch, lean and push. Compare an existing pose with `--step rhythm` before replacing its contacts. The static load estimate assumes level supports. Check the seat or palm against the actual surface in the final drawing.
 
 ## Run a drawing
 

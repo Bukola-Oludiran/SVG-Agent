@@ -1,17 +1,17 @@
 # Drawing methods
 
-242 methods in 30 groups. The catalog includes 135 editable studies and 30 construction item types.
+281 methods in 36 groups. The catalog includes 152 editable studies and 30 construction item types.
 
-Use a method ID with `construct lesson`. Use a study ID with `construct draw`. In Drawing Lab, search Methods for a term, an ID or a PDF page such as `H69`, `R53` or `M61`.
+Use a method ID with `construct lesson`. Use a study ID with `construct draw`. In Drawing Lab, search Methods for a term, an ID or a PDF page such as `H69`, `R53`, `M61` or `F42`.
 
 Source locators refer to the supplied editions. The PDF column counts from the first page in the file. The print column uses the book’s numbering. A range can include intervening examples. Related techniques share a method or study.
 
 | Support | Methods | What to expect |
 | --- | ---: | --- |
-| engine | 157 | Geometry, placement, guides, measurements or rendering support the task. |
-| approximation | 23 | The engine models part of the effect. Inspect the result at final size. |
-| judgment | 39 | Use the exercise and its review questions to make a drawing decision. |
-| practice | 23 | Perform the exercise. A guide or error reading can help assess a stroke. |
+| engine | 165 | Geometry, placement, guides, measurements or rendering support the task. |
+| approximation | 29 | The engine models part of the effect. Inspect the result at final size. |
+| judgment | 46 | Use the exercise and its review questions to make a drawing decision. |
+| practice | 41 | Perform the exercise. A guide or error reading can help assess a stroke. |
 
 These are original exercises and short instructions. External video lessons, front matter, promotions, credits and biographies are outside the method map. The last Robertson plate is a vehicle comparison. M covers drawing skills from Lee and Buscema. Story, dialogue and lettering are outside its scope.
 
@@ -419,6 +419,79 @@ These are original exercises and short instructions. External video lessons, fro
 | `black-key` | Change the mood with the area of black | 151 | 154 | judgment | `rebound / finish` |
 | `feather-space` | End the hatch group cleanly | 152–153 | 155–156 | engine | `thrust / finish` |
 
+## F · Michael D. Mattesi · Force: Dynamic Life Drawing for Animators (2006)
+
+39 methods. 245 PDF pages. Use `construct learn "Force p25"` or `construct learn F42` for the same page. Use `construct exercise METHOD_ID` for the complete plan. Some exercises apply a new action to the base study shown in the last column. See the [practice guide](../skills/svg-agent-draw/references/force.md).
+
+### Seeing force
+
+| Method ID | Application | PDF | Print | Support | Study |
+| --- | --- | --- | --- | --- | --- |
+| `force-intent` | One action in one small drawing | 18–20 | 1–3 | judgment | `oru-ready` |
+| `force-direction` | A stroke has an arrival and an exit | 20–24 | 3–7 | practice | `brush-test` |
+| `force-torso` | Test a rib arc against a hip arc | 25–28 | 8–11 | practice | `oru-ready` |
+| `force-applied` | Show what turns the next stroke | 29–33 | 12–16 | practice | `reversal` |
+| `force-leader` | Find the part that leads | 34–39 | 17–22 | judgment | `oru-ready` |
+| `force-rhythm` | Four paths across the torso | 40–45 | 23–28 | engine | `bows` |
+| `force-fork` | Pass the action into both legs | 46–50 | 29–33 | engine | `oru-ready` |
+| `force-gravity` | Test a hold and a departure | 51–54 | 34–37 | approximation | `oru-ready` |
+| `force-prop` | A hand can carry weight | 54–57 | 37–40 | approximation | `oru-ready` |
+| `force-load` | Trace a load from the neck into the base | 57–60 | 40–43 | practice | `carry` |
+| `force-path` | Ride the action around the volume | 61–70 | 44–53 | practice | `gust` |
+
+### Space and form
+
+| Method ID | Application | PDF | Print | Support | Study |
+| --- | --- | --- | --- | --- | --- |
+| `force-space` | Orient the head in space | 72–76 | 55–59 | engine | `oru-head` |
+| `force-wide` | Keep the eye line in a wide view | 77–83 | 60–66 | approximation | `grid-curved` |
+| `force-blind` | Feel the hidden side | 84–89 | 67–72 | practice | `oru-ready` |
+| `force-surface` | Sculpt with surface lines | 89–98 | 72–81 | engine | `oru-ready` |
+| `force-overlap` | Give each crossing an owner | 99–104 | 82–87 | engine | `thrust` |
+| `force-shorten` | Show depth without shortening the bones | 105–112 | 88–95 | engine | `thrust` |
+
+### Shape
+
+| Method ID | Application | PDF | Print | Support | Study |
+| --- | --- | --- | --- | --- | --- |
+| `force-shape` | Read the space around the action | 114–118 | 97–101 | practice | `oru-ready` |
+| `force-straight` | Set a straight against a curve | 119–127 | 102–110 | practice | `oru-ready` |
+| `force-opposition` | Let one form oppose the next | 128–135 | 111–118 | engine | `oru-ready` |
+| `force-stagger` | Stagger the turns along a limb | 136–143 | 119–126 | practice | `forearm-roll` |
+| `force-opinion` | Three readings of one subject | 144–153 | 127–136 | judgment | `stature` |
+| `force-integrate` | Simplify the entire pose | 154–157 | 137–140 | practice | `gust` |
+
+### Clothing
+
+| Method ID | Application | PDF | Print | Support | Study |
+| --- | --- | --- | --- | --- | --- |
+| `force-material` | Give the mark a material | 158–166 | 141–149 | practice | `sena` |
+| `force-cloth` | Hang the garment from the pose | 167–171 | 150–154 | practice | `ama` |
+| `force-seam` | Wrap the opening around its mass | 172–180 | 155–163 | engine | `sleeve-turn` |
+| `force-costume` | Let clothing reinforce the attitude | 181–185 | 164–168 | judgment | `sena` |
+
+### Drawing on location
+
+| Method ID | Application | PDF | Print | Support | Study |
+| --- | --- | --- | --- | --- | --- |
+| `force-observe` | Separate a sighting from a story | 186–189 | 169–172 | judgment | `ama` |
+| `force-interval` | Use the gap to tell the story | 190–193 | 173–176 | practice | `ama-key` |
+| `force-sequence` | Keep the action alive between two bows | 193–198 | 176–181 | practice | `reversal` |
+| `force-pair` | Compose a pair as one action | 199–205 | 182–188 | practice | `response` |
+| `force-crowd` | Group a crowd before drawing faces | 205–209 | 188–192 | judgment | `gathering` |
+
+### Animals
+
+| Method ID | Application | PDF | Print | Support | Study |
+| --- | --- | --- | --- | --- | --- |
+| `force-animal` | Change the animal footing | 210–215 | 193–198 | approximation | `footings` |
+| `force-bridge` | Suspend the trunk between two supports | 211–219 | 194–202 | approximation | `cross-step` |
+| `force-simplify` | Let the trunk explain a swimmer | 219–221 | 202–204 | practice | `tide` |
+| `force-species` | Distinguish the animal by its load and shape | 222–230 | 205–213 | judgment | `cross-step` |
+| `force-tail` | Continue the action through the tail | 231–235 | 214–218 | practice | `branch` |
+| `force-wing` | Start a wing stroke at the wrist | 236–238 | 219–221 | approximation | `wingbeat` |
+| `force-review` | Review a study from memory | 239–241 | 222–224 | practice | `oru-ready` |
+
 ## Editable study index
 
 Each row lists the methods that Drawing Lab associates with the study.
@@ -487,7 +560,7 @@ Each row lists the methods that Drawing Lab associates with the study.
 | `grid-one` | One vanishing point | parallel-lines, one-point, horizon-test |
 | `grid-two` | Level horizon and two directions | horizon, two-point, vocabulary |
 | `grid-three` | Looking down the verticals | three-point, look-beyond |
-| `grid-curved` | Wide field with curved parallels | cone, wide-grid |
+| `grid-curved` | Wide field with curved parallels | cone, wide-grid, force-wide |
 | `grid-rotated` | Rotated construction grids | picture-plane, rotate-grid |
 | `underlay` | Camera from an underlay | photo |
 | `scale` | Transfer an upright | scale-transfer |
@@ -542,21 +615,38 @@ Each row lists the methods that Drawing Lab associates with the study.
 | `adult-female` | Adult study · female starting build | front-pins, limb-pins, pectorals, abdominals, anatomy |
 | `adult-male` | Adult study · male starting build | front-pins, limb-pins, anatomy, spinal-muscles |
 | `pelvic-basin` | Pelvis · bowl and sockets | abductors, back-pins, front-pins, gluteals, spine |
-| `forearm-roll` | Elbow axis and wrist turn | forearm-turn, upper-arm, forearm-groups |
+| `forearm-roll` | Elbow axis and wrist turn | forearm-turn, force-stagger, upper-arm, forearm-groups |
 | `knee-bend` | Knee shield and ankle fork | leg-masses, quads, ankle, calf |
 | `palm-arc` | A fan of fingers | hand-structure, palm, thumb, knuckles, finger-study |
 | `foot-base` | Heel, arch and toe pads | foot-arch, sole, toes, ankle |
-| `oru-head` | Oru · a smile at 36° | jaw, head-cage, eye-units, eye-accent, hair-shell, face-measure, ear, muzzle, portrait-ink |
+| `oru-head` | Oru · a smile at 36° | jaw, head-cage, eye-units, eye-accent, hair-shell, force-space, face-measure, ear, muzzle, portrait-ink |
 | `oru-mouth` | Oru · dental arch | muzzle, lip-line, acting-trio |
 | `oru-ear` | Oru · ear in the side plane | ear, jaw, profile |
 | `oru-profile` | Oru · side profile | profile, occiput, lip-line, ear, jaw |
-| `gust` | Gust · Oru reaches into the wind | reverse-block, outline-family, air-gaps, five-passes, trace-back, space-shape, map-before-detail, reject-small, guard-edge, loaded-edge, reduction-proof, spot-blacks, gesture, sole, portrait-ink, cape-fold |
-| `thrust` | Drive · a hand in depth | body-bands, stick-first, jointed-blocks, central-sweep, push-run, push-depth, feather-space, limb-pins, gesture |
+| `gust` | Gust · Oru reaches into the wind | reverse-block, outline-family, air-gaps, five-passes, trace-back, space-shape, map-before-detail, reject-small, guard-edge, loaded-edge, reduction-proof, spot-blacks, force-path, force-integrate, gesture, sole, portrait-ink, cape-fold |
+| `thrust` | Drive · a hand in depth | body-bands, stick-first, jointed-blocks, central-sweep, push-run, push-depth, feather-space, force-overlap, force-shorten, limb-pins, gesture |
 | `rebound` | Recoil · a backwards arc | rough-many, action-beat, push-recoil, end-caps, black-key, spine, gravity |
 | `plant` | Brace · the wide base | live-stance, paired-lengths, sole, counterpose |
-| `stature` | Build · three head scales | stature-key, break-the-grid, limb-pins |
-| `brush-test` | Pressure · load and release | tool-proof, brush-control, brush |
-| `carry` | Last delivery · Oru and the dispatch tube | counterpose, gravity, hand-study, forearm-turn, pinch-fold, sole, sections-plan, line-weight |
+| `stature` | Build · three head scales | stature-key, break-the-grid, force-opinion, limb-pins |
+| `brush-test` | Pressure · load and release | tool-proof, brush-control, force-direction, brush |
+| `carry` | Last delivery · Oru and the dispatch tube | force-load, counterpose, gravity, hand-study, forearm-turn, pinch-fold, sole, sections-plan, line-weight |
 | `bell` | Gate bell · fingers around a round handle | hand-structure, hand-pads, thumb, hand-study, circle-plane, sections-plan |
 | `dispatch` | Dispatch tube · paint on a curved case | common-spine, wrap, project, sections-plan, line-weight, modify |
 | `post-van` | Post van · a courier body with a roof rack | package, car-body, wheel-well, greenhouse, car-finish, variants |
+| `footings` | One floor · sole, toes and hoof | force-animal |
+| `cross-step` | Scissor step · open near, close far | force-bridge, force-species |
+| `tide` | The turn · body before flippers | force-simplify |
+| `branch` | The hanging arc · counterbalance | force-tail |
+| `wingbeat` | Pip · the wing turns at the wrist | force-wing |
+| `bows` | Two long bows and two crossings | force-rhythm |
+| `reversal` | Reversing direction · lead with the ribs | force-applied, force-sequence |
+| `sleeve-turn` | Follow the cloth · opening and seam | force-seam |
+| `response` | The message · call and response | force-pair |
+| `gathering` | The message · leave an opening in a crowd | force-crowd |
+| `sixth-bell` | Before the Sixth Bell · Oru and Pip | gesture, eye-accent, hand-study, sole, line-weight |
+| `oru-ready` | Oru · open pose for the six lessons | force-intent, force-torso, force-leader, force-fork, force-gravity, force-prop, force-blind, force-surface, force-shape, force-straight, force-opposition, force-review, gesture, spine, sole, forearm-turn |
+| `ama` | Ama · clockmaker with a watchmaker’s apron | force-cloth, force-observe, limb-pins, counterpose, sole, pinch-fold, line-weight |
+| `sena` | Sena · gate captain with a visor | force-material, force-costume, counterpose, limb-pins, portrait-ink |
+| `miro` | Miro · tuner with a fork and earphones | gesture, ear, limb-pins, line-weight |
+| `ama-key` | Pip brings Ama a key | force-interval, gesture, hand-study, eye-accent, line-weight |
+| `oru-worry` | Oru · worry under a high light | eye-accent, jaw, muzzle, portrait-ink, line-weight |

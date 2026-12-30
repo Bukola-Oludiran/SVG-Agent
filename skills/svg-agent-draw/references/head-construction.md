@@ -34,7 +34,15 @@ Set `eyeModel` to `"sphere"` and give the head a `planes` object. For a figure t
 
 The globe stays round. The visible lid opening and the iris narrow with the view. In a turn, crop the far corner first at the globe tangent, then at the socket, bridge and cheek. Check the visible whites at a small size. Never restore the hidden corner just to complete an almond shape. Test a blink, an upward glance and a profile. Compare `left-exposure` and `right-exposure` if present. Watch for an isolated far arc or a second iris outside the lid.
 
-Start the bridge beneath the brow. Carry the front ridge into a tip with a separate bottom plane. Turn the nostril wings into the cheek. Preserve the depth change between the nose base, lip plane and chin. Check it in `feature-map` and again with plain contours.
+Construct the root of the bridge beneath the brow. Carry the front ridge into a tip with a separate bottom plane. Turn the nostril wings into the cheek. Preserve the depth change between the nose base, lip plane and chin. Check it in `feature-map` and again with plain contours.
+
+### Stop Oru’s bridge at the far upper lid
+
+Use the nasal volume for visibility even above the end of the ink. Project the two lid rims separately. Find the first visible point of each rim against `nasalSilhouette`. Let the far iris disappear with the opening. Keep a smooth tangent at the nasal root.
+
+For this design, stop the thin end of the ink level with the highest point of the visible far upper lid. Exclude the lashes and the brow. Call `lidStop(edge, upper, roll)` in `src/motion/acting/portrait.ts`. It solves the height after camera roll and returns the drawing coordinate. With another parent transform, use the total rotation in the image. For nonuniform scaling or perspective, solve in the final projected space. Keep the lit edge inside the same limit. For a hidden eye, return to the profile silhouette.
+
+Redraw the cheek and eye aperture from the same pose. Check a turn in each direction, a blink and a smile on plain paper. See `examples/home/portrait.mts` and `examples/home/eyes.mts`. A correct result has no bump at the top, no visible inner corner behind the bridge and no line rising toward the brow.
 
 ## Construct the mouth before drawing lips
 

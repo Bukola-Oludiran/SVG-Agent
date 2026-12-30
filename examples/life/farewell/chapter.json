@@ -1,0 +1,25 @@
+{
+  "title": "Two Lights for Goodbye",
+  "range": {"start":1, "end":1800, "fps":30},
+  "pause": {"first":421, "last":570},
+  "signals": [1069,1121],
+  "shots": [
+    {"first":1,"part":"flight","label":"Above the line"},
+    {"first":109,"part":"descent","label":"The lower road"},
+    {"first":219,"part":"rail","label":"The observation deck"},
+    {"first":307,"part":"wave","label":"Out of sight"},
+    {"first":421,"part":"pause","label":"The pause"},
+    {"first":571,"part":"offer","label":"The offer"},
+    {"first":655,"part":"reply","label":"What Ama meant"},
+    {"first":795,"part":"glint","label":"A piece of sunlight"},
+    {"first":869,"part":"idea","label":"An idea"},
+    {"first":938,"part":"lift","label":"Into the light"},
+    {"first":1045,"part":"signal","label":"Twice"},
+    {"first":1147,"part":"chase","label":"Across the sky"},
+    {"first":1267,"part":"wait","label":"Nothing"},
+    {"first":1375,"part":"reflection","label":"In her glasses"},
+    {"first":1465,"part":"answer","label":"The whole city"},
+    {"first":1577,"part":"salute","label":"This time"},
+    {"first":1693,"part":"together","label":"Two by two"}
+  ]
+}

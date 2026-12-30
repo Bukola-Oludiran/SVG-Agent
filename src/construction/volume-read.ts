@@ -3,6 +3,7 @@
  * ankle are far away. Sample projected volumes, including their depth.
  * This estimate deliberately excludes props, costumes and cast shadows.
  */
+import {palmAxes} from './force/support'
 import { handSkeleton } from './extremities'
 import { figurePose, limbAcross, signOf, sides, type Figure, type Pose, type Side } from './pose'
 import { add, clamp, cross, distance2, frame, lerp, mean, mix, mul,
@@ -17,6 +18,7 @@ export function handFrame(s:Figure,p:Pose,side:Side){
  const z=norm(cross(lower,turn(x,lower,signOf(side)*arm.pronation)))
  const axis=norm(cross(lower,z))
  const point=(q:V)=>{
+    if(s.bearing?.kind==='palm'&&s.bearing.side===side)return add(tip,palmAxes(s.bearing.yaw,s.handSize).vector(q))
     const [u,v,w]=mul(rotate(q,arm.wrist),s.handSize)
     return add(add(add(tip,axis,u),lower,v),z,w)
  }

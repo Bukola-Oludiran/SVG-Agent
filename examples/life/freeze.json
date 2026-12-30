@@ -1,0 +1,1477 @@
+{
+  "utc": "2026-12-21T18:25:04.075457+00:00",
+  "seed": {
+    "elbow": "force",
+    "knee": "force",
+    "forearm": "force",
+    "calf": "force"
+  },
+  "policy": {
+    "elbow": "frameFine",
+    "knee": "broad",
+    "forearm": "jointFine",
+    "calf": "jointFine"
+  },
+  "files": {
+    "train-scores.json": "4cc64bf6e92e4e101f49d2c37ee86c6404a2bcb9c0a6eb2aa6c8e280c2e73956",
+    "validation-scores.json": "fa429813e87d74853706959be09cd7a3dfb08ae58a65d41f76bb35c61610b336",
+    "candidates.json": "75f01c6fcc6ded97b7b6ed37152aedb7b7edd1adc89d39504b1f24d149f4ec0f",
+    "run/best_skill.md": "8d23fb8fb35215b1942c44761e16143a0a18af49e6ff5da2150e8405422098ce",
+    "selected.json": "8c928a428c53b9eaa41699c1e6758bc3937ff9b7be5be71fa62c14adb2187787"
+  },
+  "code": {
+    "capture.py": "d1042694ce8013454a7d7187abce702e33e0304721bba4ec7769422edb4c8d79",
+    "builds.json": "ae4e120d15e7dc07dcef0447124cdacc27723638e520690b1eaf3928f8deaf7c",
+    "split.json": "cc306a0a9d834d69e33cec72d5357e12c647c428f739535a77f5c3c444dbb133",
+    "prepare.py": "83f024e62c39b9e9feb2d8f666465897aba73e762348c08fbc1370249e5c4b80",
+    "bench.mts": "5c6a5b93244de0016c02b73f2560682ac9e8a58f533da5fd4ca5451ffe190982",
+    "fit.py": "001a1c0ae033fe22487350d6f3bad3ee2971850c0d527ce89c4c80e6c6c7aadc",
+    "evaluate.mts": "fbc99633bdbc7dab53ea68506d1bb6d85069487f1ccc0887d189f5da8cb37ca5",
+    "../../src/construction/life/cues.ts": "0c2fbef65b125823787b86e9a14eef836d6a2046958032169efff949e1067a16",
+    "../../src/construction/life/section.ts": "1c3e643985b235bdb13a2f66dd34b81c92a3ae3b9948b97b0d6515b06cbc93d2",
+    "../../src/construction/pose.ts": "96f5818098df05408d02c06324f381c6ea1ed3a5c7a438eac287cb18498a8e59",
+    "../../src/construction/force/shape.ts": "b87b953fe71cb2b508d2b51e043c0c3e65e14d74ec7a38e1d8c3bdc3793f6af8",
+    "../../src/construction/force/policy.ts": "963acf5366ccda1fa7ff1062c5ba28451ccd5553858fce5c44fcbbf698a0f62b"
+  },
+  "trainer": "ff71a1480ee7c7c21a2574bb429eeb7dc0c88da0ea018feb22da4fa00b663a7f",
+  "skillopt": "0.2.0",
+  "trainingSteps": [
+    {
+      "clause": "calf",
+      "before": "force",
+      "after": "jointFine",
+      "prior": {
+        "elbow": "force",
+        "knee": "force",
+        "forearm": "force",
+        "calf": "force"
+      },
+      "train": 0.8815091856148715,
+      "candidate": 0.9243751427368117,
+      "wins": 224,
+      "losses": 0
+    },
+    {
+      "clause": "knee",
+      "before": "force",
+      "after": "broadFine",
+      "prior": {
+        "elbow": "force",
+        "knee": "force",
+        "forearm": "force",
+        "calf": "jointFine"
+      },
+      "train": 0.9243751427368117,
+      "candidate": 0.9492247082564237,
+      "wins": 212,
+      "losses": 11
+    },
+    {
+      "clause": "elbow",
+      "before": "force",
+      "after": "broadFine",
+      "prior": {
+        "elbow": "force",
+        "knee": "broadFine",
+        "forearm": "force",
+        "calf": "jointFine"
+      },
+      "train": 0.9492247082564237,
+      "candidate": 0.9649187804110034,
+      "wins": 198,
+      "losses": 26
+    },
+    {
+      "clause": "forearm",
+      "before": "force",
+      "after": "jointFine",
+      "prior": {
+        "elbow": "broadFine",
+        "knee": "broadFine",
+        "forearm": "force",
+        "calf": "jointFine"
+      },
+      "train": 0.9649187804110034,
+      "candidate": 0.9720817641932635,
+      "wins": 221,
+      "losses": 3
+    },
+    {
+      "clause": "calf",
+      "before": "jointFine",
+      "after": "joint",
+      "prior": {
+        "elbow": "broadFine",
+        "knee": "broadFine",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9720817641932635,
+      "candidate": 0.9718385298328575,
+      "wins": 72,
+      "losses": 152
+    },
+    {
+      "clause": "forearm",
+      "before": "jointFine",
+      "after": "joint",
+      "prior": {
+        "elbow": "broadFine",
+        "knee": "broadFine",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9720817641932635,
+      "candidate": 0.9717547440294177,
+      "wins": 73,
+      "losses": 151
+    },
+    {
+      "clause": "calf",
+      "before": "jointFine",
+      "after": "planeFine",
+      "prior": {
+        "elbow": "broadFine",
+        "knee": "broadFine",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9720817641932635,
+      "candidate": 0.9717267989941462,
+      "wins": 64,
+      "losses": 160
+    },
+    {
+      "clause": "knee",
+      "before": "broadFine",
+      "after": "turnFine",
+      "prior": {
+        "elbow": "broadFine",
+        "knee": "broadFine",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9720817641932635,
+      "candidate": 0.9716650772919868,
+      "wins": 84,
+      "losses": 139
+    },
+    {
+      "clause": "calf",
+      "before": "jointFine",
+      "after": "joint",
+      "prior": {
+        "elbow": "broadFine",
+        "knee": "turnFine",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9716650772919868,
+      "candidate": 0.9714218429315807,
+      "wins": 72,
+      "losses": 152
+    },
+    {
+      "clause": "knee",
+      "before": "turnFine",
+      "after": "broad",
+      "prior": {
+        "elbow": "broadFine",
+        "knee": "turnFine",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9716650772919868,
+      "candidate": 0.9713925000011333,
+      "wins": 108,
+      "losses": 115
+    },
+    {
+      "clause": "calf",
+      "before": "jointFine",
+      "after": "joint",
+      "prior": {
+        "elbow": "broadFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9713925000011333,
+      "candidate": 0.9711492656407271,
+      "wins": 72,
+      "losses": 152
+    },
+    {
+      "clause": "forearm",
+      "before": "jointFine",
+      "after": "joint",
+      "prior": {
+        "elbow": "broadFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9713925000011333,
+      "candidate": 0.9710654798372875,
+      "wins": 73,
+      "losses": 151
+    },
+    {
+      "clause": "calf",
+      "before": "jointFine",
+      "after": "planeFine",
+      "prior": {
+        "elbow": "broadFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9713925000011333,
+      "candidate": 0.9710375348020158,
+      "wins": 64,
+      "losses": 160
+    },
+    {
+      "clause": "knee",
+      "before": "broad",
+      "after": "turn",
+      "prior": {
+        "elbow": "broadFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9713925000011333,
+      "candidate": 0.9709764021775013,
+      "wins": 92,
+      "losses": 131
+    },
+    {
+      "clause": "forearm",
+      "before": "jointFine",
+      "after": "planeFine",
+      "prior": {
+        "elbow": "broadFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9713925000011333,
+      "candidate": 0.9709740068168613,
+      "wins": 69,
+      "losses": 155
+    },
+    {
+      "clause": "forearm",
+      "before": "jointFine",
+      "after": "plane",
+      "prior": {
+        "elbow": "broadFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9713925000011333,
+      "candidate": 0.9709563442682342,
+      "wins": 67,
+      "losses": 157
+    },
+    {
+      "clause": "calf",
+      "before": "jointFine",
+      "after": "plane",
+      "prior": {
+        "elbow": "broadFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9713925000011333,
+      "candidate": 0.9709192443695065,
+      "wins": 55,
+      "losses": 169
+    },
+    {
+      "clause": "forearm",
+      "before": "jointFine",
+      "after": "turnFine",
+      "prior": {
+        "elbow": "broadFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9713925000011333,
+      "candidate": 0.9707616049880724,
+      "wins": 54,
+      "losses": 170
+    },
+    {
+      "clause": "forearm",
+      "before": "jointFine",
+      "after": "turn",
+      "prior": {
+        "elbow": "broadFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9713925000011333,
+      "candidate": 0.9707446109815696,
+      "wins": 53,
+      "losses": 171
+    },
+    {
+      "clause": "knee",
+      "before": "broad",
+      "after": "flexFine",
+      "prior": {
+        "elbow": "broadFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9713925000011333,
+      "candidate": 0.9706160222612427,
+      "wins": 78,
+      "losses": 145
+    },
+    {
+      "clause": "forearm",
+      "before": "jointFine",
+      "after": "taperFine",
+      "prior": {
+        "elbow": "broadFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9713925000011333,
+      "candidate": 0.970108572378964,
+      "wins": 55,
+      "losses": 169
+    },
+    {
+      "clause": "forearm",
+      "before": "jointFine",
+      "after": "taper",
+      "prior": {
+        "elbow": "broadFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9713925000011333,
+      "candidate": 0.9700754475767712,
+      "wins": 55,
+      "losses": 169
+    },
+    {
+      "clause": "knee",
+      "before": "broad",
+      "after": "flex",
+      "prior": {
+        "elbow": "broadFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9713925000011333,
+      "candidate": 0.9700732533823879,
+      "wins": 78,
+      "losses": 145
+    },
+    {
+      "clause": "forearm",
+      "before": "jointFine",
+      "after": "meanFine",
+      "prior": {
+        "elbow": "broadFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9713925000011333,
+      "candidate": 0.9700694977504177,
+      "wins": 55,
+      "losses": 169
+    },
+    {
+      "clause": "forearm",
+      "before": "jointFine",
+      "after": "mean",
+      "prior": {
+        "elbow": "broadFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9713925000011333,
+      "candidate": 0.9700690700333718,
+      "wins": 55,
+      "losses": 169
+    },
+    {
+      "clause": "calf",
+      "before": "jointFine",
+      "after": "turnFine",
+      "prior": {
+        "elbow": "broadFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9713925000011333,
+      "candidate": 0.9700650892138113,
+      "wins": 18,
+      "losses": 206
+    },
+    {
+      "clause": "calf",
+      "before": "jointFine",
+      "after": "turn",
+      "prior": {
+        "elbow": "broadFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9713925000011333,
+      "candidate": 0.9699594219153553,
+      "wins": 19,
+      "losses": 205
+    },
+    {
+      "clause": "knee",
+      "before": "broad",
+      "after": "frameFine",
+      "prior": {
+        "elbow": "broadFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9713925000011333,
+      "candidate": 0.9699511829362024,
+      "wins": 71,
+      "losses": 152
+    },
+    {
+      "clause": "knee",
+      "before": "broad",
+      "after": "frame",
+      "prior": {
+        "elbow": "broadFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9713925000011333,
+      "candidate": 0.9698016473781472,
+      "wins": 79,
+      "losses": 144
+    },
+    {
+      "clause": "elbow",
+      "before": "broadFine",
+      "after": "broad",
+      "prior": {
+        "elbow": "broadFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9713925000011333,
+      "candidate": 0.9692253711380499,
+      "wins": 44,
+      "losses": 180
+    },
+    {
+      "clause": "knee",
+      "before": "broad",
+      "after": "broadFine",
+      "prior": {
+        "elbow": "broad",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9692253711380499,
+      "candidate": 0.9699146353301801,
+      "wins": 132,
+      "losses": 91
+    },
+    {
+      "clause": "knee",
+      "before": "broad",
+      "after": "turnFine",
+      "prior": {
+        "elbow": "broad",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9692253711380499,
+      "candidate": 0.9694979484289034,
+      "wins": 115,
+      "losses": 108
+    },
+    {
+      "clause": "elbow",
+      "before": "broad",
+      "after": "turnFine",
+      "prior": {
+        "elbow": "broad",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9692253711380499,
+      "candidate": 0.9691849810597771,
+      "wins": 126,
+      "losses": 98
+    },
+    {
+      "clause": "calf",
+      "before": "jointFine",
+      "after": "joint",
+      "prior": {
+        "elbow": "broad",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9692253711380499,
+      "candidate": 0.9689821367776438,
+      "wins": 72,
+      "losses": 152
+    },
+    {
+      "clause": "forearm",
+      "before": "jointFine",
+      "after": "joint",
+      "prior": {
+        "elbow": "broad",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9692253711380499,
+      "candidate": 0.9688983509742041,
+      "wins": 73,
+      "losses": 151
+    },
+    {
+      "clause": "calf",
+      "before": "jointFine",
+      "after": "planeFine",
+      "prior": {
+        "elbow": "broad",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9692253711380499,
+      "candidate": 0.9688704059389325,
+      "wins": 64,
+      "losses": 160
+    },
+    {
+      "clause": "knee",
+      "before": "broad",
+      "after": "turn",
+      "prior": {
+        "elbow": "broad",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9692253711380499,
+      "candidate": 0.9688092733144178,
+      "wins": 92,
+      "losses": 131
+    },
+    {
+      "clause": "forearm",
+      "before": "jointFine",
+      "after": "planeFine",
+      "prior": {
+        "elbow": "broad",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9692253711380499,
+      "candidate": 0.968806877953778,
+      "wins": 69,
+      "losses": 155
+    },
+    {
+      "clause": "forearm",
+      "before": "jointFine",
+      "after": "plane",
+      "prior": {
+        "elbow": "broad",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9692253711380499,
+      "candidate": 0.9687892154051507,
+      "wins": 67,
+      "losses": 157
+    },
+    {
+      "clause": "calf",
+      "before": "jointFine",
+      "after": "plane",
+      "prior": {
+        "elbow": "broad",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9692253711380499,
+      "candidate": 0.968752115506423,
+      "wins": 55,
+      "losses": 169
+    },
+    {
+      "clause": "forearm",
+      "before": "jointFine",
+      "after": "turnFine",
+      "prior": {
+        "elbow": "broad",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9692253711380499,
+      "candidate": 0.9685944761249891,
+      "wins": 54,
+      "losses": 170
+    },
+    {
+      "clause": "forearm",
+      "before": "jointFine",
+      "after": "turn",
+      "prior": {
+        "elbow": "broad",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9692253711380499,
+      "candidate": 0.9685774821184862,
+      "wins": 53,
+      "losses": 171
+    },
+    {
+      "clause": "knee",
+      "before": "broad",
+      "after": "flexFine",
+      "prior": {
+        "elbow": "broad",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9692253711380499,
+      "candidate": 0.9684488933981592,
+      "wins": 78,
+      "losses": 145
+    },
+    {
+      "clause": "forearm",
+      "before": "jointFine",
+      "after": "taperFine",
+      "prior": {
+        "elbow": "broad",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9692253711380499,
+      "candidate": 0.9679414435158805,
+      "wins": 55,
+      "losses": 169
+    },
+    {
+      "clause": "forearm",
+      "before": "jointFine",
+      "after": "taper",
+      "prior": {
+        "elbow": "broad",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9692253711380499,
+      "candidate": 0.9679083187136878,
+      "wins": 55,
+      "losses": 169
+    },
+    {
+      "clause": "knee",
+      "before": "broad",
+      "after": "flex",
+      "prior": {
+        "elbow": "broad",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9692253711380499,
+      "candidate": 0.9679061245193046,
+      "wins": 78,
+      "losses": 145
+    },
+    {
+      "clause": "forearm",
+      "before": "jointFine",
+      "after": "meanFine",
+      "prior": {
+        "elbow": "broad",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9692253711380499,
+      "candidate": 0.9679023688873344,
+      "wins": 55,
+      "losses": 169
+    },
+    {
+      "clause": "forearm",
+      "before": "jointFine",
+      "after": "mean",
+      "prior": {
+        "elbow": "broad",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9692253711380499,
+      "candidate": 0.9679019411702884,
+      "wins": 55,
+      "losses": 169
+    },
+    {
+      "clause": "calf",
+      "before": "jointFine",
+      "after": "turnFine",
+      "prior": {
+        "elbow": "broad",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9692253711380499,
+      "candidate": 0.9678979603507278,
+      "wins": 18,
+      "losses": 206
+    },
+    {
+      "clause": "calf",
+      "before": "jointFine",
+      "after": "turn",
+      "prior": {
+        "elbow": "broad",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9692253711380499,
+      "candidate": 0.967792293052272,
+      "wins": 19,
+      "losses": 205
+    },
+    {
+      "clause": "knee",
+      "before": "broad",
+      "after": "frameFine",
+      "prior": {
+        "elbow": "broad",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9692253711380499,
+      "candidate": 0.967784054073119,
+      "wins": 71,
+      "losses": 152
+    },
+    {
+      "clause": "knee",
+      "before": "broad",
+      "after": "frame",
+      "prior": {
+        "elbow": "broad",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9692253711380499,
+      "candidate": 0.9676345185150639,
+      "wins": 79,
+      "losses": 144
+    },
+    {
+      "clause": "elbow",
+      "before": "broad",
+      "after": "turn",
+      "prior": {
+        "elbow": "broad",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9692253711380499,
+      "candidate": 0.9676261070365754,
+      "wins": 68,
+      "losses": 156
+    },
+    {
+      "clause": "elbow",
+      "before": "broad",
+      "after": "flexFine",
+      "prior": {
+        "elbow": "broad",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9692253711380499,
+      "candidate": 0.9670527334120638,
+      "wins": 68,
+      "losses": 156
+    },
+    {
+      "clause": "forearm",
+      "before": "jointFine",
+      "after": "taperOnly",
+      "prior": {
+        "elbow": "broad",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9692253711380499,
+      "candidate": 0.9662658485160368,
+      "wins": 16,
+      "losses": 208
+    },
+    {
+      "clause": "elbow",
+      "before": "broad",
+      "after": "flex",
+      "prior": {
+        "elbow": "broad",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9692253711380499,
+      "candidate": 0.9662386452145382,
+      "wins": 52,
+      "losses": 172
+    },
+    {
+      "clause": "elbow",
+      "before": "broad",
+      "after": "frameFine",
+      "prior": {
+        "elbow": "broad",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9692253711380499,
+      "candidate": 0.9651382130760175,
+      "wins": 54,
+      "losses": 170
+    },
+    {
+      "clause": "knee",
+      "before": "broad",
+      "after": "broadFine",
+      "prior": {
+        "elbow": "frameFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9651382130760175,
+      "candidate": 0.9658274772681478,
+      "wins": 132,
+      "losses": 91
+    },
+    {
+      "clause": "knee",
+      "before": "broad",
+      "after": "turnFine",
+      "prior": {
+        "elbow": "frameFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9651382130760175,
+      "candidate": 0.965410790366871,
+      "wins": 115,
+      "losses": 108
+    },
+    {
+      "clause": "elbow",
+      "before": "frameFine",
+      "after": "frame",
+      "prior": {
+        "elbow": "frameFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9651382130760175,
+      "candidate": 0.9651148730977487,
+      "wins": 95,
+      "losses": 129
+    },
+    {
+      "clause": "calf",
+      "before": "jointFine",
+      "after": "joint",
+      "prior": {
+        "elbow": "frameFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9651382130760175,
+      "candidate": 0.9648949787156115,
+      "wins": 72,
+      "losses": 152
+    },
+    {
+      "clause": "forearm",
+      "before": "jointFine",
+      "after": "joint",
+      "prior": {
+        "elbow": "frameFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9651382130760175,
+      "candidate": 0.9648111929121718,
+      "wins": 73,
+      "losses": 151
+    },
+    {
+      "clause": "calf",
+      "before": "jointFine",
+      "after": "planeFine",
+      "prior": {
+        "elbow": "frameFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9651382130760175,
+      "candidate": 0.9647832478769001,
+      "wins": 64,
+      "losses": 160
+    },
+    {
+      "clause": "knee",
+      "before": "broad",
+      "after": "turn",
+      "prior": {
+        "elbow": "frameFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9651382130760175,
+      "candidate": 0.9647221152523855,
+      "wins": 92,
+      "losses": 131
+    },
+    {
+      "clause": "forearm",
+      "before": "jointFine",
+      "after": "planeFine",
+      "prior": {
+        "elbow": "frameFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9651382130760175,
+      "candidate": 0.9647197198917457,
+      "wins": 69,
+      "losses": 155
+    },
+    {
+      "clause": "forearm",
+      "before": "jointFine",
+      "after": "plane",
+      "prior": {
+        "elbow": "frameFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9651382130760175,
+      "candidate": 0.9647020573431184,
+      "wins": 67,
+      "losses": 157
+    },
+    {
+      "clause": "calf",
+      "before": "jointFine",
+      "after": "plane",
+      "prior": {
+        "elbow": "frameFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9651382130760175,
+      "candidate": 0.9646649574443907,
+      "wins": 55,
+      "losses": 169
+    },
+    {
+      "clause": "forearm",
+      "before": "jointFine",
+      "after": "turnFine",
+      "prior": {
+        "elbow": "frameFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9651382130760175,
+      "candidate": 0.9645073180629568,
+      "wins": 54,
+      "losses": 170
+    },
+    {
+      "clause": "forearm",
+      "before": "jointFine",
+      "after": "turn",
+      "prior": {
+        "elbow": "frameFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9651382130760175,
+      "candidate": 0.9644903240564539,
+      "wins": 53,
+      "losses": 171
+    },
+    {
+      "clause": "knee",
+      "before": "broad",
+      "after": "flexFine",
+      "prior": {
+        "elbow": "frameFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9651382130760175,
+      "candidate": 0.9643617353361269,
+      "wins": 78,
+      "losses": 145
+    },
+    {
+      "clause": "forearm",
+      "before": "jointFine",
+      "after": "taperFine",
+      "prior": {
+        "elbow": "frameFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9651382130760175,
+      "candidate": 0.9638542854538482,
+      "wins": 55,
+      "losses": 169
+    },
+    {
+      "clause": "forearm",
+      "before": "jointFine",
+      "after": "taper",
+      "prior": {
+        "elbow": "frameFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9651382130760175,
+      "candidate": 0.9638211606516555,
+      "wins": 55,
+      "losses": 169
+    },
+    {
+      "clause": "knee",
+      "before": "broad",
+      "after": "flex",
+      "prior": {
+        "elbow": "frameFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9651382130760175,
+      "candidate": 0.9638189664572723,
+      "wins": 78,
+      "losses": 145
+    },
+    {
+      "clause": "forearm",
+      "before": "jointFine",
+      "after": "meanFine",
+      "prior": {
+        "elbow": "frameFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9651382130760175,
+      "candidate": 0.9638152108253021,
+      "wins": 55,
+      "losses": 169
+    },
+    {
+      "clause": "forearm",
+      "before": "jointFine",
+      "after": "mean",
+      "prior": {
+        "elbow": "frameFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9651382130760175,
+      "candidate": 0.9638147831082561,
+      "wins": 55,
+      "losses": 169
+    },
+    {
+      "clause": "calf",
+      "before": "jointFine",
+      "after": "turnFine",
+      "prior": {
+        "elbow": "frameFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9651382130760175,
+      "candidate": 0.9638108022886955,
+      "wins": 18,
+      "losses": 206
+    },
+    {
+      "clause": "elbow",
+      "before": "frameFine",
+      "after": "basic",
+      "prior": {
+        "elbow": "frameFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9651382130760175,
+      "candidate": 0.9637410919049191,
+      "wins": 87,
+      "losses": 137
+    },
+    {
+      "clause": "calf",
+      "before": "jointFine",
+      "after": "turn",
+      "prior": {
+        "elbow": "frameFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9651382130760175,
+      "candidate": 0.9637051349902397,
+      "wins": 19,
+      "losses": 205
+    },
+    {
+      "clause": "elbow",
+      "before": "frameFine",
+      "after": "basicFine",
+      "prior": {
+        "elbow": "frameFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9651382130760175,
+      "candidate": 0.9637008025590706,
+      "wins": 90,
+      "losses": 134
+    },
+    {
+      "clause": "knee",
+      "before": "broad",
+      "after": "frameFine",
+      "prior": {
+        "elbow": "frameFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9651382130760175,
+      "candidate": 0.9636968960110867,
+      "wins": 71,
+      "losses": 152
+    },
+    {
+      "clause": "knee",
+      "before": "broad",
+      "after": "frame",
+      "prior": {
+        "elbow": "frameFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9651382130760175,
+      "candidate": 0.9635473604530315,
+      "wins": 79,
+      "losses": 144
+    },
+    {
+      "clause": "forearm",
+      "before": "jointFine",
+      "after": "taperOnly",
+      "prior": {
+        "elbow": "frameFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9651382130760175,
+      "candidate": 0.9621786904540045,
+      "wins": 16,
+      "losses": 208
+    },
+    {
+      "clause": "knee",
+      "before": "broad",
+      "after": "basicFine",
+      "prior": {
+        "elbow": "frameFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9651382130760175,
+      "candidate": 0.9581087262650676,
+      "wins": 37,
+      "losses": 186
+    },
+    {
+      "clause": "knee",
+      "before": "broad",
+      "after": "basic",
+      "prior": {
+        "elbow": "frameFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9651382130760175,
+      "candidate": 0.958038711127262,
+      "wins": 34,
+      "losses": 189
+    },
+    {
+      "clause": "forearm",
+      "before": "jointFine",
+      "after": "force",
+      "prior": {
+        "elbow": "frameFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9651382130760175,
+      "candidate": 0.9579752292937574,
+      "wins": 3,
+      "losses": 221
+    },
+    {
+      "clause": "elbow",
+      "before": "frameFine",
+      "after": "force",
+      "prior": {
+        "elbow": "frameFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9651382130760175,
+      "candidate": 0.9556984278465536,
+      "wins": 52,
+      "losses": 172
+    },
+    {
+      "clause": "elbow",
+      "before": "frameFine",
+      "after": "aim",
+      "prior": {
+        "elbow": "frameFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9651382130760175,
+      "candidate": 0.9514428537480537,
+      "wins": 52,
+      "losses": 172
+    },
+    {
+      "clause": "knee",
+      "before": "broad",
+      "after": "force",
+      "prior": {
+        "elbow": "frameFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9651382130760175,
+      "candidate": 0.9409779117485358,
+      "wins": 15,
+      "losses": 208
+    },
+    {
+      "clause": "calf",
+      "before": "jointFine",
+      "after": "taperFine",
+      "prior": {
+        "elbow": "frameFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9651382130760175,
+      "candidate": 0.9351625436910433,
+      "wins": 0,
+      "losses": 224
+    },
+    {
+      "clause": "calf",
+      "before": "jointFine",
+      "after": "taper",
+      "prior": {
+        "elbow": "frameFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9651382130760175,
+      "candidate": 0.9351472171200905,
+      "wins": 0,
+      "losses": 224
+    },
+    {
+      "clause": "calf",
+      "before": "jointFine",
+      "after": "mean",
+      "prior": {
+        "elbow": "frameFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9651382130760175,
+      "candidate": 0.9351438068119072,
+      "wins": 0,
+      "losses": 224
+    },
+    {
+      "clause": "calf",
+      "before": "jointFine",
+      "after": "meanFine",
+      "prior": {
+        "elbow": "frameFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9651382130760175,
+      "candidate": 0.9351407185516316,
+      "wins": 0,
+      "losses": 224
+    },
+    {
+      "clause": "calf",
+      "before": "jointFine",
+      "after": "taperOnly",
+      "prior": {
+        "elbow": "frameFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9651382130760175,
+      "candidate": 0.9343354240365719,
+      "wins": 0,
+      "losses": 224
+    },
+    {
+      "clause": "calf",
+      "before": "jointFine",
+      "after": "force",
+      "prior": {
+        "elbow": "frameFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9651382130760175,
+      "candidate": 0.9222722559540772,
+      "wins": 0,
+      "losses": 224
+    },
+    {
+      "clause": "knee",
+      "before": "broad",
+      "after": "aim",
+      "prior": {
+        "elbow": "frameFine",
+        "knee": "broad",
+        "forearm": "jointFine",
+        "calf": "jointFine"
+      },
+      "train": 0.9651382130760175,
+      "candidate": 0.9177784839681064,
+      "wins": 27,
+      "losses": 196
+    }
+  ],
+  "summary": {
+    "train": {
+      "count": 224,
+      "before": 0.11849081438512854,
+      "after": 0.03486178692398245
+    },
+    "validation": {
+      "count": 18,
+      "before": 0.12992255980145162,
+      "after": 0.03837256176656123
+    }
+  }
+}

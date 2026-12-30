@@ -9,6 +9,10 @@ description: Write, review and time original animated shorts, comedy, pilots and
 
 Use the [engine guide](../svg-agent-draw/references/engine.md) or run `../svg-agent-draw/draw.sh systems --role script` from this skill. Use `clock` for measured takes or silent action, `captions` for a late word, `board` for a silent animatic and `audition` for recorded speech. Pass the same frame numbers to the animation and direction skills. Check the exported timing after a retake.
 
+For a wordless exchange, [link the answer to its consequences](../svg-agent-draw/references/below.md). Keep the question on its own cue. Let the return sound confirm that someone heard the action.
+
+For a change of mind, [try the pause in silence](../svg-agent-draw/references/farewell.md). Let two intentions lead to the same words. Measure both takes. Place the reply after the selected recording and the listening beat. Retain the separate takes with their source, text and cues in the compact project.
+
 ## Develop the scene
 
 For a script request deliver a readable screenplay. For a production request keep the script, takes and frame plan together. Use the existing cast, tone and approved drawings where supplied. Keep working titles and new continuity choices reversible.

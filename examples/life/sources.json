@@ -1,0 +1,408 @@
+{
+  "benchmark": {
+    "pack": "makehuman_system_poses",
+    "file": "benchmark.bvh",
+    "author": "makehuman_system",
+    "license": "CC0",
+    "sha256": "127f2091658ec2f6da51d8b92c07be661258a9ccd2942a461d2b6c1979ee34c5"
+  },
+  "fight01": {
+    "pack": "makehuman_system_poses",
+    "file": "fight01.bvh",
+    "author": "makehuman_system",
+    "license": "CC0",
+    "sha256": "f96fa84e11095a44977e90ec88b05d2c4db4a9f6d8468639ff7db89661fc00e3"
+  },
+  "fight02": {
+    "pack": "makehuman_system_poses",
+    "file": "fight02.bvh",
+    "author": "makehuman_system",
+    "license": "CC0",
+    "sha256": "63841d694b62068c2e74cc8fff14cb83df62f1f54cef7113909da65ab69c9174"
+  },
+  "fight03": {
+    "pack": "makehuman_system_poses",
+    "file": "fight03.bvh",
+    "author": "makehuman_system",
+    "license": "CC0",
+    "sha256": "3a98cf46cfac5e19df3d8b3826682defcbce2174c581341bfc796038230d621d"
+  },
+  "fight04": {
+    "pack": "makehuman_system_poses",
+    "file": "fight04.bvh",
+    "author": "makehuman_system",
+    "license": "CC0",
+    "sha256": "71627671968741bf59aa27278d0485ef76df504afd4963e8f21eb1bda78716b0"
+  },
+  "fly01": {
+    "pack": "makehuman_system_poses",
+    "file": "fly01.bvh",
+    "author": "makehuman_system",
+    "license": "CC0",
+    "sha256": "29fd89a4acddfc6529b9f3f0e3d8bd2bf4cf5252ff642ce118a613765dde7bdc"
+  },
+  "fly02": {
+    "pack": "makehuman_system_poses",
+    "file": "fly02.bvh",
+    "author": "makehuman_system",
+    "license": "CC0",
+    "sha256": "8927ea5b52bf4a52a926349f4acf92e4fbce43abe771736158b90d20f610c7e7"
+  },
+  "gym01": {
+    "pack": "makehuman_system_poses",
+    "file": "gym01.bvh",
+    "author": "makehuman_system",
+    "license": "CC0",
+    "sha256": "f8fef24e862128c0edb7df78b9953c8dde23e8b3cc82cfc656caa566b8150311"
+  },
+  "run01": {
+    "pack": "makehuman_system_poses",
+    "file": "run01.bvh",
+    "author": "makehuman_system",
+    "license": "CC0",
+    "sha256": "b8f33a0c035f84cff8f533064159dc324be5f55db5b5c950ee4d5be1e375ea8b"
+  },
+  "sit01": {
+    "pack": "makehuman_system_poses",
+    "file": "sit01.bvh",
+    "author": "makehuman_system",
+    "license": "CC0",
+    "sha256": "aacc0b532b0bf96a7b50d457ddfcf575a91cd42777082970329076a7e3937dee"
+  },
+  "standing01": {
+    "pack": "makehuman_system_poses",
+    "file": "standing01.bvh",
+    "author": "makehuman_system",
+    "license": "CC0",
+    "sha256": "eeff7f89040196c50152eda4ab7257311acde08efb4c71ef8a56cd2f43760c47"
+  },
+  "standing02": {
+    "pack": "makehuman_system_poses",
+    "file": "standing02.bvh",
+    "author": "makehuman_system",
+    "license": "CC0",
+    "sha256": "8ac8b0e6cb72ca1cb56a87b8e51e0e1490ca7fb1f0bfc106e8fb5ec9e0080043"
+  },
+  "standing03": {
+    "pack": "makehuman_system_poses",
+    "file": "standing03.bvh",
+    "author": "makehuman_system",
+    "license": "CC0",
+    "sha256": "98fed04a704661500b4d057cf3516f92b350e5e0ab78b8bace5423051784651b"
+  },
+  "standing04": {
+    "pack": "makehuman_system_poses",
+    "file": "standing04.bvh",
+    "author": "makehuman_system",
+    "license": "CC0",
+    "sha256": "d6d9b48b60bab8c1952bd84552cf863b7c2f8ef4ca6d07814cad1d6ee1929375"
+  },
+  "standing05": {
+    "pack": "makehuman_system_poses",
+    "file": "standing05.bvh",
+    "author": "makehuman_system",
+    "license": "CC0",
+    "sha256": "cf3dacf0daf3ab793b3b912f26307bfc320685f88579362be54eb17cbae24f5a"
+  },
+  "standing06": {
+    "pack": "makehuman_system_poses",
+    "file": "standing06.bvh",
+    "author": "makehuman_system",
+    "license": "CC0",
+    "sha256": "24ba9515ca819fda92190778290cc1699498dd8a388928bb7f3e71e794216cd8"
+  },
+  "tpose": {
+    "pack": "makehuman_system_poses",
+    "file": "tpose.bvh",
+    "author": "makehuman_system",
+    "license": "CC0",
+    "sha256": "9fd962b94a623f4c6ff1a81161f3755d7859188fdf3a6bc62cef6784827ca1b2"
+  },
+  "anrico_sitting02": {
+    "pack": "poses01",
+    "file": "anrico_sitting02.bvh",
+    "author": "Anrico",
+    "license": "CC0",
+    "sha256": "43a500ab8a953df9ba27fd492f564470b91af14e61788131d4b9493182ad0ae8"
+  },
+  "anrico_sitting03": {
+    "pack": "poses01",
+    "file": "anrico_sitting03.bvh",
+    "author": "Anrico",
+    "license": "CC0",
+    "sha256": "a3813600c29732081074b0138aaf7547c4a7f9dc74a885432d3c0a7577f5902d"
+  },
+  "anrico_sitting04": {
+    "pack": "poses01",
+    "file": "anrico_sitting04.bvh",
+    "author": "Anrico",
+    "license": "CC0",
+    "sha256": "2f4ed4d8a91cb1b77e040e7ba435e70f6e926bbbc902f56317a5d066dababfae"
+  },
+  "anrico_sitting07": {
+    "pack": "poses01",
+    "file": "anrico_sitting07.bvh",
+    "author": "Anrico",
+    "license": "CC0",
+    "sha256": "48aa1c55a9af0fd9d6543f0d4e1b24e5362b7be9a89431a6b790bbc89aff3cae"
+  },
+  "anrico_sitting10": {
+    "pack": "poses01",
+    "file": "anrico_sitting10.bvh",
+    "author": "Anrico",
+    "license": "CC0",
+    "sha256": "7323349fe5a9eb54f2183b1d93f37689e0b327b5f68d23fdb5afa09f4fc25dc3"
+  },
+  "callharvey3d_lotus": {
+    "pack": "poses01",
+    "file": "callharvey3d_lotus.bvh",
+    "author": "callharvey3d",
+    "license": "CC0",
+    "sha256": "fb6bb47acf3c37cf3ab7f3aee68d152964028569c0707068b47807d4795aa3b1"
+  },
+  "callharvey3d_sittingdefault": {
+    "pack": "poses01",
+    "file": "callharvey3d_sittingdefault.bvh",
+    "author": "callharvey3d",
+    "license": "CC0",
+    "sha256": "f9a0b6635b2d88e63947c9d100448efcd0ed09fc1f221563bbd285683c09d49f"
+  },
+  "callharvey3d_sittingfloor2": {
+    "pack": "poses01",
+    "file": "callharvey3d_sittingfloor2.bvh",
+    "author": "callharvey3d",
+    "license": "CC0",
+    "sha256": "49747579087e752cebe1afb85da7b32eb4dee937b704227e32b76c826522c365"
+  },
+  "callharvey3d_sittingfloorstretch2": {
+    "pack": "poses01",
+    "file": "callharvey3d_sittingfloorstretch2.bvh",
+    "author": "callharvey3d",
+    "license": "CC0",
+    "sha256": "d0433be43f06f5eee24918b9eebbb4b962bd419edaf32862d30b36beafb8d6fa"
+  },
+  "callharvey3d_sittinglegscrossed": {
+    "pack": "poses01",
+    "file": "callharvey3d_sittinglegscrossed.bvh",
+    "author": "callharvey3d",
+    "license": "CC0",
+    "sha256": "ea8a6996f81fe6a6d147e7f259b29e706ecf0e5cfb8bde89c4a2a8635b0de4d4"
+  },
+  "callharvey3d_sittingnatural": {
+    "pack": "poses01",
+    "file": "callharvey3d_sittingnatural.bvh",
+    "author": "callharvey3d",
+    "license": "CC0",
+    "sha256": "b92c58724ac76ae70598e3c7e8d795e3a1406bcfc0ea614b2fa73a3cc174f34c"
+  },
+  "elvs_what_have_i_done": {
+    "pack": "poses01",
+    "file": "elvs_what_have_i_done.bvh",
+    "author": "Elvaerwyn",
+    "license": "CC0",
+    "sha256": "1a37036ec15931134f0e59443c3817e3cd8741ac47b51fa01421c065088492f3"
+  },
+  "milkman_sit_01a": {
+    "pack": "poses01",
+    "file": "milkman_sit_01a.bvh",
+    "author": "milkman",
+    "license": "CC0",
+    "sha256": "5b484c3747bb323f941466dd0d5d659aad73ffa26147913819e0ba2754a7b367"
+  },
+  "milkman_swinging_01": {
+    "pack": "poses01",
+    "file": "milkman_swinging_01.bvh",
+    "author": "milkman",
+    "license": "CC0",
+    "sha256": "89197a6ec85ba61d338253ae2524eeb047d31e2a269989c979dc67ada3a96a0b"
+  },
+  "mindfront_sitting_in_armchair_holding_wine_glass": {
+    "pack": "poses01",
+    "file": "mindfront_sitting_in_armchair_holding_wine_glass.bvh",
+    "author": "Mindfront",
+    "license": "CC0",
+    "sha256": "1f351ad965ba80152e4e48877a394a1e80c99ca160749b91e00fa0ac5e06b6be"
+  },
+  "sweetan008_sitting-pose": {
+    "pack": "poses01",
+    "file": "sweetan008_sitting-pose.bvh",
+    "author": "sweetan008",
+    "license": "CC0",
+    "sha256": "9033768cfcdcbae33eb3a083a0bdaf015a8dff916cb0886f2a3674db43289748"
+  },
+  "wolgade_sit_on_ground_01": {
+    "pack": "poses01",
+    "file": "wolgade_sit_on_ground_01.bvh",
+    "author": "wolgade",
+    "license": "CC0",
+    "sha256": "73a1ba153724d0cd1617b8191b2f1c9b50aaeb6692920812366b51bb1688a19e"
+  },
+  "xhado84_sitting_floor_3": {
+    "pack": "poses01",
+    "file": "xhado84_sitting_floor_3.bvh",
+    "author": "xhado84",
+    "license": "CC0",
+    "sha256": "b1794b25e037e61fe592a2a78e21d998df45aa5369a513b2ab2ba61b667b9e20"
+  },
+  "callharvey3d_archer_hero": {
+    "pack": "poses02",
+    "file": "callharvey3d_archer_hero.bvh",
+    "author": "callharvey3d",
+    "license": "CC0",
+    "sha256": "a6750c2d3a1eb27eedd09d04312e55db59f267f9d60b3262392b9c76a65777cc"
+  },
+  "callharvey3d_archer_square_stance": {
+    "pack": "poses02",
+    "file": "callharvey3d_archer_square_stance.bvh",
+    "author": "callharvey3d",
+    "license": "CC0",
+    "sha256": "cbd91e39bad431d684a30893cd0651947a3dda4bb149bb33439dfb597b1b83a7"
+  },
+  "culturalibre_floating": {
+    "pack": "poses02",
+    "file": "culturalibre_floating.bvh",
+    "author": "culturalibre",
+    "license": "CC0",
+    "sha256": "2bb9d4d5a321f8dc81238a0a1cb65b2fda90c7dfba6f56b872c3a4abcd56803c"
+  },
+  "elvs_gymnastic_pose_1": {
+    "pack": "poses02",
+    "file": "elvs_gymnastic_pose_1.bvh",
+    "author": "Elvaerwyn",
+    "license": "CC0",
+    "sha256": "e2715cd0daa701dfe4e6d2cb23ed9ae483fd239c34fe4b9952772e4309bf6de7"
+  },
+  "elvs_gymnastic_pose_2": {
+    "pack": "poses02",
+    "file": "elvs_gymnastic_pose_2.bvh",
+    "author": "Elvaerwyn",
+    "license": "CC0",
+    "sha256": "0810addc7ffb116ab3c778686e5eb96585c5a4b94dc91184d43f424574e1595a"
+  },
+  "elvs_pushups_1": {
+    "pack": "poses02",
+    "file": "elvs_pushups_1.bvh",
+    "author": "Elvaerwyn",
+    "license": "CC0",
+    "sha256": "7dedf6fc76d97c8919ebb624633aa1f6666170e6de32a6fa413ad8ff92a38b28"
+  },
+  "elvs_yoga_cobra_pose_1": {
+    "pack": "poses02",
+    "file": "elvs_yoga_cobra_pose_1.bvh",
+    "author": "Elvaerwyn",
+    "license": "CC0",
+    "sha256": "0e862c64b866b851ce5bf26c0a9a8d9ba6db7307eb3fe12197fdde7b33b86f3a"
+  },
+  "elvs_yoga_star_pose_1": {
+    "pack": "poses02",
+    "file": "elvs_yoga_star_pose_1.bvh",
+    "author": "Elvaerwyn",
+    "license": "CC0",
+    "sha256": "bd33330b3f6bb5ab34178b82011466d684ae0e5b16a9eb4f654763937f168630"
+  },
+  "elvs_yoga_triangle_pose_1": {
+    "pack": "poses02",
+    "file": "elvs_yoga_triangle_pose_1.bvh",
+    "author": "Elvaerwyn",
+    "license": "CC0",
+    "sha256": "42f862c283869ac7670d44dc311f0629713aad574106b326d9883fcab7be0eaf"
+  },
+  "gschabau_snorkel_diver_01": {
+    "pack": "poses02",
+    "file": "gschabau_snorkel_diver_01.bvh",
+    "author": "gschabau",
+    "license": "CC0",
+    "sha256": "3a6fa582c06457d8eda9713058895ba3e73978fb4f08f83a4231be488946ee88"
+  },
+  "henny_cyclist_2": {
+    "pack": "poses02",
+    "file": "henny_cyclist_2.bvh",
+    "author": "Henny",
+    "license": "CC0",
+    "sha256": "8b93f9e63c6518901b17b09e99fe9bdb6dd76dc2f64c8930d2350f8fd5c0cb59"
+  },
+  "henny_cyclist_normal": {
+    "pack": "poses02",
+    "file": "henny_cyclist_normal.bvh",
+    "author": "Henny",
+    "license": "CC0",
+    "sha256": "3e4ba0a5094e7c9819a38014ec82a7b6b3658a5b8b9ca045687cdb22ee21fb60"
+  },
+  "henny_cyclist_normal_tough": {
+    "pack": "poses02",
+    "file": "henny_cyclist_normal_tough.bvh",
+    "author": "Henny",
+    "license": "CC0",
+    "sha256": "857ed7779c25a8a0463fb5b5d18a206d4e72e2193a4dd4320f70f60082ab9641"
+  },
+  "henny_cyclist_talking": {
+    "pack": "poses02",
+    "file": "henny_cyclist_talking.bvh",
+    "author": "Henny",
+    "license": "CC0",
+    "sha256": "3cc650d5cf666d5382fac48c435ae85aecc50d50fcae35f8417340b08b174185"
+  },
+  "henny_cyclist_waving": {
+    "pack": "poses02",
+    "file": "henny_cyclist_waving.bvh",
+    "author": "Henny",
+    "license": "CC0",
+    "sha256": "9a882d386fa585a382e446791a0fcd3aa24a8dc9f788ebd7f5ac747c43f8aca2"
+  },
+  "henny_pose_for_a_race_bicycle": {
+    "pack": "poses02",
+    "file": "henny_pose_for_a_race_bicycle.bvh",
+    "author": "Henny",
+    "license": "CC0",
+    "sha256": "a137f8d138f9e89a5501919e7e75b775d79276210ee798c6dac70c7d495bd2cc"
+  },
+  "joachip_tennis_serve": {
+    "pack": "poses02",
+    "file": "joachip_tennis_serve.bvh",
+    "author": "joachip",
+    "license": "CC0",
+    "sha256": "d607d597c9f2f4677ab8c41f5df1277ddafdfa4af38503f7a7e57cda4cf3d2de"
+  },
+  "punkduck_cyclist01": {
+    "pack": "poses02",
+    "file": "punkduck_cyclist01.bvh",
+    "author": "punkduck",
+    "license": "CC0",
+    "sha256": "4dc493d73b2e6f163fd93defdee82590ce5e16822c92f460f8b393e7805e38bc"
+  },
+  "punkduck_freestyle01": {
+    "pack": "poses02",
+    "file": "punkduck_freestyle01.bvh",
+    "author": "punkduck",
+    "license": "CC0",
+    "sha256": "374dc20ff1647d17857fd70de3bb6ad5cc95f28cfb6ead75784c0ffe61e0c8ce"
+  },
+  "punkduck_snorkel_diver_02": {
+    "pack": "poses02",
+    "file": "punkduck_snorkel_diver_02.bvh",
+    "author": "punkduck",
+    "license": "CC0",
+    "sha256": "4b8ec59a37cf0c28a9b6b1926dd5fc23ec0c372d869598d799c93429cbcb4d44"
+  },
+  "punkduck_tennis_forehand_volley": {
+    "pack": "poses02",
+    "file": "punkduck_tennis_forehand_volley.bvh",
+    "author": "punkduck",
+    "license": "CC0",
+    "sha256": "7c787277d4ca36f2634fb2e071a58d284e4a93050d59390e9cae4e74c35ce967"
+  },
+  "punkduck_tennis_serve_wind-up": {
+    "pack": "poses02",
+    "file": "punkduck_tennis_serve_wind-up.bvh",
+    "author": "punkduck",
+    "license": "CC0",
+    "sha256": "eba1011e2cf52d17271037b0e8e50057c00b3b8b8ad957689035ae55120ffba1"
+  },
+  "punkduck_tennis_two-handed_backhand": {
+    "pack": "poses02",
+    "file": "punkduck_tennis_two-handed_backhand.bvh",
+    "author": "punkduck",
+    "license": "CC0",
+    "sha256": "cf5a6217448e37495c66777baff733fb3cd4a7013641b87f2da024f55cdd1d5e"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "kind": "force-contour",
+  "heading": "Draw the long stroke and the return stroke of a lower limb",
+  "metric": "Mean absolute error in mean end widths across both edges at 25%, 50% and 75% along a designated shaft. SkillOpt maximizes 1 minus this error. Stronger side is identified first. The score describes stroke geometry only.",
+  "trials": 64,
+  "seed": {
+    "shin": "base",
+    "forearm": "base",
+    "share": "equal",
+    "time": "center",
+    "offset": "none"
+  },
+  "language": {
+    "shin": {
+      "slim": "Use a shallow calf.",
+      "base": "Use a medium calf.",
+      "full": "Emphasize the calf.",
+      "bold": "Push the mass of the calf."
+    },
+    "forearm": {
+      "slim": "Hold the forearm close to its chord.",
+      "base": "Give the forearm a shallow bow.",
+      "full": "Let the forearm bulge visibly.",
+      "bold": "Emphasize the mass in the forearm."
+    },
+    "share": {
+      "equal": "Divide the extra volume evenly.",
+      "moderate": "Put about two thirds of the turn on the dominant edge.",
+      "clear": "Put most of the turn on the dominant edge.",
+      "firm": "Keep the resisting edge almost straight.",
+      "single": "Turn only one edge."
+    },
+    "time": {
+      "early": "Start the turn high, then taper.",
+      "center": "Peak at midspan and return evenly.",
+      "release": "Enter the bow early. Give the release a longer taper.",
+      "late": "Reach the full turn below the midpoint."
+    },
+    "offset": {
+      "none": "Turn both sides at the same height.",
+      "small": "Bring the smaller accent slightly closer to the elbow or knee.",
+      "large": "Lead with a short early turn on the quieter edge. Let it recede.",
+      "reverse": "Delay the smaller turn toward the hand or foot."
+    }
+  },
+  "code": [
+    "../../src/construction/force/shape.ts",
+    "observations.json"
+  ]
+}

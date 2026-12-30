@@ -6,6 +6,7 @@ import {type ConstructionPlan,constructionSchema} from './index'
 import {placement} from './space'
 import {expandRecipe,type StudyRecipe} from './recipe'
 import {figureItem} from './pose'
+import {forceSpec,forcePose,type ForceResult} from './force/pose'
 import {beatSchema} from './dynamics'
 import {performBeat} from './flight'
 import {approachSchema,advancingPose} from './advance'
@@ -60,6 +61,7 @@ export const performanceSpec=z.object({
   outline:outlineSpec.optional(),
   accent:accentSpec.optional(),
   action:beatSchema.optional(),
+  force:forceSpec.optional(),
   depth:approachSchema.extend({pose:z.enum(['advance','keep']).default('advance')}).optional(),
   acting:actingSpec.optional(),
   scene:z.lazy(()=>sceneOptions().omit({actor:true})).optional(),
@@ -67,9 +69,10 @@ export const performanceSpec=z.object({
   finish:finishSpec.optional(),
 }).strict().superRefine((q,ctx)=>{
   const fail=(message:string)=>ctx.addIssue({code:'custom',message})
-  if(!q.design&&!q.outline&&!q.accent&&!q.action&&!q.depth&&!q.acting&&!q.scene&&!q.fit&&!q.finish)
+  if(!q.design&&!q.outline&&!q.accent&&!q.action&&!q.force&&!q.depth&&!q.acting&&!q.scene&&!q.fit&&!q.finish)
     fail('Choose an operation for this drawing.')
-  if(q.action&&q.depth?.pose==='advance')fail('Use depth.pose "keep" to frame an action you already chose.')
+  if(q.force&&q.action)fail('Choose a single action or force study.')
+  if((q.force||q.action)&&q.depth?.pose==='advance')fail('Use depth.pose "keep" to frame an action you already chose.')
   if(q.depth&&q.scene)fail('Choose one camera. Use depth for a leading form or scene for a partner.')
   if((q.scene||q.depth)&&q.fit)fail('Depth and scene already set the framing.')
 })
@@ -81,6 +84,7 @@ export type PerformanceReport={
   refit?:{updates:string[];preserved:string[]}
   view?:{kind:'depth'|'scene';selected:string;considered:number;alternatives:string[];gain?:number;interval?:number|null}
   checks:string[]
+  force?:{error:number;support:ForceResult['support']}
 }
 
 export function performDrawing(input:ConstructionPlan|StudyRecipe,request:PerformanceRequest) {
@@ -89,11 +93,11 @@ export function performDrawing(input:ConstructionPlan|StudyRecipe,request:Perfor
   constructionSchema.parse(start)
   if(start.sheet)throw Error('Select a single view before using the drawing lessons.')
   let plan=start
-  const {design,outline,accent,action,depth,acting,scene,finish}=spec
+  const {design,outline,accent,action,force,depth,acting,scene,finish}=spec
   const operations:string[]=[],checks:string[]=[]
   const report:PerformanceReport={request:spec,operations,checks}
-  const full=outline||action||depth||scene||design?.frame||design?.template
-  const bodyChange=outline||action||depth?.pose==='advance'||design?.frame||design?.template
+  const full=outline||action||force||depth||scene||design?.frame||design?.template
+  const bodyChange=outline||action||force||depth?.pose==='advance'||design?.frame||design?.template
   const candidates=plan.items.filter(q=>(q.type==='figure'||(!full&&q.type==='head'))&&(!spec.actor||spec.actor===q.id))
   if((full||design||accent||acting||spec.actor)&&candidates.length!==1)
     throw Error('Choose one '+(full?'figure':'head or figure')+' by actor id.')
@@ -111,6 +115,15 @@ export function performDrawing(input:ConstructionPlan|StudyRecipe,request:Perfor
     const next=action?performBeat(body,action):advancingPose(body,approach(depth!))
     plan={...plan,items:plan.items.map(q=>q.id===id?next:q)}
     operations.push(action?'action':'advance')
+  }
+  if(force){
+    const {figure,objects,support,error,view,checks:notes}=forcePose(subject(),force)
+    if(objects.some(a=>plan.items.some(b=>b.id===a.id)))throw Error('The study prop id is already in use. Rename it or set force.prop to false.')
+    plan={...plan,items:[...plan.items.map(q=>q.id===id?figure:q),...objects]}
+    if(view&&!depth&&!scene)plan.camera={...plan.camera,...view}
+    report.force={support,error}
+    operations.push('force')
+    checks.push(...notes)
   }
   if(acting){plan=performFace(plan,acting,id);operations.push('acting')}
   if(bodyChange&&id){

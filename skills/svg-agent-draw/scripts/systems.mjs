@@ -58,7 +58,7 @@ const methods=lessons.map(l=>{
   const {author,pdf,printed}=locator(l)
   return draws('method',l.id,l.title,[l.area,l.tags,l.example,l.medium,l.stage,l.book,pdf,author].join(' '),{
     mode:l.support,group:l.area,command:command('lesson '+l.id),example:l.example,guide:doc,
-    source:'src/construction/lessons.ts',origin:author+' · PDF '+pdf+' · print '+printed,
+    source:l.book==='F'?'src/construction/force/lessons.ts':'src/construction/lessons.ts',origin:author+' · PDF '+pdf+' · print '+printed,
     action:l.draw,check:l.inspect,fix:l.revise,related:l.buildsOn
   })
 })

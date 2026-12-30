@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="940" viewBox="0 0 1100 940" role="img" aria-labelledby="title desc">
+  <title id="title">SVG Agent • Phase 12 • Sequence for one six-frame retake</title>
+  <desc id="desc">The director delays the reply. The retake command reads the base from the local catalog. A plan stops here. A saved edit uses local workers inside one transaction. A painting conflict rolls the change back. Success adds a new take and preserves the first.</desc>
+  <style>
+    text{fill:#eff6ff;font-family:Arial,sans-serif;font-size:20px}
+    .label{font-weight:bold;font-size:21px}
+    .note{font-size:17px;fill:#b2c5dc}
+    .tag{font-size:16px;font-weight:bold;letter-spacing:2.2px;fill:#73dece}
+    .connector{fill:none;stroke:#6ee4cd;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+    .lifeline{fill:none;stroke:#537492;stroke-width:2;stroke-dasharray:5 8}
+    .return{stroke-dasharray:2 9}
+  </style>
+  <rect width="1100" height="940" fill="#0b1629"/>
+  <text x="35" y="41" class="tag">SVG AGENT   /   PHASE 12   /   RETAKE SEQUENCE</text>
+  <text x="35" y="86" style="font-size:36px;font-weight:bold">Delay Ama’s answer by six frames</text>
+  <text x="1063" y="41" text-anchor="end" class="note">The Bird Below   ·   Local files and workers</text>
+  <g id="boundary">
+    <rect x="282" y="115" width="792" height="751" rx="18" fill="#101f35" stroke="#21435a" stroke-width="2"/>
+    <text x="304" y="145" class="tag">SVG AGENT</text>
+    <text x="1048" y="145" text-anchor="end" class="note">One computer</text>
+  </g>
+  <g id="director" text-anchor="middle">
+    <rect data-node="director" x="26" y="164" width="204" height="73" rx="15" fill="#183557" stroke="#82b6fd" stroke-width="3"/>
+    <text x="128" y="194" class="label">Director</text>
+    <text x="128" y="219" class="note">Choose a timing</text>
+    <path class="lifeline" d="M128 239 V845"/>
+  </g>
+  <g id="command" text-anchor="middle">
+    <rect data-node="command" x="307" y="164" width="204" height="73" rx="15" fill="#133a43" stroke="#51c6b7" stroke-width="3"/>
+    <text x="409" y="194" class="label">Retake command</text>
+    <text x="409" y="219" class="note">Plan and check</text>
+    <path class="lifeline" d="M409 239 V845"/>
+  </g>
+  <g id="database" text-anchor="middle">
+    <rect data-node="database" x="579" y="164" width="204" height="73" rx="15" fill="#133a43" stroke="#51c6b7" stroke-width="3"/>
+    <text x="681" y="194" class="label">Take.sqlite</text>
+    <text x="681" y="219" class="note">Keep both takes</text>
+    <path class="lifeline" d="M681 239 V511 M681 617 V845"/>
+  </g>
+  <g id="workers" text-anchor="middle">
+    <rect data-node="workers" x="847" y="164" width="204" height="73" rx="15" fill="#133a43" stroke="#51c6b7" stroke-width="3"/>
+    <text x="949" y="194" class="label">Local workers</text>
+    <text x="949" y="219" class="note">Draw and mix</text>
+    <path class="lifeline" d="M949 239 V402 M949 460 V613"/>
+  </g>
+  <path d="M282 240 V278 M282 403 V444 M282 735 V764" stroke="#101f35" stroke-width="9"/>
+  <rect x="27" y="395" width="498" height="64" rx="12" fill="#132d4b" fill-opacity=".83"/>
+  <rect x="27" y="621" width="766" height="119" rx="12" fill="#372736" fill-opacity=".83"/>
+  <text x="1047" y="437" text-anchor="end" class="note">With --plan the command stops here.</text>
+  <text x="1047" y="679" text-anchor="end" class="tag" style="fill:#ffb59c">ON FAILURE</text>
+  <text x="1047" y="786" text-anchor="end" class="tag">ON SUCCESS</text>
+  <g id="edit">
+    <text x="269" y="270" text-anchor="middle">1   Delay six frames</text>
+    <g class="connector" data-protocol="local">
+      <path d="M131 282 Q269 282.9 407 282"/>
+      <path d="M395 275 L407 282 L395 289"/>
+    </g>
+  </g>
+  <g id="open">
+    <text x="545.5" y="320" text-anchor="middle">2   Read main</text>
+    <g class="connector" data-protocol="local">
+      <path d="M412 332 Q545.5 332.9 679 332"/>
+      <path d="M667 325 L679 332 L667 339"/>
+    </g>
+  </g>
+  <g id="rows">
+    <text x="544.5" y="370" text-anchor="middle">Timing and drawings</text>
+    <g class="connector" data-protocol="local">
+      <path class="return" d="M678 382 Q544.5 382.9 411 382"/>
+      <path d="M423 375 L411 382 L423 389"/>
+    </g>
+  </g>
+  <g id="plan">
+    <text x="268" y="434" text-anchor="middle">3   Show the plan</text>
+    <g class="connector" data-protocol="local" style="stroke:#8bbdff">
+      <path class="return" d="M406 446 Q268 446.9 130 446"/>
+      <path d="M142 439 L130 446 L142 453"/>
+    </g>
+  </g>
+  <g id="begin">
+    <text x="545.5" y="487" text-anchor="middle">4   Begin edit</text>
+    <g class="connector" data-protocol="local">
+      <path d="M412 499 Q545.5 499.9 679 499"/>
+      <path d="M667 492 L679 499 L667 506"/>
+    </g>
+  </g>
+  <g id="redraw">
+    <text x="679" y="539" text-anchor="middle">5   Redraw the action and shift the sound</text>
+    <g class="connector" data-protocol="local">
+      <path d="M412 551 Q679.5 551.9 947 551"/>
+      <path d="M935 544 L947 551 L935 558"/>
+    </g>
+  </g>
+  <g id="printed">
+    <text x="681" y="592" text-anchor="middle">Drawings and cue times</text>
+    <g class="connector" data-protocol="local">
+      <path class="return" d="M946 604 Q678.5 604.9 411 604"/>
+      <path d="M423 597 L411 604 L423 611"/>
+    </g>
+  </g>
+  <g id="undo">
+    <text x="545.5" y="656" text-anchor="middle">6   Roll back</text>
+    <g class="connector" data-protocol="local" style="stroke:#ffae98">
+      <path d="M412 668 Q545.5 668.9 679 668"/>
+      <path d="M667 661 L679 668 L667 675"/>
+    </g>
+  </g>
+  <g id="conflict">
+    <text x="268" y="710" text-anchor="middle">Report frame and level</text>
+    <g class="connector" data-protocol="local" style="stroke:#ffae98">
+      <path class="return" d="M406 722 Q268 722.9 130 722"/>
+      <path d="M142 715 L130 722 L142 729"/>
+    </g>
+  </g>
+  <g id="save">
+    <text x="545.5" y="769" text-anchor="middle">7   Save late</text>
+    <g class="connector" data-protocol="local">
+      <path d="M412 781 Q545.5 781.9 679 781"/>
+      <path d="M667 774 L679 781 L667 788"/>
+    </g>
+  </g>
+  <g id="receipt">
+    <text x="268" y="826" text-anchor="middle">Both takes available</text>
+    <g class="connector" data-protocol="local">
+      <path class="return" d="M406 838 Q268 838.9 130 838"/>
+      <path d="M142 831 L130 838 L142 845"/>
+    </g>
+  </g>
+  <g id="key">
+    <path d="M32 904 h44 l-10 -6 m10 6 l-10 6" fill="none" stroke="#6ee4cd" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+    <text x="90" y="910" class="note">Request</text>
+    <path d="M203 904 h45" class="return" stroke="#6ee4cd" stroke-linecap="round" stroke-width="4"/>
+    <path d="M238 898 l10 6 l-10 6" fill="none" stroke="#6ee4cd" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+    <text x="263" y="910" class="note">Reply</text>
+    <text x="1060" y="910" class="note" text-anchor="end">If a painting would change, the original remains available.</text>
+  </g>
+</svg>

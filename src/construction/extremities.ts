@@ -113,7 +113,7 @@ function soften(rows: V[][]) {
 }
 /** Sweep transverse sections along an articulated digit. Joint sections use
  * the angular bisector. The palm-side pads bulge between knuckles. */
-function digitGeometry(nodes: V[], hint: V, r: number, small: boolean, toe: boolean) {
+export function digitGeometry(nodes: V[], hint: V, r: number, small: boolean, toe: boolean) {
   const last = nodes.length - 1,
     dirs = nodes.slice(1).map((q, i) => norm(sub(q, nodes[i]!)))
   const axis = (i: number) =>
@@ -240,7 +240,7 @@ function digit(
     p.guide(id + '-extensor', spline(tendon), 'anatomy', 'muscle')
   }
 }
-function thumbGeometry(thumb: { root: V; axis: V; joints: V[] }, sign: number, s: HandStyle, small: boolean) {
+export function thumbGeometry(thumb: { root: V; axis: V; joints: V[] }, sign: number, s: HandStyle, small: boolean) {
   const dir = norm(sub(thumb.joints[0]!, thumb.root))
   const x = perpendicular(dir, small && s.thumbRoll === undefined ? mul(thumb.axis, -sign) : thumb.axis),
     v = norm(cross(x, dir))
@@ -255,7 +255,7 @@ function thumbGeometry(thumb: { root: V; axis: V; joints: V[] }, sign: number, s
   const roll = s.thumbRoll ?? (small ? 0 : 26)
   return { thenar, hint: turn(x, dir, sign * roll) }
 }
-export function handSkeleton(s: HandStyle, resolve?: (p: PinTarget) => V, small = false) {
+export function handSkeleton(s: HandStyle, resolve?: (p: PinTarget) => V, small = false, splay?: readonly [number,number,number,number]) {
   if (s.grasp && s.touch) throw Error('Choose a cylindrical grasp or fingertip targets on one hand')
   const handle = s.grasp && handleAt(s.grasp.radius, s.cup)
   const pads: GraspContact[] = []
@@ -280,7 +280,7 @@ export function handSkeleton(s: HandStyle, resolve?: (p: PinTarget) => V, small 
     ]
     const total = [0.456, 0.5, 0.465, 0.367][i]!
     const lengths = [9, 6, 4].map((n) => (n * total) / 19) as V
-    const seed: FingerAngles = [sign * [-10, -2, 5, 15][i]! * s.spread, ...s.bends[i]!]
+    const seed: FingerAngles = [splay?.[i] ?? sign * [-10, -2, 5, 15][i]! * s.spread, ...s.bends[i]!]
     const id = names[i]!,
       aim = target(id)
     const r = [0.051, 0.053, 0.049, 0.043][i]!

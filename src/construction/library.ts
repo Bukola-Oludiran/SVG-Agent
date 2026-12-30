@@ -1,3 +1,6 @@
+import {forcePlates} from './force/plates'
+import {encounter} from './force/ensemble'
+import {animalExamples} from './force/animals'
 import { examples as exercises, example as base, type StudyExample } from './studies'
 import { lesson, lessons, studyLessons as originalMethods } from './lessons'
 import type { ConstructionPlan } from './index'
@@ -44,6 +47,8 @@ import lessonsixthbell from '../../examples/construction/workshop/sixth-bell.jso
 // Additional worked drawings can live in the same public catalog without
 // changing the retrieval corpus against which that policy was measured.
 const workshop = {
+  ...animalExamples,...forcePlates,
+  response:encounter(),gathering:encounter(true),
   'sixth-bell':{family:'A Song for Six',title:'Before the Sixth Bell · Oru and Pip',plan:lessonsixthbell as unknown as ConstructionPlan},
   'oru-ready':{family:'A Song for Six',title:'Oru · open pose for the six lessons',plan:lessonoruready as unknown as ConstructionPlan},
   'ama':{family:'A Song for Six',title:'Ama · clockmaker with a watchmaker’s apron',plan:lessonama as unknown as ConstructionPlan},
@@ -95,6 +100,9 @@ const workshop = {
   },
 } satisfies Record<string, StudyExample>
 const links: Record<keyof typeof workshop, string[]> = {
+  bows:['force-rhythm'],reversal:['force-sequence'],'sleeve-turn':['force-seam'],
+  response:['force-pair'],gathering:['force-crowd'],
+  footings:['force-animal'],'cross-step':['force-bridge','force-species'],tide:['force-simplify'],branch:['force-tail'],wingbeat:['force-wing'],
   'sixth-bell':["gesture","eye-accent","hand-study","sole","line-weight"],
   'oru-ready':["gesture","spine","sole","forearm-turn"],
   'ama':["limb-pins","counterpose","sole","pinch-fold","line-weight"],

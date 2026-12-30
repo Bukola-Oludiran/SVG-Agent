@@ -1,3 +1,6 @@
+import {forceLessons} from './force/lessons'
+import type {ForceRequest} from './force/pose'
+import {performDrawing} from './performance'
 import { rankMethods } from './retrieval'
 import {mixedSearch} from './mixed-search'
 import { trainedSearch } from './search-policy'
@@ -8,6 +11,7 @@ import { drawingStage,type DrawingStage } from './scaffold'
 import type { ConstructionPlan } from './index'
 
 export const books = {
+  F:{author:'Michael D. Mattesi',title:'Force: Dynamic Life Drawing for Animators (2006)',pdfPages:245,offset:-17},
   M: {author:'Stan Lee and John Buscema',title:'How to Draw Comics the Marvel Way',pdfPages:157,offset:3},
   H: { author: 'Michael Hampton', title: 'Figure Drawing • Design and Invention', pdfPages: 241, offset: -6 },
   R: {
@@ -26,6 +30,7 @@ export type Lesson = {
   tags: string
   support: 'engine' | 'approximation' | 'judgment' | 'practice'
   example: ExampleId
+  force?:ForceRequest
   stage?:DrawingStage
   buildsOn?:string[]
   medium?: ConstructionPlan['medium']
@@ -56,7 +61,7 @@ const volumeExamples:Record<string,Pick<Lesson,'example'|'stage'>>={
  'front-pins':{example:'adult-female',stage:'torso-map'},
  'back-pins':{example:'arm-forward',stage:'figure-map'},
 }
-export const lessons: readonly Lesson[] = [...curriculum,...inkLessons].map(l=>
+export const lessons: readonly Lesson[] = [...curriculum,...inkLessons,...forceLessons].map(l=>
     Object.hasOwn(volumeExamples,l.id)?{...l,...volumeExamples[l.id]}:l)
 const byId = new Map(lessons.map((l) => [l.id, l]))
 export function lesson(id: string): Lesson {
@@ -101,10 +106,16 @@ export function locator(l: Lesson) {
   return { author: b.author, title: b.title, pdf: range(0), printed: range(b.offset) }
 }
 export function exercise(l: Lesson): ConstructionPlan {
-  const plan = example(l.example).plan
+  const base=example(l.example).plan
+  const plan=l.force?performDrawing(base,{force:l.force,fit:false}).plan:base
+  if(l.force)plan.camera={...plan.camera,span:9.7,target:[0,-.3,.9]}
   if (l.medium) plan.medium = l.medium
   if(l.stage==='head-block'&&plan.camera?.projection==='orthographic')plan.camera.span=Math.max(1.69,plan.camera.span??0)
-  return l.stage?drawingStage(plan,l.stage):plan
+  const out=l.stage?drawingStage(plan,l.stage):plan
+  // A flat shape study needs only the projected masses. Surface paint
+  // belongs to the original model and may depend on a different mesh.
+  if(l.book==='F'&&l.stage==='silhouette'&&out.details)return {...out,details:[]}
+  return out
 }
 /** Retrieve specific working instructions without loading a book or calling a model. */
 export function searchLessons(query: string, limit = 6, corpus:'all'|'foundations'='all'): Lesson[] {
@@ -118,7 +129,9 @@ export function searchLessons(query: string, limit = 6, corpus:'all'|'foundation
         ]!,
       ),
     ].slice(0, Math.max(0, limit))
-  const page = q.match(/^([hrm])\s*(?:pdf|p|page|\.)?\s*(\d+)$/i)
+  const printed=q.match(/^(?:force|mattesi)\s*(?:p(?:age)?\.?\s*)?(\d+)$/i)
+  if(printed)return searchLessons('F'+(Number(printed[1])+17),limit)
+  const page = q.match(/^([hrmf])\s*(?:pdf|p|page|\.)?\s*(\d+)$/i)
   const n = Math.max(0, Math.min(lessons.length, Math.floor(limit)))
   if (page)
     return lessons
@@ -131,6 +144,11 @@ export function searchLessons(query: string, limit = 6, corpus:'all'|'foundation
   if(corpus==='foundations')return rankMethods(q,n,trainedSearch).map(row=>lesson(row.id))
   const exact=byId.get(q.toLowerCase())??lessons.find(l=>l.title.toLowerCase()===q.toLowerCase())
   if(exact)return [exact].slice(0,n)
+  const f=/^(?:f\s*[:/]|(?:force|mattesi)(?:\s*[:/]|\s+|$))/i.exec(q)
+  if(f){
+    const text=q.slice(f[0].length).trim()
+    return text?rankMethods(text,lessons.length,mixedSearch,true).filter(l=>l.book==='F').slice(0,n):forceLessons.slice(0,n)
+  }
   const specific=/^(?:m\s*[:/]|marvel\s+|buscema\s+)/i.exec(q)
   const request=specific?q.slice(specific[0].length).trim():q
   if(specific&&!request)return inkLessons.slice(0,n)
@@ -144,7 +162,7 @@ export function describe(l: Lesson) {
     l.draw,
     'Check — ' + l.inspect,
     'Correction — ' + l.revise,
-    'Study — ' + l.example + (l.medium ? ' / ' + l.medium : '') + (l.stage?' / '+l.stage:''),
+    'Study — ' + l.example + (l.force?' / '+l.force.beat:'') + (l.medium ? ' / ' + l.medium : '') + (l.stage?' / '+l.stage:''),
     ...(l.buildsOn?['Related methods — '+l.buildsOn.join(', ')]:[]),
     author + ' · PDF ' + pdf + ' · print ' + printed,
   ].join('\n')

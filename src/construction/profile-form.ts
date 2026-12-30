@@ -51,6 +51,8 @@ export const planeDesign=z.object({
   cheekLead:offset(.045,.012),
   jawDepth:proportion(.84,1.27),
   jawRule:z.enum(['simple','fitted']).default('fitted'),
+  // Opening spent on the lips before the jaw follows, in closed head heights.
+  lipTravel:z.number().finite().min(0).max(.09).optional(),
   jawSwing:z.number().finite().min(0).max(1.34).default(1),
   hingeAdvance:offset(.022),
   jawAngleHeight:offset(.023),
@@ -165,7 +167,7 @@ export function designSurface(p:Planes,face:FaceStyle,globes?:ReturnType<typeof 
   const side=(y:number)=>lerp(temple(y),bone.side(y),ease((-.13-y)/.098))
   const hull=profile([
     [floor,.006],[yAt(-.498),.043],[yAt(-.49),.078],[yAt(-.47),.115],[yAt(-.45),.142],
-    [yAt(-.402),.198],[yAt(-.35),.256],[yAt(-.297),.297],[yAt(-.223),.321],[-.172,.345],[-.11,.353],
+    [yAt(-.402),.198],[yAt(-.35),.256],[yAt(-.297),.297],[yAt(-.223),.324],[-.172,.342],[-.11,.353],
     [-.008,.346],[.075,.361],[.212,.36],[.31,.327],[.385,.274],[.453,.182],
     [.49,.088],[.5,.005],
   ])
@@ -205,6 +207,29 @@ export function designSurface(p:Planes,face:FaceStyle,globes?:ReturnType<typeof 
     if(y<=bedBottom||y>=bedTop)return z
     const a=ease((y-bedBottom)/(.58*lowerR))*ease((bedTop-y)/(.61*upperR))
     return lerp(z,Math.min(core.front,z-.007),a)
+  }
+  // The cheek descends from the zygomatic arch to the mandible. Use a
+  // broad set of sections here. Carrying each short lip and jaw station
+  // across this surface creates a second convexity beside the mouth.
+  const crest=-.126,low=yAt(-.398),mid=yAt(-.32)
+  const arcAt=(f:(h:number)=>number)=>{
+    const a=f(crest),b=f(mid),c=f(low)
+    // A quadratic in height fitted through all three sections.
+    const m=(mid-crest)/(low-crest)
+    const lift=(b-lerp(a,c,m))/(m*(1-m))
+    return (t:number)=>lerp(a,c,t)+t*(1-t)*lift
+  }
+  const railAt=arcAt(side)
+  const cheekPlane=(a:number,y:number,z:number)=>{
+    if(y>=-.080||y<=low||a<=lips.width)return z
+    const t=(y-crest)/(low-crest),u=clamp(a/width(y))
+    const f=ease((a-lips.width)/.054)
+      *ease((-.080-y)/.064)*ease((y-low)/.081)
+    if(!f)return z
+    const edge=lerp(side(y),railAt(t),1-u*u)
+    const plane=lerp(edge,.31-.012*t*t,Math.sqrt(Math.max(0,1-u*u)))
+    const cushion=(.04+p.cheekLead*.88)*bulge(a-.175,.109)*(1-.18*t-.82*t*t)*ease((1-u)/.265)
+    return lerp(z,Math.min(plane+cushion,relief(y)),f)
   }
   const depth=(x:number,y:number,back=false,cavity=true,substrate=false,hole=true)=>{
     y=clamp(y,floor,.5)
@@ -266,6 +291,17 @@ export function designSurface(p:Planes,face:FaceStyle,globes?:ReturnType<typeof 
       if(mantle>0)result=Math.max(result,Math.min(result+mantle,relief(y)-.37*a*a))
       const inlet=hole?lips.wall(x,y):0
       if(inlet>0)result=lerp(result,Math.min(result,core.depth(a)-.071-.49*motor.drop),inlet)
+    }
+    result=cheekPlane(a,y,result)
+    // The shallow plane under the inner eye leads into the ala. Back the
+    // crest with a broad maxillary surface before fitting the nose.
+    if(substrate&&a>.045&&a<.18&&y<-.095&&y>-.251){
+      const t=ease((a-.045)/.044)*ease((-.095-y)/.05)*ease((y+.251)/.041)
+      const end=cheekPlane(.18,y,result)
+      const inner=.344+.21*p.cheekLead+.029*(y+.156)
+      const u=clamp((a-.062)/.118)
+      const pad=lerp(inner,end,u*(.46+.54*u))
+      result=lerp(result,Math.min(pad,relief(y)),t*ease((.18-a)/.024))
     }
     if(!globes || !active || !cavity) return result
     const c=globes.origin(1), r=globes.R

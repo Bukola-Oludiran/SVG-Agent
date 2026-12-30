@@ -19,7 +19,9 @@ Find the small pivot beneath the back half of the skull. The back of the neck re
 
 Run each sternocleidomastoid down from the mastoid. Split its lower attachment toward the manubrium at the top of the breastbone and the inner clavicle. Check the notch between the collarbones from the front. At the back, locate C7 and spread the trapezius toward the shoulders. In a turn use the head's local axes inside the rib cage frame. In a nod the seat moves a little with the cervical column. Inspect one profile, one turn and the nape.
 
-The `neck` controls are `length`, `width`, `advance`, `throat`, `muscle` and `slope`. Use `fitted` or `simple` to compare the shoulder transition. On a standalone head use `bust:true` with `planes`, or provide `neck`. Look for `neck-construction`, `atlas`, `c7`, `nape`, `occipital-anchor` and `head-neck-seam` in the control report. The seam count measures contact against the head mesh. Check the visible contour too.
+For a figure plan, add `"neck":{"motion":"fitted"}` and set `head` to the local turn. This uses [three measured neck links](neck.md) for the movement. Omit `motion` to keep an existing figure plan unchanged. A standalone bust has no independent chest turn.
+
+The other `neck` controls are `length`, `width`, `advance`, `throat`, `muscle` and `slope`. Set `slope` to `fitted` or `simple` to compare the shoulder transition. On a standalone head use `bust:true` with `planes`, or provide `neck`. Look for `neck-construction`, `atlas`, `c7`, `nape`, `occipital-anchor` and `head-neck-seam` in the control report. The seam count measures contact against the head mesh. Check the visible contour too.
 
 ## Adult variation
 

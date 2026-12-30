@@ -1,6 +1,6 @@
 ---
 name: svg-agent-animate
-description: Animate SVG-Agent drawings with keys, exposures, guided inbetweens, acting, blinks and lip sync. Use motion paths, reach, balance, overlap, cloth, secondary motion, braking, full-body turns, runs and jumps. Review contact, timing and difficult frames.
+description: Animate SVG-Agent drawings with keys, exposures, guided inbetweens, acting, blinks and lip sync. Use weight shifts, motion paths, reach, balance, overlap, cloth, secondary motion, braking, full-body turns, runs and jumps. Review contact, timing and difficult frames.
 ---
 
 # Animate an existing drawing
@@ -10,6 +10,44 @@ description: Animate SVG-Agent drawings with keys, exposures, guided inbetweens,
 Start from the gesture, support and major volumes. Preserve model lengths as the pose and camera change. Check foreshortening, contact, overlap and the silhouette at keys, breakdowns and both sides of each visibility change. Repair the construction before smoothing the motion.
 
 Use `../svg-agent-draw/draw.sh study NEW_FOLDER plan.json` on the strongest pose. Follow the [drawing practice](../svg-agent-draw/references/practice.md).
+
+For a character performance, use the [twelve animation principles](references/twelve.md). Mark the sound and contact keys. Run `scripts/animate.sh twelve guide` for the selected rules. On a retake, keep the approved timing and redraw the affected forms across the turn.
+
+For a run or leap, read [running through a moving shot](../svg-agent-draw/references/travel.md). Plant each heel and toe in the set. Use one time map for the motion, surface and sound. Check takeoff and landing one frame at a time.
+
+For a full turn or a landing on a carried hand, use [Sena and the station](../svg-agent-draw/references/station.md). Keep at least one boot planted through the turn. Mark the first touch and the first fully loaded frame separately. Recheck the fingers, toes and support across cuts.
+
+For a catch or a recovery step, use [the lantern study](../svg-agent-draw/references/lantern.md). Match the reach through first touch. Let the heavier catch travel farther through the wrist, shoulder and hips. Check the retreat of the free arm and the second foot plant with the sound off.
+
+For a reusable exchange, run, stop or offered hand, use [The Return Trip](../svg-agent-draw/references/return-trip.md). Time ownership, pressure, release and withdrawal separately. Plant the support on the set. Recast the roles, then delay release and compare unaffected motion. Check the intervening poses as well as the drawings.
+
+For collision checks, a catch, a transfer or a moving garment, read [drawing contact and follow-through](../svg-agent-draw/references/keeper.md). Give approach, support and release separate frames. Make the object react while it carries the load. Delay the distant joints. Compare the arrival and recovery in the same camera. Use the range check to test clearance between frames. Check the whole arc after a correction. Check the moving chin, boot swing, hem and tails between key poses. Match boot support to a heel, toe or both. Solve again at smaller time steps around a close pass. Stop each sweep at the cut.
+
+For a shared reaction, use [acting through a cut](../svg-agent-draw/references/reactions.md). Lead with the eyes. Delay one actor between protected events. Keep the contact, sound and other actors on the film clock. Check the poses immediately before and after each cut.
+
+For a rise, step or wind, follow [movement under load](../svg-agent-draw/references/winding.md). Shift support before lifting a boot. Seat the key before turning. Let the ratchet hold while the wrist returns. Inspect the reversals at frames 260, 305 and 353.
+
+For a handoff, follow [the contact sequence](../svg-agent-draw/references/weight.md). Separate touch, closure, transfer and release. Give the receiving wrist time to yield. Keep the contacts fixed on the prop during the overlap. Review frames 82, 111, 128, 145, 170 and 177 from both cameras.
+
+For a natural weight shift, use [gesture and support](../svg-agent-draw/references/force.md). Mark what moves first. Stagger the reversal of ribs and pelvis. Hold the contact in stage space. On release, start the free motion at the last attached point. Check both sides of separation. Compare `../svg-agent-draw/draw.sh construct force oru-ready --frame 63 --out LIFT` with frames 62 and 64 in separate folders.
+
+For listening, compare `../svg-agent-draw/draw.sh construct force ama --sequence listen --frame 39 --out HEAR` with frames 15 and 61. Follow eyes, ear, hand and torso. Keep the rib and pelvic turns out of phase. Solve the wrist against each build.
+
+To delay one action through a cut, [use the same cue in both shots](../svg-agent-draw/references/below.md). Keep the film clock fixed. Test the plan, then compare the old and new performances with their own sound.
+
+For a lamp moving across a face, [check both crossings and the return](../svg-agent-draw/references/umbra.md). Compare the full arc in lines, flat color and full shadow at 30 fps. Check each side of the interval when the visor hides the lamp.
+
+For a thought that turns into a line, [direct the pause first](../svg-agent-draw/references/farewell.md). Place both eyes on the same mark. Let the turn reach the head, ribs and fingers at different times. Read each recording on its own clock. Protect short closures. Give the listening face its own action.
+
+## Keep long renders compact
+
+Run `scripts/animate.sh storage help`. For a station take, use `scripts/animate.sh storage produce --scene station --take Take.json --out NEW_FOLDER --effects`. Select `--frames` and `--levels` on restore to limit space.
+
+For a new Return Trip film, prefer `scripts/animate.sh storage produce --scene return --take Take.json --out NEW_FOLDER`. It keeps one movie per camera and a shared editable catalog. See `docs/COMPACT-TAKES.md` in the SVG Agent checkout. For another shot, check which scene adapters support it. Use file mode for other assets.
+
+Keep the approved construction and camera inputs. Retain the final movie once. Stream intermediate frames through the encoder. Save a second take against its parent. Request only the layers and rows under review. Use `restore --plan` before expanding an entire take. Leave room for the checkout and encoder. Check the expanded result against the source before you recommend any cleanup. Keep prior deliveries and manual edits intact.
+
+After an interrupted save, keep the catalog and its rollback journal together. Close the writer. Run `scripts/animate.sh storage recover FILE --out NEW_DIR`. Verify the recovered take before using it.
 
 ## Choose a motion system
 
@@ -23,7 +61,7 @@ Search the [engine guide](../svg-agent-draw/references/engine.md) or run `script
 
 For a [full-body turn](references/whole-body-turns.md), mark the support in stage space. Turn the pelvis, both legs and rib cage around that axis. Hide the head and costume to check the action. Search for `spin` to find this procedure.
 
-For a head turn, [build the whole head](../svg-agent-draw/references/working-methods.md#construct-the-whole-head) in its own frame. Follow each visible contour through both sides of a visibility change. Compare neighboring frames for abrupt changes in the jaw, cheek and mouth. For gaze and blinks, use the [shared eye study](../svg-agent-draw/references/working-methods.md#draw-a-turn-and-a-blink). It gives the visible lid margins and the pigment on the globe. Check the full blink and both sides of the turn in the exported frame.
+For a head turn, [build the whole head](../svg-agent-draw/references/working-methods.md#construct-the-whole-head) in its own frame. Follow each visible contour through both sides of a visibility change. Compare neighboring frames for abrupt changes in the jaw, cheek and mouth. For gaze and blinks, use the [shared eye study](../svg-agent-draw/references/working-methods.md#draw-a-turn-and-a-blink). It gives the visible lid margins and the pigment on the globe. Check the full blink and both sides of the turn in the exported frame. For Oru and Ama, use the [shared head and rotation tests](../svg-agent-draw/references/turn.md). Carry a full rotation with the body or camera. Test the transition from the last frame to the first.
 
 For a fast side-view quadruped, use the direct skill’s [course workflow](../svg-agent-direct/references/course.md) before writing any gait or camera code. Check the two distinct airborne shapes, last rear push, first forepaw, compression, braking step and hold. Move a landing with `course retime`. Use a short event-relative accent for an awkward free leg. For anatomy or views outside that rig, plan replacement drawings with the workflow below.
 

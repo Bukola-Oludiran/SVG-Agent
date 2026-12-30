@@ -1,0 +1,50 @@
+{
+  "01": {
+    "pulse": "impact",
+    "section": "paired"
+  },
+  "02": {
+    "counter": "coil",
+    "attention": "lead"
+  },
+  "03": {
+    "response": "handoff",
+    "field": "thirds"
+  },
+  "04": {
+    "structure": "breakdowns",
+    "accents": "flow"
+  },
+  "05": {
+    "response": "settle",
+    "chain": "distal"
+  },
+  "06": {
+    "rest": "taper",
+    "arrival": "fall"
+  },
+  "07": {
+    "route": "orbit",
+    "clock": "distance"
+  },
+  "08": {
+    "scale": "support",
+    "entry": "after"
+  },
+  "09": {
+    "step": "mixed",
+    "pause": "read"
+  },
+  "10": {
+    "range": "clear",
+    "select": "duration"
+  },
+  "11": {
+    "form": "perspective",
+    "overlap": "depth"
+  },
+  "12": {
+    "focus": "feature",
+    "line": "reduce"
+  }
+}

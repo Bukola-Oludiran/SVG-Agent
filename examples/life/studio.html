@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Figure Studio · A Song for Six</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header class="shell">
+  <div class="brand"><svg aria-hidden="true" width="43" height="43" viewBox="0 0 44 44"><circle cx="22" cy="22" r="21" fill="#1b343f"/><circle cx="22" cy="22" r="17.6" fill="none" stroke="#fac465" stroke-width="1.25"/><path d="M9 18 Q16 17 22 23 Q28 17 35 18 L29 24 L22 27 L15 24 Z M11 13 Q17 12 22 17 Q27 12 33 13 L22 20Z" fill="#ffd483"/><path d="M22 10V30" stroke="#ffdd98" stroke-width="1.5"/><circle cx="22" cy="29" r="4" fill="#ef8d56"/><circle cx="22" cy="29" r="1.9" fill="#1e454e"/></svg><span>A Song for Six</span><span class="separator"></span><span class="mark">Figure Studio</span></div>
+  <div class="tools">
+    <button id="evidence" class="icontext help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg><span>About the test</span></button>
+    <button id="direct" class="icontext" aria-label="Edit pose"><svg viewBox="0 0 24 24"><circle cx="7" cy="5" r="2.6"/><circle cx="17" cy="12" r="2.6"/><circle cx="6" cy="19" r="2.6"/><path d="M9 6.5L15 10.5M14.8 13.4L8.3 17.5"/></svg><span>Edit pose</span></button>
+    <button id="export" class="solid icontext"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export</button>
+  </div>
+</header>
+<main class="shell">
+  <section class="drawing">
+    <div class="headline">
+      <div><div class="small" id="caption"></div><h1 id="headline"></h1></div>
+      <div class="switch" id="passes" role="group" aria-label="Drawing pass">
+        <button data-value="color">Color</button><button data-value="ink">Tone</button><button data-value="lines">Line</button><button data-value="silhouette">Shape</button><button data-value="structure">Guide</button>
+      </div>
+    </div>
+    <div class="art" id="art">
+      <div class="pair">
+        <figure id="leftCanvas"><figcaption><span id="previous"></span><span id="oldMetric"></span></figcaption><div id="oldArt" class="pic"></div></figure>
+        <figure id="rightCanvas"><figcaption><span id="selected">Trained</span><span id="newMetric"></span></figcaption><div id="newArt" class="pic"></div></figure>
+      </div>
+      <div id="legend" hidden><span><i></i>MakeHuman</span><span><i></i>SVG Agent</span></div>
+      <div class="art-foot">
+        <label class="check"><input type="checkbox" id="overlay"> <span></span>Show reference</label>
+        <div id="note">Drag a drawing to turn the camera</div>
+        <button class="icontext" id="solo"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg><span>Single view</span></button>
+      </div>
+    </div>
+    <div class="score" aria-live="polite"><div id="score"></div><p id="meaning"></p></div>
+  </section>
+  <aside>
+    <div class="field people">
+      <h2>Character</h2>
+      <div id="actors" role="group" aria-label="Character"><button data-value="oru"><span id="oruIcon"></span>Oru</button><button data-value="ama"><span id="amaIcon"></span>Ama</button></div>
+    </div>
+    <div class="field action">
+      <div class="line"><h2>Pose</h2><span class="small muted" id="number"></span></div>
+      <div class="picker"><button id="back" title="Previous pose" aria-label="Previous pose">‹</button><button class="icontext" id="browse"><svg viewBox="0 0 20 20"><path d="M3 3h5v5H3zM12 3h5v5h-5zM3 12h5v5H3zM12 12h5v5h-5z"/></svg><span id="action"></span></button><button id="next" title="Next pose" aria-label="Next pose">›</button></div>
+    </div>
+    <label class="field fit"><span class="line">Body type</span><select id="body" aria-label="Body type"><option value="oru">Oru</option><option value="ama">Ama</option><option value="tall">Tall</option><option value="compact">Compact</option></select></label>
+    <label class="field compare"><span class="line">Compare with</span><select id="method" aria-label="Compare with"><option value="prior">Previous rules</option><option value="basic">Simple fitted rules</option><option value="build">Another body</option><option value="source" hidden>Original pose</option></select></label>
+    <label class="field compare" id="frameChoice" hidden><span class="line">Other body</span><select id="other" aria-label="Other body"></select></label>
+    <div class="field camera">
+      <div class="line"><h2>Camera</h2><button id="reset">Reset angle</button></div>
+      <div id="views" role="group" aria-label="Measured views"></div>
+      <div class="measure-note" id="which"></div>
+      <label class="slider" for="yaw">Turn <output id="yawOutput"></output></label>
+      <input type="range" id="yaw" min="-180" max="180" step="1" value="-32">
+      <label class="slider" for="pitch">Elevation <output id="pitchOutput"></output></label>
+      <input type="range" id="pitch" min="-60" max="60" step="1" value="16">
+      <button class="again" id="snap" hidden>Return to a measured view</button>
+    </div>
+  </aside>
+</main>
+<footer class="shell"><span>SVG Agent <b>·</b> MakeHuman <b>·</b> SkillOpt</span><span>64 poses <b>·</b> 4 builds <b>·</b> 1,792 measured views</span></footer>
+<dialog id="library" aria-labelledby="libraryTitle">
+  <div class="dialog-head"><div><div class="small">64 POSES</div><h3 id="libraryTitle">Choose a pose</h3></div><button class="close" aria-label="Close">×</button></div>
+  <div class="filters"><input type="search" placeholder="Search poses" id="search" aria-label="Search poses"><select id="category" aria-label="Pose category"><option value="">All poses</option><option value="casual">Standing</option><option value="seat">Sitting</option><option value="action">In motion</option><option value="sport">Sport</option></select></div>
+  <div id="choices" class="scroller"></div>
+</dialog>
+<dialog id="output" aria-labelledby="outputTitle">
+  <div class="dialog-head"><div><div class="small">EDITABLE FILES</div><h3 id="outputTitle">Export drawing</h3></div><button class="close" aria-label="Close">×</button></div>
+  <div class="scroller prose">
+    <label>Drawing<select id="exportMode"><option value="new">Trained</option><option value="old">Previous rules</option></select></label>
+    <p id="filename"></p>
+    <button class="solid download" id="svg">Save SVG</button>
+    <button class="download" id="json">Save drawing recipe · JSON</button>
+    <button class="download" id="moves" hidden>Save pose changes · JSON</button>
+    <button class="download" id="refsvg">Save measurement overlay · SVG</button>
+    <p>The SVG contains editable vector paths. The recipe includes the pose and camera. Open it in SVG Agent with <code>construct life --source FILE --out NEW_FOLDER</code>.</p>
+  </div>
+</dialog>
+<dialog id="director" aria-labelledby="editTitle">
+  <div class="dialog-head"><div><div class="small" id="editCaption">POSE</div><h3 id="editTitle">Edit pose</h3></div><button class="close" aria-label="Cancel changes">×</button></div>
+  <div class="stageGrid scroller">
+    <div class="targetWrap">
+      <div id="editArt" aria-label="Drag the colored points to move the hands, feet and pelvis. Drag the neck to turn it. Drag the paper to turn the camera."></div>
+      <div class="line edit-tools">
+        <button id="viewBack" aria-label="Previous camera">‹</button><button id="viewHome" aria-label="Reset camera"></button><button id="viewAhead" aria-label="Next camera">›</button>
+        <label class="check"><input type="checkbox" id="bones"><span></span>Guide</label>
+      </div>
+    </div>
+    <div class="editTools">
+      <label class="field"><span class="line">Body part</span>
+        <select id="part" aria-label="Body part">
+          <option value="rightHand">Right hand</option><option value="leftHand">Left hand</option>
+          <option value="rightFoot">Right foot</option><option value="leftFoot">Left foot</option>
+          <option value="body">Pelvis</option><option value="chest">Chest</option><option value="neck">Neck</option><option value="head">Head</option>
+        </select>
+      </label>
+      <div id="intent" class="switch" role="group" aria-label="Edit type"><button id="shift">Move</button><button id="rotate">Turn</button></div>
+      <div id="axes"></div>
+      <p id="how"></p><p id="boundary" role="status"></p>
+      <div class="line adjust"><button id="clearPart">Reset part</button><button id="stepBack">Undo</button></div>
+    </div>
+  </div>
+  <div class="line editFoot"><button id="clearPose">Reset pose</button><button class="solid" id="apply">Use this pose</button></div>
+</dialog>
+<dialog id="about" aria-labelledby="aboutTitle">
+  <div class="dialog-head"><div><div class="small">TEST NOTES</div><h3 id="aboutTitle">What changed?</h3></div><button class="close" aria-label="Close">×</button></div>
+  <div class="scroller prose" id="notes"></div>
+</dialog>
+<script>/*PLAYER*/</script>
+</body></html>

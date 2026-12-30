@@ -1,0 +1,569 @@
+{
+ "utc": "2026-12-21T18:54:10.598639+00:00",
+ "policy": {
+  "limbs": "flexFine",
+  "hips": "turn",
+  "waist": "flexFine",
+  "ribs": "flex"
+ },
+ "summary": {
+  "train": {
+   "n": 72,
+   "before": 0.084578535209615,
+   "after": 0.028000245100387344
+  },
+  "validation": {
+   "n": 16,
+   "before": 0.0866827996312084,
+   "after": 0.033236417133468144
+  }
+ },
+ "files": {
+  "train.json": "2fd03af2bdbfc086cd4e268caf73754392437465215006bb362df8888b9b4ca4",
+  "validation.json": "643dd49e390ae56812ff5d1090dfc160d206834badc092f5f5130f2eca2b3b9c",
+  "train-scores.json": "a2d23269f881e8fae42e1da4712924ee3990116c3b2b2b5b93684d155ce58869",
+  "validation-scores.json": "171dc263ceb6d6d8689bdfa23b273ff22fbb56733c18750662b295209b811a97",
+  "candidates.json": "a85a7bfc3855a7514cf8a3c2b1d011bc09ba8a705d5c3ae30d06e2f57c602eb1",
+  "run/best_skill.md": "9b21fe0205910099a73403d60417e7030e1a0080ada7d5b5377edb39c699025a",
+  "volume.json": "300d2ee81df8ae5686adad9efb49362067c3643f2d866bc1be28104ff551ae03"
+ },
+ "code": {
+  "roster.json": "9d2a9f72b7658cb36724414a037690adbb6f28d25f7cfb516c2f035913e63e28",
+  "gather.py": "a05e60ea95825dfd0d3a7c7fba380279b1be376b3bdf286338ad0fa60a7a8e28",
+  "measure.py": "2a6f41695c51dc4683c54985ce312e3dec4dba34f750e0ad720ab4d818504588",
+  "optimize.py": "aa0d412efebe6e6e5509b2c042ad0ba4f884fec2bc68e44bd31fbbb3ccd0f37a",
+  "../capture.py": "d1042694ce8013454a7d7187abce702e33e0304721bba4ec7769422edb4c8d79",
+  "../fit.py": "001a1c0ae033fe22487350d6f3bad3ee2971850c0d527ce89c4c80e6c6c7aadc",
+  "../prepare.py": "83f024e62c39b9e9feb2d8f666465897aba73e762348c08fbc1370249e5c4b80",
+  "../../../src/construction/life/volume.ts": "1bad9deb8b015bf5c538fd150c03a12d43e9e059c739ee5da4b9d18c07667745"
+ },
+ "trials": [
+  {
+   "clause": "limbs",
+   "before": "mean",
+   "after": "turn",
+   "prior": {
+    "limbs": "mean",
+    "hips": "mean",
+    "waist": "mean",
+    "ribs": "mean"
+   },
+   "train": 0.915421464790385,
+   "candidate": 0.9345416197740947,
+   "wins": 70,
+   "losses": 2
+  },
+  {
+   "clause": "waist",
+   "before": "mean",
+   "after": "turn",
+   "prior": {
+    "limbs": "turn",
+    "hips": "mean",
+    "waist": "mean",
+    "ribs": "mean"
+   },
+   "train": 0.9345416197740947,
+   "candidate": 0.9483811644134638,
+   "wins": 59,
+   "losses": 13
+  },
+  {
+   "clause": "ribs",
+   "before": "mean",
+   "after": "turn",
+   "prior": {
+    "limbs": "turn",
+    "hips": "mean",
+    "waist": "turn",
+    "ribs": "mean"
+   },
+   "train": 0.9483811644134638,
+   "candidate": 0.9613071168211619,
+   "wins": 57,
+   "losses": 15
+  },
+  {
+   "clause": "hips",
+   "before": "mean",
+   "after": "turn",
+   "prior": {
+    "limbs": "turn",
+    "hips": "mean",
+    "waist": "turn",
+    "ribs": "turn"
+   },
+   "train": 0.9613071168211619,
+   "candidate": 0.972954239332977,
+   "wins": 61,
+   "losses": 11
+  },
+  {
+   "clause": "ribs",
+   "before": "turn",
+   "after": "flexFine",
+   "prior": {
+    "limbs": "turn",
+    "hips": "turn",
+    "waist": "turn",
+    "ribs": "turn"
+   },
+   "train": 0.972954239332977,
+   "candidate": 0.9728744401074383,
+   "wins": 32,
+   "losses": 40
+  },
+  {
+   "clause": "limbs",
+   "before": "turn",
+   "after": "flexFine",
+   "prior": {
+    "limbs": "turn",
+    "hips": "turn",
+    "waist": "turn",
+    "ribs": "flexFine"
+   },
+   "train": 0.9728744401074383,
+   "candidate": 0.9727496562811362,
+   "wins": 28,
+   "losses": 44
+  },
+  {
+   "clause": "ribs",
+   "before": "flexFine",
+   "after": "turn",
+   "prior": {
+    "limbs": "flexFine",
+    "hips": "turn",
+    "waist": "turn",
+    "ribs": "flexFine"
+   },
+   "train": 0.9727496562811362,
+   "candidate": 0.9728294555066748,
+   "wins": 40,
+   "losses": 32
+  },
+  {
+   "clause": "hips",
+   "before": "turn",
+   "after": "flexFine",
+   "prior": {
+    "limbs": "flexFine",
+    "hips": "turn",
+    "waist": "turn",
+    "ribs": "flexFine"
+   },
+   "train": 0.9727496562811362,
+   "candidate": 0.9725821184922115,
+   "wins": 33,
+   "losses": 39
+  },
+  {
+   "clause": "waist",
+   "before": "turn",
+   "after": "flexFine",
+   "prior": {
+    "limbs": "flexFine",
+    "hips": "turn",
+    "waist": "turn",
+    "ribs": "flexFine"
+   },
+   "train": 0.9727496562811362,
+   "candidate": 0.9725362226416938,
+   "wins": 27,
+   "losses": 45
+  },
+  {
+   "clause": "limbs",
+   "before": "flexFine",
+   "after": "turn",
+   "prior": {
+    "limbs": "flexFine",
+    "hips": "turn",
+    "waist": "flexFine",
+    "ribs": "flexFine"
+   },
+   "train": 0.9725362226416938,
+   "candidate": 0.972661006467996,
+   "wins": 44,
+   "losses": 28
+  },
+  {
+   "clause": "ribs",
+   "before": "flexFine",
+   "after": "turn",
+   "prior": {
+    "limbs": "flexFine",
+    "hips": "turn",
+    "waist": "flexFine",
+    "ribs": "flexFine"
+   },
+   "train": 0.9725362226416938,
+   "candidate": 0.9726160218672325,
+   "wins": 40,
+   "losses": 32
+  },
+  {
+   "clause": "hips",
+   "before": "turn",
+   "after": "flexFine",
+   "prior": {
+    "limbs": "flexFine",
+    "hips": "turn",
+    "waist": "flexFine",
+    "ribs": "flexFine"
+   },
+   "train": 0.9725362226416938,
+   "candidate": 0.9723686848527693,
+   "wins": 33,
+   "losses": 39
+  },
+  {
+   "clause": "ribs",
+   "before": "flexFine",
+   "after": "flex",
+   "prior": {
+    "limbs": "flexFine",
+    "hips": "turn",
+    "waist": "flexFine",
+    "ribs": "flexFine"
+   },
+   "train": 0.9725362226416938,
+   "candidate": 0.9719997548996127,
+   "wins": 28,
+   "losses": 44
+  },
+  {
+   "clause": "waist",
+   "before": "flexFine",
+   "after": "turn",
+   "prior": {
+    "limbs": "flexFine",
+    "hips": "turn",
+    "waist": "flexFine",
+    "ribs": "flex"
+   },
+   "train": 0.9719997548996127,
+   "candidate": 0.9722131885390549,
+   "wins": 45,
+   "losses": 27
+  },
+  {
+   "clause": "limbs",
+   "before": "flexFine",
+   "after": "turn",
+   "prior": {
+    "limbs": "flexFine",
+    "hips": "turn",
+    "waist": "flexFine",
+    "ribs": "flex"
+   },
+   "train": 0.9719997548996127,
+   "candidate": 0.9721245387259149,
+   "wins": 44,
+   "losses": 28
+  },
+  {
+   "clause": "hips",
+   "before": "turn",
+   "after": "flexFine",
+   "prior": {
+    "limbs": "flexFine",
+    "hips": "turn",
+    "waist": "flexFine",
+    "ribs": "flex"
+   },
+   "train": 0.9719997548996127,
+   "candidate": 0.9718322171106881,
+   "wins": 33,
+   "losses": 39
+  },
+  {
+   "clause": "limbs",
+   "before": "flexFine",
+   "after": "turnFine",
+   "prior": {
+    "limbs": "flexFine",
+    "hips": "turn",
+    "waist": "flexFine",
+    "ribs": "flex"
+   },
+   "train": 0.9719997548996127,
+   "candidate": 0.9709755531240454,
+   "wins": 22,
+   "losses": 50
+  },
+  {
+   "clause": "limbs",
+   "before": "flexFine",
+   "after": "flex",
+   "prior": {
+    "limbs": "flexFine",
+    "hips": "turn",
+    "waist": "flexFine",
+    "ribs": "flex"
+   },
+   "train": 0.9719997548996127,
+   "candidate": 0.9706390686003878,
+   "wins": 23,
+   "losses": 49
+  },
+  {
+   "clause": "hips",
+   "before": "turn",
+   "after": "flex",
+   "prior": {
+    "limbs": "flexFine",
+    "hips": "turn",
+    "waist": "flexFine",
+    "ribs": "flex"
+   },
+   "train": 0.9719997548996127,
+   "candidate": 0.9704500143051776,
+   "wins": 23,
+   "losses": 49
+  },
+  {
+   "clause": "waist",
+   "before": "flexFine",
+   "after": "flex",
+   "prior": {
+    "limbs": "flexFine",
+    "hips": "turn",
+    "waist": "flexFine",
+    "ribs": "flex"
+   },
+   "train": 0.9719997548996127,
+   "candidate": 0.9703937676440424,
+   "wins": 26,
+   "losses": 46
+  },
+  {
+   "clause": "limbs",
+   "before": "flexFine",
+   "after": "frame",
+   "prior": {
+    "limbs": "flexFine",
+    "hips": "turn",
+    "waist": "flexFine",
+    "ribs": "flex"
+   },
+   "train": 0.9719997548996127,
+   "candidate": 0.9702246829645546,
+   "wins": 19,
+   "losses": 53
+  },
+  {
+   "clause": "hips",
+   "before": "turn",
+   "after": "turnFine",
+   "prior": {
+    "limbs": "flexFine",
+    "hips": "turn",
+    "waist": "flexFine",
+    "ribs": "flex"
+   },
+   "train": 0.9719997548996127,
+   "candidate": 0.9696834003307889,
+   "wins": 19,
+   "losses": 53
+  },
+  {
+   "clause": "hips",
+   "before": "turn",
+   "after": "frame",
+   "prior": {
+    "limbs": "flexFine",
+    "hips": "turn",
+    "waist": "flexFine",
+    "ribs": "flex"
+   },
+   "train": 0.9719997548996127,
+   "candidate": 0.9693907850982199,
+   "wins": 16,
+   "losses": 56
+  },
+  {
+   "clause": "waist",
+   "before": "flexFine",
+   "after": "turnFine",
+   "prior": {
+    "limbs": "flexFine",
+    "hips": "turn",
+    "waist": "flexFine",
+    "ribs": "flex"
+   },
+   "train": 0.9719997548996127,
+   "candidate": 0.9693383940706847,
+   "wins": 22,
+   "losses": 50
+  },
+  {
+   "clause": "ribs",
+   "before": "flex",
+   "after": "turnFine",
+   "prior": {
+    "limbs": "flexFine",
+    "hips": "turn",
+    "waist": "flexFine",
+    "ribs": "flex"
+   },
+   "train": 0.9719997548996127,
+   "candidate": 0.9690430753020461,
+   "wins": 17,
+   "losses": 55
+  },
+  {
+   "clause": "waist",
+   "before": "flexFine",
+   "after": "frame",
+   "prior": {
+    "limbs": "flexFine",
+    "hips": "turn",
+    "waist": "flexFine",
+    "ribs": "flex"
+   },
+   "train": 0.9719997548996127,
+   "candidate": 0.9689785581023099,
+   "wins": 21,
+   "losses": 51
+  },
+  {
+   "clause": "ribs",
+   "before": "flex",
+   "after": "frame",
+   "prior": {
+    "limbs": "flexFine",
+    "hips": "turn",
+    "waist": "flexFine",
+    "ribs": "flex"
+   },
+   "train": 0.9719997548996127,
+   "candidate": 0.9688866401194961,
+   "wins": 15,
+   "losses": 57
+  },
+  {
+   "clause": "hips",
+   "before": "turn",
+   "after": "basic",
+   "prior": {
+    "limbs": "flexFine",
+    "hips": "turn",
+    "waist": "flexFine",
+    "ribs": "flex"
+   },
+   "train": 0.9719997548996127,
+   "candidate": 0.967003775262114,
+   "wins": 18,
+   "losses": 54
+  },
+  {
+   "clause": "ribs",
+   "before": "flex",
+   "after": "basic",
+   "prior": {
+    "limbs": "flexFine",
+    "hips": "turn",
+    "waist": "flexFine",
+    "ribs": "flex"
+   },
+   "train": 0.9719997548996127,
+   "candidate": 0.9653282436700905,
+   "wins": 17,
+   "losses": 55
+  },
+  {
+   "clause": "waist",
+   "before": "flexFine",
+   "after": "basic",
+   "prior": {
+    "limbs": "flexFine",
+    "hips": "turn",
+    "waist": "flexFine",
+    "ribs": "flex"
+   },
+   "train": 0.9719997548996127,
+   "candidate": 0.9632834205997155,
+   "wins": 19,
+   "losses": 53
+  },
+  {
+   "clause": "hips",
+   "before": "turn",
+   "after": "mean",
+   "prior": {
+    "limbs": "flexFine",
+    "hips": "turn",
+    "waist": "flexFine",
+    "ribs": "flex"
+   },
+   "train": 0.9719997548996127,
+   "candidate": 0.9603526323877976,
+   "wins": 11,
+   "losses": 61
+  },
+  {
+   "clause": "ribs",
+   "before": "flex",
+   "after": "mean",
+   "prior": {
+    "limbs": "flexFine",
+    "hips": "turn",
+    "waist": "flexFine",
+    "ribs": "flex"
+   },
+   "train": 0.9719997548996127,
+   "candidate": 0.9596900694595344,
+   "wins": 15,
+   "losses": 57
+  },
+  {
+   "clause": "waist",
+   "before": "flexFine",
+   "after": "mean",
+   "prior": {
+    "limbs": "flexFine",
+    "hips": "turn",
+    "waist": "flexFine",
+    "ribs": "flex"
+   },
+   "train": 0.9719997548996127,
+   "candidate": 0.9583736438996858,
+   "wins": 14,
+   "losses": 58
+  },
+  {
+   "clause": "limbs",
+   "before": "flexFine",
+   "after": "basic",
+   "prior": {
+    "limbs": "flexFine",
+    "hips": "turn",
+    "waist": "flexFine",
+    "ribs": "flex"
+   },
+   "train": 0.9719997548996127,
+   "candidate": 0.957921371764438,
+   "wins": 7,
+   "losses": 65
+  },
+  {
+   "clause": "limbs",
+   "before": "flexFine",
+   "after": "mean",
+   "prior": {
+    "limbs": "flexFine",
+    "hips": "turn",
+    "waist": "flexFine",
+    "ribs": "flex"
+   },
+   "train": 0.9719997548996127,
+   "candidate": 0.9530043837422052,
+   "wins": 1,
+   "losses": 71
+  }
+ ],
+ "trainer": "ff71a1480ee7c7c21a2574bb429eeb7dc0c88da0ea018feb22da4fa00b663a7f",
+ "skillopt": "0.2.0"
+}

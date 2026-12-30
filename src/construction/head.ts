@@ -77,6 +77,9 @@ export const faceStyle = z
     expressive: num.min(0).max(1).default(0),
     freckles: z.boolean().default(false),
     hair: z.enum(['none', 'crop', 'swept', 'coils']).default('none'),
+    // Optional depth of swept-up hair below the eye plane. On the
+    // return over the occiput the jaw section is no longer the hairline.
+    hairNape: num.min(.12).max(.32).optional(),
     hairColor: hex.default('#463334'),
     color: hex.default('#e0ae86'),
     iris: hex.default('#49787a'),
@@ -1184,13 +1187,20 @@ export function drawHead(p: Part, s: FaceStyle, bust = false, small = false, nec
         const delta = top-line
         line += .5*(delta+Math.hypot(delta,.023))*fade*fade*(3-2*fade)
       }
+      const back=s.hairNape===undefined?0:clamp((-u-.17)/.29)
+      const wrap=back*back*(3-2*back)
+      if(s.hairNape!==undefined)line=lerp(line,-s.hairNape+.084*a*a,wrap)
       const y = lerp(line, 0.499, k),
         [x, , z] = at(t, y)
       const lift = rise + 0.025 * Math.sin(k * Math.PI)
+      const z0=z*(1+lift)+.014*u
+      const rear=-.109-(.467+rise*.971)*Math.sqrt(Math.max(0,1-((y-.11)/.445)**2))*Math.max(0,-u)**.657
+      const blend=wrap*clamp((.14-y)/.173)
+      const sweep=blend*(1-clamp(k/.255))
       return [
-        x * (1 + lift) + (swept ? 0.068 * k * k : 0),
+        x * (1 + lift)+sweep*a*(.052+.028*clamp((y+.176)/.125)) + (swept ? 0.068 * k * k : 0),
         y + lift * (0.13 + 1.12 * k),
-        z * (1 + lift) + 0.014 * u,
+        lerp(z0,Math.min(z0,rear),blend)+.014*sweep,
       ]
     }
     // Put the extra stations at the hairline turns near the side planes.
@@ -1198,7 +1208,7 @@ export function drawHead(p: Part, s: FaceStyle, bust = false, small = false, nec
       const u = Math.cos((i+.5)*tau/56)
       return ear && u>-.75 && u<.22 ? [i/56,(i+1/3)/56,(i+2/3)/56] : [i/56]
     }).flat()
-    const skin = sample(13, (k) => cuts.map(t=>hair(t,k)))
+    const skin = sample(s.hairNape===undefined?13:26, (k) => cuts.map(t=>hair(t,k)))
     p.skin('hair', skin, { color: s.hairColor, cap: false, weight: 1 })
     if (curls) drawCoils(p, s, small, hair)
     if (swept) {

@@ -1,3 +1,6 @@
+import {segmentSpec,segmentLengths} from './force/segments'
+import {routeSchema} from './force/flow'
+import {bearingSchema,contact,loadRange,plane,supportMargin} from './force/support'
 import {lumbarCurve} from './lumbar'
 import {trunkSections} from './trunk-sections'
 import {physiqueSchema,bodyMeasures} from './proportions'
@@ -80,9 +83,12 @@ export const figureItem = z
     story: z.string().trim().min(1).max(180).default('Standing at rest'),
     phase: z.enum(['held', 'anticipation', 'travel', 'airborne']).default('held'),
     support: z.enum(['auto', 'left', 'right', 'both', 'none']).default('auto'),
+    rhythm:z.object({path:routeSchema,leg:z.enum(['left','right']).optional()}).strict().optional(),
+    bearing: bearingSchema.optional(),
     balance: z.boolean().default(true),
     heads: num.min(5).max(9).default(7.5),
     physique: physiqueSchema.optional(),
+    segments: segmentSpec.optional(),
     build: num.min(0.68).max(1.34).default(1),
     shoulders: num.min(1.1).max(2.45).default(1.66),
     hips: num.min(0.85).max(2.1).default(1.32),
@@ -180,7 +186,7 @@ export function figurePose(s: Figure) {
   if(s.physique)s={...s,shoulders:s.shoulders*m.shoulders,hips:s.hips*m.pelvis}
   const under=s.face.planes?designSurface(s.face.planes,{...s.face,color:s.color}):undefined
   const upperHeight = s.heads / 2 - (neckSpec?1.389:1.51),
-    legLength = s.heads / 2 - 0.255 * s.footSize
+    lengths = segmentLengths(s)
   const chestAngles: V = [s.twist, s.forward, s.ribTilt + s.lean],
     hipAngles: V = [0, s.pelvicPitch, s.hipTilt]
   const up = (h: number) => rotate([0, h, 0], [0, s.forward, s.lean])
@@ -241,7 +247,7 @@ export function figurePose(s: Figure) {
       const upper=girdle.vector(dir.upper),forward=girdle.vector(dir.forward)
       let cap=neckSpec&&shoulderFrame(girdle,s.shoulders,s.build,sign,a,undefined,backSurface)
       const hip=pelvic?.[key].socket??basin.point([sign*s.hips*.319,0,0])
-      const solve=(q:V)=>chain(q,upper,forward,s.heads*.178,s.heads*.149,a.bend,sign*a.swivel,a.reach)
+      const solve=(q:V)=>chain(q,upper,forward,lengths.upperArm,lengths.forearm,a.bend,sign*a.swivel,a.reach)
       let arm=solve(cap?.shoulder??girdle.point([sign*s.shoulders*.5,reachElevation*.218+a.shrug,.04*Math.sin(a.swing*rad)]))
       if(cap&&a.reach){
          // A folded arm may have the wrist above the head while the
@@ -274,7 +280,7 @@ export function figurePose(s: Figure) {
       const target = plant
         ? { target: add(plant.at, rotate(pivot, l.foot), -s.footSize), pole: plant.pole }
         : l.reach
-      const leg = chain(hip, thigh, back, legLength * 0.51, legLength * 0.49, l.bend, sign * l.swivel, target)
+      const leg = chain(hip, thigh, back, lengths.thigh, lengths.shin, l.bend, sign * l.swivel, target)
       const foot = frame(leg.tip, l.foot, s.footSize)
       const keys: Record<string, V> = {
         Shoulder: shoulder,
@@ -363,7 +369,10 @@ export function balanceOf(pose: Pose, support: Figure['support'] = 'auto', world
       (support === 'auto' && pads(key).some((p) => p[1] <= floor + 0.055 * dist(j.pelvis!, j.skull!))),
   )
   const vertices = active.flatMap(pads)
-  const hull = convexHull(vertices.map(([x, , z]): P => [x, z]))
+  const feet=vertices.map(plane)
+  const scale=dist(world(O),world(Y))
+  const prop=support==='none'?undefined:contact(pose,world,scale)
+  const hull=convexHull(prop?.counts?[...feet,...prop.footprint]:feet)
   const components: [V, number][] = [
     [j.skull!, 0.08],
     [j.ribcage!, 0.32],
@@ -382,19 +391,13 @@ export function balanceOf(pose: Pose, support: Figure['support'] = 'auto', world
   }
   const center = components.reduce((sum, [q, w]) => add(sum, q, w), O)
   const drop: V = [center[0], floor, center[2]]
-  const margin =
-    hull.length < 3
-      ? null
-      : Math.min(
-          ...hull.map((a, i) => {
-            const b = hull[(i + 1) % hull.length]!
-            return det(a, b, [drop[0], drop[2]]) / (Math.hypot(a[0] - b[0], a[1] - b[1]) || 1)
-          }),
-        )
+  const margin=supportMargin(hull,plane(drop))
+  const bearing=prop&&{...prop,without:supportMargin(convexHull(feet),plane(drop)),
+    share:prop.counts?loadRange(feet,prop.footprint,plane(drop)):null}
   const triangle = [j.leftBall!, j.navel!, j.rightBall!]
   const pinch = sides.map((k) => dist(j[k + 'CostalArch']!, j[k + 'Crest']!))
-  const scale = dist(world(O), world(Y))
   return {
+    ...(bearing?{bearing}:{}),
     active,
     floor,
     center,
@@ -440,3 +443,4 @@ export function fromAnatomy(input: z.input<typeof anatomy>): z.input<typeof figu
     rightLeg: goal('right', 'Leg'),
   }
 }
+

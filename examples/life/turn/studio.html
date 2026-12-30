@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One Turn · A Song for Six</title>
+<style>/*STYLE*/</style>
+<body>
+<header>
+ <div class="identity">
+ <svg viewBox="0 0 56 56" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="28" cy="28" r="19"/><circle cx="28" cy="28" r="23" stroke-dasharray=".8 3.215"/><path d="M28 0Q29 26 51 28Q29 29 28 56Q27 29 5 28Q27 26 28 0Z" fill="currentColor"/><circle cx="28" cy="28" r="3" fill="#171528"/></svg>
+ <div><span>A Song for Six</span><h1>One Turn</h1></div>
+ </div>
+ <nav aria-label="Studio">
+ <button data-show="film" aria-pressed="true">Film</button>
+ <button data-show="desk" aria-pressed="false">Drawing desk</button>
+ <button data-show="checks" aria-pressed="false">Surface study</button>
+ </nav>
+</header>
+<main>
+<section id="film">
+ <div id="player"><video id="movie" aria-label="Oru and Ama each make a full turn" poster="Studio/Cover.jpg" muted playsinline controls loop autoplay preload="metadata" src="One Turn.mp4"></video></div>
+ <div class="controls">
+  <div class="row"><button id="back" aria-label="Previous frame">−1</button><output id="stamp">001 / 480</output><button id="next" aria-label="Next frame">+1</button></div>
+  <div class="row">
+  <select id="rate" aria-label="Playback speed"><option value="1">1× speed</option><option value=".5">½ speed</option><option value=".25">¼ speed</option></select>
+  <select id="res" aria-label="Resolution"><option value="One Turn.mp4">1080p</option><option value="Studio/Small.mp4">720p</option><option value="One Turn 4K.mp4">4K</option></select>
+  </div>
+  <div class="row"><button id="print">Save frame SVG</button><button id="inspect" class="cta">Inspect frame ↗</button></div>
+ </div>
+ <div id="beats" aria-label="Key poses"></div>
+ <p id="message" role="status"></p>
+ <div class="credits"><span><strong>Oru</strong> in scarlet &nbsp; / &nbsp; <strong>Ama</strong> in turquoise</span><span>16 seconds &nbsp; / &nbsp; 30 fps &nbsp; / &nbsp; Silent loop</span></div>
+</section>
+<section id="desk" hidden>
+ <div class="desk">
+  <div class="board">
+   <div class="label"><span id="what">Oru</span><span id="progress" role="status">Ready</span></div>
+   <div id="surface" aria-label="Current vector drawing"></div>
+   <div class="label"><span id="scale">Portrait</span><span id="drag">Drag the drawing to turn</span></div>
+  </div>
+  <aside>
+   <div class="switch"><button data-actor="oru" aria-pressed="true">Oru</button><button data-actor="ama" aria-pressed="false">Ama</button></div>
+   <div class="switch source"><button data-input="camera" aria-pressed="true">Camera study</button><button data-input="shot" aria-pressed="false">Film frame</button></div>
+   <div id="camera">
+   <label>Camera angle <output id="degrees"></output><input id="yaw" type="range" min="-180" max="180" value="32"></label>
+   <div class="angle" aria-label="Preset views">
+    <button data-angle="-90">−90°</button><button data-angle="-32">−32°</button><button data-angle="0">0°</button><button data-angle="32">32°</button><button data-angle="90">90°</button><button data-angle="180">180°</button>
+   </div>
+   <label>Elevation <output id="alt"></output><input id="elevation" type="range" min="-36" max="36" value="5"></label>
+   <div class="twins">
+    <label>Blink <output id="lid"></output><input id="blink" type="range" min="0" max="100" value="0"></label>
+    <label>Mouth <output id="lip"></output><input id="mouth" type="range" min="0" max="100" value="16"></label>
+   </div>
+   <label>Gaze <output id="look"></output><input id="gaze" type="range" min="-100" max="100" value="0"></label>
+   </div>
+   <div id="shot" hidden>
+    <label>Exposure <output id="counter"></output><input id="exposure" type="range" min="1" max="480" value="1"></label>
+    <div class="row"><button id="prevF" aria-label="Step back">−1</button><button id="nextF" aria-label="Step forward">+1</button><button id="toFilm">See in film ↗</button></div>
+    <p>The performance sets the pose, expression and gaze. The drawing desk centers the selected character on paper.</p>
+   </div>
+   <div class="twins">
+   <label>Finish<select id="pass"><option value="color">Color</option><option value="flat">Flat color</option><option value="lines">Line work</option><option value="ink">Ink</option><option value="shadows">Shadows</option><option value="silhouette">Silhouette</option><option value="structure">Construction</option><option value="form">Form</option></select></label>
+   <label>Quality<select id="quality"><option value="detailed">Detailed</option><option value="standard">Standard</option></select></label>
+   </div>
+   <label class="check"><input type="checkbox" id="full"> Show full figure</label>
+   <div class="row saves"><button id="save" class="cta">Save SVG</button><button id="recipe">Save recipe</button><button id="reset">Reset</button></div>
+  </aside>
+ </div>
+</section>
+<section id="checks" hidden class="paper">
+ <div class="intro">
+  <div class="tag">Phase 1 &nbsp; / &nbsp; Model check</div>
+  <h2>The turn of the cheek</h2>
+  <p>The old cheek curved back toward the light beside the mouth. The shadow made a second lip shape. The new surface follows a broad arc from the cheekbone to the jaw. The tooth rows, jaw hinge and lip controls stay in place.</p>
+  <div class="row"><button id="try">Turn the head ↗</button><a href="Light.html">Move the light ↗</a><a href="Cheek.svg">Oru SVG ↗</a><a href="Evidence/Ama.png">Ama comparison ↗</a></div>
+ </div>
+ <a href="Cheek.png"><img src="Cheek.png" alt="Before and after at 32 and 50 degrees, with fixed lighting"></a>
+ <div class="intro">
+  <div class="tag">Camera test &nbsp; / &nbsp; 01</div>
+  <h2>One degree at a time</h2>
+  <p>The old preview changed drawings near the back view. The new preview projects the same head through the whole turn. A value near 1 means the middle step changed the picture about as much as its two neighbors.</p>
+  <table><thead><tr><th>Actor</th><th>Earlier color</th><th>Standard</th><th>Detailed</th></tr></thead>
+  <tbody><tr><td>Oru</td><td>5.88×</td><td>1.02×</td><td>1.01×</td></tr><tr><td>Ama</td><td>5.25×</td><td>0.98×</td><td>0.98×</td></tr></tbody></table>
+  <p>The four camera sweeps covered 1,440 one-degree steps. All four returned to the same starting image. This measures continuity. Judge the drawing itself by eye.</p>
+  <div class="row"><a href="Evidence/Camera.png">Camera test ↗</a><a href="Evidence/Passes.png">Eight finishes ↗</a><a href="Evidence/Junctions.png">Neck and jaw ↗</a><a href="Turnaround.png">Full turn ↗</a></div>
+ </div>
+</section>
+</main>
+<footer><a href="One Turn.mp4">HD film</a><a href="One Turn 4K.mp4">4K film</a><a href="Turnaround.png">Turnaround</a><a href="One Turn.svg">Opening SVG</a><span>SVG Agent &nbsp; / &nbsp; OpenToonz</span></footer>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

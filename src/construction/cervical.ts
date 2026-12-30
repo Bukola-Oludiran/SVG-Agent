@@ -2,6 +2,7 @@
  * head heights. +Z points out of the face. Section zero lies just under
  * the clavicles. Only the last section is rigid in the cranial frame.
  * This is an artist's construction, not a joint limit model. */
+import {neckTurn} from './life/neck-turn'
 import {firstShoulder,shoulderRun} from './shoulder-rule'
 import {fittedShoulder} from './shoulder-performance'
 import {innerClavicle,type Girdle} from './girdle'
@@ -12,6 +13,7 @@ import type {designSurface} from './profile-form'
 
 type Form=ReturnType<typeof designSurface>
 export const neckStyle=z.object({
+  motion:z.enum(['fitted','classic']).optional(),
   slope:z.enum(['simple','fitted']).default('fitted'),
   length:z.number().finite().min(.77).max(1.25).default(1),
   width:z.number().finite().min(.73).max(1.29).default(1),
@@ -22,7 +24,7 @@ export const neckStyle=z.object({
 export type NeckStyle=z.output<typeof neckStyle>
 const ease=(t:number)=>clamp(t)**2*(3-2*clamp(t))
 const bell=(n:number,r:number)=>Math.exp(-((n/r)**2))
-const localMount=(f?:Form):V=>f?
+export const localMount=(f?:Form):V=>f?
     [0,f.occiput.low+.082,f.occiput.center[2]+.047]:[0,-.181,-.145]
 const shoulderHeight=(cfg:NeckStyle,bust=false)=>(bust?.818:.889)+.49*(cfg.length-1)
 const chinAxis=(cfg:NeckStyle,bust=false):V=>[0,shoulderHeight(cfg,bust),cfg.advance]
@@ -38,14 +40,15 @@ export function carryHead(frame:Frame,cfg:NeckStyle,turn:V,f?:Form,bust=false){
    const seat=localMount(f)
    const center=chinAxis(cfg,bust)
    const base=add(center,seat)
-   // A nod rolls at the skull seat and carries the high cervical
-   // column a little with it. A turn in yaw alone leaves the pivot still.
+   // Preserve the original construction for existing figure plans. In
+   // fitted mode, advance the seat with the measured three-link turn.
+   const chain=cfg.motion==='fitted'?neckTurn(turn,cfg.length):undefined
    const pitch=Math.sin(turn[1]*rad),roll=Math.sin(turn[2]*rad)
-   const travel:V=[-.154*roll,-.064*(pitch**2+roll**2),.152*pitch]
+   const travel:V=chain?.travel??[-.154*roll,-.064*(pitch**2+roll**2),.152*pitch]
    const pivot=add(base,travel)
    const angles=relativeAngles(frame,turn)
    const at=frame.point(sub(pivot,rotate(seat,turn)))
-   return {at,angles,pivot:frame.point(pivot),seat,base,travel,center}
+   return {at,angles,pivot:frame.point(pivot),seat,base,travel,center,chain}
 }
 type Shoulders={carriage?:[Girdle,Girdle];span:number;build:number;left:V;right:V;lift:[number,number]}
 export function neckModel(cfg:NeckStyle,girdle:Frame,turn:V,f?:Form,shoulders?:Shoulders) {
@@ -98,11 +101,14 @@ export function neckModel(cfg:NeckStyle,girdle:Frame,turn:V,f?:Form,shoulders?:S
    const twist=(t:number)=>ease((t-.088)/.912)
    const basis=(t:number)=>{
       const move=twist(t)
-      const a:V=[turn[0]*move,turn[1]*ease((t-.405)/.595),turn[2]*ease((t-.338)/.662)]
+      const path=mount.chain
+      const section=path?.local((height(t)-mount.base[1]+path.top[1])/path.top[1])
+      const a:V=section?.turn??[turn[0]*move,turn[1]*ease((t-.405)/.595),turn[2]*ease((t-.338)/.662)]
       const fore=front(t),hind=back(t)
       const bias=(fore+hind)/2+(flare+(mount.seat[2]+.147)*.76)*ease((t-.08)/.81)
-      const lift=add([0,height(t),bias],mount.travel,move)
-      const anchor=add(mount.base,mount.travel,move)
+      const shift=section?.shift??mul(mount.travel,move)
+      const lift=add([0,height(t),bias],shift)
+      const anchor=add(mount.base,shift)
       // Pitch and bank change the plane of each section. Only the
       // last few centers follow the tiny arc inside the cranial ball.
       const blend=ease((t-.794)/.188)

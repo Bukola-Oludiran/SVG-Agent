@@ -4,7 +4,7 @@ Read this when form, viewpoint, gesture, surface markings or a repeated characte
 
 ## Retrieve a method
 
-Use just the methods the brief needs. Every method gives an action, a check and a correction. `H` locates Michael Hampton’s *Figure Drawing*. `R` locates Scott Robertson and Thomas Bertling’s *How to Draw*. `M` locates Stan Lee and John Buscema’s *How to Draw Comics the Marvel Way*. Numbers in the search term are PDF pages. The result also gives printed pages. The local methods and examples do not require the PDFs.
+Use just the methods the brief needs. Every method gives an action, a check and a correction. `H` locates Michael Hampton’s *Figure Drawing*. `R` locates Scott Robertson and Thomas Bertling’s *How to Draw*. `M` locates Stan Lee and John Buscema’s *How to Draw Comics the Marvel Way*. For Michael D. Mattesi’s [natural pose exercises](force.md), use `F42` for PDF page 42 or `Force p25` for printed page 25. The single-letter source codes refer to PDF pages. The result also gives printed pages. The local methods and examples do not require the PDFs.
 
 ```bash
 DRAW="$HOME/.codex/skills/svg-agent-draw/draw.sh"

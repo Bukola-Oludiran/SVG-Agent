@@ -1,0 +1,271 @@
+{
+  "version": 1,
+  "policy": {
+    "01": {
+      "pulse": "impact",
+      "section": "paired"
+    },
+    "02": {
+      "counter": "coil",
+      "attention": "lead"
+    },
+    "03": {
+      "response": "handoff",
+      "field": "thirds"
+    },
+    "04": {
+      "structure": "breakdowns",
+      "accents": "flow"
+    },
+    "05": {
+      "response": "settle",
+      "chain": "distal"
+    },
+    "06": {
+      "rest": "taper",
+      "arrival": "fall"
+    },
+    "07": {
+      "route": "orbit",
+      "clock": "distance"
+    },
+    "08": {
+      "scale": "support",
+      "entry": "after"
+    },
+    "09": {
+      "step": "mixed",
+      "pause": "read"
+    },
+    "10": {
+      "range": "clear",
+      "select": "duration"
+    },
+    "11": {
+      "form": "perspective",
+      "overlap": "depth"
+    },
+    "12": {
+      "focus": "feature",
+      "line": "reduce"
+    }
+  },
+  "lessons": [
+    {
+      "id": 1,
+      "name": "Squash and stretch",
+      "principle": "Use a short change of shape to describe speed and weight. Preserve volume. Choose the soft material at the contact and let hard parts rotate at their joints.",
+      "selected": [
+        "Stretch just before landing. Compress beside the contact and show one small recovery.",
+        "Use the reciprocal width under compression. Leave the contact point fixed."
+      ],
+      "review": "Mark the point of contact. Compress the soft material along the force. Check the width and recovery against the resting pose.",
+      "home": {
+        "cue": 26,
+        "window": [
+          18,
+          36
+        ],
+        "watch": "Watch the glove dip as the knees bend. The metal shell holds its shape."
+      }
+    },
+    {
+      "id": 2,
+      "name": "Anticipation",
+      "principle": "Let the eyes find the target first. Prepare a directional move with a short shift against it. Resolve the shift into the action.",
+      "selected": [
+        "Gather against the move over a fraction of the action time. Scale the offset with weight.",
+        "Spot the target just before gathering the move."
+      ],
+      "review": "Mark when the eyes find the target. Use a small opposing shift before the main move. Check for a clear start with the sound off.",
+      "home": {
+        "cue": 20,
+        "window": [
+          13,
+          27
+        ],
+        "watch": "Oru raises her hand a little before it takes the landing."
+      }
+    },
+    {
+      "id": 3,
+      "name": "Staging",
+      "principle": "Stage one idea at a time. Offset the turn that answers a call. Let each character look into open space. Protect the principal features from tangencies and the edge.",
+      "selected": [
+        "Let the leader finish. Start the answer just after the accent.",
+        "Stage the two centers of interest near opposite thirds."
+      ],
+      "review": "Read the frame at thumbnail size. Check gaze, negative space and the order of attention. Give the second actor room to listen.",
+      "home": {
+        "cue": 46,
+        "window": [
+          34,
+          55
+        ],
+        "watch": "Pip has the space to sing. Oru waits for the second note before she answers."
+      }
+    },
+    {
+      "id": 4,
+      "name": "Straight ahead and pose to pose",
+      "principle": "Set the character poses first. Mark the extremes, connect them with intentional breakdown drawings, then draw light irregular details forward one frame at a time.",
+      "selected": [
+        "Also plan a breakdown where each turn changes character.",
+        "Develop detail from the position and speed in the preceding drawing with a seeded driving force."
+      ],
+      "review": "Set extremes and the drawing that explains the turn. Then draw irregular accents forward. Seek backwards to check that the accents repeat.",
+      "home": {
+        "cue": 27,
+        "window": [
+          15,
+          34
+        ],
+        "watch": "The wing turns at the wrist before the feathers tuck in. The ribbon moves with the breeze."
+      }
+    },
+    {
+      "id": 5,
+      "name": "Follow through and overlapping action",
+      "principle": "Lead with the body. Let a loose part trail it, pass through the rest position and settle. Estimate the lag separately near the joint and at the tip.",
+      "selected": [
+        "Use moderate damping and scale natural frequency with stiffness.",
+        "Soften the response with distance from the attachment."
+      ],
+      "review": "Compare the root, the middle and the tip on successive drawings. Stop the root first. Check that the tip settles and stays attached.",
+      "home": {
+        "cue": 31,
+        "window": [
+          22,
+          43
+        ],
+        "watch": "The earring, tail and crest settle at different times after the landing."
+      }
+    },
+    {
+      "id": 6,
+      "name": "Slow in and slow out",
+      "principle": "Compare spacing during a deliberate move with spacing into a collision. Build speed away from rest, bunch the drawings as the actor settles, and keep the speed needed to take a load.",
+      "selected": [
+        "Reduce the first and last gaps. Allow a broad middle run.",
+        "Keep acceleration into impact and absorb it afterwards."
+      ],
+      "review": "Compare the gaps at both ends of a deliberate move with the gaps before a collision. Leave speed for the receiving pose to absorb.",
+      "home": {
+        "cue": 23,
+        "window": [
+          16,
+          39
+        ],
+        "watch": "Pip still has speed when he lands. The glove slows as it comes back to rest."
+      }
+    },
+    {
+      "id": 7,
+      "name": "Arcs",
+      "principle": "Place the pivot before drawing the arc. Check length at the midpoint. Space the drawings along the curve to preserve the timing.",
+      "selected": [
+        "Recover the pivot from the chord and sweep. Rotate the radius.",
+        "Follow the spacing chart along the curve."
+      ],
+      "review": "Trace the moving point. Compare the radius at the middle and both ends. Recheck any planted contacts after adjusting the curve.",
+      "home": {
+        "cue": 67,
+        "window": [
+          53,
+          75
+        ],
+        "watch": "Follow the wrist as it carries Pip toward Oru. His feet stay on the same seams."
+      }
+    },
+    {
+      "id": 8,
+      "name": "Secondary action",
+      "principle": "Give the actor a small voluntary gesture with an emotional purpose. Time it to support the primary action. Leave room to notice it.",
+      "selected": [
+        "Use a little over one quarter of the primary excursion.",
+        "Start the smaller gesture as the first one settles."
+      ],
+      "review": "Identify the intention behind the small gesture. Check that the leading action is still clear when both actions play together.",
+      "home": {
+        "cue": 60,
+        "window": [
+          44,
+          88
+        ],
+        "watch": "The lower fingers curl under Pip as Oru draws a breath. They relax after the touch."
+      }
+    },
+    {
+      "id": 9,
+      "name": "Timing",
+      "principle": "Choose drawings by the speed and the idea. Keep the contact and accent rows exact. Give the thought time to read. Expose busy passages on ones and quieter changes on twos.",
+      "selected": [
+        "Expose quiet poses longer. Keep all fast poses and cues.",
+        "Add a short wait before changing intention."
+      ],
+      "review": "Keep contact and sound cues exact. Expose actors that touch on the same clock. Compare the first drawing after a hold with the last still pose.",
+      "home": {
+        "cue": 61,
+        "window": [
+          52,
+          71
+        ],
+        "watch": "Oru waits on frames 59–62. Pip takes the last step toward her."
+      }
+    },
+    {
+      "id": 10,
+      "name": "Exaggeration",
+      "principle": "Explore a far extreme. Then bring the pose back within the character. Give the briefest accent more range. Keep quiet poses quiet.",
+      "selected": [
+        "Add a moderate emphasis allowance.",
+        "Scale the accent with its duration and protect the rests."
+      ],
+      "review": "Push a single readable feature around its rest shape. Check the accent at speed and compare the pose before and after it.",
+      "home": {
+        "cue": 95,
+        "window": [
+          82,
+          104
+        ],
+        "watch": "The lifted brow and the open smile make the answer visible at a small size."
+      }
+    },
+    {
+      "id": 11,
+      "name": "Solid drawing",
+      "principle": "Turn solid sections in depth. Follow the surface with contours, separate the planes, and draw the overlapping plates from back to front.",
+      "selected": [
+        "Rotate in depth and project each section through a perspective camera.",
+        "Draw the back surfaces first. Use the turned depth of the visible regions."
+      ],
+      "review": "Redraw the turn from volume. Check near and far contours, attachments and visibility. Check the bridge against the visible upper lid after head roll.",
+      "home": {
+        "cue": 69,
+        "window": [
+          49,
+          81
+        ],
+        "watch": "The brass plates turn in depth as Pip bows. Oru keeps both eyes on him."
+      }
+    },
+    {
+      "id": 12,
+      "name": "Appeal",
+      "principle": "Vary shape and proportion around an identifying feature. Keep the silhouette distinctive. Test which marks survive the smallest delivery size.",
+      "selected": [
+        "Give the main feature a modest size advantage.",
+        "Preserve the identifying shape. Remove interior decoration that will not read at delivery size."
+      ],
+      "review": "Check the silhouette, flat color and a small playback. Protect the character’s signature shapes before simplifying decoration.",
+      "home": {
+        "cue": 38,
+        "window": [
+          32,
+          51
+        ],
+        "watch": "The eye and swept crest stand out. Small scratches and freckles recede."
+      }
+    }
+  ]
+}

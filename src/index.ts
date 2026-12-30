@@ -129,3 +129,6 @@ export type { CompositionReport } from './design/critique'
 // (the shared core the agent tool surface and any non-LLM driver call). See src/agent/session.ts.
 export { DesignSession } from './agent/session'
 export type { CanvasOpts, PartResult } from './agent/session'
+
+// Reusable drawing, timing and exposure tools for acting shots.
+export * as actingMotion from './motion/acting'

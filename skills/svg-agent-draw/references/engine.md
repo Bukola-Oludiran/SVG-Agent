@@ -21,6 +21,8 @@ Use a skill's own wrapper for the same search. The wrappers are `draw.sh`, `scri
 
 Run the printed commands from the checkout. Use `SVG_AGENT_DIR` for another checkout. Replace capitalized file and folder names. Use a fresh destination for each test. An **example** has sample input. A **template** needs your files or parameters. An **editor** opens a local UI. A **guide** describes the workflow. An **external** tool has a separate installation.
 
+For [natural poses across builds](life.md), search `lifepose`, `bodytype`, `limbcheck`, `poseedit`, `lifeshift` or `lifechain`. Run `draw.sh construct life list` to see the 64 actions.
+
 ## Start from the symptom
 
 | What you see | Search IDs in working order | Inspect the result |

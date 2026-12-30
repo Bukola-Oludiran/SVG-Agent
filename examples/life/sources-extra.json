@@ -1,0 +1,415 @@
+{
+  "anrico_standing10": {
+    "pack": "poses03",
+    "file": "anrico_standing10.bvh",
+    "author": "Anrico",
+    "license": "CC0",
+    "sha256": "3a843bcf98c9919c576e922b81e15cecd9dd29d4ab69637a720276d614694aa2"
+  },
+  "anrico_standing11": {
+    "pack": "poses03",
+    "file": "anrico_standing11.bvh",
+    "author": "Anrico",
+    "license": "CC0",
+    "sha256": "f53f76f0e9e985c006f8127f9b48cb6cdafac1b7bba52d1bb50a9005ac6bca2f"
+  },
+  "blindsaypatten_david": {
+    "pack": "poses03",
+    "file": "blindsaypatten_david.bvh",
+    "author": "blindsaypatten",
+    "license": "CC0",
+    "sha256": "152aa96fdcdb545d5f71a0d06cfd2f174a1725233bea37edb13d29d9e3cabad5"
+  },
+  "callharvey3d_curious": {
+    "pack": "poses03",
+    "file": "callharvey3d_curious.bvh",
+    "author": "callharvey3d",
+    "license": "CC0",
+    "sha256": "3f0c5e4cf02d7f1d843c0f4a40a0c9a3d475feadd4f9091321e47e18f21fb5bd"
+  },
+  "callharvey3d_salute": {
+    "pack": "poses03",
+    "file": "callharvey3d_salute.bvh",
+    "author": "callharvey3d",
+    "license": "CC0",
+    "sha256": "a231c37d2aee4ddcede1871cac56edbcc20d1d4923691ab9efe124421a2dcedb"
+  },
+  "callharvey3d_standingatattention": {
+    "pack": "poses03",
+    "file": "callharvey3d_standingatattention.bvh",
+    "author": "callharvey3d",
+    "license": "CC0",
+    "sha256": "00bf24b25b2ad137c1ad9785c496e36132578e885fbfbb0cb0d1b01a04dc3381"
+  },
+  "callharvey3d_standingatease": {
+    "pack": "poses03",
+    "file": "callharvey3d_standingatease.bvh",
+    "author": "callharvey3d",
+    "license": "CC0",
+    "sha256": "54f5f1fc1b0d9e63c2506dd9482461cc00637f5b881da445affff894484eff10"
+  },
+  "callharvey3d_standingdefault": {
+    "pack": "poses03",
+    "file": "callharvey3d_standingdefault.bvh",
+    "author": "callharvey3d",
+    "license": "CC0",
+    "sha256": "ba247e3a95316e80dbfda9e6f6e9c5dd49ae554d7fae04ce2fa327c88d328d94"
+  },
+  "callharvey3d_standingmodest": {
+    "pack": "poses03",
+    "file": "callharvey3d_standingmodest.bvh",
+    "author": "callharvey3d",
+    "license": "CC0",
+    "sha256": "33e28e854c409ed710c7f97c3065b64a5ab487462c2cddcbe5173c36d9cc5548"
+  },
+  "callharvey3d_standingmodestembarrassed": {
+    "pack": "poses03",
+    "file": "callharvey3d_standingmodestembarrassed.bvh",
+    "author": "callharvey3d",
+    "license": "CC0",
+    "sha256": "50c6e44c0cdaf23d3a563620aae943779f4b1181e9cbebbde10f76037d9cfe96"
+  },
+  "callharvey3d_standingnatural": {
+    "pack": "poses03",
+    "file": "callharvey3d_standingnatural.bvh",
+    "author": "callharvey3d",
+    "license": "CC0",
+    "sha256": "5340ba6cc86421966c773ac116e568548e54a0c8a2a1a44f1a9d181969d00e5a"
+  },
+  "drednicolson_arms_akimbo": {
+    "pack": "poses03",
+    "file": "drednicolson_arms_akimbo.bvh",
+    "author": "DredNicolson",
+    "license": "CC0",
+    "sha256": "53d73abd4e8d6387c3f09f11fcb723f902859a9040487d79d0247c8b0f683935"
+  },
+  "elvs_epic_haute_couture_1": {
+    "pack": "poses03",
+    "file": "elvs_epic_haute_couture_1.bvh",
+    "author": "Elvaerwyn",
+    "license": "CC0",
+    "sha256": "3b0ddf9786f9172bba603815b74c539053affac24b85c149437b5ce4e5a4a93e"
+  },
+  "elvs_epic_haute_couture_2": {
+    "pack": "poses03",
+    "file": "elvs_epic_haute_couture_2.bvh",
+    "author": "Elvaerwyn",
+    "license": "CC0",
+    "sha256": "25a41e2e3ae50e2b98eeff9bce42ccd0a4d864c4b28612c10c19851a693997d5"
+  },
+  "elvs_super_him_standing_pose_1": {
+    "pack": "poses03",
+    "file": "elvs_super_him_standing_pose_1.bvh",
+    "author": "Elvaerwyn",
+    "license": "CC0",
+    "sha256": "58d4dbb8192239fb021fb94cd56c2445e053ffc3d4d1a858a765cb9ff669ada5"
+  },
+  "elvs_super_him_standing_pose_2": {
+    "pack": "poses03",
+    "file": "elvs_super_him_standing_pose_2.bvh",
+    "author": "Elvaerwyn",
+    "license": "CC0",
+    "sha256": "9b638696f9b13942d896959021eb3b735bcf947c5c3c354357a17827b1c344d1"
+  },
+  "gpedroso_peace_and_love": {
+    "pack": "poses03",
+    "file": "gpedroso_peace_and_love.bvh",
+    "author": "gpedroso",
+    "license": "CC0",
+    "sha256": "c3c2ab8f6abbd60d7c69227e1685160cebda1ce9c2e565a5a863b336001897e2"
+  },
+  "gpedroso_standing_posing": {
+    "pack": "poses03",
+    "file": "gpedroso_standing_posing.bvh",
+    "author": "gpedroso",
+    "license": "CC0",
+    "sha256": "d9fae033b8c555f584e6a5f7c9379e8bd4189dde2383021bb2fb2d8a2335ef2c"
+  },
+  "jjones_leaning_on_counter_hands_folded": {
+    "pack": "poses03",
+    "file": "jjones_leaning_on_counter_hands_folded.bvh",
+    "author": "jjones",
+    "license": "CC0",
+    "sha256": "69b898cc6ec867ba81e76925db98b536619c573c27280c66a09247fedfaaf247"
+  },
+  "mindfront_standing_holding_wine_glass": {
+    "pack": "poses03",
+    "file": "mindfront_standing_holding_wine_glass.bvh",
+    "author": "Mindfront",
+    "license": "CC0",
+    "sha256": "d4876b6649cea874647e34546cdcfa03127d6ed53064a57d8cfc59ad0777f447"
+  },
+  "punkduck_hand_on_shoulder_01": {
+    "pack": "poses03",
+    "file": "punkduck_hand_on_shoulder_01.bvh",
+    "author": "punkduck",
+    "license": "CC0",
+    "sha256": "294f70e4d06d6129fc07e8e9ca8852cfc35fcbc4a9171fbc6af6a64c91a1f6d5"
+  },
+  "punkduck_hand_on_shoulder_02": {
+    "pack": "poses03",
+    "file": "punkduck_hand_on_shoulder_02.bvh",
+    "author": "punkduck",
+    "license": "CC0",
+    "sha256": "57fbfc790b4eaffbbab1e4a63b985e18cc4f74133917b297c6864674c445bae5"
+  },
+  "punkduck_hand_on_shoulder_03": {
+    "pack": "poses03",
+    "file": "punkduck_hand_on_shoulder_03.bvh",
+    "author": "punkduck",
+    "license": "CC0",
+    "sha256": "4df4ecaa40fbc3989ab57d64bbc484035bdbbd09bdcfd869d862907c8666c725"
+  },
+  "punkduck_pd_fashion01": {
+    "pack": "poses03",
+    "file": "punkduck_pd_fashion01.bvh",
+    "author": "punkduck",
+    "license": "CC0",
+    "sha256": "6178398dd019373a737a34766d756bee118f6418ace1459d0bc09e085886a0ff"
+  },
+  "punkduck_pd_fashion02": {
+    "pack": "poses03",
+    "file": "punkduck_pd_fashion02.bvh",
+    "author": "punkduck",
+    "license": "CC0",
+    "sha256": "39f81c0ce6f23b35a2467b29cfb33a1c584cfe3abc6e0d9c40b3913781012330"
+  },
+  "punkduck_pd_fashion_handbag": {
+    "pack": "poses03",
+    "file": "punkduck_pd_fashion_handbag.bvh",
+    "author": "punkduck",
+    "license": "CC0",
+    "sha256": "c9deb2846262bbd4f1e968993044f1430dc806293eb419856d9f339b3a2165f1"
+  },
+  "punkduck_train_departure": {
+    "pack": "poses03",
+    "file": "punkduck_train_departure.bvh",
+    "author": "punkduck",
+    "license": "CC0",
+    "sha256": "cbd96b57731e2538c755cdf5c3aac4c9cf050dcdd7bd7405de81e1a48e6486e1"
+  },
+  "sohh_posing1": {
+    "pack": "poses03",
+    "file": "sohh_posing1.bvh",
+    "author": "sohh",
+    "license": "CC0",
+    "sha256": "48a71d7eb4765c2592f1b6d4b6313918a714bbfd02912bd8e66f1aa73145d402"
+  },
+  "sohh_posing2": {
+    "pack": "poses03",
+    "file": "sohh_posing2.bvh",
+    "author": "sohh",
+    "license": "CC0",
+    "sha256": "5b254af19900377c4811efe30ddadd54ad212f61823149719969a2fae9d3fe61"
+  },
+  "sohh_posing3": {
+    "pack": "poses03",
+    "file": "sohh_posing3.bvh",
+    "author": "sohh",
+    "license": "CC0",
+    "sha256": "d5eeab4cea0738669ef969b295d6d971a86a3432698958a1187e15fcf96865fa"
+  },
+  "sohh_posing4": {
+    "pack": "poses03",
+    "file": "sohh_posing4.bvh",
+    "author": "sohh",
+    "license": "CC0",
+    "sha256": "5b6d7b7a262fdc0e42fe6cfa9305e1888d3d0702ae61ea5038924c38e0135d0d"
+  },
+  "sohh_posing5": {
+    "pack": "poses03",
+    "file": "sohh_posing5.bvh",
+    "author": "sohh",
+    "license": "CC0",
+    "sha256": "eacee668d09154cf8ccc257e8482bfa3d37a5668b1ed34d0f255cb71046ad78f"
+  },
+  "sohh_posing6": {
+    "pack": "poses03",
+    "file": "sohh_posing6.bvh",
+    "author": "sohh",
+    "license": "CC0",
+    "sha256": "19a23f34693317093cf4d18b2414e24adead0e28da327ab3c065ae0c9f0cf97c"
+  },
+  "sohh_sohh_embarrassed": {
+    "pack": "poses03",
+    "file": "sohh_sohh_embarrassed.bvh",
+    "author": "sohh",
+    "license": "CC0",
+    "sha256": "3b437e73a5b0e08ced1f48a1d8c05259a3e15d90ddb7cb2b27182507fa526b62"
+  },
+  "sohh_standing1": {
+    "pack": "poses03",
+    "file": "sohh_standing1.bvh",
+    "author": "sohh",
+    "license": "CC0",
+    "sha256": "add0eb1e7a15234399fe4ca9d6816f0c2f8344fd80d42ad58e9abbeed875862a"
+  },
+  "sohh_standing2": {
+    "pack": "poses03",
+    "file": "sohh_standing2.bvh",
+    "author": "sohh",
+    "license": "CC0",
+    "sha256": "b84cbbe35fdad3097a56352fc62237fe74cffe49bd3e3fc821563c7d6fd65da7"
+  },
+  "callharvey3d_fallinginvertedimpact": {
+    "pack": "poses04",
+    "file": "callharvey3d_fallinginvertedimpact.bvh",
+    "author": "callharvey3d",
+    "license": "CC0",
+    "sha256": "51e8d21ae7ee2517f3ad25f303ed2a6df2386f2f5691d0f02419e7ccba11346b"
+  },
+  "culturalibre_falling": {
+    "pack": "poses04",
+    "file": "culturalibre_falling.bvh",
+    "author": "culturalibre",
+    "license": "CC0",
+    "sha256": "c674ca554d3f8874e1b6afb2ae9f84c023cb30ed6e2c9c36ce77e48dc7ebc587"
+  },
+  "culturalibre_neck_grab": {
+    "pack": "poses04",
+    "file": "culturalibre_neck_grab.bvh",
+    "author": "culturalibre",
+    "license": "CC0",
+    "sha256": "27a9158478e3f38bce459a4c355fc5ae632c8a3e12840ad592ef9a5d6f7af1e9"
+  },
+  "culturalibre_spider_man_2": {
+    "pack": "poses04",
+    "file": "culturalibre_spider_man_2.bvh",
+    "author": "culturalibre",
+    "license": "CC0",
+    "sha256": "767c7447a33d0324dc4d5e787ec4a7a2c5fca0be233cf01cc7c662a760fc7cb5"
+  },
+  "culturalibre_wizard_with_sceptre_1": {
+    "pack": "poses04",
+    "file": "culturalibre_wizard_with_sceptre_1.bvh",
+    "author": "culturalibre",
+    "license": "CC0",
+    "sha256": "a7240646c927586dee1a27db2bd482eadcd8a91c7dc2db1e0b52ce6e738d9677"
+  },
+  "culturalibre_wizard_with_sceptre_2": {
+    "pack": "poses04",
+    "file": "culturalibre_wizard_with_sceptre_2.bvh",
+    "author": "culturalibre",
+    "license": "CC0",
+    "sha256": "ff4a3db4d235a8c1a09e8f7f76459e4445763682acf895330873e46c5f471bea"
+  },
+  "culturalibre_wizard_with_sceptre_3": {
+    "pack": "poses04",
+    "file": "culturalibre_wizard_with_sceptre_3.bvh",
+    "author": "culturalibre",
+    "license": "CC0",
+    "sha256": "0b4d1ad8931108e4f4d0fbb38288e69206548ac0b57c57aa881186e8d8191352"
+  },
+  "drednicolson_prostrate": {
+    "pack": "poses04",
+    "file": "drednicolson_prostrate.bvh",
+    "author": "DredNicolson",
+    "license": "CC0",
+    "sha256": "033ad6f7ae0dcd40f9e6ff0deaedd9cfcab72b2ece2ec3242d97c87973c053ad"
+  },
+  "gpedroso_spider_man": {
+    "pack": "poses04",
+    "file": "gpedroso_spider_man.bvh",
+    "author": "gpedroso",
+    "license": "CC0",
+    "sha256": "991f9a331a9731eb3e6b0da5056c0a4062596dc52f4eddd04cb9767f4946eaeb"
+  },
+  "jjones_sisyphus": {
+    "pack": "poses04",
+    "file": "jjones_sisyphus.bvh",
+    "author": "jjones",
+    "license": "CC0",
+    "sha256": "84d42e690f4ba1f73779b5fb637ace4fc81c9ddc45162adae1d9a9a407ccc1ea"
+  },
+  "mindfront_playing_guitar": {
+    "pack": "poses04",
+    "file": "mindfront_playing_guitar.bvh",
+    "author": "Mindfront",
+    "license": "CC0",
+    "sha256": "d6506c189d6163ee4a7a563b2c17358c4930e10f6011af47099a90f5ae28c06d"
+  },
+  "spreadcore_arms_up_pose_001": {
+    "pack": "poses04",
+    "file": "spreadcore_arms_up_pose_001.bvh",
+    "author": "spreadcore",
+    "license": "CC0",
+    "sha256": "34f52cd2bbd8129587bf1c264545954f0dd062ea1a1e0419bf22c72d2a43bbc9"
+  },
+  "spreadcore_summoning_pose": {
+    "pack": "poses04",
+    "file": "spreadcore_summoning_pose.bvh",
+    "author": "spreadcore",
+    "license": "CC0",
+    "sha256": "fcdbdc1558a137766395b08ed61be9ffb3ac4c1a5b6c1551a4ff2472205c790a"
+  },
+  "callharvey3d_archer_leap": {
+    "pack": "poses05",
+    "file": "callharvey3d_archer_leap.bvh",
+    "author": "callharvey3d",
+    "license": "CC0",
+    "sha256": "f36b9923c72e076f7ad78097a5a50abf4a5cceae2f42480f2d30866cef247161"
+  },
+  "culturalibre_cl_fight_01": {
+    "pack": "poses05",
+    "file": "culturalibre_cl_fight_01.bvh",
+    "author": "culturalibre",
+    "license": "CC0",
+    "sha256": "304193a37466a7a1dfa5ffa06a7e655243c80019a372597371ba1793cec00dc8"
+  },
+  "culturalibre_gun": {
+    "pack": "poses05",
+    "file": "culturalibre_gun.bvh",
+    "author": "culturalibre",
+    "license": "CC0",
+    "sha256": "37652df826031745b7abe336bb4425d140af317a3889ab580dc387036164f359"
+  },
+  "culturalibre_gun_2_female": {
+    "pack": "poses05",
+    "file": "culturalibre_gun_2_female.bvh",
+    "author": "culturalibre",
+    "license": "CC0",
+    "sha256": "7c232a5c636c0af8ae5a714ebbf3663ee4ae4c496696f9a04088be2e58adfbd6"
+  },
+  "culturalibre_gun_2_male": {
+    "pack": "poses05",
+    "file": "culturalibre_gun_2_male.bvh",
+    "author": "culturalibre",
+    "license": "CC0",
+    "sha256": "60ecac8cec49b34617f0c8af75563bcb17946f45b100ab5699a7e8fd781dcadb"
+  },
+  "culturalibre_gun_3": {
+    "pack": "poses05",
+    "file": "culturalibre_gun_3.bvh",
+    "author": "culturalibre",
+    "license": "CC0",
+    "sha256": "ab83dec424d96bd2be7da7a075e3e27b8c0610bb7ad0f69841ae85f7e7c00144"
+  },
+  "culturalibre_warhammer_01": {
+    "pack": "poses05",
+    "file": "culturalibre_warhammer_01.bvh",
+    "author": "culturalibre",
+    "license": "CC0",
+    "sha256": "0cb78cd521cf444d830557928b751c9ac44e3ea3237df2a4626c7df42e4f9d69"
+  },
+  "gpedroso_boxing": {
+    "pack": "poses05",
+    "file": "gpedroso_boxing.bvh",
+    "author": "gpedroso",
+    "license": "CC0",
+    "sha256": "7decea798d05196fe3c32765c9abe9c750ca93bd47b96c31a1adfb69ba9935c1"
+  },
+  "gpedroso_hadouken": {
+    "pack": "poses05",
+    "file": "gpedroso_hadouken.bvh",
+    "author": "gpedroso",
+    "license": "CC0",
+    "sha256": "6351c7be4db906346c4e0665fc0157c7019b8dc774d595e4ff5c3d5d6fbe5f58"
+  },
+  "gpedroso_ninja_focus": {
+    "pack": "poses05",
+    "file": "gpedroso_ninja_focus.bvh",
+    "author": "gpedroso",
+    "license": "CC0",
+    "sha256": "ac405d81472549a7c12a606421bd1d87bf6e931ef9aaefffb111f3d8ab7c421e"
+  }
+}

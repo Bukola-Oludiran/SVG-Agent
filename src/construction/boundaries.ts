@@ -60,7 +60,21 @@ export function boundaries(polys: P[][]) {
       cells.get(id)!.push(i)
     }
     open = new Map()
-    // A crowded tile is safe to leave unsplit. The winding remains correct.
+    // A busy patch of hair can occupy a single cell. Charging every
+    // vertex in it for every short edge used to starve later contacts
+    // of their split budget, leaving internal diagonals in the brush rim.
+    // Index dense cells lazily on the shorter axis of the query box.
+    const ordered = [new Map<number, number[]>(), new Map<number, number[]>()] as const
+    const lower = (xs:number[], axis:0|1, value:number) => {
+      let a=0,b=xs.length
+      while(a<b){
+        const mid=(a+b)>>>1
+        if(points[xs[mid]!]![axis]<value)a=mid+1
+        else b=mid
+      }
+      return a
+    }
+    // Keep a finite guard against malformed inputs with many shared spans.
     let budget = first.length * 120 + 3000
     for (const [a, b] of first) {
       const p = points[a]!,
@@ -74,11 +88,28 @@ export function boundaries(polys: P[][]) {
           maxY = bin(Math.max(p[1], q[1]) + tol)
         outer: for (let i = minY; i <= maxY; i++)
           for (let j = minX; j <= maxX; j++) {
-            const cell = cells.get(i * (bins + 1) + j)
-            budget -= 1 + (cell?.length ?? 0)
-            if (budget < 0) break outer
+            const id=i*(bins+1)+j
+            let cell = cells.get(id)
+            if (--budget < 0) break outer
             if (!cell) continue
-            for (const c of cell) {
+            let start=0,end=cell.length
+            if(end>48){
+              const axis=Math.abs(p[0]-q[0])<Math.abs(p[1]-q[1])?0:1
+              const map=ordered[axis]
+              let sorted=map.get(id)
+              if(!sorted){
+                sorted=cell.slice().sort((a,b)=>points[a]![axis]-points[b]![axis])
+                map.set(id,sorted)
+              }
+              cell=sorted
+              start=lower(cell,axis,Math.min(p[axis],q[axis])-tol)
+              end=lower(cell,axis,Math.max(p[axis],q[axis])+2*tol)
+              budget-=2*Math.ceil(Math.log2(cell.length))
+            }
+            budget-=end-start
+            if (budget < 0) break outer
+            for(let k=start;k<end;k++){
+              const c=cell[k]!
               if (c === a || c === b) continue
               const r = points[c]!
               if (Math.abs(det(p, q, r)) > tol * d) continue

@@ -1,6 +1,7 @@
 import { curriculum as lessons } from './curriculum'
 import type { Lesson } from './lessons'
 import { examples } from './library'
+import {forceLessons} from './force/lessons'
 import { inkLessons } from './ink-lessons'
 import { vocabulary } from './vocabulary'
 import type { SearchPolicy } from './search-policy'
@@ -150,7 +151,7 @@ const pairs = (words: string[]) => words.slice(1).map((w, i) => words[i] + ' ' +
 function createIndex(cfg: SearchPolicy,extended:boolean) {
   const extra = cfg.terminology === 'studio'
   const df = new Map<string, number>()
-  const list = (extended?[...lessons,...inkLessons]:lessons).map((l) => {
+  const list = (extended?[...lessons,...inkLessons,...forceLessons]:lessons).map((l) => {
     const fields = new Map<string, number>(),
       bigrams = new Set<string>()
     const add = (s: string, w: number, span: boolean) => {

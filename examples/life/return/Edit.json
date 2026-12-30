@@ -1,0 +1,9 @@
+[
+  {"first":1,"last":22,"view":"close"},
+  {"first":23,"last":53,"view":"tower"},
+  {"first":54,"last":80,"view":"close"},
+  {"first":81,"last":108,"view":"tower"},
+  {"first":109,"last":153,"view":"river"},
+  {"first":154,"last":187,"view":"tower"},
+  {"first":188,"last":240,"view":"close"}
+]

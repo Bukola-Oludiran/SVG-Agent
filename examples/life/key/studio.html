@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Key · A Song for Six</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+ <div class="mark"><svg width="54" height="54" viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(42 27 27)"><path d="M24 26v21h7v-4h-3v-3h4v-4h-4V26M21 27q5 4 10 0M24 21a9 9 0 1 1 4 0"/><circle cx="18" cy="22" r="5"/><circle cx="34" cy="22" r="5"/><circle cx="26" cy="23" r="6" fill="#f8f2e8"/><path d="M26 18v5l4 1M26 5l2 7-2 5-2-5Z" fill="currentColor"/></g></svg>
+  <div><div class="kicker">A song for six</div><h1>The Last Key</h1></div>
+ </div>
+ <nav><a href="Art/Exchange.svg">Artwork <span>↗</span></a><a href="The Last Key 4K.mp4">4K film <span>↗</span></a></nav>
+</header>
+<main>
+ <section aria-label="Player">
+   <div class="window" id="stage">
+     <video playsinline muted preload="auto" src="The Last Key.mp4" poster="Art/Opening.jpg" id="film" aria-label="Oru hands the clock key to Ama. Silent film."></video>
+     <img id="drawing" hidden alt="Drawing of the selected pose">
+     <svg id="dots" aria-hidden="true" viewBox="0 0 1920 1080"></svg>
+     <button id="start" aria-label="Play film" title="Play film"><svg width="29" height="29" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3L22 12 6 21Z"/></svg></button>
+     <div class="notice" id="message" hidden role="status"></div>
+   </div>
+   <div class="desk">
+     <div class="rail"><input type="range" id="scrub" min="0" max="239" value="0" aria-label="Exposure"><div id="marks"></div></div>
+     <div class="toolbar">
+       <button class="play" id="play" aria-label="Play" title="Play or pause (space)">
+         <svg viewBox="0 0 24 24"><path id="state" d="M6 3L22 12 6 21Z" fill="currentColor"/></svg>
+       </button>
+       <button id="prev" title="Previous frame (left arrow)" aria-label="Previous frame"><svg viewBox="0 0 24 24"><path d="M6 5V19M18 5L8 12 18 19Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+       <button id="next" title="Next frame (right arrow)" aria-label="Next frame"><svg viewBox="0 0 24 24"><path d="M18 5V19M6 5L16 12 6 19Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+       <output id="counter">001 / 240</output>
+       <span class="space"></span>
+       <select id="speed" aria-label="Playback rate"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option></select>
+       <button id="loop" title="Repeat" aria-pressed="false" aria-label="Repeat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11V8Q3 5 7 5H20M16 1L20 5L16 9M21 13V16Q21 19 17 19H4M8 15L4 19 8 23"/></svg></button>
+       <button id="expand" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button>
+     </div>
+   </div>
+   <div id="takes" class="switch">
+     <button data-take="film" aria-pressed="true">Film</button>
+     <button data-take="wide" aria-pressed="false">Wide shot</button>
+     <button data-take="hands" aria-pressed="false">Hands <small>½ speed</small></button>
+   </div>
+ </section>
+ <aside>
+  <div id="watch">
+    <div class="row"><span class="kicker">Weight transfer</span><b id="time">00.00 s</b></div>
+    <h2 id="chapter">The offer</h2>
+    <p id="cue"></p>
+    <div class="meter"><div id="load"></div></div>
+    <div class="row reading"><span>Oru <b id="give"></b></span><span><b id="take"></b> Ama</span></div>
+    <div class="sites"><div><b>On the ring</b><span id="glove"></span></div><div><b>On the shaft</b><span id="palm"></span></div></div>
+    <label class="check"><input type="checkbox" id="guide">Show contacts and balance point</label>
+    <label class="check path"><input type="checkbox" id="trail">Trace both wrists for ½ second</label>
+    <button id="open" class="primary">Draw this frame <span>↗</span></button>
+    <div class="fine">The bar shows each hand’s share of the weight. The gold cross marks the estimated balance point. <a href="Art/Weight.png" class="study">See the four poses ↗</a></div>
+  </div>
+  <div id="paper" hidden>
+    <div class="row"><span class="kicker">Drawing desk</span><button id="close">Back to film ×</button></div>
+    <h2 id="frameText">Frame</h2>
+    <div class="options">
+    <label>Camera<select id="angle"><option value="wide">Wide shot</option><option value="hands">Hands</option><option value="back">Palm side</option><option value="aloft">From above</option></select></label>
+    <label>Pass<select id="pass"><option value="color">Detailed color</option><option value="flat">Flat color</option><option value="lines">Lines</option><option value="shadows">Shadows</option><option value="ink">Ink</option><option value="structure">Construction</option><option value="form">Form</option><option value="silhouette">Silhouette</option></select></label>
+    </div>
+    <div class="row"><label class="check"><input type="checkbox" id="plain">Plain paper</label>
+     <label class="check"><input type="checkbox" id="quick">Quick proof</label></div>
+    <label class="row range" for="share">Ama’s share <b id="portion"></b></label>
+    <input type="range" id="share" min="0" max="100" step="1">
+    <div class="fine" id="adjust">Adjust pressure once both grips are set.</div>
+    <button class="primary" id="redraw">Redraw <span>↻</span></button>
+    <div class="downloads"><button id="save" disabled>Save SVG</button><button id="rig" disabled>Save pose</button></div>
+    <div class="fine" id="outcome" role="status"></div>
+  </div>
+ </aside>
+</main>
+<section class="beats" aria-label="Key moments">
+ <div class="row"><h3>Follow the key</h3><div class="kicker">Original frame numbers</div></div>
+ <div id="stops"></div>
+</section>
+<footer><span>SVG Agent &nbsp; / &nbsp; OpenToonz</span><span>Phase 02 &nbsp; · &nbsp; 240 frames &nbsp; · &nbsp; 30 fps &nbsp; · &nbsp; Silent</span></footer>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

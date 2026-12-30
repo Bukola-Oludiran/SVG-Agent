@@ -1,0 +1,386 @@
+{
+  "first": 586,
+  "pause": 38,
+  "Doubt": {
+    "id": "Doubt",
+    "speaker": "Oru",
+    "language": "en",
+    "words": "We could go back.",
+    "source": "Sound • English stock voice • Oru • first reading, longer hesitation",
+    "terms": "Synthetic stock speech for A Song for Six, Chapter X. Sound terms apply. No voice clone.",
+    "fps": 30,
+    "frames": 58,
+    "samples": 91418,
+    "hash": "2ffa6ba65af3df3e65920980f7372c6ff32a731433071015b114e9bb2e19d4f5",
+    "timing": {
+      "kind": "rhubarb",
+      "metadata": {
+        "duration": 1.9
+      },
+      "mouthCues": [
+        {
+          "start": 0,
+          "end": 0.19,
+          "value": "X"
+        },
+        {
+          "start": 0.19,
+          "end": 0.42,
+          "value": "F"
+        },
+        {
+          "start": 0.42,
+          "end": 0.49,
+          "value": "B"
+        },
+        {
+          "start": 0.49,
+          "end": 0.91,
+          "value": "X"
+        },
+        {
+          "start": 0.91,
+          "end": 1.03,
+          "value": "B"
+        },
+        {
+          "start": 1.03,
+          "end": 1.17,
+          "value": "E"
+        },
+        {
+          "start": 1.17,
+          "end": 1.25,
+          "value": "A"
+        },
+        {
+          "start": 1.25,
+          "end": 1.53,
+          "value": "C"
+        },
+        {
+          "start": 1.53,
+          "end": 1.74,
+          "value": "B"
+        },
+        {
+          "start": 1.74,
+          "end": 1.9,
+          "value": "X"
+        }
+      ]
+    },
+    "cues": [
+      {
+        "frame": 0,
+        "shape": "rest"
+      },
+      {
+        "frame": 4,
+        "shape": "round"
+      },
+      {
+        "frame": 6,
+        "shape": "teeth"
+      },
+      {
+        "frame": 10,
+        "shape": "round"
+      },
+      {
+        "frame": 13,
+        "shape": "teeth"
+      },
+      {
+        "frame": 16,
+        "shape": "rest"
+      },
+      {
+        "frame": 30,
+        "shape": "teeth"
+      },
+      {
+        "frame": 32,
+        "shape": "round"
+      },
+      {
+        "frame": 37,
+        "shape": "seal"
+      },
+      {
+        "frame": 39,
+        "shape": "open"
+      },
+      {
+        "frame": 44,
+        "shape": "teeth"
+      },
+      {
+        "frame": 48,
+        "shape": "rest"
+      }
+    ]
+  },
+  "Concern": {
+    "id": "Concern",
+    "speaker": "Oru",
+    "language": "en",
+    "words": "We could go back.",
+    "source": "Sound • English stock voice • Oru • second reading, middle words from the first",
+    "terms": "Synthetic stock speech for A Song for Six, Chapter X. Sound terms apply. No voice clone.",
+    "fps": 30,
+    "frames": 46,
+    "samples": 73480,
+    "hash": "f36622088cadabfe86cc3375cdf3be220fbe626ae30532160de6ce1a86dd65e1",
+    "timing": {
+      "kind": "rhubarb",
+      "metadata": {
+        "duration": 1.53
+      },
+      "mouthCues": [
+        {
+          "start": 0,
+          "end": 0.24,
+          "value": "X"
+        },
+        {
+          "start": 0.24,
+          "end": 0.52,
+          "value": "F"
+        },
+        {
+          "start": 0.52,
+          "end": 0.8,
+          "value": "E"
+        },
+        {
+          "start": 0.8,
+          "end": 0.88,
+          "value": "A"
+        },
+        {
+          "start": 0.88,
+          "end": 1.17,
+          "value": "C"
+        },
+        {
+          "start": 1.17,
+          "end": 1.53,
+          "value": "X"
+        }
+      ]
+    },
+    "cues": [
+      {
+        "frame": 0,
+        "shape": "rest"
+      },
+      {
+        "frame": 5,
+        "shape": "round"
+      },
+      {
+        "frame": 8,
+        "shape": "teeth"
+      },
+      {
+        "frame": 13,
+        "shape": "round"
+      },
+      {
+        "frame": 16,
+        "shape": "teeth"
+      },
+      {
+        "frame": 19,
+        "shape": "round"
+      },
+      {
+        "frame": 26,
+        "shape": "seal"
+      },
+      {
+        "frame": 28,
+        "shape": "open"
+      },
+      {
+        "frame": 33,
+        "shape": "teeth"
+      },
+      {
+        "frame": 37,
+        "shape": "rest"
+      }
+    ]
+  },
+  "Goodbye": {
+    "id": "Goodbye",
+    "speaker": "Ama",
+    "language": "en",
+    "words": "I just… I didn't say goodbye.",
+    "source": "Sound • English stock voice • Ama • reply, breath retained",
+    "terms": "Synthetic stock speech for A Song for Six, Chapter X. Sound terms apply. No voice clone.",
+    "fps": 30,
+    "frames": 101,
+    "samples": 160224,
+    "hash": "b0e6042f6f12157f9819464fb52d88665ddceb449b7db54dde01f3e3e6ab90e7",
+    "timing": {
+      "kind": "rhubarb",
+      "metadata": {
+        "duration": 3.33
+      },
+      "mouthCues": [
+        {
+          "start": 0,
+          "end": 0.15,
+          "value": "X"
+        },
+        {
+          "start": 0.15,
+          "end": 0.57,
+          "value": "B"
+        },
+        {
+          "start": 0.57,
+          "end": 0.67,
+          "value": "X"
+        },
+        {
+          "start": 0.67,
+          "end": 0.81,
+          "value": "B"
+        },
+        {
+          "start": 0.81,
+          "end": 1,
+          "value": "D"
+        },
+        {
+          "start": 1,
+          "end": 1.05,
+          "value": "C"
+        },
+        {
+          "start": 1.05,
+          "end": 1.32,
+          "value": "B"
+        },
+        {
+          "start": 1.32,
+          "end": 1.39,
+          "value": "C"
+        },
+        {
+          "start": 1.39,
+          "end": 1.8,
+          "value": "B"
+        },
+        {
+          "start": 1.8,
+          "end": 1.87,
+          "value": "C"
+        },
+        {
+          "start": 1.87,
+          "end": 1.94,
+          "value": "B"
+        },
+        {
+          "start": 1.94,
+          "end": 2.02,
+          "value": "A"
+        },
+        {
+          "start": 2.02,
+          "end": 2.3,
+          "value": "D"
+        },
+        {
+          "start": 2.3,
+          "end": 2.37,
+          "value": "C"
+        },
+        {
+          "start": 2.37,
+          "end": 2.96,
+          "value": "B"
+        },
+        {
+          "start": 2.96,
+          "end": 3.33,
+          "value": "X"
+        }
+      ]
+    },
+    "cues": [
+      {
+        "frame": 0,
+        "shape": "rest"
+      },
+      {
+        "frame": 2,
+        "shape": "open"
+      },
+      {
+        "frame": 6,
+        "shape": "teeth"
+      },
+      {
+        "frame": 9,
+        "shape": "open"
+      },
+      {
+        "frame": 12,
+        "shape": "teeth"
+      },
+      {
+        "frame": 17,
+        "shape": "rest"
+      },
+      {
+        "frame": 39,
+        "shape": "open"
+      },
+      {
+        "frame": 43,
+        "shape": "teeth"
+      },
+      {
+        "frame": 46,
+        "shape": "open"
+      },
+      {
+        "frame": 49,
+        "shape": "teeth"
+      },
+      {
+        "frame": 52,
+        "shape": "open"
+      },
+      {
+        "frame": 55,
+        "shape": "teeth"
+      },
+      {
+        "frame": 57,
+        "shape": "round"
+      },
+      {
+        "frame": 60,
+        "shape": "seal"
+      },
+      {
+        "frame": 62,
+        "shape": "open"
+      },
+      {
+        "frame": 68,
+        "shape": "teeth"
+      },
+      {
+        "frame": 72,
+        "shape": "rest"
+      }
+    ]
+  }
+}

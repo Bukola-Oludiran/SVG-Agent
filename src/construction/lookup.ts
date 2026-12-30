@@ -9,9 +9,9 @@ function lookup(query: string) {
   const signals: string[] = []
   if (
     !q ||
-    /^(?:m\s*[:/]|marvel\s+|buscema\s+)/i.test(q) ||
+    /^(?:[mf]\s*[:/]|force\b|mattesi\b|marvel\s+|buscema\s+)/i.test(q) ||
     lessons.some((l) => l.id === q.toLowerCase() || l.title.toLowerCase() === q.toLowerCase()) ||
-    /^(?:[hrm]\s*(?:pdf|p|page|\.)?\s*\d+)$/i.test(q) ||
+    /^(?:[hrmf]\s*(?:pdf|p|page|\.)?\s*\d+)$/i.test(q) ||
     /\b(first|second|third|fourth|fifth|sixth|seventh) fold\b/i.test(q)
   )
     return { q, signals }
@@ -38,6 +38,17 @@ function lookup(query: string) {
       ),
     )
   if (/\bpepper\s*(?:&|and)\s*carrot\b/i.test(clean)) signals.push('line-weight','shadow')
+  if(/\b(natural (?:poses?|stance|standing|gesture)|weight (?:shift|on one (?:leg|hip))|standing at ease|contrapposto)\b/i.test(clean))
+    signals.push('force-fork','force-rhythm')
+  if(/\b(stiff|wooden|rigid|robotic)\s+(?:poses?|gesture|figure|torso|body|rhythm)\b/i.test(clean))
+    signals.push('force-rhythm','force-torso','force-leader')
+  if(around(/^(?:hand|hands|palm|bench|table|seat|stool|desk|seated)$/, /^(?:supports?|supporting|sit|sits|sitting|weight|rest|resting|lean|leans|leaning|brace|braced|touch)$/))
+    signals.push('force-prop','force-gravity')
+  if(around(/^(?:arm|legs?|limbs?|calf|forearm|outline|contours?)$/, /^(?:tubes?|pipes?|sausage|symmetric|mirrored|parallel|rubber)$/))
+    signals.push('force-straight','force-stagger')
+  if(around(/^(?:sleeves?|cloth|clothing|coat|shirt|garment|jacket|fabric)$/, /^(?:motion|bunches|bend|bending|compressed|tension|anchor|pulls?|wrinkles?)$/))
+    signals.push('force-cloth','force-seam')
+  if(/\b(wing ?beat|wing stroke|flapping|upstroke|downstroke)\b/i.test(clean))signals.push('force-wing')
   const overlap =
     /^(?:overlap(?:s|ped|ping)?|stack(?:s|ed|ing)?|coincid(?:e|es|ent|ing)|merge[ds]?|hide[sn]?|hidden|obscure[sd]?|disappear(?:ed|s|ing)?|together|crowded|crowding|collapse[ds]?|aligned|alignment|vanish(?:es|ed|ing)?|behind|skew(?:ed)?|lopsided)$/
   const scale =

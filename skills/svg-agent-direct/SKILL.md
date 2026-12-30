@@ -1,6 +1,6 @@
 ---
 name: svg-agent-direct
-description: Direct editable SVG-Agent shots, animal courses and films. Stage reveals, control camera projection, hybrid 2D and 3D shots, lighting, particles, sound, continuity and transitions. Review coverage, retakes, offline playback and MP4. Check a separate OpenToonz handoff when used.
+description: Direct editable SVG-Agent shots, animal courses and films. Choose flat art, parallax layers or constructed volumes for each part. Stage reveals, control camera projection, hybrid 2D and 3D shots, lighting, particles, sound, continuity and transitions. Review coverage, retakes, offline playback and MP4. Check a separate OpenToonz handoff when used.
 ---
 
 # Direct an editable short film
@@ -9,7 +9,29 @@ description: Direct editable SVG-Agent shots, animal courses and films. Stage re
 
 Establish the support, major forms and perspective in one camera. Compare the strongest foreshortening at two camera distances with the target scale held fixed. Inspect the silhouette, crop, overlap, light and contact at delivery size. Repeat the check through camera moves. For a Film v1 project, run `scripts/film.sh bounds FILM.json`. Inspect the [edges of the camera view](references/shot.md#check-the-edges-of-the-camera-view) at the reported frames.
 
+For a turn, bank or camera move, [plan the depth of each part](../svg-agent-draw/references/camera-depth.md). Check the camera and the moving part together over the full shot. Choose one method for that part until the cut. Confirm the visible sides and contacts in the final ink. Compare the same frames from both versions with the same timing and sound.
+
 Use `../svg-agent-draw/draw.sh study NEW_FOLDER plan.json` for an actual perspective construction. Follow the [drawing practice](../svg-agent-draw/references/practice.md).
+
+For acting shots, use [the twelve principles](../svg-agent-animate/references/twelve.md). Run `scripts/film.sh twelve guide` for the selected rules. Check each change against the same cut and soundtrack. For a handoff, use the one-based rows from `twelve plan` and audit the rendered OpenToonz Xsheet.
+
+For a chase, read [running through a moving shot](../svg-agent-draw/references/travel.md). Establish the leader, the obstacle and the last safe print. Follow the decision with the eyes. Give each runner a separate landing. Keep the guide in sight through the change of direction.
+
+For a new member of the cast, use [Sena and the station](../svg-agent-draw/references/station.md). Give the character a decision before the reach. Set the gaze, pace and pause for this actor. Check the acting with a fixed camera before cutting to a detail.
+
+For a scene about effort, use [the lantern study](../svg-agent-draw/references/lantern.md). Stay wide from first contact through the step and the return swing. Cut to the hand after the audience sees the recovery. Compare the loads silently in two fixed views before you reveal the labels.
+
+For two views of a physical action, use [one performance in two cameras](../svg-agent-draw/references/return-trip.md). Keep one clock and one set of marks. Let the wide view show the foot that stops the body. Use the reverse view to show the load and the response. Check the silent sequence with guides off first.
+
+For body contact, a passage through scenery, a reveal or a second attempt, read [drawing contact and follow-through](../svg-agent-draw/references/keeper.md). Show the cause and the reaction. Match the angle when the outcome changes. Preserve the outgoing pose. Limit a retake to the shots the edit affects. Distinguish overlap in the camera from a crossing in 3D. Check the gesture from above. Specify which parts of the set are solid. Leave water, light and painted distance out of the test unless the shot gives them a physical role. Inspect a hidden contact with a second view and the same time and pose.
+
+For a reaction or retake across an edit, use [acting through a cut](../svg-agent-draw/references/reactions.md). Protect the performance in set space. Reproject it through the next camera. Replace the affected drawings in an independent OpenToonz project and check the retained exposures and sound.
+
+When one gesture crosses several shots, [keep a fixed point of comparison](../svg-agent-draw/references/below.md). Watch the decision, the contact and the reaction at the same film times. Keep the first take.
+
+For a discovery in moving light, [show what blocks the beam](../svg-agent-draw/references/umbra.md). Keep the source, the object and its shadow in one view before you cut to the result. Hold the fit before you release the mechanism.
+
+For two readings of one line, [compare the silent reactions](../svg-agent-draw/references/farewell.md). Keep the event and its framing fixed. Ask what the actor will do next. Show the key after viewing. Keep the viewer’s words separate from your interpretation.
 
 ## Choose the production system
 

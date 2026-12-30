@@ -36,6 +36,31 @@ function parseFlags(args: string[]): { positional: string[]; flags: Record<strin
 
 async function main() {
   const [cmd, ...rest] = process.argv.slice(2)
+  if (cmd === 'storage') {
+    if (rest[0] === 'produce') {
+      const {produce} = await import('./examples/life/return/compact.mts')
+      return produce(rest.slice(1))
+    }
+    if (rest[0] === 'recover') {
+      const {recoveryCommand} = await import('./src/film/storage/recover.ts')
+      return recoveryCommand(rest.slice(1))
+    }
+    const {storageCommand} = await import('./src/film/storage/cli.ts')
+    try {
+      await storageCommand(rest)
+    } catch (error) {
+      if (error instanceof Error && /readonly database/i.test(error.message)) {
+        console.error('If a save stopped, keep the journal beside the catalog and use storage recover FILE --out NEW_DIR.')
+      }
+      throw error
+    }
+    if (!rest.length || rest[0] === 'help' || rest.includes('--help')) {
+      const {instructions} = await import('./examples/life/return/compact.mts')
+      const {usage} = await import('./src/film/storage/recover.ts')
+      console.log(instructions, '\n' + usage)
+    }
+    return
+  }
   const { positional, flags } = parseFlags(rest)
   if (cmd === 'construct') {
     const { constructionCommand } = await import('./src/tools/construction-cli')
@@ -211,7 +236,7 @@ async function main() {
     return
   }
 
-  console.error('commands: construct (drawing systems), illustration (review static SVG), scenery (editable landscapes), project (editable artwork), agent (dedicated agent), generate (legacy pipeline), render (deterministic)')
+  console.error('commands: storage (compact takes), construct (drawing systems), illustration (review static SVG), scenery (editable landscapes), project (editable artwork), agent (dedicated agent), generate (legacy pipeline), render (deterministic)')
   process.exit(1)
 }
 

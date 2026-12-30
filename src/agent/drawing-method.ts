@@ -104,7 +104,7 @@ export function drawingMethodTool(store?: DesignStore) {
       ),
       at: Type.Optional(Type.Tuple([Type.Number(),Type.Number()],{description:'Point on a single drawing for surfaces. Edges at ±1, Y up. Closest mesh first.'})),
       trace: Type.Optional(Type.String({maxLength:65536,description:'JSON stroke or array for prepare or measure. Use mesh, index, id, points, width and load. Page coordinates after framing.'})),
-      performance: Type.Optional(Type.String({maxLength:8192,description:'Use with prepare or measure. JSON with design, outline, accent, action, depth, acting, scene, fit or finish. Example {"action":{"beat":"bound"},"finish":{"mode":"both"}}. Use schema performance.'})),
+      performance: Type.Optional(Type.String({maxLength:8192,description:'Use with prepare or measure. JSON with design, outline, accent, action, force, depth, acting, scene, fit or finish. Example {"action":{"beat":"bound"},"finish":{"mode":"both"}}. Use schema performance.'})),
       pose: Type.Optional(Type.String({maxLength:2048,description:'Use with measure or prepare. JSON such as {"intent":"drive","actor":"oru","carryWrist":"both"}. Preserve fixed contacts by omitting carryWrist. Set take to select a rough.'})),
       head: Type.Optional(Type.String({maxLength:2048,description:'For prepare or measure, isolate a head with JSON settings. Use {"actor":"oru","view":"right-profile"} or provide yaw and pitch. Bare and volumes default to true.'})),
       sections:Type.Optional(Type.Boolean({description:'Report front and side errors on the isolated full volume head. Use head to choose an actor.'})),

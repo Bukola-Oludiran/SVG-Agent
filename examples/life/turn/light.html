@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Light on the cheek · A Song for Six</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#211d30;--paper:#fffcf6;--teal:#066b76;--rust:#ad3826;--rule:#d8d0c3;--mono:Menlo,Consolas,monospace;color-scheme:light}
+body{margin:0 auto;max-width:1360px;padding:clamp(16px,3.3vw,52px);font:16px/1.46 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--navy);background:var(--paper)}
+h1,h2,p{margin:0}h1{font:normal clamp(34px,4.7vw,62px)/1.04 Georgia,serif;letter-spacing:-1px}
+p{color:#515462;max-width:72ch}header,section,nav,footer,.label,.buttons,aside,.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,section,nav,footer,.label{justify-content:space-between}
+header,.label,output,.tag,footer{font:600 12px/1.35 var(--mono);text-transform:uppercase;letter-spacing:1.3px;color:var(--rust)}
+section{margin:18px 0 20px;align-items:end;border-bottom:2px solid var(--navy);padding-bottom:18px}
+section p{margin-top:12px;font-size:17px}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+button,select{appearance:none;font-family:inherit;line-height:1.25;font-weight:600;font-size:14px;min-height:41px;border:1px solid var(--rule);border-radius:6px;background:none;padding:10px 15px;color:var(--navy);cursor:pointer}
+button:hover{background:#f4ebdf}button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--paper)}
+:focus-visible{outline:3px solid #199da8;outline-offset:3px}.buttons{gap:6px}
+figure{margin:0;min-width:0}article{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,2.1vw,30px)}
+canvas{display:block;max-width:100%;width:100%;aspect-ratio:828/576;background:#e2ddd6;touch-action:pan-y;cursor:ew-resize;border-radius:5px}
+.label{margin:2px 0 12px}.label span:last-child{color:#545263;font-size:11px}
+figure+figure .label,output,.tag{color:var(--teal)}
+nav{border-bottom:1px solid var(--rule);padding:16px 0;margin-bottom:19px;gap:20px}
+nav label{flex:1;min-width:220px}.bar{gap:11px;justify-content:space-between;margin:0 0 6px;font-weight:600;font-size:15px}
+input{width:100%;margin:0;accent-color:var(--teal)}aside{justify-content:space-between;align-items:baseline;gap:9px}
+aside p{font-size:15px;max-width:74ch}.tag{margin-bottom:6px}
+#score{font:normal clamp(27px,3.3vw,39px) Georgia,serif}
+footer{margin-top:25px;padding-top:15px;border-top:1px solid var(--rule);font-size:11px;color:#585564}
+@media(max-width:710px){article{grid-template-columns:1fr;gap:14px}body{font-size:14px}header,.label{font-size:10px}section p{font-size:15px}section{margin-bottom:15px}nav{gap:12px}nav label{flex-basis:100%}}
+</style>
+<body>
+<header><span>A Song for Six &nbsp; / &nbsp; Study 03</span><a href="Studio.html">Back to One Turn ↗</a></header>
+<section>
+<div><h1>Light on the cheek</h1><p>Move the light across the face. Watch the patch beside the mouth.</p></div>
+<div class="buttons"><button id="oru" aria-pressed="true">Oru</button><button id="ama" aria-pressed="false">Ama</button></div>
+</section>
+<article>
+<figure><div class="label"><span>Earlier surface</span><span>01</span></div><canvas width="828" height="576" id="before" aria-label="Earlier cheek surface"></canvas></figure>
+<figure><div class="label"><span>Revised surface</span><span>02</span></div><canvas width="828" height="576" id="after" aria-label="Revised cheek surface"></canvas></figure>
+</article>
+<nav aria-label="Light controls">
+<label><span class="bar">Light angle <output id="angle" for="az"></output></span><input type="range" id="az" min="-85" max="85" step=".1" value="-38.7"></label>
+<label><span class="bar">Light height <output id="height" for="alt"></output></span><input type="range" id="alt" min="-60" max="85" step=".1" value="40"></label>
+<div class="buttons"><button id="soft" aria-pressed="true">Soft</button><button id="steps" aria-pressed="false">Two tones</button><button id="reset">Original light</button></div>
+</nav>
+<aside>
+<div><div class="tag">Return of light &nbsp; / &nbsp; Original light</div><div id="score" aria-live="polite">Loading…</div></div>
+<p>At the original light angle, the old cheek turned away from the light and then back toward it. The number measures that second rise in brightness. It averages 29 vertical cuts beside the mouth. A smaller rise gives a smoother transition to the jaw.</p>
+</aside>
+<footer><span>Camera 32° &nbsp; / &nbsp; Elevation 5°</span><span>One material &nbsp; / &nbsp; No cast shadows</span></footer>
+<script>/*APP*/</script>
+</body></html>

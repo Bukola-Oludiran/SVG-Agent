@@ -1,6 +1,6 @@
 ---
 name: svg-agent-rig
-description: Rig SVG-Agent artwork with moving sockets, joint limits, inverse kinematics, planted supports, grip and depth checks. Bind pivots, paths, textured meshes and moving paint. Plan turns, overlap, projected contacts and changes in visibility.
+description: Rig SVG-Agent artwork with moving sockets, joint limits, inverse kinematics, planted supports, weight transfer, grip and depth checks. Bind pivots, paths, textured meshes and moving paint. Plan turns, overlap, projected contacts and changes in visibility.
 ---
 
 # Plan a rig for the drawing
@@ -10,6 +10,40 @@ description: Rig SVG-Agent artwork with moving sockets, joint limits, inverse ki
 Set bone lengths, sockets, cross sections and supports on the constructed volumes. Preserve these lengths through a turn. Check foreshortening, overlap and contact in the actual camera before binding paint. Compare the visible contours at the shortest projected reach and at full extension.
 
 Use `../svg-agent-draw/draw.sh study NEW_FOLDER plan.json` on a matching construction plan. Follow the [drawing practice](../svg-agent-draw/references/practice.md).
+
+For a moving camera and a running pair, read [running through a moving shot](../svg-agent-draw/references/travel.md). Solve the feet on the course and fit the pelvis to the ankles. Test the projected sole against its stationary mark. Keep any object in the hand attached to its measured pads.
+
+For a new cast member or a load on a moving glove, use [Sena and the station](../svg-agent-draw/references/station.md). Keep identity separate from build. Bind earrings to the lobes, boards to the shoulders and buttons to the chest. Place both bird feet on the hand surface and follow the moving contact points.
+
+For a hand tapping a hard surface, [check each strike and the recoil](../svg-agent-draw/references/below.md). Track the grip in the key’s coordinates. Keep the glass fixed. Test the whole interval between the two hits.
+
+When a moving object hides part of an actor, [separate contact from camera cover](../svg-agent-draw/references/umbra.md). Sweep the housing against the head, hands and costume. Compare the camera depths separately.
+
+For a hanging load on a moving floor, use [the lantern study](../svg-agent-draw/references/lantern.md). Seat the pads on the spindle. Let the bail rotate around it. Solve the swing in world coordinates. Check the planted heel and toe in the deck frame and both views.
+
+For an exchange or a turn with a carried prop, use [shared actions](../svg-agent-draw/references/return-trip.md). Bind the owner keys to the grip. Keep separate marks for heel, toe and finger contact. Fit the same prop to either actor. Test the free wrist against the dressed body during the change.
+
+For body or set collisions, braking, moving targets or a swimming animal, read [drawing contact and follow-through](../svg-agent-draw/references/keeper.md). Check the changing heel pivot, the two attachment frames and fixed link lengths. Test the same action from a second angle. Keep the loaded fingers in prop coordinates. Route the free arm around the body. Fit the collar to the moving jaw. Route the recovery boot around the other cuff. Let each thigh lift its side of the hem. Fix the knot to the outer layer. Give the tails separate roots. Register physical scenery in the same world frame as the feet.
+
+For a landing, follow [acting through a cut](../svg-agent-draw/references/reactions.md). Bind two support marks to the printed palm. Check both feet against the glove, the other actor's grip and the foot plants with `../svg-agent-draw/draw.sh construct response clock --frame 360 --check --json`.
+
+For a loaded turn, use [movement under load](../svg-agent-draw/references/winding.md). Fix the supporting palm in the set and the gripping pads on the key. Fit the elbow and shoulder to each wrist. Check the heel, toe, slot and wrist contacts with `../svg-agent-draw/draw.sh construct winding clock --frame 240 --check --json`.
+
+For a handoff, use [pad contact and wrist support](../svg-agent-draw/references/weight.md). Fit both hands in one prop frame. Work back from the palm to the elbow and shoulder. Check gap, slip, reach and intersections with `../svg-agent-draw/draw.sh construct handoff key --frame 170 --check --json`.
+
+For weight transfer, follow [gesture and support](../svg-agent-draw/references/force.md). Mark touch, load and drive separately. Solve from a free starting figure each time. Lock the foot and palm pads before moving the pelvis. Compare the margins with and without the prop. Verify the pad on the drawn surface. Use `../svg-agent-draw/draw.sh construct force ama --beat sit --out SEAT` for a seat contact.
+
+For head motion, follow [the neck controls](../svg-agent-draw/references/neck.md). Turn the chest, then the neck, then adjust the head. Preserve the original eye line with `neckTurnTo` when converting an existing pose. Rebuild each key from its source. Check the three link lengths, the changing gap under the jaw and the collar contact. Use [one head in every view](../svg-agent-draw/references/turn.md). Hold the cranial mount fixed in head space as you switch passes. Let the jaw turn at its own hinge.
+
+For a shoulder correction, read [the fitted shoulder controls](../svg-agent-draw/references/shoulders.md). In `construct life`, set `shoulder` to `follow` for a reach, `brace` for a planted support, or `fixed` for a locked socket. Rotate `collar` and `socket` independently with `--move` for precise direction. Verify both link lengths and the wrist residual in `report.json` before keying an action.
+
+For a posed MakeHuman body, use the [natural pose study](../svg-agent-draw/references/life.md). Run `../svg-agent-draw/draw.sh construct life ama --pose tea-break --view 5 --compare --out SEATED`. Read the 3D joints and reach residuals in `report.json`. Hold contact markers as a group. Use `--direct` to shift weight with fixed feet. Check `reachLimited` and the bend from another camera before binding the pose.
+
+For a MakeHuman or MPFB rest reference, read [the joint comparison](../svg-agent-draw/references/force.md#check-the-elbow-and-knee-against-a-rest-rig). Compare the elbow and knee using 3D joint centers. Keep total reach and target positions fixed. Check the new bend and contacts before transferring a measurement to the cast.
+
+Use a [shared exposure clock](../svg-agent-animate/references/twelve.md) for actors in contact. Give the face separate construction and ink limits. Project the globe, both lids and the nasal silhouette at each changed pose. Check the [far eye](../svg-agent-draw/references/head-construction.md) after the final head roll.
+
+For a speaking rig, [follow the jaw and hands through the shot](../svg-agent-draw/references/farewell.md). Check the tooth gap as well as the lip opening. Aim both eyes at a point on the set. Check both people and the areas below the camera frame through each turn.
 
 ## Choose a rig from the engine
 

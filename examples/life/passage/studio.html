@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where the River Climbs • A Song for Six</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header class="mast">
+  <div class="mark">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="1.4"/><path fill="currentColor" d="M32 1l3 8-3 5-3-5zM9 30l13-4c6-11 13-2 20-5l8-4c-5 9-10 12-15 13l18-5c-4 6-10 8-15 9l14-2c-4 4-8 6-15 6l11 6-16-4C18 38 31 30 9 30M32 46l3 7-3 10-3-10z"/><circle cx="27" cy="26" r="1.8" fill="var(--paper)"/></svg>
+    <div><span class="cap">A Song for Six &nbsp; / &nbsp; Chapter V</span><h1>Where the River Climbs</h1></div>
+  </div>
+  <nav><a href="Where%20the%20River%20Climbs%204K.mp4">4K film ↗</a><button id="native" aria-haspopup="dialog">OpenToonz</button><a href="Source.zip" download>Source ↓</a></nav>
+</header>
+<main>
+<section id="projection" aria-label="Film">
+ <div id="screen" class="screen" tabindex="0">
+   <video id="one" aria-label="First take" preload="auto" playsinline src="Where%20the%20River%20Climbs.mp4"></video>
+   <video id="two" aria-label="Second take" preload="metadata" playsinline hidden muted src="Second%20Take.mp4"></video>
+   <img id="cover" src="Cover.jpg" alt="Oru and Ama leap over the canal after a mechanical kingfisher."/>
+   <img id="art" hidden alt="A new drawing from the selected frame"/>
+   <svg id="trace" viewBox="0 0 1920 1080" aria-label="Projected paths and contacts" hidden></svg>
+   <div id="wipe" hidden><span>A</span><span>B</span><div id="seam"></div><input aria-label="Reveal more of the first take" title="Slide left or right to compare the two takes" type="range" id="split" min="0" max="100" value="50"></div>
+   <button id="begin" aria-label="Start the film"><svg viewBox="0 0 40 40"><path d="M13 7l21 13-21 13Z"/></svg></button>
+   <div id="info" role="status" hidden></div>
+ </div>
+ <div class="transport">
+   <div id="timeline"><div id="ticks" aria-hidden="true"></div><input id="seek" type="range" min="1" max="750" value="1" step="1" aria-label="Frame"/></div>
+   <div class="keys">
+    <button id="go" class="solid">Play</button>
+    <button id="prev" aria-label="Previous frame" title="Left arrow">‹</button>
+    <button id="next" aria-label="Next frame" title="Right arrow">›</button>
+    <output id="time">00:00:00</output>
+    <label class="field">Frame <input id="row" type="number" min="1" max="750" value="1" aria-label="Go to frame"> / 750</label>
+    <div class="fill"></div>
+    <select id="speed" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="1.5">1½×</option></select>
+    <button id="audio" aria-label="Mute sound">Sound on</button>
+    <button id="full" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+   </div>
+ </div>
+ <div class="shots" id="shots" aria-label="Shots"></div>
+</section>
+<aside>
+ <div class="tabs" role="group" aria-label="View"><button id="watch" aria-pressed="true">Watch</button><button id="compare" aria-pressed="false">Compare</button><button id="draw" aria-pressed="false">Draw</button></div>
+ <div class="side">
+   <div id="view">
+    <p class="cap" id="number">01 / 10</p>
+    <h2 id="title">The invitation</h2>
+    <p id="note">The kingfisher whistles twice and springs from Oru’s glove. Ama still holds the key.</p>
+    <div id="choice">
+      <button id="a" class="choice" aria-pressed="true"><b><i>A</i> Low angle</b><small>Stay level with Oru across the gap.</small></button>
+      <button id="b" class="choice" aria-pressed="false"><b><i>B</i> High angle</b><small>Look down at the first landing. The bird banks more steeply.</small></button>
+    </div>
+    <div id="sides" hidden>
+      <p>Drag to compare the two views. Step through the jump with the arrow keys.</p>
+      <button class="jump" data-frame="372">Oru pushes off <span>372 ↗</span></button>
+      <button class="jump" data-frame="409">Over the water <span>409 ↗</span></button>
+      <button class="jump" data-frame="433">Ama lands <span>433 ↗</span></button>
+      <p id="delta"></p>
+    </div>
+    <div id="meter">
+     <div class="cap">Jump to a frame</div>
+     <div id="moments"></div>
+     <label class="traceSwitch"><input id="trails" type="checkbox">Trace the motion</label>
+     <div id="legend" hidden><div><i></i>Oru &nbsp; <i></i>Ama &nbsp; <i></i>Bird</div><span id="guide"></span></div>
+    </div>
+    <small class="hint">Space to play &nbsp;·&nbsp; ← → to step</small>
+    <p class="keysLink"><a href="Studies/Key%20poses.mp4">Watch the 106 key poses ↗</a></p>
+   </div>
+   <div id="bench" hidden>
+     <p class="cap" id="drawing">New drawing</p>
+     <div class="controls">
+       <div class="buttonbar"><button data-frame="372">Launch</button><button data-frame="409">Flight</button><button data-frame="433">Landing</button></div>
+       <label>Bird bank <output id="bankOut">0°</output><input type="range" id="bank" min="-21" max="21" step="1" value="0"></label>
+       <label>Camera turn <output id="orbitOut">0°</output><input type="range" id="orbit" min="-14" max="14" step="1" value="0"></label>
+       <label>Camera height <output id="heightOut">0°</output><input type="range" id="height" min="-8" max="9" step="1" value="0"></label>
+       <label>Arm swing <output id="energyOut">100%</output><input type="range" id="energy" min="66" max="113" step="1" value="100"></label>
+       <div class="fields"><select id="paint" aria-label="Drawing pass"><option value="color">Color</option><option value="flat">Flat</option><option value="lines">Lines</option><option value="shadows">Shadows</option><option value="silhouette">Silhouette</option></select>
+       <select id="layer" aria-label="Layer"><option value="all">All layers</option><option value="cast">Cast only</option><option>Ama</option><option>Oru</option><option>Kingfisher</option><option>City</option><option>River</option><option>Shadows</option><option>Light</option></select></div>
+     </div>
+     <p id="advice"></p>
+     <div class="fields"><button class="solid" id="render">Draw in detail</button><button id="reset">Reset</button></div>
+     <div id="files"><a id="save" download hidden>SVG ↓</a><a id="params" download hidden>Frame ↓</a><a id="take" download>Take ↓</a></div>
+     <small id="result" aria-live="polite"></small>
+   </div>
+ </div>
+</aside>
+</main>
+<footer><span>SVG Agent &nbsp; / &nbsp; OpenToonz</span><span>25 seconds &nbsp;·&nbsp; 30 fps &nbsp;·&nbsp; Stereo &nbsp;·&nbsp; Detailed color</span></footer>
+<dialog id="projects" aria-labelledby="projectTitle">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <p class="cap">Seven layers &nbsp; / &nbsp; 1920 × 1080</p>
+  <h2 id="projectTitle">Open in OpenToonz</h2>
+  <p>Open <b>Where the River Climbs.tnz</b> from one of these folders. Keep the full project together so OpenToonz can find the drawings and sound.</p>
+  <p><a href="OpenToonz/scenes/">First take</a><br><code>OpenToonz/scenes/</code></p>
+  <p><a href="Second%20Take/OpenToonz/scenes/">Second take</a><br><code>Second Take/OpenToonz/scenes/</code></p>
+  <p>Each folder also includes <b>Key poses.tnz</b> and <b>Exposure edits.tnz</b>. The three scenes within a take share the same drawings.</p>
+  <a href="Studies/Key%20poses.mp4">Watch the 106 key poses ↗</a>
+</dialog>
+<script>/*SCRIPT*/</script>
+</body></html>

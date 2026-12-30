@@ -1,0 +1,263 @@
+{
+  "kind": "force-contour",
+  "title": "Draw the long stroke and the return stroke of a lower limb",
+  "seed": {
+    "shin": "base",
+    "forearm": "base",
+    "share": "equal",
+    "time": "center",
+    "offset": "none"
+  },
+  "policy": {
+    "shin": "bold",
+    "forearm": "base",
+    "share": "moderate",
+    "time": "center",
+    "offset": "none"
+  },
+  "metric": "Mean absolute error in mean end widths across both edges at 25%, 50% and 75% along a designated shaft. SkillOpt maximizes 1 minus this error. Stronger side is identified first. The score describes stroke geometry only.",
+  "train": {
+    "count": 17,
+    "first": {
+      "soft": 0.8197058823529412,
+      "mae": 0.18029411764705883,
+      "hard": 0.47058823529411764
+    },
+    "selected": {
+      "soft": 0.8453519588235294,
+      "mae": 0.1546480411764706,
+      "hard": 0.5882352941176471
+    },
+    "gain": 0.02564607647058824,
+    "wins": 14,
+    "ties": 0,
+    "losses": 3
+  },
+  "validation": {
+    "count": 5,
+    "first": {
+      "soft": 0.80116666,
+      "mae": 0.19883334000000003,
+      "hard": 0.6
+    },
+    "selected": {
+      "soft": 0.84426334,
+      "mae": 0.15573666,
+      "hard": 0.8
+    },
+    "gain": 0.043096679999999984,
+    "wins": 4,
+    "ties": 0,
+    "losses": 1
+  },
+  "test": {
+    "count": 11,
+    "first": {
+      "soft": 0.7213636454545455,
+      "mae": 0.27863635454545455,
+      "hard": 0.2727272727272727
+    },
+    "selected": {
+      "soft": 0.7461212090909091,
+      "mae": 0.25387879090909093,
+      "hard": 0.2727272727272727
+    },
+    "gain": 0.024757563636363642,
+    "wins": 7,
+    "ties": 0,
+    "losses": 4
+  },
+  "families": {
+    "forearm": {
+      "count": 2,
+      "first": {
+        "soft": 0.82083335,
+        "mae": 0.17916665,
+        "hard": 0.5
+      },
+      "selected": {
+        "soft": 0.8433167,
+        "mae": 0.1566833,
+        "hard": 0.5
+      },
+      "gain": 0.022483350000000013,
+      "wins": 2,
+      "ties": 0,
+      "losses": 0
+    },
+    "shin": {
+      "count": 9,
+      "first": {
+        "soft": 0.6992592666666667,
+        "mae": 0.30074073333333334,
+        "hard": 0.2222222222222222
+      },
+      "selected": {
+        "soft": 0.7245222111111111,
+        "mae": 0.2754777888888889,
+        "hard": 0.2222222222222222
+      },
+      "gain": 0.02526294444444445,
+      "wins": 5,
+      "ties": 0,
+      "losses": 4
+    }
+  },
+  "cases": [
+    {
+      "id": "112-leg1",
+      "family": "shin",
+      "first": {
+        "soft": 0.885,
+        "mae": 0.115,
+        "hard": 1
+      },
+      "selected": {
+        "soft": 0.8564833,
+        "mae": 0.1435167,
+        "hard": 1
+      }
+    },
+    {
+      "id": "112-leg2",
+      "family": "shin",
+      "first": {
+        "soft": 0.8266667,
+        "mae": 0.1733333,
+        "hard": 0
+      },
+      "selected": {
+        "soft": 0.8158333,
+        "mae": 0.1841667,
+        "hard": 0
+      }
+    },
+    {
+      "id": "123-leg1",
+      "family": "shin",
+      "first": {
+        "soft": 0.815,
+        "mae": 0.185,
+        "hard": 0
+      },
+      "selected": {
+        "soft": 0.7158333,
+        "mae": 0.2841667,
+        "hard": 0
+      }
+    },
+    {
+      "id": "123-leg2",
+      "family": "shin",
+      "first": {
+        "soft": 0.85,
+        "mae": 0.15,
+        "hard": 1
+      },
+      "selected": {
+        "soft": 0.91685,
+        "mae": 0.08315,
+        "hard": 1
+      }
+    },
+    {
+      "id": "128-leg1",
+      "family": "shin",
+      "first": {
+        "soft": 0.6566667,
+        "mae": 0.3433333,
+        "hard": 0
+      },
+      "selected": {
+        "soft": 0.74485,
+        "mae": 0.25515,
+        "hard": 0
+      }
+    },
+    {
+      "id": "128-leg2",
+      "family": "shin",
+      "first": {
+        "soft": 0.6566667,
+        "mae": 0.3433333,
+        "hard": 0
+      },
+      "selected": {
+        "soft": 0.6275,
+        "mae": 0.3725,
+        "hard": 0
+      }
+    },
+    {
+      "id": "129-leg1",
+      "family": "shin",
+      "first": {
+        "soft": 0.5933333,
+        "mae": 0.4066667,
+        "hard": 0
+      },
+      "selected": {
+        "soft": 0.6706833,
+        "mae": 0.3293167,
+        "hard": 0
+      }
+    },
+    {
+      "id": "129-leg2",
+      "family": "shin",
+      "first": {
+        "soft": 0.5583333,
+        "mae": 0.4416667,
+        "hard": 0
+      },
+      "selected": {
+        "soft": 0.6396667,
+        "mae": 0.3603333,
+        "hard": 0
+      }
+    },
+    {
+      "id": "129-arm",
+      "family": "forearm",
+      "first": {
+        "soft": 0.89,
+        "mae": 0.11,
+        "hard": 1
+      },
+      "selected": {
+        "soft": 0.9109667,
+        "mae": 0.0890333,
+        "hard": 1
+      }
+    },
+    {
+      "id": "131-leg",
+      "family": "shin",
+      "first": {
+        "soft": 0.4516667,
+        "mae": 0.5483333,
+        "hard": 0
+      },
+      "selected": {
+        "soft": 0.533,
+        "mae": 0.467,
+        "hard": 0
+      }
+    },
+    {
+      "id": "131-arm",
+      "family": "forearm",
+      "first": {
+        "soft": 0.7516667,
+        "mae": 0.2483333,
+        "hard": 0
+      },
+      "selected": {
+        "soft": 0.7756667,
+        "mae": 0.2243333,
+        "hard": 0
+      }
+    }
+  ],
+  "testSha256": "7065ccc4d75a53b774dd8e1a3306fb65cb1012325c9040c8487f67a8b005d5e6"
+}

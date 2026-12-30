@@ -1,0 +1,352 @@
+{
+  "method": "Distance in 3D between corresponding stage joints after solving each figure. Distances in head lengths. Only the segment shares change. Gaze, timing and total reach stay fixed. Motion has no ground-truth poses.",
+  "sourceSha256": "8b949de35c2dd70dbb5094e57a8586c3b9a9f650775a293212581a8f67be6797",
+  "control": {
+    "forearmShare": 0.45565749235474007,
+    "shinShare": 0.49
+  },
+  "reference": {
+    "forearmShare": 0.49632114384167814,
+    "shinShare": 0.5082052337851982
+  },
+  "comparisons": 1728,
+  "dropped": 0,
+  "rows": [
+    {
+      "id": "oru-ready",
+      "side": "left",
+      "beat": "listen",
+      "frames": 108,
+      "dropped": 0,
+      "maxDrift": 9.222205069512407e-16,
+      "maxMiss": 4.577566798522237e-16,
+      "maxElbow": 0.46870585605674675,
+      "maxKnee": 0.062071446070577636,
+      "key": {
+        "frame": 61,
+        "elbow": 0.4453718702139288,
+        "knee": 0.062071446070577636,
+        "shoulder": 0.042135951989093354,
+        "wrist": 0,
+        "ankle": 0,
+        "drift": 4.440892098500626e-16,
+        "residual": 4.443059973708341e-16
+      }
+    },
+    {
+      "id": "oru-ready",
+      "side": "left",
+      "beat": "bench",
+      "frames": 108,
+      "dropped": 0,
+      "maxDrift": 9.036560719766055e-16,
+      "maxMiss": 4.965068306494546e-16,
+      "maxElbow": 0.1476076338843308,
+      "maxKnee": 0.06430178587928015,
+      "key": {
+        "frame": 44,
+        "elbow": 0.1476076338843308,
+        "knee": 0.06430178587928015,
+        "shoulder": 0.011600573152555577,
+        "wrist": 0,
+        "ankle": 0,
+        "drift": 7.108895957933346e-16,
+        "residual": 2.220446049250313e-16
+      }
+    },
+    {
+      "id": "oru-ready",
+      "side": "right",
+      "beat": "listen",
+      "frames": 108,
+      "dropped": 0,
+      "maxDrift": 9.222205069512407e-16,
+      "maxMiss": 4.577566798522237e-16,
+      "maxElbow": 0.4687058562740412,
+      "maxKnee": 0.062071446070577636,
+      "key": {
+        "frame": 61,
+        "elbow": 0.4453718704039717,
+        "knee": 0.062071446070577636,
+        "shoulder": 0.04213595203641978,
+        "wrist": 0,
+        "ankle": 0,
+        "drift": 4.440892098500626e-16,
+        "residual": 4.443059973708341e-16
+      }
+    },
+    {
+      "id": "oru-ready",
+      "side": "right",
+      "beat": "bench",
+      "frames": 108,
+      "dropped": 0,
+      "maxDrift": 9.036560719766055e-16,
+      "maxMiss": 4.965068306494546e-16,
+      "maxElbow": 0.14760763386633255,
+      "maxKnee": 0.06430178587928015,
+      "key": {
+        "frame": 44,
+        "elbow": 0.14760763386633255,
+        "knee": 0.06430178587928015,
+        "shoulder": 0.01160057314671391,
+        "wrist": 0,
+        "ankle": 0,
+        "drift": 4.577566798522237e-16,
+        "residual": 0
+      }
+    },
+    {
+      "id": "ama",
+      "side": "left",
+      "beat": "listen",
+      "frames": 108,
+      "dropped": 0,
+      "maxDrift": 8.95090418262362e-16,
+      "maxMiss": 8.881784197001252e-16,
+      "maxElbow": 0.36922891240473804,
+      "maxKnee": 0.05265034629187081,
+      "key": {
+        "frame": 61,
+        "elbow": 0.3502744741677105,
+        "knee": 0.05265034629187081,
+        "shoulder": 0.03766128787359658,
+        "wrist": 2.220446049250313e-16,
+        "ankle": 0,
+        "drift": 2.482534153247273e-16,
+        "residual": 1.1102230246251565e-16
+      }
+    },
+    {
+      "id": "ama",
+      "side": "left",
+      "beat": "bench",
+      "frames": 108,
+      "dropped": 0,
+      "maxDrift": 8.968100940422724e-16,
+      "maxMiss": 5.389157964038493e-16,
+      "maxElbow": 0.12127978837523554,
+      "maxKnee": 0.05635914601874176,
+      "key": {
+        "frame": 44,
+        "elbow": 0.12127978837523554,
+        "knee": 0.05635914601874176,
+        "shoulder": 0.010444668990504972,
+        "wrist": 0,
+        "ankle": 0,
+        "drift": 2.618455766672135e-16,
+        "residual": 5.551115123125783e-17
+      }
+    },
+    {
+      "id": "ama",
+      "side": "right",
+      "beat": "listen",
+      "frames": 108,
+      "dropped": 0,
+      "maxDrift": 8.95090418262362e-16,
+      "maxMiss": 8.881784197001252e-16,
+      "maxElbow": 0.3692289100466775,
+      "maxKnee": 0.05265034629187081,
+      "key": {
+        "frame": 61,
+        "elbow": 0.3502744723653639,
+        "knee": 0.05265034629187081,
+        "shoulder": 0.037661288077374046,
+        "wrist": 0,
+        "ankle": 0,
+        "drift": 2.482534153247273e-16,
+        "residual": 0
+      }
+    },
+    {
+      "id": "ama",
+      "side": "right",
+      "beat": "bench",
+      "frames": 108,
+      "dropped": 0,
+      "maxDrift": 8.968100940422724e-16,
+      "maxMiss": 5.23691153334427e-16,
+      "maxElbow": 0.12127978838947895,
+      "maxKnee": 0.05635914601874176,
+      "key": {
+        "frame": 44,
+        "elbow": 0.12127978838947895,
+        "knee": 0.05635914601874176,
+        "shoulder": 0.010444669049271433,
+        "wrist": 0,
+        "ankle": 0,
+        "drift": 3.2487068343022356e-16,
+        "residual": 5.551115123125783e-17
+      }
+    },
+    {
+      "id": "miro",
+      "side": "left",
+      "beat": "listen",
+      "frames": 108,
+      "dropped": 0,
+      "maxDrift": 1.3517848686956845e-15,
+      "maxMiss": 4.996003610813204e-16,
+      "maxElbow": 0.5406027710349699,
+      "maxKnee": 0.06784811385703331,
+      "key": {
+        "frame": 61,
+        "elbow": 0.5163603471555155,
+        "knee": 0.06784811385703331,
+        "shoulder": 0.04353129586258877,
+        "wrist": 0,
+        "ankle": 0,
+        "drift": 1.5700924586837752e-16,
+        "residual": 2.7755575615628914e-17
+      }
+    },
+    {
+      "id": "miro",
+      "side": "left",
+      "beat": "bench",
+      "frames": 108,
+      "dropped": 0,
+      "maxDrift": 8.968100940422724e-16,
+      "maxMiss": 5.23691153334427e-16,
+      "maxElbow": 0.16879024811756946,
+      "maxKnee": 0.07016035560734102,
+      "key": {
+        "frame": 44,
+        "elbow": 0.16879024811756946,
+        "knee": 0.07016035560734102,
+        "shoulder": 0.012856081517359785,
+        "wrist": 2.220446049250313e-16,
+        "ankle": 0,
+        "drift": 5.23691153334427e-16,
+        "residual": 4.449557262054371e-16
+      }
+    },
+    {
+      "id": "miro",
+      "side": "right",
+      "beat": "listen",
+      "frames": 108,
+      "dropped": 0,
+      "maxDrift": 1.3517848686956845e-15,
+      "maxMiss": 4.996003610813204e-16,
+      "maxElbow": 0.5406027714934145,
+      "maxKnee": 0.06784811385703331,
+      "key": {
+        "frame": 61,
+        "elbow": 0.5163603475574213,
+        "knee": 0.06784811385703331,
+        "shoulder": 0.04353129596289367,
+        "wrist": 0,
+        "ankle": 0,
+        "drift": 1.5700924586837752e-16,
+        "residual": 2.7755575615628914e-17
+      }
+    },
+    {
+      "id": "miro",
+      "side": "right",
+      "beat": "bench",
+      "frames": 108,
+      "dropped": 0,
+      "maxDrift": 8.968100940422724e-16,
+      "maxMiss": 5.438959822042073e-16,
+      "maxElbow": 0.16879024814533003,
+      "maxKnee": 0.07016035560734102,
+      "key": {
+        "frame": 44,
+        "elbow": 0.16879024814533003,
+        "knee": 0.07016035560734102,
+        "shoulder": 0.012856081521729934,
+        "wrist": 0,
+        "ankle": 0,
+        "drift": 6.304854800243424e-16,
+        "residual": 4.449557262054371e-16
+      }
+    },
+    {
+      "id": "sena",
+      "side": "left",
+      "beat": "listen",
+      "frames": 108,
+      "dropped": 0,
+      "maxDrift": 4.710277376051325e-16,
+      "maxMiss": 4.585973723508303e-16,
+      "maxElbow": 0.5535552840110365,
+      "maxKnee": 0.06894174057435896,
+      "key": {
+        "frame": 61,
+        "elbow": 0.5287472288923213,
+        "knee": 0.06894174057435896,
+        "shoulder": 0.04003606703018509,
+        "wrist": 0,
+        "ankle": 0,
+        "drift": 4.710277376051325e-16,
+        "residual": 4.440892098500626e-16
+      }
+    },
+    {
+      "id": "sena",
+      "side": "left",
+      "beat": "bench",
+      "frames": 108,
+      "dropped": 0,
+      "maxDrift": 9.171947447016606e-16,
+      "maxMiss": 4.972820174300706e-16,
+      "maxElbow": 0.16938816730706885,
+      "maxKnee": 0.07118722858355905,
+      "key": {
+        "frame": 44,
+        "elbow": 0.16938816730706885,
+        "knee": 0.07118722858355905,
+        "shoulder": 0.01277501059865196,
+        "wrist": 0,
+        "ankle": 0,
+        "drift": 4.611102534756203e-16,
+        "residual": 1.1102230246251565e-16
+      }
+    },
+    {
+      "id": "sena",
+      "side": "right",
+      "beat": "listen",
+      "frames": 108,
+      "dropped": 0,
+      "maxDrift": 4.710277376051325e-16,
+      "maxMiss": 4.585973723508303e-16,
+      "maxElbow": 0.5535552855494005,
+      "maxKnee": 0.06894174057435896,
+      "key": {
+        "frame": 61,
+        "elbow": 0.5287472301825455,
+        "knee": 0.06894174057435896,
+        "shoulder": 0.04003606725031471,
+        "wrist": 2.220446049250313e-16,
+        "ankle": 0,
+        "drift": 4.710277376051325e-16,
+        "residual": 4.440892098500626e-16
+      }
+    },
+    {
+      "id": "sena",
+      "side": "right",
+      "beat": "bench",
+      "frames": 108,
+      "dropped": 0,
+      "maxDrift": 9.171947447016606e-16,
+      "maxMiss": 4.972820174300706e-16,
+      "maxElbow": 0.1693881673821668,
+      "maxKnee": 0.07118722858355905,
+      "key": {
+        "frame": 44,
+        "elbow": 0.1693881673821668,
+        "knee": 0.07118722858355905,
+        "shoulder": 0.012775010642042468,
+        "wrist": 0,
+        "ankle": 0,
+        "drift": 4.611102534756203e-16,
+        "residual": 2.482534153247273e-16
+      }
+    }
+  ]
+}

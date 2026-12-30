@@ -1,0 +1,170 @@
+{
+  "splits": {
+    "train": {
+      "bodies": [
+        "birch",
+        "atlas",
+        "marigold",
+        "flint",
+        "canvas",
+        "heather",
+        "drum",
+        "reed"
+      ],
+      "poses": [
+        "fight01",
+        "fight02",
+        "fight04",
+        "fly01",
+        "gym01",
+        "sit01",
+        "standing01",
+        "standing03",
+        "standing06",
+        "anrico_sitting02",
+        "anrico_sitting07",
+        "callharvey3d_lotus",
+        "callharvey3d_sittingdefault",
+        "callharvey3d_sittinglegscrossed",
+        "milkman_sit_01a",
+        "wolgade_sit_on_ground_01",
+        "xhado84_sitting_floor_3",
+        "elvs_pushups_1",
+        "elvs_yoga_cobra_pose_1",
+        "elvs_yoga_star_pose_1",
+        "gschabau_snorkel_diver_01",
+        "henny_cyclist_normal",
+        "henny_cyclist_talking",
+        "henny_cyclist_waving",
+        "henny_pose_for_a_race_bicycle",
+        "punkduck_cyclist01",
+        "punkduck_freestyle01",
+        "punkduck_snorkel_diver_02"
+      ],
+      "cameras": [
+        [
+          -105,
+          5
+        ],
+        [
+          -56,
+          18
+        ],
+        [
+          -17,
+          -10
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          40,
+          -4
+        ],
+        [
+          73,
+          14
+        ],
+        [
+          137,
+          2
+        ]
+      ]
+    },
+    "validation": {
+      "bodies": [
+        "cloud",
+        "bronze"
+      ],
+      "poses": [
+        "fly02",
+        "standing02",
+        "anrico_sitting04",
+        "callharvey3d_sittingfloorstretch2",
+        "milkman_swinging_01",
+        "sweetan008_sitting-pose",
+        "culturalibre_floating",
+        "elvs_gymnastic_pose_1",
+        "elvs_gymnastic_pose_2"
+      ],
+      "cameras": [
+        [
+          -80,
+          11
+        ],
+        [
+          23,
+          9
+        ],
+        [
+          51,
+          -12
+        ]
+      ]
+    },
+    "test": {
+      "bodies": [
+        "oru",
+        "ama",
+        "tall",
+        "compact"
+      ],
+      "poses": [
+        "fight03",
+        "run01",
+        "standing04",
+        "standing05",
+        "anrico_sitting03",
+        "anrico_sitting10",
+        "callharvey3d_sittingfloor2",
+        "callharvey3d_sittingnatural",
+        "elvs_what_have_i_done",
+        "mindfront_sitting_in_armchair_holding_wine_glass",
+        "callharvey3d_archer_hero",
+        "callharvey3d_archer_square_stance",
+        "elvs_yoga_triangle_pose_1",
+        "joachip_tennis_serve",
+        "punkduck_tennis_forehand_volley",
+        "punkduck_tennis_serve_wind-up",
+        "punkduck_tennis_two-handed_backhand"
+      ],
+      "cameras": [
+        [
+          -128,
+          9
+        ],
+        [
+          -68,
+          -9
+        ],
+        [
+          -32,
+          16
+        ],
+        [
+          27,
+          -6
+        ],
+        [
+          48,
+          7
+        ],
+        [
+          63,
+          22
+        ],
+        [
+          81,
+          12
+        ]
+      ]
+    }
+  },
+  "omit": {
+    "benchmark": "joint calibration",
+    "tpose": "T pose",
+    "henny_cyclist_2": "near duplicate of another cyclist",
+    "henny_cyclist_normal_tough": "near duplicate of another cyclist"
+  }
+}

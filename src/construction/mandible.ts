@@ -9,6 +9,10 @@ import {dentalCore} from './dental'
 import {profile} from './sections'
 
 const ease=(x:number)=>clamp(x)**2*(3-2*clamp(x))
+function hingeAngle(p:Planes,opening:number){
+ const travel=p.lipTravel??.047
+ return p.jawSwing*Math.min(.215,Math.max(0,(opening-travel)*2.03))
+}
 export function mandibularMotion(p:Planes,earY:number,earZ:number,opening:number,base:number,chin:number,lower:number){
  // The hinge lies ahead of the opening of the ear. Changing the flare
  // or height of the rim does not change the center of rotation.
@@ -16,7 +20,7 @@ export function mandibularMotion(p:Planes,earY:number,earZ:number,opening:number
  const canal=(sign:number):V=>[.291*sign,earY-.018,earZ+.005]
  const mastoid=(sign:number):V=>[.246*sign,earY-.135,earZ-.061]
  const y=earY-.005,z=earZ+.063+p.hingeAdvance
- const angle=p.jawSwing*Math.min(.215,Math.max(0,(opening-.047)*2.03))
+ const angle=hingeAngle(p,opening)
  const c=Math.cos(angle),s=Math.sin(angle)
  // For the wider openings add a short glide on the articular slope.
  const glide=.024*ease((angle-.087)/.164)
